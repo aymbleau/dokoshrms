@@ -215,7 +215,6 @@ frappe.ui.form.on("Salary Slip", {
 				doc: frm.doc,
 				callback: function(r) {
 					frm.refresh();
-
 					// triggering events explicitly because structure is set on the server-side
 					// and currency is fetched from the structure
 					frm.trigger("update_currency_changes");

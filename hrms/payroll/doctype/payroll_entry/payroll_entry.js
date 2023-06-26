@@ -77,7 +77,9 @@ frappe.ui.form.on('Payroll Entry', {
 				});
 			} else if (frm.doc.docstatus == 1 && frm.doc.status == "Failed") {
 				frm.add_custom_button(__("Create Salary Slips"), function () {
-					frm.call("create_salary_slips");
+					frm.call("create_salary_slips", {}, () => {
+						frm.reload_doc();
+					});
 				}).addClass("btn-primary");
 			}
 		}
@@ -131,6 +133,10 @@ frappe.ui.form.on('Payroll Entry', {
 				method: "create_salary_slips",
 				dt: "Payroll Entry",
 				dn: frm.doc.name
+			},
+			callback: function () {
+				frm.reload_doc();
+				frm.toolbar.refresh();
 			}
 		});
 	},
@@ -350,7 +356,7 @@ frappe.ui.form.on('Payroll Entry', {
 	validate_attendance: function (frm) {
 		if (frm.doc.validate_attendance && (frm.doc.employees?.length > 0)) {
 			frappe.call({
-				method: 'get_employees_with_unmarked_attendance',
+				method: 'get_employees_to_mark_attendance',
 				args: {},
 				callback: function (r) {
 					render_employee_attendance(frm, r.message);
@@ -397,7 +403,7 @@ let make_bank_entry = function (frm) {
 		return frappe.call({
 			method: "run_doc_method",
 			args: {
-				method: "make_bank_entry",
+				method: "make_payment_entry",
 				dt: "Payroll Entry",
 				dn: frm.doc.name
 			},

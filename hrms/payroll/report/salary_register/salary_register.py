@@ -249,7 +249,6 @@ def get_columns(earning_types, ded_types):
 			},
 		]
 	)
-
 	return columns
 
 

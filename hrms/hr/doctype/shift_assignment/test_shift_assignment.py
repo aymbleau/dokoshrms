@@ -210,7 +210,7 @@ class TestShiftAssignment(FrappeTestCase):
 
 	def test_consecutive_day_and_night_shifts(self):
 		# defaults
-		employee = make_employee("test_default_shift_assignment@example.com", company="_Test Company")
+		employee = make_employee("test_shift_assignment@example.com", company="_Test Company")
 		today = getdate()
 		yesterday = add_days(today, -1)
 
@@ -245,5 +245,3 @@ class TestShiftAssignment(FrappeTestCase):
 		self.assertEqual(checkin.shift_type, checkout.shift_type)
 		self.assertEqual(checkin.actual_start.date(), today)
 		self.assertEqual(checkout.actual_end.date(), today)
-
-		frappe.db.set_value("Employee", employee, "default_shift", None)

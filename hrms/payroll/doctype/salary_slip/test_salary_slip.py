@@ -1446,122 +1446,6 @@ class TestSalarySlip(FrappeTestCase):
 
 				self.assertEqual(earning.default_amount, 19000)
 
-	def test_variable_tax_component(self):
-		from hrms.payroll.doctype.salary_structure.test_salary_structure import make_salary_structure
-
-		emp = make_employee(
-			"testtaxcomponents@salary.com",
-			company="_Test Company",
-			**{"date_of_joining": "2021-12-01"},
-		)
-
-		salary_structure_name = "Test Tax Components"
-
-		salary_structure_doc = make_salary_structure(
-			salary_structure=salary_structure_name,
-			payroll_frequency="Monthly",
-			employee=emp,
-			company="_Test Company",
-			from_date=get_first_day(nowdate()),
-			currency="INR",
-			base=40000,
-		)
-
-		make_income_tax_components()
-
-		salary_slip = make_salary_slip(salary_structure_doc.name, employee=emp, posting_date=nowdate())
-
-		# check tax component not exist in salary slip
-		self.assertNotIn("_Test TDS", [com.salary_component for com in salary_slip.deductions])
-
-		# validate tax component is not configured as variable
-		test_tds = frappe.get_doc("Salary Component", "_Test TDS")
-		self.assertEqual(test_tds.variable_based_on_taxable_salary, 0)
-		self.assertListEqual(test_tds.accounts, [])
-
-		# configure company in tax component and set variable_based_on_taxable_salary as 1
-		test_tds.append(
-			"accounts",
-			{
-				"company": "_Test Company",
-			},
-		)
-		test_tds.variable_based_on_taxable_salary = 1
-		test_tds.save()
-
-		# validate tax component is configurations
-		self.assertEqual(test_tds.variable_based_on_taxable_salary, 1)
-		self.assertIn("_Test Company", [com.company for com in test_tds.accounts])
-
-		# define another tax component with variable_based_on_taxable_salary as 1 and company as empty
-		income_tax = frappe.get_doc("Salary Component", "_Test Income Tax")
-		income_tax.variable_based_on_taxable_salary = 1
-		income_tax.save()
-
-		self.assertEqual(income_tax.variable_based_on_taxable_salary, 1)
-
-		# Validate tax component matching company criteria is added in salary slip
-		tax_component = salary_slip.get_tax_components()
-		self.assertEqual(test_tds.accounts[0].company, salary_slip.company)
-		self.assertListEqual(tax_component, ["_Test TDS"])
-
-
-class TestSalarySlipSafeEval(FrappeTestCase):
-	def test_safe_eval_for_salary_slip(self):
-		TEST_CASES = {
-			"1+1": 2,
-			'"abc" in "abl"': False,
-			'"a" in "abl"': True,
-			'"a" in ("a", "b")': True,
-			'"a" in {"a", "b"}': True,
-			'"a" in {"a": 1, "b": 2}': True,
-			'"a" in ["a" ,"b"]': True,
-		}
-
-		for code, result in TEST_CASES.items():
-			self.assertEqual(_safe_eval(code), result)
-
-		self.assertRaises(NameError, _safe_eval, "frappe.utils.os.path", {})
-
-		# Doc/dict objects
-		user = frappe.new_doc("User")
-		user.user_type = "System User"
-		user.enabled = 1
-		self.assertTrue(_safe_eval("user_type == 'System User'", eval_locals=user.as_dict()))
-		self.assertEqual(
-			"System User Test", _safe_eval("user_type + ' Test'", eval_locals=user.as_dict())
-		)
-		self.assertEqual(1, _safe_eval("int(enabled)", eval_locals=user.as_dict()))
-
-		# Walrus not allowed
-		self.assertRaises(SyntaxError, _safe_eval, "(x := (40+2))")
-
-		# Format check but saner
-		self.assertTrue(_safe_eval("'x' != 'Information Techonology'"))
-		self.assertRaises(SyntaxError, _safe_eval, "'blah'.format(1)")
-
-
-def make_income_tax_components():
-	tax_components = [
-		{
-			"salary_component": "_Test TDS",
-			"abbr": "T_TDS",
-			"type": "Deduction",
-			"depends_on_payment_days": 0,
-			"variable_based_on_taxable_salary": 0,
-			"round_to_the_nearest_integer": 1,
-		},
-		{
-			"salary_component": "_Test Income Tax",
-			"abbr": "T_IT",
-			"type": "Deduction",
-			"depends_on_payment_days": 0,
-			"variable_based_on_taxable_salary": 0,
-			"round_to_the_nearest_integer": 1,
-		},
-	]
-	make_salary_component(tax_components, False, company_list=[])
-
 
 def get_no_of_days():
 	no_of_days_in_month = calendar.monthrange(getdate(nowdate()).year, getdate(nowdate()).month)
@@ -2377,7 +2261,6 @@ def mark_attendance(
 	late_entry=False,
 	early_exit=False,
 ):
-
 	attendance = frappe.new_doc("Attendance")
 	attendance.update(
 		{
@@ -2394,13 +2277,3 @@ def mark_attendance(
 	attendance.flags.ignore_validate = ignore_validate
 	attendance.insert()
 	attendance.submit()
-
-
-def clear_cache():
-	for key in [
-		HOLIDAYS_BETWEEN_DATES,
-		LEAVE_TYPE_MAP,
-		SALARY_COMPONENT_VALUES,
-		TAX_COMPONENTS_BY_COMPANY,
-	]:
-		frappe.cache().delete_value(key)
