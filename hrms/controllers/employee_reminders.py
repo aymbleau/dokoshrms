@@ -229,6 +229,7 @@ def send_work_anniversary_reminders():
 
 def get_work_anniversary_reminder_text_and_message(anniversary_persons):
 	if len(anniversary_persons) == 1:
+
 		anniversary_person = anniversary_persons[0]["name"]
 		# Number of years completed at the company
 		completed_years = getdate().year - anniversary_persons[0]["date_of_joining"].year
