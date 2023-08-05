@@ -7,20 +7,21 @@
  "document_type": "Setup",
  "engine": "InnoDB",
  "field_order": [
+  "expenses_and_advances_tab",
   "naming_series",
   "employee",
   "employee_name",
   "department",
+  "company",
   "column_break_5",
   "expense_approver",
   "approval_status",
-  "delivery_trip",
-  "tax_included",
-  "is_paid",
   "expense_details",
   "expenses",
   "sb1",
   "taxes",
+  "advance_payments",
+  "advances",
   "transactions_section",
   "total_sanctioned_amount",
   "total_taxes_and_charges",
@@ -29,30 +30,29 @@
   "grand_total",
   "total_claimed_amount",
   "total_amount_reimbursed",
-  "section_break_16",
-  "posting_date",
-  "vehicle_log",
-  "task",
-  "cb1",
-  "remark",
-  "title",
-  "email_id",
+  "accounting_details_tab",
   "accounting_details",
-  "company",
+  "posting_date",
+  "is_paid",
   "mode_of_payment",
-  "unreconciled_amount",
-  "clearance_date",
-  "column_break_24",
   "payable_account",
+  "column_break_24",
+  "clearance_date",
+  "remark",
+  "accounting_dimensions_tab",
   "accounting_dimensions_section",
   "project",
   "dimension_col_break",
   "cost_center",
+  "more_info_tab",
   "more_details",
   "status",
+  "task",
   "amended_from",
-  "advance_payments",
-  "advances"
+  "column_break_xdzn",
+  "delivery_trip",
+  "vehicle_log",
+  "dashboard_tab"
  ],
  "fields": [
   {
@@ -162,8 +162,10 @@
    "reqd": 1
   },
   {
+   "collapsible": 1,
    "fieldname": "sb1",
    "fieldtype": "Section Break",
+   "label": "Taxes & Charges",
    "options": "Simple"
   },
   {
@@ -197,10 +199,6 @@
    "remember_last_selected_value": 1
   },
   {
-   "fieldname": "cb1",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "total_amount_reimbursed",
    "fieldtype": "Currency",
    "in_list_view": 1,
@@ -218,28 +216,8 @@
    "oldfieldtype": "Small Text"
   },
   {
-   "allow_on_submit": 1,
-   "default": "{employee_name}",
-   "fieldname": "title",
-   "fieldtype": "Data",
-   "hidden": 1,
-   "in_list_view": 1,
-   "label": "Title",
-   "no_copy": 1
-  },
-  {
-   "fieldname": "email_id",
-   "fieldtype": "Data",
-   "hidden": 1,
-   "label": "Employees Email Id",
-   "oldfieldname": "email_id",
-   "oldfieldtype": "Data",
-   "print_hide": 1
-  },
-  {
    "fieldname": "accounting_details",
-   "fieldtype": "Section Break",
-   "label": "Accounting Details"
+   "fieldtype": "Section Break"
   },
   {
    "fieldname": "company",
@@ -282,10 +260,8 @@
    "options": "Cost Center"
   },
   {
-   "collapsible": 1,
    "fieldname": "more_details",
-   "fieldtype": "Section Break",
-   "label": "More Details"
+   "fieldtype": "Section Break"
   },
   {
    "default": "Draft",
@@ -313,6 +289,7 @@
    "width": "160px"
   },
   {
+   "collapsible": 1,
    "fieldname": "advance_payments",
    "fieldtype": "Section Break",
    "label": "Advance Payments"
@@ -332,8 +309,7 @@
   },
   {
    "fieldname": "accounting_dimensions_section",
-   "fieldtype": "Section Break",
-   "label": "Accounting Dimensions"
+   "fieldtype": "Section Break"
   },
   {
    "fieldname": "dimension_col_break",
@@ -344,10 +320,6 @@
    "fieldtype": "Table",
    "label": "Expense Taxes and Charges",
    "options": "Expense Taxes and Charges"
-  },
-  {
-   "fieldname": "section_break_16",
-   "fieldtype": "Section Break"
   },
   {
    "fieldname": "transactions_section",
@@ -379,25 +351,41 @@
    "options": "Delivery Trip"
   },
   {
-   "fieldname": "unreconciled_amount",
-   "fieldtype": "Currency",
-   "label": "Unreconciled Amount",
-   "no_copy": 1,
-   "print_hide": 1,
-   "read_only": 1
+   "fieldname": "column_break_xdzn",
+   "fieldtype": "Column Break"
   },
   {
-   "default": "0",
-   "fieldname": "tax_included",
-   "fieldtype": "Check",
-   "label": "Tax included in charge amount"
+   "fieldname": "accounting_details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Accounting Details"
+  },
+  {
+   "fieldname": "accounting_dimensions_tab",
+   "fieldtype": "Tab Break",
+   "label": "Accounting Dimensions"
+  },
+  {
+   "fieldname": "more_info_tab",
+   "fieldtype": "Tab Break",
+   "label": "More Info"
+  },
+  {
+   "fieldname": "dashboard_tab",
+   "fieldtype": "Tab Break",
+   "label": "Dashboard",
+   "show_dashboard": 1
+  },
+  {
+   "fieldname": "expenses_and_advances_tab",
+   "fieldtype": "Tab Break",
+   "label": "Expenses & Advances"
   }
  ],
  "icon": "uil uil-money-bill",
  "idx": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2023-09-11 18:27:53.565315",
+ "modified": "2023-08-05 18:33:30.144486",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Expense Claim",
@@ -474,5 +462,5 @@
  "sort_order": "DESC",
  "states": [],
  "timeline_field": "employee",
- "title_field": "title"
+ "title_field": "employee_name"
 }
