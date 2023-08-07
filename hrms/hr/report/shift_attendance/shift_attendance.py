@@ -18,13 +18,20 @@ def get_columns():
 			"fieldname": "employee",
 			"fieldtype": "Link",
 			"options": "Employee",
-			"width": 150,
+			"width": 120,
+		},
+		{
+			"label": _("Employee Name"),
+			"fieldname": "employee_name",
+			"fieldtype": "Data",
+			"width": 120,
 		},
 		{
 			"label": _("Shift"),
 			"fieldname": "shift",
 			"fieldtype": "Link",
-			"width": 150,
+			"options": "Shift Type",
+			"width": 120,
 		},
 		{
 			"label": _("Attendance Date"),
@@ -35,13 +42,13 @@ def get_columns():
 		{
 			"label": _("In Time"),
 			"fieldname": "in_time",
-			"fieldtype": "Datetime",
+			"fieldtype": "Time",
 			"width": 120,
 		},
 		{
 			"label": _("Out Time"),
 			"fieldname": "out_time",
-			"fieldtype": "Datetime",
+			"fieldtype": "Time",
 			"width": 120,
 		},
 		{
@@ -66,12 +73,14 @@ def get_columns():
 			"label": _("Department"),
 			"fieldname": "department",
 			"fieldtype": "Link",
+			"options": "Department",
 			"width": 120,
 		},
 		{
 			"label": _("Company"),
 			"fieldname": "company",
 			"fieldtype": "Link",
+			"options": "Company",
 			"width": 120,
 		},
 		{
@@ -102,15 +111,22 @@ def get_columns():
 
 
 def get_data(filters):
+	query = get_query(filters)
+	data = query.run(as_dict=True)
+	data = format_data(data)
+	return data
+
+
+def get_query(filters):
 	attendance = frappe.qb.DocType("Attendance")
 	checkin = frappe.qb.DocType("Employee Checkin")
-
 	query = (
 		frappe.qb.from_(attendance)
 		.inner_join(checkin)
 		.on(checkin.attendance == attendance.name)
 		.select(
 			attendance.employee,
+			attendance.employee_name,
 			attendance.shift,
 			attendance.attendance_date,
 			attendance.in_time,
@@ -125,6 +141,24 @@ def get_data(filters):
 			checkin.shift_actual_start,
 			checkin.shift_actual_end,
 		)
+		.groupby(attendance.name)
 	)
+	for filter in filters:
+		if filter == "from_date":
+			query = query.where(attendance.attendance_date >= filters.from_date)
+		elif filter == "to_date":
+			query = query.where(attendance.attendance_date <= filters.to_date)
+		else:
+			query = query.where(attendance[filter] == filters[filter])
+	return query
 
-	return query.run(as_dict=True)
+
+def format_data(data):
+	for d in data:
+		d.in_time = d.in_time.time()
+		d.out_time = d.out_time.time()
+		d.shift_start = d.shift_start.time()
+		d.shift_end = d.shift_end.time()
+		d.shift_actual_start = d.shift_actual_start.time()
+		d.shift_actual_end = d.shift_actual_end.time()
+	return data
