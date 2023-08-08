@@ -1,10 +1,7 @@
-import unittest
-
 import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, add_months, getdate, nowdate
 
-import erpnext
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
 from hrms.hr.doctype.leave_allocation.leave_allocation import (
@@ -140,7 +137,7 @@ class TestLeaveAllocation(FrappeTestCase):
 				to_date=add_months(nowdate(), 6),
 				company="_Test Company",
 				is_active=1,
-				leave_types=[{"leave_type": leave_type.name}]
+				leave_types=[{"leave_type": leave_type.name}],
 			)
 		).insert()
 
@@ -180,7 +177,7 @@ class TestLeaveAllocation(FrappeTestCase):
 				to_date=add_months(nowdate(), 6),
 				company="_Test Company",
 				is_active=1,
-				leave_types=[{"leave_type": leave_type.name}]
+				leave_types=[{"leave_type": leave_type.name}],
 			)
 		).insert()
 

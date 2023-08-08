@@ -1,9 +1,10 @@
 # Copyright (c) 2015, Frappe Technologies Pvt. Ltd. and Contributors
 # License: GNU General Public License v3. See license.txt
 
+import unittest
+
 import calendar
 import random
-import unittest
 
 import frappe
 from frappe.model.document import Document
