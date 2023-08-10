@@ -30,6 +30,7 @@ from hrms.hr.doctype.leave_policy_assignment.leave_policy_assignment import (
 	calculate_pro_rated_leaves,
 )
 
+
 class DuplicateDeclarationError(frappe.ValidationError):
 	pass
 
@@ -328,6 +329,7 @@ def generate_leave_encashment():
 
 		create_leave_encashment(leave_allocation=leave_allocation)
 
+
 @erpnext.allow_regional
 def allocate_earned_leaves():
 	"""Allocate earned leaves to Employees"""
@@ -401,7 +403,9 @@ def update_previous_leave_allocation(allocation, annual_allocation, e_leave_type
 			text = _(
 				"Allocated {0} leave(s) via scheduler on {1} based on the 'Allocate on Day' option set to {2}"
 			).format(
-				frappe.bold(earned_leaves), frappe.bold(formatdate(today_date)), _(e_leave_type.allocate_on_day)
+				frappe.bold(earned_leaves),
+				frappe.bold(formatdate(today_date)),
+				_(e_leave_type.allocate_on_day),
 			)
 
 		allocation.add_comment(comment_type="Info", text=text)
@@ -587,15 +591,21 @@ def get_holidays_for_employee(
 
 		while holiday_list:
 			current_holiday_list = holiday_list
-			holiday_list_starts_end = frappe.db.get_value("Holiday List", holiday_list, ["from_date", "to_date"], as_dict=True)
+			holiday_list_starts_end = frappe.db.get_value(
+				"Holiday List", holiday_list, ["from_date", "to_date"], as_dict=True
+			)
 			if holiday_list_starts_end.get("from_date") > getdate(start_date):
-				if prev_holiday_list := frappe.db.get_value("Holiday List", holiday_list, "replaces_holiday_list"):
+				if prev_holiday_list := frappe.db.get_value(
+					"Holiday List", holiday_list, "replaces_holiday_list"
+				):
 					if prev_holiday_list not in holiday_lists:
 						holiday_lists.append(prev_holiday_list)
 						holiday_list = prev_holiday_list
 
 			if holiday_list_starts_end.get("to_date") < getdate(end_date):
-				if next_holiday_list := frappe.db.get_value("Holiday List", dict(replaces_holiday_list=holiday_list)):
+				if next_holiday_list := frappe.db.get_value(
+					"Holiday List", dict(replaces_holiday_list=holiday_list)
+				):
 					if next_holiday_list not in holiday_lists:
 						holiday_lists.append(next_holiday_list)
 						holiday_list = next_holiday_list
@@ -612,10 +622,14 @@ def get_holidays_for_employee(
 		filters["weekly_off"] = False
 
 	holidays = frappe.get_all(
-		"Holiday", fields=["description", "holiday_date", "weekly_off"], filters=filters, order_by="holiday_date"
+		"Holiday",
+		fields=["description", "holiday_date", "weekly_off"],
+		filters=filters,
+		order_by="holiday_date",
 	)
 
 	return holidays
+
 
 @erpnext.allow_regional
 def calculate_annual_eligible_hra_exemption(doc):
@@ -731,7 +745,7 @@ def get_matching_queries(
 	company,
 	transaction,
 	document_types,
-	amount_condition,
+	exact_match,
 	account_from_to=None,
 	from_date=None,
 	to_date=None,
@@ -744,14 +758,14 @@ def get_matching_queries(
 	if transaction.withdrawal > 0:
 		if "expense_claim" in document_types:
 			ec_amount_matching = get_ec_matching_query(
-				bank_account, company, amount_condition, from_date, to_date
+				bank_account, company, exact_match, from_date, to_date
 			)
 			queries.extend([ec_amount_matching])
 
 	return queries
 
 
-def get_ec_matching_query(bank_account, company, amount_condition, from_date=None, to_date=None):
+def get_ec_matching_query(bank_account, company, exact_match, from_date=None, to_date=None):
 	# get matching Expense Claim query
 	mode_of_payments = [
 		x["parent"]
@@ -784,7 +798,7 @@ def get_ec_matching_query(bank_account, company, amount_condition, from_date=Non
 		FROM
 			`tabExpense Claim`
 		WHERE
-			total_sanctioned_amount {amount_condition} %(amount)s
+			total_sanctioned_amount {'= %(amount)s' if exact_match else '> 0.0'}
 			AND docstatus = 1
 			AND is_paid = 1
 			AND ifnull(clearance_date, '') = ""
