@@ -291,27 +291,7 @@ class ExpenseClaim(AccountsController):
 			self.round_floats_in(tax)
 
 			if tax.rate:
-				if self.tax_included:
-					tax.tax_amount = flt(
-						flt(self.total_sanctioned_amount)
-						- (flt(self.total_sanctioned_amount) / (1 + flt(tax.rate / 100.0))),
-						tax.precision("tax_amount"),
-					)
-					for d in self.expenses:
-						d.net_expense_amount = flt(
-							flt(d.sanctioned_amount) / (1 + flt(tax.rate / 100.0)), tax.precision("tax_amount")
-						)
-
-				else:
-					tax.tax_amount = flt(
-						flt(self.total_sanctioned_amount) * flt(tax.rate / 100), tax.precision("tax_amount")
-					)
-
-			tax.total = (
-				flt(self.total_sanctioned_amount)
-				if self.tax_included
-				else flt(tax.tax_amount) + flt(self.total_sanctioned_amount)
-			)
+				tax.tax_amount = flt(self.total_sanctioned_amount) * flt(flt(tax.rate) / 100)
 
 			self.total_taxes_and_charges += flt(tax.tax_amount)
 
