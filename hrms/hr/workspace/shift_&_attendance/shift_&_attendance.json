@@ -147,6 +147,16 @@
   {
    "hidden": 0,
    "is_query_report": 1,
+   "label": "Shift Attendance",
+   "link_count": 0,
+   "link_to": "Shift Attendance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
    "label": "Employee Hours Utilization Based On Timesheet",
    "link_count": 0,
    "link_to": "Employee Hours Utilization Based On Timesheet",
