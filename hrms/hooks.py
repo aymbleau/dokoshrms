@@ -73,10 +73,9 @@ calendars = ["Leave Application"]
 # automatically create page for each record of this doctype
 website_generators = ["Job Opening"]
 
-website_route_rules = [
-	{"from_route": "/jobs", "to_route": "Job Opening"},
-	{"from_route": "/hrms/<path:app_path>", "to_route": "hrms"},
-]
+# website_route_rules = [
+# 	{"from_route": "/jobs", "to_route": "Job Opening"},
+# ]
 # Jinja
 # ----------
 
