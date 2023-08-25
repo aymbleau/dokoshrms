@@ -583,6 +583,7 @@ def get_holidays_for_employee(
 
 	return: list of dicts with `holiday_date` and `description`
 	"""
+	holiday_lists = []
 	holiday_list = get_holiday_list_for_employee(employee, raise_exception=raise_exception)
 
 	if holiday_list:
