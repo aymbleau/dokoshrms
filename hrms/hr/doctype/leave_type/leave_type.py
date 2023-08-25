@@ -52,6 +52,45 @@ class LeaveType(Document):
 		):
 			frappe.throw(_("The fraction of Daily Salary per Leave should be between 0 and 1"))
 
+		self.validate_periods() # @dokos
+
+	# @dokos
+	def validate_periods(self):
+		if frappe.flags.in_install or frappe.flags.in_migrate:
+			return
+
+		for field in ["period_start_month", "period_end_month"]:
+			if 12 > cint(self.get(field)) < 1:
+				frappe.throw(_("The month must be between 1 and 12"))
+
+		for combination in [{"period_start_day": self.period_start_month}, {"period_end_day": self.period_end_month}]:
+			for start_date, start_month in combination.items():
+				start_month_range = monthrange(getdate().year, start_month)
+				if start_month == 2:
+					start_month_range = (2, 28)
+				if cint(self.get(start_date)) < 1 or cint(self.get(start_date)) > start_month_range[1]:
+					frappe.throw(_("The date must be between 1 and {0}").format(start_month_range[1]))
+
+	# @dokos
+	def get_period_start_date(self, date=None):
+		current_year_start = getdate(date).replace(month=self.period_start_month, day=self.period_start_day)
+		if current_year_start > getdate(date):
+			return getdate(add_to_date(current_year_start, years=-1))
+		elif current_year_start == getdate(date):
+			return getdate(date)
+
+		return current_year_start
+
+	# @dokos
+	def get_period_end_date(self, date=None):
+		current_year_end = getdate(date).replace(month=self.period_end_month, day=self.period_end_day)
+		if current_year_end < getdate(date):
+			return getdate(add_to_date(current_year_end, years=1))
+		elif current_year_end == getdate(date):
+			return getdate(date)
+
+		return current_year_end
+
 	def clear_cache(self):
 		from hrms.payroll.doctype.salary_slip.salary_slip import LEAVE_TYPE_MAP
 
