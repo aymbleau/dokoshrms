@@ -725,7 +725,7 @@
  "idx": 9,
  "is_submittable": 1,
  "links": [],
- "modified": "2023-09-25 19:31:53.460393",
+ "modified": "2023-06-21 20:04:00.131248",
  "modified_by": "Administrator",
  "module": "Payroll",
  "name": "Salary Slip",
@@ -758,6 +758,7 @@
   },
   {
    "read": 1,
+   "print": 1,
    "role": "Employee"
   }
  ],
