@@ -6,9 +6,10 @@ from calendar import monthrange
 import frappe
 from frappe import _, bold
 from frappe.model.document import Document
-from frappe.utils import today, getdate, cint, add_to_date
+from frappe.utils import add_to_date, cint, getdate, today
 
 STANDARD_EARNED_LEAVES_FREQUENCIES = ["Monthly", "Quarterly", "Half-Yearly", "Yearly"]
+
 
 class LeaveType(Document):
 	def validate(self):
@@ -51,8 +52,9 @@ class LeaveType(Document):
 		):
 			frappe.throw(_("The fraction of Daily Salary per Leave should be between 0 and 1"))
 
-		self.validate_periods()
+		self.validate_periods() # @dokos
 
+	# @dokos
 	def validate_periods(self):
 		if frappe.flags.in_install or frappe.flags.in_migrate:
 			return
@@ -69,6 +71,7 @@ class LeaveType(Document):
 				if cint(self.get(start_date)) < 1 or cint(self.get(start_date)) > start_month_range[1]:
 					frappe.throw(_("The date must be between 1 and {0}").format(start_month_range[1]))
 
+	# @dokos
 	def get_period_start_date(self, date=None):
 		current_year_start = getdate(date).replace(month=self.period_start_month, day=self.period_start_day)
 		if current_year_start > getdate(date):
@@ -78,6 +81,7 @@ class LeaveType(Document):
 
 		return current_year_start
 
+	# @dokos
 	def get_period_end_date(self, date=None):
 		current_year_end = getdate(date).replace(month=self.period_end_month, day=self.period_end_day)
 		if current_year_end < getdate(date):
@@ -86,3 +90,9 @@ class LeaveType(Document):
 			return getdate(date)
 
 		return current_year_end
+
+	def clear_cache(self):
+		from hrms.payroll.doctype.salary_slip.salary_slip import LEAVE_TYPE_MAP
+
+		frappe.cache.delete_value(LEAVE_TYPE_MAP)
+		return super().clear_cache()
