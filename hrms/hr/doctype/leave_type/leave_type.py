@@ -52,7 +52,7 @@ class LeaveType(Document):
 		):
 			frappe.throw(_("The fraction of Daily Salary per Leave should be between 0 and 1"))
 
-		self.validate_periods() # @dokos
+		self.validate_periods()  # @dokos
 
 	# @dokos
 	def validate_periods(self):
@@ -63,7 +63,10 @@ class LeaveType(Document):
 			if 12 > cint(self.get(field)) < 1:
 				frappe.throw(_("The month must be between 1 and 12"))
 
-		for combination in [{"period_start_day": self.period_start_month}, {"period_end_day": self.period_end_month}]:
+		for combination in [
+			{"period_start_day": self.period_start_month},
+			{"period_end_day": self.period_end_month},
+		]:
 			for start_date, start_month in combination.items():
 				start_month_range = monthrange(getdate().year, start_month)
 				if start_month == 2:
@@ -73,7 +76,9 @@ class LeaveType(Document):
 
 	# @dokos
 	def get_period_start_date(self, date=None):
-		current_year_start = getdate(date).replace(month=self.period_start_month, day=self.period_start_day)
+		current_year_start = getdate(date).replace(
+			month=self.period_start_month, day=self.period_start_day
+		)
 		if current_year_start > getdate(date):
 			return getdate(add_to_date(current_year_start, years=-1))
 		elif current_year_start == getdate(date):
@@ -94,5 +99,5 @@ class LeaveType(Document):
 	def clear_cache(self):
 		from hrms.payroll.doctype.salary_slip.salary_slip import LEAVE_TYPE_MAP
 
-		frappe.cache.delete_value(LEAVE_TYPE_MAP)
+		frappe.cache().delete_value(LEAVE_TYPE_MAP)
 		return super().clear_cache()
