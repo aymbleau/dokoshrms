@@ -46,7 +46,8 @@ frappe.ui.form.on('Expense Claim Detail', {
 		if(!d.expense_type) {
 			return;
 		}
-		return frappe.call({
+
+		frappe.call({
 			method: "hrms.hr.doctype.expense_claim.expense_claim.get_expense_claim_account_and_cost_center",
 			args: {
 				"expense_claim_type": d.expense_type,
@@ -56,6 +57,27 @@ frappe.ui.form.on('Expense Claim Detail', {
 				if (r.message) {
 					d.default_account = r.message.account;
 					d.cost_center = r.message.cost_center;
+				}
+			}
+		});
+
+		frappe.call({
+			method: "hrms.hr.doctype.expense_claim.expense_claim.get_expense_claim_tax_account",
+			args: {
+				"expense_claim_type": d.expense_type,
+				"company": frm.doc.company
+			},
+			callback: function(r) {
+				if (r.message) {
+					r.message.accounts.map(acc => {
+						if (!frm.doc.taxes || !frm.doc.taxes.filter(t => t.account_head == acc[0])) {
+							frm.add_child("taxes", {
+								account_head: acc[0],
+								rate: acc[1]
+							})
+							frm.refresh_fields("taxes")
+						}
+					})
 				}
 			}
 		});
@@ -265,7 +287,13 @@ frappe.ui.form.on("Expense Claim", {
 	},
 
 	calculate_grand_total: function(frm) {
-		var grand_total = flt(frm.doc.total_sanctioned_amount) + flt(frm.doc.total_taxes_and_charges) - flt(frm.doc.total_advance_amount);
+		let grand_total = 0.0
+		if (frm.doc.tax_included) {
+			grand_total = flt(frm.doc.total_sanctioned_amount) - flt(frm.doc.total_advance_amount);
+		} else {
+			grand_total = flt(frm.doc.total_sanctioned_amount) + flt(frm.doc.total_taxes_and_charges) - flt(frm.doc.total_advance_amount);
+		}
+
 		frm.set_value("grand_total", grand_total);
 		frm.refresh_fields();
 	},
@@ -349,6 +377,7 @@ frappe.ui.form.on("Expense Claim", {
 				callback: () => {
 					refresh_field("taxes");
 					frm.trigger("update_employee_advance_claimed_amount");
+					frm.trigger("calculate_grand_total");
 				}
 			});
 		}
@@ -379,6 +408,9 @@ frappe.ui.form.on("Expense Claim", {
 				}
 			});
 		}
+	},
+	tax_included: function(frm) {
+		frm.trigger("get_taxes");
 	}
 });
 
@@ -391,7 +423,6 @@ frappe.ui.form.on("Expense Claim Detail", {
 	sanctioned_amount: function(frm, cdt, cdn) {
 		cur_frm.cscript.calculate_total(frm.doc, cdt, cdn);
 		frm.trigger("get_taxes");
-		frm.trigger("calculate_grand_total");
 	},
 
 	cost_center: function(frm, cdt, cdn) {
@@ -443,7 +474,7 @@ frappe.ui.form.on("Expense Taxes and Charges", {
 
 	calculate_total_tax: function(frm, cdt, cdn) {
 		var child = locals[cdt][cdn];
-		child.total = flt(frm.doc.total_sanctioned_amount) + flt(child.tax_amount);
+		child.total = frm.doc.tax_included ? flt(frm.doc.total_sanctioned_amount) : flt(frm.doc.total_sanctioned_amount) + flt(child.tax_amount);
 		frm.trigger("calculate_tax_amount", cdt, cdn);
 	},
 
