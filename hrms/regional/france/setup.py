@@ -11,6 +11,7 @@ def setup(company=None, patch=True):
 	make_custom_fields()
 	setup_default_leaves()
 	setup_document_permissions()
+	hide_payroll_workspace()
 
 def make_property_setters():
 	property_setters = [
@@ -152,3 +153,8 @@ def setup_document_permissions():
 			doc.set(ptype, 0)
 
 		doc.save()
+
+
+def hide_payroll_workspace():
+	for workspace in frappe.get_all("Workspace", filters={"module": "Payroll"}, pluck="name"):
+		frappe.db.set_value("Workspace", workspace, "is_hidden", 1)
