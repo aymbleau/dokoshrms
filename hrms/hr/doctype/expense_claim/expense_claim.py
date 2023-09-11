@@ -172,8 +172,8 @@ class ExpenseClaim(AccountsController):
 				self.get_gl_dict(
 					{
 						"account": data.default_account,
-						"debit": data.sanctioned_amount,
-						"debit_in_account_currency": data.sanctioned_amount,
+						"debit": data.net_expense_amount,
+						"debit_in_account_currency": data.net_expense_amount,
 						"against": self.employee,
 						"cost_center": data.cost_center or self.cost_center,
 						"project": data.project or self.project,
@@ -269,6 +269,7 @@ class ExpenseClaim(AccountsController):
 		self.total_claimed_amount = 0
 		self.total_sanctioned_amount = 0
 		for d in self.get("expenses"):
+			d.net_expense_amount = d.sanctioned_amount
 			if self.approval_status == "Rejected":
 				d.sanctioned_amount = 0.0
 
@@ -280,12 +281,21 @@ class ExpenseClaim(AccountsController):
 		self.total_taxes_and_charges = 0
 		for tax in self.taxes:
 			if tax.rate:
-				tax.tax_amount = flt(self.total_sanctioned_amount) * flt(tax.rate / 100)
+				if self.tax_included:
+					tax.tax_amount = flt(self.total_sanctioned_amount) - (flt(self.total_sanctioned_amount) / (1 + flt(tax.rate / 100.0)))
+					for d in self.expenses:
+						d.net_expense_amount = flt(d.sanctioned_amount) / (1 + flt(tax.rate / 100.0))
 
-			tax.total = flt(tax.tax_amount) + flt(self.total_sanctioned_amount)
+				else:
+					tax.tax_amount = flt(self.total_sanctioned_amount) * flt(tax.rate / 100)
+
+			tax.total = flt(self.total_sanctioned_amount) if self.tax_included else flt(tax.tax_amount) + flt(self.total_sanctioned_amount)
 			self.total_taxes_and_charges += flt(tax.tax_amount)
 
 		self.grand_total = (
+			flt(self.total_sanctioned_amount)
+			- flt(self.total_advance_amount)
+		) if self.tax_included else (
 			flt(self.total_sanctioned_amount)
 			+ flt(self.total_taxes_and_charges)
 			- flt(self.total_advance_amount)
@@ -457,6 +467,26 @@ def get_expense_claim_account(expense_claim_type, company):
 
 	return {"account": account}
 
+# @dokos
+@frappe.whitelist()
+def get_expense_claim_tax_account(expense_claim_type, company):
+	template = frappe.db.get_value(
+		"Expense Claim Account", {"parent": expense_claim_type, "company": company}, "tax_template"
+	)
+	if not template:
+		frappe.throw(
+			_("Set a default tax template for the {0} {1}").format(
+				frappe.bold(_("Expense Claim Type")),
+				get_link_to_form("Expense Claim Type", expense_claim_type),
+			)
+		)
+
+	doc = frappe.get_cached_doc("Purchase Taxes and Charges Template", template)
+	accounts = [(row.account_head, row.rate) for row in doc.taxes]
+
+	return {"accounts": accounts}
+
+# @dokos
 
 @frappe.whitelist()
 def get_advances(employee, advance_id=None):
