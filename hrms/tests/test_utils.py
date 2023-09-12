@@ -32,6 +32,7 @@ def before_tests():
 		)
 
 	enable_all_roles_and_domains()
+	set_defaults()
 	frappe.db.commit()  # nosemgrep
 
 
