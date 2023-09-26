@@ -515,7 +515,7 @@ class TestSalarySlip(FrappeTestCase):
 		self.assertEqual(ss.payment_days, no_of_days[0] - 1)
 		self.assertEqual(flt(ss.earnings[0].amount, 2), 48333.33)
 		self.assertEqual(ss.earnings[1].amount, 2900)
-		self.assertEqual(flt(ss.gross_pay, 2), 75399.99)
+		self.assertEqual(ss.gross_pay, 75399.99)
 
 		# disable consider marked attendance on holidays
 		frappe.db.set_single_value("Payroll Settings", "consider_marked_attendance_on_holidays", 0)
