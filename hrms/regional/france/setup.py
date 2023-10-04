@@ -158,3 +158,7 @@ def setup_document_permissions():
 def hide_payroll_workspace():
 	for workspace in frappe.get_all("Workspace", filters={"module": "Payroll"}, pluck="name"):
 		frappe.db.set_value("Workspace", workspace, "is_hidden", 1)
+
+
+def update_regional_tax_settings(country, company):
+	pass
