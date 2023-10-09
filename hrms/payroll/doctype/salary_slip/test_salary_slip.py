@@ -48,6 +48,9 @@ from hrms.payroll.doctype.salary_slip.salary_slip_loan_utils import if_lending_a
 from hrms.payroll.doctype.salary_structure.salary_structure import make_salary_slip
 from hrms.tests.test_utils import get_first_sunday
 
+# @dokos: Journal Entry's test records have incorrect dependencies which causes test failures
+test_ignore = ["Journal Entry"]
+
 
 class TestSalarySlip(FrappeTestCase):
 	def setUp(self):
