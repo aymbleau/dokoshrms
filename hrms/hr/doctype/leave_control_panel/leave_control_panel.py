@@ -5,7 +5,9 @@
 import frappe
 from frappe import _, msgprint
 from frappe.model.document import Document
-from frappe.utils import cint, comma_and, cstr, flt
+from frappe.utils import cint, comma_and, flt
+
+from erpnext import get_default_company
 
 
 class LeaveControlPanel(Document):
@@ -79,7 +81,7 @@ class LeaveControlPanel(Document):
 				assignment = frappe.new_doc("Leave Policy Assignment")
 				assignment.employee = employee
 				assignment.assignment_based_on = assignment_based_on
-				assignment.leave_policy = self.leave_policy
+				assignment.leave_policy = self.leave_policy.name
 				assignment.effective_from = from_date or frappe.db.get_value(
 					"Employee", employee, "date_of_joining"
 				)
@@ -163,48 +165,69 @@ class LeaveControlPanel(Document):
 		Allocation = frappe.qb.DocType("Leave Allocation")
 		Employee = frappe.qb.DocType("Employee")
 
-				values.append(self.get(field))
-
-		condition_str = " and " + " and ".join(conditions) if len(conditions) else ""
-
-		e = frappe.db.sql(
-			"select name from tabEmployee where status='Active' {condition}".format(
-				condition=condition_str
-			),
-			tuple(values),
+		query = (
+			frappe.qb.from_(Allocation)
+			.join(Employee)
+			.on(Allocation.employee == Employee.name)
+			.select(Employee.name)
+			.distinct()
+			.where(
+				(Allocation.docstatus == 1) & (Allocation.employee.isin([d.name for d in all_employees]))
+			)
 		)
 
-		return e
+		if self.dates_based_on == "Joining Date":
+			from_date = Employee.date_of_joining
 
-	def validate_values(self):
-		for f in ["from_date", "to_date", "leave_type", "no_of_days"]:
-			if not self.get(f):
-				frappe.throw(_("{0} is required").format(self.meta.get_label(f)))
-		self.validate_from_to_dates("from_date", "to_date")
+		query = query.where(
+			(Allocation.from_date[from_date:to_date] | Allocation.to_date[from_date:to_date])
+			| (
+				(Allocation.from_date <= from_date)
+				& (Allocation.from_date <= to_date)
+				& (Allocation.to_date >= from_date)
+				& (Allocation.to_date >= to_date)
+			)
+		)
+
+		if self.allocate_based_on_leave_policy and self.leave_policy:
+			leave_types = frappe.get_all(
+				"Leave Policy Detail", {"parent": self.leave_policy}, pluck="leave_type"
+			)
+			query = query.where(Allocation.leave_type.isin(leave_types))
+
+		elif not self.allocate_based_on_leave_policy and self.leave_type:
+			query = query.where(Allocation.leave_type == self.leave_type)
+
+		employees_with_allocations = query.run(pluck=True)
+		return [d for d in all_employees if d.name not in employees_with_allocations]
 
 	@frappe.whitelist()
-	def allocate_leave(self):
-		self.validate_values()
-		leave_allocated_for = []
-		employees = self.get_employees()
-		if not employees:
-			frappe.throw(_("No employee found"))
+	def get_latest_leave_period(self):
+		return frappe.db.get_value(
+			"Leave Period",
+			{
+				"is_active": 1,
+				"company": self.company or get_default_company(),
+			},
+			"name",
+			order_by="from_date desc",
+		)
 
-		for d in self.get_employees():
-			try:
-				la = frappe.new_doc("Leave Allocation")
-				la.set("__islocal", 1)
-				la.employee = cstr(d[0])
-				la.employee_name = frappe.db.get_value("Employee", cstr(d[0]), "employee_name")
-				la.leave_type = self.leave_type
-				la.from_date = self.from_date
-				la.to_date = self.to_date
-				la.carry_forward = cint(self.carry_forward)
-				la.new_leaves_allocated = flt(self.no_of_days)
-				la.docstatus = 1
-				la.save()
-				leave_allocated_for.append(d[0])
-			except Exception:
-				pass
-		if leave_allocated_for:
-			msgprint(_("Leaves Allocated Successfully for {0}").format(comma_and(leave_allocated_for)))
+	def get_filters(self):
+		filter_fields = [
+			"company",
+			"employment_type",
+			"branch",
+			"department",
+			"designation",
+			"employee_grade",
+		]
+		filters = [["status", "=", "Active"]]
+
+		for d in filter_fields:
+			if self.get(d):
+				if d == "employee_grade":
+					filters.append(["grade", "=", self.get(d)])
+				else:
+					filters.append([d, "=", self.get(d)])
+		return filters
