@@ -81,7 +81,7 @@ class LeaveControlPanel(Document):
 				assignment = frappe.new_doc("Leave Policy Assignment")
 				assignment.employee = employee
 				assignment.assignment_based_on = assignment_based_on
-				assignment.leave_policy = self.leave_policy
+				assignment.leave_policy = self.leave_policy.name
 				assignment.effective_from = from_date or frappe.db.get_value(
 					"Employee", employee, "date_of_joining"
 				)
