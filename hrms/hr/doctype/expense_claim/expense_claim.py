@@ -282,21 +282,25 @@ class ExpenseClaim(AccountsController):
 
 	@frappe.whitelist()
 	def calculate_taxes(self):
+		# Initialize net expense amount based on sanctioned amount
+		for d in self.expenses:
+			d.net_expense_amount = d.sanctioned_amount
+
 		self.total_taxes_and_charges = 0
 		for tax in self.taxes:
 			self.round_floats_in(tax)
 
 			if tax.rate:
-				tax.tax_amount = flt(
-					flt(self.total_sanctioned_amount) * flt(tax.rate / 100),
-					tax.precision("tax_amount"),
-				)
+				if self.tax_included:
+					tax.tax_amount = flt(flt(self.total_sanctioned_amount) - (flt(self.total_sanctioned_amount) / (1 + flt(tax.rate / 100.0))),  tax.precision("tax_amount"))
+					for d in self.expenses:
+						d.net_expense_amount = flt(flt(d.sanctioned_amount) / (1 + flt(tax.rate / 100.0)), tax.precision("tax_amount"))
 
-			tax.total = (
-				flt(self.total_sanctioned_amount)
-				if self.tax_included
-				else flt(tax.tax_amount) + flt(self.total_sanctioned_amount)
-			)
+				else:
+					tax.tax_amount = flt(flt(self.total_sanctioned_amount) * flt(tax.rate / 100), tax.precision("tax_amount"))
+
+			tax.total = flt(self.total_sanctioned_amount) if self.tax_included else flt(tax.tax_amount) + flt(self.total_sanctioned_amount)
+
 			self.total_taxes_and_charges += flt(tax.tax_amount)
 
 		self.round_floats_in(self, ["total_taxes_and_charges"])
