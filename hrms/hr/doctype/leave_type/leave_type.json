@@ -241,7 +241,45 @@
    "fieldtype": "Int",
    "label": "Non-Encashable Leaves",
    "non_negative": 1
-  }
+  },
+  {
+    "depends_on": "eval:[\"Congés payés sur jours ouvrables\", \"Congés payés sur jours ouvrés\"].includes(doc.earned_leave_frequency)",
+    "fieldname": "periods_section",
+    "fieldtype": "Section Break",
+    "label": "Periods"
+   },
+   {
+    "default": "1",
+    "fieldname": "period_start_day",
+    "fieldtype": "Int",
+    "label": "Period Start Day",
+    "non_negative": 1
+   },
+   {
+    "default": "1",
+    "fieldname": "period_start_month",
+    "fieldtype": "Int",
+    "label": "Period Start Month",
+    "non_negative": 1
+   },
+   {
+    "fieldname": "column_break_32",
+    "fieldtype": "Column Break"
+   },
+   {
+    "default": "31",
+    "fieldname": "period_end_day",
+    "fieldtype": "Int",
+    "label": "Period End Day",
+    "non_negative": 1
+   },
+   {
+    "default": "12",
+    "fieldname": "period_end_month",
+    "fieldtype": "Int",
+    "label": "Period End Month",
+    "non_negative": 1
+   } 
  ],
  "icon": "fa fa-flag",
  "idx": 1,
