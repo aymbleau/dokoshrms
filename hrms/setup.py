@@ -131,6 +131,22 @@ def get_custom_fields():
 				"options": "Cost Center",
 				"insert_after": "salary_cb",
 			},
+			{
+				"fieldname": "expense_claim_section",
+				"fieldtype": "Section Break",
+				"label": "Expense Claims",
+				"insert_after": "shift_request_approver",
+			},
+			{
+				"depends_on": "eval:!doc.__islocal",
+				"fieldname": "expense_claim_payable_account",
+				"fieldtype": "Link",
+				"ignore_user_permissions": 1,
+				"label": "Expense Claim Payable Account",
+				"no_copy": 1,
+				"options": "Account",
+				"insert_after": "expense_claim_section",
+			},
 		],
 		"Company": [
 			{
