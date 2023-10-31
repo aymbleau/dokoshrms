@@ -70,13 +70,15 @@ frappe.ui.form.on('Expense Claim Detail', {
 			callback: function(r) {
 				if (r.message) {
 					r.message.accounts.map(acc => {
-						if (!frm.doc.taxes || !frm.doc.taxes.filter(t => t.account_head == acc[0])) {
-							frm.add_child("taxes", {
-								account_head: acc[0],
-								rate: acc[1]
-							})
-							frm.refresh_fields("taxes")
+						if (frm.doc.taxes && frm.doc.taxes.length && frm.doc.taxes.filter(t => t.account_head == acc[0]).length) {
+							return
 						}
+
+						frm.add_child("taxes", {
+							account_head: acc[0],
+							rate: acc[1]
+						})
+						frm.refresh_fields("taxes")
 					})
 				}
 			}
