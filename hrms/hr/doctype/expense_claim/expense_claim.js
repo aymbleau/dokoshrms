@@ -170,7 +170,6 @@ erpnext.expense_claim = {
 frappe.ui.form.on("Expense Claim", {
 	setup: function(frm) {
 		frm.add_fetch("company", "cost_center", "cost_center");
-		frm.add_fetch("company", "default_expense_claim_payable_account", "payable_account");
 
 		frm.set_query("employee_advance", "advances", function() {
 			return {
@@ -336,6 +335,15 @@ frappe.ui.form.on("Expense Claim", {
 	},
 
 	employee: function(frm) {
+		frappe.call({
+			method: "get_payable_account",
+			doc: frm.doc
+		}).then(r => {
+			if (r.message) {
+				frm.set_value("payable_account", r.message)
+				frm.refresh_field("payable_account")
+			}
+		})
 		frm.events.get_advances(frm);
 	},
 

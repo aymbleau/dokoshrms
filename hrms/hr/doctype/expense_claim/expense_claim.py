@@ -85,9 +85,20 @@ class ExpenseClaim(AccountsController):
 
 	def set_payable_account(self):
 		if not self.payable_account and not self.is_paid:
+			self.get_payable_account()
+
+	@frappe.whitelist()
+	def get_payable_account(self):
+		self.payable_account = frappe.get_cached_value(
+					"Employee", self.employee, "expense_claim_payable_account"
+				)
+
+		if not self.payable_account:
 			self.payable_account = frappe.get_cached_value(
 				"Company", self.company, "default_expense_claim_payable_account"
 			)
+
+		return self.payable_account
 
 	def set_cost_center(self):
 		if not self.cost_center:
