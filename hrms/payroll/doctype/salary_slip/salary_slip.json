@@ -711,8 +711,17 @@
   {
    "depends_on": "eval:doc.salary_slip_based_on_timesheet",
    "fieldname": "timesheets_section",
-   "fieldtype": "Section Break",
-   "label": "Timesheet Details"
+   "label": "Timesheet Details",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "help_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "payment_days_calculation_help",
+   "fieldtype": "HTML",
+   "label": "Payment Days Calculation Help"
   }
  ],
  "icon": "uil uil-file-alt",
