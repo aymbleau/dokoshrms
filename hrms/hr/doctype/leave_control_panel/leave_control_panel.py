@@ -11,35 +11,15 @@ from erpnext import get_default_company
 
 
 class LeaveControlPanel(Document):
-	def get_employees(self):
-		conditions, values = [], []
-		for field in [
-			"company",
-			"employment_type",
-			"branch",
-			"designation",
-			"department",
-			"employee",
-			"employee_grade",
-		]:
-			if self.get(field):
-				if field == "employee":
-					conditions.append("name=%s")
-				elif field == "employee_grade":
-					conditions.append("grade=%s")
-				else:
-					conditions.append("{0}=%s".format(field))
-
-				values.append(self.get(field))
-
-		condition_str = " and " + " and ".join(conditions) if len(conditions) else ""
-
-		e = frappe.db.sql(
-			"select name from tabEmployee where status='Active' {condition}".format(
-				condition=condition_str
-			),
-			tuple(values),
-		)
+	def validate_fields(self, employees: list):
+		fields = []
+		if self.dates_based_on == "Leave Period":
+			fields.append("leave_period")
+		elif self.dates_based_on == "Joining Date":
+			fields.append("to_date")
+		else:
+			self.validate_from_to_dates("from_date", "to_date")
+			fields.extend(["from_date", "to_date"])
 
 		if self.allocate_based_on_leave_policy:
 			fields.append("leave_policy")

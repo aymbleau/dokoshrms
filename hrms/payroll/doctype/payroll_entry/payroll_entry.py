@@ -1036,8 +1036,6 @@ def get_filtered_employees(
 
 	return query.run(as_dict=as_dict)
 
-		return self._holidays_between_dates.get(key) or 0
-
 def set_fields_to_select(query, fields: list[str] = None):
 	default_fields = ["employee", "employee_name", "department", "designation"]
 
