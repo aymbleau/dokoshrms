@@ -314,7 +314,10 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 			self.round_floats_in(tax)
 
 			if tax.rate:
-				tax.tax_amount = flt(self.total_sanctioned_amount) * flt(flt(tax.rate) / 100)
+				tax.tax_amount = flt(
+					flt(self.total_sanctioned_amount) * flt(flt(tax.rate) / 100),
+					tax.precision("tax_amount"),
+				)
 
 			self.total_taxes_and_charges += flt(tax.tax_amount)
 
