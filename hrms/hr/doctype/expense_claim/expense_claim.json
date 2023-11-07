@@ -16,6 +16,7 @@
   "column_break_5",
   "expense_approver",
   "approval_status",
+  "tax_included",
   "expense_details",
   "expenses",
   "taxes_and_charges_sb",
@@ -379,7 +380,13 @@
    "fieldtype": "Section Break",
    "label": "Taxes & Charges",
    "options": "Simple"
-  }
+  },
+  {
+    "default": "0",
+    "fieldname": "tax_included",
+    "fieldtype": "Check",
+    "label": "Tax included in charge amount"
+  } 
  ],
  "icon": "uil uil-money-bill",
  "idx": 1,

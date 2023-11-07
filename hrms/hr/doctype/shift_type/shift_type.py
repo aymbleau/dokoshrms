@@ -21,6 +21,8 @@ from hrms.hr.doctype.shift_assignment.shift_assignment import get_employee_shift
 from hrms.utils import get_date_range
 from hrms.utils.holiday_list import get_holiday_dates_between
 
+EMPLOYEE_CHUNK_SIZE = 50
+
 
 class ShiftType(Document):
 	@frappe.whitelist()
@@ -36,9 +38,10 @@ class ShiftType(Document):
 
 		for key, group in itertools.groupby(logs, key=lambda x: (x["employee"], x["shift_start"])):
 			single_shift_logs = list(group)
-			attendance_date = single_shift_logs[0].shift_actual_start.date()
+			attendance_date = key[1].date()
+			employee = key[0]
 
-			if not self.should_mark_attendance(key[0], attendance_date):
+			if not self.should_mark_attendance(employee, attendance_date):
 				continue
 
 			(
@@ -74,31 +77,6 @@ class ShiftType(Document):
 				self.mark_absent_for_dates_with_no_attendance(employee)
 
 			frappe.db.commit()  # nosemgrep
-
-	def get_employee_checkins(self) -> list[dict]:
-		return frappe.get_all(
-			"Employee Checkin",
-			fields=[
-				"name",
-				"employee",
-				"log_type",
-				"time",
-				"shift",
-				"shift_start",
-				"shift_end",
-				"shift_actual_start",
-				"shift_actual_end",
-				"device_id",
-			],
-			filters={
-				"skip_auto_attendance": 0,
-				"attendance": ("is", "not set"),
-				"time": (">=", self.process_attendance_after),
-				"shift_actual_end": ("<", self.last_sync_of_checkin),
-				"shift": self.name,
-			},
-			order_by="employee,time",
-		)
 
 	def get_employee_checkins(self) -> list[dict]:
 		return frappe.get_all(
@@ -191,12 +169,12 @@ class ShiftType(Document):
 					}
 				).insert(ignore_permissions=True)
 
-	def get_dates_for_attendance(self, employee: str) -> set[str]:
+	def get_dates_for_attendance(self, employee: str) -> list[str]:
 		start_date, end_date = self.get_start_and_end_dates(employee)
 
 		# no shift assignment found, no need to process absent attendance records
 		if start_date is None:
-			return set()
+			return []
 
 		date_range = get_date_range(start_date, end_date)
 
@@ -208,7 +186,7 @@ class ShiftType(Document):
 			employee, start_date, end_date
 		)
 
-		return set(date_range) - set(holiday_dates) - set(marked_attendance_dates)
+		return sorted(set(date_range) - set(holiday_dates) - set(marked_attendance_dates))
 
 	def get_start_and_end_dates(self, employee):
 		"""Returns start and end dates for checking attendance and marking absent
@@ -259,7 +237,7 @@ class ShiftType(Document):
 			)
 		).run(pluck=True)
 
-	def get_assigned_employee(self, from_date=None, consider_default_shift=False):
+	def get_assigned_employees(self, from_date=None, consider_default_shift=False) -> list[str]:
 		filters = {"shift_type": self.name, "docstatus": "1", "status": "Active"}
 		if from_date:
 			filters["start_date"] = (">=", from_date)
@@ -268,6 +246,10 @@ class ShiftType(Document):
 
 		if consider_default_shift:
 			default_shift_employees = self.get_employees_with_default_shift(filters)
+			assigned_employees = set(assigned_employees + default_shift_employees)
+
+		# exclude inactive employees
+		inactive_employees = frappe.db.get_all("Employee", {"status": "Inactive"}, pluck="name")
 
 		return list(set(assigned_employees) - set(inactive_employees))
 
