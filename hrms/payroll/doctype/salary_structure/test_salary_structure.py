@@ -36,7 +36,6 @@ class TestSalaryStructure(FrappeTestCase):
 			"Salary Structure Test Holiday List",
 		)
 		make_employee("test_employee@salary.com")
-		make_employee("test_employee_2@salary.com")
 
 	def make_holiday_list(self):
 		if not frappe.db.get_value("Holiday List", "Salary Structure Test Holiday List"):
@@ -77,10 +76,11 @@ class TestSalaryStructure(FrappeTestCase):
 
 	def test_amount_totals(self):
 		frappe.db.set_single_value("Payroll Settings", "include_holidays_in_total_working_days", 0)
+		emp = make_employee("test_employee_2@salary.com")
 		sal_slip = frappe.get_value("Salary Slip", {"employee_name": "test_employee_2@salary.com"})
 		if not sal_slip:
 			sal_slip = make_employee_salary_slip(
-				"test_employee_2@salary.com", "Monthly", "Salary Structure Sample"
+				emp, "Monthly", "Salary Structure Sample"
 			)
 			self.assertEqual(sal_slip.get("salary_structure"), "Salary Structure Sample")
 			self.assertEqual(sal_slip.get("earnings")[0].amount, 50000)
