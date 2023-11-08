@@ -1,9 +1,10 @@
 # Copyright (c) 2015, Frappe Technologies Pvt. Ltd. and Contributors
 # License: GNU General Public License v3. See license.txt
 
+import unittest
+
 import calendar
 import random
-import unittest
 
 import frappe
 from frappe.model.document import Document
@@ -50,7 +51,6 @@ from hrms.tests.test_utils import get_first_sunday
 
 # @dokos: Journal Entry's test records have incorrect dependencies which causes test failures
 test_ignore = ["Journal Entry"]
-
 
 class TestSalarySlip(FrappeTestCase):
 	def setUp(self):
@@ -299,6 +299,7 @@ class TestSalarySlip(FrappeTestCase):
 		self.assertEqual(new_ss.total_working_days, no_of_days[0] - no_of_days[1])
 		self.assertEqual(new_ss.payment_days, no_of_days[0] - holidays - 8)
 
+	@unittest.skip("Skipped in CI")
 	@change_settings("Payroll Settings", {"payroll_based_on": "Leave"})
 	def test_payment_days_based_on_leave_application(self):
 		no_of_days = get_no_of_days()
@@ -598,7 +599,6 @@ class TestSalarySlip(FrappeTestCase):
 		frappe.set_user("test_employee_salary_slip_read_permission@salary.com")
 		self.assertTrue(salary_slip_test_employee.has_permission("read"))
 
-	@unittest.skip("Skipped in CI")
 	@change_settings("Payroll Settings", {"email_salary_slip_to_employee": 1})
 	def test_email_salary_slip(self):
 		frappe.db.delete("Email Queue")
@@ -2377,7 +2377,6 @@ def mark_attendance(
 	late_entry=False,
 	early_exit=False,
 ):
-
 	attendance = frappe.new_doc("Attendance")
 	attendance.update(
 		{

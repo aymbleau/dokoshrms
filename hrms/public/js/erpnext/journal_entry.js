@@ -6,6 +6,7 @@ frappe.ui.form.on("Journal Entry", {
 		frm.set_query("reference_name", "accounts", function(frm, cdt, cdn) {
 			let jvd = frappe.get_doc(cdt, cdn);
 
+			// filters for hrms doctypes
 			if (jvd.reference_type === "Expense Claim") {
 				return {
 					filters: {
@@ -24,7 +25,6 @@ frappe.ui.form.on("Journal Entry", {
 				};
 			}
 
-			// filters for hrms doctypes
 			if (jvd.reference_type === "Payroll Entry") {
 				return {
 					query: "hrms.payroll.doctype.payroll_entry.payroll_entry.get_payroll_entries_for_jv",

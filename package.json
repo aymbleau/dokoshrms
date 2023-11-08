@@ -1,10 +1,26 @@
 {
+ "name": "hrms",
+ "description": "Open Source HR & Payroll System powered by the Frappe Framework",
+ "repository": {
+  "type": "git",
+  "url": "git+https://github.com/frappe/hrms.git"
+ },
+ "homepage": "https://frappehr.com",
+ "author": "Frappe Technologies Pvt. Ltd.",
+ "license": "GPL-3.0",
+ "bugs": {
+  "url": "https://github.com/frappe/hrms/issues"
+ },
+ "aworkspaces": [
+  "frappe-ui",
+  "frontend"
+ ],
+ "scripts": {
+  "postinstall": "cd frontend && yarn install",
+  "dev": "cd frontend && yarn dev",
+  "build": "cd frontend && yarn build"
+ },
  "dependencies": {
-  "@fullcalendar/adaptive": "^5.11.0",
-  "@fullcalendar/core": "^5.11.0",
-  "@fullcalendar/interaction": "^5.11.0",
-  "@fullcalendar/resource-common": "^5.11.0",
-  "@fullcalendar/resource-timeline": "^5.11.0",
   "html2canvas": "^1.4.1"
  }
 }

@@ -600,6 +600,8 @@ def generate_taxes(company=None, rate=None) -> dict:
 				"cost_center": cost_center,
 				"rate": rate or 9,
 				"description": "CGST",
+				"tax_amount": 10,
+				"total": 210,
 			}
 		]
 	}

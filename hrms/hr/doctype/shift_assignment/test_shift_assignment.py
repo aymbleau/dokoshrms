@@ -245,5 +245,3 @@ class TestShiftAssignment(FrappeTestCase):
 		self.assertEqual(checkin.shift_type, checkout.shift_type)
 		self.assertEqual(checkin.actual_start.date(), today)
 		self.assertEqual(checkout.actual_end.date(), today)
-
-		frappe.db.set_value("Employee", employee, "default_shift", None)

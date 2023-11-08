@@ -19,7 +19,6 @@ def after_install():
 	add_non_standard_user_types()
 	set_single_defaults()
 	create_default_role_profiles()
-	frappe.db.commit()
 	run_post_install_patches()
 
 
@@ -698,6 +697,7 @@ def create_default_role_profiles():
 		if frappe.db.exists("Role Profile", role_profile_name):
 			continue
 
+
 		role_profile = frappe.new_doc("Role Profile")
 		role_profile.role_profile = role_profile_name
 		for role in roles:
@@ -714,6 +714,7 @@ DEFAULT_ROLE_PROFILES = {
 		"Expense Approver",
 	],
 }
+
 
 SALARY_SLIP_LOAN_FIELDS = {
 	"Salary Slip": [

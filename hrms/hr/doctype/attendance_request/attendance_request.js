@@ -1,8 +1,6 @@
 // Copyright (c) 2018, Frappe Technologies Pvt. Ltd. and contributors
 // For license information, please see license.txt
-cur_frm.add_fetch('employee', 'company', 'company');
-
-frappe.ui.form.on('Attendance Request', {
+frappe.ui.form.on("Attendance Request", {
 	refresh(frm) {
 		frm.trigger("show_attendance_warnings");
 	},
@@ -34,4 +32,5 @@ frappe.ui.form.on('Attendance Request', {
 			frm.set_df_property('half_day_date', 'reqd', false);
 		}
 	}
+
 });

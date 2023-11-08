@@ -1,12 +1,14 @@
 # Copyright (c) 2015, Frappe Technologies Pvt. Ltd. and Contributors
 # License: GNU General Public License v3. See license.txt
 
+from dateutil.relativedelta import relativedelta
+
 import frappe
 from frappe.tests.utils import FrappeTestCase, change_settings
 from frappe.utils import add_days, add_months, cstr
 
 import erpnext
-from erpnext.accounts.utils import nowdate
+from erpnext.accounts.utils import get_fiscal_year, getdate, nowdate
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
 from hrms.hr.doctype.employee_advance.employee_advance import (
@@ -30,7 +32,10 @@ from hrms.payroll.doctype.salary_slip.test_salary_slip import (
 	mark_attendance,
 	set_salary_component_account,
 )
-from hrms.payroll.doctype.salary_structure.test_salary_structure import make_salary_structure
+from hrms.payroll.doctype.salary_structure.test_salary_structure import (
+	create_salary_structure_assignment,
+	make_salary_structure,
+)
 from hrms.tests.test_utils import create_department
 from hrms.utils import get_date_range
 

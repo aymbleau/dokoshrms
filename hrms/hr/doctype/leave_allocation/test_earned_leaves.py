@@ -399,6 +399,28 @@ class TestLeaveAllocation(FrappeTestCase):
 		# and full leaves for the remaining 2 months i.e. Apr and May = 2 leaves
 		self.assertEqual(leaves_allocated, 2.548)
 
+	def test_backdated_pro_rated_allocation(self):
+		# leave period started in Jan
+		start_date = getdate("2023-01-01")
+
+		# employee joined mid-month in Mar
+		self.employee.date_of_joining = getdate("2023-03-15")
+		self.employee.save()
+
+		# creating backdated allocation in May
+		frappe.flags.current_date = getdate("2023-05-16")
+		leave_policy_assignments = make_policy_assignment(
+			self.employee,
+			allocate_on_day="First Day",
+			start_date=start_date,
+			rounding="",
+		)
+		leaves_allocated = get_allocated_leaves(leave_policy_assignments[0])
+
+		# pro-rated leaves should be considered only for the month of DOJ i.e. Mar = 0.548 leaves
+		# and full leaves for the remaining 2 months i.e. Apr and May = 2 leaves
+		self.assertEqual(leaves_allocated, 2.548)
+
 	def test_no_pro_rated_leaves_allocated_before_effective_date(self):
 		start_date = get_first_day(add_months(getdate(), -1))
 		doj = add_days(start_date, 5)
@@ -458,9 +480,7 @@ class TestLeaveAllocation(FrappeTestCase):
 		allocate_earned_leaves_for_months(6)
 
 		leave_date = add_days(first_sunday, 1)
-		make_leave_application(
-			self.employee.name, leave_date, leave_date, self.leave_type
-		)
+		make_leave_application(self.employee.name, leave_date, leave_date, self.leave_type)
 
 		# 2 leaves were allocated when the allocation was created
 		details = get_leave_details(self.employee.name, allocation.from_date)
@@ -525,7 +545,7 @@ def create_leave_period(name, start_date=None):
 			to_date=add_months(start_date, 12),
 			company="_Test Company",
 			is_active=1,
-			leave_types=frappe.get_all("Leave Type", fields=["name as leave_type"])
+			leave_types=frappe.get_all("Leave Type", fields=["name as leave_type"]),
 		)
 	).insert()
 

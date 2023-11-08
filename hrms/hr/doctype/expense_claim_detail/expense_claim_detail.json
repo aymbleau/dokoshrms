@@ -9,9 +9,9 @@
   "column_break_2",
   "expense_type",
   "default_account",
-  "section_break_4",
+  "description_sb",
   "description",
-  "section_break_6",
+  "amounts_sb",
   "amount",
   "column_break_8",
   "sanctioned_amount",
@@ -23,6 +23,7 @@
  ],
  "fields": [
   {
+   "default": "Today",
    "fieldname": "expense_date",
    "fieldtype": "Date",
    "in_list_view": 1,
@@ -58,10 +59,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "section_break_4",
-   "fieldtype": "Section Break"
-  },
-  {
+   "fetch_from": "expense_type.description",
    "fieldname": "description",
    "fieldtype": "Text Editor",
    "in_list_view": 1,
@@ -70,10 +68,6 @@
    "oldfieldtype": "Small Text",
    "print_width": "300px",
    "width": "300px"
-  },
-  {
-   "fieldname": "section_break_6",
-   "fieldtype": "Section Break"
   },
   {
    "fieldname": "amount",
@@ -124,11 +118,19 @@
    "options": "Project"
   },
   {
-   "fieldname": "net_expense_amount",
-   "fieldtype": "Currency",
-   "label": "Net Expense Amount",
-   "read_only": 1
-  }
+   "fieldname": "description_sb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "amounts_sb",
+   "fieldtype": "Section Break"
+  },
+  {
+    "fieldname": "net_expense_amount",
+    "fieldtype": "Currency",
+    "label": "Net Expense Amount",
+    "read_only": 1
+  } 
  ],
  "idx": 1,
  "istable": 1,
