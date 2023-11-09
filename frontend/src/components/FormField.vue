@@ -194,26 +194,23 @@ const selectionList = computed(() => {
 	return []
 })
 
-function setLinkFieldList() {
-	// get link field document list
-	if (props.fieldtype == "Link" && props.options) {
-		linkFieldList.value = createResource({
-			url: "hrms.api.get_link_field_options",
-			params: {
-				doctype: props.options,
-				filters: props.linkFilters,
-			},
-			transform: (data) => {
-				return data.map((doc) => ({
-					label: doc.label ? `${doc.label}: ${doc.value}` : doc.value,
-					value: doc.value,
-				}))
-			},
+const linkFieldList = createResource({
+	url: "frappe.desk.search.search_link",
+	params: {
+		doctype: props.options,
+		txt: searchText.value,
+		filters: props.linkFilters,
+	},
+	transform: (data) => {
+		return data.map((doc) => {
+			const title = doc?.description?.split(",")?.[0]
+			return {
+				label: title ? `${title} : ${doc.value}`: doc.value,
+				value: doc.value,
+			}
 		})
-
-		linkFieldList.value.reload()
-	}
-}
+	},
+})
 
 function setDefaultValue() {
 	// set default values
