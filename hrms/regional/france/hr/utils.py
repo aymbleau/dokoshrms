@@ -441,13 +441,15 @@ def get_regional_number_of_leave_days(
 			"include_holiday",
 			"is_earned_leave",
 			"earned_leave_frequency",
+			"calculate_in_business_days"
 		],
 		as_dict=True,
 	)
 
 	if (
-		leave_type.is_earned_leave
-		and leave_type.earned_leave_frequency == "Congés payés sur jours ouvrables"
+		(leave_type.is_earned_leave
+		and leave_type.earned_leave_frequency == "Congés payés sur jours ouvrables")
+		or leave_type.calculate_in_business_days
 	):
 		holidays = [
 			d.holiday_date

@@ -6,6 +6,8 @@ from frappe import _, make_property_setter
 from frappe.permissions import setup_custom_perms
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
+from hrms.regional.france.hr.leave_types import setup_default_leaves
+
 def setup(company=None, patch=True):
 	make_property_setters()
 	make_custom_fields()
@@ -61,6 +63,8 @@ def make_custom_fields(update=True):
 	# Keep for translations: _("Calculate attendances") _(""Allocate Leaves from Contracts"")
 	# _("Attendances for each employee will be calculated and don't need to be explicitely registered")
 	# _("Leave allocations will automatically attributed based on the rule defined in the employment contract")
+	# _("If checked the associated leave request will be calculated in business days")
+	# _("Calculate in Business Days")
 	custom_fields = {
 		"HR Settings": [
 			dict(
@@ -78,69 +82,18 @@ def make_custom_fields(update=True):
 				insert_after="calculate_attendances"
 			)
 		],
+		"Leave Type": [
+			dict(
+				fieldname="calculate_in_business_days",
+				label="Calculate in Business Days",
+				description="If checked the associated leave request will be calculated in business days",
+				fieldtype="Check",
+				insert_after="is_compensatory"
+			),
+		]
 	}
 
 	create_custom_fields(custom_fields, ignore_validate=frappe.flags.in_patch, update=update)
-
-def setup_default_leaves():
-	leave_types = [
-		{
-			"doctype": "Leave Type",
-			"leave_type_name": _("RTT"),
-			"name": _("RTT"),
-			"allow_encashment": 0,
-			"is_carry_forward": 0,
-			"include_holiday": 0,
-			"is_compensatory": 0,
-			"max_leaves_allowed": 8,
-			"period_start_day": 1,
-			"period_start_month": 1,
-			"period_end_day": 31,
-			"period_end_month": 12
-		},
-		{
-			"doctype": "Leave Type",
-			"leave_type_name": _("Congés Payés"),
-			"name": _("Congés Payés"),
-			"allow_encashment": 0,
-			"is_carry_forward": 1,
-			"include_holiday": 0,
-			"is_compensatory": 0,
-			"max_leaves_allowed": 30,
-			"allow_negative": 1,
-			"is_earned_leave": 1,
-			"earned_leave_frequency": "Congés payés sur jours ouvrables",
-			"period_start_day": 1,
-			"period_start_month": 6,
-			"period_end_day": 31,
-			"period_end_month": 5
-		},
-		{
-			"doctype": "Leave Type",
-			"leave_type_name": _("Sick Leave"),
-			"name": _("Sick Leave"),
-			"allow_encashment": 0,
-			"is_carry_forward": 0,
-			"include_holiday": 0,
-			"is_compensatory": 0,
-			"max_leaves_allowed": 0,
-			"allow_negative": 1,
-			"period_start_day": 1,
-			"period_start_month": 1,
-			"period_end_day": 31,
-			"period_end_month": 12
-		},
-	]
-
-	for leave_type in leave_types:
-		if frappe.db.exists("Leave Type", leave_type.get("leave_type_name")):
-			doc = frappe.get_doc("Leave Type", leave_type.get("leave_type_name"))
-			doc.update(leave_type)
-			doc.flags.ignore_permissions = True
-			doc.save()
-		else:
-			doc = frappe.get_doc(leave_type)
-			doc.insert(ignore_permissions=True, ignore_if_duplicate=True)
 
 
 def setup_document_permissions():

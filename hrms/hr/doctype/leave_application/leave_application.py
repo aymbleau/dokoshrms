@@ -850,6 +850,7 @@ def get_leave_details(employee, date):
 		}
 
 	# For leaves allocated from contracts, a leave allocation may not be present the first month
+	# @dokos
 	if not leave_allocation and cint(
 		frappe.db.get_single_value("HR Settings", "allocate_leaves_from_contracts")
 	):
@@ -867,6 +868,7 @@ def get_leave_details(employee, date):
 					"leaves_pending_approval": 0.0,
 					"remaining_leaves": 0.0,
 				}
+	# @dokos
 
 	# is used in set query
 	lwp = frappe.get_list("Leave Type", filters={"is_lwp": 1}, pluck="name")
