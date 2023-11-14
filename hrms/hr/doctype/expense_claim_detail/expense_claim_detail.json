@@ -60,6 +60,7 @@
   },
   {
    "fetch_from": "expense_type.description",
+   "fetch_if_empty": 1,
    "fieldname": "description",
    "fieldtype": "Text Editor",
    "in_list_view": 1,
@@ -126,16 +127,16 @@
    "fieldtype": "Section Break"
   },
   {
-    "fieldname": "net_expense_amount",
-    "fieldtype": "Currency",
-    "label": "Net Expense Amount",
-    "read_only": 1
-  } 
+   "fieldname": "net_expense_amount",
+   "fieldtype": "Currency",
+   "label": "Net Expense Amount",
+   "read_only": 1
+  }
  ],
  "idx": 1,
  "istable": 1,
  "links": [],
- "modified": "2023-09-11 17:38:03.445494",
+ "modified": "2023-11-14 17:38:40.320237",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Expense Claim Detail",
