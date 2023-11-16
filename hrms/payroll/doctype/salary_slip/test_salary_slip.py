@@ -1,10 +1,9 @@
 # Copyright (c) 2015, Frappe Technologies Pvt. Ltd. and Contributors
 # License: GNU General Public License v3. See license.txt
 
-import unittest
-
 import calendar
 import random
+import unittest
 
 import frappe
 from frappe.model.document import Document
@@ -51,6 +50,7 @@ from hrms.tests.test_utils import get_first_sunday
 
 # @dokos: Journal Entry's test records have incorrect dependencies which causes test failures
 test_ignore = ["Journal Entry"]
+
 
 class TestSalarySlip(FrappeTestCase):
 	def setUp(self):
@@ -1796,6 +1796,7 @@ def make_deduction_salary_component(setup=False, test_tax=False, company_list=No
 				"type": "Deduction",
 				"depends_on_payment_days": 0,
 				"variable_based_on_taxable_salary": 1,
+				"is_income_tax_component": 1,
 				"round_to_the_nearest_integer": 1,
 			}
 		)
