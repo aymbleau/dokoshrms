@@ -25,6 +25,7 @@
   "amended_from",
   "column_break_fckz",
   "naming_series",
+  "status",
   "receipt_tab",
   "receipt_preview"
  ],
@@ -160,6 +161,14 @@
    "fieldname": "receipt_preview",
    "fieldtype": "HTML",
    "label": "Receipt Preview"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "status",
+   "options": "Draft\nUnclaimed\nClaimed\nCancelled"
   }
  ],
  "index_web_pages_for_search": 1,
@@ -174,7 +183,7 @@
    "table_fieldname": "expenses"
   }
  ],
- "modified": "2023-11-23 16:07:07.622453",
+ "modified": "2023-11-23 16:18:15.060079",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Expense",
@@ -197,5 +206,22 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [
+  {
+   "color": "Light Blue",
+   "title": "Draft"
+  },
+  {
+   "color": "Orange",
+   "title": "Unclaimed"
+  },
+  {
+   "color": "Green",
+   "title": "Claimed"
+  },
+  {
+   "color": "Red",
+   "title": "Cancelled"
+  }
+ ]
 }

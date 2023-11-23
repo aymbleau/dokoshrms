@@ -7,6 +7,23 @@ from frappe.model.document import Document
 from frappe.model.mapper import get_mapped_doc
 
 class Expense(Document):
+	def validate(self):
+		self.set_status(False)
+
+	def set_status(self, commit=True):
+		if self.docstatus.is_draft():
+			status = "Draft"
+		elif self.docstatus.is_submitted():
+			status = "Unclaimed"
+			if frappe.db.get_value("Expense Claim Detail", dict(expense=self.name, docstatus=1)):
+				status = "Claimed"
+		elif self.docstatus.is_cancelled():
+			status = "Cancelled"
+
+		if commit and self.status != status:
+			self.db_set("status", status)
+		self.status = status
+
 	def on_update(self):
 		if self.receipt:
 			receipt = frappe.db.get_value("File", self.receipt, ["attached_to_doctype", "attached_to_name"], as_dict=True)
@@ -18,8 +35,10 @@ class Expense(Document):
 @frappe.whitelist()
 def make_expense_claim(source_name, target_doc=None):
 	def post_process(source, target):
+		expense = source.as_dict(no_default_fields=True)
+		expense.expense = source.name
 		target.append("expenses", 
-			source.as_dict(no_default_fields=True)
+			expense
 		)
 
 	doc = get_mapped_doc(
