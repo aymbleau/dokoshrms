@@ -203,6 +203,9 @@ doc_events = {
 		"on_update": "hrms.controllers.employee_boarding_controller.update_task",
 		"after_delete": "hrms.controllers.employee_boarding_controller.update_task",
 	},
+	"File": {
+		"on_trash": "hrms.hr.doctype.expense.expense.on_file_deletion",
+	}
 }
 
 # Scheduled Tasks
