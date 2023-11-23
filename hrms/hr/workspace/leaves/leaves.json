@@ -6,11 +6,11 @@
  "docstatus": 0,
  "doctype": "Workspace",
  "for_user": "",
- "hidden": 0,
  "hide_custom": 0,
  "icon": "non-profit",
  "idx": 0,
  "is_hidden": 0,
+ "is_standard": 1,
  "label": "Leaves",
  "links": [
   {
@@ -193,6 +193,7 @@
    "type": "Link"
   },
   {
+   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Leave Encashment",
@@ -203,7 +204,7 @@
    "type": "Link"
   }
  ],
- "modified": "2023-09-29 16:55:20.281587",
+ "modified": "2023-11-23 15:59:38.895237",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Leaves",
