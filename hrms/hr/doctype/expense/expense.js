@@ -3,6 +3,22 @@
 
 frappe.ui.form.on("Expense", {
 	refresh(frm) {
+		frm.trigger("show_file_uploader")
+
+		if (frm.doc.docstatus == 1) {
+			frm.add_custom_button(__("Create an expense claim"), () => {
+				frappe.model.open_mapped_doc({
+					method: "hrms.hr.doctype.expense.expense.make_expense_claim",
+					frm: frm,
+					freeze_message: __("Creating Expense Claim ...")
+				})
+			})
+		}
+
+		frm.trigger("check_file_preview")
+	},
+
+	show_file_uploader(frm) {
 		new frappe.ui.FileUploader({
 			folder: frappe.boot.attachments_folder,
 			doctype: frm.doctype,
@@ -16,30 +32,21 @@ frappe.ui.form.on("Expense", {
 			},
 			on_success: (file_doc, response) => {
 				frm.set_value("receipt", file_doc.name)
+				frm.trigger("show_file_preview", file_doc)
 			},
 		});
+	},
 
-
-		if (frm.doc.docstatus == 1) {
-			frm.add_custom_button(__("Create an expense claim"), () => {
-				frappe.model.open_mapped_doc({
-					method: "hrms.hr.doctype.expense.expense.make_expense_claim",
-					frm: frm,
-					freeze_message: __("Creating Expense Claim ...")
-				})
-			})
-		}
-
+	show_file_preview(frm, file_doc) {
 		if (frm.doc.receipt) {
-			frappe.model.with_doc("File", frm.doc.receipt).then(() => {
-				frm.trigger("preview_file")
+			frappe.model.with_doc("File", file_doc.name).then(() => {
+				frm.trigger("preview_file", file_doc)
 			});
 		}
 	},
 
-	preview_file(frm) {
+	preview_file(frm, file_doc) {
 		let $preview = "";
-		const file_doc = frappe.model.get_doc("File", frm.doc.receipt);
 		let file_extension = file_doc.file_type.toLowerCase();
 
 		if (frappe.utils.is_image_file(file_doc.file_url)) {
