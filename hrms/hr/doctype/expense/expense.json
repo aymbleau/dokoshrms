@@ -24,7 +24,9 @@
   "section_break_yfbs",
   "amended_from",
   "column_break_fckz",
-  "naming_series"
+  "naming_series",
+  "receipt_tab",
+  "receipt_preview"
  ],
  "fields": [
   {
@@ -147,6 +149,17 @@
    "fieldname": "receipt_html",
    "fieldtype": "HTML",
    "label": "Receipt"
+  },
+  {
+   "depends_on": "eval:doc.receipt",
+   "fieldname": "receipt_tab",
+   "fieldtype": "Tab Break",
+   "label": "Receipt"
+  },
+  {
+   "fieldname": "receipt_preview",
+   "fieldtype": "HTML",
+   "label": "Receipt Preview"
   }
  ],
  "index_web_pages_for_search": 1,
@@ -161,7 +174,7 @@
    "table_fieldname": "expenses"
   }
  ],
- "modified": "2023-11-23 15:15:11.196141",
+ "modified": "2023-11-23 16:07:07.622453",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Expense",
