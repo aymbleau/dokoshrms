@@ -101,6 +101,7 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 
 	def setUp(self):
 		self.employee = make_employee("testfranceleavesemp@example.com", company="_Test Company")
+		frappe.db.set_value("Employee", self.employee, "holiday_list", f"_Test France Holiday List 2023")
 
 		frappe.db.delete("Leave Ledger Entry")
 		frappe.db.delete("Leave Allocation")
@@ -390,6 +391,83 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 				process_expired_allocation()
 
 			self.assertEqual(leave_allocation.unused_leaves, unused_leaves[current_year])
+
+
+	def test_calculate_non_earned_leaves_in_business_days(self):
+		leave_type = frappe.get_doc({
+			"doctype": "Leave Type",
+			"leave_type_name": "Mariage - Non cadres",
+			"name": "Mariage - enfant",
+			"max_leaves_allowed": 4,
+			"calculate_in_business_days": 1
+		}).insert(ignore_if_duplicate=True)
+
+		contract = frappe.get_doc({
+			"doctype": "Employment Contract",
+			"employee": self.employee,
+			"company": "_Test Company",
+			"date_of_joining": frappe.db.get_value("Employee", self.employee, "date_of_joining"),
+			"contract_type": "Temps plein",
+			"designation": "Associate",
+			"monday": 7,
+			"tuesday": 7,
+			"wednesday": 7,
+			"thursday": 7,
+			"friday": 7
+		})
+		contract.append("leave_types", {
+			"leave_type": leave_type.name
+		})
+		contract.insert(ignore_if_duplicate=True)
+		contract.run_method("update_leaves")
+
+
+		leave_application = frappe.new_doc("Leave Application")
+		leave_application.employee = self.employee
+		leave_application.leave_type = leave_type.name
+		leave_application.from_date = "2023-11-29"
+		leave_application.to_date = "2023-12-05"
+		leave_application.insert()
+		self.assertEqual(leave_application.total_leave_days, 4)
+
+
+	def test_calculate_non_earned_leaves_in_working_days(self):
+		leave_type = frappe.get_doc({
+			"doctype": "Leave Type",
+			"leave_type_name": "Mariage - Cadres",
+			"name": "Mariage - enfant",
+			"max_leaves_allowed": 4,
+			"calculate_in_business_days": 0
+		}).insert(ignore_if_duplicate=True)
+
+		contract = frappe.get_doc({
+			"doctype": "Employment Contract",
+			"employee": self.employee,
+			"company": "_Test Company",
+			"date_of_joining": frappe.db.get_value("Employee", self.employee, "date_of_joining"),
+			"contract_type": "Temps plein",
+			"designation": "Associate",
+			"monday": 7,
+			"tuesday": 7,
+			"wednesday": 7,
+			"thursday": 7,
+			"friday": 7
+		})
+		contract.append("leave_types", {
+			"leave_type": leave_type.name
+		})
+		contract.insert(ignore_if_duplicate=True)
+		contract.run_method("update_leaves")
+
+
+		leave_application = frappe.new_doc("Leave Application")
+		leave_application.employee = self.employee
+		leave_application.leave_type = leave_type.name
+		leave_application.from_date = "2023-11-29"
+		leave_application.to_date = "2023-12-05"
+		leave_application.insert()
+		self.assertEqual(leave_application.total_leave_days, 3)
+
 
 def get_leave_allocations_for_employee(date, employee, leave_type):
 	return frappe.get_all(
