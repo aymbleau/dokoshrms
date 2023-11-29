@@ -60,5 +60,18 @@ frappe.ui.form.on('Employment Contract', {
 				frm.from_daily_time = false
 			})
 		}
+	},
+	contract_type(frm) {
+		if (frm.doc.contract_type && !frm.doc.leave_types.length) {
+			frappe.model.with_doc("Employment Contract Type", frm.doc.contract_type, () => {
+				const doc = frappe.get_doc("Employment Contract Type", frm.doc.contract_type);
+				doc.leave_types.forEach(lt => {
+					frm.add_child("leave_types", {
+						leave_type: lt.leave_type
+					})
+					frm.refresh_fields("leave_types");
+				})
+			});
+		}
 	}
 });

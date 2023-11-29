@@ -7,7 +7,8 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "employment_contract_type"
+  "employment_contract_type",
+  "leave_types"
  ],
  "fields": [
   {
@@ -17,14 +18,21 @@
    "label": "Employment Contract Type",
    "reqd": 1,
    "unique": 1
+  },
+  {
+   "fieldname": "leave_types",
+   "fieldtype": "Table MultiSelect",
+   "label": "Leave Types",
+   "options": "Employment Contract Leaves"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2021-10-19 21:25:50.060351",
+ "modified": "2023-11-14 18:58:26.651036",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Employment Contract Type",
+ "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {
@@ -42,5 +50,6 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
+ "states": [],
  "track_changes": 1
 }

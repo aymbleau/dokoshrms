@@ -12,7 +12,7 @@ from frappe.utils import (
 	cint,
 	date_diff,
 	flt,
-	formatdate,
+	format_date,
 	get_first_day,
 	get_last_day,
 	getdate,
@@ -231,7 +231,7 @@ class EarnedLeaveCalculator:
 
 		if allocation_difference > 0:
 			text = _("allocated {0} leave(s) via scheduler on {1}").format(
-				frappe.bold(self.earned_leaves), frappe.bold(formatdate(self.parent.today))
+				frappe.bold(self.earned_leaves), frappe.bold(format_date(self.parent.today))
 			)
 
 			allocation.add_comment(comment_type="Info", text=text)
@@ -296,7 +296,7 @@ class EarnedLeaveCalculator:
 		create_additional_leave_ledger_entry(allocation, allocation_difference, self.parent.today)
 
 		text = _("allocated {0} leave(s) via scheduler on {1}").format(
-			frappe.bold(self.earned_leaves), frappe.bold(formatdate(self.parent.today))
+			frappe.bold(self.earned_leaves), frappe.bold(format_date(self.parent.today))
 		)
 
 		allocation.add_comment(comment_type="Info", text=text)
@@ -441,13 +441,15 @@ def get_regional_number_of_leave_days(
 			"include_holiday",
 			"is_earned_leave",
 			"earned_leave_frequency",
+			"calculate_in_business_days"
 		],
 		as_dict=True,
 	)
 
 	if (
-		leave_type.is_earned_leave
-		and leave_type.earned_leave_frequency == "Congés payés sur jours ouvrables"
+		(leave_type.is_earned_leave
+		and leave_type.earned_leave_frequency == "Congés payés sur jours ouvrables")
+		or leave_type.calculate_in_business_days
 	):
 		holidays = [
 			d.holiday_date
