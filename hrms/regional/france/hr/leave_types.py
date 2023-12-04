@@ -85,8 +85,8 @@ def setup_default_leaves():
 	]
 
 	for leave_type in leave_types:
-		if frappe.db.exists("Leave Type", leave_type.get("leave_type_name")):
-			doc = frappe.get_doc("Leave Type", leave_type.get("leave_type_name"))
+		if frappe.db.exists("Leave Type", leave_type.get("name")):
+			doc = frappe.get_doc("Leave Type", leave_type.get("name"))
 			doc.update(leave_type)
 			doc.flags.ignore_permissions = True
 			doc.save()
