@@ -19,7 +19,9 @@
   "accounting_dimensions_section",
   "cost_center",
   "dimension_col_break",
-  "project"
+  "project",
+  "section_break_lirt",
+  "expense"
  ],
  "fields": [
   {
@@ -131,12 +133,23 @@
    "fieldtype": "Currency",
    "label": "Net Expense Amount",
    "read_only": 1
+  },
+  {
+   "fieldname": "section_break_lirt",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "expense",
+   "fieldtype": "Link",
+   "label": "Expense",
+   "options": "Expense",
+   "read_only": 1
   }
  ],
  "idx": 1,
  "istable": 1,
  "links": [],
- "modified": "2023-11-14 17:38:40.320237",
+ "modified": "2023-11-23 10:29:18.719412",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Expense Claim Detail",

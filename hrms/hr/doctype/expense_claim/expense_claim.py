@@ -90,6 +90,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		share_doc_with_approver(self, self.expense_approver)
 		self.publish_update()
 		self.notify_approval_status()
+		self.update_linked_expenses()
 
 	def after_delete(self):
 		self.publish_update()
@@ -137,7 +138,13 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		update_reimbursed_amount(self)
 
 		self.update_claimed_amount_in_employee_advance()
+		self.update_linked_expenses()
 		self.publish_update()
+
+	def update_linked_expenses(self):
+		for expense in self.expenses:
+			if expense.expense:
+				frappe.get_doc("Expense", expense.expense).run_method("set_status")
 
 	def update_claimed_amount_in_employee_advance(self):
 		for d in self.get("advances"):

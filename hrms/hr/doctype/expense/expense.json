@@ -1,0 +1,227 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2023-11-21 18:46:20.122119",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "expense_section",
+  "receipt_html",
+  "receipt",
+  "expense_details_section",
+  "expense_date",
+  "amount",
+  "column_break_ymtf",
+  "employee",
+  "expense_type",
+  "description_section",
+  "description",
+  "accounting_dimensions_section",
+  "cost_center",
+  "column_break_azad",
+  "project",
+  "section_break_yfbs",
+  "amended_from",
+  "column_break_fckz",
+  "naming_series",
+  "status",
+  "receipt_tab",
+  "receipt_preview"
+ ],
+ "fields": [
+  {
+   "depends_on": "eval:doc.receipt",
+   "fieldname": "expense_details_section",
+   "fieldtype": "Section Break",
+   "hide_border": 1,
+   "label": "Expense Details"
+  },
+  {
+   "default": "Today",
+   "fieldname": "expense_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Expense Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_ymtf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "in_list_view": 1,
+   "label": "Description",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.receipt",
+   "fieldname": "accounting_dimensions_section",
+   "fieldtype": "Section Break",
+   "label": "Accounting Dimensions"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "column_break_azad",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Expense",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "section_break_yfbs",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "expense_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Expense Type",
+   "options": "Expense Claim Type",
+   "reqd": 1
+  },
+  {
+   "default": "HR-EXPENSE-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Naming Series",
+   "options": "HR-EXPENSE-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_fckz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expense_section",
+   "fieldtype": "Section Break",
+   "label": "Expense"
+  },
+  {
+   "fieldname": "receipt",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Receipt",
+   "options": "File"
+  },
+  {
+   "depends_on": "eval:doc.receipt",
+   "fieldname": "description_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "eval:!doc.receipt",
+   "fieldname": "receipt_html",
+   "fieldtype": "HTML",
+   "label": "Receipt"
+  },
+  {
+   "depends_on": "eval:doc.receipt",
+   "fieldname": "receipt_tab",
+   "fieldtype": "Tab Break",
+   "label": "Receipt"
+  },
+  {
+   "fieldname": "receipt_preview",
+   "fieldtype": "HTML",
+   "label": "Receipt Preview"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "status",
+   "options": "Draft\nUnclaimed\nClaimed\nCancelled"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [
+  {
+   "group": "Notes de frais",
+   "is_child_table": 1,
+   "link_doctype": "Expense Claim Detail",
+   "link_fieldname": "expense",
+   "parent_doctype": "Expense Claim",
+   "table_fieldname": "expenses"
+  }
+ ],
+ "modified": "2023-11-23 16:34:09.729048",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Expense",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [
+  {
+   "color": "Light Blue",
+   "title": "Draft"
+  },
+  {
+   "color": "Orange",
+   "title": "Unclaimed"
+  },
+  {
+   "color": "Green",
+   "title": "Claimed"
+  },
+  {
+   "color": "Red",
+   "title": "Cancelled"
+  }
+ ]
+}
