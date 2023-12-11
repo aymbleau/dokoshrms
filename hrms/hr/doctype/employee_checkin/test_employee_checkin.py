@@ -33,6 +33,7 @@ class TestEmployeeCheckin(FrappeTestCase):
 		frappe.db.delete("Shift Type")
 		frappe.db.delete("Shift Assignment")
 		frappe.db.delete("Employee Checkin")
+		frappe.db.set_single_value("HR Settings", "allow_multiple_shift_assignments", 1)
 
 		from_date = get_year_start(getdate())
 		to_date = get_year_ending(getdate())
