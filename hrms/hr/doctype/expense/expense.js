@@ -15,7 +15,7 @@ frappe.ui.form.on("Expense", {
 			})
 		}
 
-		frm.trigger("check_file_preview")
+		frm.trigger("show_file_preview")
 	},
 
 	show_file_uploader(frm) {
@@ -32,15 +32,16 @@ frappe.ui.form.on("Expense", {
 			},
 			on_success: (file_doc, response) => {
 				frm.set_value("receipt", file_doc.name)
-				frm.trigger("show_file_preview", file_doc)
+				frm.trigger("show_file_preview")
 			},
 		});
 	},
 
-	show_file_preview(frm, file_doc) {
+	show_file_preview(frm) {
 		if (frm.doc.receipt) {
-			frappe.model.with_doc("File", file_doc.name).then(() => {
-				frm.trigger("preview_file", file_doc)
+			frappe.model.with_doc("File", frm.doc.receipt).then(() => {
+				const file_doc = frappe.get_doc("File", frm.doc.receipt)
+				frm.events.preview_file(frm, file_doc)
 			});
 		}
 	},
