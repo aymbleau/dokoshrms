@@ -15,6 +15,7 @@ test_dependencies = ["Shift Type"]
 
 class TestShiftRequest(FrappeTestCase):
 	def setUp(self):
+		frappe.db.set_single_value("HR Settings", "allow_multiple_shift_assignments", 1)
 		for doctype in ["Shift Request", "Shift Assignment", "Shift Type"]:
 			frappe.db.delete(doctype)
 
