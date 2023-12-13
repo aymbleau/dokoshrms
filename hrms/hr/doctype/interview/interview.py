@@ -211,10 +211,7 @@ def send_daily_feedback_reminder():
 		as_dict=True,
 	)
 
-	if (
-		not cint(reminder_settings.send_interview_feedback_reminder)
-		or not reminder_settings.feedback_reminder_notification_template
-	):
+	if not cint(reminder_settings.send_interview_feedback_reminder):
 		return
 
 	interview_feedback_template = frappe.get_doc(
