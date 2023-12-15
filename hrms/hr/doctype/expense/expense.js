@@ -16,6 +16,10 @@ frappe.ui.form.on("Expense", {
 		}
 
 		frm.trigger("show_file_preview")
+
+		if (!frm.doc.employee && frappe.boot.user.employee) {
+			frm.set_value("employee", frappe.boot.user.employee)
+		}
 	},
 
 	show_file_uploader(frm) {
