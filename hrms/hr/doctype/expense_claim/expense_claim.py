@@ -81,6 +81,8 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 		if update:
 			self.db_set("status", status)
+			self.publish_update()
+			self.notify_update()
 		else:
 			self.status = status
 
@@ -88,22 +90,23 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		share_doc_with_approver(self, self.expense_approver)
 		self.publish_update()
 		self.notify_approval_status()
+		self.update_linked_expenses()
 
 	def after_delete(self):
 		self.publish_update()
 
+	def before_submit(self):
+		if not self.payable_account and not self.is_paid:
+			frappe.throw(_("Payable Account is mandatory to submit an Expense Claim"))
+
 	def publish_update(self):
 		employee_user = frappe.db.get_value("Employee", self.employee, "user_id", cache=True)
-		if frappe.session.user in [employee_user, self.expense_approver]:
-			frappe.publish_realtime(
-				event="hrms:update_expense_claims",
-				message={
-					"approver": self.expense_approver,
-					"employee": self.employee,
-				},
-				user=frappe.session.user,
-				after_commit=True,
-			)
+		frappe.publish_realtime(
+			event="hrms:update_expense_claims",
+			message={"employee": self.employee},
+			user=employee_user,
+			after_commit=True,
+		)
 
 	def set_payable_account(self):
 		if not self.payable_account and not self.is_paid:
@@ -135,7 +138,13 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		update_reimbursed_amount(self)
 
 		self.update_claimed_amount_in_employee_advance()
+		self.update_linked_expenses()
 		self.publish_update()
+
+	def update_linked_expenses(self):
+		for expense in self.expenses:
+			if expense.expense:
+				frappe.get_doc("Expense", expense.expense).run_method("set_status")
 
 	def update_claimed_amount_in_employee_advance(self):
 		for d in self.get("advances"):
@@ -315,15 +324,26 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 			if tax.rate:
 				if self.tax_included:
-					tax.tax_amount = flt(flt(self.total_sanctioned_amount) - (flt(self.total_sanctioned_amount) / (1 + flt(tax.rate / 100.0))),  tax.precision("tax_amount"))
+					tax.tax_amount = flt(
+						flt(self.total_sanctioned_amount)
+						- (flt(self.total_sanctioned_amount) / (1 + flt(tax.rate / 100.0))),
+						tax.precision("tax_amount"),
+					)
 					for d in self.expenses:
-						d.net_expense_amount = flt(flt(d.sanctioned_amount) / (1 + flt(tax.rate / 100.0)), tax.precision("tax_amount"))
+						d.net_expense_amount = flt(
+							flt(d.sanctioned_amount) / (1 + flt(tax.rate / 100.0)), tax.precision("tax_amount")
+						)
 
 				else:
-					tax.tax_amount = flt(flt(self.total_sanctioned_amount) * flt(tax.rate / 100), tax.precision("tax_amount"))
+					tax.tax_amount = flt(
+						flt(self.total_sanctioned_amount) * flt(tax.rate / 100), tax.precision("tax_amount")
+					)
 
-			tax.total = flt(self.total_sanctioned_amount) if self.tax_included else flt(tax.tax_amount) + flt(self.total_sanctioned_amount)
-
+			tax.total = (
+				flt(self.total_sanctioned_amount)
+				if self.tax_included
+				else flt(tax.tax_amount) + flt(self.total_sanctioned_amount)
+			)
 
 			self.total_taxes_and_charges += flt(tax.tax_amount)
 

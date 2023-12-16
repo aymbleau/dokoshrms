@@ -74,7 +74,6 @@ calendars = ["Leave Application"]
 website_generators = ["Job Opening"]
 
 website_route_rules = [
-	{"from_route": "/jobs", "to_route": "Job Opening"},
 	{"from_route": "/hrms/<path:app_path>", "to_route": "hrms"},
 ]
 # Jinja
@@ -203,6 +202,9 @@ doc_events = {
 		"on_update": "hrms.controllers.employee_boarding_controller.update_task",
 		"after_delete": "hrms.controllers.employee_boarding_controller.update_task",
 	},
+	"File": {
+		"on_trash": "hrms.hr.doctype.expense.expense.on_file_deletion",
+	},
 }
 
 # Scheduled Tasks
@@ -223,6 +225,7 @@ scheduler_events = {
 		"hrms.controllers.employee_reminders.send_work_anniversary_reminders",
 		"hrms.hr.doctype.daily_work_summary_group.daily_work_summary_group.send_summary",
 		"hrms.hr.doctype.interview.interview.send_daily_feedback_reminder",
+		"hrms.hr.doctype.job_opening.job_opening.close_expired_job_openings",
 	],
 	"daily_long": [
 		"hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry.process_expired_allocation",

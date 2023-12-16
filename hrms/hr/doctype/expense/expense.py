@@ -1,0 +1,103 @@
+# Copyright (c) 2023, Frappe Technologies Pvt. Ltd. and contributors
+# For license information, please see license.txt
+
+import frappe
+from frappe.model.document import Document
+
+from frappe.model.mapper import get_mapped_doc
+
+class Expense(Document):
+	def validate(self):
+		self.set_status(False)
+
+	def set_status(self, commit=True):
+		if self.docstatus.is_draft():
+			status = "Draft"
+		elif self.docstatus.is_submitted():
+			status = "Unclaimed"
+			if frappe.db.get_value("Expense Claim Detail", dict(expense=self.name, docstatus=1)):
+				status = "Claimed"
+		elif self.docstatus.is_cancelled():
+			status = "Cancelled"
+
+		if commit and self.status != status:
+			self.db_set("status", status)
+		self.status = status
+
+	def on_update(self):
+		if self.receipt:
+			receipt = frappe.db.get_value("File", self.receipt, ["attached_to_doctype", "attached_to_name"], as_dict=True)
+			if not (receipt.attached_to_doctype and receipt.attached_to_name):
+				frappe.db.set_value("File", self.receipt, "attached_to_doctype", self.doctype)
+				frappe.db.set_value("File", self.receipt, "attached_to_name", self.name)
+
+
+@frappe.whitelist()
+def make_expense_claim(source_name, target_doc=None):
+	def post_process(source, target):
+		expense = source.as_dict(no_default_fields=True)
+		expense.expense = source.name
+		target.append("expenses", 
+			expense
+		)
+
+	doc = get_mapped_doc(
+		"Expense",
+		source_name,
+		{
+			"Expense": {
+				"doctype": "Expense Claim",
+				"validation": {
+					"docstatus": ["=", 1],
+				},
+			},
+		},
+		target_doc,
+		post_process,
+	)
+
+	return doc
+
+@frappe.whitelist()
+def get_expenses(selected_expenses):
+	expenses = []
+	for exp in frappe.parse_json(selected_expenses):
+		exp_doc = frappe.get_doc("Expense", exp)
+		exp_dict = exp_doc.as_dict(no_default_fields=True)
+		exp_dict["expense"] = exp_doc.name
+		expenses.append(
+			exp_dict
+		)
+
+	return expenses
+
+
+@frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
+def get_expenses_for_expense_claims(doctype, txt, searchfield, start, page_len, filters):
+	expense = frappe.qb.DocType("Expense")
+	expense_claim_detail = frappe.qb.DocType("Expense Claim Detail")
+
+	query = (
+		frappe.qb.from_(expense)
+		.left_join(expense_claim_detail)
+		.on(expense.name == expense_claim_detail.expense)
+		.select(expense.name, expense.expense_date, expense.expense_type, expense.cost_center, expense.project)
+		.where(expense.docstatus == 1)
+		.where(expense_claim_detail.expense.isnull())
+	)
+	
+	expenses = query.run(as_dict=True)
+
+	return expenses
+
+
+def on_file_deletion(doc, method=None):
+	if doc.attached_to_doctype == "Expense" and doc.attached_to_name:
+		if doc.name == frappe.db.get_value("Expense", doc.attached_to_name, "receipt"):
+			doc = frappe.get_doc("Expense", doc.attached_to_name)
+			doc.receipt = None
+			doc.amount = None
+			doc.expense_type = None
+			doc.flags.ignore_mandatory = True
+			doc.save()

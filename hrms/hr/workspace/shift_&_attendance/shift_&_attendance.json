@@ -11,11 +11,11 @@
  "docstatus": 0,
  "doctype": "Workspace",
  "for_user": "",
- "hidden": 0,
  "hide_custom": 1,
  "icon": "milestone",
  "idx": 0,
  "is_hidden": 0,
+ "is_standard": 1,
  "label": "Shift & Attendance",
  "links": [
   {
@@ -145,6 +145,7 @@
    "type": "Link"
   },
   {
+   "columns": 0,
    "hidden": 0,
    "is_query_report": 1,
    "label": "Shift Attendance",
@@ -155,6 +156,7 @@
    "type": "Link"
   },
   {
+   "columns": 0,
    "hidden": 0,
    "is_query_report": 1,
    "label": "Employee Hours Utilization Based On Timesheet",
@@ -240,7 +242,7 @@
    "type": "Link"
   }
  ],
- "modified": "2023-08-21 16:36:55.789416",
+ "modified": "2023-11-23 15:59:43.610610",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Shift & Attendance",
