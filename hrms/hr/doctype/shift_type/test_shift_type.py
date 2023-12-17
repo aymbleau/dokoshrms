@@ -274,14 +274,15 @@ class TestShiftType(FrappeTestCase):
 		# add current date as holiday
 		date = getdate()
 		holiday_list = frappe.get_doc("Holiday List", self.holiday_list)
-		holiday_list.append(
-			"holidays",
-			{
-				"holiday_date": date,
-				"description": "test",
-			},
-		)
-		holiday_list.save()
+		if not date in [d.holiday_date for d in holiday_list.holidays]:
+			holiday_list.append(
+				"holidays",
+				{
+					"holiday_date": date,
+					"description": "test",
+				},
+			)
+			holiday_list.save()
 
 		shift_type = setup_shift_type(
 			shift_type="Test Holiday Shift", mark_auto_attendance_on_holidays=True
@@ -313,14 +314,15 @@ class TestShiftType(FrappeTestCase):
 		# add current date as holiday
 		date = getdate()
 		holiday_list = frappe.get_doc("Holiday List", self.holiday_list)
-		holiday_list.append(
-			"holidays",
-			{
-				"holiday_date": date,
-				"description": "test",
-			},
-		)
-		holiday_list.save()
+		if not date in [d.holiday_date for d in holiday_list.holidays]:
+			holiday_list.append(
+				"holidays",
+				{
+					"holiday_date": date,
+					"description": "test",
+				},
+			)
+			holiday_list.save()
 
 		shift_type = setup_shift_type(
 			shift_type="Test Holiday Shift", mark_auto_attendance_on_holidays=False
