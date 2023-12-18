@@ -2,12 +2,8 @@
 
 <div class="form-message yellow">
 	<div>
-		{{
-			__(
-				"Attendance is pending for these employees between the selected payroll dates. Mark attendance to proceed. Refer {0} for details.",
-				["<a href='/app/query-report/Monthly%20Attendance%20Sheet'>Monthly Attendance Sheet</a>"]
-			)
-		}}
+		{{	__("Attendance is pending for these employees between the selected payroll dates. Mark attendance to proceed. Refer") }}
+		{{ `<a href='/app/query-report/Monthly%20Attendance%20Sheet'>${__("Monthly Attendance Sheet")}</a> ${__("for details.")}` }}
 	</div>
 </div>
 
