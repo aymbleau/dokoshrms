@@ -28,6 +28,11 @@ def before_uninstall():
 	delete_company_fixtures()
 
 
+def after_migrate():
+	create_custom_fields(get_custom_fields())
+	create_salary_slip_loan_fields()
+
+
 def get_custom_fields():
 	"""HR specific custom fields that need to be added to the masters in ERPNext"""
 	return {
@@ -696,7 +701,6 @@ def create_default_role_profiles():
 	for role_profile_name, roles in DEFAULT_ROLE_PROFILES.items():
 		if frappe.db.exists("Role Profile", role_profile_name):
 			continue
-
 
 		role_profile = frappe.new_doc("Role Profile")
 		role_profile.role_profile = role_profile_name
