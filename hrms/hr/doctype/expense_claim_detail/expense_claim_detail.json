@@ -9,6 +9,7 @@
   "column_break_2",
   "expense_type",
   "default_account",
+  "tax_template",
   "description_sb",
   "description",
   "amounts_sb",
@@ -144,12 +145,19 @@
    "label": "Expense",
    "options": "Expense",
    "read_only": 1
+  },
+  {
+   "fieldname": "tax_template",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Tax Template",
+   "options": "Purchase Taxes and Charges Template"
   }
  ],
  "idx": 1,
  "istable": 1,
  "links": [],
- "modified": "2023-11-23 10:29:18.719412",
+ "modified": "2023-12-30 21:45:57.971907",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Expense Claim Detail",
