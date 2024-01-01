@@ -17,7 +17,8 @@ PERIODS = [
 	("2020-06-01", "2021-05-31"),
 	("2021-06-01", "2022-05-31"),
 	("2022-06-01", "2023-05-31"),
-	("2023-06-01", "2024-05-31")
+	("2023-06-01", "2024-05-31"),
+	("2024-06-01", "2025-05-31")
 ]
 
 
@@ -75,7 +76,7 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 				doc.insert(ignore_permissions=True, ignore_if_duplicate=True)
 
 		last_holiday_list = None
-		for year in [2018, 2019, 2020, 2021, 2022, 2023]:
+		for year in [2018, 2019, 2020, 2021, 2022, 2023, 2024]:
 			bank_holidays = [{"holiday_date": value, "description": key} for key, value in get_french_bank_holidays(year).items()]
 			holiday_list = make_holiday_list(
 				f"_Test France Holiday List {year}", f"{year}-01-01", f"{year}-12-31", bank_holidays
@@ -101,7 +102,7 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 
 	def setUp(self):
 		self.employee = make_employee("testfranceleavesemp@example.com", company="_Test Company")
-		frappe.db.set_value("Employee", self.employee, "holiday_list", f"_Test France Holiday List 2023")
+		frappe.db.set_value("Employee", self.employee, "holiday_list", f"_Test France Holiday List 2024")
 
 		frappe.db.delete("Leave Ledger Entry")
 		frappe.db.delete("Leave Allocation")
@@ -425,8 +426,8 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 		leave_application = frappe.new_doc("Leave Application")
 		leave_application.employee = self.employee
 		leave_application.leave_type = leave_type.name
-		leave_application.from_date = "2023-11-29"
-		leave_application.to_date = "2023-12-05"
+		leave_application.from_date = "2024-11-27" # TODO: Make future proof tests
+		leave_application.to_date = "2024-12-03"
 		leave_application.insert()
 		self.assertEqual(leave_application.total_leave_days, 4)
 
@@ -463,8 +464,8 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 		leave_application = frappe.new_doc("Leave Application")
 		leave_application.employee = self.employee
 		leave_application.leave_type = leave_type.name
-		leave_application.from_date = "2023-11-29"
-		leave_application.to_date = "2023-12-05"
+		leave_application.from_date = "2024-11-27" # TODO: Make future proof tests
+		leave_application.to_date = "2024-12-03"
 		leave_application.insert()
 		self.assertEqual(leave_application.total_leave_days, 3)
 

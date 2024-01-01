@@ -27,7 +27,7 @@ class Expense(Document):
 	def on_update(self):
 		if self.receipt:
 			receipt = frappe.db.get_value("File", self.receipt, ["attached_to_doctype", "attached_to_name"], as_dict=True)
-			if not (receipt.attached_to_doctype and receipt.attached_to_name):
+			if not (receipt.attached_to_doctype and receipt.attached_to_name) or receipt.attached_to_name != self.name:
 				frappe.db.set_value("File", self.receipt, "attached_to_doctype", self.doctype)
 				frappe.db.set_value("File", self.receipt, "attached_to_name", self.name)
 

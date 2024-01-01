@@ -91,7 +91,10 @@ jinja = {
 
 # before_install = "hrms.install.before_install"
 after_install = "hrms.install.after_install"
-after_migrate = "hrms.setup.update_select_perm_after_install"
+after_migrate = [
+	"hrms.setup.after_migrate",
+	"hrms.setup.update_select_perm_after_install",
+]
 
 # Uninstallation
 # ------------
@@ -191,9 +194,13 @@ doc_events = {
 	"Loan": {"validate": "hrms.hr.utils.validate_loan_repay_from_salary"},
 	"Employee": {
 		"validate": "hrms.overrides.employee_master.validate_onboarding_process",
-		"on_update": "hrms.overrides.employee_master.update_approver_role",
+		"on_update": [
+			"hrms.overrides.employee_master.update_approver_role",
+			"hrms.overrides.employee_master.publish_update",
+		],
 		"after_insert": "hrms.overrides.employee_master.update_job_applicant_and_offer",
 		"on_trash": "hrms.overrides.employee_master.update_employee_transfer",
+		"after_delete": "hrms.overrides.employee_master.publish_update",
 	},
 	"Project": {
 		"validate": "hrms.controllers.employee_boarding_controller.update_employee_boarding_status"
