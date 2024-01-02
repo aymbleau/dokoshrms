@@ -16,10 +16,11 @@
   "column_break_5",
   "expense_approver",
   "approval_status",
-  "tax_included",
   "expense_details",
   "expenses",
   "taxes_and_charges_sb",
+  "set_taxes_manually",
+  "tax_included",
   "taxes",
   "advance_payments_sb",
   "advances",
@@ -382,16 +383,24 @@
   },
   {
    "default": "0",
+   "depends_on": "eval:doc.set_taxes_manually",
    "fieldname": "tax_included",
    "fieldtype": "Check",
    "label": "Tax included in charge amount"
+  },
+  {
+   "default": "0",
+   "description": "If not checked, taxes will be determined based on the Expense Claim Type configuration",
+   "fieldname": "set_taxes_manually",
+   "fieldtype": "Check",
+   "label": "Set taxes manually"
   }
  ],
  "icon": "uil uil-money-bill",
  "idx": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2023-12-01 10:08:47.862274",
+ "modified": "2023-12-30 21:40:42.683651",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Expense Claim",

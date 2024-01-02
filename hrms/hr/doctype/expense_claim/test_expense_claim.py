@@ -647,6 +647,7 @@ def make_expense_claim(
 		],
 	}
 	if taxes:
+		expense_claim.update({"set_taxes_manually": True})
 		expense_claim.update(taxes)
 
 	expense_claim = frappe.get_doc(expense_claim)
