@@ -23,8 +23,10 @@ class Interview(Document):
 	def on_submit(self):
 		if self.status not in ["Cleared", "Rejected"]:
 			frappe.throw(
-				_("Only Interviews with Cleared or Rejected status can be submitted."), title=_("Not Allowed")
+				_("Only Interviews with Cleared or Rejected status can be submitted."),
+				title=_("Not Allowed"),
 			)
+		self.show_job_applicant_update_dialog()
 
 	def validate_duplicate_interview(self):
 		duplicate_interview = frappe.db.exists(
@@ -56,6 +58,29 @@ class Interview(Document):
 				)
 		else:
 			self.designation = applicant_designation
+
+	def show_job_applicant_update_dialog(self):
+		job_applicant_status = self.get_job_applicant_status()
+		if not job_applicant_status:
+			return
+
+		job_application_name = frappe.db.get_value("Job Applicant", self.job_applicant, "applicant_name")
+
+		frappe.msgprint(
+			_("Do you want to update the Job Applicant {0} as {1} based on this interview result?").format(
+				frappe.bold(job_application_name), frappe.bold(job_applicant_status)
+			),
+			title=_("Update Job Applicant"),
+			primary_action={
+				"label": _("Mark as {0}").format(job_applicant_status),
+				"server_action": "hrms.hr.doctype.interview.interview.update_job_applicant_status",
+				"args": {"job_applicant": self.job_applicant, "status": job_applicant_status},
+			},
+		)
+
+	def get_job_applicant_status(self) -> str | None:
+		status_map = {"Cleared": "Accepted", "Rejected": "Rejected"}
+		return status_map.get(self.status, None)
 
 	def show_job_applicant_update_dialog(self):
 		job_applicant_status = self.get_job_applicant_status()
@@ -211,6 +236,13 @@ def update_job_applicant_status(args):
 			alert=True,
 			indicator="red",
 		)
+
+
+@frappe.whitelist()
+def get_interviewers(interview_round):
+	return frappe.get_all(
+		"Interviewer", filters={"parent": interview_round}, fields=["user as interviewer"]
+	)
 
 
 def send_interview_reminder():
