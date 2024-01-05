@@ -315,7 +315,26 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 			d.net_expense_amount = d.sanctioned_amount
 
 		self.total_taxes_and_charges = 0
+		if self.set_taxes_manually:
+			self.calculate_manual_taxes()
+		else:
+			self.auto_set_taxes()
+
+		self.round_floats_in(self, ["total_taxes_and_charges"])
+
+		if self.set_taxes_manually and self.tax_included:
+			self.grand_total = flt(self.total_sanctioned_amount) - flt(self.total_advance_amount)
+		elif self.taxes:
+			self.grand_total = max(flt(self.total_sanctioned_amount), sum(tax.total for tax in self.taxes)) - flt(self.total_advance_amount)
+		else:
+			self.grand_total = flt(self.total_sanctioned_amount) + flt(self.total_taxes_and_charges) - flt(self.total_advance_amount)
+
+		self.round_floats_in(self, ["grand_total"])
+
+	def calculate_manual_taxes(self):
+		total_rate = 0.0
 		for tax in self.taxes:
+			total_rate += tax.rate
 			self.round_floats_in(tax)
 
 			if tax.rate:
@@ -335,26 +354,48 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 						flt(self.total_sanctioned_amount) * flt(tax.rate / 100), tax.precision("tax_amount")
 					)
 
+			self.total_taxes_and_charges += flt(tax.tax_amount)
+
 			tax.total = (
 				flt(self.total_sanctioned_amount)
 				if self.tax_included
-				else flt(tax.tax_amount) + flt(self.total_sanctioned_amount)
+				else self.total_taxes_and_charges + self.total_sanctioned_amount
 			)
 
-			self.total_taxes_and_charges += flt(tax.tax_amount)
+	def auto_set_taxes(self):
+		self.taxes = []
+		for expense in self.expenses:
+			if expense.tax_template:
+				tax_template = frappe.get_cached_doc("Purchase Taxes and Charges Template", expense.tax_template)
+				for row in tax_template.taxes:
+					if row.account_head not in [tax.account_head for tax in self.taxes]:
+						self.append("taxes", frappe.copy_doc(row))
 
-		self.round_floats_in(self, ["total_taxes_and_charges"])
+					if row.included_in_print_rate:
+						tax_amount = flt(
+							expense.sanctioned_amount
+							- expense.sanctioned_amount / (1 + row.rate / 100.0),
+							row.precision("tax_amount"),
+						)
+						expense.net_expense_amount = flt(
+							expense.sanctioned_amount / (1 + row.rate / 100.0), row.precision("tax_amount")
+						)
 
-		self.grand_total = (
-			(flt(self.total_sanctioned_amount) - flt(self.total_advance_amount))
-			if self.tax_included
-			else (
-				flt(self.total_sanctioned_amount)
-				+ flt(self.total_taxes_and_charges)
-				- flt(self.total_advance_amount)
-			)
-		)
-		self.round_floats_in(self, ["grand_total"])
+						total = expense.sanctioned_amount
+
+					else:
+						tax_amount = flt(
+							expense.sanctioned_amount * row.rate / 100, row.precision("tax_amount")
+						)
+
+						total = tax_amount + expense.sanctioned_amount
+
+					for tax in self.taxes:
+						if tax.account_head == row.account_head:
+							tax.tax_amount += tax_amount
+							tax.total += total
+
+						self.total_taxes_and_charges += tax.tax_amount
 
 	def validate_advances(self):
 		self.total_advance_amount = 0
@@ -406,6 +447,9 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 				expense.default_account = get_expense_claim_account(expense.expense_type, self.company)[
 					"account"
 				]
+
+			if not expense.tax_template or not validate:
+				expense.tax_template = get_tax_template(expense.expense_type, self.company)
 
 
 def update_reimbursed_amount(doc):
@@ -525,6 +569,12 @@ def get_expense_claim_account(expense_claim_type, company):
 		)
 
 	return {"account": account}
+
+
+def get_tax_template(expense_claim_type, company):
+	return frappe.db.get_value(
+		"Expense Claim Account", {"parent": expense_claim_type, "company": company}, "tax_template"
+	)
 
 
 # @dokos
