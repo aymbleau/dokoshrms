@@ -37,7 +37,6 @@ def before_tests():
 	frappe.db.commit()  # nosemgrep
 
 
-
 def set_defaults():
 	from hrms.payroll.doctype.salary_slip.test_salary_slip import make_holiday_list
 
@@ -45,7 +44,6 @@ def set_defaults():
 	frappe.db.set_value(
 		"Company", "_Test Company", "default_holiday_list", "Salary Slip Test Holiday List"
 	)
-
 
 
 def get_first_sunday(holiday_list="Salary Slip Test Holiday List", for_date=None):
@@ -69,6 +67,21 @@ def get_first_day_for_prev_month():
 	prev_month = add_months(getdate(), -1)
 	prev_month_first = prev_month.replace(day=1)
 	return prev_month_first
+
+
+def add_date_to_holiday_list(date: str, holiday_list: str) -> None:
+	if frappe.db.exists("Holiday", {"parent": holiday_list, "holiday_date": date}):
+		return
+
+	holiday_list = frappe.get_doc("Holiday List", holiday_list)
+	holiday_list.append(
+		"holidays",
+		{
+			"holiday_date": date,
+			"description": "test",
+		},
+	)
+	holiday_list.save()
 
 
 def create_company(name: str = "_Test Company"):
