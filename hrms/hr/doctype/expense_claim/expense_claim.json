@@ -37,6 +37,7 @@
   "posting_date",
   "is_paid",
   "mode_of_payment",
+  "unreconciled_amount",
   "payable_account",
   "column_break_24",
   "clearance_date",
@@ -394,13 +395,21 @@
    "fieldname": "set_taxes_manually",
    "fieldtype": "Check",
    "label": "Set taxes manually"
+},
+{
+ "fieldname": "unreconciled_amount",
+ "fieldtype": "Currency",
+ "label": "Unreconciled Amount",
+ "no_copy": 1,
+ "print_hide": 1,
+ "read_only": 1
   }
  ],
  "icon": "uil uil-money-bill",
  "idx": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2023-12-30 21:40:42.683651",
+ "modified": "2022-05-04 05:35:12.040199",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Expense Claim",
