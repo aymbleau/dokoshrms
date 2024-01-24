@@ -25,11 +25,12 @@ class Expense(Document):
 		self.status = status
 
 	def on_update(self):
-		if self.receipt:
-			receipt = frappe.db.get_value("File", self.receipt, ["attached_to_doctype", "attached_to_name"], as_dict=True)
-			if not (receipt.attached_to_doctype and receipt.attached_to_name) or receipt.attached_to_name != self.name:
-				frappe.db.set_value("File", self.receipt, "attached_to_doctype", self.doctype)
-				frappe.db.set_value("File", self.receipt, "attached_to_name", self.name)
+		pass
+		# if self.receipt:
+		# 	receipt = frappe.db.get_value("File", self.receipt, ["attached_to_doctype", "attached_to_name"], as_dict=True)
+		# 	if not (receipt.attached_to_doctype and receipt.attached_to_name) or receipt.attached_to_name != self.name:
+		# 		frappe.db.set_value("File", self.receipt, "attached_to_doctype", self.doctype)
+		# 		frappe.db.set_value("File", self.receipt, "attached_to_name", self.name)
 
 
 @frappe.whitelist()
@@ -100,3 +101,14 @@ def on_file_deletion(doc, method=None):
 			doc.expense_type = None
 			doc.flags.ignore_mandatory = True
 			doc.save()
+
+
+@frappe.whitelist()
+def get_vat_rate(expense_type, company):
+	ect = frappe.get_doc("Expense Claim Type", expense_type)
+	for acc in ect.accounts:
+		if acc.company == company:
+			ptt = frappe.get_doc("Purchase Taxes and Charges Template", acc.tax_template)
+			if taxes := ptt.get("taxes"):
+				return {"tax_rate": taxes[0].rate}
+	return {}

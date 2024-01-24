@@ -6,15 +6,20 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "home_tab",
   "expense_section",
   "receipt_html",
   "receipt",
-  "expense_details_section",
+  "expense_intro_section",
   "expense_date",
-  "amount",
-  "column_break_ymtf",
   "employee",
+  "company",
+  "column_break_ymtf",
+  "receipt_preview1",
+  "taxes_section",
+  "taxes",
   "expense_type",
+  "amount",
   "description_section",
   "description",
   "accounting_dimensions_section",
@@ -27,16 +32,10 @@
   "naming_series",
   "status",
   "receipt_tab",
-  "receipt_preview"
+  "receipt_preview2",
+  "links_tab"
  ],
  "fields": [
-  {
-   "depends_on": "eval:doc.receipt",
-   "fieldname": "expense_details_section",
-   "fieldtype": "Section Break",
-   "hide_border": 1,
-   "label": "Expense Details"
-  },
   {
    "default": "Today",
    "fieldname": "expense_date",
@@ -49,7 +48,7 @@
    "fieldname": "amount",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "Amount",
+   "label": "Grand Total",
    "reqd": 1
   },
   {
@@ -61,7 +60,7 @@
    "fieldtype": "Text Editor",
    "in_list_view": 1,
    "label": "Description",
-   "reqd": 1
+   "max_height": "120px"
   },
   {
    "depends_on": "eval:doc.receipt",
@@ -135,10 +134,9 @@
   },
   {
    "fieldname": "receipt",
-   "fieldtype": "Link",
+   "fieldtype": "Attach Image",
    "hidden": 1,
-   "label": "Receipt",
-   "options": "File"
+   "label": "Receipt"
   },
   {
    "depends_on": "eval:doc.receipt",
@@ -149,7 +147,7 @@
    "depends_on": "eval:!doc.receipt",
    "fieldname": "receipt_html",
    "fieldtype": "HTML",
-   "label": "Receipt"
+   "label": "Upload file"
   },
   {
    "depends_on": "eval:doc.receipt",
@@ -158,17 +156,58 @@
    "label": "Receipt"
   },
   {
-   "fieldname": "receipt_preview",
-   "fieldtype": "HTML",
-   "label": "Receipt Preview"
-  },
-  {
    "default": "Draft",
    "fieldname": "status",
    "fieldtype": "Select",
    "hidden": 1,
-   "label": "status",
+   "label": "Status",
    "options": "Draft\nUnclaimed\nClaimed\nCancelled"
+  },
+  {
+   "fieldname": "home_tab",
+   "fieldtype": "Tab Break",
+   "label": "Details"
+  },
+  {
+   "depends_on": "eval:doc.receipt",
+   "fieldname": "expense_intro_section",
+   "fieldtype": "Section Break",
+   "hide_border": 1,
+   "label": "Expense"
+  },
+  {
+   "depends_on": "eval:doc.receipt",
+   "fieldname": "taxes_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "taxes",
+   "fieldtype": "Table",
+   "label": "Expense Details",
+   "options": "Expense Tax Row"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "links_tab",
+   "fieldtype": "Tab Break",
+   "label": "Links",
+   "show_dashboard": 1
+  },
+  {
+   "depends_on": "eval:!frappe.is_mobile()",
+   "fieldname": "receipt_preview1",
+   "fieldtype": "HTML"
+  },
+  {
+   "depends_on": "eval:!frappe.is_mobile()",
+   "fieldname": "receipt_preview2",
+   "fieldtype": "HTML"
   }
  ],
  "index_web_pages_for_search": 1,
@@ -183,7 +222,7 @@
    "table_fieldname": "expenses"
   }
  ],
- "modified": "2023-12-18 16:34:09.729048",
+ "modified": "2024-01-12 14:23:37.220969",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Expense",
@@ -199,6 +238,20 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "if_owner": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Employee",
    "select": 1,
    "share": 1,
    "write": 1
@@ -223,5 +276,6 @@
    "color": "Red",
    "title": "Cancelled"
   }
- ]
+ ],
+ "title_field": "expense_type"
 }
