@@ -3,8 +3,8 @@
 
 import frappe
 from frappe.model.document import Document
-
 from frappe.model.mapper import get_mapped_doc
+
 
 class Expense(Document):
 	def validate(self):
@@ -37,9 +37,7 @@ def make_expense_claim(source_name, target_doc=None):
 	def post_process(source, target):
 		expense = source.as_dict(no_default_fields=True)
 		expense.expense = source.name
-		target.append("expenses", 
-			expense
-		)
+		target.append("expenses", expense)
 
 	doc = get_mapped_doc(
 		"Expense",
@@ -58,6 +56,7 @@ def make_expense_claim(source_name, target_doc=None):
 
 	return doc
 
+
 @frappe.whitelist()
 def get_expenses(selected_expenses):
 	expenses = []
@@ -65,9 +64,7 @@ def get_expenses(selected_expenses):
 		exp_doc = frappe.get_doc("Expense", exp)
 		exp_dict = exp_doc.as_dict(no_default_fields=True)
 		exp_dict["expense"] = exp_doc.name
-		expenses.append(
-			exp_dict
-		)
+		expenses.append(exp_dict)
 
 	return expenses
 
@@ -82,11 +79,13 @@ def get_expenses_for_expense_claims(doctype, txt, searchfield, start, page_len, 
 		frappe.qb.from_(expense)
 		.left_join(expense_claim_detail)
 		.on(expense.name == expense_claim_detail.expense)
-		.select(expense.name, expense.expense_date, expense.expense_type, expense.cost_center, expense.project)
+		.select(
+			expense.name, expense.expense_date, expense.expense_type, expense.cost_center, expense.project
+		)
 		.where(expense.docstatus == 1)
 		.where(expense_claim_detail.expense.isnull())
 	)
-	
+
 	expenses = query.run(as_dict=True)
 
 	return expenses
