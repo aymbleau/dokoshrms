@@ -363,22 +363,30 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 			)
 
 	def auto_set_taxes(self):
-		self.taxes = []
+		self.set("taxes", [])
 		for expense in self.expenses:
 			if expense.tax_template:
 				tax_template = frappe.get_cached_doc("Purchase Taxes and Charges Template", expense.tax_template)
 				for row in tax_template.taxes:
 					if row.account_head not in [tax.account_head for tax in self.taxes]:
-						self.append("taxes", frappe.copy_doc(row))
+						self.append("taxes", {
+							"account_head": row.account_head,
+							"rate": row.rate or 0.0,
+							"tax_amount": row.tax_amount or 0.0,
+							"cost_center": row.cost_center,
+							"description": row.description,
+							"total": 0.0
+						})
 
-					if row.included_in_print_rate:
+					if row.included_in_print_rate and row.rate:
 						tax_amount = flt(
 							expense.sanctioned_amount
-							- expense.sanctioned_amount / (1 + row.rate / 100.0),
+							- (expense.sanctioned_amount or 0.0) / (1 + row.rate / 100.0),
 							row.precision("tax_amount"),
 						)
+
 						expense.net_expense_amount = flt(
-							expense.sanctioned_amount / (1 + row.rate / 100.0), row.precision("tax_amount")
+							(expense.sanctioned_amount or 0.0) / (1 + row.rate / 100.0), row.precision("tax_amount")
 						)
 
 						total = expense.sanctioned_amount

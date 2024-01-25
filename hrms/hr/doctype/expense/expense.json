@@ -14,14 +14,16 @@
   "expense_date",
   "employee",
   "company",
-  "column_break_ymtf",
-  "receipt_preview1",
-  "taxes_section",
-  "taxes",
-  "expense_type",
-  "amount",
-  "description_section",
+  "expense_details",
   "description",
+  "column_break_ymtf",
+  "receipt_preview_desktop",
+  "totals_section",
+  "net_amount",
+  "column_break_shlu",
+  "tax_amount",
+  "column_break_wtrp",
+  "grand_total",
   "accounting_dimensions_section",
   "cost_center",
   "column_break_azad",
@@ -32,7 +34,7 @@
   "naming_series",
   "status",
   "receipt_tab",
-  "receipt_preview2",
+  "receipt_preview_mobile",
   "links_tab"
  ],
  "fields": [
@@ -42,13 +44,6 @@
    "fieldtype": "Date",
    "in_list_view": 1,
    "label": "Expense Date",
-   "reqd": 1
-  },
-  {
-   "fieldname": "amount",
-   "fieldtype": "Currency",
-   "in_list_view": 1,
-   "label": "Grand Total",
    "reqd": 1
   },
   {
@@ -99,15 +94,6 @@
    "fieldtype": "Section Break"
   },
   {
-   "fieldname": "expense_type",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "in_standard_filter": 1,
-   "label": "Expense Type",
-   "options": "Expense Claim Type",
-   "reqd": 1
-  },
-  {
    "default": "HR-EXPENSE-",
    "fieldname": "naming_series",
    "fieldtype": "Select",
@@ -139,18 +125,13 @@
    "label": "Receipt"
   },
   {
-   "depends_on": "eval:doc.receipt",
-   "fieldname": "description_section",
-   "fieldtype": "Section Break"
-  },
-  {
    "depends_on": "eval:!doc.receipt",
    "fieldname": "receipt_html",
    "fieldtype": "HTML",
    "label": "Upload file"
   },
   {
-   "depends_on": "eval:doc.receipt",
+   "depends_on": "eval:doc.receipt && frappe.is_mobile()",
    "fieldname": "receipt_tab",
    "fieldtype": "Tab Break",
    "label": "Receipt"
@@ -176,17 +157,6 @@
    "label": "Expense"
   },
   {
-   "depends_on": "eval:doc.receipt",
-   "fieldname": "taxes_section",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "taxes",
-   "fieldtype": "Table",
-   "label": "Expense Details",
-   "options": "Expense Tax Row"
-  },
-  {
    "fieldname": "company",
    "fieldtype": "Link",
    "label": "Company",
@@ -201,12 +171,50 @@
   },
   {
    "depends_on": "eval:!frappe.is_mobile()",
-   "fieldname": "receipt_preview1",
+   "fieldname": "receipt_preview_desktop",
    "fieldtype": "HTML"
   },
   {
-   "depends_on": "eval:!frappe.is_mobile()",
-   "fieldname": "receipt_preview2",
+   "fieldname": "totals_section",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "column_break_shlu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_wtrp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expense_details",
+   "fieldtype": "Table",
+   "label": "Expense Details",
+   "options": "Expense Tax Row"
+  },
+  {
+   "fieldname": "net_amount",
+   "fieldtype": "Currency",
+   "label": "Net Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_amount",
+   "fieldtype": "Currency",
+   "label": "Total Taxes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "grand_total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Grand Total",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:frappe.is_mobile()",
+   "fieldname": "receipt_preview_mobile",
    "fieldtype": "HTML"
   }
  ],
@@ -222,7 +230,7 @@
    "table_fieldname": "expenses"
   }
  ],
- "modified": "2024-01-12 14:23:37.220969",
+ "modified": "2024-01-25 14:47:36.395049",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Expense",
@@ -277,5 +285,5 @@
    "title": "Cancelled"
   }
  ],
- "title_field": "expense_type"
+ "title_field": "employee"
 }
