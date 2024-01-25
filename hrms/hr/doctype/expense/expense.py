@@ -41,7 +41,7 @@ class Expense(Document):
 def make_expense_claim(source_name, target_doc=None):
 	def update_item(obj, target, source_parent):
 		target.description = source_parent.description
-		target.sanctioned_amount = source_parent.amount
+		target.sanctioned_amount = obj.amount
 
 	doc = get_mapped_doc(
 		"Expense",
