@@ -110,72 +110,23 @@ frappe.ui.form.on("Expense", {
 				const $el = frm.get_field(fn)?.$wrapper;
 				if ($el) {
 					$el.html($preview.clone());
-					if (fn === "receipt_preview_mobile") {
-						$el.addClass("hidden-xs");
-					}
 				}
 			}
 		}
 	},
 
-	async recalc(frm) {
-		return;
+	async calculate_total(frm) {
+		frm.doc.expense_details.map(d => {
+			tax_rate = d.tax_rate / 100.0;
+			net_amount = d.amount / (1 + tax_rate) || 0.0;
+			tax_amount = (d.amount / (1 + tax_rate)) * tax_rate || 0.0;
+			frappe.model.set_value(d.doctype, d.name, "net_amount", net_amount)
+			frappe.model.set_value(d.doctype, d.name, "tax_amount", tax_amount)
+		})
 
-		/** @type {HTMLDivElement} */
-		const el = $(frm.fields_dict.html_tax_summary.$wrapper).get(0);
-		el.innerHTML = "";
-
-		const tax_summary = {};
-		for (const row of frm.doc.taxes) {
-			const key = "1." + [row.expense_type, row.tax_rate].join(" @ ");
-			if (!tax_summary[key]) {
-				tax_summary[key] = {
-					expense_type: row.expense_type || "",
-					tax_rate: row.tax_rate || await get_vat_rate(frm, row.expense_type),
-					rows: [],
-				};
-			}
-			tax_summary[key].rows.push(row);
-		}
-
-		const keys = Object.keys(tax_summary).sort();
-
-		for (const key of keys) {
-			const ts = tax_summary[key];
-
-			ts.gross_amount = ts.rows.reduce((acc, row) => acc + row.amount, 0); // TTC
-			ts.net_amount = ts.gross_amount / (1 + (ts.tax_rate || 0) / 100); // HT
-			ts.tax_amount = ts.gross_amount - ts.net_amount; // TVA
-		}
-
-		for (const key of keys) {
-			const ts = tax_summary[key];
-			const tax_rate_formatted = ts.tax_rate && frappe.format(ts.tax_rate, { fieldtype: "Percent" });
-			const tax_amount_formatted = frappe.format(ts.tax_amount, { fieldtype: "Currency", options: "INR" });
-			const net_amount_formatted = frappe.format(ts.net_amount, { fieldtype: "Currency", options: "INR" });
-			const gross_amount_formatted = frappe.format(ts.gross_amount, { fieldtype: "Currency", options: "INR" });
-
-			const tax_row = $(`
-				<div class="row">
-					<div class="col-xs-3">
-						${ts.expense_type || ts.label || ""}
-					</div>
-					<div class="col-xs-1">
-						${tax_rate_formatted || ""}
-					</div>
-					<div class="col-xs-2">
-						${tax_amount_formatted}
-					</div>
-					<div class="col-xs-2">
-						${net_amount_formatted}
-					</div>
-					<div class="col-xs-2">
-						${gross_amount_formatted}
-					</div>
-				</div>
-			`);
-			el.appendChild(tax_row.get(0));
-		}
+		frm.set_value("grand_total", frm.doc.expense_details.reduce((acc, row) => acc + row.amount, 0)); // TTC
+		frm.set_value("net_amount", frm.doc.expense_details.reduce((acc, row) => acc + row.net_amount, 0)); // TTC
+		frm.set_value("tax_amount", frm.doc.expense_details.reduce((acc, row) => acc + row.tax_amount, 0)); // TTC
 	}
 });
 
@@ -192,23 +143,23 @@ async function update_row(frm, cdt, cdn) {
 	const row = frappe.get_doc(cdt, cdn);
 	const tax_rate = await get_vat_rate(frm, row.expense_type);
 	frappe.model.set_value(cdt, cdn, "tax_rate", tax_rate);
-	frm.trigger("recalc");
+	frm.trigger("calculate_total");
 }
 
 frappe.ui.form.on("Expense Tax Row", {
-	taxes_add(frm, cdt, cdn) {
-		frm.trigger("recalc");
+	expense_details_add(frm, cdt, cdn) {
+		frm.trigger("calculate_total");
 	},
 
-	taxes_remove(frm, cdt, cdn) {
-		frm.trigger("recalc");
+	expense_details_remove(frm, cdt, cdn) {
+		frm.trigger("calculate_total");
 	},
 
 	expense_type(frm, cdt, cdn) {
 		update_row(frm, cdt, cdn);
 	},
 
-	gross_amount(frm, cdt, cdn) {
+	amount(frm, cdt, cdn) {
 		update_row(frm, cdt, cdn);
 	},
 });

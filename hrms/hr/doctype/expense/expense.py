@@ -9,6 +9,7 @@ from frappe.model.mapper import get_mapped_doc
 class Expense(Document):
 	def validate(self):
 		self.set_status(False)
+		self.calculate_totals()
 
 	def set_status(self, commit=True):
 		if self.docstatus.is_draft():
@@ -24,21 +25,23 @@ class Expense(Document):
 			self.db_set("status", status)
 		self.status = status
 
-	def on_update(self):
-		pass
-		# if self.receipt:
-		# 	receipt = frappe.db.get_value("File", self.receipt, ["attached_to_doctype", "attached_to_name"], as_dict=True)
-		# 	if not (receipt.attached_to_doctype and receipt.attached_to_name) or receipt.attached_to_name != self.name:
-		# 		frappe.db.set_value("File", self.receipt, "attached_to_doctype", self.doctype)
-		# 		frappe.db.set_value("File", self.receipt, "attached_to_name", self.name)
+	def calculate_totals(self):
+		self.amount, self.net_amount, self.tax_amount = 0, 0, 0
+		for row in self.expense_details:
+			tax_rate = row.tax_rate / 100.0
+			row.net_amount = row.amount / (1 + tax_rate)
+			row.tax_amount = (row.amount / (1 + tax_rate)) * tax_rate
+
+			self.amount += row.amount
+			self.net_amount += row.net_amount
+			self.tax_amount += row.tax_amount
 
 
 @frappe.whitelist()
 def make_expense_claim(source_name, target_doc=None):
-	def post_process(source, target):
-		expense = source.as_dict(no_default_fields=True)
-		expense.expense = source.name
-		target.append("expenses", expense)
+	def update_item(obj, target, source_parent):
+		target.description = source_parent.description
+		target.sanctioned_amount = source_parent.amount
 
 	doc = get_mapped_doc(
 		"Expense",
@@ -50,9 +53,12 @@ def make_expense_claim(source_name, target_doc=None):
 					"docstatus": ["=", 1],
 				},
 			},
+			"Expense Tax Row": {
+				"doctype": "Expense Claim Detail",
+				"postprocess": update_item,
+			}
 		},
-		target_doc,
-		post_process,
+		target_doc
 	)
 
 	return doc
