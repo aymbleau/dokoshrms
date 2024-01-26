@@ -28,7 +28,7 @@ class Expense(Document):
 	def calculate_totals(self):
 		self.amount, self.net_amount, self.tax_amount = 0, 0, 0
 		for row in self.expense_details:
-			tax_rate = row.tax_rate / 100.0
+			tax_rate = (row.tax_rate or 0.0) / 100.0
 			row.net_amount = row.amount / (1 + tax_rate)
 			row.tax_amount = (row.amount / (1 + tax_rate)) * tax_rate
 
