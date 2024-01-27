@@ -105,6 +105,7 @@ cur_frm.cscript.clear_sanctioned = function(doc) {
 
 cur_frm.cscript.refresh = function(doc) {
 	cur_frm.cscript.set_help(doc);
+	erpnext.toggle_naming_series();
 
 	if(!doc.__islocal) {
 

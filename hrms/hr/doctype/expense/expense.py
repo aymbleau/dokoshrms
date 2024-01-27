@@ -3,12 +3,13 @@
 
 import frappe
 from frappe.model.document import Document
-
 from frappe.model.mapper import get_mapped_doc
+
 
 class Expense(Document):
 	def validate(self):
 		self.set_status(False)
+		self.calculate_totals()
 
 	def set_status(self, commit=True):
 		if self.docstatus.is_draft():
@@ -24,22 +25,23 @@ class Expense(Document):
 			self.db_set("status", status)
 		self.status = status
 
-	def on_update(self):
-		if self.receipt:
-			receipt = frappe.db.get_value("File", self.receipt, ["attached_to_doctype", "attached_to_name"], as_dict=True)
-			if not (receipt.attached_to_doctype and receipt.attached_to_name) or receipt.attached_to_name != self.name:
-				frappe.db.set_value("File", self.receipt, "attached_to_doctype", self.doctype)
-				frappe.db.set_value("File", self.receipt, "attached_to_name", self.name)
+	def calculate_totals(self):
+		self.amount, self.net_amount, self.tax_amount = 0, 0, 0
+		for row in self.expense_details:
+			tax_rate = (row.tax_rate or 0.0) / 100.0
+			row.net_amount = row.amount / (1 + tax_rate)
+			row.tax_amount = (row.amount / (1 + tax_rate)) * tax_rate
+
+			self.amount += row.amount
+			self.net_amount += row.net_amount
+			self.tax_amount += row.tax_amount
 
 
 @frappe.whitelist()
 def make_expense_claim(source_name, target_doc=None):
-	def post_process(source, target):
-		expense = source.as_dict(no_default_fields=True)
-		expense.expense = source.name
-		target.append("expenses", 
-			expense
-		)
+	def update_item(obj, target, source_parent):
+		target.description = source_parent.description
+		target.sanctioned_amount = obj.amount
 
 	doc = get_mapped_doc(
 		"Expense",
@@ -51,12 +53,16 @@ def make_expense_claim(source_name, target_doc=None):
 					"docstatus": ["=", 1],
 				},
 			},
+			"Expense Tax Row": {
+				"doctype": "Expense Claim Detail",
+				"postprocess": update_item,
+			}
 		},
-		target_doc,
-		post_process,
+		target_doc
 	)
 
 	return doc
+
 
 @frappe.whitelist()
 def get_expenses(selected_expenses):
@@ -65,9 +71,7 @@ def get_expenses(selected_expenses):
 		exp_doc = frappe.get_doc("Expense", exp)
 		exp_dict = exp_doc.as_dict(no_default_fields=True)
 		exp_dict["expense"] = exp_doc.name
-		expenses.append(
-			exp_dict
-		)
+		expenses.append(exp_dict)
 
 	return expenses
 
@@ -82,11 +86,13 @@ def get_expenses_for_expense_claims(doctype, txt, searchfield, start, page_len, 
 		frappe.qb.from_(expense)
 		.left_join(expense_claim_detail)
 		.on(expense.name == expense_claim_detail.expense)
-		.select(expense.name, expense.expense_date, expense.expense_type, expense.cost_center, expense.project)
+		.select(
+			expense.name, expense.expense_date, expense.expense_type, expense.cost_center, expense.project
+		)
 		.where(expense.docstatus == 1)
 		.where(expense_claim_detail.expense.isnull())
 	)
-	
+
 	expenses = query.run(as_dict=True)
 
 	return expenses
@@ -101,3 +107,14 @@ def on_file_deletion(doc, method=None):
 			doc.expense_type = None
 			doc.flags.ignore_mandatory = True
 			doc.save()
+
+
+@frappe.whitelist()
+def get_vat_rate(expense_type, company):
+	ect = frappe.get_doc("Expense Claim Type", expense_type)
+	for acc in ect.accounts:
+		if acc.company == company:
+			ptt = frappe.get_doc("Purchase Taxes and Charges Template", acc.tax_template)
+			if taxes := ptt.get("taxes"):
+				return {"tax_rate": taxes[0].rate}
+	return {}
