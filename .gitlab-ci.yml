@@ -47,7 +47,7 @@ unittests:
     - if: $CI_COMMIT_REF_NAME =~ /(\.x\.x|main|master|develop)/
       variables:
         BASE_BRANCH: "${CI_COMMIT_REF_NAME}"
-    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /(\.x\.x|main|master|develop)/
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /(\.x\.x|main|master|develop|v4|v4-dev)/
       variables:
         BASE_BRANCH: "${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}"
     - if: $CI_COMMIT_TAG == null
