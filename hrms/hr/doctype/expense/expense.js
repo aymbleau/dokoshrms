@@ -3,7 +3,19 @@
 
 frappe.ui.form.on("Expense", {
 	refresh(frm) {
-		frm.trigger("show_file_uploader")
+		if (!frm.doc.receipt) {
+			frm.trigger("show_file_uploader");
+		}
+
+		// frm.add_custom_button(__("New"), () => {
+		// 	if (frm.is_dirty()) {
+		// 		frm.save(undefined, () => {
+		// 			frappe.new_doc(frm.doctype, true);
+		// 		});
+		// 	} else {
+		// 		frappe.new_doc(frm.doctype, true);
+		// 	}
+		// });
 
 		if (frm.doc.docstatus == 1) {
 			frm.add_custom_button(__("Create an expense claim"), () => {
@@ -15,11 +27,13 @@ frappe.ui.form.on("Expense", {
 			})
 		}
 
-		frm.trigger("show_file_preview")
+		frm.trigger("show_file_preview");
 
 		if (!frm.doc.employee && frappe.boot.user.employee) {
 			frm.set_value("employee", frappe.boot.user.employee)
 		}
+
+		frm.trigger("recalc");
 	},
 
 	show_file_uploader(frm) {
@@ -34,64 +48,118 @@ frappe.ui.form.on("Expense", {
 			restrictions: {
 				allowed_file_types: ["image/*", "application/pdf"],
 			},
-			on_success: (file_doc, response) => {
-				frm.set_value("receipt", file_doc.name)
-				frm.trigger("show_file_preview")
+			allow_multiple: false,
+			disable_file_browser: true,
+			allow_web_link: false,
+			on_success(file_doc, response) {
+				frm.set_value("receipt", file_doc.file_url);
+				frm.trigger("show_file_preview");
 			},
 		});
 	},
 
 	show_file_preview(frm) {
 		if (frm.doc.receipt) {
-			frappe.model.with_doc("File", frm.doc.receipt).then(() => {
-				const file_doc = frappe.get_doc("File", frm.doc.receipt)
-				frm.events.preview_file(frm, file_doc)
-			});
+			frm.events.preview_file(frm, frm.doc.receipt);
 		}
 	},
 
-	preview_file(frm, file_doc) {
+	preview_file(frm, file_url) {
 		let $preview = "";
-		let file_extension = file_doc.file_type.toLowerCase();
 
-		if (frappe.utils.is_image_file(file_doc.file_url)) {
+		if (frappe.utils.is_image_file(file_url)) {
 			$preview = $(`<div class="img_preview">
 				<img
 					class="img-responsive"
-					src="${frappe.utils.escape_html(file_doc.file_url)}"
+					src="${frappe.utils.escape_html(file_url)}"
 					onerror="${frm.toggle_display("receipt_preview", false)}"
 				/>
 			</div>`);
-		} else if (frappe.utils.is_video_file(file_doc.file_url)) {
+		} else if (frappe.utils.is_video_file(file_url)) {
 			$preview = $(`<div class="img_preview">
 				<video width="480" height="320" controls>
-					<source src="${frappe.utils.escape_html(file_doc.file_url)}">
+					<source src="${frappe.utils.escape_html(file_url)}">
 					${__("Your browser does not support the video element.")}
 				</video>
 			</div>`);
-		} else if (file_extension === "pdf") {
+		} else if (file_url.endsWith("pdf")) {
 			$preview = $(`<div class="img_preview">
 				<object style="background:#323639;" width="100%">
 					<embed
 						style="background:#323639;"
 						width="100%"
 						height="1190"
-						src="${frappe.utils.escape_html(file_doc.file_url)}" type="application/pdf"
+						src="${frappe.utils.escape_html(file_url)}" type="application/pdf"
 					>
 				</object>
 			</div>`);
-		} else if (file_extension === "mp3") {
+		} else if (file_url.endsWith("mp3")) {
 			$preview = $(`<div class="img_preview">
 				<audio width="480" height="60" controls>
-					<source src="${frappe.utils.escape_html(file_doc.file_url)}" type="audio/mpeg">
+					<source src="${frappe.utils.escape_html(file_url)}" type="audio/mpeg">
 					${__("Your browser does not support the audio element.")}
 				</audio >
 			</div>`);
 		}
 
 		if ($preview) {
-			frm.toggle_display("receipt_preview", true);
-			frm.get_field("receipt_preview").$wrapper.html($preview);
+			$preview.prepend(`<div class="img_preview_label">${__("Preview")}</div>`);
+
+			for (const fn of ["receipt_preview_desktop", "receipt_preview_mobile"]) {
+				frm.toggle_display(fn, true);
+				const $el = frm.get_field(fn)?.$wrapper;
+				if ($el) {
+					$el.html($preview.clone());
+				}
+			}
 		}
+	},
+
+	async calculate_total(frm) {
+		frm.doc.expense_details.map(d => {
+			tax_rate = d.tax_rate / 100.0;
+			net_amount = d.amount / (1 + tax_rate) || 0.0;
+			tax_amount = (d.amount / (1 + tax_rate)) * tax_rate || 0.0;
+			frappe.model.set_value(d.doctype, d.name, "net_amount", net_amount)
+			frappe.model.set_value(d.doctype, d.name, "tax_amount", tax_amount)
+		})
+
+		frm.set_value("grand_total", frm.doc.expense_details.reduce((acc, row) => acc + row.amount, 0)); // TTC
+		frm.set_value("net_amount", frm.doc.expense_details.reduce((acc, row) => acc + row.net_amount, 0)); // TTC
+		frm.set_value("tax_amount", frm.doc.expense_details.reduce((acc, row) => acc + row.tax_amount, 0)); // TTC
+	}
+});
+
+async function get_vat_rate(frm, expense_type) {
+	if (!expense_type) return;
+	const { message } = await frappe.call("hrms.hr.doctype.expense.expense.get_vat_rate", {
+		expense_type,
+		company: frm.doc.company,
+	});
+	return message.tax_rate;
+}
+
+async function update_row(frm, cdt, cdn) {
+	const row = frappe.get_doc(cdt, cdn);
+	const tax_rate = await get_vat_rate(frm, row.expense_type);
+	frappe.model.set_value(cdt, cdn, "tax_rate", tax_rate);
+	frm.trigger("calculate_total");
+}
+
+frappe.ui.form.on("Expense Tax Row", {
+	expense_details_add(frm, cdt, cdn) {
+		frm.trigger("calculate_total");
+	},
+
+	expense_details_remove(frm, cdt, cdn) {
+		frm.trigger("calculate_total");
+	},
+
+	expense_type(frm, cdt, cdn) {
+		update_row(frm, cdt, cdn);
+	},
+
+	amount(frm, cdt, cdn) {
+		update_row(frm, cdt, cdn);
 	},
 });
