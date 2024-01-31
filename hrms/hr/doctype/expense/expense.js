@@ -59,12 +59,31 @@ frappe.ui.form.on("Expense", {
 	},
 
 	show_file_preview(frm) {
+		for (const fn of ["receipt_preview_desktop", "receipt_preview_mobile"]) {
+			const $el = frm.get_field(fn)?.$wrapper;
+			if ($el) {
+				$el.html("");
+			}
+		}
 		if (frm.doc.receipt) {
 			frm.events.preview_file(frm, frm.doc.receipt);
 		}
 	},
 
-	preview_file(frm, file_url) {
+	async preview_file(frm, file_url) {
+		if (typeof file_url != "string" || !file_url) {
+			return;
+		} else if (!file_url.includes("/")) {
+			const res = await frappe.db.get_value("File", file_url, "file_url");
+			file_url = res?.message?.file_url;
+			if (file_url?.includes?.("/")) {
+				if (frm.doc.docstatus == 0) {
+					frm.set_value("receipt", file_url);
+				}
+				return frm.events.preview_file(frm, file_url);
+			}
+		}
+
 		let $preview = "";
 
 		if (frappe.utils.is_image_file(file_url)) {
@@ -103,7 +122,7 @@ frappe.ui.form.on("Expense", {
 		}
 
 		if ($preview) {
-			$preview.prepend(`<div class="img_preview_label">${__("Preview")}</div>`);
+			$preview.prepend(`<div class="control-label">${__("Preview")}</div>`);
 
 			for (const fn of ["receipt_preview_desktop", "receipt_preview_mobile"]) {
 				frm.toggle_display(fn, true);
