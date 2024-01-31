@@ -4,6 +4,7 @@
 import frappe
 from frappe.model.document import Document
 from frappe.model.mapper import get_mapped_doc
+from frappe.utils import flt
 
 
 class Expense(Document):
@@ -28,7 +29,8 @@ class Expense(Document):
 	def calculate_totals(self):
 		self.amount, self.net_amount, self.tax_amount = 0, 0, 0
 		for row in self.expense_details:
-			tax_rate = (row.tax_rate or 0.0) / 100.0
+			row.amount = flt(row.amount)
+			tax_rate = flt(row.tax_rate) / 100.0
 			row.net_amount = row.amount / (1 + tax_rate)
 			row.tax_amount = (row.amount / (1 + tax_rate)) * tax_rate
 
@@ -56,9 +58,9 @@ def make_expense_claim(source_name, target_doc=None):
 			"Expense Tax Row": {
 				"doctype": "Expense Claim Detail",
 				"postprocess": update_item,
-			}
+			},
 		},
-		target_doc
+		target_doc,
 	)
 
 	return doc
