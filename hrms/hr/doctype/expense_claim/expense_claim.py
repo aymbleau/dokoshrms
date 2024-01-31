@@ -272,7 +272,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 						"debit_in_account_currency": tax.tax_amount,
 						"against": self.employee,
 						"cost_center": tax.cost_center or self.cost_center,
-						"project": tax.project or self.project,
+						"project": tax.get("project") or self.project,
 						"against_voucher_type": self.doctype,
 						"against_voucher": self.name,
 					},
