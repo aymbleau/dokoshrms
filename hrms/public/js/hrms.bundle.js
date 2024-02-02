@@ -3,4 +3,4 @@ import "./templates/feedback_summary.html";
 import "./templates/feedback_history.html";
 import "./templates/rating.html";
 import "./utils";
-import "./shift_assignment_quick_entry";
+import "./payroll_common";

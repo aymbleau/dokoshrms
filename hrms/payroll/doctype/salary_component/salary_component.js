@@ -23,9 +23,17 @@ frappe.ui.form.on("Salary Component", {
 	},
 
 	refresh: function (frm) {
-		frm.trigger("setup_autocompletions");
+		hrms.payroll_common.get_autocompletions_for_condition_and_formula(frm);
+
 		if (!frm.doc.__islocal) {
 			frm.trigger("add_update_structure_button");
+			frm.add_custom_button(
+				__("Salary Structure"),
+				() => {
+					frm.trigger("create_salary_structure");
+				},
+				__("Create")
+			);
 		}
 	},
 
@@ -69,44 +77,6 @@ frappe.ui.form.on("Salary Component", {
 		}
 	},
 
-	setup_autocompletions: function (frm) {
-		const autocompletions = [];
-		frappe.run_serially([
-			...["Employee", "Salary Structure", "Salary Slip"].map((doctype) =>
-				frappe.model.with_doctype(doctype, () => {
-					autocompletions.push(
-						...frappe.get_meta(doctype).fields.map((f) => ({
-							value: f.fieldname,
-							score: 9,
-							meta: __("{0} Field", [doctype]),
-						}))
-					);
-				})
-			),
-			() => {
-				frappe.db
-					.get_list("Salary Component", {
-						fields: ["salary_component_abbr"],
-					})
-					.then((salary_components) => {
-						autocompletions.push(
-							...salary_components.map((d) => ({
-								value: d.salary_component_abbr,
-								score: 10,
-								meta: __("Salary Component"),
-							}))
-						);
-						frm.set_df_property(
-							"condition",
-							"autocompletions",
-							autocompletions
-						);
-						frm.set_df_property("formula", "autocompletions", autocompletions);
-					});
-			},
-		]);
-	},
-
 	add_update_structure_button: function (frm) {
 		for (const df of ["Condition", "Formula"]) {
 			frm.add_custom_button(
@@ -138,6 +108,18 @@ frappe.ui.form.on("Salary Component", {
 				__("Update Salary Structures")
 			);
 		}
+	},
+
+	create_salary_structure: function (frm) {
+		frappe.model.with_doctype("Salary Structure", () => {
+			const salary_structure = frappe.model.get_new_doc("Salary Structure");
+			const salary_detail = frappe.model.add_child(
+				salary_structure,
+				frm.doc.type === "Earning" ? "earnings" : "deductions"
+			);
+			salary_detail.salary_component = frm.doc.name;
+			frappe.set_route("Form", "Salary Structure", salary_structure.name);
+		});
 	},
 });
 
