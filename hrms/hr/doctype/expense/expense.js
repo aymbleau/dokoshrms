@@ -7,16 +7,6 @@ frappe.ui.form.on("Expense", {
 			frm.trigger("show_file_uploader");
 		}
 
-		// frm.add_custom_button(__("New"), () => {
-		// 	if (frm.is_dirty()) {
-		// 		frm.save(undefined, () => {
-		// 			frappe.new_doc(frm.doctype, true);
-		// 		});
-		// 	} else {
-		// 		frappe.new_doc(frm.doctype, true);
-		// 	}
-		// });
-
 		if (frm.doc.docstatus == 1) {
 			frm.add_custom_button(__("Create an expense claim"), () => {
 				frappe.model.open_mapped_doc({
