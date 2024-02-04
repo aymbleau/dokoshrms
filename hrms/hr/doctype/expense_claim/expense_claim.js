@@ -262,10 +262,10 @@ frappe.ui.form.on("Expense Claim", {
 							"label": __("Date")
 						},
 						{
-							"fieldname": "expense_type",
-							"fieldtype": "Link",
-							"options": "Expense Claim Type",
-							"label": __("Expense Type")
+							"fieldname": "grand_total",
+							"fieldtype": "Currency",
+							"options": ":Currency",
+							"label": __("Amount")
 						},
 						{
 							"fieldname": "cost_center",
@@ -278,11 +278,14 @@ frappe.ui.form.on("Expense Claim", {
 							"fieldtype": "Link",
 							"options": "Project",
 							"label": __("Project")
-						}
+						},
 					],
 					get_query: () => {
 						return {
-							query: "hrms.hr.doctype.expense.expense.get_expenses_for_expense_claims"
+							query: "hrms.hr.doctype.expense.expense.get_expenses_for_expense_claims",
+							filters: {
+								"company": frm.doc.company
+							}
 						}
 					},
 					primary_action_label: __("Select"),
@@ -301,8 +304,13 @@ frappe.ui.form.on("Expense Claim", {
 								}
 								r.message.map(exp => {
 									delete exp.amended_from
-									console.log(exp)
-									frm.add_child("expenses", exp)
+									exp.expense_details.forEach(details => {
+										const split_expense = exp
+										split_expense.expense_type = details.expense_type
+										split_expense.amount = details.amount
+										split_expense.sanctioned_amount = details.amount
+										frm.add_child("expenses", split_expense)
+									})
 								})
 							}
 							frm.refresh();
