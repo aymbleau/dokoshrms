@@ -24,4 +24,5 @@ hrms.patches.v14_0.update_title_in_employee_onboarding_and_separation_templates
 
 #@dokos
 hrms.patches.v1_0.hide_payroll_module_for_france
+hrms.patches.v2_0.migrate_expense_structure
 #@dokos

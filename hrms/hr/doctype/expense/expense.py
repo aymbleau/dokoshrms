@@ -89,11 +89,14 @@ def get_expenses_for_expense_claims(doctype, txt, searchfield, start, page_len, 
 		.left_join(expense_claim_detail)
 		.on(expense.name == expense_claim_detail.expense)
 		.select(
-			expense.name, expense.expense_date, expense.expense_type, expense.cost_center, expense.project
+			expense.name, expense.expense_date, expense.grand_total, expense.cost_center, expense.project, expense.company
 		)
 		.where(expense.docstatus == 1)
 		.where(expense_claim_detail.expense.isnull())
 	)
+
+	if "company" in filters:
+		query = query.where(expense.company == filters.get("company"))
 
 	expenses = query.run(as_dict=True)
 
