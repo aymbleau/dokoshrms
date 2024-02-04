@@ -115,7 +115,7 @@ def on_file_deletion(doc, method=None):
 def get_vat_rate(expense_type, company):
 	ect = frappe.get_doc("Expense Claim Type", expense_type)
 	for acc in ect.accounts:
-		if acc.company == company:
+		if acc.company == company and acc.tax_template:
 			ptt = frappe.get_doc("Purchase Taxes and Charges Template", acc.tax_template)
 			if taxes := ptt.get("taxes"):
 				return {"tax_rate": taxes[0].rate}
