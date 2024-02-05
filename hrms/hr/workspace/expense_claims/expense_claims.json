@@ -242,7 +242,7 @@
   {
    "columns": 0,
    "hidden": 0,
-   "is_query_report": 0,
+   "is_query_report": 1,
    "label": "Vehicle Expenses",
    "link_count": 0,
    "link_to": "Vehicle Expenses",
@@ -293,7 +293,7 @@
    "type": "Link"
   }
  ],
- "modified": "2023-11-23 15:58:56.438141",
+ "modified": "2024-02-05 09:10:45.636550",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Expense Claims",
