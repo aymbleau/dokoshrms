@@ -43,7 +43,8 @@ class Expense(Document):
 def make_expense_claim(source_name, target_doc=None):
 	def update_item(obj, target, source_parent):
 		target.description = source_parent.description
-		target.sanctioned_amount = obj.amount
+		target.project = source_parent.project
+		target.cost_center = source_parent.cost_center
 
 	doc = get_mapped_doc(
 		"Expense",
@@ -57,6 +58,9 @@ def make_expense_claim(source_name, target_doc=None):
 			},
 			"Expense Tax Row": {
 				"doctype": "Expense Claim Detail",
+				"field_map": {
+					"sanctioned_amount": "amount",
+				},
 				"postprocess": update_item,
 			},
 		},
