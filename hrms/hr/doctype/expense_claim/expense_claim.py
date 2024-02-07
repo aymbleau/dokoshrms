@@ -406,7 +406,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 							tax.tax_amount += tax_amount
 							tax.total += total
 
-						self.total_taxes_and_charges += tax.tax_amount
+		self.total_taxes_and_charges = sum(tax.tax_amount for tax in self.taxes)
 
 	def validate_advances(self):
 		self.total_advance_amount = 0
