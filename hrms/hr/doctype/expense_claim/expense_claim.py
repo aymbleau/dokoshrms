@@ -124,6 +124,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		update_reimbursed_amount(self)
 
 		self.update_claimed_amount_in_employee_advance()
+		self.update_unreconciled_amount()
 
 	def on_cancel(self):
 		self.update_task_and_project()
@@ -380,8 +381,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 					if row.included_in_print_rate and row.rate:
 						tax_amount = flt(
-							expense.sanctioned_amount
-							- (expense.sanctioned_amount or 0.0) / (1 + row.rate / 100.0),
+							(expense.sanctioned_amount or 0.0) - (expense.sanctioned_amount or 0.0) / (1 + (row.rate or 0.0) / 100.0),
 							row.precision("tax_amount"),
 						)
 
@@ -389,7 +389,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 							(expense.sanctioned_amount or 0.0) / (1 + row.rate / 100.0), row.precision("tax_amount")
 						)
 
-						total = expense.sanctioned_amount
+						total = expense.sanctioned_amount or 0.0
 
 					else:
 						tax_amount = flt(
@@ -458,6 +458,10 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 			if not expense.tax_template or not validate:
 				expense.tax_template = get_tax_template(expense.expense_type, self.company)
+
+	def update_unreconciled_amount(self):
+		if self.is_paid:
+			self.db_set("unreconciled_amount", self.total_sanctioned_amount, update_modified=False)
 
 
 def update_reimbursed_amount(doc):
