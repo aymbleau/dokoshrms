@@ -54,31 +54,26 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 		precision = self.precision("grand_total")
 
-		if (
-			# set as paid
-			self.is_paid
-			or (
-				flt(self.total_sanctioned_amount) > 0
-				and (
-					# grand total is reimbursed
-					(
-						self.docstatus == 1
-						and flt(self.grand_total, precision) == flt(self.total_amount_reimbursed, precision)
+		if self.docstatus == 1:
+			if self.approval_status == "Approved":
+				if (
+					# set as paid
+					self.is_paid
+					or (
+						flt(self.total_sanctioned_amount) > 0
+						and (
+							# grand total is reimbursed
+							(flt(self.grand_total, precision) == flt(self.total_amount_reimbursed, precision))
+							# grand total (to be paid) is 0 since linked advances already cover the claimed amount
+							or (flt(self.grand_total, precision) == 0)
+						)
 					)
-					# grand total (to be paid) is 0 since linked advances already cover the claimed amount
-					or (flt(self.grand_total, precision) == 0)
-				)
-			)
-		) and self.approval_status == "Approved":
-			status = "Paid"
-		elif (
-			flt(self.total_sanctioned_amount) > 0
-			and self.docstatus == 1
-			and self.approval_status == "Approved"
-		):
-			status = "Unpaid"
-		elif self.docstatus == 1 and self.approval_status == "Rejected":
-			status = "Rejected"
+				):
+					status = "Paid"
+				elif flt(self.total_sanctioned_amount) > 0:
+					status = "Unpaid"
+			elif self.approval_status == "Rejected":
+				status = "Rejected"
 
 		if update:
 			self.db_set("status", status)
@@ -326,9 +321,15 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		if self.set_taxes_manually and self.tax_included:
 			self.grand_total = flt(self.total_sanctioned_amount) - flt(self.total_advance_amount)
 		elif self.taxes:
-			self.grand_total = max(flt(self.total_sanctioned_amount), sum(tax.total for tax in self.taxes)) - flt(self.total_advance_amount)
+			self.grand_total = max(
+				flt(self.total_sanctioned_amount), sum(tax.total for tax in self.taxes)
+			) - flt(self.total_advance_amount)
 		else:
-			self.grand_total = flt(self.total_sanctioned_amount) + flt(self.total_taxes_and_charges) - flt(self.total_advance_amount)
+			self.grand_total = (
+				flt(self.total_sanctioned_amount)
+				+ flt(self.total_taxes_and_charges)
+				- flt(self.total_advance_amount)
+			)
 
 		self.round_floats_in(self, ["grand_total"])
 
@@ -367,17 +368,22 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		self.set("taxes", [])
 		for expense in self.expenses:
 			if expense.tax_template:
-				tax_template = frappe.get_cached_doc("Purchase Taxes and Charges Template", expense.tax_template)
+				tax_template = frappe.get_cached_doc(
+					"Purchase Taxes and Charges Template", expense.tax_template
+				)
 				for row in tax_template.taxes:
 					if row.account_head not in [tax.account_head for tax in self.taxes]:
-						self.append("taxes", {
-							"account_head": row.account_head,
-							"rate": row.rate or 0.0,
-							"tax_amount": row.tax_amount or 0.0,
-							"cost_center": row.cost_center,
-							"description": row.description,
-							"total": 0.0
-						})
+						self.append(
+							"taxes",
+							{
+								"account_head": row.account_head,
+								"rate": row.rate or 0.0,
+								"tax_amount": row.tax_amount or 0.0,
+								"cost_center": row.cost_center,
+								"description": row.description,
+								"total": 0.0,
+							},
+						)
 
 					if row.included_in_print_rate and row.rate:
 						tax_amount = flt(
@@ -392,9 +398,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 						total = expense.sanctioned_amount or 0.0
 
 					else:
-						tax_amount = flt(
-							expense.sanctioned_amount * row.rate / 100, row.precision("tax_amount")
-						)
+						tax_amount = flt(expense.sanctioned_amount * row.rate / 100, row.precision("tax_amount"))
 
 						total = tax_amount + expense.sanctioned_amount
 
