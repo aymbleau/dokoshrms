@@ -2,16 +2,18 @@
 # License: GNU General Public License v3. See license.txt
 
 import frappe
-from frappe import _, make_property_setter
+from frappe import make_property_setter
 from frappe.permissions import setup_custom_perms
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 from hrms.regional.france.hr.leave_types import setup_default_leaves
+from hrms.regional.france.hr.expense_types import setup_default_expense_types
 
 def setup(company=None, patch=True):
 	make_property_setters()
 	make_custom_fields()
 	setup_default_leaves()
+	setup_default_expense_types(company)
 	setup_document_permissions()
 	hide_payroll_workspace()
 
