@@ -36,6 +36,62 @@ def after_migrate():
 def get_custom_fields():
 	"""HR specific custom fields that need to be added to the masters in ERPNext"""
 	return {
+		"Department": [
+			{
+				"fieldname": "section_break_4",
+				"fieldtype": "Section Break",
+				"insert_after": "disabled",
+			},
+			{
+				"fieldname": "payroll_cost_center",
+				"fieldtype": "Link",
+				"label": "Payroll Cost Center",
+				"options": "Cost Center",
+				"insert_after": "section_break_4",
+			},
+			{
+				"fieldname": "column_break_9",
+				"fieldtype": "Column Break",
+				"insert_after": "payroll_cost_center",
+			},
+			{
+				"description": "Days for which Holidays are blocked for this department.",
+				"fieldname": "leave_block_list",
+				"fieldtype": "Link",
+				"in_list_view": 1,
+				"label": "Leave Block List",
+				"options": "Leave Block List",
+				"insert_after": "column_break_9",
+			},
+			{
+				"description": "The first Approver in the list will be set as the default Approver.",
+				"fieldname": "approvers",
+				"fieldtype": "Section Break",
+				"label": "Approvers",
+				"insert_after": "leave_block_list",
+			},
+			{
+				"fieldname": "shift_request_approver",
+				"fieldtype": "Table",
+				"label": "Shift Request Approver",
+				"options": "Department Approver",
+				"insert_after": "approvers",
+			},
+			{
+				"fieldname": "leave_approvers",
+				"fieldtype": "Table",
+				"label": "Leave Approver",
+				"options": "Department Approver",
+				"insert_after": "shift_request_approver",
+			},
+			{
+				"fieldname": "expense_approvers",
+				"fieldtype": "Table",
+				"label": "Expense Approver",
+				"options": "Department Approver",
+				"insert_after": "leave_approvers",
+			},
+		],
 		"Employee": [
 			{
 				"fieldname": "employment_type",
@@ -179,62 +235,6 @@ def get_custom_fields():
 				"no_copy": 1,
 				"options": "Account",
 				"insert_after": "column_break_10",
-			},
-		],
-		"Department": [
-			{
-				"fieldname": "section_break_4",
-				"fieldtype": "Section Break",
-				"insert_after": "disabled",
-			},
-			{
-				"fieldname": "payroll_cost_center",
-				"fieldtype": "Link",
-				"label": "Payroll Cost Center",
-				"options": "Cost Center",
-				"insert_after": "section_break_4",
-			},
-			{
-				"fieldname": "column_break_9",
-				"fieldtype": "Column Break",
-				"insert_after": "payroll_cost_center",
-			},
-			{
-				"description": "Days for which Holidays are blocked for this department.",
-				"fieldname": "leave_block_list",
-				"fieldtype": "Link",
-				"in_list_view": 1,
-				"label": "Leave Block List",
-				"options": "Leave Block List",
-				"insert_after": "column_break_9",
-			},
-			{
-				"description": "The first Approver in the list will be set as the default Approver.",
-				"fieldname": "approvers",
-				"fieldtype": "Section Break",
-				"label": "Approvers",
-				"insert_after": "leave_block_list",
-			},
-			{
-				"fieldname": "shift_request_approver",
-				"fieldtype": "Table",
-				"label": "Shift Request Approver",
-				"options": "Department Approver",
-				"insert_after": "approvers",
-			},
-			{
-				"fieldname": "leave_approvers",
-				"fieldtype": "Table",
-				"label": "Leave Approver",
-				"options": "Department Approver",
-				"insert_after": "shift_request_approver",
-			},
-			{
-				"fieldname": "expense_approvers",
-				"fieldtype": "Table",
-				"label": "Expense Approver",
-				"options": "Department Approver",
-				"insert_after": "leave_approvers",
 			},
 		],
 		"Designation": [
