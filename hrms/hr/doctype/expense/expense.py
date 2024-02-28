@@ -38,6 +38,9 @@ class Expense(Document):
 			self.net_amount += row.net_amount
 			self.tax_amount += row.tax_amount
 
+	def on_cancel(self):
+		self.set_status(False)
+
 
 @frappe.whitelist()
 def make_expense_claim(source_name, target_doc=None):
