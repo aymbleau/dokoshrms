@@ -123,7 +123,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 	def on_cancel(self):
 		self.update_task_and_project()
-		self.ignore_linked_doctypes = ("GL Entry", "Stock Ledger Entry", "Payment Ledger Entry")
+		self.ignore_linked_doctypes = ("GL Entry", "Stock Ledger Entry", "Payment Ledger Entry", "Unreconcile Payment", "Unreconcile Payment Entries")
 		if self.payable_account:
 			self.make_gl_entries(cancel=True)
 
@@ -464,8 +464,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 				expense.tax_template = get_tax_template(expense.expense_type, self.company)
 
 	def update_unreconciled_amount(self):
-		if self.is_paid:
-			self.db_set("unreconciled_amount", self.total_sanctioned_amount, update_modified=False)
+		self.db_set("unreconciled_amount", self.total_sanctioned_amount if self.is_paid else 0, update_modified=False)
 
 
 def update_reimbursed_amount(doc):
