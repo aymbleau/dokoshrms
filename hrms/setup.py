@@ -36,6 +36,53 @@ def after_migrate():
 def get_custom_fields():
 	"""HR specific custom fields that need to be added to the masters in ERPNext"""
 	return {
+		"Company": [
+			{
+				"fieldname": "hr_and_payroll_tab",
+				"fieldtype": "Tab Break",
+				"label": "HR & Payroll",
+				"insert_after": "credit_limit",
+			},
+			{
+				"fieldname": "hr_settings_section",
+				"fieldtype": "Section Break",
+				"label": "HR & Payroll Settings",
+				"insert_after": "hr_and_payroll_tab",
+			},
+			{
+				"depends_on": "eval:!doc.__islocal",
+				"fieldname": "default_expense_claim_payable_account",
+				"fieldtype": "Link",
+				"ignore_user_permissions": 1,
+				"label": "Default Expense Claim Payable Account",
+				"no_copy": 1,
+				"options": "Account",
+				"insert_after": "hr_settings_section",
+			},
+			{
+				"fieldname": "default_employee_advance_account",
+				"fieldtype": "Link",
+				"label": "Default Employee Advance Account",
+				"no_copy": 1,
+				"options": "Account",
+				"insert_after": "default_expense_claim_payable_account",
+			},
+			{
+				"fieldname": "column_break_10",
+				"fieldtype": "Column Break",
+				"insert_after": "default_employee_advance_account",
+			},
+			{
+				"depends_on": "eval:!doc.__islocal",
+				"fieldname": "default_payroll_payable_account",
+				"fieldtype": "Link",
+				"ignore_user_permissions": 1,
+				"label": "Default Payroll Payable Account",
+				"no_copy": 1,
+				"options": "Account",
+				"insert_after": "column_break_10",
+			},
+		],
 		"Department": [
 			{
 				"fieldname": "section_break_4",
@@ -90,6 +137,29 @@ def get_custom_fields():
 				"label": "Expense Approver",
 				"options": "Department Approver",
 				"insert_after": "leave_approvers",
+			},
+		],
+		"Designation": [
+			{
+				"fieldname": "appraisal_template",
+				"fieldtype": "Link",
+				"label": "Appraisal Template",
+				"options": "Appraisal Template",
+				"insert_after": "description",
+				"allow_in_quick_entry": 1,
+			},
+			{
+				"fieldname": "required_skills_section",
+				"fieldtype": "Section Break",
+				"label": "Required Skills",
+				"insert_after": "appraisal_template",
+			},
+			{
+				"fieldname": "skills",
+				"fieldtype": "Table",
+				"label": "Skills",
+				"options": "Designation Skill",
+				"insert_after": "required_skills_section",
 			},
 		],
 		"Employee": [
@@ -188,76 +258,6 @@ def get_custom_fields():
 				"label": "Payroll Cost Center",
 				"options": "Cost Center",
 				"insert_after": "salary_cb",
-			},
-		],
-		"Company": [
-			{
-				"fieldname": "hr_and_payroll_tab",
-				"fieldtype": "Tab Break",
-				"label": "HR & Payroll",
-				"insert_after": "credit_limit",
-			},
-			{
-				"fieldname": "hr_settings_section",
-				"fieldtype": "Section Break",
-				"label": "HR & Payroll Settings",
-				"insert_after": "hr_and_payroll_tab",
-			},
-			{
-				"depends_on": "eval:!doc.__islocal",
-				"fieldname": "default_expense_claim_payable_account",
-				"fieldtype": "Link",
-				"ignore_user_permissions": 1,
-				"label": "Default Expense Claim Payable Account",
-				"no_copy": 1,
-				"options": "Account",
-				"insert_after": "hr_settings_section",
-			},
-			{
-				"fieldname": "default_employee_advance_account",
-				"fieldtype": "Link",
-				"label": "Default Employee Advance Account",
-				"no_copy": 1,
-				"options": "Account",
-				"insert_after": "default_expense_claim_payable_account",
-			},
-			{
-				"fieldname": "column_break_10",
-				"fieldtype": "Column Break",
-				"insert_after": "default_employee_advance_account",
-			},
-			{
-				"depends_on": "eval:!doc.__islocal",
-				"fieldname": "default_payroll_payable_account",
-				"fieldtype": "Link",
-				"ignore_user_permissions": 1,
-				"label": "Default Payroll Payable Account",
-				"no_copy": 1,
-				"options": "Account",
-				"insert_after": "column_break_10",
-			},
-		],
-		"Designation": [
-			{
-				"fieldname": "appraisal_template",
-				"fieldtype": "Link",
-				"label": "Appraisal Template",
-				"options": "Appraisal Template",
-				"insert_after": "description",
-				"allow_in_quick_entry": 1,
-			},
-			{
-				"fieldname": "required_skills_section",
-				"fieldtype": "Section Break",
-				"label": "Required Skills",
-				"insert_after": "appraisal_template",
-			},
-			{
-				"fieldname": "skills",
-				"fieldtype": "Table",
-				"label": "Skills",
-				"options": "Designation Skill",
-				"insert_after": "required_skills_section",
 			},
 		],
 		"Project": [
