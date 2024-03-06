@@ -22,6 +22,8 @@ import { employeeResource } from "@/data/employee"
 import dayjs from "@/utils/dayjs"
 import getIonicConfig from "@/utils/ionicConfig"
 
+import FrappePushNotification from "../public/frappe-push-notification"
+
 /* Core CSS required for Ionic components to work properly */
 import "@ionic/vue/css/core.css"
 
@@ -90,7 +92,19 @@ const registerServiceWorker = async () => {
 }
 
 router.isReady().then(() => {
-	app.mount("#app")
+	if (import.meta.env.DEV) {
+		frappeRequest({
+			url: "/api/method/hrms.www.hrms.get_context_for_dev",
+		}).then((values) => {
+			if (!window.frappe) window.frappe = {}
+			window.frappe.boot = values
+			registerServiceWorker()
+			app.mount("#app")
+		})
+	} else {
+		registerServiceWorker()
+		app.mount("#app")
+	}
 })
 
 router.beforeEach(async (to, from, next) => {
