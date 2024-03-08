@@ -2,18 +2,22 @@
 # License: GNU General Public License v3. See license.txt
 
 import frappe
-from frappe import _, make_property_setter
+from frappe import make_property_setter
 from frappe.permissions import setup_custom_perms
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 from hrms.regional.france.hr.leave_types import setup_default_leaves
+from hrms.regional.france.hr.expense_types import setup_default_expense_types
+
 
 def setup(company=None, patch=True):
 	make_property_setters()
 	make_custom_fields()
 	setup_default_leaves()
+	setup_default_expense_types(company)
 	setup_document_permissions()
 	hide_payroll_workspace()
+
 
 def make_property_setters():
 	property_setters = [
@@ -51,13 +55,14 @@ def make_property_setters():
 			"property": "hidden",
 			"value": "1",
 			"property_type": "Check",
-		}
+		},
 	]
 	for property_setter in property_setters:
 		make_property_setter(
 			property_setter,
 			is_system_generated=True,
 		)
+
 
 def make_custom_fields(update=True):
 	# Keep for translations: _("Calculate attendances") _(""Allocate Leaves from Contracts"")
@@ -72,15 +77,15 @@ def make_custom_fields(update=True):
 				label="Calculate attendances",
 				description="Attendances for each employee will be calculated and don't need to be explicitely registered",
 				fieldtype="Check",
-				insert_after="auto_leave_encashment"
+				insert_after="auto_leave_encashment",
 			),
 			dict(
 				fieldname="allocate_leaves_from_contracts",
 				label="Allocate Leaves from Contracts",
 				description="Leave allocations will automatically attributed based on the rule defined in the employment contract",
 				fieldtype="Check",
-				insert_after="calculate_attendances"
-			)
+				insert_after="calculate_attendances",
+			),
 		],
 		"Leave Type": [
 			dict(
@@ -88,9 +93,9 @@ def make_custom_fields(update=True):
 				label="Calculate in Business Days",
 				description="If checked the associated leave request will be calculated in business days",
 				fieldtype="Check",
-				insert_after="is_compensatory"
+				insert_after="is_compensatory",
 			),
-		]
+		],
 	}
 
 	create_custom_fields(custom_fields, ignore_validate=frappe.flags.in_patch, update=update)
@@ -99,7 +104,11 @@ def make_custom_fields(update=True):
 def setup_document_permissions():
 	setup_custom_perms("Leave Encashment")
 
-	ptypes = [field.fieldname for field in frappe.get_meta("Custom DocPerm").fields if field.fieldtype == "Check"]
+	ptypes = [
+		field.fieldname
+		for field in frappe.get_meta("Custom DocPerm").fields
+		if field.fieldtype == "Check"
+	]
 	for permdoc in frappe.get_all("Custom DocPerm", filters={"parent": "Leave Encashment"}):
 		doc = frappe.get_doc("Custom DocPerm", permdoc.name)
 		for ptype in ptypes:
