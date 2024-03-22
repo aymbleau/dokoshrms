@@ -162,10 +162,13 @@ frappe.ui.form.on("Leave Application", {
 	half_day_datepicker: function(frm) {
 		frm.set_value("half_day_date", "");
 		let half_day_datepicker = frm.fields_dict.half_day_date.datepicker;
-		half_day_datepicker.update({
-			minDate: frappe.datetime.str_to_obj(frm.doc.from_date),
-			maxDate: frappe.datetime.str_to_obj(frm.doc.to_date)
-		});
+
+		if (half_day_datepicker) {
+			half_day_datepicker.update({
+				minDate: frappe.datetime.str_to_obj(frm.doc.from_date),
+				maxDate: frappe.datetime.str_to_obj(frm.doc.to_date)
+			});
+		}
 	},
 
 	get_leave_balance: function(frm) {
@@ -180,7 +183,7 @@ frappe.ui.form.on("Leave Application", {
 					consider_all_leaves_in_the_allocation_period: 1
 				},
 				callback: function (r) {
-					if (!r.exc && r.message) {
+					if (!r.exc && r.message != "undefined") {
 						frm.set_value("leave_balance", r.message);
 					} else {
 						frm.set_value("leave_balance", "0");
@@ -212,7 +215,7 @@ frappe.ui.form.on("Leave Application", {
 					"half_day_date": frm.doc.half_day_date,
 				},
 				callback: function(r) {
-					if (r && r.message) {
+					if (r && r.message != "undefined") {
 						frm.set_value("total_leave_days", r.message);
 						frm.trigger("get_leave_balance");
 					}
