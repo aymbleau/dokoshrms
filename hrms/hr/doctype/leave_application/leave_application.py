@@ -421,49 +421,7 @@ class LeaveApplication(Document, PWANotificationsMixin):
 			)
 
 	def validate_leave_overlap(self):
-		if not self.name:
-			# hack! if name is null, it could cause problems with !=
-			self.name = "New Leave Application"
-
-		for d in frappe.db.sql(
-			"""
-			select
-				name, leave_type, posting_date, from_date, to_date, total_leave_days, half_day_date
-			from `tabLeave Application`
-			where employee = %(employee)s and docstatus < 2 and status in ('Open', 'Approved')
-			and to_date > %(from_date)s and from_date < %(to_date)s
-			and name != %(name)s""",
-			{
-				"employee": self.employee,
-				"from_date": self.from_date,
-				"to_date": self.to_date,
-				"name": self.name,
-			},
-			as_dict=1,
-		):
-
-			if (
-				cint(self.half_day) == 1
-				and getdate(self.half_day_date) == getdate(d.half_day_date)
-				and (
-					flt(self.total_leave_days) == 0.5
-					or getdate(self.from_date) == getdate(d.to_date)
-					or getdate(self.to_date) == getdate(d.from_date)
-				)
-			):
-
-				total_leaves_on_half_day = self.get_total_leaves_on_half_day()
-				if total_leaves_on_half_day >= 1:
-					self.throw_overlap_error(d)
-			else:
-				self.throw_overlap_error(d)
-
-	def throw_overlap_error(self, d):
-		form_link = get_link_to_form("Leave Application", d.name)
-		msg = _("Employee {0} has already applied for {1} between {2} and {3} : {4}").format(
-			self.employee, d["leave_type"], formatdate(d["from_date"]), formatdate(d["to_date"]), form_link
-		)
-		frappe.throw(msg, OverlapError)
+		validate_leave_overlap(self)
 
 	def get_total_leaves_on_half_day(self):
 		leave_count_on_half_day_date = frappe.db.sql(
@@ -1432,6 +1390,53 @@ def get_leave_approver(employee):
 		)
 
 	return leave_approver
+
+
+@erpnext.allow_regional
+def validate_leave_overlap(leave_application):
+	if not leave_application.name:
+		# hack! if name is null, it could cause problems with !=
+		leave_application.name = "New Leave Application"
+
+	for d in frappe.db.sql(
+		"""
+		select
+			name, leave_type, posting_date, from_date, to_date, total_leave_days, half_day_date
+		from `tabLeave Application`
+		where employee = %(employee)s and docstatus < 2 and status in ('Open', 'Approved')
+		and to_date > %(from_date)s and from_date < %(to_date)s
+		and name != %(name)s""",
+		{
+			"employee": leave_application.employee,
+			"from_date": leave_application.from_date,
+			"to_date": leave_application.to_date,
+			"name": leave_application.name,
+		},
+		as_dict=1,
+	):
+
+		if (
+			cint(leave_application.half_day) == 1
+			and getdate(leave_application.half_day_date) == getdate(d.half_day_date)
+			and (
+				flt(leave_application.total_leave_days) == 0.5
+				or getdate(leave_application.from_date) == getdate(d.to_date)
+				or getdate(leave_application.to_date) == getdate(d.from_date)
+			)
+		):
+
+			total_leaves_on_half_day = leave_application.get_total_leaves_on_half_day()
+			if total_leaves_on_half_day >= 1:
+				throw_overlap_error(leave_application, d)
+		else:
+			throw_overlap_error(leave_application, d)
+
+def throw_overlap_error(leave_application, d):
+	form_link = get_link_to_form("Leave Application", d.name)
+	msg = _("Employee {0} has already applied for {1} between {2} and {3} : {4}").format(
+		leave_application.employee, d["leave_type"], formatdate(d["from_date"]), formatdate(d["to_date"]), form_link
+	)
+	frappe.throw(msg, OverlapError)
 
 
 def on_doctype_update():
