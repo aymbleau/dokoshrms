@@ -20,6 +20,8 @@ from frappe.utils import (
 	nowdate,
 )
 
+import erpnext
+
 from hrms.hr.utils import (
 	create_additional_leave_ledger_entry,
 	get_earned_leaves,
@@ -445,28 +447,9 @@ def get_regional_number_of_leave_days(
 		],
 		as_dict=True,
 	)
+	holidays = get_holidays_for_leave_type(leave_type, employee, from_date, to_date)
 
-	if (
-		(leave_type.is_earned_leave
-		and leave_type.earned_leave_frequency == "Congés payés sur jours ouvrables")
-		or leave_type.calculate_in_business_days
-	):
-		holidays = [
-			d.holiday_date
-			for d in get_holidays_for_employee(employee, from_date, add_days(to_date, -1))
-			if not (d.weekly_off and d.holiday_date.weekday() == 5)
-		]
-	else:
-		holidays = [
-			d.holiday_date for d in get_holidays_for_employee(employee, from_date, add_days(to_date, -1))
-		]
-
-	next_expected_working_day = add_days(getdate(from_date), 1)
-	# If the first day is a saturday, it doesn't count as a leave
-	if next_expected_working_day.weekday() == 5:
-		next_expected_working_day = add_days(getdate(next_expected_working_day), 1)
-	while next_expected_working_day in holidays:
-		next_expected_working_day = add_days(getdate(next_expected_working_day), 1)
+	next_expected_working_day = get_next_expected_working_day(holidays, from_date)
 
 	number_of_days = 0
 	if cint(half_day) == 1:
@@ -489,6 +472,98 @@ def get_regional_number_of_leave_days(
 	return number_of_days, True
 
 
+def get_holidays_for_leave_type(leave_type, employee, from_date, to_date):
+	if (
+		(leave_type.is_earned_leave
+		and leave_type.earned_leave_frequency == "Congés payés sur jours ouvrables")
+		or leave_type.calculate_in_business_days
+	):
+		holidays = [
+			d.holiday_date
+			for d in get_holidays_for_employee(employee, from_date, add_days(to_date, -1))
+			if not (d.weekly_off and d.holiday_date.weekday() == 5)
+		]
+	else:
+		holidays = [
+			d.holiday_date for d in get_holidays_for_employee(employee, from_date, add_days(to_date, -1))
+		]
+
+	return holidays
+
+
+def get_next_expected_working_day(holidays, from_date):
+	next_expected_working_day = add_days(getdate(from_date), 1)
+	# If the first day is a saturday, it doesn't count as a leave
+	if next_expected_working_day.weekday() == 5:
+		next_expected_working_day = add_days(getdate(next_expected_working_day), 1)
+	while next_expected_working_day in holidays:
+		next_expected_working_day = add_days(getdate(next_expected_working_day), 1)
+
+	return next_expected_working_day
+
+
+def get_previous_expected_working_day(holidays, from_date):
+	previous_expected_working_day = add_days(getdate(from_date), -1)
+	# If the previous day is a sunday, it doesn't count as a leave
+	if previous_expected_working_day.weekday() == 6:
+		previous_expected_working_day = add_days(getdate(previous_expected_working_day), -2)
+	while previous_expected_working_day in holidays:
+		previous_expected_working_day = add_days(getdate(previous_expected_working_day), -1)
+
+	return previous_expected_working_day
+
+
 def daterange(start_date, end_date):
 	for n in range(int((end_date - start_date).days) + 1):
 		yield start_date + timedelta(n)
+
+
+@erpnext.allow_regional
+def validate_leave_overlap(leave_application):
+	from hrms.hr.doctype.leave_application.leave_application import throw_overlap_error
+
+	if not leave_application.name:
+		# hack! if name is null, it could cause problems with !=
+		leave_application.name = "New Leave Application"
+
+	leave_type = frappe.db.get_value(
+		"Leave Type",
+		leave_application.leave_type,
+		[
+			"include_holiday",
+			"is_earned_leave",
+			"earned_leave_frequency",
+			"calculate_in_business_days"
+		],
+		as_dict=True,
+	)
+
+	holidays = get_holidays_for_leave_type(leave_type, leave_application.employee, leave_application.from_date, leave_application.to_date)
+
+	next_expected_working_day = get_next_expected_working_day(holidays, leave_application.from_date)
+	previous_expected_working_day = get_previous_expected_working_day(holidays, leave_application.to_date)
+
+	leave_application_dt = frappe.qb.DocType("Leave Application")
+	for d in (
+		frappe.qb.from_(leave_application_dt)
+		.select(leave_application_dt.name, leave_application_dt.leave_type, leave_application_dt.posting_date)
+		.select(leave_application_dt.from_date, leave_application_dt.to_date, leave_application_dt.total_leave_days)
+		.select(leave_application_dt.half_day_date)
+		.where((leave_application_dt.employee == leave_application.employee) & (leave_application_dt.name != leave_application.name))
+		.where((leave_application_dt.to_date > next_expected_working_day) & (leave_application_dt.from_date < previous_expected_working_day))
+	).run(as_dict=True):
+		if (
+			cint(leave_application.half_day) == 1
+			and getdate(leave_application.half_day_date) == getdate(d.half_day_date)
+			and (
+				flt(leave_application.total_leave_days) == 0.5
+				or getdate(next_expected_working_day) == getdate(d.to_date)
+				or getdate(previous_expected_working_day) == getdate(d.from_date)
+			)
+		):
+
+			total_leaves_on_half_day = leave_application.get_total_leaves_on_half_day()
+			if total_leaves_on_half_day >= 1:
+				throw_overlap_error(leave_application, d)
+		else:
+			throw_overlap_error(leave_application, d)
