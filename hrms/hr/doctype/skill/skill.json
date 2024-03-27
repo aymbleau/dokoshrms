@@ -25,7 +25,7 @@
   }
  ],
  "links": [],
- "modified": "2022-08-03 15:48:29.876639",
+ "modified": "2024-03-27 13:10:42.663583",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Skill",
@@ -57,7 +57,7 @@
   }
  ],
  "quick_entry": 1,
- "sort_field": "modified",
+ "sort_field": "creation",
  "sort_order": "ASC",
  "states": [],
  "track_changes": 1

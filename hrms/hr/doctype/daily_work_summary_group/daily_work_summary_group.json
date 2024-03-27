@@ -65,7 +65,7 @@
   }
  ],
  "links": [],
- "modified": "2022-08-03 15:51:05.523931",
+ "modified": "2024-03-27 13:06:49.230881",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Daily Work Summary Group",
@@ -85,7 +85,7 @@
   }
  ],
  "quick_entry": 1,
- "sort_field": "modified",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": []
 }

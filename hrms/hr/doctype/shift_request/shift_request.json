@@ -103,7 +103,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2023-02-24 16:58:06.268927",
+ "modified": "2024-03-27 13:10:40.687344",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Shift Request",
@@ -148,8 +148,7 @@
    "write": 1
   }
  ],
- "show_preview_popup": 1,
- "sort_field": "modified",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
  "title_field": "employee_name",
