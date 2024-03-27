@@ -328,7 +328,7 @@ class LeaveApplication(Document, PWANotificationsMixin):
 			select start_date, end_date from `tabSalary Slip`
 			where docstatus = 1 and employee = %s
 			and ((%s between start_date and end_date) or (%s between start_date and end_date))
-			order by modified desc limit 1
+			order by creation desc limit 1
 		""",
 			(self.employee, self.to_date, self.from_date),
 		)
@@ -1431,10 +1431,15 @@ def validate_leave_overlap(leave_application):
 		else:
 			throw_overlap_error(leave_application, d)
 
+
 def throw_overlap_error(leave_application, d):
 	form_link = get_link_to_form("Leave Application", d.name)
 	msg = _("Employee {0} has already applied for {1} between {2} and {3} : {4}").format(
-		leave_application.employee, d["leave_type"], formatdate(d["from_date"]), formatdate(d["to_date"]), form_link
+		leave_application.employee,
+		d["leave_type"],
+		formatdate(d["from_date"]),
+		formatdate(d["to_date"]),
+		form_link,
 	)
 	frappe.throw(msg, OverlapError)
 
