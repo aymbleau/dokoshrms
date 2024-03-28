@@ -19,7 +19,6 @@
  "label": "Shift & Attendance",
  "links": [
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Attendance",
@@ -189,16 +188,15 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Shifts",
    "link_count": 4,
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Shift Type",
@@ -209,7 +207,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Shift Assignment",
@@ -220,7 +217,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Shift Request",
@@ -231,18 +227,17 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Resource Planning",
+   "label": "Shift Assignment Tool",
    "link_count": 0,
-   "link_to": "resource-planning-view",
-   "link_type": "Page",
+   "link_to": "Shift Assignment Tool",
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
   }
  ],
- "modified": "2023-11-23 15:59:43.610610",
+ "modified": "2024-03-28 12:13:20.409086",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Shift & Attendance",
