@@ -71,7 +71,7 @@ class TestBulkSalaryStructureAssignment(FrappeTestCase):
 
 		args = {
 			"doctype": "Bulk Salary Structure Assignment",
-			"salary_structure": salary_structure,
+			"salary_structure": salary_structure.name,
 			"from_date": today,
 			"company": "_Test Company",
 		}
@@ -89,6 +89,7 @@ class TestBulkSalaryStructureAssignment(FrappeTestCase):
 			["salary_structure", "from_date", "company", "base", "variable"],
 			as_dict=1,
 		)
+
 		self.assertEqual(ssa1.salary_structure, salary_structure.name)
 		self.assertEqual(ssa1.from_date, today)
 		self.assertEqual(ssa1.company, "_Test Company")
