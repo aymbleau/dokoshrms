@@ -3,7 +3,6 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import (
 	add_days,
 	add_months,
-	date_diff,
 	flt,
 	get_first_day,
 	get_last_day,
@@ -399,28 +398,6 @@ class TestLeaveAllocation(FrappeTestCase):
 		# and full leaves for the remaining 2 months i.e. Apr and May = 2 leaves
 		self.assertEqual(leaves_allocated, 2.548)
 
-	def test_backdated_pro_rated_allocation(self):
-		# leave period started in Jan
-		start_date = getdate("2023-01-01")
-
-		# employee joined mid-month in Mar
-		self.employee.date_of_joining = getdate("2023-03-15")
-		self.employee.save()
-
-		# creating backdated allocation in May
-		frappe.flags.current_date = getdate("2023-05-16")
-		leave_policy_assignments = make_policy_assignment(
-			self.employee,
-			allocate_on_day="First Day",
-			start_date=start_date,
-			rounding="",
-		)
-		leaves_allocated = get_allocated_leaves(leave_policy_assignments[0])
-
-		# pro-rated leaves should be considered only for the month of DOJ i.e. Mar = 0.548 leaves
-		# and full leaves for the remaining 2 months i.e. Apr and May = 2 leaves
-		self.assertEqual(leaves_allocated, 2.548)
-
 	def test_no_pro_rated_leaves_allocated_before_effective_date(self):
 		start_date = get_first_day(add_months(getdate(), -1))
 		doj = add_days(start_date, 5)
@@ -531,22 +508,20 @@ def create_earned_leave_type(leave_type, allocate_on_day="Last Day", rounding=0.
 	).insert()
 
 
-def create_leave_period(name, start_date=None):
+def create_leave_period(name, start_date=None, end_date=None):
 	frappe.delete_doc_if_exists("Leave Period", name, force=1)
 
 	if not start_date:
 		start_date = get_first_day(getdate())
 
 	return frappe.get_doc(
-		dict(
-			name=name,
-			doctype="Leave Period",
-			from_date=start_date,
-			to_date=add_months(start_date, 12),
-			company="_Test Company",
-			is_active=1,
-			leave_types=frappe.get_all("Leave Type", fields=["name as leave_type"]),
-		)
+		name=name,
+		doctype="Leave Period",
+		from_date=start_date,
+		to_date=end_date or add_months(start_date, 12),
+		company="_Test Company",
+		is_active=1,
+		leave_types=frappe.get_all("Leave Type", fields=["name as leave_type"]),
 	).insert()
 
 
@@ -556,12 +531,15 @@ def make_policy_assignment(
 	rounding=0.5,
 	earned_leave_frequency="Monthly",
 	start_date=None,
+	end_date=None,
 	annual_allocation=12,
 	carry_forward=0,
 	assignment_based_on="Leave Period",
 ):
 	leave_type = create_earned_leave_type("Test Earned Leave", allocate_on_day, rounding)
-	leave_period = create_leave_period("Test Earned Leave Period", start_date=start_date)
+	leave_period = create_leave_period(
+		"Test Earned Leave Period", start_date=start_date, end_date=end_date
+	)
 	leave_policy = frappe.get_doc(
 		{
 			"doctype": "Leave Policy",
