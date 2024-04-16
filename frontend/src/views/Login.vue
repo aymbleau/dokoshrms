@@ -34,6 +34,26 @@
 					</form>
 				</div>
 			</div>
+
+			<Dialog v-model="resetPassword">
+				<template #body-title>
+					<h2 class="text-lg font-bold">Reset Password</h2>
+				</template>
+				<template #body-content>
+					<p>
+						Your password has expired. Please reset your password to continue
+					</p>
+				</template>
+				<template #actions>
+					<a
+						class="inline-flex items-center justify-center gap-2 transition-colors focus:outline-none text-white bg-gray-900 hover:bg-gray-800 active:bg-gray-700 focus-visible:ring focus-visible:ring-gray-400 h-7 text-base px-2 rounded"
+						:href="resetPasswordLink"
+						target="_blank"
+					>
+						Go to Reset Password page
+					</a>
+				</template>
+			</Dialog>
 		</ion-content>
 	</ion-page>
 </template>
