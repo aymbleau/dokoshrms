@@ -32,6 +32,8 @@ def calculate_annual_eligible_hra_exemption(doc):
 
 		period_start_date = frappe.db.get_value("Payroll Period", doc.payroll_period, "start_date")
 
+		period_start_date = frappe.db.get_value("Payroll Period", doc.payroll_period, "start_date")
+
 		assignment_dates = []
 		for assignment in assignments:
 			# if assignment is before payroll period, use period start date to get the correct days
