@@ -32,15 +32,6 @@ class OverlappingShiftAttendanceError(frappe.ValidationError):
 	pass
 
 
-ATTENDANCE_COLOR_STATUSES = {
-	"Present": "green",
-	"Work From Home": "green",
-	"Absent": "red",
-	"On Leave": "grey",
-	"Half Day": "orange",
-}
-
-
 class Attendance(Document):
 	def validate(self):
 		from erpnext.controllers.status_updater import validate_status
@@ -239,23 +230,32 @@ class Attendance(Document):
 
 
 @frappe.whitelist()
-def get_events(start, end, filters=None):
+def get_events(start, end, filters=None, fields=None):
 	from frappe.desk.reportview import get_filters_cond
-
-	events = []
 
 	employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user})
 
 	events = []
 
+	filters = frappe.parse_json(filters)
+	if not filters or not any("employee" in f for f in filters):
+		employees = frappe.db.get_list("Employee", pluck="name")
+		filters.append({"employee": ("in", employees)})
+	else:
+		employee_filter = [f for f in filters if "employee" in f][0]
+		employees = [employee_filter[3]] if isinstance(employee_filter[3], str) else employee_filter[3]
+
 	conditions = get_filters_cond("Attendance", filters, [])
 	add_attendance(events, start, end, conditions=conditions)
-	add_holidays(events, start, end, employee)
+	for employee in employees:
+		add_holidays(events, start, end, employee=employee, fields=fields)
+
 	return events
 
 
 def add_attendance(events, start, end, conditions=None):
-	query = """select name, attendance_date, status, employee_name
+	query = """select name, attendance_date, status, employee,
+		department, company, employee_name, docstatus
 		from `tabAttendance` where
 		attendance_date between %(from_date)s and %(to_date)s
 		and docstatus < 2"""
@@ -269,32 +269,38 @@ def add_attendance(events, start, end, conditions=None):
 			"doctype": "Attendance",
 			"start": d.attendance_date,
 			"end": d.attendance_date,
-			"title": f"{d.employee_name}: {cstr(d.status)}",
+			"title": f"{cstr(d.employee_name)}: {cstr(_(d.status))}",
 			"status": d.status,
 			"docstatus": d.docstatus,
-			"color": ATTENDANCE_COLOR_STATUSES.get(d.status),
 			"classNames": "wrapped-title",
+			"all_day": 1,
+			"employee": d.employee,
+			"company": d.company,
+			"department": d.department
 		}
 		if e not in events:
 			events.append(e)
 
 
-def add_holidays(events, start, end, employee=None):
+def add_holidays(events, start, end, employee=None, fields=None):
 	holidays = get_holidays_for_employee(employee, start, end)
 	if not holidays:
 		return
 
 	for holiday in holidays:
-		events.append(
-			{
-				"doctype": "Holiday",
-				"start": holiday.holiday_date,
-				"end": holiday.holiday_date,
-				"title": _("Holiday") + ": " + cstr(holiday.description),
-				"name": holiday.name,
-				"allDay": 1,
-			}
-		)
+		holiday_event = {
+			"doctype": "Holiday",
+			"start": holiday.holiday_date,
+			"end": holiday.holiday_date,
+			"title": _("Holiday") + ": " + cstr(holiday.description),
+			"name": holiday.name if fields else _("Holiday") + ": " + cstr(holiday.description),
+			"all_day": 1,
+		}
+
+		if holiday_event not in events:
+			if fields:
+				holiday_event["employee"] = employee
+			events.append(holiday_event)
 
 
 def mark_attendance(

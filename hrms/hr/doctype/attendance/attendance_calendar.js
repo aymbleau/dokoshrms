@@ -6,8 +6,9 @@ frappe.views.calendar["Attendance"] = {
 		end: "end",
 		id: "name",
 		title: "title",
-		allDay: "allDay",
+		allDay: "all_day",
 		color: "color",
+		secondary_status: "status",
 	},
 	get_css_class: function (data) {
 		if (data.doctype === "Holiday") return "default";
@@ -19,12 +20,22 @@ frappe.views.calendar["Attendance"] = {
 			return "success";
 		}
 	},
+	secondary_status_color: {
+		"Present": "green",
+		"Work From Home": "red",
+		"Absent": "red",
+		"On Leave": "red",
+		"Half Day": "orange"
+	},
 	options: {
 		header: {
 			left: "prev,next today",
 			center: "title",
 			right: "month",
 		},
+		displayEventTime: false
 	},
 	get_events_method: "hrms.hr.doctype.attendance.attendance.get_events",
+	default_resource: "employee",
+	excluded_resources: ["naming_series", "status", "shift", "leave_type", "leave_application", "attendance_request"]
 };
