@@ -230,7 +230,7 @@
    "table_fieldname": "expenses"
   }
  ],
- "modified": "2024-01-25 14:47:36.395049",
+ "modified": "2024-04-30 13:56:37.436149",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Expense",
@@ -238,6 +238,8 @@
  "owner": "Administrator",
  "permissions": [
   {
+   "amend": 1,
+   "cancel": 1,
    "create": 1,
    "delete": 1,
    "email": 1,
@@ -248,9 +250,12 @@
    "role": "System Manager",
    "select": 1,
    "share": 1,
+   "submit": 1,
    "write": 1
   },
   {
+   "amend": 1,
+   "cancel": 1,
    "create": 1,
    "delete": 1,
    "email": 1,
@@ -262,6 +267,7 @@
    "role": "Employee",
    "select": 1,
    "share": 1,
+   "submit": 1,
    "write": 1
   }
  ],
