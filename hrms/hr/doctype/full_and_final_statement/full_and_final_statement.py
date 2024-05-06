@@ -120,7 +120,6 @@ class FullandFinalStatement(Document):
 
 	def get_receivable_component(self):
 		return [
-			"Loan",
 			"Employee Advance",
 		]
 
