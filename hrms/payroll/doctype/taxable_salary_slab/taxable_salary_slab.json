@@ -41,7 +41,8 @@
    "fieldname": "condition",
    "fieldtype": "Code",
    "in_list_view": 1,
-   "label": "Condition"
+   "label": "Condition",
+   "options": "PythonExpression"
   },
   {
    "fieldname": "column_break_5",

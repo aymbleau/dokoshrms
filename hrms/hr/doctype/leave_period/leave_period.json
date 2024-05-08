@@ -8,8 +8,10 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+   "title",
   "from_date",
   "to_date",
+  "leave_types",
   "is_active",
   "column_break_3",
   "company",
@@ -53,7 +55,20 @@
    "fieldtype": "Link",
    "label": "Holiday List for Optional Leave",
    "options": "Holiday List"
-  }
+  },
+  {
+    "fieldname": "leave_types",
+    "fieldtype": "Table MultiSelect",
+    "label": "Leave Types",
+    "options": "Leave Period Types",
+    "reqd": 1
+   },
+   {
+    "fieldname": "title",
+    "fieldtype": "Data",
+    "hidden": 1,
+    "label": "Title"
+}
  ],
  "links": [],
  "modified": "2024-03-27 13:10:01.453851",
@@ -104,5 +119,6 @@
  "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
+ "title_field": "title",
  "track_changes": 1
 }
