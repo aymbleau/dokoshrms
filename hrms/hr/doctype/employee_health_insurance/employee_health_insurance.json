@@ -21,7 +21,7 @@
   }
  ],
  "links": [],
- "modified": "2022-08-03 15:51:05.099042",
+ "modified": "2024-03-27 13:09:39.535296",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Employee Health Insurance",
@@ -50,7 +50,7 @@
   }
  ],
  "quick_entry": 1,
- "sort_field": "modified",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
  "title_field": "health_insurance_name",

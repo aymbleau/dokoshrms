@@ -156,13 +156,13 @@
  "idx": 1,
  "istable": 1,
  "links": [],
- "modified": "2024-03-26 17:55:45.599271",
+ "modified": "2024-03-27 13:09:44.085960",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Expense Claim Detail",
  "owner": "Administrator",
  "permissions": [],
- "sort_field": "modified",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": []
 }

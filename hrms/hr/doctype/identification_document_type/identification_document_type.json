@@ -17,7 +17,7 @@
   }
  ],
  "links": [],
- "modified": "2022-08-03 15:51:03.537672",
+ "modified": "2024-03-27 13:09:50.249558",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Identification Document Type",
@@ -37,7 +37,7 @@
   }
  ],
  "quick_entry": 1,
- "sort_field": "modified",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": []
 }

@@ -27,27 +27,27 @@
    "reqd": 1
   },
   {
-   "fieldname": "column_break_rlao",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "tax_template",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Tax Template",
-   "options": "Purchase Taxes and Charges Template"
-  }
+    "fieldname": "column_break_rlao",
+    "fieldtype": "Column Break"
+   },
+   {
+    "fieldname": "tax_template",
+    "fieldtype": "Link",
+    "in_list_view": 1,
+    "label": "Tax Template",
+    "options": "Purchase Taxes and Charges Template"
+   }
  ],
  "istable": 1,
  "links": [],
- "modified": "2023-12-30 21:43:35.807043",
+ "modified": "2024-03-27 13:09:43.837394",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Expense Claim Account",
  "owner": "Administrator",
  "permissions": [],
  "quick_entry": 1,
- "sort_field": "modified",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": []
 }

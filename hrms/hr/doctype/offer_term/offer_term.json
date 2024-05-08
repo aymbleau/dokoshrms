@@ -20,7 +20,7 @@
   }
  ],
  "links": [],
- "modified": "2022-08-03 15:51:09.275828",
+ "modified": "2024-03-27 13:10:06.439022",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Offer Term",
@@ -35,7 +35,7 @@
   }
  ],
  "quick_entry": 1,
- "sort_field": "modified",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": []
 }

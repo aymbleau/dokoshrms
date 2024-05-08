@@ -82,28 +82,6 @@ class Interview(Document):
 		status_map = {"Cleared": "Accepted", "Rejected": "Rejected"}
 		return status_map.get(self.status, None)
 
-	def show_job_applicant_update_dialog(self):
-		job_applicant_status = self.get_job_applicant_status()
-		if not job_applicant_status:
-			return
-
-		job_application_name = frappe.db.get_value("Job Applicant", self.job_applicant, "applicant_name")
-
-		frappe.msgprint(
-			_("Do you want to update the Job Applicant {0} as {1} based on this interview result?").format(
-				frappe.bold(job_application_name), frappe.bold(job_applicant_status)
-			),
-			title=_("Update Job Applicant"),
-			primary_action={
-				"label": _("Mark as {0}").format(job_applicant_status),
-				"server_action": "hrms.hr.doctype.interview.interview.update_job_applicant_status",
-				"args": {"job_applicant": self.job_applicant, "status": job_applicant_status},
-			},
-		)
-
-	def get_job_applicant_status(self) -> str | None:
-		status_map = {"Cleared": "Accepted", "Rejected": "Rejected"}
-		return status_map.get(self.status, None)
 
 	@frappe.whitelist()
 	def reschedule_interview(self, scheduled_on, from_time, to_time):
@@ -187,7 +165,7 @@ def get_feedback(interview: str) -> list[dict]:
 		.left_join(employee)
 		.on(interview_feedback.interviewer == employee.user_id)
 		.where((interview_feedback.interview == interview) & (interview_feedback.docstatus == 1))
-		.orderby(interview_feedback.modified)
+		.orderby(interview_feedback.creation)
 	).run(as_dict=True)
 
 
@@ -231,13 +209,6 @@ def update_job_applicant_status(status: str, job_applicant: str):
 			alert=True,
 			indicator="red",
 		)
-
-
-@frappe.whitelist()
-def get_interviewers(interview_round):
-	return frappe.get_all(
-		"Interviewer", filters={"parent": interview_round}, fields=["user as interviewer"]
-	)
 
 
 def send_interview_reminder():

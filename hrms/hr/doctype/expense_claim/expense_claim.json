@@ -395,25 +395,24 @@
    "fieldname": "set_taxes_manually",
    "fieldtype": "Check",
    "label": "Set taxes manually"
-},
-{
- "fieldname": "unreconciled_amount",
- "fieldtype": "Currency",
- "label": "Unreconciled Amount",
- "no_copy": 1,
- "print_hide": 1,
- "read_only": 1
+  },
+  {
+   "fieldname": "unreconciled_amount",
+   "fieldtype": "Currency",
+   "label": "Unreconciled Amount",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
   }
  ],
  "icon": "uil uil-money-bill",
  "idx": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-05-04 05:35:12.040199",
+ "modified": "2024-03-27 13:09:43.559361",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Expense Claim",
- "name_case": "Title Case",
  "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
@@ -482,7 +481,7 @@
  ],
  "search_fields": "employee,employee_name",
  "show_name_in_global_search": 1,
- "sort_field": "modified",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": [
   {
