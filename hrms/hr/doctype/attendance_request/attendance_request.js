@@ -16,21 +16,20 @@ frappe.ui.form.on("Attendance Request", {
 						frappe.render_template("attendance_warnings", {
 							warnings: r.message || [],
 						}),
-						__("Attendance Warnings")
+						__("Attendance Warnings"),
 					);
 					frm.dashboard.show();
 				}
-			})
+			});
 		}
 	},
 
-	half_day: function(frm) {
-		if(frm.doc.half_day == 1){
-			frm.set_df_property('half_day_date', 'reqd', true);
+	half_day: function (frm) {
+		// @dokos
+		if (frm.doc.half_day == 1) {
+			frm.set_df_property("half_day_date", "reqd", true);
+		} else {
+			frm.set_df_property("half_day_date", "reqd", false);
 		}
-		else{
-			frm.set_df_property('half_day_date', 'reqd', false);
-		}
-	}
-
+	},
 });

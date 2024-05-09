@@ -56,7 +56,9 @@ class LeaveAllocation(Document):
 		company = frappe.get_cached_value("Employee", self.employee, "company")
 		leave_period = get_leave_period(self.from_date, self.to_date, company)
 		max_leaves_allowed = frappe.get_cached_value("Leave Type", self.leave_type, "max_leaves_allowed")
-		allow_over_allocation = frappe.get_cached_value("Leave Type", self.leave_type, "allow_over_allocation")
+		allow_over_allocation = frappe.get_cached_value(
+			"Leave Type", self.leave_type, "allow_over_allocation"
+		)
 
 		if max_leaves_allowed > 0 and not allow_over_allocation:
 			leave_allocated = 0
@@ -207,7 +209,7 @@ class LeaveAllocation(Document):
 
 			frappe.throw(
 				_("Reference")
-				+ ': <a href="/app/Form/Leave Allocation/{0}">{0}</a>'.format(leave_allocation[0][0]),
+				+ f': <a href="/app/Form/Leave Allocation/{leave_allocation[0][0]}">{leave_allocation[0][0]}</a>',
 				OverlapError,
 			)
 
@@ -250,9 +252,7 @@ class LeaveAllocation(Document):
 			and not frappe.db.get_value("Leave Type", self.leave_type, "is_earned_leave")
 			and not frappe.db.get_value("Leave Type", self.leave_type, "is_compensatory")
 		):
-			frappe.throw(
-				_("Total leaves allocated is mandatory for Leave Type {0}").format(self.leave_type)
-			)
+			frappe.throw(_("Total leaves allocated is mandatory for Leave Type {0}").format(self.leave_type))
 
 	def limit_carry_forward_based_on_max_allowed_leaves(self):
 		max_leaves_allowed = frappe.db.get_value("Leave Type", self.leave_type, "max_leaves_allowed")
@@ -279,13 +279,17 @@ class LeaveAllocation(Document):
 		if date_difference < self.total_leaves_allocated:
 			if frappe.db.get_value("Leave Type", self.leave_type, "allow_over_allocation"):
 				frappe.msgprint(
-					_("<b>Total Leaves Allocated</b> are more than the number of days in the allocation period"),
+					_(
+						"<b>Total Leaves Allocated</b> are more than the number of days in the allocation period"
+					),
 					indicator="orange",
 					alert=True,
 				)
 			else:
 				frappe.throw(
-					_("<b>Total Leaves Allocated</b> are more than the number of days in the allocation period"),
+					_(
+						"<b>Total Leaves Allocated</b> are more than the number of days in the allocation period"
+					),
 					exc=OverAllocationError,
 					title=_("Over Allocation"),
 				)
@@ -338,9 +342,7 @@ def get_previous_allocation(from_date, leave_type, employee):
 	return allocations[0] if allocations else None
 
 
-def get_leave_allocation_for_period(
-	employee, leave_type, from_date, to_date, exclude_allocation=None
-):
+def get_leave_allocation_for_period(employee, leave_type, from_date, to_date, exclude_allocation=None):
 	from frappe.query_builder.functions import Sum
 
 	Allocation = frappe.qb.DocType("Leave Allocation")

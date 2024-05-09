@@ -123,7 +123,13 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 	def on_cancel(self):
 		self.update_task_and_project()
-		self.ignore_linked_doctypes = ("GL Entry", "Stock Ledger Entry", "Payment Ledger Entry", "Unreconcile Payment", "Unreconcile Payment Entries")
+		self.ignore_linked_doctypes = (
+			"GL Entry",
+			"Stock Ledger Entry",
+			"Payment Ledger Entry",
+			"Unreconcile Payment",
+			"Unreconcile Payment Entries",
+		)
 		if self.payable_account:
 			self.make_gl_entries(cancel=True)
 
@@ -348,7 +354,8 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 					)
 					for d in self.expenses:
 						d.net_expense_amount = flt(
-							flt(d.sanctioned_amount) / (1 + flt(tax.rate / 100.0)), tax.precision("tax_amount")
+							flt(d.sanctioned_amount) / (1 + flt(tax.rate / 100.0)),
+							tax.precision("tax_amount"),
 						)
 
 				else:
@@ -387,18 +394,22 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 					if row.included_in_print_rate and row.rate:
 						tax_amount = flt(
-							(expense.sanctioned_amount or 0.0) - (expense.sanctioned_amount or 0.0) / (1 + (row.rate or 0.0) / 100.0),
+							(expense.sanctioned_amount or 0.0)
+							- (expense.sanctioned_amount or 0.0) / (1 + (row.rate or 0.0) / 100.0),
 							row.precision("tax_amount"),
 						)
 
 						expense.net_expense_amount = flt(
-							(expense.sanctioned_amount or 0.0) / (1 + row.rate / 100.0), row.precision("tax_amount")
+							(expense.sanctioned_amount or 0.0) / (1 + row.rate / 100.0),
+							row.precision("tax_amount"),
 						)
 
 						total = expense.sanctioned_amount or 0.0
 
 					else:
-						tax_amount = flt(expense.sanctioned_amount * row.rate / 100, row.precision("tax_amount"))
+						tax_amount = flt(
+							expense.sanctioned_amount * row.rate / 100, row.precision("tax_amount")
+						)
 
 						total = tax_amount + expense.sanctioned_amount
 
@@ -464,7 +475,9 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 				expense.tax_template = get_tax_template(expense.expense_type, self.company)
 
 	def update_unreconciled_amount(self):
-		self.db_set("unreconciled_amount", self.total_sanctioned_amount if self.is_paid else 0, update_modified=False)
+		self.db_set(
+			"unreconciled_amount", self.total_sanctioned_amount if self.is_paid else 0, update_modified=False
+		)
 
 
 def update_reimbursed_amount(doc):
