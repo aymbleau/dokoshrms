@@ -39,10 +39,10 @@ class TestIncomeTaxComputation(FrappeTestCase):
 			"employee_tax_computation@example.com",
 			company="_Test Company",
 			date_of_joining=getdate("01-10-2021"),
-			department="All Departments"
+			department="All Departments",
 		)
 
-		self.payroll_period = create_payroll_period(name="_Test Payroll Period", company="_Test Company")
+		self.payroll_period = create_payroll_period(name="_Test Payroll Period 1", company="_Test Company")
 
 		self.income_tax_slab = create_tax_slab(
 			self.payroll_period,
