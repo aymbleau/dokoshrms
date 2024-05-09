@@ -156,13 +156,13 @@ $.extend(hrms, {
 		let indicator = "green";
 
 		if (failure.length) {
-			message += __("Failed to {0} {1} for employees:", [action, doctype]);
+			message += __("Failed to create/submit {0} for employees:", [doctype]);
 			message += " " + frappe.utils.comma_and(failure) + "<hr>";
 			message += __(
-				"Check <a href='/app/List/Error Log?reference_doctype={0}'>{1}</a> for more details",
+				"Check <a href='/app/error-log?reference_doctype={0}'>{1}</a> for more details",
 				[doctype, __("Error Log")]
 			);
-			title = __("Failure");
+			title = __("Creation Failed");
 			indicator = "red";
 
 			if (success.length) {
@@ -173,10 +173,8 @@ $.extend(hrms, {
 		}
 
 		if (success.length) {
-			message += __("Successfully {0} {1} for the following employees:", [
-				action_past,
-				doctype,
-			]);
+			message += __("Successfully created {0} for employees:", [doctype]);
+
 			message += __(
 				"<table class='table table-bordered'><tr><th>{0}</th><th>{1}</th></tr>",
 				[__("Employee"), doctype]
