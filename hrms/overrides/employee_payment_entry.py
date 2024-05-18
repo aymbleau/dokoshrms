@@ -41,11 +41,7 @@ class EmployeePaymentEntry(PaymentEntry):
 					continue
 
 				ref_details = get_payment_reference_details(
-					d.reference_doctype,
-					d.reference_name,
-					self.party_account_currency,
-					self.party_type,
-					self.party,
+					d.reference_doctype, d.reference_name, self.party_account_currency
 				)
 
 				# Only update exchange rate when the reference is Journal Entry
@@ -206,17 +202,13 @@ def get_paid_amount_and_received_amount(
 
 
 @frappe.whitelist()
-def get_payment_reference_details(
-	reference_doctype, reference_name, party_account_currency, party_type=None, party=None
-):
+def get_payment_reference_details(reference_doctype, reference_name, party_account_currency):
 	if reference_doctype in ("Expense Claim", "Employee Advance", "Gratuity"):
 		return get_reference_details_for_employee(
 			reference_doctype, reference_name, party_account_currency
 		)
 	else:
-		return get_reference_details(
-			reference_doctype, reference_name, party_account_currency, party_type, party
-		)
+		return get_reference_details(reference_doctype, reference_name, party_account_currency)
 
 
 @frappe.whitelist()
