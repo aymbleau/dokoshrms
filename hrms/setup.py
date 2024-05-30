@@ -810,15 +810,6 @@ SALARY_SLIP_LOAN_FIELDS = {
 			"read_only": 1,
 			"insert_after": "loan_cb_1",
 		},
-		{
-			"fieldname": "loan_repayment_entry",
-			"fieldtype": "Link",
-			"label": "Loan Repayment Entry",
-			"no_copy": 1,
-			"options": "Loan Repayment",
-			"read_only": 1,
-			"insert_after": "total_payment",
-		},
 	],
 	"Loan": [
 		{
