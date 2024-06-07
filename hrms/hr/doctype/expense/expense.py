@@ -2,6 +2,7 @@
 # For license information, please see license.txt
 
 import frappe
+from frappe import _
 from frappe.model.document import Document
 from frappe.model.mapper import get_mapped_doc
 from frappe.utils import flt
@@ -11,6 +12,8 @@ class Expense(Document):
 	def validate(self):
 		self.set_status(False)
 		self.calculate_totals()
+		self.validate_cost_center()
+		self.validate_project()
 
 	def set_status(self, commit=True):
 		if self.docstatus.is_draft():
@@ -40,6 +43,30 @@ class Expense(Document):
 
 	def on_cancel(self):
 		self.set_status(False)
+
+	def validate_cost_center(self):
+		if not self.cost_center:
+			return
+
+		cost_center_company = frappe.get_cached_value("Cost Center", self.cost_center, "company")
+		if cost_center_company != self.company:
+			frappe.throw(
+				_("Cost Center {1} does not belong to company {2}").format(
+					frappe.bold(self.idx), frappe.bold(self.cost_center), frappe.bold(self.company)
+				)
+			)
+
+	def validate_project(self):
+		if not self.project:
+			return
+
+		project_company = frappe.get_cached_value("Project", self.project, "company")
+		if project_company and project_company != self.company:
+			frappe.throw(
+				_("Project {1} does not belong to company {2}").format(
+					frappe.bold(self.idx), frappe.bold(self.project), frappe.bold(self.company)
+				)
+			)
 
 
 @frappe.whitelist()
