@@ -1,7 +1,21 @@
 // Copyright (c) 2023, Frappe Technologies Pvt. Ltd. and contributors
 // For license information, please see license.txt
 
+frappe.provide("erpnext.accounts.dimensions");
+
 frappe.ui.form.on("Expense", {
+	onload(frm) {
+		frm.set_query("project", function (doc) {
+			return {
+				query: "erpnext.controllers.queries.get_project_name",
+				filters: {
+					company: doc.company,
+				},
+			};
+		});
+
+		erpnext.accounts.dimensions.setup_dimension_filters(frm, frm.doctype);
+	},
 	refresh(frm) {
 		if (!frm.doc.receipt) {
 			frm.trigger("show_file_uploader");
@@ -136,6 +150,10 @@ frappe.ui.form.on("Expense", {
 		frm.set_value("grand_total", frm.doc.expense_details.reduce((acc, row) => acc + row.amount, 0)); // TTC
 		frm.set_value("net_amount", frm.doc.expense_details.reduce((acc, row) => acc + row.net_amount, 0)); // TTC
 		frm.set_value("tax_amount", frm.doc.expense_details.reduce((acc, row) => acc + row.tax_amount, 0)); // TTC
+	},
+
+	company(frm) {
+		erpnext.accounts.dimensions.update_dimension(frm, frm.doctype);
 	}
 });
 
