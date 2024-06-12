@@ -60,11 +60,13 @@ frappe.ui.form.on("Salary Structure Assignment", {
 		}
 
 		if (frm.doc.docstatus === 1)
-			frm.add_custom_button(__("Preview Salary Slip"), function () {
-				frm.trigger("preview_salary_slip");
-			},
-			__("Actions"),
-		);
+			frm.add_custom_button(
+				__("Preview Salary Slip"),
+				function () {
+					frm.trigger("preview_salary_slip");
+				},
+				__("Actions"),
+			);
 	},
 
 	employee: function (frm) {
@@ -103,6 +105,7 @@ frappe.ui.form.on("Salary Structure Assignment", {
 					args: {
 						source_name: frm.doc.salary_structure,
 						employee: frm.doc.employee,
+						posting_date: frm.doc.from_date,
 						as_print: 1,
 						print_format: print_format,
 						for_preview: 1,
