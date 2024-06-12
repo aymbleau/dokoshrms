@@ -147,7 +147,7 @@ class TestLeavePolicyAssignment(FrappeTestCase):
 		today_date = getdate()
 
 		leave_policy_assignment = frappe.new_doc("Leave Policy Assignment")
-		leave_policy_assignment.employee = self.employee
+		leave_policy_assignment.employee = self.employee.name
 		leave_policy_assignment.leave_policy = leave_policy.name
 		leave_policy_assignment.effective_from = getdate(get_first_day(today_date))
 		leave_policy_assignment.effective_to = getdate(get_year_ending(today_date))
