@@ -1,9 +1,15 @@
+from typing import TYPE_CHECKING
+
 import frappe
 from frappe import _
 from frappe.model import get_permitted_fields
 from frappe.model.workflow import get_workflow_name
 from frappe.query_builder import Order
 from frappe.utils import getdate, strip_html
+
+if TYPE_CHECKING:
+	from frappe.workflow.doctype.workflow.workflow import Workflow
+
 
 SUPPORTED_FIELD_TYPES = [
 	"Link",
@@ -450,6 +456,63 @@ def get_expense_approval_details(employee: str) -> dict:
 	)
 
 
+# Expense
+
+
+@frappe.whitelist()
+def get_expense_summary(employee: str) -> dict:
+	from frappe.query_builder.functions import Sum
+	from frappe.utils.data import get_first_day
+
+	Expense = frappe.qb.DocType("Expense")
+
+	workflow_name = get_workflow_name("Expense")
+	workflow: "Workflow | None" = frappe.get_doc("Workflow", workflow_name) if workflow_name else None
+
+	if workflow:
+		workflow_state_field = workflow.workflow_state_field or "workflow_state"
+		case_pending = Expense.field(workflow_state_field) == "Pending"
+		case_approved = Expense.field(workflow_state_field) == "Approved"
+		case_rejected = Expense.field(workflow_state_field) == "Rejected"
+
+	else:
+		case_pending = Expense.status == "Draft"
+		case_approved = Expense.status == "Claimed"
+		case_rejected = Expense.status == "Unclaimed"
+
+	pending_expenses_case = frappe.qb.terms.Case().when(case_pending, Expense.grand_total).else_(0)
+	approved_expenses_case = frappe.qb.terms.Case().when(case_approved, Expense.grand_total).else_(0)
+	rejected_expenses_case = frappe.qb.terms.Case().when(case_rejected, Expense.grand_total).else_(0)
+
+	sum_pending_expenses = Sum(pending_expenses_case).as_("total_draft_amount")
+	sum_approved_expenses = Sum(approved_expenses_case).as_("total_claimed_amount")
+	sum_rejected_expenses = Sum(rejected_expenses_case).as_("total_unclaimed_amount")
+
+	sums = [
+		sum_pending_expenses,
+		sum_approved_expenses,
+		sum_rejected_expenses,
+	]
+
+	summary = (
+		frappe.qb.from_(Expense)
+		.select(
+			*sums,
+			Expense.company,
+		)
+		.where(
+			(Expense.docstatus != 2)
+			& (Expense.employee == employee)
+			& (Expense.expense_date >= get_first_day(None))
+		)
+	).run(as_dict=True)[0]
+
+	currency = frappe.db.get_value("Company", summary.company, "default_currency")
+	summary["currency"] = currency
+
+	return summary
+
+
 # Employee Advance
 @frappe.whitelist()
 def get_employee_advance_balance(employee: str) -> list[dict]:
@@ -642,6 +705,7 @@ def get_allowed_states_for_workflow(workflow: dict, user_id: str) -> list[str]:
 	return [
 		transition.state for transition in workflow.transitions if transition.allowed in user_roles
 	]
+
 
 
 # Permissions
