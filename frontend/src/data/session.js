@@ -50,7 +50,7 @@ export const session = reactive({
 })
 
 export const websiteSettings = createResource({
-    url: "hrms.api.get_website_settings",
-    auto: true,
-    cache: "hrms:website_settings",
+	url: "hrms.api.get_website_settings",
+	auto: true,
+	cache: "hrms:website_settings",
 });
