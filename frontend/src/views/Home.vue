@@ -38,10 +38,12 @@ const quickLinks = [
 		title: "Request an Advance",
 		route: "EmployeeAdvanceFormView",
 	},
-	{
-		icon: markRaw(SalaryIcon),
-		title: "View Salary Slips",
-		route: "SalarySlipsDashboard",
-	},
+	/** //@dokos
+	*{
+	*	icon: markRaw(SalaryIcon),
+	*	title: "View Salary Slips",
+	*	route: "SalarySlipsDashboard",
+	*},
+	*/
 ]
 </script>
