@@ -3,8 +3,16 @@
 		<ion-content class="ion-padding">
 			<div class="flex h-screen w-screen flex-col justify-center bg-white">
 				<div class="flex flex-col mx-auto gap-3 items-center">
-					<FrappeHRLogo class="h-8 w-8" />
-					<div class="text-3xl font-semibold text-gray-900 text-center">Login to Frappe HR</div>
+					<img v-if="websiteSettings.data?.app_logo" :src="websiteSettings.data.app_logo" alt="Logo" class="h-8 w-8" />
+					<FrappeHRLogo v-else class="h-8 w-8" />
+
+					<div class="text-3xl font-semibold text-gray-900 text-center">
+						{{ websiteSettings.data?.app_name || __("Dokos HR") }}
+					</div>
+
+					<div class="text-md font-bold text-gray-800 text-center">
+						{{ __("Login") }}
+					</div>
 				</div>
 
 				<div class="mx-auto mt-10 w-full px-8 sm:w-96">
@@ -88,8 +96,8 @@
 
 <script setup>
 import { IonPage, IonContent } from "@ionic/vue"
-import { inject, reactive, ref } from "vue"
-import { onMounted, Input, Button, ErrorMessage, Dialog } from "frappe-ui"
+import { inject, reactive, ref, onMounted } from "vue"
+import { Input, Button, ErrorMessage, Dialog } from "frappe-ui"
 import { websiteSettings } from "../data/session"
 import FrappeHRLogo from "@/components/icons/FrappeHRLogo.vue"
 
