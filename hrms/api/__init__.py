@@ -648,3 +648,12 @@ def get_allowed_states_for_workflow(workflow: dict, user_id: str) -> list[str]:
 @frappe.whitelist()
 def get_permitted_fields_for_write(doctype: str) -> list[str]:
 	return get_permitted_fields(doctype, permission_type="write")
+
+# Pwa information front
+@frappe.whitelist(allow_guest=True)
+def get_website_settings() -> dict:
+    settings = frappe.get_single("Website Settings")
+    return frappe._dict(
+        app_name=settings.app_name,
+        app_logo=settings.app_logo,
+    )

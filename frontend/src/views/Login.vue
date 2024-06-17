@@ -3,9 +3,14 @@
 		<ion-content class="ion-padding">
 			<div class="flex h-screen w-screen flex-col justify-center bg-white">
 				<div class="flex flex-col mx-auto gap-3 items-center">
-					<FrappeHRLogo class="h-8 w-8" />
+					<img
+					v-if="webSiteSettings.data"
+					:src="webSiteSettings.data.app_logo"
+					alt="Logo"
+					class="h-8 w-8 mb-4"
+				  />
 					<div class="text-3xl font-semibold text-gray-900 text-center">
-						{{ __("Login to Frappe HR") }}
+						{{ __("Login to") }} {{ webSiteSettings.data ? webSiteSettings.data.app_name : '' }}
 					</div>
 				</div>
 
@@ -60,9 +65,9 @@
 
 <script setup>
 import { IonPage, IonContent } from "@ionic/vue"
-import { inject, ref } from "vue"
+import { inject, ref, onMounted } from "vue"
 import { Input, Button, ErrorMessage, Dialog } from "frappe-ui"
-
+import { websiteSettings } from "../data/session"
 import FrappeHRLogo from "@/components/icons/FrappeHRLogo.vue"
 
 const email = ref(null)
@@ -87,4 +92,10 @@ async function submit(e) {
 		errorMessage.value = error.messages.join("\n")
 	}
 }
+
+onMounted(async () => {
+    await websiteSettings.fetch()
+})
+
+const webSiteSettings = websiteSettings
 </script>
