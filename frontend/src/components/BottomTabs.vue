@@ -49,12 +49,10 @@ const tabItems = [
 		title: "Expenses",
 		route: "/dashboard/expense-claims",
 	},
-	/** //@dokos
-	*{
-	*	icon: SalaryIcon,
-	*	title: "Salary",
-	*	route: "/dashboard/salary-slips",
-	*},
-	*/
+	// {
+	// 	icon: SalaryIcon, //@dokos
+	// 	title: "Salary",
+	// 	route: "/dashboard/salary-slips",
+	// },
 ]
 </script>
