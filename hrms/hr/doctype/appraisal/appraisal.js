@@ -90,12 +90,12 @@ frappe.ui.form.on("Appraisal", {
 					labels: labels,
 					datasets: [
 						{
-							name: "Maximum Score",
+							name: __("Maximum Score"),
 							chartType: "bar",
 							values: maximum_scores,
 						},
 						{
-							name: "Score Obtained",
+							name: __("Score Obtained"),
 							chartType: "bar",
 							values: scores,
 						},
