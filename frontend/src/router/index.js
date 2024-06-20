@@ -35,6 +35,11 @@ const routes = [
 				component: () => import("@/views/expense_claim/Dashboard.vue"),
 			},
 			{
+				path: "/dashboard/expense/new",
+				name: "NewExpenseClaimDashboard",
+				component: () => import("@/views/new_expense_claim/Form.vue"),
+			},
+			{
 				path: "/dashboard/salary-slips",
 				name: "SalarySlipsDashboard",
 				component: () => import("@/views/salary_slip/Dashboard.vue"),
