@@ -1,8 +1,4 @@
 <template>
-    <div class="flex flex-col w-full justify-center gap-2.5">
-        <div>
-            <Camera />
-        </div>
 	<div class="flex flex-col w-full justify-center gap-2.5">
 		<div class="flex flex-row items-center justify-between">
 			<div class="flex flex-row items-start gap-3 grow">
@@ -53,7 +49,6 @@ import ExpenseIcon from "@/components/icons/ExpenseIcon.vue"
 
 import { getCompanyCurrency } from "@/data/currencies"
 import { formatCurrency } from "@/utils/formatters"
-import Camera from "@/components/Camera.vue"
 
 const dayjs = inject("$dayjs")
 const __ = inject("$translate")

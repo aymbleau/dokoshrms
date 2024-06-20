@@ -140,7 +140,7 @@ frappe.ui.form.on("Expense", {
 
 	async calculate_total(frm) {
 		frm.doc.expense_details.map(d => {
-			tax_rate = d.tax_rate / 100.0;
+			tax_rate = (d.tax_rate || 0) / 100.0;
 			net_amount = d.amount / (1 + tax_rate) || 0.0;
 			tax_amount = (d.amount / (1 + tax_rate)) * tax_rate || 0.0;
 			frappe.model.set_value(d.doctype, d.name, "net_amount", net_amount)
@@ -169,7 +169,7 @@ async function get_vat_rate(frm, expense_type) {
 async function update_row(frm, cdt, cdn) {
 	const row = frappe.get_doc(cdt, cdn);
 	const tax_rate = await get_vat_rate(frm, row.expense_type);
-	frappe.model.set_value(cdt, cdn, "tax_rate", tax_rate);
+	frappe.model.set_value(cdt, cdn, "tax_rate", tax_rate || 0);
 	frm.trigger("calculate_total");
 }
 
