@@ -20,7 +20,7 @@
 				</tr>
 			</template>
 		</table>
-		
+
 		<form @submit.prevent="() => {}" class="mt-3 p-3 rounded border bg-gray-50">
 			<FormField v-model="data.expense_type" label="Expense Type" fieldtype="Link" options="Expense Claim Type" reqd />
 			<FormField v-model="data.amount" label="Amount" fieldtype="Currency" reqd />
@@ -34,7 +34,8 @@
 <script setup>
 import { reactive, computed, defineEmits, ref } from "vue"
 import FormField from "@/components/FormField.vue"
-import { Camera, CameraResultType } from '@capacitor/camera';
+import { Camera, CameraResultType } from '@capacitor/camera'
+import { FileAttachment } from "@/composables"
 
 // NOTE: cannot use 'submit' native event because Frappe UI forgets to add 'type' HTML attribute to buttons
 
@@ -79,6 +80,8 @@ function getRowColor(row) {
 	}
 }
 const imageUrl = ref('')
+
+
 
 async function takePicture() {
   try {
