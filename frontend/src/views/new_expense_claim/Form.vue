@@ -59,6 +59,7 @@ const expenseData = reactive({
 	net_amount: 0,
 	grand_total: 0,
 	expense_details: [],
+	receipt:"",
 })
 
 

@@ -1,15 +1,17 @@
 <template>
+	<ion-button @click="takePicture" >Expense</ion-button>
+	<img v-if="imageUrl" :src="imageUrl" alt="Expense Image" />
 	<div>
 		<table class="flex flex-col gap-1">
 			<th class="p-1 rounded flex flex-nowrap  gap-2">
-				<td class="text-left flex-1 font-bold">Expense Type</td>
-				<td class="text-center flex-1 ">Amount</td>
+				<td class="text-left flex-1">Expense</td>
+				<td class="text-center flex-1">Amount</td>
 				<td class="text-left flex-1 ">Tax Rate</td>
 			</th>
 
 			<template v-for="row in expense.expense_details">
 				<tr class="p-1 rounded border bg-gray-50 flex items-center gap-2" :class="getRowColor(row)" @click="setData(row)">
-					<td class="flex-1 font-bold">{{ row.expense_type }}</td>
+					<td class="flex-1 text-lg">{{ row.expense_type }}</td>
 					<td class="text-right flex-1 ">{{ row.amount }} €</td>
 					<td class="text-right flex-1 ">{{ row.tax_rate }} %</td>
 					<td>
@@ -18,19 +20,21 @@
 				</tr>
 			</template>
 		</table>
-
-		<form @submit.prevent="() => {}" class="m-2 p-2 bg-gray-50">
+		
+		<form @submit.prevent="() => {}" class="mt-3 p-3 rounded border bg-gray-50">
 			<FormField v-model="data.expense_type" label="Expense Type" fieldtype="Link" options="Expense Claim Type" reqd />
 			<FormField v-model="data.amount" label="Amount" fieldtype="Currency" reqd />
 			<FormField v-model="data.tax_rate" label="Tax Rate" fieldtype="Percent" reqd />
+			<FormField v-model="data.receipt" label="Receipt" fieldtype="Attach" :value="imageUrl" />
 			<Button class="scale-120" type="submit" @click="save" :icon="isNewRow ? 'plus-circle' : 'save'" variant="ghost" />
 		</form>
 	</div>
 </template>
 
 <script setup>
-import { reactive, computed, defineEmits } from "vue"
+import { reactive, computed, defineEmits, ref } from "vue"
 import FormField from "@/components/FormField.vue"
+import { Camera, CameraResultType } from '@capacitor/camera';
 
 // NOTE: cannot use 'submit' native event because Frappe UI forgets to add 'type' HTML attribute to buttons
 
@@ -49,6 +53,7 @@ const DEFAULTS = {
 	tax_rate: "",
 	net_amount: "",
 	tax_amount: "",
+	receipt: "",
 }
 const data = reactive({ ...DEFAULTS })
 
@@ -73,5 +78,20 @@ function getRowColor(row) {
 		return 'shadow-lg';
 	}
 }
+const imageUrl = ref('')
 
+async function takePicture() {
+  try {
+    const image = await Camera.getPhoto({
+      quality: 90,
+      allowEditing: true,
+      resultType: CameraResultType.Uri
+    });
+    imageUrl.value = image.webPath;
+    data.receipt = imageUrl.value
+    console.log('Image URL:', imageUrl.value);
+  } catch (error) {
+    console.error('Error taking picture:', error);
+  }
+}
 </script>

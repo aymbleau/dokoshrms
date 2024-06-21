@@ -22,8 +22,6 @@
   "build": "cd frontend && yarn build"
  },
  "dependencies": {
-  "@capacitor/camera": "^6.0.1",
-  "@capacitor/core": "^6.1.0",
   "html2canvas": "^1.4.1"
  }
 }
