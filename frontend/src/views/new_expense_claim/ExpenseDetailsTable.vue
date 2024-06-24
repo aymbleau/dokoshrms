@@ -1,5 +1,7 @@
 <template>
-	<ion-button @click="takePicture" >Expense</ion-button>
+	<ion-button color="dark" @click="takePicture" >Expense
+		<ion-icon slot="end" :icon="camera"></ion-icon>
+	</ion-button>
 	<img v-if="imageUrl" :src="imageUrl" alt="Expense Image" />
 	<div>
 		<table class="flex flex-col gap-1">
@@ -32,6 +34,8 @@
 </template>
 
 <script setup>
+import { IonButton, IonIcon } from '@ionic/vue';
+import { camera } from 'ionicons/icons';
 import { reactive, computed, defineEmits, ref } from "vue"
 import FormField from "@/components/FormField.vue"
 import { Camera, CameraResultType } from '@capacitor/camera'
