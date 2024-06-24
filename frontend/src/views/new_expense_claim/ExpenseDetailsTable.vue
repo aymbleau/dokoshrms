@@ -25,7 +25,7 @@
 			<FormField v-model="data.expense_type" label="Expense Type" fieldtype="Link" options="Expense Claim Type" reqd />
 			<FormField v-model="data.amount" label="Amount" fieldtype="Currency" reqd />
 			<FormField v-model="data.tax_rate" label="Tax Rate" fieldtype="Percent" reqd />
-			<FormField v-model="data.receipt" label="Receipt" fieldtype="Attach" :value="imageUrl" />
+			<FormField v-model="data.receipt" label="" fieldtype="Attach" :value="imageUrl" />
 			<Button class="scale-120" type="submit" @click="save" :icon="isNewRow ? 'plus-circle' : 'save'" variant="ghost" />
 		</form>
 	</div>
