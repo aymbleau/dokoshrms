@@ -9,6 +9,7 @@
 					<ExpenseDetailsTable
 						:expense="expenseData"
 						@upsertExpenseDetail="upsertExpenseDetail"
+						@setReceipt="setReceipt"
 					/>
 					<!-- :currency="expenseData.currency"
 					:isReadOnly="isFormReadOnly" -->
@@ -34,10 +35,6 @@ const formFields = createResource({
 		return applyFilters(getFilteredFields(fields))
 
 	},
-	// onSuccess(_) {
-	// 	employeeCurrency.reload()
-	// 	advanceAccount.reload()
-	// },
 })
 formFields.reload()
 
@@ -60,8 +57,10 @@ const expenseData = reactive({
 	grand_total: 0,
 	expense_details: [],
 	receipt:"",
+	name: `new-expense-${Math.random()}`,
 })
 
+// TODO: watch props?
 
 function getFilteredFields(fields) {
 	const excludeFields = ["naming_series"]
@@ -153,54 +152,9 @@ async function get_vat_rate(expense_type) {
 	});
 	return message.tax_rate;
 }
-// const expense = ref({
-//   description: '',
-//   amount: 0,
-//   date: ''
-// })
 
-// function submitForm() {
-
-//   $emit('addExpenseItem', { ...expense.value })
-
-
-//   expense.value.description = ''
-//   expense.value.amount = 0
-//   expense.value.date = ''
-// }
+async function setReceipt(fileAttachment) {
+	const fileDoc = await fileAttachment.upload('Expense',expenseData.name, 'receipt');
+	expenseData.receipt = fileDoc.file_url;
+}
 </script>
-
-<!-- <style scoped>
-.new-expense-item-form {
-  padding: 1em;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  background-color: #f9f9f9;
-}
-.new-expense-item-form h3 {
-  margin-top: 0;
-}
-.new-expense-item-form div {
-  margin-bottom: 1em;
-}
-</style> -->
-
-  <!-- <div class="new-expense-item-form">
-    <h3>New Expense Item</h3>
-    <form @submit.prevent="submitForm">
-      <div>
-        <label for="description">Description:</label>
-        <input type="text" v-model="expense.description" required />
-      </div>
-      <div>
-        <label for="amount">Amount:</label>
-        <input type="number" v-model="expense.amount" required />
-      </div>
-      <div>
-        <label for="date">Date:</label>
-        <input type="date" v-model="expense.date" required />
-      </div>
-      <button type="submit">Add Expense</button>
-      <button type="button" @click="$emit('cancel')">Cancel</button>
-    </form>
-  </div> -->

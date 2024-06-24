@@ -45,7 +45,7 @@ const props = defineProps({
 		required: true,
 	},
 })
-const emits = defineEmits(["upsertExpenseDetail", "deleteExpenseDetail"])
+const emits = defineEmits(["upsertExpenseDetail", "deleteExpenseDetail", "setReceipt"])
 
 const DEFAULTS = {
 	name: null,
@@ -79,9 +79,8 @@ function getRowColor(row) {
 		return 'shadow-lg';
 	}
 }
-const imageUrl = ref('')
 
-
+const imageUrl = ref('');
 
 async function takePicture() {
   try {
@@ -90,9 +89,18 @@ async function takePicture() {
       allowEditing: true,
       resultType: CameraResultType.Uri
     });
+
     imageUrl.value = image.webPath;
-    data.receipt = imageUrl.value
+    data.receipt = imageUrl.value;
     console.log('Image URL:', imageUrl.value);
+
+    const response = await fetch(image.webPath);
+    const blob = await response.blob();
+    const file = new File([blob], "photo.png", { type: blob.type });
+
+    const fileAttachment = new FileAttachment(file);
+	emits("setReceipt", fileAttachment)
+
   } catch (error) {
     console.error('Error taking picture:', error);
   }

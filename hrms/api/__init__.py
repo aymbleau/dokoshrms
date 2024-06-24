@@ -638,7 +638,7 @@ def upload_base64_file(content, filename, dt=None, dn=None, fieldname=None):
 			"attached_to_doctype": dt,
 			"attached_to_name": dn,
 			"attached_to_field": fieldname,
-			"folder": "Home",
+			# "folder": "Home",
 			"file_name": filename,
 			"content": file_content,
 			"is_private": 1,
