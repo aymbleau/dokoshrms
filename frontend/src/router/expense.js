@@ -1,6 +1,6 @@
 const routes = [
 	{
-		name: "NewExpenseClaimDashboard",
+		name: "NewExpense",
 		path: "/dashboard/expense/new",
 		component: () => import("@/views/expense/Form.vue"),
 	},
