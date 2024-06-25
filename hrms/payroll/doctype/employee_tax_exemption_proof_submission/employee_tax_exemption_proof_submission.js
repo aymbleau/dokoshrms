@@ -32,8 +32,11 @@ frappe.ui.form.on('Employee Tax Exemption Proof Submission', {
 		});
 	},
 
-	refresh: function(frm) {
-		if(frm.doc.docstatus === 0) {
+	refresh: function (frm) {
+		// hide attachments section in new forms in favor of the Attach Proof button against each proof
+		frm.toggle_display("attachments", frm.doc.attachments ? 1 : 0);
+
+		if (frm.doc.docstatus === 0) {
 			let filters = {
 				docstatus: 1,
 				company: frm.doc.company
