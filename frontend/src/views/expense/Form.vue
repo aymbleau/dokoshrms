@@ -13,19 +13,19 @@
 					/>
 					<!-- :currency="expenseData.currency"
 					:isReadOnly="isFormReadOnly" -->
-				</template>
 
+				</template>
 			</FormView>
 		</ion-content>
 	</ion-page>
 </template>
 
 <script setup>
-import { watch, inject, reactive } from 'vue'
+import { ref, inject, watch } from 'vue'
 import { IonPage, IonContent } from "@ionic/vue"
 import { createResource, frappeRequest } from "frappe-ui"
 import FormView from "@/components/FormView.vue"
-import ExpenseDetailsTable from './ExpenseDetailsTable.vue'
+import ExpenseDetailsTable from '../../components/ExpenseDetailsTable.vue'
 
 const formFields = createResource({
 	url: "hrms.api.get_doctype_fields",
@@ -47,8 +47,7 @@ const props = defineProps({
 
 const employee = inject("$employee")
 
-
-const expenseData = reactive({
+const expenseData = ref({
 	employee: employee.data.name,
 	employee_name: employee.data.employee_name,
 	company: employee.data.company,
@@ -56,9 +55,15 @@ const expenseData = reactive({
 	net_amount: 0,
 	grand_total: 0,
 	expense_details: [],
-	receipt:"",
+	receipt: "",
 	name: `new-expense-${Math.random()}`,
 })
+
+// watch(() => props.id, (newValue) => {
+// 	if (!newValue) {
+// 		expenseData.value.name = `new-expense-${Math.random()}`
+// 	}
+// }, { immediate: true })
 
 // TODO: watch props?
 
@@ -94,7 +99,7 @@ const tabs = [
 
 
 async function upsertExpenseDetail(newData) {
-	const table = expenseData.expense_details
+	const table = expenseData.value.expense_details
 
 	for (const row of table) {
 		if (row.name === newData.name) {
@@ -111,7 +116,7 @@ async function upsertExpenseDetail(newData) {
 }
 
 function deleteExpenseDetail(row) {
-	const table = expenseData.expense_details
+	const table = expenseData.value.expense_details
 	console.log("deleteExpenseDetail", row.name, table)
 	calculateTotals()
 }
@@ -120,7 +125,7 @@ function deleteExpenseDetail(row) {
 async function calculateTotals() {
 	// TODO: Récupérer taux de TVA selon Expense Claim type
 
-	const doc = expenseData
+	const doc = expenseData.value
 
 	for (const row of doc.expense_details) {
 		row.tax_rate = await get_vat_rate(row.expense_type)
@@ -147,14 +152,14 @@ async function get_vat_rate(expense_type) {
 		url: "/api/method/hrms.hr.doctype.expense.expense.get_vat_rate",
 		params: {
 			expense_type,
-			company: expenseData.company,
+			company: expenseData.value.company,
 		},
 	});
 	return message.tax_rate;
 }
 
 async function setReceipt(fileAttachment) {
-	const fileDoc = await fileAttachment.upload('Expense',expenseData.name, 'receipt');
-	expenseData.receipt = fileDoc.file_url;
+	const fileDoc = await fileAttachment.upload('Expense',expenseData.value.name, 'receipt');
+	expenseData.value.receipt = fileDoc.file_url;
 }
 </script>
