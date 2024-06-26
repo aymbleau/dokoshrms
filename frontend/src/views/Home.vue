@@ -43,8 +43,12 @@ const quickLinks = [
 =======
 		icon: markRaw(ExpenseIcon),
 		title: "New Expense",
+<<<<<<< HEAD
 		route: "Expense",
 >>>>>>> aa1f91ea (feat(pwa): prepare new view dashboard for expenses)
+=======
+		route: "NewExpense",
+>>>>>>> 6c6f6f37 (feat(pwa): dashboard for expense completed)
 	},
 	// {
 	// 	icon: markRaw(SalaryIcon), // @dokos

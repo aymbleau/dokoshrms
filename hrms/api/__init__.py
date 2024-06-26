@@ -415,6 +415,46 @@ def get_expense_claim_summary(employee: str) -> dict:
 
 	return summary
 
+@frappe.whitelist()
+def get_expense_summary(employee: str) -> dict:
+	from frappe.query_builder.functions import Sum
+	from frappe.utils.data import get_first_day
+
+	Expense = frappe.qb.DocType("Expense")
+
+	case_pending = Expense.status == "Draft"
+	case_approved = Expense.status == "Claimed"
+	case_rejected = Expense.status == "Unclaimed"
+
+	pending_expenses_case = frappe.qb.terms.Case().when(case_pending, Expense.grand_total).else_(0)
+	approved_expenses_case = frappe.qb.terms.Case().when(case_approved, Expense.grand_total).else_(0)
+	rejected_expenses_case = frappe.qb.terms.Case().when(case_rejected, Expense.grand_total).else_(0)
+
+	sum_pending_expenses = Sum(pending_expenses_case).as_("total_draft_amount")
+	sum_approved_expenses = Sum(approved_expenses_case).as_("total_claimed_amount")
+	sum_rejected_expenses = Sum(rejected_expenses_case).as_("total_unclaimed_amount")
+
+	sums = [
+		sum_pending_expenses,
+		sum_approved_expenses,
+		sum_rejected_expenses,
+	]
+
+	summary = (
+		frappe.qb.from_(Expense)
+		.select(
+			*sums,
+			Expense.company,
+		)
+		.where((Expense.docstatus != 2) & (Expense.employee == employee) & (Expense.expense_date >= get_first_day(None))) 
+	).run(as_dict=True)[0]
+
+	currency = frappe.db.get_value("Company", summary.company, "default_currency")
+	summary["currency"] = currency
+
+	return summary
+
+
 
 @frappe.whitelist()
 def get_expense_type_description(expense_type: str) -> str:
