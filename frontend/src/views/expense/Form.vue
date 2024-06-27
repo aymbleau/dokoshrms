@@ -3,7 +3,7 @@
 		<ion-content :fullscreen="true">
 			<FormView v-if="formFields.data" doctype="Expense" v-model="expenseData" :isSubmittable="true"
 				:fields="formFields.data" :id="props.id" :showAttachmentView="false"
-				:tabs="tabs" tabbed-view>
+				:tabs="tabs" tabbed-view showFormButton>
 
 				<template #expense_details="{ isFormReadOnly }">
 					<ExpenseDetailsTable
@@ -162,4 +162,5 @@ async function setReceipt(fileAttachment) {
 	const fileDoc = await fileAttachment.upload('Expense',expenseData.value.name, 'receipt');
 	expenseData.value.receipt = fileDoc.file_url;
 }
+
 </script>
