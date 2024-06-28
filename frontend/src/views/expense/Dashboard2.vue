@@ -29,7 +29,7 @@ import ExpenseItem from './ExpenseItem.vue';
 const listResource = createListResource({
     auto: true,
     doctype: 'Expense',
-    fields: ['name', 'employee', 'grand_total', 'status', 'expense_date', 'company', 'description'],
+    fields: ['name', 'employee', 'grand_total', 'status', 'expense_date', 'company', 'description', 'workflow_state'],
     orderBy: 'creation desc',
     start: 0,
     pageLength: 5

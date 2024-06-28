@@ -60,10 +60,15 @@
 import { FeatherIcon } from "frappe-ui"
 import { computed } from "vue"
 
+
 import { expenseSummary as summary } from "@/data/expenses"
 
 import { formatCurrency } from "@/utils/formatters"
 
 
 const company_currency = computed(() => summary.data?.currency)
+
+
+
+
 </script>
