@@ -59,12 +59,6 @@ const expenseData = ref({
 	name: `new-expense-${Math.random()}`,
 })
 
-// watch(() => props.id, (newValue) => {
-// 	if (!newValue) {
-// 		expenseData.value.name = `new-expense-${Math.random()}`
-// 	}
-// }, { immediate: true })
-
 // TODO: watch props?
 
 function getFilteredFields(fields) {

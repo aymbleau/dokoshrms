@@ -10,7 +10,6 @@
 				<td class="text-center flex-1">Amount</td>
 				<td class="text-left flex-1 ">Tax Rate</td>
 			</th>
-
 			<template v-for="row in expense.expense_details">
 				<tr class="p-1 rounded border bg-gray-50 flex items-center gap-2" :class="getRowColor(row)" @click="setData(row)">
 					<td class="flex-1 text-lg">{{ row.expense_type }}</td>
@@ -40,6 +39,7 @@ import { reactive, computed, defineEmits, ref } from "vue"
 import FormField from "@/components/FormField.vue"
 import { Camera, CameraResultType } from '@capacitor/camera'
 import { FileAttachment } from "@/composables"
+
 
 // NOTE: cannot use 'submit' native event because Frappe UI forgets to add 'type' HTML attribute to buttons
 
@@ -75,7 +75,7 @@ const save = () => {
 }
 
 const isNewRow = computed(() => {
-	return !data.name
+	return !data.nam
 })
 
 function getRowColor(row) {
