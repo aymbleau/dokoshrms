@@ -21,7 +21,7 @@
 </template>
 
 <script setup>
-import { ref, inject, watch } from 'vue'
+import { ref, inject } from 'vue'
 import { IonPage, IonContent } from "@ionic/vue"
 import { createResource, frappeRequest } from "frappe-ui"
 import FormView from "@/components/FormView.vue"

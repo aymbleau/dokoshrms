@@ -40,7 +40,6 @@ import FormField from "@/components/FormField.vue"
 import { Camera, CameraResultType } from '@capacitor/camera'
 import { FileAttachment } from "@/composables"
 
-
 // NOTE: cannot use 'submit' native event because Frappe UI forgets to add 'type' HTML attribute to buttons
 
 const props = defineProps({

@@ -19,7 +19,6 @@
           <div class="text-sm content-end">{{ doc.name }}:</div>
           <span class="whitespace-nowrap justify-end text-xs font-normal text-gray-500 content-end">{{ doc.expense_date }}</span>
         </div>
-        
       </div>  
     </div>
   </router-link>

@@ -1,5 +1,5 @@
 <template>
-	<video class="bg-red-100" ref="videoRef"></video>
+	<video class="bg-blue-100" ref="videoRef"></video>
 	<div v-if="qrScanner">
 		<button @click="qrScanner.start()">start</button>
 		<button @click="qrScanner.stop()">stop</button>
@@ -26,6 +26,8 @@ const qrScanner = computed(() => {
 		result => console.log('decoded qr code:', result),
 		{
 			returnDetailedScanResult: true,
+			highlightScanRegion: true,
+			highlightCodeOutline: true,
 		},
 	);
 })

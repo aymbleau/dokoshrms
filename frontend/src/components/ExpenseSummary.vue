@@ -1,6 +1,6 @@
 <template>
 	<div class="flex flex-col w-full gap-5" v-if="summary.data">
-		<div class="text-lg text-gray-800 font-bold">Expense Summary This Month</div>
+		<div class="text-lg text-gray-800 font-bold">{{ __("Expense Summary This Month") }} </div>
 		<div class="flex flex-col gap-4 bg-white py-3 px-3.5 rounded-lg border-none">
 			<div class="flex flex-row justify-between">
 				<div class="flex flex-col gap-1">

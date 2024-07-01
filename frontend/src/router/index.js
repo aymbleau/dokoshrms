@@ -38,7 +38,7 @@ const routes = [
 			{
 				path: "/dashboard/expense",
 				name: "ExpenseDashboard",
-				component: () => import("@/views/expense/Dashboard2.vue"),
+				component: () => import("@/views/expense/Dashboard.vue"),
 			},
 			{
 				path: "/dashboard/salary-slips",
