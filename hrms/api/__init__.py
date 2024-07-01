@@ -5,6 +5,11 @@ from frappe.model.workflow import get_workflow_name
 from frappe.query_builder import Order
 from frappe.utils import getdate, strip_html
 
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+	from frappe.workflow.doctype.workflow.workflow import Workflow
+
+
 SUPPORTED_FIELD_TYPES = [
 	"Link",
 	"Select",
@@ -372,7 +377,7 @@ def get_expense_claim_filters(
 @frappe.whitelist()
 def get_expense_claim_summary(employee: str) -> dict:
 	from frappe.query_builder.functions import Sum
-
+	
 	Claim = frappe.qb.DocType("Expense Claim")
 
 	pending_claims_case = (
@@ -450,6 +455,57 @@ def get_expense_approval_details(employee: str) -> dict:
 		department_approvers=department_approvers,
 		is_mandatory=frappe.db.get_single_value("HR Settings", "expense_approver_mandatory_in_expense_claim"),
 	)
+# Expense 
+
+@frappe.whitelist()
+def get_expense_summary(employee: str) -> dict:
+	from frappe.query_builder.functions import Sum
+	from frappe.utils.data import get_first_day
+
+	Expense = frappe.qb.DocType("Expense")
+
+	workflow_name = get_workflow_name("Expense")
+	workflow: "Workflow | None" = frappe.get_doc("Workflow", workflow_name) if workflow_name else None
+
+	if workflow:
+		# workflow.workflow_state_field
+		workflow_state = workflow.workflow_state_field
+		case_pending = Expense.workflow_state == "Pending"
+		case_approved = Expense.workflow_state == "Approved"
+		case_rejected = Expense.workflow_state == "Rejected"
+
+	else:
+		case_pending = Expense.status == "Draft"
+		case_approved = Expense.status == "Claimed"
+		case_rejected = Expense.status == "Unclaimed"
+	
+	pending_expenses_case = frappe.qb.terms.Case().when(case_pending, Expense.grand_total).else_(0)
+	approved_expenses_case = frappe.qb.terms.Case().when(case_approved, Expense.grand_total).else_(0)
+	rejected_expenses_case = frappe.qb.terms.Case().when(case_rejected, Expense.grand_total).else_(0)
+
+	sum_pending_expenses = Sum(pending_expenses_case).as_("total_draft_amount")
+	sum_approved_expenses = Sum(approved_expenses_case).as_("total_claimed_amount")
+	sum_rejected_expenses = Sum(rejected_expenses_case).as_("total_unclaimed_amount")
+
+	sums = [
+		sum_pending_expenses,
+		sum_approved_expenses,
+		sum_rejected_expenses,
+	]
+
+	summary = (
+		frappe.qb.from_(Expense)
+		.select(
+			*sums,
+			Expense.company,
+		)
+		.where((Expense.docstatus != 2) & (Expense.employee == employee) & (Expense.expense_date >= get_first_day(None))) 
+	).run(as_dict=True)[0]
+
+	currency = frappe.db.get_value("Company", summary.company, "default_currency")
+	summary["currency"] = currency
+
+	return summary
 
 
 # Employee Advance
