@@ -31,7 +31,6 @@ class ShiftAssignmentTool(Document):
 		filters += advanced_filters
 
 		if self.action == "Assign Shift":
-			print(filters)
 			return self.get_employees_for_assigning_shift(filters)
 		return self.get_shift_requests(filters)
 
