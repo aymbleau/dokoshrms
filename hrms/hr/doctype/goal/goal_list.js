@@ -79,7 +79,7 @@ frappe.listview_settings["Goal"] = {
 				__("Mark {0} {1} as {2}?", [
 					items_to_be_updated.length.toString(),
 					items_to_be_updated.length === 1 ? __("goal") : __("goals"),
-					status,
+					__(status),
 				]),
 				() => {
 					this.update_status(status, items_to_be_updated, listview);
