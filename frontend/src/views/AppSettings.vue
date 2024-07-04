@@ -55,6 +55,7 @@ import { FeatherIcon, Switch, toast, LoadingIndicator } from "frappe-ui"
 import { computed, inject, ref } from "vue"
 
 import { arePushNotificationsEnabled } from "@/data/notifications"
+import { __ } from "../translatePlugin"
 
 const __ = inject("$translate")
 const router = useRouter()

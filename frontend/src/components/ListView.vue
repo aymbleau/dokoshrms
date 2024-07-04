@@ -79,7 +79,7 @@
 					</div>
 				</div>
 				<EmptyState
-					:message="__('No {0} found', [__(props.doctype)])"
+					:message="__('No {0}s found', [props.doctype?.toLowerCase()])"
 					v-else-if="!documents.loading"
 				/>
 

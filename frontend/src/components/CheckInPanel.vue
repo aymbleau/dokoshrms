@@ -126,17 +126,12 @@ const lastLogTime = computed(() => {
 	const timestamp = lastLog?.value?.time
 	const formattedTime = dayjs(timestamp).format("hh:mm a")
 
-	if (dayjs(timestamp).isToday()) {
-		return formattedTime
-	}
-	else if (dayjs(timestamp).isYesterday()) {
-		return __("{0} yesterday", [formattedTime])
-	}
-	else if (dayjs(timestamp).isSame(dayjs(), __("year"))) {
-		return __("{0} on {1}", [formattedTime, dayjs(timestamp).format("D MMM")])
-	}
+	if (dayjs(timestamp).isToday()) return formattedTime
+	else if (dayjs(timestamp).isYesterday()) return __([formattedTime], '{0} yesterday')
+	else if (dayjs(timestamp).isSame(dayjs(), __("year")))
+		return __('{0} on {1}', [formattedTime], [dayjs(timestamp).format("D MMM")])
 
-	return __( "{0} on {1}", [formattedTime, dayjs(timestamp).format("D MMM, YYYY")])
+	return __( '{0} on {1}', [formattedTime], [dayjs(timestamp).format("D MMM, YYYY")])
 })
 
 function handleLocationSuccess(position) {
@@ -150,8 +145,8 @@ function handleLocationSuccess(position) {
 }
 
 function handleLocationError(error) {
-	locationStatus.value = "Unable to retrieve your location"
-	if (error) locationStatus.value += `: ERROR(${error.code}): ${error.message}`
+	locationStatus.value = __("Unable to retrieve your location")
+	if (error) locationStatus.value += __(': ERROR{0}:{1}', [error.code], [error.message])
 }
 
 const fetchLocation = () => {
