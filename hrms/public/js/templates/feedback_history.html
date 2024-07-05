@@ -21,29 +21,6 @@
 							</div>
 						</div>
 					</div>
-
-					<div class="reviewer-feedback col-xs-6">
-						<div class="rating">
-							{%= frappe.render_template("rating",
-									{number_of_stars: 5, average_rating: feedback_history[i].total_score, for_summary: false}
-								)
-							%}
-						</div>
-						<div class="feedback my-3">
-							{{ feedback_history[i].feedback }}
-						</div>
-					</div>
-
-					<div class="feedback-info col-xs-3 d-flex flex-row justify-content-end align-items-baseline">
-						<div class="time small text-muted mr-2">
-							{{ frappe.datetime.comment_when(feedback_history[i].added_on) }}
-						</div>
-						<a href="{{ frappe.utils.get_form_link(feedback_doctype, feedback_history[i].name) }}" title="{{ __("Open Feedback") }}">
-							<svg class="icon icon-sm">
-								<use href="#icon-link-url" class="like-icon"></use>
-							</svg>
-						</a>
-					</div>
 				</div>
 
 				<!-- Feedback -->
