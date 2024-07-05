@@ -204,7 +204,7 @@ frappe.treeview_settings["Goal"] = {
 					style="background-color: var(--bg-${status_color[node.data.status]}); color: var(--text-on-${
 						status_color[node.data.status]
 					}); font-weight:500">
-					${node.data.status}
+					${__(node.data.status)}
 				</span>
 			`).insertBefore(node.$ul);
 		}
