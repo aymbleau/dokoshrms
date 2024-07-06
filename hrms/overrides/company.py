@@ -130,5 +130,5 @@ def validate_default_accounts(doc, method=None):
 			frappe.throw(
 				_(
 					"{0} currency must be same as company's default currency. Please select another account."
-				).format(frappe.bold("Default Payroll Payable Account"))
+				).format(frappe.bold(_("Default Payroll Payable Account")))
 			)
