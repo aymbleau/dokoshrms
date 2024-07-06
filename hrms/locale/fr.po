@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
 "POT-Creation-Date: 2024-07-04 17:13+0009\n"
-"PO-Revision-Date: 2024-07-05 22:37+0200\n"
+"PO-Revision-Date: 2024-07-06 15:09+0200\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
 "Language: fr\n"
@@ -305,6 +305,13 @@ msgid ""
 "<li>Applying tax by Salary Component<br>\n"
 "<code>Condition: base &gt; 10000</code></li></ol>"
 msgstr ""
+"<h4>Exemples de conditions</h4>\n"
+"<ol>\n"
+"<li>Appliquer une taxe si l'employé est né entre le 31/12/1937 et le 01/01/1958 (Employés entre 60 tet 80 ans)<br>\n"
+"<code>Condition: date_of_birth&gt;date(1937, 12, 31) et date_of_birth&lt;date(1958, 01, 01)</code></li><br><li>Appliquer une condition en fonction du genre de l'employé<br>\n"
+"<code>Condition: gender==\"Male\"</code></li><br>\n"
+"<li>Appliquer une taxe en fonction d'une composante du salaire<br>\n"
+"<code>Condition: base &gt; 10000</code></li></ol>"
 
 #: public/js/utils/index.js:164
 msgid "<table class='table table-bordered'><tr><th>{0}</th><th>{1}</th></tr>"
@@ -639,7 +646,7 @@ msgstr "Ajouté le"
 
 #: payroll/doctype/salary_slip/salary_slip.py:1267
 msgid "Added tax components from the Salary Component master as the salary structure didn't have any tax component."
-msgstr ""
+msgstr "Des composantes de tases ont été ajoutées depuis les données de base des composantes de salaire car la structure de salaire n'avait pas de composante de taxe."
 
 #: hr/employee_property_update.js:193
 msgid "Added to details"
@@ -688,7 +695,7 @@ msgstr "Salaire additionnel "
 
 #: payroll/doctype/additional_salary/additional_salary.py:111
 msgid "Additional Salary for referral bonus can only be created against Employee Referral with status {0}"
-msgstr ""
+msgstr "Le salaire additionnel pour un bonus de référence ne peut être créé que pour une référence d'employé avec le statut {0}"
 
 #: payroll/doctype/additional_salary/additional_salary.py:133
 msgid "Additional Salary for this salary component with {0} enabled already exists for this date"
@@ -7579,7 +7586,7 @@ msgstr "Allocation de pondération incorrecte"
 #. Type'
 #: hr/doctype/leave_type/leave_type.json
 msgid "Indicates the number of leaves that cannot be encashed from the leave balance. E.g. with a leave balance of 10 and 4 Non-Encashable Leaves, you can encash 6, while the remaining 4 can be carried forward or expired"
-msgstr ""
+msgstr "Indique le nombre de congés qui peuvent être encaissés sur le solde de congés. Ex. avec un solde de congés de 10 et 4 non encaissables, vous pouvez en encaisser 6, pendant que les 4 restants peuvent être reportés pour expirer"
 
 #. Option for the 'Type' (Select) field in DocType 'Vehicle Service'
 #: hr/doctype/vehicle_service/vehicle_service.json
@@ -7752,7 +7759,7 @@ msgstr "Le cycle d'entretien {0} est seulement applicable au poste {1}"
 
 #: hr/doctype/interview/interview.py:52
 msgid "Interview Round {0} is only for Designation {1}. Job Applicant has applied for the role {2}"
-msgstr ""
+msgstr "Le cycle d'entretien {0} est seulement pour le poste {1}. Le candidat a postuler pour le poste de {2}"
 
 #: hr/report/employee_exits/employee_exits.js:51
 #: hr/report/employee_exits/employee_exits.py:46
@@ -10664,9 +10671,8 @@ msgstr "La date de paie ne peut pas être avant la date d'embauche de l'employé
 #: hr/doctype/exit_interview/exit_interview.json hr/doctype/goal/goal.json
 #: hr/doctype/interview/interview.json
 #: hr/doctype/job_requisition/job_requisition.json
-#, fuzzy
 msgid "Pending"
-msgstr "{} en attente"
+msgstr "En attente"
 
 #. Description of the 'Pending Amount' (Currency) field in DocType 'Employee
 #. Advance'
@@ -10927,7 +10933,7 @@ msgstr "Veuilez définir des composant de base et HRA pour la société {0}"
 
 #: hr/doctype/leave_encashment/leave_encashment.py:49
 msgid "Please set Earning Component for Leave type: {0}."
-msgstr ""
+msgstr "Veuillez définir une composante de salaire pour le type de congés: {0}."
 
 #: payroll/doctype/salary_slip/salary_slip.py:439
 msgid "Please set Payroll based on in Payroll settings"
@@ -10958,7 +10964,7 @@ msgstr "Veuillez définir un modèle par défaut pour la notification de statut 
 
 #: hr/doctype/appraisal_cycle/appraisal_cycle.py:137
 msgid "Please set the Appraisal Template for all the {0} or select the template in the Employees table below."
-msgstr ""
+msgstr "Veuillez définir un modèle d'évaluation pour tous les {0} ou sélectionnez un modèle pour les employés dans la table ci-dessous."
 
 #: hr/doctype/expense_claim/expense_claim.js:445
 msgid "Please set the Company"
@@ -11055,7 +11061,7 @@ msgstr "Date d'embauche"
 
 #: hr/doctype/leave_type/leave_type_tour.js:75
 msgid "Pre-configured formula for certain types of leaves. Usually country dependent."
-msgstr ""
+msgstr "Formules pré-configurées pour certains types de congés. Souvent dépendant du pays."
 
 #. Label of the preferred_area_for_lodging (Data) field in DocType 'Travel
 #. Itinerary'
@@ -11140,7 +11146,7 @@ msgstr "Traiter les présences après le"
 #. field in DocType 'Payroll Settings'
 #: payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Process Payroll Accounting Entry based on Employee"
-msgstr ""
+msgstr "Traitez les écritures de paie par employé"
 
 # | msgid "Travel Request"
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.js:112
@@ -11931,7 +11937,7 @@ msgstr "Montant remboursé"
 
 #: hr/doctype/hr_settings/hr_settings.js:41
 msgid "Review various other settings related to Employee Leaves and Expense Claim"
-msgstr ""
+msgstr "Passez en revue les autres paramètres relatifs aux congés et notes de frais"
 
 # | msgid "Reviewer"
 #. Label of the reviewer (Link) field in DocType 'Employee Performance
@@ -12021,7 +12027,7 @@ msgstr "OUT"
 #. Opening'
 #: hr/doctype/job_opening/job_opening.json
 msgid "Route to the custom Job Application Webform"
-msgstr ""
+msgstr "Route vers un formulaire web personnalisé pour les candidatures"
 
 #: payroll/doctype/salary_structure/salary_structure.py:80
 msgid "Row #{0}: Cannot set amount or formula for Salary Component {1} with Variable Based On Taxable Salary"
@@ -12056,7 +12062,7 @@ msgstr "La ligne {0} # Montant payé ne peut pas être supérieure au montant de
 
 #: payroll/doctype/gratuity_rule/gratuity_rule.py:15
 msgid "Row {0}: From (Year) can not be greater than To (Year)"
-msgstr ""
+msgstr "Ligne {0}: L'année de départ ne peut pas être supérieure à l'année de fin"
 
 # | msgid "Row {0}# Paid Amount cannot be greater than requested advance
 # amount"
@@ -12146,7 +12152,7 @@ msgstr "Composante de paie pour la rémunération basée sur la feuille de temps
 
 #: payroll/doctype/salary_component/salary_component.js:97
 msgid "Salary Component {0} is currently not used in any Salary Structure."
-msgstr ""
+msgstr "La composante salariale {0} n'est actuellement utilisée dans aucune structure salariale."
 
 # | msgid "Currency "
 #. Label of the salary_currency (Link) field in DocType 'Employee Promotion'
@@ -12412,11 +12418,11 @@ msgstr "Compte Composante de paie"
 #. in DocType 'Gratuity Rule'
 #: payroll/doctype/gratuity_rule/gratuity_rule.json
 msgid "Salary components should be part of the Salary Structure."
-msgstr ""
+msgstr "Les composantes de salaire doivent faire partie de la structure salariale."
 
 #: payroll/doctype/salary_slip/salary_slip.py:2292
 msgid "Salary slip emails have been enqueued for sending. Check {0} for status."
-msgstr ""
+msgstr "Les emails contenant les fiches de paie ont été mis en attente avant envoi. Consultez {0} pour connaître leur statut."
 
 #: hr/report/project_profitability/project_profitability.py:150
 msgid "Sales Invoice"
@@ -12570,7 +12576,7 @@ msgstr "Sélectionnez les demandes d'ouverture de poste"
 
 #: hr/doctype/leave_allocation/leave_allocation.js:133
 msgid "Select the Employee for which you want to allocate leaves."
-msgstr ""
+msgstr "Sélectionnez l'employé pour lequel vous souhaitez allouer ce congé."
 
 # | msgid "Filter Employees"
 #: hr/doctype/leave_application/leave_application.js:268
@@ -12580,15 +12586,15 @@ msgstr "Filtrer les employés"
 
 #: hr/doctype/leave_allocation/leave_allocation.js:138
 msgid "Select the Leave Type like Sick leave, Privilege Leave, Casual Leave, etc."
-msgstr ""
+msgstr "Sélectionnez le type de congé comme congé maladie, congé payé, RTT, etc..."
 
 #: hr/doctype/leave_allocation/leave_allocation.js:150
 msgid "Select the date after which this Leave Allocation will expire."
-msgstr ""
+msgstr "Sélectionnez la date après laquelle cette allocation de congés expirera."
 
 #: hr/doctype/leave_allocation/leave_allocation.js:145
 msgid "Select the date from which this Leave Allocation will be valid."
-msgstr ""
+msgstr "Sélectionnez la date à partir de laquelle cette allocation de congés sera valide."
 
 # | msgid "Leave Approver Mandatory In Leave Application"
 #: hr/doctype/leave_application/leave_application.js:285
@@ -12602,11 +12608,11 @@ msgstr "Sélectionnez la date de début de votre demande de congés."
 
 #: hr/doctype/leave_application/leave_application.js:273
 msgid "Select type of leave the employee wants to apply for, like Sick Leave, Privilege Leave, Casual Leave, etc."
-msgstr ""
+msgstr "Sélectionnez le type de congés que l'employé veut demander, comme un congé maladie, un congé payé, un RTT, etc..."
 
 #: hr/doctype/leave_application/leave_application.js:295
 msgid "Select your Leave Approver i.e. the person who approves or rejects your leaves."
-msgstr ""
+msgstr "Sélectionnez l'approbateur de congé, c'est à dire a personne qui approuve our rejette votre demande de congés."
 
 #. Label of the self_appraisal_tab (Tab Break) field in DocType 'Appraisal'
 #: hr/doctype/appraisal/appraisal.json
@@ -15508,7 +15514,7 @@ msgstr ""
 
 #: payroll/doctype/gratuity_rule/gratuity_rule.py:24
 msgid "You can not define multiple slabs if you have a slab with no lower and upper limits."
-msgstr ""
+msgstr "Vous ne pouvez pas définir plusieurs tranches si vous avez une tranche sans limite basse ou haute."
 
 #: hr/doctype/shift_request/shift_request.py:65
 msgid "You can not request for your Default Shift: {0}"
@@ -15671,12 +15677,12 @@ msgstr "Cette erreur peut être dûe à une syntaxe invalide"
 
 #: hr/doctype/appraisal_cycle/appraisal_cycle.py:155
 msgid "{0} Appraisal(s) are not submitted yet"
-msgstr ""
+msgstr "{0} évaluation(s) n'ont pas encore été validées"
 
 #: hr/doctype/appraisal_cycle/appraisal_cycle.js:100
 #: public/js/utils/payroll_utils.js:15
 msgid "{0} Field"
-msgstr ""
+msgstr "Champ {0}"
 
 #: hr/doctype/department_approver/department_approver.py:92
 msgid "{0} Missing"
@@ -15684,11 +15690,11 @@ msgstr "{0} manquant"
 
 #: payroll/doctype/salary_structure/salary_structure.py:38
 msgid "{0} Row #{1}: Formula is set but {2} is disabled for the Salary Component {3}."
-msgstr ""
+msgstr "{0} Ligne #{1}: La formule est définie mais {2} est désactivé pour la composante de salaire {3}."
 
 #: payroll/doctype/salary_structure/salary_structure.js:320
 msgid "{0} Row #{1}: {2} needs to be enabled for the formula to be considered."
-msgstr ""
+msgstr "{0} Ligne #{1}: {2} doit être activé pour que la formule soit prise en considération."
 
 #: hr/page/resource_planning_view/resource_calendar.js:318
 #: hr/page/resource_planning_view/resource_calendar.js:323
@@ -15717,11 +15723,11 @@ msgstr "{0} applicable après {1} jours ouvrés"
 
 #: overrides/company.py:131
 msgid "{0} currency must be same as company's default currency. Please select another account."
-msgstr ""
+msgstr "La devise du  {0} doit être identique à la devise par défaut de la société. Veuillez sélectionner un autre compte."
 
 #: hr/doctype/exit_interview/exit_interview.py:136
 msgid "{0} due to missing email information for employee(s): {1}"
-msgstr ""
+msgstr "{0} à cause d'une adresse email manquante pour les employés: {1}"
 
 #: hr/page/resource_planning_view/resource_planning_view.py:796
 msgid "{0} employees"
@@ -15743,7 +15749,7 @@ msgstr "{0} n'est pas un jour férié."
 
 #: hr/doctype/interview_feedback/interview_feedback.py:29
 msgid "{0} is not allowed to submit Interview Feedback for the Interview: {1}"
-msgstr ""
+msgstr "{0} n'est pas autorisé à valider le retour d'entretien pour l'entretien: {1}"
 
 #: hr/doctype/leave_application/leave_application.py:543
 msgid "{0} is not in Optional Holiday List"
@@ -15768,7 +15774,7 @@ msgstr "{0} sur {1} terminés"
 
 #: hr/doctype/interview_feedback/interview_feedback.py:39
 msgid "{0} submission before {1} is not allowed"
-msgstr ""
+msgstr "La validation de l'{0} n'est pas autorisé avant {1}"
 
 #: hr/doctype/staffing_plan/staffing_plan.py:129
 msgid "{0} vacancies and {1} budget for {2} already planned for subsidiary companies of {3}. You can only plan for upto {4} vacancies and and budget {5} as per staffing plan {6} for parent company {3}."
