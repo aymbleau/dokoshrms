@@ -6,14 +6,14 @@
 			<span class="text-base font-semibold text-gray-800">
 				{{ formatCurrency(expenseClaim.total_claimed_amount, currency) }}
 			</span>
-			<Button
-				v-if="!isReadOnly"
+			<!-- <Button
+				v-if="!isReadOnly" // @dokos
 				id="add-expense-modal"
 				class="text-sm"
 				icon="plus"
 				variant="subtle"
 				@click="openModal()"
-			/>
+			/> -->
 		</div>
 	</div>
 

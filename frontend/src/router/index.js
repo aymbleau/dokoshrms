@@ -3,6 +3,7 @@ import { createRouter, createWebHistory } from "@ionic/vue-router"
 import TabbedView from "@/views/TabbedView.vue"
 import leaveRoutes from "./leaves"
 import claimRoutes from "./claims"
+import expenseRoutes from "./expense"
 import employeeAdvanceRoutes from "./advances"
 import salarySlipRoutes from "./salary_slips"
 
@@ -33,6 +34,11 @@ const routes = [
 				path: "/dashboard/expense-claims",
 				name: "ExpenseClaimsDashboard",
 				component: () => import("@/views/expense_claim/Dashboard.vue"),
+			},
+			{
+				path: "/dashboard/expense",
+				name: "ExpenseDashboard",
+				component: () => import("@/views/expense/Dashboard.vue"),
 			},
 			{
 				path: "/dashboard/salary-slips",
@@ -68,6 +74,7 @@ const routes = [
 	},
 	...leaveRoutes,
 	...claimRoutes,
+	...expenseRoutes,
 	...employeeAdvanceRoutes,
 	...salarySlipRoutes,
 ]

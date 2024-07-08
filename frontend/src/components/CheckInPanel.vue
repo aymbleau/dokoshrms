@@ -136,6 +136,7 @@ const lastLogTime = computed(() => {
 		return __("{0} on {1}", [formattedTime, dayjs(timestamp).format("D MMM")])
 	}
 
+
 	return __( "{0} on {1}", [formattedTime, dayjs(timestamp).format("D MMM, YYYY")])
 })
 

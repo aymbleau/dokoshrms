@@ -52,6 +52,11 @@ const tabItems = [
 		title: __("Expenses"),
 		route: "/dashboard/expense-claims",
 	},
+	{
+		icon: ExpenseIcon,
+		title: __("New Expense"),
+		route: "/dashboard/expense",
+	},
 	// {
 	// 	icon: SalaryIcon, // @dokos
 	// 	title: __("Salary"),

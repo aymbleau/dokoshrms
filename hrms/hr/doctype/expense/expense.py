@@ -29,15 +29,16 @@ class Expense(Document):
 			self.db_set("status", status)
 		self.status = status
 
+	@frappe.whitelist()
 	def calculate_totals(self):
-		self.amount, self.net_amount, self.tax_amount = 0, 0, 0
+		self.grand_total, self.net_amount, self.tax_amount = 0, 0, 0
 		for row in self.expense_details:
 			row.amount = flt(row.amount)
 			tax_rate = flt(row.tax_rate) / 100.0
 			row.net_amount = row.amount / (1 + tax_rate)
 			row.tax_amount = (row.amount / (1 + tax_rate)) * tax_rate
 
-			self.amount += row.amount
+			self.grand_total += row.amount
 			self.net_amount += row.net_amount
 			self.tax_amount += row.tax_amount
 
