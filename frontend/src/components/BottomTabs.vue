@@ -59,7 +59,7 @@ const tabItems = [
 	},
 	{
 		icon: ExpenseIcon,
-		title: "New Expense",
+		title: __("New Expense"),
 		route: "/dashboard/expense",
 	},
 	// {

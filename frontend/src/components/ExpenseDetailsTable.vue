@@ -1,18 +1,18 @@
 <template>
-	<ion-button color="dark" @click="takePicture" >Expense
+	<ion-button color="dark" @click="takePicture" >{{ __("Expense") }} 
 		<ion-icon slot="end" :icon="camera"></ion-icon>
 	</ion-button>
 	<img v-if="imageUrl" :src="imageUrl" alt="Expense Image" />
 	<div>
 		<table class="flex flex-col gap-1">
 			<th class="p-1 rounded flex flex-nowrap  gap-2">
-				<td class="text-left flex-1">Expense</td>
-				<td class="text-center flex-1">Amount</td>
-				<td class="text-left flex-1 ">Tax Rate</td>
+				<td class="text-left flex-1">{{ __("Expense") }}</td>
+				<td class="text-center flex-1">{{ __("Amount") }}</td>
+				<td class="text-left flex-1 ">{{ __("Tax Rate") }}</td>
 			</th>
 			<template v-for="row in expense.expense_details">
 				<tr class="p-1 rounded border bg-gray-50 flex items-center gap-2" :class="getRowColor(row)" @click="setData(row)">
-					<td class="flex-1 text-lg">{{ row.expense_type }}</td>
+					<td class="flex-1 text-lg">{{ __(row.expense_type) }}</td>
 					<td class="text-right flex-1 ">{{ row.amount }} €</td>
 					<td class="text-right flex-1 ">{{ row.tax_rate }} %</td>
 					<td>
@@ -23,9 +23,9 @@
 		</table>
 
 		<form @submit.prevent="() => {}" class="mt-3 p-3 rounded border bg-gray-50">
-			<FormField v-model="data.expense_type" label="Expense Type" fieldtype="Link" options="Expense Claim Type" reqd />
-			<FormField v-model="data.amount" label="Amount" fieldtype="Currency" reqd />
-			<FormField v-model="data.tax_rate" label="Tax Rate" fieldtype="Percent" reqd />
+			<FormField v-model="data.expense_type" :label="__('Expense Type')" fieldtype="Link" options="Expense Claim Type" reqd />
+			<FormField v-model="data.amount" :label="__('Amount')" fieldtype="Currency" reqd />
+			<FormField v-model="data.tax_rate" :label="__('Tax Rate')" fieldtype="Percent" reqd />
 			<FormField v-model="data.receipt" label="" fieldtype="Attach" :value="imageUrl" />
 			<Button v-if="data.amount > 0 && data.expense_type" class="scale-120" type="submit" @click="save" :icon="isNewRow ? 'plus-circle' : 'save'" variant="ghost" />
 		</form>
