@@ -185,21 +185,13 @@ frappe.ui.form.on("Leave Control Panel", {
 		const selected_employees = [];
 		check_map.forEach((is_checked, idx) => {
 			if (is_checked)
-				selected_employees.push(
-					frm.employees_datatable.datamanager.data[idx].employee
-				);
+				selected_employees.push(frm.employees_datatable.datamanager.data[idx].employee);
 		});
 
 		hrms.validate_mandatory_fields(frm, selected_employees);
-		frm.events.show_confirm_dialog(frm, selected_employees);
-	},
 
-	show_confirm_dialog(frm, selected_employees) {
-		frappe.confirm(
-			__("Allocate Leave to {0} employee(s)?", [selected_employees.length]),
-			() => {
-				frm.events.bulk_allocate_leave(frm, selected_employees);
-			}
+		frappe.confirm(__("Allocate Leave to {0} employee(s)?", [selected_employees.length]), () =>
+			frm.events.bulk_allocate_leave(frm, selected_employees),
 		);
 	},
 
@@ -212,6 +204,10 @@ frappe.ui.form.on("Leave Control Panel", {
 			},
 			freeze: true,
 			freeze_message: __("Allocating Leave"),
+		}).then((r) => {
+			// don't refresh on complete failure
+			if (r.message.failed && !r.message.success) return;
+			frm.refresh();
 		});
 	},
 });
