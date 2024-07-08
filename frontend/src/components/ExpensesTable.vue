@@ -7,7 +7,7 @@
 				{{ formatCurrency(expenseClaim.total_claimed_amount, currency) }}
 			</span>
 			<!-- <Button
-				v-if="!isReadOnly" @dokos
+				v-if="!isReadOnly" // @dokos
 				id="add-expense-modal"
 				class="text-sm"
 				icon="plus"

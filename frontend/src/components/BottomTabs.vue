@@ -47,11 +47,6 @@ const tabItems = [
 		title: __("Leaves"),
 		route: "/dashboard/leaves",
 	},
-	// {
-	// 	icon: ExpenseIcon,
-	// 	title: "Expenses",
-	// 	route: "/dashboard/expense-claims",
-	// },
 	{
 		icon: ExpenseIcon,
 		title: __("Expenses"),
