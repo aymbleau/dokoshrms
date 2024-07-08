@@ -4,7 +4,7 @@
             <div class="flex flex-col mt-7 mb-7 p-4 gap-7">
                 <ExpenseSummary />
                 <div class="flex flex-col gap-4">
-                    <div class="text-lg text-gray-800 font-bold">Recent Expenses</div>
+                    <div class="text-lg text-gray-800 font-bold">{{ __("Recent Expenses") }} </div>
                     <div class="flex flex-col bg-white rounded mt-5 overflow-auto">
                         <ExpenseItem :doc="expense" v-for="expense in listResource.data" />
                     </div>
