@@ -22,8 +22,6 @@ const qrScanner = computed(() => {
 		return;
 	}
 
-	console.log(videoElem)
-
 	return new QrScanner(
 		videoElem,
 		result => {
