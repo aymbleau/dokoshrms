@@ -144,7 +144,7 @@ $.extend(hrms, {
 			message += " " + frappe.utils.comma_and(failure) + "<hr>";
 			message += __(
 				"Check <a href='/app/error-log?reference_doctype={0}'>{1}</a> for more details",
-				[doctype, __("Error Log")]
+				[doctype, __("Error Log")],
 			);
 			title = __("Creation Failed");
 			indicator = "red";
@@ -175,5 +175,22 @@ $.extend(hrms, {
 			indicator,
 			is_minimizable: true,
 		});
+	},
+
+	get_doctype_fields_for_autocompletion: (doctype) => {
+		const fields = frappe.get_meta(doctype).fields;
+		const autocompletions = [];
+
+		fields
+			.filter((df) => !frappe.model.no_value_type.includes(df.fieldtype))
+			.map((df) => {
+				autocompletions.push({
+					value: df.fieldname,
+					score: 8,
+					meta: __("{0} Field", [doctype]),
+				});
+			});
+
+		return autocompletions;
 	},
 });
