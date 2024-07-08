@@ -1,25 +1,14 @@
-hrms.payroll_common = {
-	set_autocompletions_for_condition_and_formula: function (
-		frm,
-		child_row = ""
-	) {
+hrms.payroll_utils = {
+	set_autocompletions_for_condition_and_formula: function (frm, child_row = "") {
 		const autocompletions = [];
 		frappe.run_serially([
-			...[
-				"Employee",
-				"Salary Structure",
-				"Salary Structure Assignment",
-				"Salary Slip",
-			].map((doctype) =>
-				frappe.model.with_doctype(doctype, () => {
-					autocompletions.push(
-						...frappe.get_meta(doctype).fields.map((f) => ({
-							value: f.fieldname,
-							score: 8,
-							meta: __("{0} Field", [doctype]),
-						}))
-					);
-				})
+			...["Employee", "Salary Structure", "Salary Structure Assignment", "Salary Slip"].map(
+				(doctype) =>
+					frappe.model.with_doctype(doctype, () => {
+						autocompletions.push(
+							...hrms.get_doctype_fields_for_autocompletion(doctype),
+						);
+					}),
 			),
 			() => {
 				frappe.db
