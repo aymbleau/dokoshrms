@@ -618,10 +618,10 @@ function hasPermission(action) {
 }
 
 function isFieldReadOnly(field) {
-	return (
-			Boolean(field.read_only)
-			|| isFormReadOnly.value
-			|| (props.id && !permittedWriteFields.data?.includes(field.fieldname))
+		return (
+				Boolean(field.read_only)
+				|| isFormReadOnly.value
+				|| (props.id && !permittedWriteFields.data?.includes(field.fieldname))
 	)
 }
 
