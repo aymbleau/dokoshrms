@@ -60,7 +60,7 @@ const tabItems = [
 	{
 		icon: ExpenseIcon,
 		title: "New Expense",
-		route: "/dashboard/expense/new",
+		route: "/dashboard/expense",
 	},
 	// {
 	// 	icon: SalaryIcon, // @dokos

@@ -41,9 +41,9 @@ const quickLinks = [
 		route: "EmployeeAdvanceFormView",
 	}, 
 	{
-		icon: ExpenseIcon,
+		icon: markRaw(ExpenseIcon),
 		title: __("New Expense"),
-		route: "/dashboard/expense/new",
+		route: "NewExpense",
 	},
 	// {
 	// 	icon: markRaw(SalaryIcon), // @dokos
