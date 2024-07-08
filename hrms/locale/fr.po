@@ -2394,7 +2394,7 @@ msgstr "Demandes"
 
 #: www/jobs/index.html:20 www/jobs/index.html:351
 msgid "Clear All"
-msgstr "Tout supprimé"
+msgstr "Tout supprimer"
 
 # | msgid "Attendance Date"
 #. Label of the clearance_date (Date) field in DocType 'Expense Claim'
