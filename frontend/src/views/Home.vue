@@ -36,19 +36,14 @@ const quickLinks = [
 		route: "ExpenseClaimFormView",
 	},
 	{
-<<<<<<< HEAD
 		icon: markRaw(EmployeeAdvanceIcon),
 		title: __("Request an Advance"),
 		route: "EmployeeAdvanceFormView",
-=======
-		icon: markRaw(ExpenseIcon),
-		title: "New Expense",
-<<<<<<< HEAD
-		route: "Expense",
->>>>>>> aa1f91ea (feat(pwa): prepare new view dashboard for expenses)
-=======
-		route: "NewExpense",
->>>>>>> 6c6f6f37 (feat(pwa): dashboard for expense completed)
+	}, 
+	{
+		icon: ExpenseIcon,
+		title: __("New Expense"),
+		route: "/dashboard/expense/new",
 	},
 	// {
 	// 	icon: markRaw(SalaryIcon), // @dokos
