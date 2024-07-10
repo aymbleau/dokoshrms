@@ -1,15 +1,16 @@
 <template>
 	<ion-page>
 		<ion-content :fullscreen="true">
-			<FormView 
-			v-if="formFields.data" 
-			doctype="Timesheet" 
-			v-model="timesheetData" 
+			<FormView
+			v-if="formFields.data"
+			doctype="Timesheet"
+			v-model="timesheetData"
 			:isSubmittable="true"
-			:fields="formFields.data" :id="props.id"
+			:fields="formFields.data"
+			:id="props.id"
 			showFormButton>
 
-				<template #time_logs="{ isFormReadOnly}">
+				<template #time_logs="{}">
 					<TimeSheetDetailsTable
 						:timesheet="timesheetData"
 						@upsertTimesheetDetail="upsertTimesheetDetail"
@@ -34,8 +35,6 @@ const formFields = createResource({
 	transform(fields) {
 		console.log("Fetched fields:", fields.map(f => f.fieldname));
 		return applyFilters(getFilteredFields(fields))
-
-
 	},
 })
 formFields.reload()
@@ -49,10 +48,12 @@ const props = defineProps({
 
 const employee = inject("$employee")
 
+
 const timesheetData = ref({
 	employee: employee.data.name,
 	company: employee.data.company,
 	time_logs: [],
+	
 })
 
 // TODO: watch props?

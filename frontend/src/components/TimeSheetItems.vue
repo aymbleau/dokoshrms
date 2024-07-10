@@ -19,17 +19,17 @@
   </template>
   
   <script setup>
-  import { computed, defineProps } from 'vue';
-  import { FeatherIcon, Badge } from 'frappe-ui';
+  import {  defineProps } from 'vue';
+  import { FeatherIcon } from 'frappe-ui';
 
   
-  const statusMap = {
-      Draft: "gray",
-      Pending: "orange",
-      Approved: "green",
-      Cancelled: "red",
-      Rejected: "red",
-  }
+  // const statusMap = {
+  //     Draft: "gray",
+  //     Pending: "orange",
+  //     Approved: "green",
+  //     Cancelled: "red",
+  //     Rejected: "red",
+  // }
   
   
   const props = defineProps({

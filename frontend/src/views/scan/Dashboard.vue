@@ -22,10 +22,17 @@
                 <div class="flex flex-col gap-4">
                     <div class="text-lg text-gray-800 font-bold">Liste des QRCode</div>
                     <div class="flex flex-col bg-white rounded mt-5 overflow-auto">
-                        <TimeSheetItems :doc="timesheet" v-for="timesheet in listTimesheet.data" />
+                        <TimeSheetItems 
+                        :doc="timesheet" 
+                        v-for="timesheet in listTimesheet.data" 
+                        />
                     </div>
                     <div class="flex flex-col">
-                        <Button @click="listTimesheet.next()" icon-right="chevron-down" variant="subtle" size="lg" label="Voir plus" />
+                        <Button @click="listTimesheet.next()" 
+                        icon-right="chevron-down" 
+                        variant="subtle" 
+                        size="lg" 
+                        label="Voir plus" />
                     </div>
                 </div>
             </div>
@@ -43,7 +50,7 @@ import TimeSheetItems from '@/components/TimeSheetItems.vue';
 const listTimesheet = createListResource({
     auto: true,
     doctype: 'Timesheet',
-    fields: ['*',],
+    fields: ['*'],
     orderBy: 'creation desc',
     start: 0,
     pageLength: 5
