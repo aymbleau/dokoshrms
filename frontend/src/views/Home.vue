@@ -26,6 +26,10 @@ const __ = inject("$translate")
 
 const quickLinks = [
 	{
+		title: "Scanner un QR code",
+		route: "QRCode",
+	},
+	{
 		icon: markRaw(LeaveIcon),
 		title: __("Request Leave"),
 		route: "LeaveApplicationFormView",
