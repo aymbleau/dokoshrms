@@ -2,12 +2,11 @@
 	<ion-page>
 		<ion-content :fullscreen="true">
 			<FormView
-			v-if="formFields.data"
+			v-if="timelogsFields.data"
 			doctype="Timesheet"
-			v-model="timesheetData"
+			v-model="timelogsData"
 			:isSubmittable="true"
-			:fields="formFields.data"
-			:id="props.id"
+			:fields="timelogsFields.data"
 			showFormButton>
 
 				<template #time_logs="{}">
@@ -29,6 +28,8 @@ import { createResource } from "frappe-ui"
 import FormView from "@/components/FormView.vue"
 import TimeSheetDetailsTable from '../../components/TimeSheetDetailsTable.vue'
 
+
+
 const formFields = createResource({
 	url: "hrms.api.get_doctype_fields",
 	params: { doctype: "Timesheet" },
@@ -39,21 +40,30 @@ const formFields = createResource({
 })
 formFields.reload()
 
+const timelogsFields = createResource({
+	url: "hrms.api.get_doctype_fields",
+	params: { doctype: "Timesheet Detail" },
+	transform(fields) {
+		console.log("Fetched fields:", fields.map(f => f.fieldname));
+		return applyFilters(getFilteredFields(fields))
+	},
+})
+timelogsFields.reload()
+
 const props = defineProps({
-    id: {
-        type: String,
-        default: "",
-    },
+    
+        type: Object,
+        required: false,
+    
 })
 
 const employee = inject("$employee")
 
-
+const timelogsData = ref({
+})
 const timesheetData = ref({
 	employee: employee.data.name,
 	company: employee.data.company,
-	time_logs: [],
-	
 })
 
 // TODO: watch props?
@@ -63,6 +73,27 @@ function getFilteredFields(fields) {
 	const extraFields = [
         "exchange_rate",
         "status",
+		"note",
+		"parent_project",
+		"currency",
+		"customer",
+		"expected_hours",
+        "description",
+		"task",
+		"billing_hours",
+		"costing_amount",
+		"costing_rate",
+		"billing_amount",
+        "billing_rate",
+		"base_costing_amount",
+		"base_costing_rate",
+		"base_billing_amount",
+		"base_billing_rate",
+		"billing_hours",
+		"sales_invoice",
+		"completed",
+		"to_time",
+
 	]
 
 	if (!props.id) excludeFields.push(...extraFields)
