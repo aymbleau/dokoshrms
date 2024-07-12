@@ -391,9 +391,7 @@ class TestShiftType(FrappeTestCase):
 		shift_2.save()
 		shift_2.process_auto_attendance()
 
-		self.assertIsNone(
-			frappe.db.get_value("Attendance", {"attendance_date": today, "employee": employee})
-		)
+		self.assertIsNone(frappe.db.get_value("Attendance", {"attendance_date": today, "employee": employee}))
 
 	def test_do_not_mark_absent_before_shift_actual_end_time_for_midnight_shift(self):
 		"""
@@ -653,7 +651,9 @@ def setup_shift_type(**args):
 	return shift_type
 
 
-def make_shift_assignment(shift_type, employee, start_date, end_date=None, do_not_submit=False):
+def make_shift_assignment(
+	shift_type, employee, start_date, end_date=None, do_not_submit=False, shift_location=None
+):
 	shift_assignment = frappe.get_doc(
 		{
 			"doctype": "Shift Assignment",
@@ -662,6 +662,7 @@ def make_shift_assignment(shift_type, employee, start_date, end_date=None, do_no
 			"employee": employee,
 			"start_date": start_date,
 			"end_date": end_date,
+			"shift_location": shift_location,
 		}
 	)
 	if not do_not_submit:
