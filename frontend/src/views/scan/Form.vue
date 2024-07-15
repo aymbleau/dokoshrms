@@ -10,7 +10,7 @@
 				:showFormButton="false"
 			>
 				<template #formButton>
-					<ErrorMessage :message="downloadError" class="mt-2" />
+					<ErrorMessage :message="submitError" class="mt-2" />
 					<Button
 						class="w-full rounded py-5 text-base disabled:bg-gray-700 disabled:text-white"
 						@click="submitForm"
@@ -43,7 +43,7 @@
   
   const props = defineProps({
 	id: {
-	  type: Object,
+	  type: String,
 	  required: true,
 	},
   });
@@ -51,8 +51,6 @@
   const employee = inject("$employee");
   
   const timeLogData = ref({
-	name: props.id ? props.id : null,
-	employee: employee.data.name,
 	from_time: new Date().toISOString(),
 	to_time: new Date().toISOString(),
 	hours: 0,
@@ -60,6 +58,9 @@
 	activity_type: ''
   });
   
+  const loading = ref(false);
+  const submitError = ref('');
+
   function getFilteredFields(fields) {
 	const excludeFields = ["naming_series"];
 	const extraFields = [
@@ -82,42 +83,44 @@
   function applyFilters(fields) {
 	return fields;
   }
+
   async function submitForm() {
-	try {
-	  if (!timeLogData.value.hours || !timeLogData.value.project) {
-		return;
-	  }
-  
-	  if (!props.id) {
-		return;
-	  }
-  
-	  timeLogData.value.parenttype = "Timesheet";
-	  timeLogData.value.parent = props.id;
-	  timeLogData.value.parentfield = "time_logs";
-  
-	  const method = timeLogData.value.name ? update_time_log : add_time_log;
+  try {
+    submitError.value = '';
+    loading.value = true;
 
-	  console.log('Données à envoyer :', timeLogData.value);
+    if (!timeLogData.value.hours || !timeLogData.value.activity_type) {
+      throw new Error("Hours and Activity Type are required.");
+    }
 
-  
-	  const result = await frappeRequest({
-		method: 'POST',
-		url: '/api/method/' + method,
-		data: {
-		  values: JSON.stringify(timeLogData.value)
-		}
-	  });
 
-	  console.log('Réponse du serveur :', result);
-  
-	  resetForm();
-  
-	} catch (error) {
-		console.error('Erreur lors de la soumission du formulaire :', error);
+    timeLogData.value.parenttype = "Timesheet";
+    timeLogData.value.parent = props.id;
+    timeLogData.value.parentfield = "time_logs";
 
-	}
+    const method = props.id ? 'erpnext.projects.doctype.timesheet.timesheet.update_time_log' : 'erpnext.projects.doctype.timesheet.timesheet.add_time_log';
+
+    console.log('Données à envoyer :', timeLogData.value);
+
+    const result = await frappeRequest({
+      method: 'POST',
+      url: '/api/method/erpnext.projects.doctype.timesheet.timesheet.update_time_log',
+      data: {
+        values: timeLogData.value
+      }
+    });
+
+    console.log('Réponse du serveur :', result);
+
+    resetForm();
+
+  } catch (error) {
+    console.error('Erreur lors de la soumission du formulaire :', error);
+    submitError.value = error.message || 'An error occurred during form submission.';
+  } finally {
+    loading.value = false;
   }
+}
   
   function resetForm() {
 	timeLogData.value = {
