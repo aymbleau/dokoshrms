@@ -20,18 +20,3 @@ export function getTimeLogs(startDate = new Date(), endDate = null) {
     },
   });
 }
-
-  export const add_time_log = createResource({
-    url: "erpnext.projects.doctype.timesheet.timesheet.add_time_log",
-    method: "POST",
-  });
-  
-  export const update_time_log = createResource({
-    url: "erpnext.projects.doctype.timesheet.timesheet.update_time_log",
-    method: "POST",
-  });
-
-  export const delete_time_log = createResource({
-    url: "erpnext.projects.doctype.timesheet.timesheet.delete_time_log",
-    method: "POST",
-  });
