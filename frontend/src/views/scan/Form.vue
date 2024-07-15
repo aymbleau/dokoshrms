@@ -26,10 +26,9 @@
 </template>
 
   <script setup>
-  import { ref, inject } from 'vue'
+  import { ref, inject, watch } from 'vue'
   import { IonPage, IonContent } from "@ionic/vue"
   import { createResource, frappeRequest } from "frappe-ui"
-  import { add_time_log, update_time_log } from '../../data/timesheet'
   import FormView from "@/components/FormView.vue"
   
   const formFields = createResource({
@@ -51,12 +50,17 @@
   const employee = inject("$employee");
   
   const timeLogData = ref({
+	activity_type: '',
 	from_time: new Date().toISOString(),
-	to_time: new Date().toISOString(),
 	hours: 0,
 	project: '',
-	activity_type: ''
   });
+
+  watch(() => [timeLogData.value.from_time, timeLogData.value.hours], ([newFromTime, newHours]) => {
+	const fromDate = new Date(newFromTime);
+	fromDate.setHours(fromDate.getHours() + Number(newHours));
+	timeLogData.value.to_time = fromDate.toISOString();
+});
   
   const loading = ref(false);
   const submitError = ref('');
@@ -84,10 +88,18 @@
 	return fields;
   }
 
+  const formatDateForMySQL = (date) => {
+    const d = new Date(date);
+    return d.toISOString().slice(0, 19).replace('T', ' ');
+};
+
+
   async function submitForm() {
   try {
     submitError.value = '';
     loading.value = true;
+
+	timeLogData.value.hours = Number(timeLogData.value.hours);
 
     if (!timeLogData.value.hours || !timeLogData.value.activity_type) {
       throw new Error("Hours and Activity Type are required.");
@@ -98,16 +110,22 @@
     timeLogData.value.parent = props.id;
     timeLogData.value.parentfield = "time_logs";
 
+	timeLogData.value.from_time = formatDateForMySQL(timeLogData.value.from_time);
+    timeLogData.value.to_time = formatDateForMySQL(timeLogData.value.to_time);
+
     const method = props.id ? 'erpnext.projects.doctype.timesheet.timesheet.update_time_log' : 'erpnext.projects.doctype.timesheet.timesheet.add_time_log';
 
     console.log('Données à envoyer :', timeLogData.value);
 
+	const requestData = JSON.stringify(timeLogData.value);
+
+	console.log('les donnée pour values:', requestData);
+   
+
     const result = await frappeRequest({
       method: 'POST',
-      url: '/api/method/erpnext.projects.doctype.timesheet.timesheet.update_time_log',
-      data: {
-        values: timeLogData.value
-      }
+      url: '/api/method/' + method,
+      params: { values: requestData },
     });
 
     console.log('Réponse du serveur :', result);
@@ -126,7 +144,6 @@
 	timeLogData.value = {
 	  employee: employee.data.name,
 	  from_time: new Date().toISOString(),
-	  to_time: new Date().toISOString(),
 	  hours: 0,
 	  project: '',
 	  activity_type: ''
