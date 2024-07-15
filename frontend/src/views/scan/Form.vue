@@ -2,129 +2,132 @@
 	<ion-page>
 		<ion-content :fullscreen="true">
 			<FormView
-			v-if="timelogsFields.data"
-			doctype="Timesheet"
-			v-model="timelogsData"
-			:isSubmittable="true"
-			:fields="timelogsFields.data"
-			showFormButton>
-
-				<template #time_logs="{}">
-					<TimeSheetDetailsTable
-						:timesheet="timesheetData"
-						@upsertTimesheetDetail="upsertTimesheetDetail"
-                        @deleteTimesheetDetail="deleteTimesheetDetail"
-					/>
+				v-if="formFields.data"
+				doctype="Timesheet Detail"
+				v-model="timeLogData"
+				:fields="formFields.data"
+				:id="props.id"
+				:showFormButton="false"
+			>
+				<template #formButton>
+					<ErrorMessage :message="downloadError" class="mt-2" />
+					<Button
+						class="w-full rounded py-5 text-base disabled:bg-gray-700 disabled:text-white"
+						@click="submitForm"
+						variant="solid"
+						:loading="loading"
+					>
+						{{ __("Submit") }}
+					</Button>
 				</template>
 			</FormView>
 		</ion-content>
 	</ion-page>
 </template>
 
-<script setup>
-import { ref, inject } from 'vue'
-import { IonPage, IonContent } from "@ionic/vue"
-import { createResource } from "frappe-ui"
-import FormView from "@/components/FormView.vue"
-import TimeSheetDetailsTable from '../../components/TimeSheetDetailsTable.vue'
-
-
-
-const formFields = createResource({
-	url: "hrms.api.get_doctype_fields",
-	params: { doctype: "Timesheet" },
-	transform(fields) {
-		console.log("Fetched fields:", fields.map(f => f.fieldname));
-		return applyFilters(getFilteredFields(fields))
-	},
-})
-formFields.reload()
-
-const timelogsFields = createResource({
+  <script setup>
+  import { ref, inject } from 'vue'
+  import { IonPage, IonContent } from "@ionic/vue"
+  import { createResource, frappeRequest } from "frappe-ui"
+  import { add_time_log, update_time_log } from '../../data/timesheet'
+  import FormView from "@/components/FormView.vue"
+  
+  const formFields = createResource({
 	url: "hrms.api.get_doctype_fields",
 	params: { doctype: "Timesheet Detail" },
 	transform(fields) {
-		console.log("Fetched fields:", fields.map(f => f.fieldname));
-		return applyFilters(getFilteredFields(fields))
+	  return applyFilters(getFilteredFields(fields));
 	},
-})
-timelogsFields.reload()
-
-const props = defineProps({
-    
-        type: Object,
-        required: false,
-    
-})
-
-const employee = inject("$employee")
-
-const timelogsData = ref({
-})
-const timesheetData = ref({
+  });
+  formFields.reload();
+  
+  const props = defineProps({
+	id: {
+	  type: Object,
+	  required: true,
+	},
+  });
+  
+  const employee = inject("$employee");
+  
+  const timeLogData = ref({
+	name: props.id ? props.id : null,
 	employee: employee.data.name,
-	company: employee.data.company,
-})
-
-// TODO: watch props?
-
-function getFilteredFields(fields) {
-	const excludeFields = ["naming_series"]
+	from_time: new Date().toISOString(),
+	to_time: new Date().toISOString(),
+	hours: 0,
+	project: '',
+	activity_type: ''
+  });
+  
+  function getFilteredFields(fields) {
+	const excludeFields = ["naming_series"];
 	const extraFields = [
-        "exchange_rate",
-        "status",
-		"note",
-		"parent_project",
-		"currency",
-		"customer",
-		"expected_hours",
-        "description",
-		"task",
-		"billing_hours",
-		"costing_amount",
-		"costing_rate",
-		"billing_amount",
-        "billing_rate",
-		"base_costing_amount",
-		"base_costing_rate",
-		"base_billing_amount",
-		"base_billing_rate",
-		"billing_hours",
-		"sales_invoice",
-		"completed",
-		"to_time",
-
-	]
-
-	if (!props.id) excludeFields.push(...extraFields)
-
+	  "task",
+	  "expected_hours",
+	  "description",
+	  "completed",
+	  "billing_hours",
+	  "billing_rate",
+	  "costing_rate",
+	];
+  
+	if (!props.id) excludeFields.push(...extraFields);
+  
 	return fields
-		.filter((field) => !excludeFields.includes(field.fieldname))
-		.filter((field) => !field.fieldtype.match(/Break/))
-}
+	  .filter((field) => !excludeFields.includes(field.fieldname))
+	  .filter((field) => !field.fieldtype.match(/Break/));
+  }
+  
+  function applyFilters(fields) {
+	return fields;
+  }
+  async function submitForm() {
+	try {
+	  if (!timeLogData.value.hours || !timeLogData.value.project) {
+		return;
+	  }
+  
+	  if (!props.id) {
+		return;
+	  }
+  
+	  timeLogData.value.parenttype = "Timesheet";
+	  timeLogData.value.parent = props.id;
+	  timeLogData.value.parentfield = "time_logs";
+  
+	  const method = timeLogData.value.name ? update_time_log : add_time_log;
 
-function applyFilters(fields) {
-	return fields.map((field) => {
-		return field
-	})
-}
-async function upsertTimesheetDetail(newData) {
-	const table = timesheetData.value.time_logs
+	  console.log('Données à envoyer :', timeLogData.value);
 
-	for (const row of table) {
-		if (row.name === newData.name) {
-			Object.assign(row, newData)
-			return
+  
+	  const result = await frappeRequest({
+		method: 'POST',
+		url: '/api/method/' + method,
+		data: {
+		  values: JSON.stringify(timeLogData.value)
 		}
-		
+	  });
+
+	  console.log('Réponse du serveur :', result);
+  
+	  resetForm();
+  
+	} catch (error) {
+		console.error('Erreur lors de la soumission du formulaire :', error);
+
 	}
-	newData.name = Math.random().toString().slice(2, 10)
-	table.push(newData)
-}
-
-function deleteTimesheetDetail(row) {
-	const table = timesheetData.value.time_logs
-	console.log("deleteTimesheetDetail", row.name, table)
-}
-
-</script>
+  }
+  
+  function resetForm() {
+	timeLogData.value = {
+	  employee: employee.data.name,
+	  from_time: new Date().toISOString(),
+	  to_time: new Date().toISOString(),
+	  hours: 0,
+	  project: '',
+	  activity_type: ''
+	};
+  }
+  </script>
+  
