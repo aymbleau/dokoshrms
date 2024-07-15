@@ -24,13 +24,11 @@ export function getTimeLogs(startDate = new Date(), endDate = null) {
   export const add_time_log = createResource({
     url: "erpnext.projects.doctype.timesheet.timesheet.add_time_log",
     method: "POST",
-    auto:true,
   });
   
   export const update_time_log = createResource({
     url: "erpnext.projects.doctype.timesheet.timesheet.update_time_log",
     method: "POST",
-    auto:true,
   });
 
   export const delete_time_log = createResource({
