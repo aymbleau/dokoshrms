@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
 "POT-Creation-Date: 2024-07-04 17:13+0009\n"
-"PO-Revision-Date: 2024-07-06 15:09+0200\n"
+"PO-Revision-Date: 2024-07-15 11:01+0200\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
 "Language: fr\n"
@@ -233,7 +233,6 @@ msgstr "Le montant de <b>base</b> n'a pas été défini pour les employés suiva
 #. Description of the 'Password Policy' (Data) field in DocType 'Payroll
 #. Settings'
 #: payroll/doctype/payroll_settings/payroll_settings.json
-#, fuzzy
 msgid "<b>Example:</b> SAL-{first_name}-{date_of_birth.year} <br>This will generate a password like SAL-Jane-1972"
 msgstr "<b>Exemple:</b> SAL-{first_name}-{date_of_birth.year} <br>Ceci générera un mot de passe de la forme SAL-Jane-1972"
 
@@ -244,7 +243,6 @@ msgstr "<b>Le nombre total de congés alloué</b> est supérieur au nombre de jo
 
 #. Content of the 'Help' (HTML) field in DocType 'Salary Component'
 #: payroll/doctype/salary_component/salary_component.json
-#, fuzzy
 msgid ""
 "<h3>Help</h3>\n"
 "\n"
@@ -432,17 +430,15 @@ msgstr "Comptabilité & Paiements"
 #. Label of the accounting_details (Section Break) field in DocType 'Expense
 #. Claim'
 #: hr/doctype/expense_claim/expense_claim.json
-#, fuzzy
 msgid "Accounting Details"
-msgstr "Détails des coûts"
+msgstr "Détails comptables"
 
 # | msgid "Accounting & Payment"
 #. Label of a Link in the Salary Payout Workspace
 #: payroll/workspace/salary_payout/salary_payout.json
-#, fuzzy
 msgctxt "Accounting Dimension"
 msgid "Accounting Dimension"
-msgstr "Comptabilité & Paiements"
+msgstr "Dimension comptable"
 
 #. Label of the accounting_dimensions_section (Section Break) field in DocType
 #. 'Expense'
@@ -456,7 +452,6 @@ msgstr "Comptabilité & Paiements"
 #: hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
 #: hr/doctype/travel_request/travel_request.json
 #: payroll/doctype/payroll_entry/payroll_entry.json
-#, fuzzy
 msgid "Accounting Dimensions"
 msgstr "Dimensions comptables"
 
@@ -486,18 +481,16 @@ msgstr "Compte"
 #. Label of a Link in the Salary Payout Workspace
 #: hr/workspace/expense_claims/expense_claims.json
 #: payroll/workspace/salary_payout/salary_payout.json
-#, fuzzy
 msgid "Accounts Payable"
-msgstr "Comptabilité & Paiements"
+msgstr "Dettes"
 
 # | msgid "Applications Received"
 #. Label of a Link in the Expense Claims Workspace
 #. Label of a Link in the Salary Payout Workspace
 #: hr/workspace/expense_claims/expense_claims.json
 #: payroll/workspace/salary_payout/salary_payout.json
-#, fuzzy
 msgid "Accounts Receivable"
-msgstr "Candidatures reçues"
+msgstr "Créances clients"
 
 #. Label of a Link in the Salary Payout Workspace
 #: payroll/workspace/salary_payout/salary_payout.json
@@ -520,9 +513,8 @@ msgstr "Écriture de provisions pour les salaires du {0} au {1}"
 #. Label of the action (Select) field in DocType 'Shift Assignment Tool'
 #: hr/doctype/full_and_final_asset/full_and_final_asset.json
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.json
-#, fuzzy
 msgid "Action"
-msgstr "Demande"
+msgstr "Action"
 
 #: hr/doctype/attendance_request/attendance_warnings.html:8
 msgid "Action on Submission"
@@ -699,7 +691,7 @@ msgstr "Le salaire additionnel pour un bonus de référence ne peut être créé
 
 #: payroll/doctype/additional_salary/additional_salary.py:133
 msgid "Additional Salary for this salary component with {0} enabled already exists for this date"
-msgstr ""
+msgstr "Un salaire additionnel existe déjà pour cette date pour cette composante salariale avec l'option d'{0}"
 
 #: payroll/doctype/additional_salary/additional_salary.py:63
 msgid "Additional Salary: {0} already exist for Salary Component: {1} for period {2} and {3}"
@@ -914,7 +906,6 @@ msgstr "Autoriser les enregistrements sortants après la fin du quart (en minute
 #. Description of the 'Allow Users' (Section Break) field in DocType 'Leave
 #. Block List'
 #: hr/doctype/leave_block_list/leave_block_list.json
-#, fuzzy
 msgid "Allow the following users to approve Leave Applications for block days."
 msgstr "Autoriser les utilisateurs suivant à approuver les demandes de congés durant les jours bloqués."
 
@@ -1031,7 +1022,6 @@ msgstr "Alterner les enregistrements 'Entrant' et 'Sortant' pendant le même qua
 #: payroll/doctype/salary_slip/salary_slip.json
 #: payroll/doctype/salary_structure/salary_structure.json
 #: payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#, fuzzy
 msgid "Amended From"
 msgstr "Document original"
 
@@ -1109,7 +1099,7 @@ msgstr "Paiement payé en face de cette avance"
 
 #: payroll/doctype/employee_benefit_application/employee_benefit_application.py:58
 msgid "An amount of {0} already claimed for the component {1}, set the amount equal or greater than {2}"
-msgstr ""
+msgstr "Un montant de {0} a déjà été réclamé pour la composante {1}, définissez un montant égal ou supérieur à {2}"
 
 # | msgid "Annual Allocation"
 #. Label of the annual_allocation (Float) field in DocType 'Leave Policy
@@ -1130,7 +1120,6 @@ msgstr "Montant annuel imposable"
 
 #. Label of the description (Small Text) field in DocType 'Travel Request'
 #: hr/doctype/travel_request/travel_request.json
-#, fuzzy
 msgid "Any other details"
 msgstr "Autres détails"
 
@@ -1150,9 +1139,8 @@ msgstr "Applicable après (jours ouvrés)"
 #. Label of the applicable_earnings_component (Table MultiSelect) field in
 #. DocType 'Gratuity Rule'
 #: payroll/doctype/gratuity_rule/gratuity_rule.json
-#, fuzzy
 msgid "Applicable Earnings Component"
-msgstr "Composante de revenu"
+msgstr "Composante de revenu applicable"
 
 # | msgid "Is Tax Applicable"
 #. Label of the applicable_for_tab (Tab Break) field in DocType 'Appraisal
@@ -1187,9 +1175,8 @@ msgstr "Nom du postulant"
 # | msgid "Application"
 #. Label of the applicant_rating (Rating) field in DocType 'Job Applicant'
 #: hr/doctype/job_applicant/job_applicant.json
-#, fuzzy
 msgid "Applicant Rating"
-msgstr "Demande"
+msgstr "Evaluation du postulant"
 
 #. Description of a DocType
 #: hr/doctype/job_applicant/job_applicant.json
@@ -1249,16 +1236,14 @@ msgstr "Postuler"
 # | msgid "Appointment Date"
 #. Label of a Card Break in the Recruitment Workspace
 #: hr/workspace/recruitment/recruitment.json
-#, fuzzy
 msgid "Appointment"
-msgstr "Date d'embauche"
+msgstr "Rendez-vous"
 
 # | msgid "Appointment Date"
 #. Label of the appointment_date (Date) field in DocType 'Appointment Letter'
 #: hr/doctype/appointment_letter/appointment_letter.json
-#, fuzzy
 msgid "Appointment Date"
-msgstr "Date d'embauche"
+msgstr "Date de rendez-vous"
 
 #. Name of a DocType
 #: hr/doctype/appointment_letter/appointment_letter.json
@@ -1330,7 +1315,6 @@ msgstr "Cycle d'évaluation"
 # | msgid "Appraisal Cycle"
 #. Label of a Link in the Performance Workspace
 #: hr/workspace/performance/performance.json
-#, fuzzy
 msgctxt "Appraisal Cycle"
 msgid "Appraisal Cycle"
 msgstr "Cycle d'évaluation"
@@ -1496,7 +1480,6 @@ msgstr "Êtes-vous certain·e de vouloir envoyer les fiches de paie sélectionn�
 # | msgid "Arrival Datetime"
 #. Label of the arrival_date (Datetime) field in DocType 'Travel Itinerary'
 #: hr/doctype/travel_itinerary/travel_itinerary.json
-#, fuzzy
 msgid "Arrival Datetime"
 msgstr "Date/Heure d'arrivée"
 
@@ -1518,15 +1501,13 @@ msgstr "Coût de récupération de l'actif pour {0}:{1}"
 #. Label of the section_break_15 (Section Break) field in DocType 'Full and
 #. Final Statement'
 #: hr/doctype/full_and_final_statement/full_and_final_statement.json
-#, fuzzy
 msgid "Assets Allocated"
-msgstr "Congés alloués"
+msgstr "Actifs immobilisés alloués"
 
 # | msgid "Salary Structure Employee"
 #: payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:283
-#, fuzzy
 msgid "Assign Salary Structure to {0} employee(s)?"
-msgstr "Employé par grille de salaire"
+msgstr "Attribuer la structure salariale à {0} employés ?"
 
 #. Option for the 'Action' (Select) field in DocType 'Shift Assignment Tool'
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.js:99
@@ -1611,9 +1592,8 @@ msgstr "Joindre une preuve"
 #. Proof Submission'
 #: payroll/doctype/employee_benefit_claim/employee_benefit_claim.json
 #: payroll/doctype/employee_tax_exemption_proof_submission/employee_tax_exemption_proof_submission.json
-#, fuzzy
 msgid "Attachments"
-msgstr "CV en pièce jointe"
+msgstr "Pièces jointes"
 
 #. Name of a DocType
 #. Label of the attendance (Select) field in DocType 'Training Event Employee'
@@ -1654,7 +1634,6 @@ msgstr "Date de Présence"
 
 #. Label of the att_fr_date (Date) field in DocType 'Upload Attendance'
 #: hr/doctype/upload_attendance/upload_attendance.json
-#, fuzzy
 msgid "Attendance From Date"
 msgstr "Date de début des présences"
 
@@ -1683,7 +1662,6 @@ msgstr "Demande de validation de présence"
 # | msgid "Attendance Request"
 #. Label of a Link in the Shift & Attendance Workspace
 #: hr/workspace/shift_&_attendance/shift_&_attendance.json
-#, fuzzy
 msgctxt "Attendance Request"
 msgid "Attendance Request"
 msgstr "Demande de validation de présence"
@@ -1697,7 +1675,6 @@ msgstr "Paramètres des présences"
 
 #. Label of the att_to_date (Date) field in DocType 'Upload Attendance'
 #: hr/doctype/upload_attendance/upload_attendance.json
-#, fuzzy
 msgid "Attendance To Date"
 msgstr "Date de fin des présences"
 
@@ -1810,7 +1787,6 @@ msgstr "Paiement automatique des congés"
 #. Option for the 'KRA Evaluation Method' (Select) field in DocType 'Appraisal
 #. Cycle'
 #: hr/doctype/appraisal_cycle/appraisal_cycle.json
-#, fuzzy
 msgid "Automated Based on Goal Progress"
 msgstr "Automatisé sur la base des progrès associés aux objectifs"
 
@@ -1824,7 +1800,6 @@ msgstr "Récupérer automatiquement tous les actifs alloués à l'employé, s'il
 # | msgid "Available Leave(s)"
 #. Label of the available_leaves (Float) field in DocType 'Salary Slip Leave'
 #: payroll/doctype/salary_slip_leave/salary_slip_leave.json
-#, fuzzy
 msgid "Available Leave(s)"
 msgstr "Congé(s) disponible(s)"
 
@@ -1895,9 +1870,8 @@ msgstr "N° de compte bancaire"
 # | msgid "Leave Details"
 #. Label of the section_break_75 (Tab Break) field in DocType 'Salary Slip'
 #: payroll/doctype/salary_slip/salary_slip.json
-#, fuzzy
 msgid "Bank Details"
-msgstr "Détails des congés"
+msgstr "Détails de la banque"
 
 #: hr/doctype/expense_claim/expense_claim.js:226
 msgid "Bank Entries"
@@ -1918,9 +1892,8 @@ msgstr "Virement bancaire"
 
 # | msgid "Masters &amp; Transactions"
 #: hr/doctype/expense_claim/expense_claim_dashboard.py:11
-#, fuzzy
 msgid "Bank Transactions"
-msgstr "Données de base &amp; Transactions"
+msgstr "Transactions bancaires"
 
 #. Label of the base (Currency) field in DocType 'Salary Structure Assignment'
 #: payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:180
@@ -1936,7 +1909,6 @@ msgstr "Base & Variable"
 
 #. Label of the begin_on (Int) field in DocType 'Employee Boarding Activity'
 #: hr/doctype/employee_boarding_activity/employee_boarding_activity.json
-#, fuzzy
 msgid "Begin On (Days)"
 msgstr "Démarre le (jours)"
 
@@ -1944,13 +1916,11 @@ msgstr "Démarre le (jours)"
 #. Label of the begin_check_in_before_shift_start_time (Int) field in DocType
 #. 'Shift Type'
 #: hr/doctype/shift_type/shift_type.json
-#, fuzzy
 msgid "Begin check-in before shift start time (in minutes)"
 msgstr "Démarrer les enregistrements entrants avant le début du quart (en minutes)"
 
 #. Option for the 'Level' (Select) field in DocType 'Training Event'
 #: hr/doctype/training_event/training_event.json
-#, fuzzy
 msgid "Beginner"
 msgstr "Débutant"
 
@@ -2029,7 +1999,6 @@ msgstr "Bloquer les jours fériés sur les jours importants."
 #. Label of the body_section (Section Break) field in DocType 'Appointment
 #. Letter'
 #: hr/doctype/appointment_letter/appointment_letter.json
-#, fuzzy
 msgid "Body"
 msgstr "Corps"
 
@@ -2049,7 +2018,6 @@ msgstr "Montant du bonus"
 # | msgid "Bonus Payment Date"
 #. Label of the bonus_payment_date (Date) field in DocType 'Retention Bonus'
 #: payroll/doctype/retention_bonus/retention_bonus.json
-#, fuzzy
 msgid "Bonus Payment Date"
 msgstr "Date de paiement du bonus"
 
@@ -2137,7 +2105,6 @@ msgstr "Coût total pour l'employeur"
 #. Label of the calculate_final_score_based_on_formula (Check) field in DocType
 #. 'Appraisal Cycle'
 #: hr/doctype/appraisal_cycle/appraisal_cycle.json
-#, fuzzy
 msgid "Calculate Final Score based on Formula"
 msgstr "Calculer le score final sur la base d'une formule"
 
@@ -2145,26 +2112,23 @@ msgstr "Calculer le score final sur la base d'une formule"
 #. Label of the calculate_gratuity_amount_based_on (Select) field in DocType
 #. 'Gratuity Rule'
 #: payroll/doctype/gratuity_rule/gratuity_rule.json
-#, fuzzy
 msgid "Calculate Gratuity Amount Based On"
-msgstr "Calculer les jours de travail payés sur la base de"
+msgstr "Calculer le montant des gratifications sur la base de"
 
 # | msgid "Calculate Payroll Working Days Based On"
 #. Label of the payroll_based_on (Select) field in DocType 'Payroll Settings'
 #: payroll/doctype/payroll_settings/payroll_settings.json
-#, fuzzy
 msgid "Calculate Payroll Working Days Based On"
 msgstr "Calculer les jours de travail payés sur la base de"
 
 #: hr/doctype/leave_type/leave_type_tour.js:80
 msgid "Calculated earned leaves will be rounded to the nearest value based on this option if the result is a fraction."
-msgstr ""
+msgstr "Les congés acquis calculés seront arrondis à la valeur la plus proche sur la base de cette option"
 
 # | msgid "Calculated in days"
 #. Description of the 'Expire Carry Forwarded Leaves (Days)' (Int) field in
 #. DocType 'Leave Type'
 #: hr/doctype/leave_type/leave_type.json
-#, fuzzy
 msgid "Calculated in days"
 msgstr "Calculé en jours"
 
@@ -2265,9 +2229,8 @@ msgstr "Report"
 #. Label of the carry_forwarded_leaves_count (Float) field in DocType 'Leave
 #. Allocation'
 #: hr/doctype/leave_allocation/leave_allocation.json
-#, fuzzy
 msgid "Carry Forwarded Leaves"
-msgstr "Congés reportés automatiquement"
+msgstr "Congés reportés"
 
 #: setup.py:341 setup.py:342
 msgid "Casual Leave"
@@ -2288,7 +2251,7 @@ msgstr "Modifier"
 
 #: hr/doctype/goal/goal.js:112
 msgid "Changing KRA in this parent goal will align all the child goals to the same KRA, if any."
-msgstr ""
+msgstr "La modification de l'indicateur dans l'objectif parent va mettre à jour l'indicateur dans tous les objectifs enfant."
 
 #. Label of a Link in the Salary Payout Workspace
 #: payroll/workspace/salary_payout/salary_payout.json
@@ -2299,10 +2262,9 @@ msgstr "Plan comptable"
 # | msgid "Payroll Cost Center"
 #. Label of a Link in the Salary Payout Workspace
 #: payroll/workspace/salary_payout/salary_payout.json
-#, fuzzy
 msgctxt "Cost Center"
 msgid "Chart of Cost Centers"
-msgstr "Centre de coût pour la paie"
+msgstr "Hiérarchie des centres de coûts"
 
 #: public/js/utils/index.js:147
 msgid "Check <a href='/app/error-log?reference_doctype={0}'>{1}</a> for more details"
@@ -2310,9 +2272,8 @@ msgstr "Consultez le <a href='/app/error-log?reference_doctype={0}'>{1}</a> pour
 
 # | msgid "Check {0} for more details"
 #: payroll/doctype/payroll_entry/payroll_entry.py:1367
-#, fuzzy
 msgid "Check Error Log {0} for more details."
-msgstr "Consultez {0} pour plus d'information"
+msgstr "Consultez les journaux d'erreur {0} pour plus d'information."
 
 #. Label of the check_vacancies (Check) field in DocType 'HR Settings'
 #: hr/doctype/hr_settings/hr_settings.json
@@ -2322,15 +2283,15 @@ msgstr "Vérifier les postes vacants lors de la création d'offres d'emploi"
 
 #: hr/doctype/leave_type/leave_type_tour.js:65
 msgid "Check this option if this type of leaves is earned based on a working period."
-msgstr ""
+msgstr "Cochez cette option si ce type de congés est acquis sur la base du temps de travail."
 
 #: hr/doctype/leave_type/leave_type_tour.js:40
 msgid "Check this option if you wish to count holidays within leaves as a ‘leave’. For example, if an Employee has applied for leave on Friday and Monday, and Saturday and Sunday are weekly offs, if this option is checked, the system will consider Saturday as Sunday as leaves too. Such holidays will be deducted from the total number of leaves."
-msgstr ""
+msgstr "Cochez cette option si vous souhaitez que les jours fériés pendant les congés soient considérés comme des 'congés'. Par exemple, si un employé demande des congés un vendredi et un lundi, et que le samedi et dimanche sont des jours fériés hebdomadaires, le système considèrera le samedi et le dimanche comme des congés également. Ces jours seront déduits du nombre total de congés."
 
 #: hr/doctype/leave_type/leave_type_tour.js:85
 msgid "Check this option to allow encashment for this type of leaves."
-msgstr ""
+msgstr "Cochez cette case pour permettre l'encaissement de ce type de congés."
 
 #: hr/doctype/leave_policy_assignment/leave_policy_assignment.py:322
 #: hr/utils.py:857
@@ -2340,32 +2301,28 @@ msgstr "Consultez {0} pour plus d'information"
 # | msgid "Check-in Date"
 #. Label of the check_in_date (Date) field in DocType 'Travel Itinerary'
 #: hr/doctype/travel_itinerary/travel_itinerary.json
-#, fuzzy
 msgid "Check-in Date"
 msgstr "Date d'arrivée"
 
 #. Label of the check_out_date (Date) field in DocType 'Travel Itinerary'
 #: hr/doctype/travel_itinerary/travel_itinerary.json
-#, fuzzy
 msgid "Check-out Date"
 msgstr "Date de départ"
 
 #: hr/doctype/goal/goal_tree.js:52
 msgid "Child nodes can only be created under 'Group' type nodes"
-msgstr ""
+msgstr "Les noeuds enfants ne peuvent être créés que sous les noeuds de type \"Groupe\""
 
 # | msgid "Claim Benefit For"
 #. Label of the earning_component (Link) field in DocType 'Employee Benefit
 #. Claim'
 #: payroll/doctype/employee_benefit_claim/employee_benefit_claim.json
-#, fuzzy
 msgid "Claim Benefit For"
-msgstr "Demande de prestations pour"
+msgstr "Demander des avantages sociaux pour"
 
 # | msgid "Claim Date"
 #. Label of the claim_date (Date) field in DocType 'Employee Benefit Claim'
 #: payroll/doctype/employee_benefit_claim/employee_benefit_claim.json
-#, fuzzy
 msgid "Claim Date"
 msgstr "Date de réclamation"
 
@@ -2399,9 +2356,8 @@ msgstr "Tout supprimer"
 # | msgid "Attendance Date"
 #. Label of the clearance_date (Date) field in DocType 'Expense Claim'
 #: hr/doctype/expense_claim/expense_claim.json
-#, fuzzy
 msgid "Clearance Date"
-msgstr "Date de Présence"
+msgstr "Date de compensation"
 
 #. Option for the 'Status' (Select) field in DocType 'Interview'
 #. Option for the 'Result' (Select) field in DocType 'Interview Feedback'
@@ -2412,7 +2368,7 @@ msgstr "Accepté"
 
 #: payroll/doctype/salary_slip/salary_slip.js:297
 msgid "Click {0} to change the configuration and then resave salary slip"
-msgstr ""
+msgstr "Cliquez sur {0} pour modifier la configuration et ré-enregistrez la fiche de paie"
 
 # | msgid "Closed On"
 #: hr/doctype/goal/goal.js:88
@@ -2465,7 +2421,6 @@ msgstr "Tout réduire"
 
 #. Label of the color (Color) field in DocType 'Leave Application'
 #: hr/doctype/leave_application/leave_application.json
-#, fuzzy
 msgid "Color"
 msgstr "Couleur"
 
@@ -2634,9 +2589,8 @@ msgstr "Société"
 #. Label of the section_break_nngy (Section Break) field in DocType 'Job
 #. Opening'
 #: hr/doctype/job_opening/job_opening.json
-#, fuzzy
 msgid "Company Details"
-msgstr "Détails des coûts"
+msgstr "Détails de la société"
 
 #. Name of a DocType
 #. Label of the compensatory_request (Link) field in DocType 'Leave Allocation'
@@ -2648,7 +2602,6 @@ msgstr "Demande de congé compensatoire"
 # | msgid "Compensatory Leave Request"
 #. Label of a Link in the Leaves Workspace
 #: hr/workspace/leaves/leaves.json
-#, fuzzy
 msgctxt "Compensatory Leave Request"
 msgid "Compensatory Leave Request"
 msgstr "Demande de congé compensatoire"
@@ -2663,7 +2616,7 @@ msgstr "Congés compensatoires"
 
 #: hr/doctype/leave_type/leave_type_tour.js:50
 msgid "Compensatory leaves are leaves granted for working overtime or on holidays, normally compensated as an encashable leave. You can check this option to mark the Leave Type as compensatory. An Employee can request for compensatory leaves using Compensatory Leave Request."
-msgstr ""
+msgstr "Les congés compensatoires sont des congés accordés en contrepartie d'heures supplémentaire ou de travail pendant des congés, qui seraient normalement compensés par des congés encaissables. Vous pouvez cocher cette option pour marquer le type de congé comme étant compensatoire. Un employé peut faire une demande de congés compensatoire en utilisant le formulaire de demande de congés compensatoires."
 
 #. Option for the 'Status' (Select) field in DocType 'Appraisal'
 #. Option for the 'Status' (Select) field in DocType 'Appraisal Cycle'
@@ -2768,7 +2721,6 @@ msgstr "Congés Payés"
 #. Label of the connections_tab (Tab Break) field in DocType 'Payroll Entry'
 #: hr/doctype/job_requisition/job_requisition.json
 #: payroll/doctype/payroll_entry/payroll_entry.json
-#, fuzzy
 msgid "Connections"
 msgstr "Connexions"
 
@@ -2785,9 +2737,8 @@ msgstr "Considéer les présences notées pendant les jours de vacances"
 
 # | msgid "Employee Tax Exemption Declaration"
 #: payroll/report/income_tax_computation/income_tax_computation.js:40
-#, fuzzy
 msgid "Consider Tax Exemption Declaration"
-msgstr "Déclaration d'exemption de taxe"
+msgstr "Prende en compte les déclarations d'exemption fiscale"
 
 #. Label of the consider_unmarked_attendance_as (Select) field in DocType
 #. 'Payroll Settings'
@@ -2802,7 +2753,6 @@ msgstr "Consolider les types de congés"
 
 #. Label of the prefered_email (Data) field in DocType 'Travel Request'
 #: hr/doctype/travel_request/travel_request.json
-#, fuzzy
 msgid "Contact Email"
 msgstr "Email de contact"
 
@@ -2828,16 +2778,14 @@ msgstr "Continuer"
 
 # | msgid "Contracts"
 #: setup.py:386
-#, fuzzy
 msgid "Contract"
-msgstr "Contrats"
+msgstr "Contrat"
 
 # | msgid "Contracts"
 #. Label of the contract_type (Link) field in DocType 'Employment Contract'
 #: hr/doctype/employment_contract/employment_contract.json
-#, fuzzy
 msgid "Contract Type"
-msgstr "Contrats"
+msgstr "Type de contrat"
 
 #: overrides/dashboard_overrides.py:48
 msgid "Contracts"
@@ -2846,7 +2794,6 @@ msgstr "Contrats"
 # | msgid "Copy of Invitation/Announcement"
 #. Label of the travel_proof (Attach) field in DocType 'Travel Request'
 #: hr/doctype/travel_request/travel_request.json
-#, fuzzy
 msgid "Copy of Invitation/Announcement"
 msgstr "Copie de l'invitation / annonce"
 
@@ -2854,9 +2801,8 @@ msgstr "Copie de l'invitation / annonce"
 #. Label of the cost (Currency) field in DocType 'Full and Final Asset'
 #: hr/doctype/full_and_final_asset/full_and_final_asset.json
 #: hr/report/project_profitability/project_profitability.py:178
-#, fuzzy
 msgid "Cost"
-msgstr "Coût de la Location"
+msgstr "Coût"
 
 # | msgid "Payroll Cost Center"
 #. Label of the cost_center (Link) field in DocType 'Expense'
@@ -2876,9 +2822,8 @@ msgstr "Coût de la Location"
 #: payroll/doctype/employee_cost_center/employee_cost_center.json
 #: payroll/doctype/gratuity/gratuity.json
 #: payroll/doctype/payroll_entry/payroll_entry.json
-#, fuzzy
 msgid "Cost Center"
-msgstr "Centre de coût pour la paie"
+msgstr "Centre de coût"
 
 # | msgid "Appraisal {0} does not belong to Employee {1}"
 #: hr/doctype/expense/expense.py:54
@@ -2890,22 +2835,19 @@ msgstr "L'évaluation {0} n'appartient pas l'employé {1}"
 #. Label of the payroll_cost_centers (Table) field in DocType 'Salary Structure
 #. Assignment'
 #: payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#, fuzzy
 msgid "Cost Centers"
-msgstr "Centre de coût pour la paie"
+msgstr "Centres de coût"
 
 # | msgid "Costing Details"
 #. Label of the costings (Table) field in DocType 'Travel Request'
 #: hr/doctype/travel_request/travel_request.json
-#, fuzzy
 msgid "Costing"
-msgstr "Détails des coûts"
+msgstr "Coûts"
 
 # | msgid "Costing Details"
 #. Label of the costing_details (Section Break) field in DocType 'Travel
 #. Request'
 #: hr/doctype/travel_request/travel_request.json
-#, fuzzy
 msgid "Costing Details"
 msgstr "Détails des coûts"
 
@@ -2940,7 +2882,6 @@ msgstr "Le paramétrage par pays a échoué"
 #. Label of the course (Data) field in DocType 'Training Feedback'
 #: hr/doctype/training_event/training_event.json
 #: hr/doctype/training_feedback/training_feedback.json
-#, fuzzy
 msgid "Course"
 msgstr "Cours"
 
@@ -2984,9 +2925,8 @@ msgstr "Créer des évaluations"
 
 # | msgid "Create New Employee Id"
 #: hr/doctype/job_offer/job_offer.js:45
-#, fuzzy
 msgid "Create Employee"
-msgstr "Créer un nouvel identifiant d'employé"
+msgstr "Créer un employé"
 
 #: hr/doctype/interview_round/interview_round.js:7
 #: hr/doctype/job_applicant/job_applicant.js:95
@@ -2995,9 +2935,8 @@ msgstr "Créer un entretien"
 
 # | msgid "Accepted Job Applicants"
 #: hr/doctype/employee_referral/employee_referral.js:21
-#, fuzzy
 msgid "Create Job Applicant"
-msgstr "Candidatures retenues"
+msgstr "Créer une candidature"
 
 #: hr/doctype/job_requisition/job_requisition.js:39
 msgid "Create Job Opening"
@@ -3005,26 +2944,22 @@ msgstr "Créer une offre d'emploi"
 
 # | msgid "Create Disbursement Entry"
 #: hr/doctype/full_and_final_statement/full_and_final_statement.js:10
-#, fuzzy
 msgid "Create Journal Entry"
-msgstr "Créer une écriture de déboursement"
+msgstr "Créer une écriture de journal"
 
 # | msgid "Create New Employee Id"
 #. Label of the create_new_employee_id (Check) field in DocType 'Employee
 #. Transfer'
 #: hr/doctype/employee_transfer/employee_transfer.json
-#, fuzzy
 msgid "Create New Employee Id"
 msgstr "Créer un nouvel identifiant d'employé"
 
 # | msgid "Create Disbursement Entry"
 #: payroll/doctype/gratuity/gratuity.js:36
-#, fuzzy
 msgid "Create Payment Entry"
-msgstr "Créer une écriture de déboursement"
+msgstr "Créer une écriture de paiement"
 
 #: public/js/erpnext/timesheet.js:8
-#, fuzzy
 msgid "Create Salary Slip"
 msgstr "Créer les fiches de paie"
 
@@ -3038,7 +2973,6 @@ msgstr "Créer les fiches de paie"
 #. Label of the create_separate_payment_entry_against_benefit_claim (Check)
 #. field in DocType 'Salary Component'
 #: payroll/doctype/salary_component/salary_component.json
-#, fuzzy
 msgid "Create Separate Payment Entry Against Benefit Claim"
 msgstr "Créer une écriture de paiement distincte pour chaque demande d'avantages sociaux"
 
@@ -3090,15 +3024,14 @@ msgstr "La création de l'évaluation est en file d'attente. Cela peut prendre p
 #: hr/doctype/appraisal_template/appraisal_template.py:23
 #: hr/doctype/employee_feedback_criteria/employee_feedback_criteria.json
 #: hr/doctype/employee_feedback_rating/employee_feedback_rating.json
-#, fuzzy
 msgid "Criteria"
-msgstr "Critères de notation"
+msgstr "Critères"
 
 #. Description of the 'Rating Criteria' (Table) field in DocType 'Appraisal
 #. Template'
 #: hr/doctype/appraisal_template/appraisal_template.json
 msgid "Criteria based on which employee should be rated in Performance Feedback and Self Appraisal"
-msgstr ""
+msgstr "Critère sur la base duquel noter l'employé dans les évaluations de performance et auto-évaluations"
 
 # | msgid "Currency "
 #. Label of the currency (Link) field in DocType 'Employee Advance'
@@ -3144,14 +3077,12 @@ msgstr ""
 #: payroll/report/bank_remittance/bank_remittance.py:51
 #: payroll/report/salary_register/salary_register.js:26
 #: payroll/report/salary_register/salary_register.py:242
-#, fuzzy
 msgid "Currency"
 msgstr "Devise"
 
 # | msgid "Currency "
 #. Label of a Link in the Salary Payout Workspace
 #: payroll/workspace/salary_payout/salary_payout.json
-#, fuzzy
 msgctxt "Currency"
 msgid "Currency"
 msgstr "Devise"
@@ -3160,9 +3091,8 @@ msgstr "Devise"
 #. Label of the currency_section (Section Break) field in DocType 'Employee
 #. Advance'
 #: hr/doctype/employee_advance/employee_advance.json
-#, fuzzy
 msgid "Currency "
-msgstr "Devise"
+msgstr "Devise "
 
 #: payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:111
 msgid "Currency of selected Income Tax Slab should be {0} instead of {1}"
@@ -3172,27 +3102,23 @@ msgstr "La devise de la tranche d'impôts sur le revenu sélectionnés devrait �
 #. Label of the current (Data) field in DocType 'Employee Property History'
 #: hr/doctype/employee_property_history/employee_property_history.json
 #: hr/employee_property_update.js:113
-#, fuzzy
 msgid "Current"
-msgstr "Devise"
+msgstr "Actuel"
 
 # | msgid "Currency "
 #. Label of the current_ctc (Currency) field in DocType 'Employee Promotion'
 #: hr/doctype/employee_promotion/employee_promotion.json
-#, fuzzy
 msgid "Current CTC"
-msgstr "Devise"
+msgstr "Coût pour l'employeur actuel"
 
 # | msgid "Hiring Count"
 #. Label of the current_count (Int) field in DocType 'Staffing Plan Detail'
 #: hr/doctype/staffing_plan_detail/staffing_plan_detail.json
-#, fuzzy
 msgid "Current Count"
-msgstr "Décompte des embauches"
+msgstr "Décompte actuel"
 
 #. Label of the current_employer (Data) field in DocType 'Employee Referral'
 #: hr/doctype/employee_referral/employee_referral.json
-#, fuzzy
 msgid "Current Employer "
 msgstr "Employeur actuel "
 
@@ -3230,9 +3156,8 @@ msgstr "Ouvertures de postes actuelles"
 #. Option for the 'Calculate Gratuity Amount Based On' (Select) field in
 #. DocType 'Gratuity Rule'
 #: payroll/doctype/gratuity_rule/gratuity_rule.json
-#, fuzzy
 msgid "Current Slab"
-msgstr "Devise"
+msgstr "Tranche actuelle"
 
 #. Label of the current_work_experience (Int) field in DocType 'Gratuity'
 #. Label of the gratuity_rule_slabs (Table) field in DocType 'Gratuity Rule'
@@ -3365,15 +3290,13 @@ msgstr "Date"
 # | msgid "Dates & Reason"
 #: hr/doctype/goal/goal_tree.js:38
 #: hr/report/daily_work_summary_replies/daily_work_summary_replies.js:16
-#, fuzzy
 msgid "Date Range"
-msgstr "Dates & Raisons"
+msgstr "Intervalle de dates"
 
 # | msgid "Salary Slips Created"
 #: hr/doctype/leave_block_list/leave_block_list.py:19
-#, fuzzy
 msgid "Date is repeated"
-msgstr "Bon de salaire créé"
+msgstr "La date est répétée"
 
 #. Label of the date_of_birth (Date) field in DocType 'Travel Request'
 #: hr/doctype/travel_request/travel_request.json
@@ -3397,22 +3320,19 @@ msgstr "Date de naissance"
 #: payroll/doctype/retention_bonus/retention_bonus.json
 #: payroll/report/income_tax_computation/income_tax_computation.py:528
 #: payroll/report/salary_register/salary_register.py:127 setup.py:397
-#, fuzzy
 msgid "Date of Joining"
-msgstr "Créer une offre d'emploi"
+msgstr "Date d'embauche"
 
 # | msgid "Dates & Reason"
 #. Label of the section_break_5 (Section Break) field in DocType 'Leave
 #. Application'
 #: hr/doctype/leave_application/leave_application.json
-#, fuzzy
 msgid "Dates & Reason"
 msgstr "Dates & Raisons"
 
 # | msgid "Dates Based On"
 #. Label of the dates_based_on (Select) field in DocType 'Leave Control Panel'
 #: hr/doctype/leave_control_panel/leave_control_panel.json
-#, fuzzy
 msgid "Dates Based On"
 msgstr "Dates basées sur"
 
@@ -3437,7 +3357,6 @@ msgstr "Décision en attente"
 #. Label of the declarations (Table) field in DocType 'Employee Tax Exemption
 #. Declaration'
 #: payroll/doctype/employee_tax_exemption_declaration/employee_tax_exemption_declaration.json
-#, fuzzy
 msgid "Declarations"
 msgstr "Déclarations"
 
@@ -3456,7 +3375,6 @@ msgstr "Montant déclaré"
 #: payroll/doctype/additional_salary/additional_salary.json
 #: payroll/doctype/salary_component/salary_component.json
 #: payroll/doctype/salary_detail/salary_detail.json
-#, fuzzy
 msgid "Deduct Full Tax on Selected Payroll Date"
 msgstr "Déduire toutes les taxes au jour de la paie"
 
@@ -3466,7 +3384,6 @@ msgstr "Déduire toutes les taxes au jour de la paie"
 #. DocType 'Salary Slip'
 #: payroll/doctype/payroll_entry/payroll_entry.json
 #: payroll/doctype/salary_slip/salary_slip.json
-#, fuzzy
 msgid "Deduct Tax For Unclaimed Employee Benefits"
 msgstr "Déduire la taxe pour les avantages sociaux des employés non réclamés"
 
@@ -3476,7 +3393,6 @@ msgstr "Déduire la taxe pour les avantages sociaux des employés non réclamés
 #. DocType 'Salary Slip'
 #: payroll/doctype/payroll_entry/payroll_entry.json
 #: payroll/doctype/salary_slip/salary_slip.json
-#, fuzzy
 msgid "Deduct Tax For Unsubmitted Tax Exemption Proof"
 msgstr "Déduire la taxe pour toute preuve d'exemption de taxe non soumise"
 
@@ -3485,9 +3401,8 @@ msgstr "Déduire la taxe pour toute preuve d'exemption de taxe non soumise"
 #: payroll/doctype/salary_component/salary_component.json
 #: payroll/report/salary_register/salary_register.py:84
 #: payroll/report/salary_register/salary_register.py:90
-#, fuzzy
 msgid "Deduction"
-msgstr "Déduction Totale"
+msgstr "Déduction"
 
 #. Label of a Card Break in the Salary Payout Workspace
 #: payroll/workspace/salary_payout/salary_payout.json
@@ -3502,7 +3417,6 @@ msgstr "Déduction du salaire"
 #. Label of the deductions (Table) field in DocType 'Salary Structure'
 #: payroll/doctype/salary_slip/salary_slip.json
 #: payroll/doctype/salary_structure/salary_structure.json
-#, fuzzy
 msgid "Deductions"
 msgstr "Déductions"
 
@@ -3510,7 +3424,6 @@ msgstr "Déductions"
 #. Label of the deductions_before_tax_calculation (Currency) field in DocType
 #. 'Salary Slip'
 #: payroll/doctype/salary_slip/salary_slip.json
-#, fuzzy
 msgid "Deductions before tax calculation"
 msgstr "Déductions avant le calcul des taxes"
 
@@ -3540,9 +3453,8 @@ msgstr "Le compte par défaut de Banque / Caisse sera automatiquement mis à jou
 # | msgid "Dates Based On"
 #. Label of the default_base_pay (Currency) field in DocType 'Employee Grade'
 #: hr/doctype/employee_grade/employee_grade.json
-#, fuzzy
 msgid "Default Base Pay"
-msgstr "Dates basées sur"
+msgstr "Salaire de base par défaut"
 
 # | msgid "Default Salary Structure"
 #. Label of the default_salary_structure (Link) field in DocType 'Employee
@@ -3566,9 +3478,8 @@ msgstr "Compte de charges différées"
 #. Label of the define_opening_balance_for_earning_and_deductions (Check) field
 #. in DocType 'Payroll Settings'
 #: payroll/doctype/payroll_settings/payroll_settings.json
-#, fuzzy
 msgid "Define Opening Balance for Earning and Deductions"
-msgstr "Définissez le solde d'ouverture pour les gains et déductions"
+msgstr "Définir le solde d'ouverture pour les salaires et déductions"
 
 #: hr/page/resource_planning_view/resource_planning_view.py:596
 msgid "Delete"
@@ -3726,7 +3637,6 @@ msgstr "Département: {0}"
 # | msgid "Departure Datetime"
 #. Label of the departure_date (Datetime) field in DocType 'Travel Itinerary'
 #: hr/doctype/travel_itinerary/travel_itinerary.json
-#, fuzzy
 msgid "Departure Datetime"
 msgstr "Date/Heure de départ"
 
@@ -3736,7 +3646,6 @@ msgstr "Date/Heure de départ"
 #. Detail'
 #: payroll/doctype/salary_component/salary_component.json
 #: payroll/doctype/salary_detail/salary_detail.json
-#, fuzzy
 msgid "Depends on Payment Days"
 msgstr "Dépend des jours de paiement"
 
@@ -3793,9 +3702,8 @@ msgstr "Dépend des jours de paiement"
 #: hr/doctype/travel_request/travel_request.json
 #: payroll/doctype/income_tax_slab_other_charges/income_tax_slab_other_charges.json
 #: payroll/doctype/salary_component/salary_component.json
-#, fuzzy
 msgid "Description"
-msgstr "Description du poste"
+msgstr "Description"
 
 #. Description of a DocType
 #: hr/doctype/job_opening/job_opening.json
@@ -3917,47 +3825,41 @@ msgstr "Poste: {0}"
 #: hr/doctype/staffing_plan/staffing_plan.json
 #: payroll/doctype/salary_slip/salary_slip.json
 #: templates/emails/training_event.html:4
-#, fuzzy
 msgid "Details"
-msgstr "Détails des congés"
+msgstr "Détails"
 
 # | msgid "Details of Sponsor (Name, Location)"
 #. Label of the details_of_sponsor (Data) field in DocType 'Travel Request'
 #: hr/doctype/travel_request/travel_request.json
-#, fuzzy
 msgid "Details of Sponsor (Name, Location)"
 msgstr "Détails du commanditaire (nom, lieu)"
 
 # | msgid "Leave Details"
 #: hr/doctype/leave_application/leave_application_email_template.html:2
-#, fuzzy
 msgid "Details:"
-msgstr "Détails des congés"
+msgstr "Détails:"
 
 # | msgid "Determine Check-in and Check-out"
 #. Label of the determine_check_in_and_check_out (Select) field in DocType
 #. 'Shift Type'
 #: hr/doctype/shift_type/shift_type.json
-#, fuzzy
 msgid "Determine Check-in and Check-out"
 msgstr "Déterminer les entrées et les sorties"
 
 #. Label of the disable (Check) field in DocType 'Gratuity Rule'
 #: payroll/doctype/gratuity_rule/gratuity_rule.json
-#, fuzzy
 msgid "Disable"
 msgstr "Désactiver"
 
 #. Label of the disable_rounded_total (Check) field in DocType 'Payroll
 #. Settings'
 #: payroll/doctype/payroll_settings/payroll_settings.json
-#, fuzzy
 msgid "Disable Rounded Total"
 msgstr "Désactiver le total arrondi"
 
 #: payroll/doctype/salary_structure/salary_structure.py:105
 msgid "Disable {0} for the {1} component, to prevent the amount from being deducted twice, as its formula already uses a payment-days-based component."
-msgstr ""
+msgstr "Désactivez {0} pour la composante {1} pour éviter que le montant soit déduit deux fois, car sa formule est déjà utilisé dans la composante de jours de paiement."
 
 #: hr/doctype/leave_type/leave_type.py:42
 msgid "Disable {0} or {1} to proceed."
@@ -4000,7 +3902,7 @@ msgstr "Souhaitez-vous continuer ?"
 
 #: hr/doctype/interview/interview.py:68
 msgid "Do you want to update the Job Applicant {0} as {1} based on this interview result?"
-msgstr ""
+msgstr "Voulez-vous mettre à jour la candidature {0} à {1} sur la base des résultats de cet entretien ?"
 
 #: payroll/report/salary_register/salary_register.js:48
 msgid "Document Status"
@@ -4066,9 +3968,8 @@ msgstr "Salaire avec structure remplacée en double"
 # | msgid "Evaluation Date"
 #. Label of the duration (Int) field in DocType 'Employee Boarding Activity'
 #: hr/doctype/employee_boarding_activity/employee_boarding_activity.json
-#, fuzzy
 msgid "Duration (Days)"
-msgstr "Date d'évaluation"
+msgstr "Durée (Jours)"
 
 #: hr/doctype/employee_checkin/employee_checkin.js:43
 msgid "ERROR({0}): {1}"
@@ -4089,7 +3990,6 @@ msgstr "Départ en avance à"
 # | msgid "Early Exit Grace Period"
 #. Label of the early_exit_grace_period (Int) field in DocType 'Shift Type'
 #: hr/doctype/shift_type/shift_type.json
-#, fuzzy
 msgid "Early Exit Grace Period"
 msgstr "Délai supplémentaire pour les départs anticipés"
 
@@ -4104,7 +4004,6 @@ msgstr "Congés acquis"
 # | msgid "Earned Leave Calculation"
 #. Label of the earned_leave (Tab Break) field in DocType 'Leave Type'
 #: hr/doctype/leave_type/leave_type.json
-#, fuzzy
 msgid "Earned Leave Calculation"
 msgstr "Calcul des congés"
 
@@ -4132,7 +4031,7 @@ msgstr "Les congés acquis sont auto-alloués via le planificateur sur la base d
 
 #: hr/doctype/leave_type/leave_type.js:47
 msgid "Earned Leaves are leaves earned by an Employee after working with the company for a certain amount of time. Enabling this will allocate leaves on pro-rata basis by automatically updating Leave Allocation for leaves of this type at intervals set by 'Earned Leave Frequency."
-msgstr ""
+msgstr "Les congés acquis sont des congés acquis par un employé après avoir travaillé pour la société pendant une certaine durée. Cette option allouera des congés au pro-rata en mettant à jour les allocations de congés pour ce type de congé selon l'intervale défini par la 'fréquence des congés acquis'."
 
 #. Option for the 'Type' (Select) field in DocType 'Salary Component'
 #: payroll/doctype/salary_component/salary_component.json
@@ -4187,21 +4086,18 @@ msgstr "Modifier"
 #. Label of the effective_from (Date) field in DocType 'Leave Policy
 #. Assignment'
 #: hr/doctype/leave_policy_assignment/leave_policy_assignment.json
-#, fuzzy
 msgid "Effective From"
 msgstr "Effectif à partir du"
 
 # | msgid "Effective To"
 #. Label of the effective_to (Date) field in DocType 'Leave Policy Assignment'
 #: hr/doctype/leave_policy_assignment/leave_policy_assignment.json
-#, fuzzy
 msgid "Effective To"
 msgstr "Effectif jusqu'au"
 
 # | msgid "Effective from"
 #. Label of the effective_from (Date) field in DocType 'Income Tax Slab'
 #: payroll/doctype/income_tax_slab/income_tax_slab.json
-#, fuzzy
 msgid "Effective from"
 msgstr "Effectif à partir du"
 
@@ -4210,9 +4106,8 @@ msgstr "Effectif à partir du"
 #. Settings'
 #: hr/doctype/employee_referral/employee_referral.json
 #: payroll/doctype/payroll_settings/payroll_settings.json
-#, fuzzy
 msgid "Email"
-msgstr "email"
+msgstr "Email"
 
 #. Label of the email_id (Data) field in DocType 'Job Applicant'
 #: hr/doctype/job_applicant/job_applicant.json
@@ -4240,9 +4135,8 @@ msgstr "Envoyer les fiches de paie par email"
 # | msgid "Email Sent To"
 #. Label of the email_sent_to (Code) field in DocType 'Daily Work Summary'
 #: hr/doctype/daily_work_summary/daily_work_summary.json
-#, fuzzy
 msgid "Email Sent To"
-msgstr "Email Envoyé À"
+msgstr "Email envoyé à"
 
 # | msgid "Tax Template"
 #. Label of the email_template (Link) field in DocType 'Payroll Settings'
@@ -4253,9 +4147,8 @@ msgstr "Modèle de taxes"
 
 # | msgid "Email Sent To"
 #: hr/doctype/leave_application/leave_application.py:625
-#, fuzzy
 msgid "Email sent to {0}"
-msgstr "Email Envoyé À"
+msgstr "Email envoyé à {0}"
 
 # | msgid ""
 # | "Emails salary slip to employee based on preferred email selected in "
@@ -4422,7 +4315,6 @@ msgstr "Envoi des fiches de paie à l'employé par Email en fonction de l'email 
 #: payroll/report/salary_register/salary_register.js:32
 #: payroll/report/salary_register/salary_register.py:114
 #: public/js/templates/employees_with_unmarked_attendance.html:13
-#, fuzzy
 msgid "Employee"
 msgstr "Employé"
 
@@ -4430,7 +4322,6 @@ msgstr "Employé"
 #. Label of a Link in the HR Workspace
 #. Label of a shortcut in the HR Workspace
 #: hr/workspace/hr/hr.json
-#, fuzzy
 msgctxt "Employee"
 msgid "Employee"
 msgstr "Employé"
@@ -4451,7 +4342,6 @@ msgstr "Avance versée aux employés"
 #. Label of a Link in the Expense Claims Workspace
 #. Label of a shortcut in the Expense Claims Workspace
 #: hr/workspace/expense_claims/expense_claims.json
-#, fuzzy
 msgctxt "Employee Advance"
 msgid "Employee Advance"
 msgstr "Avance versée aux employés"
@@ -4466,7 +4356,6 @@ msgstr "Avances aux employés"
 
 # | msgid "Employee Advance"
 #: overrides/company.py:113
-#, fuzzy
 msgid "Employee Advances"
 msgstr "Avance versée aux employés"
 
@@ -4498,7 +4387,6 @@ msgstr "Demande d'avantages sociaux"
 # | msgid "Employee Benefit Application"
 #. Label of a Link in the Tax & Benefits Workspace
 #: payroll/workspace/tax_&_benefits/tax_&_benefits.json
-#, fuzzy
 msgctxt "Employee Benefit Application"
 msgid "Employee Benefit Application"
 msgstr "Demande d'avantages sociaux"
@@ -4549,7 +4437,6 @@ msgstr "Enregistrement des employés"
 #. Label of a Link in the Shift & Attendance Workspace
 #. Label of a shortcut in the Shift & Attendance Workspace
 #: hr/workspace/shift_&_attendance/shift_&_attendance.json
-#, fuzzy
 msgctxt "Employee Checkin"
 msgid "Employee Checkin"
 msgstr "Enregistrement des employés"
@@ -4581,7 +4468,6 @@ msgstr "Centre de coût de l'employé"
 #: hr/doctype/travel_request/travel_request.json
 #: payroll/doctype/employee_other_income/employee_other_income.json
 #: payroll/doctype/payroll_entry/payroll_entry.json
-#, fuzzy
 msgid "Employee Details"
 msgstr "Détails des employés"
 
@@ -4590,9 +4476,8 @@ msgstr "Détails des employés"
 #. Label of the employee_emails (Small Text) field in DocType 'Training Result'
 #: hr/doctype/training_event/training_event.json
 #: hr/doctype/training_result/training_result.json
-#, fuzzy
 msgid "Employee Emails"
-msgstr "Emails de l'Employé"
+msgstr "Emails de l'employé"
 
 #. Label of the employee_exit_section (Section Break) field in DocType 'HR
 #. Settings'
@@ -4650,7 +4535,6 @@ msgstr "Echelon des employés"
 # | msgid "Employee Grade"
 #. Label of a Link in the HR Workspace
 #: hr/workspace/hr/hr.json
-#, fuzzy
 msgctxt "Employee Grade"
 msgid "Employee Grade"
 msgstr "Echelon des employés"
@@ -4672,10 +4556,9 @@ msgstr "Griefs des employés"
 # | msgid "Employee Grade"
 #. Label of a Link in the HR Workspace
 #: hr/workspace/hr/hr.json
-#, fuzzy
 msgctxt "Employee Group"
 msgid "Employee Group"
-msgstr "Echelon des employés"
+msgstr "Groupe d'employés"
 
 #. Name of a DocType
 #: hr/doctype/employee_health_insurance/employee_health_insurance.json
@@ -4880,10 +4763,9 @@ msgstr "Embauche des employés"
 #. Label of a Link in the Employee Lifecycle Workspace
 #. Label of a shortcut in the Employee Lifecycle Workspace
 #: hr/workspace/employee_lifecycle/employee_lifecycle.json
-#, fuzzy
 msgctxt "Employee Onboarding"
 msgid "Employee Onboarding"
-msgstr "Embauche des employés"
+msgstr "Onboarding des employés"
 
 #. Label of the employee_onboarding_template (Link) field in DocType 'Employee
 #. Onboarding'
@@ -4941,7 +4823,6 @@ msgstr "Promotion de l'employé"
 #. Label of the details_section (Section Break) field in DocType 'Employee
 #. Promotion'
 #: hr/doctype/employee_promotion/employee_promotion.json
-#, fuzzy
 msgid "Employee Promotion Details"
 msgstr "Détails de la promotion des employés"
 
@@ -4986,7 +4867,6 @@ msgstr "Responsable de l'employé "
 # | msgid "Employee Retained"
 #. Option for the 'Final Decision' (Select) field in DocType 'Exit Interview'
 #: hr/doctype/exit_interview/exit_interview.json
-#, fuzzy
 msgid "Employee Retained"
 msgstr "Employé retenu"
 
@@ -5039,7 +4919,6 @@ msgstr "Carte de compétence des employés"
 # | msgid "Employee Skill Map"
 #. Label of a Link in the Employee Lifecycle Workspace
 #: hr/workspace/employee_lifecycle/employee_lifecycle.json
-#, fuzzy
 msgctxt "Employee Skill Map"
 msgid "Employee Skill Map"
 msgstr "Carte de compétence des employés"
@@ -5071,10 +4950,9 @@ msgstr "Déclaration d'exemption de taxe"
 #. Label of a Link in the Tax & Benefits Workspace
 #. Label of a shortcut in the Tax & Benefits Workspace
 #: payroll/workspace/tax_&_benefits/tax_&_benefits.json
-#, fuzzy
 msgctxt "Employee Tax Exemption Declaration"
 msgid "Employee Tax Exemption Declaration"
-msgstr "Déclaration d'exemption de taxe"
+msgstr "Déclaration d'exemption fiscale de l'employé"
 
 #. Name of a DocType
 #: payroll/doctype/employee_tax_exemption_declaration_category/employee_tax_exemption_declaration_category.json
@@ -5084,7 +4962,6 @@ msgstr "Catégorie de déclaration d'exemption de taxe"
 # | msgid "Employee Tax Exemption Declaration Category"
 #. Label of a Link in the Tax & Benefits Workspace
 #: payroll/workspace/tax_&_benefits/tax_&_benefits.json
-#, fuzzy
 msgctxt "Employee Tax Exemption Declaration Category"
 msgid "Employee Tax Exemption Declaration Category"
 msgstr "Catégorie de déclaration d'exemption de taxe"
@@ -5135,7 +5012,6 @@ msgstr "Transfert des employés"
 # | msgid "Employee Transfer Detail"
 #. Label of the transfer_details (Table) field in DocType 'Employee Transfer'
 #: hr/doctype/employee_transfer/employee_transfer.json
-#, fuzzy
 msgid "Employee Transfer Detail"
 msgstr "Détail du transfert des employés"
 
@@ -5143,7 +5019,6 @@ msgstr "Détail du transfert des employés"
 #. Label of the details_section (Section Break) field in DocType 'Employee
 #. Transfer'
 #: hr/doctype/employee_transfer/employee_transfer.json
-#, fuzzy
 msgid "Employee Transfer Details"
 msgstr "Détails de transfert des employés"
 
@@ -5257,7 +5132,6 @@ msgstr "Employés"
 #: hr/doctype/leave_control_panel/leave_control_panel.json
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
-#, fuzzy
 msgid "Employees HTML"
 msgstr "Employés HTML"
 
@@ -5268,7 +5142,7 @@ msgstr "Employés travaillant un jour férié"
 
 #: hr/doctype/employee_performance_feedback/employee_performance_feedback.py:31
 msgid "Employees cannot give feedback to themselves. Use {0} instead: {1}"
-msgstr ""
+msgstr "Les employés ne peuvent pas se donner d'évaluation à eux-même. Veuillez utiliser {0} à la place: {1}"
 
 #: hr/doctype/hr_settings/hr_settings.py:79
 msgid "Employees will miss holiday reminders from {} until {}. <br> Do you want to proceed with this change?"
@@ -5294,9 +5168,8 @@ msgstr "Employés travaillant un jour férié"
 # | msgid "Employment Contract Leaves"
 #. Name of a DocType
 #: hr/doctype/employment_contract/employment_contract.json
-#, fuzzy
 msgid "Employment Contract"
-msgstr "Congés associés au contrat de travail"
+msgstr "Contrat de travail"
 
 #. Name of a DocType
 #: hr/doctype/employment_contract_leaves/employment_contract_leaves.json
@@ -5308,9 +5181,8 @@ msgstr "Congés associés au contrat de travail"
 #. Label of the employment_contract_type (Data) field in DocType 'Employment
 #. Contract Type'
 #: hr/doctype/employment_contract_type/employment_contract_type.json
-#, fuzzy
 msgid "Employment Contract Type"
-msgstr "Congés associés au contrat de travail"
+msgstr "Type de contrat de travail"
 
 #. Label of the employment_period_tab (Tab Break) field in DocType 'Employment
 #. Contract'
@@ -5349,7 +5221,6 @@ msgstr "Autoriser l'enregistrement des départs anticipés"
 # | msgid "Enable Entry Grace Period"
 #. Label of the enable_late_entry_marking (Check) field in DocType 'Shift Type'
 #: hr/doctype/shift_type/shift_type.json
-#, fuzzy
 msgid "Enable Late Entry Marking"
 msgstr "Autoriser un délai supplémentaire pour les enregistrement d'entrées"
 
@@ -5393,7 +5264,7 @@ msgstr "Jours d'encaissement"
 
 #: hr/doctype/leave_encashment/leave_encashment.py:135
 msgid "Encashment Days cannot exceed {0} {1} as per Leave Type settings"
-msgstr ""
+msgstr "D'après les paramètres de congés, les jours encaissables ne peuvent pas être supérieurs à {0} {1}"
 
 # | msgid "Encashment Amount"
 #: hr/doctype/leave_encashment/leave_encashment.py:125
@@ -5409,7 +5280,6 @@ msgstr "Seuil de jours d'encaissement"
 #. Label of the encrypt_salary_slips_in_emails (Check) field in DocType
 #. 'Payroll Settings'
 #: payroll/doctype/payroll_settings/payroll_settings.json
-#, fuzzy
 msgid "Encrypt Salary Slips in Emails"
 msgstr "Crypter les fiches de paie dans les emails"
 
@@ -5441,9 +5311,8 @@ msgstr "Fin"
 #: payroll/doctype/payroll_period_date/payroll_period_date.json
 #: payroll/doctype/salary_slip/salary_slip.json
 #: payroll/report/salary_register/salary_register.py:167
-#, fuzzy
 msgid "End Date"
-msgstr "Date de fin du travail"
+msgstr "Date de fin"
 
 #. Label of the end_time (Time) field in DocType 'Shift Type'
 #. Label of the end_time (Datetime) field in DocType 'Training Event'
@@ -5487,7 +5356,7 @@ msgstr "Points d'énergie"
 
 #: hr/doctype/hr_settings/hr_settings.js:34
 msgid "Enter the Standard Working Hours for a normal work day. These hours will be used in calculations of reports such as Employee Hours Utilization and Project Profitability analysis."
-msgstr ""
+msgstr "Entrez les heures travaillées standards pour un jour de travail normal. Ces heures seront utilisées dans les calculs des rapports comme les Utilisations des heures des employés ou l'analyse de profitabilité des projets."
 
 #: hr/doctype/leave_allocation/leave_allocation.js:155
 msgid "Enter the number of leaves you want to allocate for the period."
@@ -5526,13 +5395,12 @@ msgstr "Erreurs dans certaines lignes"
 
 #: payroll/doctype/salary_slip/salary_slip.py:2227
 msgid "Error while evaluating the {doctype} {doclink} at row {row_id}. <br><br> <b>Error:</b> {error} <br><br> <b>Hint:</b> {description}"
-msgstr ""
+msgstr "Erreur pendant l'évaluation du {doctype} {doclink} à la ligne {row_id}. <br><br> <b>Erreur:</b> {error} <br><br> <b>Description:</b> {description}"
 
 # | msgid "Estimated Cost Per Position"
 #. Label of the estimated_cost_per_position (Currency) field in DocType
 #. 'Staffing Plan Detail'
 #: hr/doctype/staffing_plan_detail/staffing_plan_detail.json
-#, fuzzy
 msgid "Estimated Cost Per Position"
 msgstr "Coût estimé par poste"
 
@@ -5543,20 +5411,18 @@ msgstr "Évaluation"
 # | msgid "Evaluation Date"
 #. Label of the evaluation_date (Date) field in DocType 'Employee Skill'
 #: hr/doctype/employee_skill/employee_skill.json
-#, fuzzy
 msgid "Evaluation Date"
 msgstr "Date d'évaluation"
 
 #: hr/doctype/appraisal_cycle/appraisal_cycle.py:25
 msgid "Evaluation Method cannot be changed as there are existing appraisals created for this cycle"
-msgstr ""
+msgstr "La méthode d'évaluation ne peut pas être modifiée car il existe des évaluation en cours pour ce cycle"
 
 # | msgid "Leave Details"
 #. Label of the event_details (Section Break) field in DocType 'Travel Request'
 #: hr/doctype/travel_request/travel_request.json
-#, fuzzy
 msgid "Event Details"
-msgstr "Détails des congés"
+msgstr "Détails de l'événement"
 
 #: hr/notification/training_scheduled/training_scheduled.html:37
 msgid "Event Link"
@@ -5659,7 +5525,6 @@ msgstr "Exemption"
 #. Exemption Proof Submission Detail'
 #: payroll/doctype/employee_tax_exemption_declaration_category/employee_tax_exemption_declaration_category.json
 #: payroll/doctype/employee_tax_exemption_proof_submission_detail/employee_tax_exemption_proof_submission_detail.json
-#, fuzzy
 msgid "Exemption Category"
 msgstr "Catégorie d'exemption"
 
@@ -5704,7 +5569,6 @@ msgstr "Entretien de sortie"
 # | msgid "Exit Interview"
 #. Label of a Link in the Employee Lifecycle Workspace
 #: hr/workspace/employee_lifecycle/employee_lifecycle.json
-#, fuzzy
 msgctxt "Exit Interview"
 msgid "Exit Interview"
 msgstr "Entretien de sortie"
@@ -5748,9 +5612,8 @@ msgstr "Modèle de notification de statut des congés"
 
 # | msgid "Exit Interview Pending"
 #: hr/report/employee_exits/employee_exits.js:68
-#, fuzzy
 msgid "Exit Questionnaire Pending"
-msgstr "Entretien de sortie en attente"
+msgstr "Questionnaire de sortie en attente"
 
 #. Label of the exit_questionnaire_web_form (Link) field in DocType 'HR
 #. Settings'
@@ -5814,7 +5677,6 @@ msgstr "Dépense"
 # | msgid "Expense"
 #. Label of a Link in the Expense Claims Workspace
 #: hr/workspace/expense_claims/expense_claims.json
-#, fuzzy
 msgctxt "Expense"
 msgid "Expense"
 msgstr "Dépense"
@@ -5859,9 +5721,8 @@ msgstr "Note de frais"
 # | msgid "Expense Claim Advance"
 #. Name of a DocType
 #: hr/doctype/expense_claim_account/expense_claim_account.json
-#, fuzzy
 msgid "Expense Claim Account"
-msgstr "Avance sur Note de Frais"
+msgstr "Compte de note de frais"
 
 #. Name of a DocType
 #: hr/doctype/expense_claim_advance/expense_claim_advance.json
@@ -5915,14 +5776,12 @@ msgstr "Tableau de bord des notes de frais"
 #. Label of the expense_date (Date) field in DocType 'Expense Claim Detail'
 #: hr/doctype/expense/expense.json
 #: hr/doctype/expense_claim_detail/expense_claim_detail.json
-#, fuzzy
 msgid "Expense Date"
-msgstr "Date de la note de frais"
+msgstr "Date de la dépense"
 
 # | msgid "Expense Claim Detail"
 #. Label of the expense_details (Table) field in DocType 'Expense'
 #: hr/doctype/expense/expense.json
-#, fuzzy
 msgid "Expense Details"
 msgstr "Détail de la note de frais"
 
@@ -5956,15 +5815,13 @@ msgstr "Type de dépense"
 # | msgid "Expense"
 #. Label of the expenses (Table) field in DocType 'Expense Claim'
 #: hr/doctype/expense_claim/expense_claim.json
-#, fuzzy
 msgid "Expenses"
-msgstr "Dépense"
+msgstr "Dépenses"
 
 # | msgid "Expenses & Advances"
 #. Label of the expenses_and_advances_tab (Tab Break) field in DocType 'Expense
 #. Claim'
 #: hr/doctype/expense_claim/expense_claim.json
-#, fuzzy
 msgid "Expenses & Advances"
 msgstr "Dépenses & Avances"
 
@@ -5983,9 +5840,8 @@ msgstr "Expiration des congés reportés (Jours)"
 #. Label of the expired (Check) field in DocType 'Leave Allocation'
 #: hr/doctype/leave_allocation/leave_allocation.json
 #: hr/doctype/leave_allocation/leave_allocation_list.js:8
-#, fuzzy
 msgid "Expired"
-msgstr "Congés expirés"
+msgstr "Expiré"
 
 # | msgid "Expired Leave(s)"
 #. Label of the expired_leaves (Float) field in DocType 'Salary Slip Leave'
@@ -6014,7 +5870,6 @@ msgstr "Export..."
 
 #. Option for the 'Status' (Select) field in DocType 'Payroll Entry'
 #: payroll/doctype/payroll_entry/payroll_entry.json
-#, fuzzy
 msgid "Failed"
 msgstr "Echec"
 
@@ -6032,7 +5887,7 @@ msgstr "Le téléchargement du PDF de fiche de paie a échoué"
 
 #: hr/doctype/interview/interview.py:117
 msgid "Failed to send the Interview Reschedule notification. Please configure your email account."
-msgstr ""
+msgstr "La notification de re-planification d'entretien n'a pas pu être envoyée. Veuillez configurer votre compte email."
 
 #: overrides/company.py:49
 msgid "Failed to setup defaults for country {0}."
@@ -6050,9 +5905,8 @@ msgstr "Echec lors de la mise à jour du statut du candidat"
 #. Label of the failure_details_section (Tab Break) field in DocType 'Payroll
 #. Entry'
 #: payroll/doctype/payroll_entry/payroll_entry.json
-#, fuzzy
 msgid "Failure Details"
-msgstr "Détails du salaire"
+msgstr "Détails de l'échec"
 
 #: hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:13
 #: public/js/salary_slip_deductions_report_filters.js:20
@@ -6117,11 +5971,11 @@ msgstr "Récapitulatif de l'évaluation"
 
 #: hr/doctype/interview_feedback/interview_feedback.py:52
 msgid "Feedback already submitted for the Interview {0}. Please cancel the previous Interview Feedback {1} to continue."
-msgstr ""
+msgstr "Le retour a déjà été soumis pour l'entretien {0}. Veuillez annuler le retour d'entretien précédent {1} pour continuer."
 
 #: hr/doctype/training_feedback/training_feedback.py:31
 msgid "Feedback cannot be recorded for an absent Employee."
-msgstr ""
+msgstr "Une évaluation ne peut ps être enregistrée lorsqu'un employé est absent."
 
 #: public/js/performance/performance_feedback.js:120
 msgid "Feedback {0} added successfully"
@@ -6161,9 +6015,8 @@ msgstr "Pourvu"
 
 # | msgid "Dates Based On"
 #: hr/report/vehicle_expenses/vehicle_expenses.js:7
-#, fuzzy
 msgid "Filter Based On"
-msgstr "Dates basées sur"
+msgstr "Filtres basés sur"
 
 # | msgid "Filter Employees"
 #. Label of the section_break_17 (Section Break) field in DocType 'Payroll
@@ -6266,9 +6119,8 @@ msgstr "Responsable de flotte de véhicules"
 #. Label of the flexible_benefits_tab (Tab Break) field in DocType 'Salary
 #. Component'
 #: payroll/doctype/salary_component/salary_component.json
-#, fuzzy
 msgid "Flexible Benefits"
-msgstr "Avantages sociaux variables"
+msgstr "Avantages variables"
 
 #. Option for the 'Mode of Travel' (Select) field in DocType 'Travel Itinerary'
 #: hr/doctype/travel_itinerary/travel_itinerary.json
@@ -6308,7 +6160,7 @@ msgstr "Employé"
 #: hr/doctype/leave_type/leave_type.json
 #, python-format
 msgid "For a day of leave taken, if you still pay (say) 50% of the daily salary, then enter 0.50 in this field."
-msgstr ""
+msgstr "Pour chaque congé pris, si vous payez, par exemple, 50% du salaire quotidien, entrez 0.50 dans ce champ."
 
 # | msgid "Formula"
 #. Label of the formula (Code) field in DocType 'Salary Component'
@@ -6327,7 +6179,6 @@ msgstr "Formule"
 #: payroll/doctype/payroll_entry/payroll_entry.json
 #: payroll/doctype/salary_slip/salary_slip.json
 #: payroll/doctype/salary_structure/salary_structure.json
-#, fuzzy
 msgid "Fortnightly"
 msgstr "Bimensuel"
 
@@ -6356,9 +6207,8 @@ msgstr "Fraction du salaire quotidient pour une demi-journée"
 
 # | msgid "Attrition Count"
 #: hr/report/project_profitability/project_profitability.py:193
-#, fuzzy
 msgid "Fractional Cost"
-msgstr "Décompte des départs"
+msgstr "Coût marginal"
 
 # | msgid "Payroll Frequency"
 #. Label of the frequency (Select) field in DocType 'Vehicle Service'
@@ -6384,7 +6234,6 @@ msgstr "De"
 
 #. Label of the from_amount (Currency) field in DocType 'Taxable Salary Slab'
 #: payroll/doctype/taxable_salary_slab/taxable_salary_slab.json
-#, fuzzy
 msgid "From Amount"
 msgstr "Du montant"
 
@@ -6453,9 +6302,8 @@ msgstr "La date de départ {0} ne peut pas être antérieure à la date d'arriv�
 # | msgid "For Employee"
 #. Label of the employee (Link) field in DocType 'Expense Claim'
 #: hr/doctype/expense_claim/expense_claim.json
-#, fuzzy
 msgid "From Employee"
-msgstr "Employé"
+msgstr "De l'employé"
 
 #. Label of the from_time (Time) field in DocType 'Interview'
 #: hr/doctype/interview/interview.json
@@ -6483,7 +6331,6 @@ msgstr "D'ici vous pouvez activer l'encaissement des soldes de congés"
 
 #. Label of the from_year (Int) field in DocType 'Gratuity Rule Slab'
 #: payroll/doctype/gratuity_rule_slab/gratuity_rule_slab.json
-#, fuzzy
 msgid "From(Year)"
 msgstr "De (Année)"
 
@@ -6493,7 +6340,6 @@ msgstr "Dépenses de carburant"
 
 # | msgid "Fuel Expense"
 #: hr/report/vehicle_expenses/vehicle_expenses.py:165
-#, fuzzy
 msgid "Fuel Expenses"
 msgstr "Dépenses de carburant"
 
@@ -6546,7 +6392,6 @@ msgstr "Temps Plein"
 # | msgid "Fully Sponsored"
 #. Option for the 'Travel Funding' (Select) field in DocType 'Travel Request'
 #: hr/doctype/travel_request/travel_request.json
-#, fuzzy
 msgid "Fully Sponsored"
 msgstr "Entièrement commandité"
 
@@ -6676,15 +6521,15 @@ msgstr "Le pourcentage d'avancement de l'objectif ne peut pas dépasser 100"
 
 #: hr/doctype/goal/goal.py:71
 msgid "Goal should be aligned with the same KRA as its parent goal."
-msgstr ""
+msgstr "L'objectif doit avoir le même indicateur que son objectif parent."
 
 #: hr/doctype/goal/goal.py:67
 msgid "Goal should be owned by the same employee as its parent goal."
-msgstr ""
+msgstr "Un objectif doit être associé au même employé que son objectif parent."
 
 #: hr/doctype/goal/goal.py:75
 msgid "Goal should belong to the same Appraisal Cycle as its parent goal."
-msgstr ""
+msgstr "Un objectif doit être associé au même cycle d'évaluation que son objectif parent."
 
 # | msgid "Leave granted Successfully"
 #: hr/doctype/goal/goal_tree.js:288
@@ -6698,9 +6543,8 @@ msgstr "Objectifs"
 
 # | msgid "Leave granted Successfully"
 #: hr/doctype/goal/goal_list.js:129
-#, fuzzy
 msgid "Goals updated successfully"
-msgstr "Congés accordés avec succès"
+msgstr "Objectifs mis à jour avec succès"
 
 #. Label of the grade (Data) field in DocType 'Training Result Employee'
 #. Label of the grade (Link) field in DocType 'Payroll Entry'
@@ -6732,9 +6576,8 @@ msgstr "Gratification"
 # | msgid "Statistical Component"
 #. Name of a DocType
 #: payroll/doctype/gratuity_applicable_component/gratuity_applicable_component.json
-#, fuzzy
 msgid "Gratuity Applicable Component"
-msgstr "Composante Statistique"
+msgstr "Composante de gratification applicable"
 
 #. Label of the gratuity_rule (Link) field in DocType 'Gratuity'
 #. Name of a DocType
@@ -6773,9 +6616,8 @@ msgstr "Grief"
 #. Label of the grievance_details_section (Section Break) field in DocType
 #. 'Employee Grievance'
 #: hr/doctype/employee_grievance/employee_grievance.json
-#, fuzzy
 msgid "Grievance Details"
-msgstr "Détails du Service"
+msgstr "Détails de la réclamation"
 
 # | msgid "Grievance"
 #. Label of the grievance_type (Link) field in DocType 'Employee Grievance'
@@ -6811,9 +6653,8 @@ msgstr "Paie brute (Devise société)"
 # | msgid "Attendance To Date"
 #. Label of the gross_year_to_date (Currency) field in DocType 'Salary Slip'
 #: payroll/doctype/salary_slip/salary_slip.json
-#, fuzzy
 msgid "Gross Year To Date"
-msgstr "Date de fin des présences"
+msgstr "Brut depuis le début de l'année"
 
 #. Label of the base_gross_year_to_date (Currency) field in DocType 'Salary
 #. Slip'
@@ -6832,9 +6673,8 @@ msgstr "Grouper par"
 # | msgid "For Employee"
 #: hr/page/resource_planning_view/resource_calendar.js:99
 #: hr/page/resource_planning_view/resource_calendar.js:168
-#, fuzzy
 msgid "Group by employee"
-msgstr "Employé"
+msgstr "Grouper par employé"
 
 #: hr/page/resource_planning_view/resource_calendar.js:99
 #: hr/page/resource_planning_view/resource_calendar.js:168
@@ -7034,7 +6874,6 @@ msgstr "Demi-journée"
 #: hr/doctype/attendance_request/attendance_request.json
 #: hr/doctype/compensatory_leave_request/compensatory_leave_request.json
 #: hr/doctype/leave_application/leave_application.json
-#, fuzzy
 msgid "Half Day Date"
 msgstr "Date de la demi-Journée"
 
@@ -7186,9 +7025,8 @@ msgstr "Taux horaire (Devise société)"
 #. Label of the hours (Float) field in DocType 'Training Result Employee'
 #: hr/doctype/training_result_employee/training_result_employee.json
 #: hr/page/resource_planning_view/resource_calendar.js:182
-#, fuzzy
 msgid "Hours"
-msgstr "Cours"
+msgstr "Heures"
 
 #: regional/india/utils.py:186
 msgid "House rent paid days overlapping with {0}"
@@ -7236,7 +7074,7 @@ msgstr "Type de document d'identification"
 #. (Check) field in DocType 'Payroll Settings'
 #: payroll/doctype/payroll_settings/payroll_settings.json
 msgid "If checked, Payroll Payable will be booked against each employee"
-msgstr ""
+msgstr "Si coché, les créances salariales seront comptabilisées en contrepartie de chaque employé"
 
 #: hr/doctype/leave_type/leave_type_tour.js:45
 msgid "If checked, all leave days taken with this leave type will be considered as absent when calculating the attendance for acquired leaves calculation."
@@ -7268,7 +7106,7 @@ msgstr "Si coché, le montant total sera déduit du montant taxable avant de cal
 #. (Check) field in DocType 'Payroll Settings'
 #: payroll/doctype/payroll_settings/payroll_settings.json
 msgid "If checked, then the system will enable the provision to set the opening balance for earnings and deductions till date while creating a Salary Structure Assignment (if any)"
-msgstr ""
+msgstr "Si coché, le système autorisera les provisions pour définir le solde d'ouverture des revenus et des déductions jusqu'à date tout en créant une attribution de structure salariale (si possible)"
 
 # | msgid ""
 # | "If enabled, Tax Exemption Declaration will be considered for income tax "
@@ -7292,13 +7130,13 @@ msgstr "La présence a été enregistrée sur la base des enregistrements d'entr
 #. DocType 'Payroll Settings'
 #: payroll/doctype/payroll_settings/payroll_settings.json
 msgid "If enabled, deducts payment days for absent attendance on holidays. By default, holidays are considered as paid"
-msgstr ""
+msgstr "Si coché, déduira des jours de paiement pour les absences pendant les jours fériés. Par défaut, les jours fériés sont considérés comme payé"
 
 #. Description of the 'Variable Based On Taxable Salary' (Check) field in
 #. DocType 'Salary Component'
 #: payroll/doctype/salary_component/salary_component.json
 msgid "If enabled, the component will be considered as a tax component and the amount will be auto-calculated as per the configured income tax slabs"
-msgstr ""
+msgstr "Si coché, la composante sera considérée comme une composante de taxes et le montant sera auto-calculé selon les tranches d'impôts sur le revenu configurées"
 
 # | msgid ""
 # | "If enabled, Tax Exemption Declaration will be considered for income tax "
@@ -7324,7 +7162,7 @@ msgstr "Si autorisé, la déclaration d'exonération de taxe sera prise en compt
 #. 'Job Opening'
 #: hr/doctype/job_opening/job_opening.json
 msgid "If enabled, the total no. of applications received for this opening will be displayed on the website"
-msgstr ""
+msgstr "Si coché, le nombre total de candidatures reçues pour cette offre sera affichée sur le site web"
 
 # | msgid ""
 # | "If selected, the value specified or calculated in this component will not
@@ -7342,13 +7180,13 @@ msgstr "Si cette option est sélectionnée, la valeur spécifiée ou calculée d
 #. field in DocType 'Payroll Settings'
 #: payroll/doctype/payroll_settings/payroll_settings.json
 msgid "If enabled, total no. of working days will include holidays, and this will reduce the value of Salary Per Day"
-msgstr ""
+msgstr "Si coché, le nombre total de jours travaillés incluera les jours fériés et réduira la valeur du salaire quotidien"
 
 #. Description of the 'Set taxes manually' (Check) field in DocType 'Expense
 #. Claim'
 #: hr/doctype/expense_claim/expense_claim.json
 msgid "If not checked, taxes will be determined based on the Expense Claim Type configuration"
-msgstr ""
+msgstr "Si non coché, les taxes seront déterminées sur la base de la configuration du type de note de frais"
 
 #. Description of the 'Applies to Company' (Check) field in DocType 'Leave
 #. Block List'
@@ -7373,7 +7211,7 @@ msgstr "Les présences seront notées automatiquement seulement après cette dat
 
 #: patches/v15_0/notify_about_loan_app_separation.py:17
 msgid "If you are using loans in salary slips, please install the {0} app from Frappe Cloud Marketplace or GitHub to continue using loan integration with payroll."
-msgstr ""
+msgstr "Si vous utilisez les prêts dans les fiches de paie, veuillez installer l'application {0} depuis la Marketplace Frappe Cloud ou Github pour continuer à utiliser l'intégration des prêts avec la paie."
 
 # | msgid "Import Attendance"
 #. Label of the upload_attendance_data (Section Break) field in DocType 'Upload
@@ -7391,9 +7229,8 @@ msgstr "Journal des erreurs"
 
 # | msgid "Leave granted Successfully"
 #: hr/doctype/upload_attendance/upload_attendance.js:67
-#, fuzzy
 msgid "Import Successful"
-msgstr "Congés accordés avec succès"
+msgstr "Import réussi"
 
 #: hr/doctype/upload_attendance/upload_attendance.js:50
 msgid "Importing {0} of {1}"
@@ -7405,7 +7242,6 @@ msgstr "Import de {0} de {1}"
 #: hr/doctype/employee_onboarding/employee_onboarding.json
 #: hr/doctype/employee_referral/employee_referral.json
 #: hr/doctype/employee_separation/employee_separation.json
-#, fuzzy
 msgid "In Process"
 msgstr "En cours de traitement"
 
@@ -7426,7 +7262,7 @@ msgstr "A l'heure"
 
 #: payroll/doctype/payroll_entry/payroll_entry.py:120
 msgid "In case of any error during this background process, the system will add a comment about the error on this Payroll Entry and revert to the Submitted status"
-msgstr ""
+msgstr "En cas d'erreur pendant cette exécution en tâche de fond, le système ajoutera un commentaire concernant l'erreur sur cette écriture de paie et remettra le statut Validé"
 
 #. Option for the 'Status' (Select) field in DocType 'Shift Assignment'
 #. Option for the 'Status' (Select) field in DocType 'Shift Assignment Tool'
@@ -7491,7 +7327,6 @@ msgstr "Montant de l'impôt sur le revenu"
 #. Label of the income_tax_calculation_breakup_section (Tab Break) field in
 #. DocType 'Salary Slip'
 #: payroll/doctype/salary_slip/salary_slip.json
-#, fuzzy
 msgid "Income Tax Breakup"
 msgstr "Détail des impôts sur le revenu"
 
@@ -7513,9 +7348,8 @@ msgstr "Calcul de l'impôt sur le revenu"
 #. Label of the income_tax_deducted_till_date (Currency) field in DocType
 #. 'Salary Slip'
 #: payroll/doctype/salary_slip/salary_slip.json
-#, fuzzy
 msgid "Income Tax Deducted Till Date"
-msgstr "Déductions de l'impôt sur le revenu"
+msgstr "Taxes déduites à date"
 
 #. Name of a report
 #. Label of a Link in the Salary Payout Workspace
@@ -7590,9 +7424,8 @@ msgstr "Indique le nombre de congés qui peuvent être encaissés sur le solde d
 
 #. Option for the 'Type' (Select) field in DocType 'Vehicle Service'
 #: hr/doctype/vehicle_service/vehicle_service.json
-#, fuzzy
 msgid "Inspection"
-msgstr "Connexions"
+msgstr "Inspection"
 
 #: hr/doctype/leave_application/leave_application.py:417
 msgid "Insufficient Balance"
@@ -7701,9 +7534,8 @@ msgstr "Rappel de retour d'entretien"
 
 # | msgid "Feedback {0} added successfully"
 #: hr/doctype/interview/interview.py:340
-#, fuzzy
 msgid "Interview Feedback {0} submitted successfully"
-msgstr "Commentaire {0} ajouté avec succès"
+msgstr "Retour d'entretien {0} ajouté avec succès"
 
 # | msgid "No Interview has been scheduled."
 #: hr/doctype/interview/interview.py:87
@@ -7716,9 +7548,8 @@ msgstr "L'entretien n'a pas été re-planifié"
 #: hr/doctype/interview/test_interview.py:297
 #: hr/doctype/interview/test_interview.py:319 setup.py:449 setup.py:451
 #: setup.py:492
-#, fuzzy
 msgid "Interview Reminder"
-msgstr "Entretien de sortie en attente"
+msgstr "Rappel d'entretien"
 
 # | msgid "Leave Approval Notification Template"
 #. Label of the interview_reminder_template (Link) field in DocType 'HR
@@ -7857,17 +7688,15 @@ msgstr "Compte de paie invalide. La devise du compte doit être {0} ou {1}"
 # | msgid "Costing Details"
 #. Option for the 'Status' (Select) field in DocType 'Employee Grievance'
 #: hr/doctype/employee_grievance/employee_grievance.json
-#, fuzzy
 msgid "Investigated"
-msgstr "Détails des coûts"
+msgstr "Etudié"
 
 # | msgid "Costing Details"
 #. Label of the investigation_details_section (Section Break) field in DocType
 #. 'Employee Grievance'
 #: hr/doctype/employee_grievance/employee_grievance.json
-#, fuzzy
 msgid "Investigation Details"
-msgstr "Détails des coûts"
+msgstr "Détails de l'étude"
 
 #. Option for the 'Status' (Select) field in DocType 'Training Event Employee'
 #: hr/doctype/training_event_employee/training_event_employee.json
@@ -7937,9 +7766,8 @@ msgstr "Est un congé acquis"
 #. Label of the is_expired (Check) field in DocType 'Leave Ledger Entry'
 #: hr/doctype/leave_ledger_entry/leave_ledger_entry.json
 #: hr/report/leave_ledger/leave_ledger.py:92
-#, fuzzy
 msgid "Is Expired"
-msgstr "Congés expirés"
+msgstr "A expiré"
 
 # | msgid "Is Flexible Benefit"
 #. Label of the is_flexible_benefit (Check) field in DocType 'Salary Component'
@@ -7988,9 +7816,8 @@ msgstr "Est un congé facultatif"
 # | msgid "Leaves Expired"
 #. Label of the is_paid (Check) field in DocType 'Expense Claim'
 #: hr/doctype/expense_claim/expense_claim.json
-#, fuzzy
 msgid "Is Paid"
-msgstr "Congés expirés"
+msgstr "Payé"
 
 # | msgid "Is Optional Leave"
 #. Label of the is_ppl (Check) field in DocType 'Leave Type'
@@ -8046,7 +7873,6 @@ msgstr "Candidature"
 #. Label of a Link in the Recruitment Workspace
 #. Label of a shortcut in the Recruitment Workspace
 #: hr/workspace/recruitment/recruitment.json
-#, fuzzy
 msgctxt "Job Applicant"
 msgid "Job Applicant"
 msgstr "Candidature"
@@ -8105,16 +7931,14 @@ msgstr "Condition de la proposition de poste"
 #. Name of a DocType
 #: hr/doctype/job_offer/job_offer.json
 #: hr/doctype/job_offer_term_template/job_offer_term_template.json
-#, fuzzy
 msgid "Job Offer Term Template"
-msgstr "Condition de la proposition de poste"
+msgstr "Modèle de termes d'offre d'emploi"
 
 # | msgid "Job Offer Terms"
 #. Label of the offer_terms (Table) field in DocType 'Job Offer'
 #: hr/doctype/job_offer/job_offer.json
-#, fuzzy
 msgid "Job Offer Terms"
-msgstr "Conditions de la proposition de poste"
+msgstr "Termes d'offre d'emploi"
 
 #: hr/report/recruitment_analytics/recruitment_analytics.py:61
 msgid "Job Offer status"
@@ -8164,7 +7988,6 @@ msgstr "Demande d'ouverture de poste"
 # | msgid "Job Requisition"
 #. Label of a Link in the Recruitment Workspace
 #: hr/workspace/recruitment/recruitment.json
-#, fuzzy
 msgctxt "Job Requisition"
 msgid "Job Requisition"
 msgstr "Demande d'ouverture de poste"
@@ -8198,7 +8021,6 @@ msgstr "Offres d'emploi"
 #. Assignment'
 #: hr/doctype/leave_control_panel/leave_control_panel.json
 #: hr/doctype/leave_policy_assignment/leave_policy_assignment.json
-#, fuzzy
 msgid "Joining Date"
 msgstr "Date d'embauche"
 
@@ -8290,9 +8112,8 @@ msgstr "Rapports clés"
 # | msgid "Key Responsibility Area"
 #. Description of the 'Goal' (Small Text) field in DocType 'Appraisal Goal'
 #: hr/doctype/appraisal_goal/appraisal_goal.json
-#, fuzzy
 msgid "Key Responsibility Area"
-msgstr "Domaine de Responsabilités Principal"
+msgstr "Domaine de responsabilités principal"
 
 # | msgid "Key Responsibility Area"
 #. Description of the 'KRA' (Link) field in DocType 'Appraisal Template Goal'
@@ -8303,7 +8124,6 @@ msgstr "Indicateur de performance"
 # | msgid "Last Day"
 #. Option for the 'Allocate on Day' (Select) field in DocType 'Leave Type'
 #: hr/doctype/leave_type/leave_type.json
-#, fuzzy
 msgid "Last Day"
 msgstr "Dernier jour"
 
@@ -8314,28 +8134,24 @@ msgstr "Dernier jour"
 #. Description of the 'Last Sync of Checkin' (Datetime) field in DocType 'Shift
 #. Type'
 #: hr/doctype/shift_type/shift_type.json
-#, fuzzy
 msgid "Last Known Successful Sync of Employee Checkin. Reset this only if you are sure that all Logs are synced from all the locations. Please don't modify this if you are unsure."
 msgstr "Dernière date de synchronisation des enregistrements. Réinitialisez cette date seulement si vous êtes certain·e que les journaux n'ont pas été correctement synchronisés."
 
 # | msgid "Last Day"
 #. Label of the last_name (Data) field in DocType 'Employee Referral'
 #: hr/doctype/employee_referral/employee_referral.json
-#, fuzzy
 msgid "Last Name"
-msgstr "Dernier jour"
+msgstr "Nom de famille"
 
 # | msgid "Last Odometer Value "
 #. Label of the last_odometer (Int) field in DocType 'Vehicle Log'
 #: hr/doctype/vehicle_log/vehicle_log.json
-#, fuzzy
 msgid "Last Odometer Value "
-msgstr "Dernière valeur de l'odomètre"
+msgstr "Dernière valeur du compteur kilométrique"
 
 # | msgid "Last Sync of Checkin"
 #. Label of the last_sync_of_checkin (Datetime) field in DocType 'Shift Type'
 #: hr/doctype/shift_type/shift_type.json
-#, fuzzy
 msgid "Last Sync of Checkin"
 msgstr "Dernière synchronisation d'enregistrement"
 
@@ -8369,7 +8185,6 @@ msgstr "Arrivée tardive à"
 # | msgid "Late Entry Grace Period"
 #. Label of the late_entry_grace_period (Int) field in DocType 'Shift Type'
 #: hr/doctype/shift_type/shift_type.json
-#, fuzzy
 msgid "Late Entry Grace Period"
 msgstr "Délai supplémentaire pour les arrivées tardives"
 
@@ -8422,7 +8237,6 @@ msgstr "Demande de congés"
 #. Label of a Link in the Leaves Workspace
 #. Label of a shortcut in the Leaves Workspace
 #: hr/workspace/leaves/leaves.json
-#, fuzzy
 msgctxt "Leave Application"
 msgid "Leave Application"
 msgstr "Demande de congés"
@@ -8513,7 +8327,6 @@ msgstr "Date de la liste de blocage des congés"
 #. Label of the leave_block_list_dates (Table) field in DocType 'Leave Block
 #. List'
 #: hr/doctype/leave_block_list/leave_block_list.json
-#, fuzzy
 msgid "Leave Block List Dates"
 msgstr "Dates de la liste de blocage des congés"
 
@@ -8542,7 +8355,6 @@ msgstr "Panneau de configuration des congés"
 # | msgid "Leave Details"
 #. Label of the leave_details (Table) field in DocType 'Salary Slip'
 #: payroll/doctype/salary_slip/salary_slip.json
-#, fuzzy
 msgid "Leave Details"
 msgstr "Détails des congés"
 
@@ -8554,10 +8366,9 @@ msgstr "Congés accumulés à encaisser"
 # | msgid "Leave Encashment"
 #. Label of a Link in the Leaves Workspace
 #: hr/workspace/leaves/leaves.json
-#, fuzzy
 msgctxt "Leave Encashment"
 msgid "Leave Encashment"
-msgstr "Congés accumulés à encaisser"
+msgstr "Encaissement de congés"
 
 # | msgid "Leave Encashment Amount Per Day"
 #. Label of the leave_encashment_amount_per_day (Currency) field in DocType
@@ -8570,9 +8381,8 @@ msgstr "Montant d'encaissement des congés par jour"
 # | msgid "Leave Ledger Entry"
 #. Name of a report
 #: hr/report/leave_ledger/leave_ledger.json
-#, fuzzy
 msgid "Leave Ledger"
-msgstr "Ecriture de livre de congés"
+msgstr "Livre de congés"
 
 #. Name of a DocType
 #: hr/doctype/leave_ledger_entry/leave_ledger_entry.json
@@ -8653,7 +8463,6 @@ msgstr "Détail de la politique de congés"
 # | msgid "Leave Policy Details"
 #. Label of the leave_policy_details (Table) field in DocType 'Leave Policy'
 #: hr/doctype/leave_policy/leave_policy.json
-#, fuzzy
 msgid "Leave Policy Details"
 msgstr "Détails de la politique de congés"
 
@@ -8813,7 +8622,6 @@ msgstr "Congé(s) expiré(s)"
 # | msgid "Leave(s) Pending Approval"
 #. Label of the pending_leaves (Float) field in DocType 'Salary Slip Leave'
 #: payroll/doctype/salary_slip_leave/salary_slip_leave.json
-#, fuzzy
 msgid "Leave(s) Pending Approval"
 msgstr "Congé(s) en attente d'approbation"
 
@@ -8839,7 +8647,6 @@ msgstr "Congés"
 #. Label of the leaves_allocated (Check) field in DocType 'Leave Policy
 #. Assignment'
 #: hr/doctype/leave_policy_assignment/leave_policy_assignment.json
-#, fuzzy
 msgid "Leaves Allocated"
 msgstr "Congés alloués"
 
@@ -8859,9 +8666,8 @@ msgstr "Congés par Année"
 # | "Leaves you can avail against a holiday you worked on. You can claim "
 # | "Compensatory Off Leave using Compensatory Leave request. Click"
 #: hr/doctype/leave_type/leave_type.js:30
-#, fuzzy
 msgid "Leaves you can avail against a holiday you worked on. You can claim Compensatory Off Leave using Compensatory Leave Request. Click {0} to know more"
-msgstr "Congés vous pouvez réclamer pour un jour de congés pendant lequel vous avez travaillé. Vous pouvez demander des congés compensatoires en utilisant le formulaire de demande de congés compensatoires."
+msgstr "Congés que vous pouvez réclamer pour un jour de congés pendant lequel vous avez travaillé. Vous pouvez demander des congés compensatoires en utilisant le formulaire de demande de congés compensatoires. Cliquer sur {0} pour en savoir plus."
 
 #. Label of the lft (Int) field in DocType 'Goal'
 #: hr/doctype/goal/goal.json
@@ -8883,7 +8689,6 @@ msgstr "Parti"
 #: hr/doctype/leave_application/leave_application.json
 #: payroll/doctype/salary_slip/salary_slip.json
 #: payroll/doctype/salary_structure/salary_structure.json
-#, fuzzy
 msgid "Letter Head"
 msgstr "En-tête"
 
@@ -8896,9 +8701,8 @@ msgstr "Niveau"
 # | msgid "Expense Date"
 #. Label of the license_plate (Link) field in DocType 'Vehicle Log'
 #: hr/doctype/vehicle_log/vehicle_log.json
-#, fuzzy
 msgid "License Plate"
-msgstr "Date de la note de frais"
+msgstr "Plaque d'immatriculation"
 
 #: overrides/dashboard_overrides.py:16
 msgid "Lifecycle"
@@ -8941,14 +8745,12 @@ msgstr "Produit de prêt"
 
 # | msgid "Loan Repayment Entry"
 #: payroll/report/salary_register/salary_register.py:221
-#, fuzzy
 msgid "Loan Repayment"
-msgstr "Écriture de remboursement de prêt"
+msgstr "Remboursement de prêt"
 
 # | msgid "Loan Repayment Entry"
 #. Label of the loan_repayment_entry (Link) field in DocType 'Salary Slip Loan'
 #: payroll/doctype/salary_slip_loan/salary_slip_loan.json
-#, fuzzy
 msgid "Loan Repayment Entry"
 msgstr "Écriture de remboursement de prêt"
 
@@ -9021,9 +8823,8 @@ msgstr "Créer"
 
 # | msgid "Bank Entries"
 #: payroll/doctype/payroll_entry/payroll_entry.js:169
-#, fuzzy
 msgid "Make Bank Entry"
-msgstr "Écritures de trésorerie"
+msgstr "Faire une entrée bancaire"
 
 #: hr/doctype/expense/expense_list.js:42
 msgid "Make an expense claim"
@@ -9077,9 +8878,8 @@ msgstr "Marquer la présence"
 #. Label of the mark_auto_attendance_on_holidays (Check) field in DocType
 #. 'Shift Type'
 #: hr/doctype/shift_type/shift_type.json
-#, fuzzy
 msgid "Mark Auto Attendance on Holidays"
-msgstr "Considéer les présences notées pendant les jours de vacances"
+msgstr "Enregistrer automatiquement les présences pendant les congés"
 
 #: hr/doctype/appraisal_cycle/appraisal_cycle.js:58
 #: hr/doctype/appraisal_cycle/appraisal_cycle.js:62
@@ -9106,7 +8906,6 @@ msgstr "Enregistrer la présence comme {0} pour {1} aux dates sélectionnées ?"
 #. Description of the 'Enable Auto Attendance' (Check) field in DocType 'Shift
 #. Type'
 #: hr/doctype/shift_type/shift_type.json
-#, fuzzy
 msgid "Mark attendance based on 'Employee Checkin' for Employees assigned to this shift."
 msgstr "Enregistrer les présences sur la base des 'Enregistrements des employés' pour les employés affectés à ce quart."
 
@@ -9201,9 +9000,8 @@ msgstr "Le montant d'exemption maximum ne peut pas être supérieur au montant d
 
 # | msgid "Leaves Allocated"
 #: hr/doctype/leave_type/leave_type_tour.js:4
-#, fuzzy
 msgid "Max Leaves Allowed"
-msgstr "Congés alloués"
+msgstr "Nombre maximum de congés alloués"
 
 #. Label of the max_taxable_income (Currency) field in DocType 'Income Tax Slab
 #. Other Charges'
@@ -9239,7 +9037,7 @@ msgstr "Nombre maximum de congés consécutifs autorisés"
 
 #: hr/doctype/leave_application/leave_application.py:455
 msgid "Maximum Consecutive Leaves Exceeded"
-msgstr "Nombre maximum de congés consécutifs autorisés dépassés"
+msgstr "Le nombre maximum de congés consécutifs autorisés est dépassé"
 
 #: hr/doctype/leave_type/leave_type_tour.js:14
 msgid "Maximum Continuous Days Applicable"
@@ -9247,7 +9045,6 @@ msgstr "Jours consécutifs maximum applicables"
 
 #. Label of the max_encashable_leaves (Int) field in DocType 'Leave Type'
 #: hr/doctype/leave_type/leave_type.json
-#, fuzzy
 msgid "Maximum Encashable Leaves"
 msgstr "Congés encaissables maximum"
 
@@ -9313,13 +9110,12 @@ msgstr "Report de congés maximum."
 # "
 # | "Employee can apply for."
 #: hr/doctype/leave_type/leave_type_tour.js:15
-#, fuzzy
 msgid "Maximum number of consecutive leave days an employee can apply for."
 msgstr "Ce champ vous permet de définir un nombre maximum de congés consécutifs qu'un employé peut demander."
 
 #: hr/doctype/leave_type/leave_type_tour.js:5
 msgid "Maximum number of leaves allowed for this type of leaves."
-msgstr "Nombre maximum de congés autorisés pour ce type de congés"
+msgstr "Nombre maximum de congés autorisés pour ce type de congés."
 
 #: hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:16
 #: public/js/salary_slip_deductions_report_filters.js:23
@@ -9453,7 +9249,6 @@ msgstr "Mois glissant"
 
 #. Label of the base_month_to_date (Currency) field in DocType 'Salary Slip'
 #: payroll/doctype/salary_slip/salary_slip.json
-#, fuzzy
 msgid "Month To Date(Company Currency)"
 msgstr "Depuis le début du mois (Devise société)"
 
@@ -9473,9 +9268,8 @@ msgstr "Depuis le début du mois (Devise société)"
 #: payroll/doctype/payroll_entry/payroll_entry.json
 #: payroll/doctype/salary_slip/salary_slip.json
 #: payroll/doctype/salary_structure/salary_structure.json
-#, fuzzy
 msgid "Monthly"
-msgstr "Bimensuel"
+msgstr "Mensuel"
 
 #. Name of a report
 #. Label of a Link in the HR Workspace
@@ -9720,9 +9514,8 @@ msgstr "Aucune dépense additionnelle n'a été ajoutée"
 
 # | msgid "No Applicable Component is present in last month salary slip"
 #: payroll/doctype/gratuity/gratuity.py:285
-#, fuzzy
 msgid "No applicable Earning component found in last salary slip for Gratuity Rule: {0}"
-msgstr "Aucun composant applicable n'est disponible dans la fiche de paie du mois dernier"
+msgstr "Aucune composante de revenu n'a pu être trouvée dans la dernière fiche de paie pour la règle de gratification: {0}"
 
 #: payroll/doctype/gratuity/gratuity.py:298
 msgid "No applicable Earning components found for Gratuity Rule: {0}"
@@ -9756,9 +9549,8 @@ msgstr "Aucun employé trouvé pour les critères suivants: <br>Société: {0}<b
 
 # | msgid "No employee(s) selected"
 #: hr/doctype/appraisal_cycle/appraisal_cycle.py:67
-#, fuzzy
 msgid "No employees found for the selected criteria"
-msgstr "Aucun employé n'a été sélectionné"
+msgstr "Aucun employé n'a été trouvé pour les critères sélectionnés"
 
 #: payroll/report/income_tax_computation/income_tax_computation.py:70
 msgid "No employees found with selected filters and active salary structure"
@@ -9813,9 +9605,8 @@ msgstr "Aucune date de début"
 
 # | msgid "No leave record found for employee {0} on {1}"
 #: hr/page/resource_planning_view/resource_planning_view.py:318
-#, fuzzy
 msgid "No user found for this employee"
-msgstr "Aucun congé trouvé pour l'employé {0} le {1}"
+msgstr "Aucun utilisateur trouvé pour cet employé"
 
 # | msgid "No items selected"
 #: public/js/utils/index.js:48
@@ -9875,9 +9666,8 @@ msgstr "Non autorisé"
 # | msgid "Shift Start"
 #. Option for the 'Status' (Select) field in DocType 'Appraisal Cycle'
 #: hr/doctype/appraisal_cycle/appraisal_cycle.json
-#, fuzzy
 msgid "Not Started"
-msgstr "Début du quart"
+msgstr "Non démarré"
 
 #: payroll/doctype/salary_slip/salary_slip.js:287
 msgid "Note"
@@ -9979,9 +9769,8 @@ msgstr "Relevé du compteur kilométrique"
 
 # | msgid "Last Odometer Value "
 #: hr/report/vehicle_expenses/vehicle_expenses.py:41
-#, fuzzy
 msgid "Odometer Value"
-msgstr "Dernière valeur de l'odomètre"
+msgstr "Valeur du compteur kilométrique"
 
 #. Label of the offer_date (Date) field in DocType 'Job Offer'
 #: hr/doctype/job_offer/job_offer.json
@@ -10011,14 +9800,12 @@ msgstr "Ancien parent"
 
 # | msgid "On Duty"
 #: hr/report/recruitment_analytics/recruitment_analytics.js:17
-#, fuzzy
 msgid "On Date"
-msgstr "En service"
+msgstr "A la date"
 
 # | msgid "On Duty"
 #. Option for the 'Reason' (Select) field in DocType 'Attendance Request'
 #: hr/doctype/attendance_request/attendance_request.json
-#, fuzzy
 msgid "On Duty"
 msgstr "En service"
 
@@ -10030,16 +9817,14 @@ msgstr "En attente"
 # | msgid "On Leave"
 #. Option for the 'Status' (Select) field in DocType 'Attendance'
 #: hr/doctype/attendance/attendance.json
-#, fuzzy
 msgid "On Leave"
-msgstr "En Congé"
+msgstr "En congé"
 
 # | msgid "Employee Onboarding"
 #. Label of a Card Break in the Employee Lifecycle Workspace
 #: hr/workspace/employee_lifecycle/employee_lifecycle.json
-#, fuzzy
 msgid "Onboarding"
-msgstr "Embauche des employés"
+msgstr "Onboarding"
 
 #. Label of the table_for_activity (Section Break) field in DocType 'Employee
 #. Onboarding'
@@ -10051,9 +9836,8 @@ msgstr "Activités d'accueil des nouveaux employés"
 #. Label of the boarding_begins_on (Date) field in DocType 'Employee
 #. Onboarding'
 #: hr/doctype/employee_onboarding/employee_onboarding.json
-#, fuzzy
 msgid "Onboarding Begins On"
-msgstr "Départs (Ce mois)"
+msgstr "L'onboarding commence le"
 
 #: hr/doctype/shift_request/shift_request.py:78
 msgid "Only Approvers can Approve this Request."
@@ -10112,9 +9896,8 @@ msgstr "Seuls les utilisateurs avec le rôle {0} peuvent créer des demandes de 
 
 # | msgid "Employee {0} on Half day on {1}"
 #: hr/doctype/goal/goal_list.js:110
-#, fuzzy
 msgid "Only {0} Goals can be {1}"
-msgstr "Employé {0} sur une demi-journée sur {1}"
+msgstr "Seuls {0} objectifs peuvent être {1}"
 
 #. Option for the 'Status' (Select) field in DocType 'Daily Work Summary'
 #. Option for the 'Status' (Select) field in DocType 'Employee Grievance'
@@ -10128,9 +9911,8 @@ msgstr "Employé {0} sur une demi-journée sur {1}"
 #: hr/doctype/job_opening/job_opening.json
 #: hr/doctype/leave_application/leave_application.json
 #: hr/doctype/training_event_employee/training_event_employee.json
-#, fuzzy
 msgid "Open"
-msgstr "{} ouvertes"
+msgstr "Ouvert"
 
 #. Option for the 'Status' (Select) field in DocType 'Job Requisition'
 #: hr/doctype/job_requisition/job_requisition.json
@@ -10184,14 +9966,12 @@ msgstr "Autres détails"
 # | msgid "Masters &amp; Reports"
 #. Label of a Card Break in the HR Workspace
 #: hr/workspace/hr/hr.json
-#, fuzzy
 msgid "Other Reports"
-msgstr "Données de base &amp; Rapports"
+msgstr "Autres rapports"
 
 #. Label of the other_settings_section (Section Break) field in DocType
 #. 'Payroll Settings'
 #: payroll/doctype/payroll_settings/payroll_settings.json
-#, fuzzy
 msgid "Other Settings"
 msgstr "Autres paramètres"
 
@@ -10199,7 +9979,6 @@ msgstr "Autres paramètres"
 #. Label of the other_taxes_and_charges (Table) field in DocType 'Income Tax
 #. Slab'
 #: payroll/doctype/income_tax_slab/income_tax_slab.json
-#, fuzzy
 msgid "Other Taxes and Charges"
 msgstr "Autres frais et taxes"
 
@@ -10414,7 +10193,6 @@ msgstr "Le compte de paiement est obligatoire"
 #. Label of the section_break_8 (Section Break) field in DocType 'Full and
 #. Final Statement'
 #: hr/doctype/full_and_final_statement/full_and_final_statement.json
-#, fuzzy
 msgid "Payables"
 msgstr "Dettes"
 
@@ -10455,9 +10233,8 @@ msgstr "Jours de Paiement"
 #. Label of the payment_days_calculation_help (HTML) field in DocType 'Salary
 #. Slip'
 #: payroll/doctype/salary_slip/salary_slip.json
-#, fuzzy
 msgid "Payment Days Calculation Help"
-msgstr "Calcul des congés"
+msgstr "Aide pour le calcul des jours de paiement"
 
 #: payroll/doctype/salary_structure/salary_structure.py:108
 msgid "Payment Days Dependency"
@@ -10470,19 +10247,17 @@ msgstr "Veuillez définir la base de calcul de la paie dans les paramètres de p
 # | msgid "Loan Repayment Entry"
 #. Label of the account (Section Break) field in DocType 'Payroll Entry'
 #: payroll/doctype/payroll_entry/payroll_entry.json
-#, fuzzy
 msgid "Payment Entry"
-msgstr "Écriture de remboursement de prêt"
+msgstr "Écriture de paiement"
 
 # | msgid "Loan Repayment Entry"
 #. Label of a Link in the Expense Claims Workspace
 #. Label of a Link in the Salary Payout Workspace
 #: hr/workspace/expense_claims/expense_claims.json
 #: payroll/workspace/salary_payout/salary_payout.json
-#, fuzzy
 msgctxt "Payment Entry"
 msgid "Payment Entry"
-msgstr "Écriture de remboursement de prêt"
+msgstr "Écriture de paiement"
 
 #. Label of the section_break_5 (Tab Break) field in DocType 'Gratuity'
 #: payroll/doctype/gratuity/gratuity.json
@@ -10502,9 +10277,8 @@ msgstr "Paiement de {0} de {1} à {2}"
 #: overrides/dashboard_overrides.py:32 overrides/dashboard_overrides.py:73
 #: payroll/workspace/payroll/payroll.json
 #: payroll/workspace/salary_payout/salary_payout.json
-#, fuzzy
 msgid "Payroll"
-msgstr "Date de la paie"
+msgstr "Paie"
 
 #: payroll/doctype/salary_slip/salary_slip.js:287
 msgid "Payroll Based On"
@@ -10514,7 +10288,6 @@ msgstr "Paie basée sur"
 #. Label of the section_break_17 (Section Break) field in DocType 'Salary
 #. Structure Assignment'
 #: payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#, fuzzy
 msgid "Payroll Cost Centers"
 msgstr "Centre de coût pour la paie"
 
@@ -10525,7 +10298,6 @@ msgstr "Centre de coût pour la paie"
 #: payroll/doctype/additional_salary/additional_salary.json
 #: payroll/doctype/employee_incentive/employee_incentive.json
 #: payroll/doctype/gratuity/gratuity.json
-#, fuzzy
 msgid "Payroll Date"
 msgstr "Date de la paie"
 
@@ -10539,9 +10311,8 @@ msgstr "Détails de la paie de l'employé"
 #. Label of the payroll_entry (Link) field in DocType 'Salary Slip'
 #: payroll/doctype/payroll_entry/payroll_entry.json
 #: payroll/doctype/salary_slip/salary_slip.json
-#, fuzzy
 msgid "Payroll Entry"
-msgstr "Date de la paie"
+msgstr "Ecriture de paie"
 
 # | msgid "Payroll Date"
 #. Label of a Link in the Payroll Workspace
@@ -10549,10 +10320,9 @@ msgstr "Date de la paie"
 #. Label of a shortcut in the Salary Payout Workspace
 #: payroll/workspace/payroll/payroll.json
 #: payroll/workspace/salary_payout/salary_payout.json
-#, fuzzy
 msgctxt "Payroll Entry"
 msgid "Payroll Entry"
-msgstr "Date de la paie"
+msgstr "Ecriture de paie"
 
 # | msgid "Salary Slip creation is queued. It may take a few minutes"
 #: payroll/doctype/payroll_entry/payroll_entry.py:118
@@ -10829,9 +10599,8 @@ msgstr "Veuillez lier cet employé à un utilisateur pour faire une attribution"
 
 # | msgid "Resume Attachment"
 #: payroll/doctype/salary_slip/salary_slip.py:1824
-#, fuzzy
 msgid "Please see attachment"
-msgstr "CV en pièce jointe"
+msgstr "Veuillez consulter les pièces jointes"
 
 #: hr/doctype/staffing_plan/staffing_plan.py:224
 msgid "Please select Company and Designation"
@@ -11048,16 +10817,14 @@ msgstr "Posté le"
 #: payroll/doctype/salary_slip/salary_slip.json
 #: payroll/report/income_tax_deductions/income_tax_deductions.py:60
 #: www/jobs/index.html:95
-#, fuzzy
 msgid "Posting Date"
-msgstr "Date de promotion"
+msgstr "Date de comptabilisation"
 
 # | msgid "Joining Date"
 #. Label of the posting_date (Date) field in DocType 'Gratuity'
 #: payroll/doctype/gratuity/gratuity.json
-#, fuzzy
 msgid "Posting date"
-msgstr "Date d'embauche"
+msgstr "Date de comptabilisation"
 
 #: hr/doctype/leave_type/leave_type_tour.js:75
 msgid "Pre-configured formula for certain types of leaves. Usually country dependent."
@@ -11120,9 +10887,8 @@ msgstr "Imprimé le"
 # | msgid "Costing Details"
 #. Label of the printing_details (Section Break) field in DocType 'Job Offer'
 #: hr/doctype/job_offer/job_offer.json
-#, fuzzy
 msgid "Printing Details"
-msgstr "Détails des coûts"
+msgstr "Détails d'impression"
 
 #: setup.py:367 setup.py:368
 msgid "Privilege Leave"
@@ -11152,16 +10918,14 @@ msgstr "Traitez les écritures de paie par employé"
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.js:112
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.js:119
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.js:121
-#, fuzzy
 msgid "Process Requests"
-msgstr "Demande de déplacement"
+msgstr "Traiter la demande"
 
 # | msgid "Shift Request"
 #. Option for the 'Action' (Select) field in DocType 'Shift Assignment Tool'
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.json
-#, fuzzy
 msgid "Process Shift Requests"
-msgstr "Demande de quart"
+msgstr "Traiter les demandes de quart"
 
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.js:266
 msgid "Process {0} Shift Request(s) as <b>{1}</b>?"
@@ -11169,9 +10933,8 @@ msgstr "Passer {0} demandes de quart à <b>{1}</b>?"
 
 # | msgid "Travel Request"
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.js:282
-#, fuzzy
 msgid "Processing Requests"
-msgstr "Demande de déplacement"
+msgstr "Demandes en cours de traiement"
 
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.py:238
 msgid "Processing Requests..."
@@ -11256,7 +11019,6 @@ msgstr "Promotion"
 # | msgid "Promotion Date"
 #. Label of the promotion_date (Date) field in DocType 'Employee Promotion'
 #: hr/doctype/employee_promotion/employee_promotion.json
-#, fuzzy
 msgid "Promotion Date"
 msgstr "Date de promotion"
 
@@ -11281,9 +11043,8 @@ msgstr "Déductions de prévoyance additionnelle"
 #. Label of the publish_applications_received (Check) field in DocType 'Job
 #. Opening'
 #: hr/doctype/job_opening/job_opening.json
-#, fuzzy
 msgid "Publish Applications Received"
-msgstr "Candidatures reçues"
+msgstr "Publier les candidatures reçues"
 
 #. Label of the publish_salary_range (Check) field in DocType 'Job Opening'
 #: hr/doctype/job_opening/job_opening.json
@@ -11335,9 +11096,8 @@ msgstr "Trimestriel"
 #. Label of the questionnaire_email_sent (Check) field in DocType 'Exit
 #. Interview'
 #: hr/doctype/exit_interview/exit_interview.json
-#, fuzzy
 msgid "Questionnaire Email Sent"
-msgstr "Entretien de sortie en attente"
+msgstr "L'email avec le questionnaire a été envoyé"
 
 #. Option for the 'Status' (Select) field in DocType 'Payroll Entry'
 #: payroll/doctype/payroll_entry/payroll_entry.json
@@ -11370,9 +11130,8 @@ msgstr "RTT"
 # | msgid "Requested By"
 #. Label of the raised_by (Link) field in DocType 'Employee Grievance'
 #: hr/doctype/employee_grievance/employee_grievance.json
-#, fuzzy
 msgid "Raised By"
-msgstr "Demandé par"
+msgstr "Remonté par"
 
 #. Label of the rate (Float) field in DocType 'Expense Taxes and Charges'
 #: hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
@@ -11398,7 +11157,6 @@ msgstr "Notation"
 # | msgid "Rating Criteria"
 #. Label of the rating_criteria (Table) field in DocType 'Appraisal Template'
 #: hr/doctype/appraisal_template/appraisal_template.json
-#, fuzzy
 msgid "Rating Criteria"
 msgstr "Critères de notation"
 
@@ -11418,9 +11176,8 @@ msgstr "Réallouer les congés"
 
 #. Label of the read (Check) field in DocType 'PWA Notification'
 #: hr/doctype/pwa_notification/pwa_notification.json
-#, fuzzy
 msgid "Read"
-msgstr "créé"
+msgstr "Lu"
 
 # | msgid "Dates & Reason"
 #. Label of the reason_section (Section Break) field in DocType 'Attendance
@@ -11434,9 +11191,8 @@ msgstr "créé"
 #: hr/doctype/compensatory_leave_request/compensatory_leave_request.json
 #: hr/doctype/leave_application/leave_application.json
 #: hr/doctype/leave_block_list_date/leave_block_list_date.json
-#, fuzzy
 msgid "Reason"
-msgstr "Dates & Raisons"
+msgstr "Raison"
 
 #. Label of the reason_for_requesting (Text) field in DocType 'Job Requisition'
 #: hr/doctype/job_requisition/job_requisition.json
@@ -11455,16 +11211,14 @@ msgstr "Reçu"
 #. Label of the section_break_10 (Section Break) field in DocType 'Full and
 #. Final Statement'
 #: hr/doctype/full_and_final_statement/full_and_final_statement.json
-#, fuzzy
 msgid "Receivables"
-msgstr "Candidatures reçues"
+msgstr "Créances"
 
 # | msgid "Rent Cost"
 #. Option for the 'Action' (Select) field in DocType 'Full and Final Asset'
 #: hr/doctype/full_and_final_asset/full_and_final_asset.json
-#, fuzzy
 msgid "Recover Cost"
-msgstr "Coût de la Location"
+msgstr "Coût de recouvrement"
 
 # | msgid "Recruitment Analytics"
 #. Name of a Workspace
@@ -11497,7 +11251,6 @@ msgstr "Référence"
 #. Label of the ref_docname (Dynamic Link) field in DocType 'Additional Salary'
 #: hr/doctype/full_and_final_outstanding_statement/full_and_final_outstanding_statement.json
 #: payroll/doctype/additional_salary/additional_salary.json
-#, fuzzy
 msgid "Reference Document"
 msgstr "Document de référence"
 
@@ -11545,30 +11298,26 @@ msgstr "Références"
 #. Label of the referral_payment_status (Select) field in DocType 'Employee
 #. Referral'
 #: hr/doctype/employee_referral/employee_referral.json
-#, fuzzy
 msgid "Referral Bonus Payment Status"
-msgstr "Date de paiement du bonus"
+msgstr "Statut de paiement du bonus de recommandation"
 
 # | msgid "Referral Details"
 #. Label of the referral_details_section (Section Break) field in DocType
 #. 'Employee Referral'
 #: hr/doctype/employee_referral/employee_referral.json
-#, fuzzy
 msgid "Referral Details"
-msgstr "Détails de la personne recommandée"
+msgstr "Détails de la recommandation"
 
 # | msgid "Referrer Details"
 #. Label of the referrer (Link) field in DocType 'Employee Referral'
 #: hr/doctype/employee_referral/employee_referral.json
-#, fuzzy
 msgid "Referrer"
-msgstr "Détails de la personne effectuant la recommandation"
+msgstr "Personne effectuant la recommandation"
 
 # | msgid "Referrer Details"
 #. Label of the referrer_details_section (Section Break) field in DocType
 #. 'Employee Referral'
 #: hr/doctype/employee_referral/employee_referral.json
-#, fuzzy
 msgid "Referrer Details"
 msgstr "Détails de la personne effectuant la recommandation"
 
@@ -11589,9 +11338,8 @@ msgstr "Réflexions"
 #. Label of the refuelling_details (Section Break) field in DocType 'Vehicle
 #. Log'
 #: hr/doctype/vehicle_log/vehicle_log.json
-#, fuzzy
 msgid "Refuelling Details"
-msgstr "Détails de Ravitaillement"
+msgstr "Détails du ravitaillement"
 
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.js:115
 #: hr/page/resource_planning_view/resource_planning_view.py:687
@@ -11621,9 +11369,8 @@ msgstr "Rejeter la recommandation d'employé"
 #: hr/doctype/job_requisition/job_requisition.json
 #: hr/doctype/leave_application/leave_application.json
 #: hr/doctype/shift_request/shift_request.json
-#, fuzzy
 msgid "Rejected"
-msgstr "créé"
+msgstr "Rejeté"
 
 #. Label of the relieving_date (Date) field in DocType 'Exit Interview'
 #: hr/doctype/exit_interview/exit_interview.json
@@ -11635,7 +11382,6 @@ msgstr "Date de départ"
 #. Label of the relieving_date (Date) field in DocType 'Full and Final
 #. Statement'
 #: hr/doctype/full_and_final_statement/full_and_final_statement.json
-#, fuzzy
 msgid "Relieving Date "
 msgstr "Date de départ "
 
@@ -11658,9 +11404,8 @@ msgstr "Prestations sociales restantes (par année)"
 #. Outstanding Statement'
 #: hr/doctype/expense_claim/expense_claim.json
 #: hr/doctype/full_and_final_outstanding_statement/full_and_final_outstanding_statement.json
-#, fuzzy
 msgid "Remark"
-msgstr "Données de base"
+msgstr "Remarque"
 
 #. Label of the remarks (Text) field in DocType 'Appraisal'
 #: hr/doctype/appraisal/appraisal.json
@@ -11718,7 +11463,6 @@ msgstr "Le remboursement sur le salaire peut être sélectionné uniquement pour
 #. Label of the repay_unclaimed_amount_from_salary (Check) field in DocType
 #. 'Employee Advance'
 #: hr/doctype/employee_advance/employee_advance.json
-#, fuzzy
 msgid "Repay Unclaimed Amount from Salary"
 msgstr "Déduire le montant non réclamé du salaire"
 
@@ -11763,7 +11507,6 @@ msgstr "Responsable hiérarchique"
 #. Label of the section_break_7 (Section Break) field in DocType 'Job
 #. Requisition'
 #: hr/doctype/job_requisition/job_requisition.json
-#, fuzzy
 msgid "Requested By"
 msgstr "Demandé par"
 
@@ -11788,9 +11531,8 @@ msgstr "Obligatoire pour la création d'un employé"
 
 # | msgid "Create Interview"
 #: hr/doctype/interview/interview.js:30
-#, fuzzy
 msgid "Reschedule Interview"
-msgstr "Créer un entretien"
+msgstr "Re-planifier l'entretien"
 
 # | msgid "Appointment Letter Template"
 #. Label of the resignation_letter_date (Date) field in DocType 'Employee
@@ -11803,9 +11545,8 @@ msgstr "Modèle de promesse d'embauche"
 # | msgid "Evaluation Date"
 #. Label of the resolution_date (Date) field in DocType 'Employee Grievance'
 #: hr/doctype/employee_grievance/employee_grievance.json
-#, fuzzy
 msgid "Resolution Date"
-msgstr "Date d'évaluation"
+msgstr "Date de résolution"
 
 # | msgid "Costing Details"
 #. Label of the resolution_details_section (Section Break) field in DocType
@@ -11813,9 +11554,8 @@ msgstr "Date d'évaluation"
 #. Label of the resolution_detail (Small Text) field in DocType 'Employee
 #. Grievance'
 #: hr/doctype/employee_grievance/employee_grievance.json
-#, fuzzy
 msgid "Resolution Details"
-msgstr "Détails des coûts"
+msgstr "Détails de la résolution"
 
 # | msgid "Requested By"
 #. Option for the 'Status' (Select) field in DocType 'Employee Grievance'
@@ -11855,14 +11595,12 @@ msgstr "Résultat"
 #. Applicant'
 #: hr/doctype/employee_referral/employee_referral.json
 #: hr/doctype/job_applicant/job_applicant.json
-#, fuzzy
 msgid "Resume"
 msgstr "CV"
 
 # | msgid "Resume Attachment"
 #. Label of the resume_attachment (Attach) field in DocType 'Job Applicant'
 #: hr/doctype/job_applicant/job_applicant.json
-#, fuzzy
 msgid "Resume Attachment"
 msgstr "CV en pièce jointe"
 
@@ -11872,23 +11610,20 @@ msgstr "CV en pièce jointe"
 #. Label of the resume_link (Data) field in DocType 'Job Applicant'
 #: hr/doctype/employee_referral/employee_referral.json
 #: hr/doctype/job_applicant/job_applicant.json
-#, fuzzy
 msgid "Resume Link"
-msgstr "CV"
+msgstr "Lien vers le CV"
 
 # | msgctxt "Job Applicant"
 # | msgid "Resume"
 #. Label of the resume_link (Data) field in DocType 'Interview'
 #: hr/doctype/interview/interview.json
-#, fuzzy
 msgid "Resume link"
-msgstr "CV"
+msgstr "Lien vers le CV"
 
 # | msgid "Employee Retained"
 #: hr/report/employee_exits/employee_exits.py:193
-#, fuzzy
 msgid "Retained"
-msgstr "Employé retenu"
+msgstr "Retenu"
 
 #. Name of a DocType
 #: payroll/doctype/retention_bonus/retention_bonus.json
@@ -11925,9 +11660,8 @@ msgstr "La ligne {0} # Montant alloué {1} ne peut pas être supérieure au mont
 #. Option for the 'Status' (Select) field in DocType 'Full and Final Asset'
 #: hr/doctype/employee_advance/employee_advance.json
 #: hr/doctype/full_and_final_asset/full_and_final_asset.json
-#, fuzzy
 msgid "Returned"
-msgstr "Employé retenu"
+msgstr "Remboursé"
 
 #. Label of the return_amount (Currency) field in DocType 'Employee Advance'
 #: hr/doctype/employee_advance/employee_advance.json
@@ -11957,13 +11691,11 @@ msgstr "Nom de l'évaluateur"
 # | msgid "Rent Cost"
 #. Label of the revised_ctc (Currency) field in DocType 'Employee Promotion'
 #: hr/doctype/employee_promotion/employee_promotion.json
-#, fuzzy
 msgid "Revised CTC"
-msgstr "Coût de la Location"
+msgstr "Coût total pour l'employeur révisé"
 
 #. Label of the rgt (Int) field in DocType 'Goal'
 #: hr/doctype/goal/goal.json
-#, fuzzy
 msgid "Right"
 msgstr "Droite"
 
@@ -12127,9 +11859,8 @@ msgstr "Composante salarial"
 #. Label of the salary_component (Link) field in DocType 'Gratuity Applicable
 #. Component'
 #: payroll/doctype/gratuity_applicable_component/gratuity_applicable_component.json
-#, fuzzy
 msgid "Salary Component "
-msgstr "Composante salariale"
+msgstr "Composante salariale "
 
 #. Name of a DocType
 #: payroll/doctype/salary_component_account/salary_component_account.json
@@ -12146,7 +11877,6 @@ msgstr "Type de composante salariale"
 #. Description of the 'Salary Component' (Link) field in DocType 'Salary
 #. Structure'
 #: payroll/doctype/salary_structure/salary_structure.json
-#, fuzzy
 msgid "Salary Component for timesheet based payroll."
 msgstr "Composante de paie pour la rémunération basée sur la feuille de temps"
 
@@ -12157,9 +11887,8 @@ msgstr "La composante salariale {0} n'est actuellement utilisée dans aucune str
 # | msgid "Currency "
 #. Label of the salary_currency (Link) field in DocType 'Employee Promotion'
 #: hr/doctype/employee_promotion/employee_promotion.json
-#, fuzzy
 msgid "Salary Currency"
-msgstr "Devise"
+msgstr "Devise du salaire"
 
 #. Name of a DocType
 #: payroll/doctype/salary_detail/salary_detail.json
@@ -12170,7 +11899,6 @@ msgstr "Détails du Salaire"
 #. Label of the salary_details_section (Section Break) field in DocType
 #. 'Employee Promotion'
 #: hr/doctype/employee_promotion/employee_promotion.json
-#, fuzzy
 msgid "Salary Details"
 msgstr "Détails du salaire"
 
@@ -12404,15 +12132,13 @@ msgstr "Salaire déjà traité pour la période entre {0} et {1}, La période de
 #. Description of the 'Earnings & Deductions' (Tab Break) field in DocType
 #. 'Salary Structure'
 #: payroll/doctype/salary_structure/salary_structure.json
-#, fuzzy
 msgid "Salary breakup based on Earning and Deduction."
-msgstr "Détails du Salaire basés sur les Revenus et les Prélèvements."
+msgstr "Détails du Salaire basés sur les Revenus et les Déductions."
 
 # | msgid "Salary Component Account"
 #: hr/doctype/leave_type/leave_type_tour.js:95
-#, fuzzy
 msgid "Salary component to use for encashment."
-msgstr "Compte Composante de paie"
+msgstr "Composante salariale à utiliser pour l'encaissement."
 
 #. Description of the 'Applicable Earnings Component' (Table MultiSelect) field
 #. in DocType 'Gratuity Rule'
@@ -12549,9 +12275,8 @@ msgstr "Veuillez sélectionner la propriété"
 
 # | msgid "Shift Request"
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.js:123
-#, fuzzy
 msgid "Select Shift Requests"
-msgstr "Demande de quart"
+msgstr "Sélectionner les demander de quart"
 
 #. Label of the select_terms (Link) field in DocType 'Job Offer'
 #: hr/doctype/job_offer/job_offer.json
@@ -12723,9 +12448,8 @@ msgstr "Activités liées au départ"
 #. Label of the boarding_begins_on (Date) field in DocType 'Employee
 #. Separation'
 #: hr/doctype/employee_separation/employee_separation.json
-#, fuzzy
 msgid "Separation Begins On"
-msgstr "Départs (Ce mois)"
+msgstr "Les activités de départ démarrent le"
 
 #. Label of the naming_series (Select) field in DocType 'Appraisal'
 #. Label of the naming_series (Select) field in DocType 'Attendance'
@@ -12751,28 +12475,24 @@ msgstr "Masque de numérotation"
 # | msgid "Service Details"
 #. Option for the 'Type' (Select) field in DocType 'Vehicle Service'
 #: hr/doctype/vehicle_service/vehicle_service.json
-#, fuzzy
 msgid "Service"
-msgstr "Détails du Service"
+msgstr "Service"
 
 # | msgid "Service Details"
 #. Label of the service_details (Section Break) field in DocType 'Vehicle Log'
 #: hr/doctype/vehicle_log/vehicle_log.json
-#, fuzzy
 msgid "Service Details"
-msgstr "Détails du Service"
+msgstr "Détails du service"
 
 # | msgid "Fuel Expense"
 #: hr/report/vehicle_expenses/vehicle_expenses.py:49
-#, fuzzy
 msgid "Service Expense"
-msgstr "Dépenses de carburant"
+msgstr "Dépenses de service"
 
 # | msgid "Service Details"
 #: hr/report/vehicle_expenses/vehicle_expenses.py:168
-#, fuzzy
 msgid "Service Expenses"
-msgstr "Détails du Service"
+msgstr "Dépenses de service"
 
 #. Label of the service_item (Link) field in DocType 'Vehicle Service'
 #. Label of the service_item (Data) field in DocType 'Vehicle Service Item'
@@ -12790,7 +12510,6 @@ msgstr "Mettez la valeur 0 dans les champs \"De (Année)\" à \"A (Année) pour 
 #. Label of the set_assignment_details_section (Section Break) field in DocType
 #. 'Bulk Salary Structure Assignment'
 #: payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
-#, fuzzy
 msgid "Set Assignment Details"
 msgstr "Définir les détails d'attribution"
 
@@ -12798,17 +12517,15 @@ msgstr "Définir les détails d'attribution"
 #. Label of the attendance_details_section (Section Break) field in DocType
 #. 'Employee Attendance Tool'
 #: hr/doctype/employee_attendance_tool/employee_attendance_tool.json
-#, fuzzy
 msgid "Set Attendance Details"
-msgstr "Détails des présences"
+msgstr "Définir les détails des présences"
 
 # | msgid "Set Leave Details"
 #. Label of the allocate_leaves_section (Section Break) field in DocType 'Leave
 #. Control Panel'
 #: hr/doctype/leave_control_panel/leave_control_panel.json
-#, fuzzy
 msgid "Set Leave Details"
-msgstr "Détails des absences"
+msgstr "Définir les détails des congés"
 
 #: hr/doctype/full_and_final_statement/full_and_final_statement.py:71
 msgid "Set Relieving Date for Employee: {0}"
@@ -12816,7 +12533,6 @@ msgstr "Enregistrez la date de départ de l'employé: {1}"
 
 # | msgid "Set the default account for the {0} {1}"
 #: hr/doctype/expense_claim/expense_claim.py:616
-#, fuzzy
 msgid "Set a default tax template for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
 
@@ -12824,15 +12540,13 @@ msgstr "Définir le compte par défaut pour le {0} {1}"
 #. Description of the 'Set Attendance Details' (Section Break) field in DocType
 #. 'Employee Attendance Tool'
 #: hr/doctype/employee_attendance_tool/employee_attendance_tool.json
-#, fuzzy
 msgid "Set attendance details for the employees select above"
-msgstr "Enregistrer la présence comme {0} pour {1} aux dates sélectionnées ?"
+msgstr "Définir les présences pour les employés sélectionnés ci-dessus"
 
 # | msgid "Set filters to fetch employees"
 #. Description of the 'Filters' (Section Break) field in DocType 'Employee
 #. Attendance Tool'
 #: hr/doctype/employee_attendance_tool/employee_attendance_tool.json
-#, fuzzy
 msgid "Set filters to fetch employees"
 msgstr "Définissez des filtres pour récupérer la liste des employés"
 
@@ -12854,7 +12568,6 @@ msgstr "Définir le compte par défaut pour le {0} {1}"
 
 #. Label of the frequency (Select) field in DocType 'HR Settings'
 #: hr/doctype/hr_settings/hr_settings.json
-#, fuzzy
 msgid "Set the frequency for holiday reminders"
 msgstr "Définir la fréquence pour les rappels de congés/jours fériés"
 
@@ -12866,9 +12579,8 @@ msgstr "Définissez les propriétés qui doivent être mises à jour dans les do
 
 # | msgid "Set filters to fetch employees"
 #: payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:200
-#, fuzzy
 msgid "Set {0} for Selected Employees"
-msgstr "Définissez des filtres pour récupérer la liste des employés"
+msgstr "Définissez {0} pour les employés sélectionnés"
 
 #. Label of the settings_section (Section Break) field in DocType 'Appraisal
 #. Cycle'
@@ -12939,7 +12651,6 @@ msgstr "Heure de fin réelle du quart"
 #. Label of the shift_actual_start (Datetime) field in DocType 'Employee
 #. Checkin'
 #: hr/doctype/employee_checkin/employee_checkin.json
-#, fuzzy
 msgid "Shift Actual Start"
 msgstr "Début réel du quart"
 
@@ -12961,7 +12672,6 @@ msgstr "Affectation de quart"
 #. Label of the shift_assignment_details_section (Section Break) field in
 #. DocType 'Shift Assignment Tool'
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.json
-#, fuzzy
 msgid "Shift Assignment Details"
 msgstr "Détail des affectation de quart"
 
@@ -13013,7 +12723,6 @@ msgstr "Demande de quart"
 #. Label of a Link in the Shift & Attendance Workspace
 #. Label of a shortcut in the Shift & Attendance Workspace
 #: hr/workspace/shift_&_attendance/shift_&_attendance.json
-#, fuzzy
 msgctxt "Shift Request"
 msgid "Shift Request"
 msgstr "Demande de quart"
@@ -13022,9 +12731,8 @@ msgstr "Demande de quart"
 #. Label of the shift_request_filters_section (Section Break) field in DocType
 #. 'Shift Assignment Tool'
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.json
-#, fuzzy
 msgid "Shift Request Filters"
-msgstr "Demande de quart"
+msgstr "Filtres pour les demande de quart"
 
 #. Description of the 'From Date' (Date) field in DocType 'Shift Assignment
 #. Tool'
@@ -13047,7 +12755,6 @@ msgstr "Paramètres des quarts"
 # | msgid "Shift Start"
 #. Label of the shift_start (Datetime) field in DocType 'Employee Checkin'
 #: hr/doctype/employee_checkin/employee_checkin.json
-#, fuzzy
 msgid "Shift Start"
 msgstr "Début du quart"
 
@@ -13201,7 +12908,6 @@ msgstr "Montant sponsorisé"
 # | msgid "Staffing Details"
 #. Label of the staffing_details (Table) field in DocType 'Staffing Plan'
 #: hr/doctype/staffing_plan/staffing_plan.json
-#, fuzzy
 msgid "Staffing Details"
 msgstr "Détails des effectifs"
 
@@ -13248,9 +12954,8 @@ msgstr "Heures de travail par défaut"
 #: hr/doctype/appraisal_cycle/appraisal_cycle.js:46
 #: hr/doctype/appraisal_cycle/appraisal_cycle.js:51
 #: hr/doctype/attendance/attendance_list.js:54
-#, fuzzy
 msgid "Start"
-msgstr "Début du quart"
+msgstr "Début"
 
 # | msgid "Payroll Date"
 #. Label of the start_date (Date) field in DocType 'Appraisal'
@@ -13276,9 +12981,8 @@ msgstr "Début du quart"
 #: payroll/doctype/payroll_period_date/payroll_period_date.json
 #: payroll/doctype/salary_slip/salary_slip.json
 #: payroll/report/salary_register/salary_register.py:161
-#, fuzzy
 msgid "Start Date"
-msgstr "Date de la paie"
+msgstr "Date de début"
 
 # | msgid "Shift Start Time"
 #. Label of the start_time (Time) field in DocType 'Shift Type'
@@ -13393,9 +13097,8 @@ msgstr "Options du Stock"
 #. Description of the 'Block Days' (Section Break) field in DocType 'Leave
 #. Block List'
 #: hr/doctype/leave_block_list/leave_block_list.json
-#, fuzzy
 msgid "Stop users from making Leave Applications on following days."
-msgstr "Empêcher les utilisateurs de faire des Demandes de Congé les jours suivants."
+msgstr "Empêcher les utilisateurs de faire des demandes de congé les jours suivants."
 
 #. Option for the 'Determine Check-in and Check-out' (Select) field in DocType
 #. 'Shift Type'
@@ -13420,7 +13123,6 @@ msgstr "Sujet"
 #. Label of the submission_date (Date) field in DocType 'Employee Tax Exemption
 #. Proof Submission'
 #: payroll/doctype/employee_tax_exemption_proof_submission/employee_tax_exemption_proof_submission.json
-#, fuzzy
 msgid "Submission Date"
 msgstr "Date de validation"
 
@@ -13483,7 +13185,7 @@ msgstr "Soumission des bulletins de salaire ..."
 
 #: hr/doctype/staffing_plan/staffing_plan.py:162
 msgid "Subsidiary companies have already planned for {1} vacancies at a budget of {2}. Staffing Plan for {0} should allocate more vacancies and budget for {3} than planned for its subsidiary companies"
-msgstr ""
+msgstr "Les filiales ont déjà prévu {1} postes vacants pour un budget de {2}. Le plan de recrutement de {0} devrait allouer plus de postes vacants et de budget pour {3} que prévu pour ses filiales."
 
 #: hr/doctype/employee_referral/employee_referral.py:54 hr/utils.py:868
 #: public/js/utils/index.js:139
@@ -13537,7 +13239,7 @@ msgstr "Erreur de syntaxe"
 
 #: payroll/doctype/salary_slip/salary_slip.py:2146
 msgid "Syntax error in condition: {0} in Income Tax Slab"
-msgstr ""
+msgstr "Erreur de syntaxe dans la condition: {0} dans la tranche d'impôts sur les revenus"
 
 # | msgid "Shift Management"
 #. Name of a role
@@ -13623,9 +13325,8 @@ msgstr "Poids de la tâche"
 # | msgid "Benefits"
 #. Name of a Workspace
 #: payroll/workspace/tax_&_benefits/tax_&_benefits.json
-#, fuzzy
 msgid "Tax & Benefits"
-msgstr "Avantages"
+msgstr "Taxes & Avantages"
 
 #. Label of the tax_amount (Currency) field in DocType 'Expense Tax Row'
 #: hr/doctype/expense_tax_row/expense_tax_row.json
@@ -13644,7 +13345,6 @@ msgstr "Taxes déduites à date"
 #. Label of the exemption_category (Link) field in DocType 'Employee Tax
 #. Exemption Sub Category'
 #: payroll/doctype/employee_tax_exemption_sub_category/employee_tax_exemption_sub_category.json
-#, fuzzy
 msgid "Tax Exemption Category"
 msgstr "Catégorie d'exonération fiscale"
 
@@ -13655,9 +13355,8 @@ msgstr "Catégorie d'exonération fiscale"
 #. Slip'
 #: payroll/doctype/employee_tax_exemption_declaration/employee_tax_exemption_declaration.json
 #: payroll/doctype/salary_slip/salary_slip.json
-#, fuzzy
 msgid "Tax Exemption Declaration"
-msgstr "Déclaration d'exemption de taxe"
+msgstr "Déclaration d'exemption fiscale"
 
 #. Label of the tax_exemption_proofs (Table) field in DocType 'Employee Tax
 #. Exemption Proof Submission'
@@ -13788,9 +13487,8 @@ msgstr "La date doit être entre 1 et {0}"
 #. Description of the 'Payroll Date' (Date) field in DocType 'Additional
 #. Salary'
 #: payroll/doctype/additional_salary/additional_salary.json
-#, fuzzy
 msgid "The date on which Salary Component with Amount will contribute for Earnings/Deduction in Salary Slip. "
-msgstr "Date à laquelle la composante de salaire avec montant contribuera aux revenus/déductions dans la feuille de temps."
+msgstr "Date à laquelle la composante de salaire avec montant contribuera aux revenus/déductions dans la feuille de temps. "
 
 # | msgid "The day of the month when leaves should be allocated"
 #. Description of the 'Allocate on Day' (Select) field in DocType 'Leave Type'
@@ -13810,11 +13508,11 @@ msgstr "Les jours pour lesquels vous demandez un congé sont des jours fériés 
 
 #: hr/doctype/compensatory_leave_request/compensatory_leave_request.py:63
 msgid "The days between {0} to {1} are not valid holidays."
-msgstr ""
+msgstr "Les jours entre {0} et {1} ne sont pas de jours fériés valides."
 
 #: hr/doctype/leave_type/leave_type.py:53
 msgid "The fraction of Daily Salary per Leave should be between 0 and 1"
-msgstr ""
+msgstr "La fraction de salaire quotidien par congé doit être entre 0 et 1"
 
 # | msgid "The fraction of daily wages to be paid for half-day attendance"
 #. Description of the 'Fraction of Daily Salary for Half Day' (Float) field in
@@ -13827,7 +13525,7 @@ msgstr "Fraction du salaire journalier payé pour une présence d'une demi-journ
 #: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:35
 #: hr/report/project_profitability/project_profitability.py:101
 msgid "The metrics for this report are calculated based on the Standard Working Hours. Please set {0} in {1}."
-msgstr ""
+msgstr "Les indicateurs de ce rapport sont calculés sur la base des heures de travail standard. Veuillez définir {0} dans {1}."
 
 # | msgid "The date must be between 1 and {0}"
 #: hr/doctype/leave_type/leave_type.py:64
@@ -13851,7 +13549,6 @@ msgstr "Les fiches de paie envoyées par email seront protégées par un mot de 
 #. Description of the 'Late Entry Grace Period' (Int) field in DocType 'Shift
 #. Type'
 #: hr/doctype/shift_type/shift_type.json
-#, fuzzy
 msgid "The time after the shift start time when check-in is considered as late (in minutes)."
 msgstr "Durée après le début du quart avant que l'enregistrement soit considéré comme tardif (en minutes)"
 
@@ -13862,7 +13559,6 @@ msgstr "Durée après le début du quart avant que l'enregistrement soit consid�
 #. Description of the 'Early Exit Grace Period' (Int) field in DocType 'Shift
 #. Type'
 #: hr/doctype/shift_type/shift_type.json
-#, fuzzy
 msgid "The time before the shift end time when check-out is considered as early (in minutes)."
 msgstr "Durée avant la fin du quart avant que l'enregistrement soit considéré comme anticipé (en minutes)"
 
@@ -13894,7 +13590,7 @@ msgstr "Aucun poste ouvert dans le plan de dotation {0}"
 #: payroll/doctype/employee_incentive/employee_incentive.py:20
 #: payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:226
 msgid "There is no Salary Structure assigned to {0}. First assign a Salary Stucture."
-msgstr ""
+msgstr "Aucune structure salariale n'a été assignée à {0}. Veuillez commencer par assigner une structure salariale."
 
 #: payroll/doctype/salary_structure/salary_structure.py:408
 msgid "There's no Employee with Salary Structure: {0}. Assign {1} to an Employee to preview Salary Slip"
@@ -13903,11 +13599,11 @@ msgstr "Aucun employé n'a la struture salariale: {0}. Assignez {1} à un employ
 #. Description of the 'Is Optional Leave' (Check) field in DocType 'Leave Type'
 #: hr/doctype/leave_type/leave_type.json
 msgid "These leaves are holidays permitted by the company however, availing it is optional for an Employee."
-msgstr ""
+msgstr "Ces congés sont des jours fériées autorisés par la société. Cependant ils sont optionnels pour les employés."
 
 #: hr/doctype/appraisal_cycle/appraisal_cycle.js:136
 msgid "This action will prevent making changes to the linked appraisal feedback/goals."
-msgstr ""
+msgstr "Cette action empêchera les modifications appliquées aux objectifs/évaluations liés."
 
 #: hr/doctype/compensatory_leave_request/compensatory_leave_request.py:96
 msgid "This compensatory leave will be applicable from {0}."
@@ -13919,19 +13615,17 @@ msgstr "Cet employé a déjà un journal avec le même horodatage. {0}"
 
 # | msgid "This error can be due to invalid syntax."
 #: payroll/doctype/salary_slip/salary_slip.py:1184
-#, fuzzy
 msgid "This error can be due to invalid formula or condition."
-msgstr "Cette erreur peut être dûe à une syntaxe invalide"
+msgstr "Cette erreur peut être dûe à une formule ou une condition invalide."
 
 #: payroll/doctype/salary_slip/salary_slip.py:1177
 msgid "This error can be due to invalid syntax."
-msgstr "Cette erreur peut être dûe à une syntaxe invalide"
+msgstr "Cette erreur peut être dûe à une syntaxe invalide."
 
 # | msgid "This error can be due to invalid syntax."
 #: payroll/doctype/salary_slip/salary_slip.py:1170
-#, fuzzy
 msgid "This error can be due to missing or deleted field."
-msgstr "Cette erreur peut être dûe à une syntaxe invalide"
+msgstr "Cette erreur est probablement due à un champ manquant ou supprimé."
 
 #: hr/doctype/leave_type/leave_type.js:16
 msgid "This field allows you to set the maximum number of consecutive leaves an Employee can apply for."
@@ -13955,11 +13649,11 @@ msgstr "Cette méthode n'est accessible qu'en mode développeur"
 
 #: hr/doctype/leave_type/leave_type_tour.js:10
 msgid "This type of leaves is applicable only after x working days from the date of joining the company."
-msgstr ""
+msgstr "Ce type de congés est applicable seulement après x jours travaillés après la date d'arrivée dans la société."
 
 #: payroll/doctype/additional_salary/additional_salary.py:150
 msgid "This will overwrite the tax component {0} in the salary slip and tax won't be calculated based on the Income Tax Slabs"
-msgstr ""
+msgstr "La composant de taxes {0} sera écrasée dans les fiches de paie et les taxes ne seront pas calculées sur la base des tranches d'impôts sur les revenus"
 
 #: payroll/doctype/payroll_entry/payroll_entry.js:404
 msgid "This will submit Salary Slips and create accrual Journal Entry. Do you want to proceed?"
@@ -14002,14 +13696,12 @@ msgstr "L'employé sera considéré présent s'il s'enregistre au maximum x minu
 #. Description of the 'Time to Fill' (Duration) field in DocType 'Job
 #. Requisition'
 #: hr/doctype/job_requisition/job_requisition.json
-#, fuzzy
 msgid "Time taken to fill the open positions"
 msgstr "Durée nécessaire pour pourvoir les positions ouvertes"
 
 # | msgid "Time to Fill"
 #. Label of the time_to_fill (Duration) field in DocType 'Job Requisition'
 #: hr/doctype/job_requisition/job_requisition.json
-#, fuzzy
 msgid "Time to Fill"
 msgstr "Délai pour pourvoir un poste"
 
@@ -14022,23 +13714,20 @@ msgstr "Calendriers"
 
 # | msgid "Timesheet Details"
 #: hr/report/project_profitability/project_profitability.py:157
-#, fuzzy
 msgid "Timesheet"
-msgstr "Détails des feuilles de temps"
+msgstr "Feuille de temps"
 
 # | msgid "Timesheet Details"
 #. Label of a Link in the Shift & Attendance Workspace
 #: hr/workspace/shift_&_attendance/shift_&_attendance.json
-#, fuzzy
 msgctxt "Timesheet"
 msgid "Timesheet"
-msgstr "Détails des feuilles de temps"
+msgstr "Feuille de temps"
 
 # | msgid "Timesheet Details"
 #. Label of the timesheets_section (Section Break) field in DocType 'Salary
 #. Slip'
 #: payroll/doctype/salary_slip/salary_slip.json
-#, fuzzy
 msgid "Timesheet Details"
 msgstr "Détails des feuilles de temps"
 
@@ -14256,9 +13945,8 @@ msgstr "Le montant total ne peut être égale à zéro"
 #. Label of the total_asset_recovery_cost (Currency) field in DocType 'Full and
 #. Final Statement'
 #: hr/doctype/full_and_final_statement/full_and_final_statement.json
-#, fuzzy
 msgid "Total Asset Recovery Cost"
-msgstr "Coût total estimé"
+msgstr "Coût total de recouvrement des actifs"
 
 #: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:229
 #: hr/report/project_profitability/project_profitability.py:199
@@ -14290,7 +13978,6 @@ msgstr "Déduction Totale"
 
 #. Label of the base_total_deduction (Currency) field in DocType 'Salary Slip'
 #: payroll/doctype/salary_slip/salary_slip.json
-#, fuzzy
 msgid "Total Deduction (Company Currency)"
 msgstr "Déductions totales (Devise société)"
 
@@ -14321,7 +14008,6 @@ msgstr "Budget total estimé"
 #. Label of the total_estimated_cost (Currency) field in DocType 'Staffing Plan
 #. Detail'
 #: hr/doctype/staffing_plan_detail/staffing_plan_detail.json
-#, fuzzy
 msgid "Total Estimated Cost"
 msgstr "Coût total estimé"
 
@@ -14428,9 +14114,8 @@ msgstr "Montant total à recevoir"
 
 # | msgid "Total Deduction"
 #: hr/report/employee_exits/employee_exits.py:215
-#, fuzzy
 msgid "Total Resignations"
-msgstr "Déduction Totale"
+msgstr "Démissions totales"
 
 #. Label of the total_sanctioned_amount (Currency) field in DocType 'Expense
 #. Claim'
@@ -14461,9 +14146,8 @@ msgstr "Total"
 #. Label of the total_taxes_and_charges (Currency) field in DocType 'Expense
 #. Claim'
 #: hr/doctype/expense_claim/expense_claim.json
-#, fuzzy
 msgid "Total Taxes and Charges"
-msgstr "Autres frais et taxes"
+msgstr "Total des frais et taxes"
 
 #. Label of the total_working_hours (Float) field in DocType 'Salary Slip'
 #: hr/report/shift_attendance/shift_attendance.py:79
@@ -14477,11 +14161,11 @@ msgstr "Le montant total de l'avance ne peut être supérieur au montant total a
 
 #: hr/doctype/leave_allocation/leave_allocation.py:76
 msgid "Total allocated leaves are more than maximum allocation allowed for {0} leave type for employee {1} in the period"
-msgstr ""
+msgstr "Le total des congés alloués est supérieur à l'allocation maximum pour le type de congés {0} pour l'employé {1} et cette période"
 
 #: hr/doctype/leave_allocation/leave_allocation.py:164
 msgid "Total allocated leaves {0} cannot be less than already approved leaves {1} for the period"
-msgstr ""
+msgstr "Le total des congés alloués {0} ne peut pas être inférieur au total des congés déjà approuvés pour cette période {1}"
 
 #: payroll/doctype/salary_structure/salary_structure.py:164
 msgid "Total flexible benefit component amount {0} should not be less than max benefits {1}"
@@ -14505,7 +14189,7 @@ msgstr "Le nombre total de congés alloués est obligatoire pour le type de cong
 
 #: payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:153
 msgid "Total percentage against cost centers should be 100"
-msgstr ""
+msgstr "Le pourcentage total alloué aux centres de coûts doit être de 100"
 
 # | msgid ""
 # | "Total salary booked against this component for this employee from the "
@@ -14540,12 +14224,12 @@ msgstr "Montant total des salaires enregistrés pour cet employé du début de l
 
 #: hr/doctype/employee_performance_feedback/employee_performance_feedback.py:52
 msgid "Total weightage for all criteria must add up to 100. Currently, it is {0}%"
-msgstr ""
+msgstr "La pondération totale pour tous les critères doit être égale à 100. Actuellement, il est de {0}%"
 
 #: hr/doctype/appraisal/appraisal.py:153
 #: hr/doctype/appraisal_template/appraisal_template.py:25
 msgid "Total weightage for all {0} must add up to 100. Currently, it is {1}%"
-msgstr ""
+msgstr "La pondération totale pour tous les {0} doit être égale à 100. Actuellement elle est de {1}%"
 
 #. Label of the total_working_days_per_year (Int) field in DocType 'Gratuity
 #. Rule'
@@ -14585,9 +14269,8 @@ msgstr "Train"
 #. Label of the trainer_email (Data) field in DocType 'Training Program'
 #: hr/doctype/training_event/training_event.json
 #: hr/doctype/training_program/training_program.json
-#, fuzzy
 msgid "Trainer Email"
-msgstr "Email du Formateur"
+msgstr "Email du formateur"
 
 #. Label of the trainer_name (Data) field in DocType 'Training Event'
 #. Label of the trainer_name (Data) field in DocType 'Training Feedback'
@@ -14610,7 +14293,6 @@ msgstr "Formation"
 # | msgid "Training Date"
 #. Label of the training_date (Date) field in DocType 'Employee Training'
 #: hr/doctype/employee_training/employee_training.json
-#, fuzzy
 msgid "Training Date"
 msgstr "Date de la formation"
 
@@ -14703,9 +14385,8 @@ msgstr "Formations"
 #. Label of the transaction_date (Date) field in DocType 'Full and Final
 #. Statement'
 #: hr/doctype/full_and_final_statement/full_and_final_statement.json
-#, fuzzy
 msgid "Transaction Date"
-msgstr "Date de la formation"
+msgstr "Date de la transaction"
 
 #. Label of the transaction_name (Dynamic Link) field in DocType 'Leave Ledger
 #. Entry'
@@ -14724,9 +14405,8 @@ msgstr "Type de transaction"
 
 # | msgid "Masters &amp; Transactions"
 #: hr/doctype/leave_period/leave_period_dashboard.py:7
-#, fuzzy
 msgid "Transactions"
-msgstr "Données de base &amp; Transactions"
+msgstr "Transactions"
 
 # | msgid "Sanctioned Amount cannot be greater than Claim Amount in Row {0}."
 #: hr/utils.py:724
@@ -14737,7 +14417,6 @@ msgstr "Le Montant Approuvé ne peut pas être supérieur au Montant Réclamé �
 # | msgid "Transfer Date"
 #. Label of the transfer_date (Date) field in DocType 'Employee Transfer'
 #: hr/doctype/employee_transfer/employee_transfer.json
-#, fuzzy
 msgid "Transfer Date"
 msgstr "Date de transfert"
 
@@ -14751,9 +14430,8 @@ msgstr "Déplacement"
 #. Label of the travel_advance_required (Check) field in DocType 'Travel
 #. Itinerary'
 #: hr/doctype/travel_itinerary/travel_itinerary.json
-#, fuzzy
 msgid "Travel Advance Required"
-msgstr "Avance de déplacement requise"
+msgstr "Une avance de déplacement est requise"
 
 # | msgid "Travel From"
 #. Label of the travel_from (Data) field in DocType 'Travel Itinerary'
@@ -14784,7 +14462,6 @@ msgstr "Demande de déplacement"
 # | msgid "Travel Request"
 #. Label of a Link in the Expense Claims Workspace
 #: hr/workspace/expense_claims/expense_claims.json
-#, fuzzy
 msgctxt "Travel Request"
 msgid "Travel Request"
 msgstr "Demande de déplacement"
@@ -14930,9 +14607,8 @@ msgstr "Non réglé"
 
 # | msgid "Masters &amp; Transactions"
 #: hr/doctype/full_and_final_statement/full_and_final_statement.py:40
-#, fuzzy
 msgid "Unsettled Transactions"
-msgstr "Données de base &amp; Transactions"
+msgstr "Transaction non réglées"
 
 #: hr/doctype/appraisal_cycle/appraisal_cycle.py:158
 msgid "Unsubmitted Appraisals"
@@ -14949,7 +14625,6 @@ msgstr "Heures non suivies (U)"
 # | msgid "Unused leaves"
 #. Label of the unused_leaves (Float) field in DocType 'Leave Allocation'
 #: hr/doctype/leave_allocation/leave_allocation.json
-#, fuzzy
 msgid "Unused leaves"
 msgstr "Congés non utilisés"
 
@@ -14968,9 +14643,8 @@ msgstr "Heure de mise à jour"
 
 # | msgid "Accepted Job Applicants"
 #: hr/doctype/interview/interview.py:71
-#, fuzzy
 msgid "Update Job Applicant"
-msgstr "Candidatures retenues"
+msgstr "Mettre à jour une candidature"
 
 #: hr/doctype/goal/goal_tree.js:232 hr/doctype/goal/goal_tree.js:238
 msgid "Update Progress"
@@ -14982,9 +14656,8 @@ msgstr "Mettre à jour la Réponse"
 
 # | msgid "Create Salary Structure"
 #: payroll/doctype/salary_component/salary_component.js:104
-#, fuzzy
 msgid "Update Salary Structures"
-msgstr "Créer une structure de paie"
+msgstr "Mettre à jour les structures salariales"
 
 #: hr/doctype/goal/goal_list.js:35
 msgid "Update Status"
@@ -14996,17 +14669,16 @@ msgstr "Mettre à jour les congés"
 
 #: hr/doctype/attendance_request/attendance_request.py:95
 msgid "Updated status from {0} to {1} for date {2} in the attendance record {3}"
-msgstr ""
+msgstr "Le statut a été mis à jour de {0} à {1} à la date du {2} dans la présence {3}"
 
 # | msgid "Accepted Job Applicants"
 #: hr/doctype/interview/interview.py:198
-#, fuzzy
 msgid "Updated the Job Applicant status to {0}"
-msgstr "Candidatures retenues"
+msgstr "Le statut de la candidature a été mise à jour à {0}"
 
 #: overrides/employee_master.py:77
 msgid "Updated the status of Job Offer {0} for the linked Job Applicant {1} to {2}"
-msgstr ""
+msgstr "Le statut de l'offre d'emploi {0} à été mise à jour à {2} pour le postulant {1}"
 
 #: overrides/employee_master.py:63
 msgid "Updated the status of linked Job Applicant {0} to {1}"
@@ -15074,9 +14746,8 @@ msgstr "Utilisateurs"
 
 # | msgid "Application"
 #: hr/report/project_profitability/project_profitability.py:190
-#, fuzzy
 msgid "Utilization"
-msgstr "Demande"
+msgstr "Utilisation"
 
 #. Label of the vacancies (Int) field in DocType 'Job Opening'
 #. Label of the vacancies (Int) field in DocType 'Staffing Plan Detail'
@@ -15158,9 +14829,8 @@ msgstr "Journal du véhicule"
 #: hr/doctype/vehicle_log/vehicle_log.py:51
 #: hr/report/vehicle_expenses/vehicle_expenses.json
 #: hr/workspace/expense_claims/expense_claims.json
-#, fuzzy
 msgid "Vehicle Expenses"
-msgstr "Dépenses de carburant"
+msgstr "Dépenses de véhicules"
 
 #. Label of the vehicle_log (Link) field in DocType 'Expense Claim'
 #. Name of a DocType
@@ -15235,11 +14905,11 @@ msgstr "Attention"
 
 #: hr/doctype/leave_application/leave_application.py:400
 msgid "Warning: Insufficient leave balance for Leave Type {0} in this allocation."
-msgstr ""
+msgstr "Attention: Le solde de congés pour le type de congés {0} est insuffisant pour cette allocation."
 
 #: hr/doctype/leave_application/leave_application.py:408
 msgid "Warning: Insufficient leave balance for Leave Type {0}."
-msgstr ""
+msgstr "Attention: Le solde de congés est insuffisant pour le type de congés {0}."
 
 #: hr/doctype/leave_application/leave_application.py:348
 msgid "Warning: Leave application contains following block dates"
@@ -15247,7 +14917,7 @@ msgstr "Attention : la demande de congé contient les dates bloquées suivantes"
 
 #: hr/doctype/shift_assignment/shift_assignment.py:46
 msgid "Warning: {0} already has an active Shift Assignment {1} for some/all of these dates."
-msgstr ""
+msgstr "Attention: {0} a déjà une attribution de quart active {1} pour certaines/toutes ces dates."
 
 #: setup.py:392
 msgid "Website Listing"
@@ -15303,11 +14973,11 @@ msgstr "Poids (%)"
 #. Tool'
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 msgid "When set to 'Inactive', employees with conflicting active shifts will not be excluded."
-msgstr ""
+msgstr "Même lorsqu'ils sont 'inactifs', les employés avec des quarts actifs en conflit ne serons pas exclus."
 
 #: hr/doctype/leave_type/leave_type.py:38
 msgid "Whereas allocation for Compensatory Leaves is automatically created or updated on submission of Compensatory Leave Request."
-msgstr ""
+msgstr "Alors qu'une allocation pour des congés compensatoires est automatiquement créée ou mise à jour à la validation d'une demande de congés compensatoires."
 
 #. Label of the qualification_reason (Text Editor) field in DocType 'Employee
 #. Referral'
@@ -15332,7 +15002,6 @@ msgstr "Rappel d'anniversaire de travail"
 #. Label of the work_end_date (Date) field in DocType 'Compensatory Leave
 #. Request'
 #: hr/doctype/compensatory_leave_request/compensatory_leave_request.json
-#, fuzzy
 msgid "Work End Date"
 msgstr "Date de fin du travail"
 
@@ -15347,7 +15016,6 @@ msgstr "Heures ouvrées basées sur"
 #. Label of the work_from_date (Date) field in DocType 'Compensatory Leave
 #. Request'
 #: hr/doctype/compensatory_leave_request/compensatory_leave_request.json
-#, fuzzy
 msgid "Work From Date"
 msgstr "Date de début de travail"
 
@@ -15365,9 +15033,8 @@ msgstr "Télétravail"
 #. Label of the work_references (Text Editor) field in DocType 'Employee
 #. Referral'
 #: hr/doctype/employee_referral/employee_referral.json
-#, fuzzy
 msgid "Work References"
-msgstr "Conférence"
+msgstr "Référénces professionnelles"
 
 #: hr/doctype/daily_work_summary/daily_work_summary.py:100
 msgid "Work Summary for {0}"
@@ -15471,13 +15138,11 @@ msgstr "Année"
 #. Label of the year_to_date (Currency) field in DocType 'Salary Slip'
 #: payroll/doctype/salary_detail/salary_detail.json
 #: payroll/doctype/salary_slip/salary_slip.json
-#, fuzzy
 msgid "Year To Date"
-msgstr "Date de fin des présences"
+msgstr "Depuis le début de l'année"
 
 #. Label of the base_year_to_date (Currency) field in DocType 'Salary Slip'
 #: payroll/doctype/salary_slip/salary_slip.json
-#, fuzzy
 msgid "Year To Date(Company Currency)"
 msgstr "Depuis le début de l'année (Devise société)"
 
@@ -15510,7 +15175,7 @@ msgstr "Vous n'êtes pas présent·e tous les jours entre vos dates de demande d
 
 #: payroll/doctype/employee_benefit_application/employee_benefit_application.py:101
 msgid "You can claim only an amount of {0}, the rest amount {1} should be in the application as pro-rata component"
-msgstr ""
+msgstr "Vous ne pouvez pas réclamer un montant de {0}, le montant restant {1} doit être une dans une composante pro-ratisée de l'application"
 
 #: payroll/doctype/gratuity_rule/gratuity_rule.py:24
 msgid "You can not define multiple slabs if you have a slab with no lower and upper limits."
@@ -15522,7 +15187,7 @@ msgstr "Vous ne pouvez pas faire de demande pour votre quart par défaut"
 
 #: hr/doctype/staffing_plan/staffing_plan.py:95
 msgid "You can only plan for upto {0} vacancies and budget {1} for {2} as per staffing plan {3} for parent company {4}."
-msgstr ""
+msgstr "Vous ne pouvez planifier que jusqu'à {0} postes ouverts et un budget de {1} de {2} d'après le plan de recrutement {3} pour la société parente {4}."
 
 #: hr/doctype/leave_encashment/leave_encashment.py:37
 msgid "You can only submit Leave Encashment for a valid encashment amount"
@@ -15594,7 +15259,6 @@ msgstr "div"
 
 # | msgid "div"
 #: public/frontend/assets/Notifications-Icx74L06.js:1
-#, fuzzy
 msgctxt " Unread "
 msgid "div"
 msgstr "div"
@@ -15602,7 +15266,6 @@ msgstr "div"
 #. Label of the email (Read Only) field in DocType 'Daily Work Summary Group
 #. User'
 #: hr/doctype/daily_work_summary_group_user/daily_work_summary_group_user.json
-#, fuzzy
 msgid "email"
 msgstr "email"
 
@@ -15671,9 +15334,8 @@ msgstr "{0} & {1}"
 
 # | msgid "This error can be due to invalid syntax."
 #: payroll/doctype/salary_slip/salary_slip.py:2142
-#, fuzzy
 msgid "{0} <br> This error can be due to missing or deleted field."
-msgstr "Cette erreur peut être dûe à une syntaxe invalide"
+msgstr "{0} <br> Cette erreur est probablement due à un champ manquant ou supprimé"
 
 #: hr/doctype/appraisal_cycle/appraisal_cycle.py:155
 msgid "{0} Appraisal(s) are not submitted yet"
@@ -15778,11 +15440,11 @@ msgstr "La validation de l'{0} n'est pas autorisé avant {1}"
 
 #: hr/doctype/staffing_plan/staffing_plan.py:129
 msgid "{0} vacancies and {1} budget for {2} already planned for subsidiary companies of {3}. You can only plan for upto {4} vacancies and and budget {5} as per staffing plan {6} for parent company {3}."
-msgstr ""
+msgstr "{0} ouvertures de poste et un budget de {1} pour {3} sont déjà planifiés pour les sociétés filiales de {3}. Vous pouvez seulement planifier jusqu'à {4} ouvertures de poste et un budget de {5} d'après le plan de recrutement {6} pour la société parente {3}."
 
 #: payroll/doctype/salary_component/salary_component.js:114
 msgid "{0} will be updated for the following Salary Structures: {1}."
-msgstr ""
+msgstr "{0} sera mis à jour pour les structures salariales suivantes: {1}."
 
 #: controllers/employee_reminders.py:267
 msgid "{0} years"
