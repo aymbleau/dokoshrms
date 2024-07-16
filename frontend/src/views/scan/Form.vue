@@ -19,6 +19,7 @@
 					>
 						{{ __("Submit") }}
 					</Button>
+					<SuccessMessage v-if="successMessage" :message="successMessage" class="mt-2" />
 				</template>
 			</FormView>
 		</ion-content>
@@ -26,14 +27,16 @@
 </template>
 
   <script setup>
-  import { ref, inject, watch } from 'vue'
+  import { ref, inject, watch, computed } from 'vue'
   import { IonPage, IonContent } from "@ionic/vue"
   import { createResource, frappeRequest } from "frappe-ui"
   import FormView from "@/components/FormView.vue"
+  import router from '../../router'
   
   const formFields = createResource({
 	url: "hrms.api.get_doctype_fields",
 	params: { doctype: "Timesheet Detail" },
+	parent: "Timesheet",
 	transform(fields) {
 	  return applyFilters(getFilteredFields(fields));
 	},
@@ -56,14 +59,19 @@
 	project: '',
   });
 
-  watch(() => [timeLogData.value.from_time, timeLogData.value.hours], ([newFromTime, newHours]) => {
-	const fromDate = new Date(newFromTime);
-	fromDate.setHours(fromDate.getHours() + Number(newHours));
-	timeLogData.value.to_time = fromDate.toISOString();
+  const computedToTime = computed(() => {
+  const fromDate = new Date(timeLogData.value.from_time);
+  fromDate.setHours(fromDate.getHours() + Number(timeLogData.value.hours));
+  return fromDate.toISOString();
+});
+
+watch(() => timeLogData.value.hours, () => {
+  timeLogData.value.to_time = computedToTime.value;
 });
   
   const loading = ref(false);
   const submitError = ref('');
+  const successMessage = ref('');
 
   function getFilteredFields(fields) {
 	const excludeFields = ["naming_series"];
@@ -98,6 +106,7 @@
   try {
     submitError.value = '';
     loading.value = true;
+	successMessage.value = '';
 
 	timeLogData.value.hours = Number(timeLogData.value.hours);
 
@@ -105,10 +114,10 @@
       throw new Error("Hours and Activity Type are required.");
     }
 
-
     timeLogData.value.parenttype = "Timesheet";
     timeLogData.value.parent = props.id;
     timeLogData.value.parentfield = "time_logs";
+
 
 	timeLogData.value.from_time = formatDateForMySQL(timeLogData.value.from_time);
     timeLogData.value.to_time = formatDateForMySQL(timeLogData.value.to_time);
@@ -130,7 +139,12 @@
 
     console.log('Réponse du serveur :', result);
 
+	successMessage.value = "Submission successful!";
     resetForm();
+
+	setTimeout(() => {
+      router.push({ path: '/scan' }); 
+    }, 2000);
 
   } catch (error) {
     console.error('Erreur lors de la soumission du formulaire :', error);

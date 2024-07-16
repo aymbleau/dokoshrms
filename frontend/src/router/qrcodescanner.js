@@ -5,10 +5,10 @@ const routes = [
 		component: () => import("@/views/scan/Form.vue"),
 	},
 	{
-		name: "timeSheetDetailView",
+		name: "TimesheetDetailView",
 		path: "/scan/:id",
-		props: true,
 		component: () => import("@/views/scan/Form.vue"),
+		props: true,
 	},
 ]
 

@@ -23,36 +23,49 @@
                     <div class="text-lg text-gray-800 font-bold">Liste des QRCode</div>
                     <div class="flex flex-col bg-white rounded mt-5 overflow-auto">
                         <TimeSheetItems 
-                        :doc="timesheet" 
-                        v-for="timesheet in listTimesheet.data" 
-                        />
+                        v-for="timesheet in timeLogs.data" 
+                        :key="timesheet.name" 
+                        :doc="timesheet" />
                     </div>
                     <div class="flex flex-col">
-                        <Button @click="listTimesheet.next()" 
+                        <Button 
+                        @clic="timeLogs.next()"
                         icon-right="chevron-down" 
                         variant="subtle" 
                         size="lg" 
-                        label="Voir plus" />
+                        label="Voir plus" 
+                        :loading="loading" />
                     </div>
-                </div>
+                  </div>
             </div>
         </template>
     </BaseLayout>
 </template>
 
 <script setup>
-import { createListResource } from 'frappe-ui';
+import { createResource, } from 'frappe-ui';
 import BaseLayout from '@/components/BaseLayout.vue';
 import Summary from './Summary.vue';
-import RequestList from "@/components/RequestList.vue"
 import TimeSheetItems from '@/components/TimeSheetItems.vue';
 
-const listTimesheet = createListResource({
-    auto: true,
-    doctype: 'Timesheet',
-    fields: ['*'],
-    orderBy: 'creation desc',
-    start: 0,
-    pageLength: 5
+const start = new Date();
+start.setDate(1);
+const end = new Date();
+
+
+const timeLogs = createResource({
+    url: 'erpnext.projects.doctype.timesheet.timesheet.get_time_logs',
+    method: 'GET',
+    params: {
+        start: start,
+        end: end,
+        filters: JSON.stringify([]),
+    },
+    transform(timeLogs) {
+        console.log("Received data:", timeLogs);
+        return timeLogs.data ;
+    },
 });
+
+timeLogs.fetch();
 </script>

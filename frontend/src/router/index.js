@@ -28,7 +28,7 @@ const routes = [
 			},
 			{
 				path: "/scan",
-				name: "QRCode",
+				name: "ScanDashboard",
 				component: () => import("@/views/scan/Dashboard.vue"),
 			},
 			{
