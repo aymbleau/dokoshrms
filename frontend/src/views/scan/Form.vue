@@ -3,7 +3,7 @@
 		<ion-content :fullscreen="true">
 			<FormView
 				v-if="formFields.data"
-				doctype="Timesheet Detail"
+				doctype="Timesheet"
 				v-model="timeLogData"
 				:fields="formFields.data"
 				:id="props.id"
@@ -27,11 +27,10 @@
 </template>
 
   <script setup>
-  import { ref, inject, watch, computed } from 'vue'
+  import { ref, inject, watch, computed, onMounted } from 'vue'
   import { IonPage, IonContent } from "@ionic/vue"
-  import { createResource, frappeRequest } from "frappe-ui"
+  import { createListResource, createResource, frappeRequest } from "frappe-ui"
   import FormView from "@/components/FormView.vue"
-  import router from '../../router'
   
   const formFields = createResource({
 	url: "hrms.api.get_doctype_fields",
@@ -42,13 +41,51 @@
 	},
   });
   formFields.reload();
+
+  const parentName = createListResource({
+		auto: true,
+		doctype: 'Timesheet',
+		fields: ['name','status'],
+		filters: {status: ['in', ['Draft', '0']]},
+		orderBy: 'creation desc',
+		start: 0,
+		onError(error) {
+        console.error('Erreur lors de la récupération des Timesheets :', error);
+    },
+    onSuccess(data) {
+        console.log('Données récupérées :', data);
+        if (data && Array.isArray(data) && data.length > 0) {
+            selectedTimesheet.value = data[0].name;
+        } else {
+            console.warn('Aucun Timesheet trouvé.');
+        }
+    },
+});
+  let selectedTimesheet = ref('');
   
   const props = defineProps({
 	id: {
 	  type: String,
 	  required: true,
 	},
+	timeLog: {
+		type: Object,
+		required: false,
+	},
   });
+
+  onMounted(async () => {
+  try { 
+
+    if (parentName.data && Array.isArray(parentName.data) && parentName.data.length > 0) {
+      selectedTimesheet.value = parentName.data[0].name;
+    } else {
+      console.warn('Aucun Timesheet trouvé.');
+    }
+  } catch (error) {
+    console.error('Erreur lors de la récupération des Timesheets :', error);
+  }
+});
   
   const employee = inject("$employee");
   
@@ -115,7 +152,7 @@ watch(() => timeLogData.value.hours, () => {
     }
 
     timeLogData.value.parenttype = "Timesheet";
-    timeLogData.value.parent = props.id;
+    timeLogData.value.parent = selectedTimesheet.value;
     timeLogData.value.parentfield = "time_logs";
 
 
@@ -142,9 +179,6 @@ watch(() => timeLogData.value.hours, () => {
 	successMessage.value = "Submission successful!";
     resetForm();
 
-	setTimeout(() => {
-      router.push({ path: '/scan' }); 
-    }, 2000);
 
   } catch (error) {
     console.error('Erreur lors de la soumission du formulaire :', error);
