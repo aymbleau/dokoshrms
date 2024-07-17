@@ -11,6 +11,7 @@ from frappe.utils import flt
 class Expense(Document):
 	def validate(self):
 		self.set_status(False)
+		self.validate_tax_rates()
 		self.calculate_totals()
 		self.validate_cost_center()
 		self.validate_project()
@@ -28,6 +29,11 @@ class Expense(Document):
 		if commit and self.status != status:
 			self.db_set("status", status)
 		self.status = status
+
+	def validate_tax_rates(self):
+		for expense in self.expense_details:
+			tax_rate = get_vat_rate(expense.expense_type, self.company)
+			expense.tax_rate = tax_rate.get("tax_rate", 0.0)
 
 	@frappe.whitelist()
 	def calculate_totals(self):
