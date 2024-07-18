@@ -1,6 +1,6 @@
 <template>
-  <router-link :to="{ name: 'TimesheetDetailView', params: { id: doc.name } }">
-    <div class="p-3.5 items-center justify-between border-b cursor-pointer gap-1">
+  <router-link :to="{ name: 'TimesheetDetailView', params: { id: doc.name }, state: { timesheet: doc } }">
+    <div class="p-3.5 items-center justify-between border-b cursor-pointer gap-1":key="doc.name">
       <div class="timesheet-item">
         <div class="flex justify-between items-center">
           <div class="text-2xl">{{ doc.activity_type }}</div>

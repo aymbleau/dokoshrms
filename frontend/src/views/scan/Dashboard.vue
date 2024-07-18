@@ -2,7 +2,7 @@
     <BaseLayout pageTitle="Scanner un QR code">
         <template #body>
             <div class="flex flex-col mt-7 mb-7 p-4 gap-7">
-                <Summary />
+                <Summary @qr-scanned="handleQrScanned"/>
 
                 <div class="w-full">
 					<router-link
@@ -54,6 +54,7 @@ const end = new Date();
 
 
 const timeLogs = createResource({
+    auto: true,
     url: 'erpnext.projects.doctype.timesheet.timesheet.get_time_logs',
     method: 'GET',
     params: {
@@ -67,5 +68,4 @@ const timeLogs = createResource({
     },
 });
 
-timeLogs.fetch();
 </script>
