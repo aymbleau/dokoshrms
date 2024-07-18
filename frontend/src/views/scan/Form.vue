@@ -31,6 +31,10 @@
   import { IonPage, IonContent } from "@ionic/vue"
   import { createListResource, createResource, frappeRequest } from "frappe-ui"
   import FormView from "@/components/FormView.vue"
+  import { useRoute } from 'vue-router';
+
+  const route = useRoute();
+  const qrResult = ref([''])
   
   const formFields = createResource({
 	url: "hrms.api.get_doctype_fields",
@@ -79,6 +83,11 @@
 
     if (parentName.data && Array.isArray(parentName.data) && parentName.data.length > 0) {
       selectedTimesheet.value = parentName.data[0].name;
+    } 
+    if (route.params.qrResult) {
+            qrResult.value = JSON.parse(decodeURIComponent(route.params.qrResult));
+            console.log('Données QR reçues et désérialisées :', qrResult.value);
+            populateFormWithQRData(qrResult.value);
     } else {
       console.warn('Aucun Timesheet trouvé.');
     }
@@ -95,6 +104,24 @@
 	hours: 0,
 	project: '',
   });
+
+  watch(() => route.params.qrResult, (newVal) => {
+    if (newVal) {
+      const data = JSON.parse(decodeURIComponent(newVal));
+        console.log('qrResult:', data)
+        timeLogData.value.activity_type = data.activity_type || '';
+        timeLogData.value.from_time = data.from_time || new Date().toISOString();
+        timeLogData.value.hours = data.hours || 0;
+        timeLogData.value.project = data.project || '';
+    }
+});
+
+  function populateFormWithQRData(data) {
+    timeLogData.value.activity_type = data.activity_type || '';
+    timeLogData.value.from_time = data.from_time || new Date().toISOString();
+    timeLogData.value.hours = data.hours || 0;
+    timeLogData.value.project = data.project || '';
+}
 
   const computedToTime = computed(() => {
   const fromDate = new Date(timeLogData.value.from_time);

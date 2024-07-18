@@ -4,10 +4,10 @@
 </template>
 
 <script setup>
-import {  ref, onMounted } from "vue"
+import {  ref, onMounted, defineEmits } from "vue"
 import QrScanner from 'qr-scanner'
 
-const qrResult = ref('')
+const emits = defineEmits(['qr-scanned']);
 const videoRef = ref()
 let qrScanner = ref(null)
 
@@ -18,7 +18,7 @@ onMounted(() => {
 			videoElem,
 			result => {
 				console.log('decoded qr code:', result)
-				qrResult.value = result.data
+				emits('qr-scanned', result.data);
 			},
 			{
 				returnDetailedScanResult: true,
