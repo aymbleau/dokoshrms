@@ -27,14 +27,14 @@
 </template>
 
   <script setup>
-  import { ref, inject, watch, computed, onMounted } from 'vue'
+  import { ref, inject, watch, computed, onMounted, watchEffect } from 'vue'
   import { IonPage, IonContent } from "@ionic/vue"
   import { createListResource, createResource, frappeRequest } from "frappe-ui"
   import FormView from "@/components/FormView.vue"
   import { useRoute } from 'vue-router';
 
   const route = useRoute();
-  const qrResult = ref([''])
+  const qrResult = ref({})
   
   const formFields = createResource({
 	url: "hrms.api.get_doctype_fields",
@@ -78,24 +78,6 @@
 	},
   });
 
-  onMounted(async () => {
-  try { 
-
-    if (parentName.data && Array.isArray(parentName.data) && parentName.data.length > 0) {
-      selectedTimesheet.value = parentName.data[0].name;
-    } 
-    if (route.params.qrResult) {
-            qrResult.value = JSON.parse(decodeURIComponent(route.params.qrResult));
-            console.log('Données QR reçues et désérialisées :', qrResult.value);
-            populateFormWithQRData(qrResult.value);
-    } else {
-      console.warn('Aucun Timesheet trouvé.');
-    }
-  } catch (error) {
-    console.error('Erreur lors de la récupération des Timesheets :', error);
-  }
-});
-  
   const employee = inject("$employee");
   
   const timeLogData = ref({
@@ -105,29 +87,56 @@
 	project: '',
   });
 
-  watch(() => route.params.qrResult, (newVal) => {
-    if (newVal) {
-      const data = JSON.parse(decodeURIComponent(newVal));
-        console.log('qrResult:', data)
-        timeLogData.value.activity_type = data.activity_type || '';
-        timeLogData.value.from_time = data.from_time || new Date().toISOString();
-        timeLogData.value.hours = data.hours || 0;
-        timeLogData.value.project = data.project || '';
+  onMounted(async () => {
+  try { 
+
+    if (parentName.data && Array.isArray(parentName.data) && parentName.data.length > 0) {
+      selectedTimesheet.value = parentName.data[0].name;
+    } 
+    if (route.query.qrResult) {
+    qrResult.value = JSON.parse(decodeURIComponent(route.query.qrResult))
+    console.log('Données QR reçues et désérialisées :', qrResult.value)
+    populateFormWithQRData(qrResult.value)
     }
+   else {
+      console.warn('Aucun Timesheet trouvé.');
+    }
+  } catch (error) {
+    console.error('Erreur lors de la récupération des Timesheets :', error);
+  }
 });
 
-  function populateFormWithQRData(data) {
-    timeLogData.value.activity_type = data.activity_type || '';
-    timeLogData.value.from_time = data.from_time || new Date().toISOString();
-    timeLogData.value.hours = data.hours || 0;
-    timeLogData.value.project = data.project || '';
+function populateFormWithQRData(data) {
+  const QRCode = JSON.parse(data)
+  console.log('Data received for populateFormWithQRData:',typeof QRCode);
+
+  if (typeof QRCode !== 'object' || QRCode === null) {
+    console.error('Invalid data format:', QRCode);
+    return;
+  }
+
+  console.log('Before update:', timeLogData.value);
+
+  timeLogData.value = {
+    ...timeLogData.value,
+    activity_type: QRCode.activity_type || '',
+    from_time: QRCode.from_time || new Date().toISOString(),
+    hours: QRCode.hours || 0,
+    project: QRCode.project || '',
+  };
+
+  console.log('After update:', timeLogData.value);
 }
 
-  const computedToTime = computed(() => {
-  const fromDate = new Date(timeLogData.value.from_time);
-  fromDate.setHours(fromDate.getHours() + Number(timeLogData.value.hours));
-  return fromDate.toISOString();
+watchEffect(() => {
+  console.log('timeLogData:', timeLogData.value);
 });
+
+const computedToTime = computed(() => {
+  const fromDate = new Date(timeLogData.value.from_time)
+  fromDate.setHours(fromDate.getHours() + Number(timeLogData.value.hours))
+  return fromDate.toISOString()
+})
 
 watch(() => timeLogData.value.hours, () => {
   timeLogData.value.to_time = computedToTime.value;
