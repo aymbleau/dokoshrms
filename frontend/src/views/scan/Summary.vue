@@ -21,7 +21,7 @@ const router = useRouter();
 function handleQrScanned(result) {
 	qrResult.value = result;
 	console.log('Données QR scannées :', result);
-	const encodedResult = encodeURIComponent(JSON.stringify(result))
+	const encodedResult = encodeURIComponent(result);
 	router.push({ name: 'ScanFormView', query: { qrResult: encodedResult } })
 }
 </script>

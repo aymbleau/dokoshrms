@@ -2,7 +2,7 @@
     <BaseLayout pageTitle="Scanner un QR code">
         <template #body>
             <div class="flex flex-col mt-7 mb-7 p-4 gap-7">
-                <Summary @qr-scanned="handleQrScanned"/>
+                <Summary />
 
                 <div class="w-full">
 					<router-link
@@ -43,7 +43,7 @@
 </template>
 
 <script setup>
-import { createResource, } from 'frappe-ui';
+import { createResource } from 'frappe-ui';
 import BaseLayout from '@/components/BaseLayout.vue';
 import Summary from './Summary.vue';
 import TimeSheetItems from '@/components/TimeSheetItems.vue';
