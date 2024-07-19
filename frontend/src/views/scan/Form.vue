@@ -34,7 +34,7 @@
   import { useRoute } from 'vue-router';
 
   const route = useRoute();
-  const qrResult = ref({})
+  const qrResult = ref({});
   
   const formFields = createResource({
 	url: "hrms.api.get_doctype_fields",
@@ -107,11 +107,11 @@
 });
 
 function populateFormWithQRData(data) {
-  const QRCode = JSON.parse(data)
-  console.log('Data received for populateFormWithQRData:',typeof QRCode);
 
-  if (typeof QRCode !== 'object' || QRCode === null) {
-    console.error('Invalid data format:', QRCode);
+  console.log('Data received for populateFormWithQRData:',typeof data);
+
+  if (typeof data !== 'object' || data === null) {
+    console.error('Invalid data format:', data);
     return;
   }
 
@@ -119,10 +119,10 @@ function populateFormWithQRData(data) {
 
   timeLogData.value = {
     ...timeLogData.value,
-    activity_type: QRCode.activity_type || '',
-    from_time: QRCode.from_time || new Date().toISOString(),
-    hours: QRCode.hours || 0,
-    project: QRCode.project || '',
+    activity_type: data.activity_type || '',
+    from_time: data.from_time || new Date().toISOString(),
+    hours: data.hours || 0,
+    project: data.project || '',
   };
 
   console.log('After update:', timeLogData.value);
