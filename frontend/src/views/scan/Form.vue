@@ -57,7 +57,7 @@
         console.error('Erreur lors de la récupération des Timesheets :', error);
     },
     onSuccess(data) {
-        console.log('Données récupérées :', data);
+
         if (data && Array.isArray(data) && data.length > 0) {
             selectedTimesheet.value = data[0].name;
         } else {
@@ -95,7 +95,7 @@
     } 
     if (route.query.qrResult) {
     qrResult.value = JSON.parse(decodeURIComponent(route.query.qrResult))
-    console.log('Données QR reçues et désérialisées :', qrResult.value)
+
     populateFormWithQRData(qrResult.value)
     }
    else {
@@ -108,14 +108,11 @@
 
 function populateFormWithQRData(data) {
 
-  console.log('Data received for populateFormWithQRData:',typeof data);
 
   if (typeof data !== 'object' || data === null) {
     console.error('Invalid data format:', data);
     return;
   }
-
-  console.log('Before update:', timeLogData.value);
 
   timeLogData.value = {
     ...timeLogData.value,
@@ -124,13 +121,7 @@ function populateFormWithQRData(data) {
     hours: data.hours || 0,
     project: data.project || '',
   };
-
-  console.log('After update:', timeLogData.value);
 }
-
-watchEffect(() => {
-  console.log('timeLogData:', timeLogData.value);
-});
 
 const computedToTime = computed(() => {
   const fromDate = new Date(timeLogData.value.from_time)
@@ -195,7 +186,9 @@ watch(() => timeLogData.value.hours, () => {
 	timeLogData.value.from_time = formatDateForMySQL(timeLogData.value.from_time);
     timeLogData.value.to_time = formatDateForMySQL(timeLogData.value.to_time);
 
-    const method = props.id ? 'erpnext.projects.doctype.timesheet.timesheet.update_time_log' : 'erpnext.projects.doctype.timesheet.timesheet.add_time_log';
+    const method = props.id 
+    ? 'erpnext.projects.doctype.timesheet.timesheet.update_time_log' 
+    : 'erpnext.projects.doctype.timesheet.timesheet.add_time_log';
 
     console.log('Données à envoyer :', timeLogData.value);
 
@@ -213,7 +206,7 @@ watch(() => timeLogData.value.hours, () => {
     console.log('Réponse du serveur :', result);
 
 	successMessage.value = "Submission successful!";
-    resetForm();
+    
 
 
   } catch (error) {

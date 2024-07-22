@@ -1,5 +1,5 @@
 <template>
-  <router-link :to="{ name: 'TimesheetDetailView', params: { id: doc.name }, state: { timesheet: doc } }">
+  <router-link :to="{ name: 'TimesheetDetailView', params: { id: doc.name } }">
     <div class="p-3.5 items-center justify-between border-b cursor-pointer gap-1":key="doc.name">
       <div class="timesheet-item">
         <div class="flex justify-between items-center">
