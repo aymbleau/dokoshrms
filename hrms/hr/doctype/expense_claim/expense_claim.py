@@ -504,13 +504,14 @@ def get_outstanding_amount_for_claim(claim):
 				"total_taxes_and_charges",
 				"total_amount_reimbursed",
 				"total_advance_amount",
+				"grand_total",
 			),
 			as_dict=True,
 		)
 
 	outstanding_amt = (
 		flt(claim.total_sanctioned_amount)
-		+ flt(claim.total_taxes_and_charges)
+		+ flt(claim.total_taxes_and_charges) if (flt(claim.total_sanctioned_amount) != flt(claim.grand_total)) else 0.0
 		- flt(claim.total_amount_reimbursed)
 		- flt(claim.total_advance_amount)
 	)
@@ -532,7 +533,7 @@ def make_bank_entry(dt, dn):
 	je = frappe.new_doc("Journal Entry")
 	je.voucher_type = "Bank Entry"
 	je.company = expense_claim.company
-	je.remark = "Payment against Expense Claim: " + dn
+	je.remark = _("Payment against Expense Claim") + ": " + dn
 
 	je.append(
 		"accounts",
