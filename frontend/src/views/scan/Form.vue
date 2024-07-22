@@ -3,7 +3,7 @@
 		<ion-content :fullscreen="true">
 			<FormView
 				v-if="formFields.data"
-				doctype="Timesheet"
+				doctype="Timesheet Detail"
 				v-model="timeLogData"
 				:fields="formFields.data"
 				:id="props.id"
@@ -27,7 +27,7 @@
 </template>
 
   <script setup>
-  import { ref, inject, watch, computed, onMounted, watchEffect } from 'vue'
+  import { ref, inject, watch, computed, onMounted } from 'vue'
   import { IonPage, IonContent } from "@ionic/vue"
   import { createListResource, createResource, frappeRequest } from "frappe-ui"
   import FormView from "@/components/FormView.vue"
@@ -45,27 +45,6 @@
 	},
   });
   formFields.reload();
-
-  const parentName = createListResource({
-		auto: true,
-		doctype: 'Timesheet',
-		fields: ['name','status'],
-		filters: {status: ['in', ['Draft', '0']]},
-		orderBy: 'creation desc',
-		start: 0,
-		onError(error) {
-        console.error('Erreur lors de la récupération des Timesheets :', error);
-    },
-    onSuccess(data) {
-
-        if (data && Array.isArray(data) && data.length > 0) {
-            selectedTimesheet.value = data[0].name;
-        } else {
-            console.warn('Aucun Timesheet trouvé.');
-        }
-    },
-});
-  let selectedTimesheet = ref('');
   
   const props = defineProps({
 	id: {
@@ -90,19 +69,16 @@
   onMounted(async () => {
   try { 
 
-    if (parentName.data && Array.isArray(parentName.data) && parentName.data.length > 0) {
-      selectedTimesheet.value = parentName.data[0].name;
-    } 
     if (route.query.qrResult) {
     qrResult.value = JSON.parse(decodeURIComponent(route.query.qrResult))
 
     populateFormWithQRData(qrResult.value)
     }
    else {
-      console.warn('Aucun Timesheet trouvé.');
+      console.warn('No timesheet found.');
     }
   } catch (error) {
-    console.error('Erreur lors de la récupération des Timesheets :', error);
+    console.error('Error no Timesheets :', error);
   }
 });
 
@@ -172,30 +148,20 @@ watch(() => timeLogData.value.hours, () => {
     loading.value = true;
 	successMessage.value = '';
 
+    timeLogData.value.doctype = "Timesheet Detail";
+    timeLogData.value.employee ??= employee.data.name;
 	timeLogData.value.hours = Number(timeLogData.value.hours);
 
     if (!timeLogData.value.hours || !timeLogData.value.activity_type) {
       throw new Error("Hours and Activity Type are required.");
     }
 
-    timeLogData.value.parenttype = "Timesheet";
-    timeLogData.value.parent = selectedTimesheet.value;
-    timeLogData.value.parentfield = "time_logs";
-
-
-	timeLogData.value.from_time = formatDateForMySQL(timeLogData.value.from_time);
+	  timeLogData.value.from_time = formatDateForMySQL(timeLogData.value.from_time);
     timeLogData.value.to_time = formatDateForMySQL(timeLogData.value.to_time);
 
-    const method = props.id 
-    ? 'erpnext.projects.doctype.timesheet.timesheet.update_time_log' 
-    : 'erpnext.projects.doctype.timesheet.timesheet.add_time_log';
-
-    console.log('Données à envoyer :', timeLogData.value);
+    const method = 'erpnext.projects.doctype.timesheet.timesheet.add_time_log';
 
 	const requestData = JSON.stringify(timeLogData.value);
-
-	console.log('les donnée pour values:', requestData);
-   
 
     const result = await frappeRequest({
       method: 'POST',
@@ -203,14 +169,11 @@ watch(() => timeLogData.value.hours, () => {
       params: { values: requestData },
     });
 
-    console.log('Réponse du serveur :', result);
-
 	successMessage.value = "Submission successful!";
     
 
 
   } catch (error) {
-    console.error('Erreur lors de la soumission du formulaire :', error);
     submitError.value = error.message || 'An error occurred during form submission.';
   } finally {
     loading.value = false;
