@@ -58,8 +58,8 @@ const timeLogs = createResource({
     url: 'erpnext.projects.doctype.timesheet.timesheet.get_time_logs',
     method: 'GET',
     params: {
-        start: start,
-        end: end,
+        start: start.toISOString(),
+        end: end.toISOString(),
         filters: JSON.stringify([]),
     },
     transform(timeLogs) {
