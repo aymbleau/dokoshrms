@@ -1,15 +1,23 @@
 <template>
 	<ion-page>
 		<ion-content :fullscreen="true">
-			<FormView
-				v-if="formFields.data"
-				doctype="Timesheet Detail"
-				v-model="timeLogData"
-				:fields="formFields.data"
-				:id="props.id"
-				:showFormButton="false"
-			>
-				<template #formButton>
+			<div class="header-container bg-white shadow-sm py-4 px-3 sticky top-0 z-[1000]">
+        <Button
+        variant="ghost"
+        class="!pl-0 hover:bg-white"
+        @click="router.back()"
+        >
+        <FeatherIcon name="chevron-left" class="h-5 w-5" />
+        </Button>
+        <h2 class="text-xl font-semibold text-gray-900 ml-4">
+          
+        </h2>
+      </div>
+      <form @submit.prevent="submitForm" class="p-4">
+				<div v-for="df in formFields.data" :key="df.fieldname" class="mb-4">
+          
+					<FormField :fieldname="df.fieldname" :fieldtype="df.fieldtype" v-bind="df" v-model="timeLogData[df.fieldname]" />
+				</div>
 					<ErrorMessage :message="submitError" class="mt-2" />
 					<Button
 						class="w-full rounded py-5 text-base disabled:bg-gray-700 disabled:text-white"
@@ -19,9 +27,7 @@
 					>
 						{{ __("Submit") }}
 					</Button>
-					<SuccessMessage v-if="successMessage" :message="successMessage" class="mt-2" />
-				</template>
-			</FormView>
+			</form>
 		</ion-content>
 	</ion-page>
 </template>
@@ -29,23 +35,15 @@
   <script setup>
   import { ref, inject, watch, onMounted } from 'vue'
   import { IonPage, IonContent } from "@ionic/vue"
-  import { createResource, frappeRequest } from "frappe-ui"
-  import FormView from "@/components/FormView.vue"
-  import { useRoute } from 'vue-router';
+  import { ErrorMessage, frappeRequest, FeatherIcon } from "frappe-ui"
+  import FormField from '../../components/FormField.vue';
+  import { useRoute, useRouter } from 'vue-router';
+  const router = useRouter();
 
   const route = useRoute();
   const qrResult = ref({});
-  
-  const formFields = createResource({
-	url: "hrms.api.get_doctype_fields",
-	params: { doctype: "Timesheet Detail" },
-	parent: "Timesheet",
-	transform(fields) {
-	  return applyFilters(getFilteredFields(fields));
-	},
-  });
-  formFields.reload();
-  
+  const formFields = ref({ data: [] })
+
   const props = defineProps({
 	id: {
 	  type: String,
@@ -78,6 +76,16 @@
 
   onMounted(async () => {
   try { 
+
+    const response = await frappeRequest({
+      method: 'GET',
+      url: 'hrms.api.get_doctype_fields',
+      params: { doctype: "Timesheet Detail" }
+    });
+    console.log('API Response:', response);
+
+    formFields.value.data = applyFilters(getFilteredFields(response));
+    console.log('Filtered Form Fields:', formFields.value.data);
 
     if (route.query.qrResult) {
     qrResult.value = JSON.parse(decodeURIComponent(route.query.qrResult))
@@ -142,6 +150,13 @@ watch(
 	  "expected_hours",
 	  "description",
 	  "completed",
+    "sales_invoice",
+    "base_billing_rate",
+    "base_billing_amount",
+    "base_costing_rate",
+    "base_costing_amount",
+    "costing_amount",
+    "billing_amount",
 	  "billing_hours",
 	  "billing_rate",
 	  "costing_rate",
@@ -165,7 +180,9 @@ watch(
 };
 
 
-
+console.log('Form Fields Data:', formFields);
+console.log('Form Fields Data2:', formFields.data);
+console.log('Time Log Data:', timeLogData.value);
   async function submitForm() {
   try {
     submitError.value = '';
@@ -191,11 +208,7 @@ watch(
       url: '/api/method/' + method,
       params: { values: requestData },
     });
-
-	successMessage.value = "Submission successful!";
     
-
-
   } catch (error) {
     submitError.value = error.message || 'An error occurred during form submission.';
   } finally {
