@@ -27,7 +27,7 @@
 </template>
 
   <script setup>
-  import { ref, inject, watch, computed, onMounted } from 'vue'
+  import { ref, inject, watch, onMounted } from 'vue'
   import { IonPage, IonContent } from "@ionic/vue"
   import { createResource, frappeRequest } from "frappe-ui"
   import FormView from "@/components/FormView.vue"
@@ -112,11 +112,8 @@ function populateFormWithQRData(data) {
 
 const computeHours = () => {
 
-  console.log(timeLogData.value.from_time);
   const fromDate = new Date(timeLogData.value.from_time);
   const toDate = new Date(timeLogData.value.to_time);
-  console.log(ISOLocaleString(fromDate))
-  debugger
 
   if (isNaN(fromDate.getTime()) || isNaN(toDate.getTime())) {
     return 0;
