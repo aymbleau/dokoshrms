@@ -150,6 +150,7 @@ watch(
 	  "expected_hours",
 	  "description",
 	  "completed",
+    "project_name",
     "sales_invoice",
     "base_billing_rate",
     "base_billing_amount",
