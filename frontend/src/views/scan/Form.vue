@@ -29,7 +29,7 @@
   <script setup>
   import { ref, inject, watch, computed, onMounted } from 'vue'
   import { IonPage, IonContent } from "@ionic/vue"
-  import { createListResource, createResource, frappeRequest } from "frappe-ui"
+  import { createResource, frappeRequest } from "frappe-ui"
   import FormView from "@/components/FormView.vue"
   import { useRoute } from 'vue-router';
 
@@ -58,11 +58,21 @@
   });
 
   const employee = inject("$employee");
+
+  const ISOLocaleString = (d) => {
+       const pad = n => n < 10 ? '0'+n : n;    
+       return d.getFullYear()+'-'
+            + pad(d.getMonth()+1)+'-'
+            + pad(d.getDate())+'T'
+            + pad(d.getHours())+':'
+            + pad(d.getMinutes())+':'
+            + pad(d.getSeconds())
+   };
   
   const timeLogData = ref({
 	activity_type: '',
-	from_time: new Date().toISOString(),
-	hours: 0,
+	from_time: ISOLocaleString(new Date()),
+  to_time: ISOLocaleString(new Date()),
 	project: '',
   });
 
@@ -93,21 +103,36 @@ function populateFormWithQRData(data) {
   timeLogData.value = {
     ...timeLogData.value,
     activity_type: data.activity_type || '',
-    from_time: data.from_time || new Date().toISOString(),
+    from_time: data.from_time || ISOLocaleString(new Date()),
+    to_time: data.to_time || ISOLocaleString(new Date()),
     hours: data.hours || 0,
     project: data.project || '',
   };
 }
 
-const computedToTime = computed(() => {
-  const fromDate = new Date(timeLogData.value.from_time)
-  fromDate.setHours(fromDate.getHours() + Number(timeLogData.value.hours))
-  return fromDate.toISOString()
-})
+const computeHours = () => {
 
-watch(() => timeLogData.value.hours, () => {
-  timeLogData.value.to_time = computedToTime.value;
-});
+  console.log(timeLogData.value.from_time);
+  const fromDate = new Date(timeLogData.value.from_time);
+  const toDate = new Date(timeLogData.value.to_time);
+  console.log(ISOLocaleString(fromDate))
+  debugger
+
+  if (isNaN(fromDate.getTime()) || isNaN(toDate.getTime())) {
+    return 0;
+  }
+
+  const diffInMilliseconds = toDate - fromDate;
+  return diffInMilliseconds / (1000 * 60 * 60); 
+};
+
+watch(
+  [() => timeLogData.value.from_time, () => timeLogData.value.to_time],
+  () => {
+    timeLogData.value.hours = computeHours();
+  },
+  { immediate: true }
+);
   
   const loading = ref(false);
   const submitError = ref('');
@@ -123,6 +148,7 @@ watch(() => timeLogData.value.hours, () => {
 	  "billing_hours",
 	  "billing_rate",
 	  "costing_rate",
+    "hours"
 	];
   
 	if (!props.id) excludeFields.push(...extraFields);
@@ -137,9 +163,10 @@ watch(() => timeLogData.value.hours, () => {
   }
 
   const formatDateForMySQL = (date) => {
-    const d = new Date(date);
-    return d.toISOString().slice(0, 19).replace('T', ' ');
+  const dateFormat = date.slice(0, 19).replace('T', ' ');
+  return dateFormat
 };
+
 
 
   async function submitForm() {
@@ -150,10 +177,9 @@ watch(() => timeLogData.value.hours, () => {
 
     timeLogData.value.doctype = "Timesheet Detail";
     timeLogData.value.employee ??= employee.data.name;
-	timeLogData.value.hours = Number(timeLogData.value.hours);
 
-    if (!timeLogData.value.hours || !timeLogData.value.activity_type) {
-      throw new Error("Hours and Activity Type are required.");
+    if (!timeLogData.value.to_time || !timeLogData.value.activity_type) {
+      throw new Error("To Time and Activity Type are required.");
     }
 
 	  timeLogData.value.from_time = formatDateForMySQL(timeLogData.value.from_time);

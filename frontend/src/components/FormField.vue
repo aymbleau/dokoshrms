@@ -132,6 +132,17 @@
 
 		<!-- Time -->
 		<!-- Datetime -->
+		<div v-else-if="props.fieldtype === 'Datetime'">
+			<ion-datetime-button :datetime="datetimeId"></ion-datetime-button>
+			<ion-modal :keep-contents-mounted="true">
+			  <ion-datetime
+				:id="datetimeId"
+				v-model="vModelValue"
+				v-bind="$attrs"
+				:disabled="isReadOnly"
+				></ion-datetime>
+			</ion-modal>
+		</div>
 
 		<ErrorMessage :message="__(props.errorMessage)" />
 	</div>
@@ -140,8 +151,22 @@
 <script setup>
 import { Autocomplete, ErrorMessage } from "frappe-ui"
 import { ref, computed, onMounted, inject } from "vue"
+import { IonDatetime, IonDatetimeButton, IonModal } from '@ionic/vue';
 
 import Link from "@/components/Link.vue"
+
+const datetimeId = computed(() => {
+  return `datetime-${Math.random().toString(36).substr(2, 9)}`;
+});
+
+const vModelValue = computed({
+	get() {
+		return props.modelValue
+	},
+	set(v) {
+		emit('update:modelValue', v)
+	}
+})
 
 const props = defineProps({
 	fieldtype: String,
