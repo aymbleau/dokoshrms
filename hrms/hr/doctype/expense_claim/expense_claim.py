@@ -524,7 +524,7 @@ def get_outstanding_amount_for_claim(claim):
 
 	outstanding_amt = (
 		flt(claim.total_sanctioned_amount)
-		+ flt(claim.total_taxes_and_charges) if (flt(claim.total_sanctioned_amount) != flt(claim.grand_total)) else 0.0
+		+ (flt(claim.total_taxes_and_charges) if (flt(claim.total_sanctioned_amount) != flt(claim.grand_total)) else 0.0)
 		- flt(claim.total_amount_reimbursed)
 		- flt(claim.total_advance_amount)
 	)
