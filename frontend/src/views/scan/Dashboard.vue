@@ -3,7 +3,6 @@
         <template #body>
             <div class="flex flex-col mt-7 mb-7 p-4 gap-7">
                 <Summary />
-
                 <div class="w-full">
 					<router-link
 						:to="{ name: 'ScanFormView' }"
@@ -48,6 +47,7 @@ import BaseLayout from '@/components/BaseLayout.vue';
 import Summary from './Summary.vue';
 import TimeSheetItems from '@/components/TimeSheetItems.vue';
 
+
 const start = new Date();
 start.setDate(1);
 const end = new Date();
@@ -63,7 +63,6 @@ const timeLogs = createResource({
         filters: JSON.stringify([]),
     },
     transform(timeLogs) {
-        console.log("Received data:", timeLogs);
         return timeLogs.data ;
     },
 });
