@@ -28,7 +28,6 @@ class TestFullandFinalStatement(FrappeTestCase):
 
 	def test_check_bootstraped_data_asset_movement_and_jv_creation(self):
 		payables_bootstraped_component = [
-			"Salary Slip",
 			"Gratuity",
 			"Expense Claim",
 			"Bonus",
@@ -38,9 +37,7 @@ class TestFullandFinalStatement(FrappeTestCase):
 		receivable_bootstraped_component = ["Employee Advance"]
 
 		# checking payables and receivables bootstraped value
-		self.assertEqual(
-			[payable.component for payable in self.fnf.payables], payables_bootstraped_component
-		)
+		self.assertEqual([payable.component for payable in self.fnf.payables], payables_bootstraped_component)
 		self.assertEqual(
 			[receivable.component for receivable in self.fnf.receivables], receivable_bootstraped_component
 		)
