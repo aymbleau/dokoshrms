@@ -21,11 +21,11 @@
 					<ErrorMessage :message="submitError" class="mt-2" />
 					<Button
 						class="w-full rounded py-5 text-base disabled:bg-gray-700 disabled:text-white"
-						@click="submitForm"
+						@click="submitForm  && (showButton = false)"
 						variant="solid"
 						:loading="loading"
 					>
-						{{ __("Submit") }}
+						{{ __("Save") }}
 					</Button>
 			</form>
 		</ion-content>
@@ -37,12 +37,11 @@
   import { IonPage, IonContent } from "@ionic/vue"
   import { ErrorMessage, frappeRequest, FeatherIcon } from "frappe-ui"
   import FormField from '../../components/FormField.vue';
-  import { useRoute, useRouter } from 'vue-router';
+  import { useRouter } from 'vue-router';
   const router = useRouter();
 
-  const route = useRoute();
-  const qrResult = ref({});
-  const formFields = ref({ data: [] })
+  const formFields = ref({ data: [] });
+  const showButton = ref(true);
 
   const props = defineProps({
 	id: {
@@ -50,6 +49,10 @@
 	  required: true,
 	},
 	timeLog: {
+		type: Object,
+		required: false,
+	},
+  qrResult: {
 		type: Object,
 		required: false,
 	},
@@ -86,19 +89,22 @@
 
     formFields.value.data = applyFilters(getFilteredFields(response));
     console.log('Filtered Form Fields:', formFields.value.data);
-
-    if (route.query.qrResult) {
-    qrResult.value = JSON.parse(decodeURIComponent(route.query.qrResult))
-
-    populateFormWithQRData(qrResult.value)
-    }
-   else {
-      console.warn('No timesheet found.');
-    }
   } catch (error) {
     console.error('Error no Timesheets :', error);
   }
 });
+
+watch (
+  () => props.qrResult,
+  (value) => {
+    if (!value) {
+      return
+    }
+    console.log('le resultat du props', value)
+    populateFormWithQRData(value)
+  },
+  { immediate: true },
+)
 
 function populateFormWithQRData(data) {
 
@@ -180,10 +186,6 @@ watch(
   return dateFormat
 };
 
-
-console.log('Form Fields Data:', formFields);
-console.log('Form Fields Data2:', formFields.data);
-console.log('Time Log Data:', timeLogData.value);
   async function submitForm() {
   try {
     submitError.value = '';
