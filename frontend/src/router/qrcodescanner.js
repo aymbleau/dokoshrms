@@ -3,7 +3,7 @@ const routes = [
 		name: "ScanFormView",
 		path: "/scan/new",
 		component: () => import("@/views/scan/Form.vue"),
-		props: route => ({ qrResult: route.query.qrResult }),
+		props: route => ({ qrResult: route.query.qrResult && JSON.parse(route.query.qrResult) }),
 	},
 	{
 		name: "TimesheetDetailView",

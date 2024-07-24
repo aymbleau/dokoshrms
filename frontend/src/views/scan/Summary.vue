@@ -14,14 +14,13 @@ import qrScannerItem from "../../components/qrScannerItem.vue";
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 
-const qrResult = ref('')
+const lastScannedData = ref('')
 
 const router = useRouter();
 
 function handleQrScanned(result) {
-	qrResult.value = result;
+	lastScannedData.value = result;
 	console.log('Données QR scannées :', result);
-	const encodedResult = encodeURIComponent(result);
-	router.push({ name: 'ScanFormView', query: { qrResult: encodedResult } })
+	router.push({ name: 'ScanFormView', query: { qrResult: result } })
 }
 </script>
