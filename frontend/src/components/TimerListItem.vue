@@ -1,5 +1,5 @@
 <template>
-  <router-link :to="{  name: 'ScanFormView', query: { qrResult: JSON.stringify(item) } }">
+  <router-link :to="{  name: 'TimesheetDetailView', params: { id: item.timerId } }">
       <div class="p-3.5 items-center justify-between cursor-pointer gap-1 bg-green-200 border-solid border-green-600 rounded ">
         <div class="flex justify-between items-center">
           <div class="font-semibold text-lg text-gray-800">{{ item.activity_type }}</div>
@@ -19,7 +19,7 @@
   
   <script setup>
   import { FeatherIcon } from 'frappe-ui';
-  import { useRouter } from "vue-router";
+  import { defineProps } from 'vue';
 
   // const router = useRouter();
   // router.push({ name: 'ScanFormView', query: { qrResult: item } })
