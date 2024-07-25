@@ -38,6 +38,7 @@
   import { ErrorMessage, frappeRequest, FeatherIcon } from "frappe-ui"
   import FormField from '../../components/FormField.vue';
   import { useRouter } from 'vue-router';
+import { ISOLocaleString, upsertTimeLog } from './timerStore';
   const router = useRouter();
 
   const formFields = ref({ data: [] });
@@ -60,16 +61,6 @@
 
   const employee = inject("$employee");
 
-  const ISOLocaleString = (d) => {
-       const pad = n => n < 10 ? '0'+n : n;    
-       return d.getFullYear()+'-'
-            + pad(d.getMonth()+1)+'-'
-            + pad(d.getDate())+'T'
-            + pad(d.getHours())+':'
-            + pad(d.getMinutes())+':'
-            + pad(d.getSeconds())
-   };
-  
   const timeLogData = ref({
 	activity_type: '',
 	from_time: ISOLocaleString(new Date()),
@@ -192,25 +183,7 @@ watch(
     loading.value = true;
 	successMessage.value = '';
 
-    timeLogData.value.doctype = "Timesheet Detail";
-    timeLogData.value.employee ??= employee.data.name;
-
-    if (!timeLogData.value.to_time || !timeLogData.value.activity_type) {
-      throw new Error("To Time and Activity Type are required.");
-    }
-
-	  timeLogData.value.from_time = formatDateForMySQL(timeLogData.value.from_time);
-    timeLogData.value.to_time = formatDateForMySQL(timeLogData.value.to_time);
-
-    const method = 'erpnext.projects.doctype.timesheet.timesheet.add_time_log';
-
-	const requestData = JSON.stringify(timeLogData.value);
-
-    const result = await frappeRequest({
-      method: 'POST',
-      url: '/api/method/' + method,
-      params: { values: requestData },
-    });
+   upsertTimeLog(timeLogData.value)
     
   } catch (error) {
     submitError.value = error.message || 'An error occurred during form submission.';

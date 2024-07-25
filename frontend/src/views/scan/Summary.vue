@@ -6,21 +6,23 @@
 				<qrScannerItem manual @qr-submit="handleQrScanned" />
 			</div>
 		</div>
-		<div v-for="item in timerStore"
+		<div v-for="item in getListOfTimers()"
 		class="flex flex-col gap-4 mt-2">
 			<ItemTimerList :item="item" />
 		</div>
+
+		<hr>
+		<pre>
+			{{ timerStore }}
+		</pre>
 	</div>
 </template>
 
 <script setup>
 import qrScannerItem from "../../components/qrScannerItem.vue";
-
 import { toast } from "frappe-ui";
-import { upsertTimerLog, ISOLocaleString } from "./timerStore";
 import ItemTimerList from '../../components/TimerListItem.vue';
-import { timerStore } from './timerStore';
-
+import { timerStore, upsertTimeLog, makeNewTimer, getListOfTimers } from './timerStore';
 
 
 function handleQrScanned(result) {
@@ -34,11 +36,8 @@ function handleQrScanned(result) {
 		iconClasses: "text-green-500",
 	})
 
-	const timeLog = {
-		...parsedResult,
-		from_time: ISOLocaleString(new Date()),
-		to_time: null,
-	}
-	upsertTimerLog(timeLog)
+	const timeLog = makeNewTimer(parsedResult)
+	console.log(timeLog)
+	upsertTimeLog(timeLog)
 }
 </script>
