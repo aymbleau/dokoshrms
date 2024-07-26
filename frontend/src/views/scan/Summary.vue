@@ -20,21 +20,12 @@
 
 <script setup>
 import qrScannerItem from "../../components/qrScannerItem.vue";
-import { toast } from "frappe-ui";
 import ItemTimerList from '../../components/TimerListItem.vue';
 import { timerStore, upsertTimeLog, makeNewTimer, getListOfTimers } from './timerStore';
 
 
 function handleQrScanned(result) {
 	const parsedResult = JSON.parse(result);
-
-	toast({
-		title: "Success",
-		text: 'Timer Started!',
-		icon: "check-circle",
-		position: "bottom-center",
-		iconClasses: "text-green-500",
-	})
 
 	const timeLog = makeNewTimer(parsedResult)
 	console.log(timeLog)
