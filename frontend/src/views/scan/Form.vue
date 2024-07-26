@@ -13,17 +13,17 @@
           
         </h2>
       </div>
-      <form @submit.prevent="submitForm" class="p-4">
-				<div v-for="df in formFields.data" :key="df.fieldname" class="mb-4">
-          
+      <form @submit.prevent="" class="p-4">
+				<div v-for="df in formFields" :key="df.fieldname" class="mb-4">
 					<FormField :fieldname="df.fieldname" :fieldtype="df.fieldtype" v-bind="df" v-model="timeLogData[df.fieldname]" />
 				</div>
 					<ErrorMessage :message="submitError" class="mt-2" />
 					<Button
 						class="w-full rounded py-5 text-base disabled:bg-gray-700 disabled:text-white"
-						@click="submitForm  && (showButton = false)"
+						@click="submitForm"
 						variant="solid"
 						:loading="loading"
+            type="button"
 					>
 						{{ __("Save") }}
 					</Button>
@@ -33,33 +33,23 @@
 </template>
 
   <script setup>
-  import { ref, inject, watch, onMounted } from 'vue'
+  import { ref, watch, onMounted } from 'vue'
   import { IonPage, IonContent } from "@ionic/vue"
   import { ErrorMessage, frappeRequest, FeatherIcon } from "frappe-ui"
   import FormField from '../../components/FormField.vue';
   import { useRouter } from 'vue-router';
-import { ISOLocaleString, upsertTimeLog } from './timerStore';
+import { ISOLocaleString, upsertTimeLog, getTimeLog } from './timerStore';
   const router = useRouter();
 
-  const formFields = ref({ data: [] });
+  const formFields = ref([]);
   const showButton = ref(true);
 
   const props = defineProps({
 	id: {
 	  type: String,
-	  required: true,
-	},
-	timeLog: {
-		type: Object,
-		required: false,
-	},
-  qrResult: {
-		type: Object,
-		required: false,
+	  default: "",
 	},
   });
-
-  const employee = inject("$employee");
 
   const timeLogData = ref({
 	activity_type: '',
@@ -69,50 +59,46 @@ import { ISOLocaleString, upsertTimeLog } from './timerStore';
   });
 
   onMounted(async () => {
-  try { 
-
+  try {
     const response = await frappeRequest({
       method: 'GET',
       url: 'hrms.api.get_doctype_fields',
       params: { doctype: "Timesheet Detail" }
     });
     console.log('API Response:', response);
+    
 
-    formFields.value.data = applyFilters(getFilteredFields(response));
-    console.log('Filtered Form Fields:', formFields.value.data);
+    formFields.value = applyFilters(getFilteredFields(response));
+    console.log('Filtered Form Fields:', formFields.value);
   } catch (error) {
     console.error('Error no Timesheets :', error);
   }
 });
 
 watch (
-  () => props.qrResult,
-  (value) => {
-    if (!value) {
+  () => props.id,
+  async (id) => {
+    if (!id) {
       return
     }
-    console.log('le resultat du props', value)
-    populateFormWithQRData(value)
+    const data = await getTimeLog(id)
+    console.log('Loaded from ID', id, data)
+    populateFormWithQRData(data);
   },
   { immediate: true },
 )
 
 function populateFormWithQRData(data) {
-
-
-  if (typeof data !== 'object' || data === null) {
-    console.error('Invalid data format:', data);
-    return;
-  }
-
   timeLogData.value = {
     ...timeLogData.value,
     activity_type: data.activity_type || '',
-    from_time: data.from_time || ISOLocaleString(new Date()),
-    to_time: data.to_time || ISOLocaleString(new Date()),
+    from_time: data.from_time ?? ISOLocaleString(new Date()),
+    to_time: data.to_time ?? ISOLocaleString(new Date()),
     hours: data.hours || 0,
     project: data.project || '',
+    
   };
+  
 }
 
 const computeHours = () => {
@@ -161,7 +147,7 @@ watch(
     "hours"
 	];
   
-	if (!props.id) excludeFields.push(...extraFields);
+	excludeFields.push(...extraFields);
   
 	return fields
 	  .filter((field) => !excludeFields.includes(field.fieldname))
@@ -172,34 +158,15 @@ watch(
 	return fields;
   }
 
-  const formatDateForMySQL = (date) => {
-  const dateFormat = date.slice(0, 19).replace('T', ' ');
-  return dateFormat
-};
-
   async function submitForm() {
   try {
-    submitError.value = '';
-    loading.value = true;
-	successMessage.value = '';
-
    upsertTimeLog(timeLogData.value)
-    
   } catch (error) {
     submitError.value = error.message || 'An error occurred during form submission.';
   } finally {
     loading.value = false;
   }
 }
-  
-  function resetForm() {
-	timeLogData.value = {
-	  employee: employee.data.name,
-	  from_time: new Date().toISOString(),
-	  hours: 0,
-	  project: '',
-	  activity_type: ''
-	};
-  }
+
   </script>
   

@@ -1,5 +1,5 @@
-import { createResource } from "frappe-ui";
-import { inject, reactive, ref } from "vue"
+import { createResource, frappeRequest } from "frappe-ui";
+import { reactive, ref } from "vue"
 import { employeeResource } from "@/data/employee"
 
 
@@ -45,7 +45,7 @@ export function makeNewTimer(data) {
     return {
         ...data,
         from_time: ISOLocaleString(new Date()),
-        to_time: null,
+        to_time: "",
         timerId: generateTimerId(),
     }
 }
@@ -81,9 +81,6 @@ export async function upsertTimeLog(timeLog) {
             throw new Error("To Time and Activity Type are required.");
         }
 
-        timeLog.from_time = formatDateForMySQL(timeLog.from_time);
-        timeLog.to_time = formatDateForMySQL(timeLog.to_time);
-
         const method = 'erpnext.projects.doctype.timesheet.timesheet.add_time_log';
 
         const requestData = JSON.stringify(timeLog);
@@ -111,9 +108,10 @@ export async function getTimeLog(id) {
             params: {
                 start: "0000-01-01 00:00:00Z",
                 end: "9999-01-01 00:00:00Z",
-                filters: JSON.stringify(["Timesheet Detail", "name", "=", id]),
+                filters: JSON.stringify([["Timesheet Detail", "name", "=", id]]),
             },
         });
+        
         return list[0]
     }
 }
