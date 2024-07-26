@@ -46,25 +46,8 @@ import { createResource } from 'frappe-ui';
 import BaseLayout from '@/components/BaseLayout.vue';
 import Summary from './Summary.vue';
 import TimeSheetItems from '@/components/TimeSheetItems.vue';
+import { timeLogsListResource } from './timerStore'
 
-
-const start = new Date();
-start.setDate(1);
-const end = new Date();
-
-
-const timeLogs = createResource({
-    auto: true,
-    url: 'erpnext.projects.doctype.timesheet.timesheet.get_time_logs',
-    method: 'GET',
-    params: {
-        start: start.toISOString(),
-        end: end.toISOString(),
-        filters: JSON.stringify([]),
-    },
-    transform(timeLogs) {
-        return timeLogs.data ;
-    },
-});
+const timeLogs = timeLogsListResource;
 
 </script>
