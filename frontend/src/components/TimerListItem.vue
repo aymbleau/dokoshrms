@@ -10,7 +10,7 @@
           <div class="flex flex-row gap-5 h-8 justify-between">
               <div class="text-sm content-end">{{ item.project }}:</div>
               <span class="whitespace-nowrap justify-end text-xs font-normal text-gray-500 content-end">
-                {{ item.from_time }}
+                {{ item.from_time }} - {{ item.to_time }}
               </span>
             </div>
       </div>
@@ -21,9 +21,6 @@
   import { FeatherIcon } from 'frappe-ui';
   import { defineProps } from 'vue';
 
-  // const router = useRouter();
-  // router.push({ name: 'ScanFormView', query: { qrResult: item } })
-  
   const props = defineProps({
     item: {
       type: Object,

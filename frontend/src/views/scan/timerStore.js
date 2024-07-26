@@ -1,8 +1,11 @@
+// @ts-check
+
 import { createResource, frappeRequest } from "frappe-ui";
-import { reactive, ref } from "vue"
-import { employeeResource } from "@/data/employee"
+import { reactive } from "vue";
+import { employeeResource } from "@/data/employee";
+import { toast } from "frappe-ui";
 
-
+/** @type {Array<{ timerId: string }>} */ 
 export const timerStore = reactive([])
 
 // @TODO
@@ -41,7 +44,7 @@ function generateTimerId() {
     return `@timer:${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
 }
 
-export function makeNewTimer(data) {
+export function makeNewTimer(data = {}) {
     return {
         ...data,
         from_time: ISOLocaleString(new Date()),
@@ -61,16 +64,35 @@ export function ISOLocaleString(d) {
         + pad(d.getSeconds());
 }
 
+/**
+ * @param {object} timeLog 
+ * @returns {Promise<undefined>}
+ */
 export async function upsertTimeLog(timeLog) {
     // await employeeResource.promise
 
-    if (isTimer(timeLog)) {
+    if (isTimer(timeLog) && timeLog.to_time) {
+        await upsertTimeLog({ ...timeLog, timerId: null })
+        const index = timerStore.findIndex(timer => timer.timerId === timeLog.timerId);
+        timerStore.splice(index, 1)
+    } else if (isTimer(timeLog)) {
         const existingTimer = timerStore.find(timer => timer.timerId === timeLog.timerId);
         if (existingTimer) {
             Object.assign(existingTimer, timeLog);
         } else {
             timerStore.push(timeLog);
         }
+    } else if (!timeLog.to_time) {
+        const timer = makeNewTimer()
+        Object.assign(timer, timeLog)
+        timerStore.push(timer);
+        toast({
+            title: "Success",
+            text: 'Timer Started!',
+            icon: "check-circle",
+            position: "bottom-center",
+            iconClasses: "text-green-500",
+        })
     } else {
         console.log(timeLog);
 
@@ -85,7 +107,7 @@ export async function upsertTimeLog(timeLog) {
 
         const requestData = JSON.stringify(timeLog);
 
-        return await frappeRequest({
+        await frappeRequest({
             method: 'POST',
             url: '/api/method/' + method,
             params: { values: requestData },
@@ -96,11 +118,16 @@ export async function upsertTimeLog(timeLog) {
 
 /**
  * @param {string} id 
- * @returns {object | null}
+ * @returns {Promise<object>}
  */
 export async function getTimeLog(id) {
     if (isTimerId(id)) {
-        return timerStore.find(timer => timer.timerId === id);
+        const timer = timerStore.find(timer => timer.timerId === id);
+        if (!timer) {
+            debugger
+            throw new Error("no such timer")
+        }
+        return timer
     } else {
         const list = await frappeRequest({
             method: 'POST',
@@ -114,11 +141,6 @@ export async function getTimeLog(id) {
         
         return list[0]
     }
-}
-
-export function useTimeLog(id) {
-    const timeLog = ref(null)
-
 }
 
 export function isTimer(timeLog) {
