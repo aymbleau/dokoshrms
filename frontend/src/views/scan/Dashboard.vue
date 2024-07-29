@@ -19,7 +19,7 @@
 				</div>
 
                 <div class="flex flex-col gap-4">
-                    <div class="text-lg text-gray-800 font-bold">Liste des QRCode</div>
+                    <div class="text-lg text-gray-800 font-bold">Liste des activités</div>
                     <div class="flex flex-col bg-white rounded mt-5 overflow-auto">
                         <TimeSheetItems 
                         v-for="timesheet in timeLogs.data" 
@@ -42,7 +42,6 @@
 </template>
 
 <script setup>
-import { createResource } from 'frappe-ui';
 import BaseLayout from '@/components/BaseLayout.vue';
 import Summary from './Summary.vue';
 import TimeSheetItems from '@/components/TimeSheetItems.vue';

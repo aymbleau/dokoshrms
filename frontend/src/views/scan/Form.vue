@@ -28,8 +28,6 @@
             {{ __("Start a timer"), null, "HRMS Timer Scan" }}
           </Button>
         </div>
-
-        {{ timeLogData }}
       </form>
     </ion-content>
   </ion-page>

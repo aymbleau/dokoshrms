@@ -137,7 +137,7 @@
 			<ion-modal :keep-contents-mounted="true">
 			  <ion-datetime
 				:id="datetimeId"
-				v-model="vModelValue"
+				v-model="valueAsIsoFormat"
 				v-bind="$attrs"
 				:disabled="isReadOnly"
 				></ion-datetime>
@@ -159,12 +159,12 @@ const datetimeId = computed(() => {
   return `datetime-${Math.random().toString(36).substr(2, 9)}`;
 });
 
-const vModelValue = computed({
+const valueAsIsoFormat = computed({
 	get() {
-		return props.modelValue
+		return props.modelValue.slice(0, 19).replace(" ", "T")
 	},
 	set(v) {
-		emit('update:modelValue', v)
+		emit('update:modelValue', v.replace("T", " "))
 	}
 })
 

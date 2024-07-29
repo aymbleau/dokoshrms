@@ -112,8 +112,10 @@ export async function upsertTimeLog(timeLog) {
             url: '/api/method/' + method,
             params: { values: requestData },
         });
+        timeLogsListResource.reload();
     }
-
+   
+    
 }
 
 /**
@@ -124,7 +126,6 @@ export async function getTimeLog(id) {
     if (isTimerId(id)) {
         const timer = timerStore.find(timer => timer.timerId === id);
         if (!timer) {
-            debugger
             throw new Error("no such timer")
         }
         return timer

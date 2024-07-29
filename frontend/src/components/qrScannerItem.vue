@@ -1,15 +1,19 @@
 <template>
-	<div class="flex flex-col gap-2">
-		<video class="bg-blue-100 rounded" ref="videoRef"></video>
+	<div class="flex flex-col gap-2 items-center justify-center relative" :class="cameraActive ? 'QrScanner--active' : 'QrScanner--inactive'">
+		<video ref="videoRef"></video>
+		
+		<div class="QrScanner__buttons absolute inset-0 flex items-center p-2 gap-2 w-full" v-if="!cameraActive">
+			<Button v-if="lastScannedData" variant="solid" class="w-full py-5 text-base" theme="blue" icon-right="check" @click="resubmitCode()">
+				Dupliquer QR
+			</Button>
+			<Button v-if="lastScannedData" variant="solid" class="w-full py-5 text-base" theme="blue" icon-right="camera" @click="showCamera()">
+				Nouveau QR
+			</Button>
 
-		<Button v-if="manual && lastScannedData" theme="green" icon-right="check" @click="emits('qr-submit', lastScannedData)">
-			Cliquer pour scanner ce code
-		</Button>
+			<slot name="buttons" />
+		</div>
 
 		<slot />
-		
-		<i>debug:</i>
-		<pre>{{ lastScannedData }}</pre>
 	</div>
 </template>
 
@@ -19,7 +23,7 @@ import QrScanner from "qr-scanner"
 import { Button } from "frappe-ui";
 
 const props = defineProps({
-	manual: {
+	askToSubmit: {
 		type: Boolean,
 		default: false,
 	}
@@ -27,20 +31,36 @@ const props = defineProps({
 
 const emits = defineEmits(["qr-detected", "qr-scanned", "qr-submit"]);
 const videoRef = ref()
+/** @type {import('vue').Ref<QrScanner>} */
 const qrScanner = ref(null)
-
+const cameraActive = ref(true)
 const lastScannedData = ref(null)
 
 function onScan(data) {
-	emits("qr-detected", data);
+	if (!cameraActive.value) {
+		return
+	}
 
+	emits("qr-detected", data);
+	
 	if (lastScannedData.value !== data) {
 		lastScannedData.value = data;
 		emits("qr-scanned", data);
-		if (!props.manual) {
+
+		if (!props.askToSubmit) {
 			emits("qr-submit", data);
+			cameraActive.value = false
 		}
 	}
+}
+
+function showCamera() {
+	lastScannedData.value = null
+	cameraActive.value = true
+}
+
+function resubmitCode() {
+	emits('qr-submit', lastScannedData.value)
 }
 
 onMounted(() => {
@@ -55,9 +75,20 @@ onMounted(() => {
 				returnDetailedScanResult: true,
 				highlightScanRegion: true,
 				highlightCodeOutline: true,
+				maxScansPerSecond: 5,
 			},
 		);
-		qrScanner.value.start()
+		qrScanner.value.start();
 	}
 })
 </script>
+
+<style>
+.QrScanner--inactive > video {
+	opacity: 0.3;
+	filter: blur(4px);
+}
+.QrScanner__buttons {
+	
+}
+</style>

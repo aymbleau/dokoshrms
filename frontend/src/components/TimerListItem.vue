@@ -8,9 +8,9 @@
             </div>
           </div>
           <div class="flex flex-row gap-5 h-8 justify-between">
-              <div class="text-sm content-end">{{ item.project }}:</div>
+              <div class="text-sm content-end">{{ progressRate }}:</div>
               <span class="whitespace-nowrap justify-end text-xs font-normal text-gray-500 content-end">
-                {{ item.from_time }} - {{ item.to_time }}
+              {{ item.from_time }}
               </span>
             </div>
       </div>
@@ -20,6 +20,7 @@
   <script setup>
   import { FeatherIcon } from 'frappe-ui';
   import { defineProps } from 'vue';
+  import { ref, onUnmounted, computed } from 'vue'
 
   const props = defineProps({
     item: {
@@ -27,5 +28,27 @@
       required: true
     }
   });
+
+  const elapsed = ref(0);
+const fromTime = new Date(props.item.from_time).getTime(); 
+let handle;
+
+const update = () => {
+  const now = Date.now();
+  elapsed.value = now - fromTime; 
+  handle = requestAnimationFrame(update);
+}
+
+update(); 
+const progressRate = computed(() => {
+  const seconds = Math.floor(elapsed.value / 1000);
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  return `${hours}h ${minutes % 60}m ${seconds % 60}s`;
+});
+
+onUnmounted(() => {
+  cancelAnimationFrame(handle);
+});
   </script>
   
