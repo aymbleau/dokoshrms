@@ -6,7 +6,9 @@ import { employeeResource } from "@/data/employee";
 import { toast } from "frappe-ui";
 
 /** @type {Array<{ timerId: string }>} */ 
-export const timerStore = reactive([])
+import { useLocalStorage } from "@vueuse/core";
+export const timerStore = useLocalStorage("test:timerStore", [])
+
 
 // @TODO
 const start = new Date();
@@ -32,7 +34,7 @@ export const timeLogsListResource = createResource({
 
 export function getListOfTimers() {
 
-    return timerStore
+    return timerStore.value
 }
 export function getListOfTimeLogs() {
 
@@ -58,7 +60,7 @@ export function ISOLocaleString(d) {
     const pad = n => n < 10 ? '0' + n : n;
     return d.getFullYear() + '-'
         + pad(d.getMonth() + 1) + '-'
-        + pad(d.getDate()) + 'T'
+        + pad(d.getDate()) + ' '
         + pad(d.getHours()) + ':'
         + pad(d.getMinutes()) + ':'
         + pad(d.getSeconds());
@@ -73,19 +75,19 @@ export async function upsertTimeLog(timeLog) {
 
     if (isTimer(timeLog) && timeLog.to_time) {
         await upsertTimeLog({ ...timeLog, timerId: null })
-        const index = timerStore.findIndex(timer => timer.timerId === timeLog.timerId);
-        timerStore.splice(index, 1)
+        const index = timerStore.value.findIndex(timer => timer.timerId === timeLog.timerId);
+        timerStore.value.splice(index, 1)
     } else if (isTimer(timeLog)) {
-        const existingTimer = timerStore.find(timer => timer.timerId === timeLog.timerId);
+        const existingTimer = timerStore.value.find(timer => timer.timerId === timeLog.timerId);
         if (existingTimer) {
             Object.assign(existingTimer, timeLog);
         } else {
-            timerStore.push(timeLog);
+            timerStore.value.push(timeLog);
         }
     } else if (!timeLog.to_time) {
         const timer = makeNewTimer()
         Object.assign(timer, timeLog)
-        timerStore.push(timer);
+        timerStore.value.push(timer);
         toast({
             title: "Success",
             text: 'Timer Started!',
@@ -124,7 +126,7 @@ export async function upsertTimeLog(timeLog) {
  */
 export async function getTimeLog(id) {
     if (isTimerId(id)) {
-        const timer = timerStore.find(timer => timer.timerId === id);
+        const timer = timerStore.value.find(timer => timer.timerId === id);
         if (!timer) {
             throw new Error("no such timer")
         }
