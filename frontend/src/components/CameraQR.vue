@@ -88,7 +88,4 @@ onMounted(() => {
 	opacity: 0.3;
 	filter: blur(4px);
 }
-.QrScanner__buttons {
-	
-}
 </style>

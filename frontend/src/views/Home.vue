@@ -20,12 +20,14 @@ import RequestPanel from "@/components/RequestPanel.vue"
 import LeaveIcon from "@/components/icons/LeaveIcon.vue"
 import ExpenseIcon from "@/components/icons/ExpenseIcon.vue"
 import EmployeeAdvanceIcon from "@/components/icons/EmployeeAdvanceIcon.vue"
+import TimesheetIcon from "../components/icons/TimesheetIcon.vue"
 import SalaryIcon from "@/components/icons/SalaryIcon.vue"
 
 const __ = inject("$translate")
 
 const quickLinks = [
 	{
+		icon: markRaw(TimesheetIcon),
 		title: "Scanner un QR code",
 		route: "ScanDashboard",
 	},

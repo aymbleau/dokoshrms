@@ -1,7 +1,6 @@
 // @ts-check
 
 import { createResource, frappeRequest } from "frappe-ui";
-import { reactive } from "vue";
 import { employeeResource } from "@/data/employee";
 import { toast } from "frappe-ui";
 

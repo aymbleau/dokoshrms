@@ -65,10 +65,18 @@ onMounted(async () => {
       url: 'hrms.api.get_doctype_fields',
       params: { doctype: "Timesheet Detail" }
     });
-    console.log('API Response:', response);
-
-
-    formFields.value = applyFilters(getFilteredFields(response));
+     const tsFields = await frappeRequest({
+      method: 'GET',
+      url: 'hrms.api.get_doctype_fields',
+      params: { doctype: "Timesheet" }
+    })
+    const employeeField = tsFields.find(df => df.fieldname == "employee")
+    const fields = [
+      employeeField,
+      ...response,
+    ]
+    
+    formFields.value = applyFilters(getFilteredFields(fields)) ;
     console.log('Filtered Form Fields:', formFields.value);
   } catch (error) {
     console.error('Error no Timesheets :', error);
@@ -128,8 +136,8 @@ const submitError = ref('');
 const successMessage = ref('');
 
 function getFilteredFields(fields) {
-  const excludeFields = ["naming_series"];
-  const extraFields = [
+  const excludeFields = [
+    "naming_series",
     "task",
     "expected_hours",
     "description",
@@ -147,8 +155,6 @@ function getFilteredFields(fields) {
     "costing_rate",
     "hours"
   ];
-
-  excludeFields.push(...extraFields);
 
   return fields
     .filter((field) => !excludeFields.includes(field.fieldname))
