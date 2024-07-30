@@ -6,7 +6,7 @@ import claimRoutes from "./claims"
 import expenseRoutes from "./expense"
 import employeeAdvanceRoutes from "./advances"
 import salarySlipRoutes from "./salary_slips"
-import QRCodeScannerRoutes from "./qrcodescanner"
+import TimesheetRoutes from "./timesheet"
 
 const routes = [
 	{
@@ -79,7 +79,7 @@ const routes = [
 		component: () => import("@/views/InvalidEmployee.vue"),
 	},
 	...leaveRoutes,
-	...QRCodeScannerRoutes,
+	...TimesheetRoutes,
 	...claimRoutes,
 	...expenseRoutes,
 	...employeeAdvanceRoutes,

@@ -24,7 +24,8 @@
                         <TimeSheetItems 
                         v-for="timesheet in timeLogs.data" 
                         :key="timesheet.name" 
-                        :doc="timesheet" />
+                        :doc="timesheet" 
+                        />
                     </div>
                     <div class="flex flex-col">
                         <Button 

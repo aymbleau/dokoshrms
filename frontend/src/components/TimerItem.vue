@@ -2,15 +2,20 @@
   <router-link :to="{ name: 'TimesheetDetailView', params: { id: item.timerId } }">
     <div class="p-3.5 items-center justify-between cursor-pointer gap-1 bg-green-200 border-solid border-green-600 rounded ">
       <div class="flex justify-between items-center">
-        <div class="font-semibold text-lg text-gray-800">{{ item.activity_type }}</div>
+        <div class="font-semibold text-lg text-gray-800 truncate">{{ item.activity_type }}</div>
         <div class="flex items-center space-x-2">
           <FeatherIcon name="chevron-right" class="h-5 w-5 text-gray-500" />
         </div>
       </div>
-      <div class="flex flex-row gap-5 h-8 justify-between">
-        <div class="text-sm content-end">{{ progressRate }}</div>
+      <div class="flex flex-row gap-5 h-8 justify-between py-px">
+        <div class="flex flex-col">
+          <span class="whitespace-nowrap text-xs font-normal truncate">
+            <EmployeeName :id="item.employee" />
+          </span>
+          <div class="flex flex-col text-sm truncate">{{ item.project }}</div>
+      </div>
         <span class="whitespace-nowrap justify-end text-xs font-normal text-gray-500 content-end">
-          {{ item.from_time }}
+          {{ progressRate }}
         </span>
       </div>
     </div>
@@ -21,6 +26,7 @@
 import { useRafFn } from '@vueuse/core';
 import { FeatherIcon } from 'frappe-ui';
 import { ref, defineProps, onActivated, onDeactivated } from 'vue';
+import EmployeeName from '../components/EmployeeName.vue';
 
 const props = defineProps({
   item: {
@@ -38,9 +44,16 @@ const { pause, resume } = useRafFn(() => {
   const seconds = Math.floor(elapsed / 1000);
   const minutes = Math.floor(seconds / 60);
   const hours = Math.floor(minutes / 60);
-  progressRate.value = `${hours}h ${minutes % 60}m ${seconds % 60}s`;
+
+  const timeString = [ 
+    hours && `${hours}h`,
+    (hours || minutes) && `${minutes % 60}m`,
+    (true) && `${seconds % 60}s`,
+  ].filter(Boolean).join(" ")
+
+  progressRate.value = timeString;
 })
 
 onActivated(() => resume())
 onDeactivated(() => pause())
-</script>
+</script> 
