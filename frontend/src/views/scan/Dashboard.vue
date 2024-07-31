@@ -22,19 +22,20 @@
                     <div class="text-lg text-gray-800 font-bold">Liste des activités</div>
                     <div class="flex flex-col bg-white rounded mt-5 overflow-auto">
                         <TimeSheetItems 
-                        v-for="timesheet in timeLogs.data" 
+                        v-for="timesheet in timeLogsListResource.data" 
                         :key="timesheet.name" 
                         :doc="timesheet" 
                         />
                     </div>
                     <div class="flex flex-col">
-                        <Button 
-                        @clic="timeLogs.next()"
+                        <!-- <Button
+                        v-if="timeLogsListResource.hasNext"
+                        @click="timeLogsListResource.next()"
                         icon-right="chevron-down" 
                         variant="subtle" 
                         size="lg" 
                         label="Voir plus" 
-                        :loading="loading" />
+                        :loading="loading" /> -->
                     </div>
                   </div>
             </div>
@@ -47,7 +48,4 @@ import BaseLayout from '@/components/BaseLayout.vue';
 import Summary from './Summary.vue';
 import TimeSheetItems from '@/components/TimeSheetItems.vue';
 import { timeLogsListResource } from './timerStore'
-
-const timeLogs = timeLogsListResource;
-
 </script>

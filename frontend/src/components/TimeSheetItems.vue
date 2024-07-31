@@ -9,8 +9,13 @@
           </div>
         </div>
         
-        <div class="flex flex-row gap-5 h-8 justify-between">
-          <div class="text-sm content-end">{{ doc.employee }}:</div>
+        <div class="flex flex-row gap-5 h-8 justify-between py-px mt-3">
+          <div class="flex flex-col">
+            <span class="whitespace-nowrap text-xs font-normal truncate">
+            <EmployeeName :id="doc.employee" />
+            </span>
+          <div class="flex flex-col text-sm truncate">{{ doc.project }}</div>
+          </div>
           <span class="whitespace-nowrap justify-end text-xs font-normal text-gray-500 content-end">
             {{ doc.from_time }}
           </span>
@@ -21,6 +26,7 @@
 </template>
 
 <script setup>
+import EmployeeName from '../components/EmployeeName.vue';
 import { defineProps } from 'vue';
 import { FeatherIcon } from 'frappe-ui';
 
