@@ -12,19 +12,19 @@
       <form @submit.prevent="() => { }" class="p-4">
         <div v-for="df in formFields" :key="df.fieldname" class="mb-4">
           <FormField :fieldname="df.fieldname" :fieldtype="df.fieldtype" v-bind="df"
-            v-model="timeLogData[df.fieldname]" />
+            v-model="timeLogData[df.fieldname]" :read-only="isDocReadOnly" />
         </div>
 
         <ErrorMessage :message="submitError" class="my-2" />
     
         <div class="flex flex-row-reverse gap-3">
-          <Button class="w-full rounded py-5" @click="submitForm()" variant="solid" :loading="loading" type="submit" icon-right="check">
+          <Button v-if="!isDocReadOnly" class="w-full rounded py-5" @click="submitForm()" variant="solid" :loading="loading" type="submit" icon-right="check">
             {{ isAPendingTimer ? __("OK") : __("Save") }}
           </Button>
-          <Button v-if="isAPendingTimer" class="w-full rounded py-5" @click="closeTimer()" variant="solid" :loading="loading" icon-left="check-square">
+          <Button v-if="isAPendingTimer && !isDocReadOnly" class="w-full rounded py-5" @click="closeTimer()" variant="solid" :loading="loading" icon-left="check-square">
             {{ __("Close", null, "HRMS Scan") }}
           </Button>
-          <Button v-if="!isAPendingTimer" class="w-full rounded py-5" @click="startAsTimer()" variant="solid" :loading="loading" icon-left="clock">
+          <Button v-if="!isAPendingTimer && !isDocReadOnly" class="w-full rounded py-5 " @click="startAsTimer()" variant="solid" :loading="loading" icon-left="clock">
             {{ __("Start a timer"), null, "HRMS Timer Scan" }}
           </Button>
         </div>
@@ -36,10 +36,10 @@
 <script setup>
 import { ref, watch, onMounted, computed } from 'vue'
 import { IonPage, IonContent } from "@ionic/vue"
-import { ErrorMessage, frappeRequest, FeatherIcon } from "frappe-ui"
+import { ErrorMessage, frappeRequest, FeatherIcon, Button } from "frappe-ui"
 import FormField from '../../components/FormField.vue';
 import { useRouter } from 'vue-router';
-import { ISOLocaleString, upsertTimeLog, getTimeLog, isTimer } from './timerStore';
+import { ISOLocaleString, upsertTimeLog, getTimeLog, isTimer, isReadOnly } from './timerStore';
 const router = useRouter();
 
 const formFields = ref([]);
@@ -191,4 +191,8 @@ function closeTimer() {
   submitForm()
 }
 
+const isDocReadOnly = computed(() => {
+  return isReadOnly(timeLogData.value);
+  
+})
 </script>

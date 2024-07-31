@@ -7,14 +7,14 @@
           <FeatherIcon name="chevron-right" class="h-5 w-5 text-gray-500" />
         </div>
       </div>
-      <div class="flex flex-row gap-5 h-8 justify-between py-px">
+      <div class="flex flex-row gap-5 h-8 justify-between py-px mt-3">
         <div class="flex flex-col">
           <span class="whitespace-nowrap text-xs font-normal truncate">
             <EmployeeName :id="item.employee" />
           </span>
           <div class="flex flex-col text-sm truncate">{{ item.project }}</div>
       </div>
-        <span class="whitespace-nowrap justify-end text-xs font-normal text-gray-500 content-end">
+        <span class=" tabular-nums text-right whitespace-nowrap justify-end text-xs content-end">
           {{ progressRate }}
         </span>
       </div>

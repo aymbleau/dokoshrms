@@ -161,3 +161,11 @@ export function isTimerId(id) {
     }
     return false
 }
+
+
+/**
+ * @param {{ docstatus?: number; }} doc
+ */
+export function isReadOnly(doc) {
+    return (doc.docstatus || 0) !== 0;
+}
