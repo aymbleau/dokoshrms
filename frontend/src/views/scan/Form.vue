@@ -77,7 +77,6 @@ onMounted(async () => {
     ]
     
     formFields.value = applyFilters(getFilteredFields(fields)) ;
-    console.log('Filtered Form Fields:', formFields.value);
   } catch (error) {
     console.error('Error no Timesheets :', error);
   }
@@ -90,7 +89,7 @@ watch(
       return
     }
     const data = await getTimeLog(id)
-    console.log('Loaded from ID', id, data)
+    
     populateFormWithQRData(data);
   },
   { immediate: true },
@@ -182,12 +181,10 @@ const isAPendingTimer = computed(() => {
 
 function startAsTimer() {
   timeLogData.value.to_time = ""
-  console.log(timeLogData.value)
   submitForm()
 }
 function closeTimer() {
   timeLogData.value.to_time = ISOLocaleString(new Date())
-  console.log(timeLogData.value)
   submitForm()
 }
 
