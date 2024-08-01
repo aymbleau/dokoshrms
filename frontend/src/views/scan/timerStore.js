@@ -95,7 +95,6 @@ export async function upsertTimeLog(timeLog) {
             iconClasses: "text-green-500",
         })
     } else {
-        console.log(timeLog);
 
         timeLog.doctype = "Timesheet Detail";
         timeLog.employee ??= employeeResource.data?.name;

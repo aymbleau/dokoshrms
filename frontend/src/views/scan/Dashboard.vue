@@ -1,5 +1,5 @@
 <template>
-    <BaseLayout pageTitle="Scanner un QR code">
+    <BaseLayout :pageTitle="__('Scan a QR code')">
         <template #body>
             <div class="flex flex-col mt-7 mb-7 p-4 gap-7">
                 <Summary />
@@ -13,13 +13,13 @@
 							variant="solid"
 							class="w-full py-5 text-base"
 						>
-							{{ __("Entrée manuelle") }}
+							{{ __("Manual entry") }}
 						</Button>
 					</router-link>
 				</div>
 
                 <div class="flex flex-col gap-4">
-                    <div class="text-lg text-gray-800 font-bold">Liste des activités</div>
+                    <div class="text-lg text-gray-800 font-bold">{{ __("Timesheets list") }} </div>
                     <div class="flex flex-col bg-white rounded mt-5 overflow-auto">
                         <TimeSheetItems 
                         v-for="timesheet in timeLogsListResource.data" 
@@ -47,5 +47,8 @@
 import BaseLayout from '@/components/BaseLayout.vue';
 import Summary from './Summary.vue';
 import TimeSheetItems from '@/components/TimeSheetItems.vue';
-import { timeLogsListResource } from './timerStore'
+import { timeLogsListResource } from './timerStore';
+import { inject } from 'vue';
+
+const __ = inject("$translate")
 </script>

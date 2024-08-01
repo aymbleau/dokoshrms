@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<div class="text-lg text-gray-800 font-bold">Scanner un QR code</div>
+		<div class="text-lg text-gray-800 font-bold">{{ __("Scan a QR code") }} </div>
 		<div class="flex flex-col gap-4 bg-white py-3 px-3.5 rounded-lg border-none">
 			<div class="flex flex-row justify-between">
 				<CameraQR @qr-submit="handleQrScanned" />
