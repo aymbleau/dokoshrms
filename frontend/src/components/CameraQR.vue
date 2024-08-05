@@ -4,10 +4,10 @@
 		
 		<div class="QrScanner__buttons absolute inset-0 flex items-center p-2 gap-2 w-full" v-if="!cameraActive">
 			<Button v-if="lastScannedData" variant="solid" class="w-full py-5 text-base" theme="blue" icon-right="check" @click="resubmitCode()">
-				Dupliquer QR
+				{{ __('Duplicate QR') }}
 			</Button>
 			<Button v-if="lastScannedData" variant="solid" class="w-full py-5 text-base" theme="blue" icon-right="camera" @click="showCamera()">
-				Nouveau QR
+				{{ __('New QR') }}
 			</Button>
 
 			<slot name="buttons" />
