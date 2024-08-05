@@ -1,13 +1,13 @@
 <template>
 	<div class="flex flex-col gap-2 items-center justify-center relative" :class="cameraActive ? 'QrScanner--active' : 'QrScanner--inactive'">
 		<video ref="videoRef"></video>
-		
+
 		<div class="QrScanner__buttons absolute inset-0 flex items-center p-2 gap-2 w-full" v-if="!cameraActive">
 			<Button v-if="lastScannedData" variant="solid" class="w-full py-5 text-base" theme="blue" icon-right="check" @click="resubmitCode()">
-				{{ __('Duplicate QR') }}
+				{{ __("Duplicate QR") }}
 			</Button>
 			<Button v-if="lastScannedData" variant="solid" class="w-full py-5 text-base" theme="blue" icon-right="camera" @click="showCamera()">
-				{{ __('New QR') }}
+				{{ __("New QR") }}
 			</Button>
 
 			<slot name="buttons" />
@@ -42,7 +42,7 @@ function onScan(data) {
 	}
 
 	emits("qr-detected", data);
-	
+
 	if (lastScannedData.value !== data) {
 		lastScannedData.value = data;
 		emits("qr-scanned", data);
@@ -89,6 +89,6 @@ onMounted(() => {
 	filter: blur(4px);
 }
 .QrScanner__buttons {
-	
+
 }
 </style>
