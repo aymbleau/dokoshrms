@@ -12,7 +12,7 @@
 				</div>
 
 				<div class="flex flex-col gap-4">
-					<div class="text-lg text-gray-800 font-bold">{{ __("Timesheets list") }}</div>
+					<div class="text-lg text-gray-800 font-bold">{{ __("Timesheet list") }}</div>
 					<div class="flex flex-col bg-white rounded mt-5 overflow-auto">
 						<TimeSheetItems
 							v-for="timesheet in timeLogsListResource.data"

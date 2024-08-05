@@ -1,10 +1,7 @@
 <template>
 	<div>
-		<div class="text-lg text-gray-800 font-bold">{{ __("Scan a QR code") }}</div>
-		<div class="flex flex-col gap-4 bg-white py-3 px-3.5 rounded-lg border-none">
-			<div class="flex flex-row justify-between">
-				<CameraQR @qr-submit="handleQrScanned" />
-			</div>
+		<div class="bg-white rounded overflow-hidden">
+			<CameraQR @qr-submit="handleQrScanned" />
 		</div>
 		<div v-for="item in getListOfTimers()" class="flex flex-col gap-4 mt-2">
 			<ItemTimerList :item="item" />
@@ -15,8 +12,7 @@
 <script setup>
 import CameraQR from "../../components/CameraQR.vue"
 import ItemTimerList from "../../components/TimerItem.vue"
-import { upsertTimeLog, makeNewTimer, getListOfTimers } from "./timerStore"
-import { toast } from "frappe-ui"
+import { upsertTimeLog, makeNewTimer, getListOfTimers, showTimerStartedToast } from "./timerStore"
 
 function handleQrScanned(result) {
 	try {
@@ -27,12 +23,6 @@ function handleQrScanned(result) {
 
 	const timeLog = makeNewTimer(parsedResult)
 	upsertTimeLog(timeLog)
-	toast({
-		title: "Success",
-		text: __("Timer started"),
-		icon: "check-circle",
-		position: "bottom-center",
-		iconClasses: "text-green-500",
-	})
+	showTimerStartedToast()
 }
 </script>

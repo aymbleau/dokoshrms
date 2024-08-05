@@ -37,6 +37,9 @@ const cameraActive = ref(true)
 const lastScannedData = ref(null)
 
 function onScan(data) {
+	if (!data?.length) {
+		return
+	}
 	if (!cameraActive.value) {
 		return
 	}

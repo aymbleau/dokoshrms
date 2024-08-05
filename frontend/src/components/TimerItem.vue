@@ -2,7 +2,10 @@
   <router-link :to="{ name: 'TimesheetDetailView', params: { id: item.timerId } }">
     <div class="p-3.5 items-center justify-between cursor-pointer gap-1 bg-green-200 border-solid border-green-600 rounded ">
       <div class="flex justify-between items-center">
-        <div class="font-semibold text-lg text-gray-800 truncate">{{ item.activity_type }}</div>
+        <div class="font-semibold text-lg text-gray-800 truncate">
+          <span v-if="item.activity_type">{{ item.activity_type }}</span>
+          <span v-else class="italic">{{ __("Timer") }}</span>
+        </div>
         <div class="flex items-center space-x-2">
           <FeatherIcon name="chevron-right" class="h-5 w-5 text-gray-500" />
         </div>
@@ -45,7 +48,7 @@ const { pause, resume } = useRafFn(() => {
   const minutes = Math.floor(seconds / 60);
   const hours = Math.floor(minutes / 60);
 
-  const timeString = [ 
+  const timeString = [
     hours && `${hours}h`,
     (hours || minutes) && `${minutes % 60}m`,
     (true) && `${seconds % 60}s`,
@@ -56,4 +59,4 @@ const { pause, resume } = useRafFn(() => {
 
 onActivated(() => resume())
 onDeactivated(() => pause())
-</script> 
+</script>

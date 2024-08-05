@@ -7,7 +7,8 @@
 				</Button>
 				<h2 class="text-xl font-semibold text-gray-900 ml-4"></h2>
 			</div>
-			<form @submit.prevent="() => {}" class="p-4">
+
+			<form @submit.prevent="() => {}" class="p-4 flex flex-col min-h-screen">
 				<div v-for="df in formFields" :key="df.fieldname" class="mb-4">
 					<FormField
 						:fieldname="df.fieldname"
@@ -15,16 +16,17 @@
 						v-bind="df"
 						v-model="timeLogData[df.fieldname]"
 						:read-only="isDocReadOnly"
+						v-if="df.fieldtype == 'Datetime' ? !!timeLogData[df.fieldname] : true"
 					/>
 				</div>
 
 				<ErrorMessage :message="submitError" class="my-2" />
 
-				<div class="flex flex-row-reverse gap-3">
+				<div class="flex flex-row-reverse gap-3 sticky mt-auto bottom-4">
 					<Button
 						v-if="!isDocReadOnly"
 						class="w-full rounded py-5"
-						@click="submitForm()"
+						@click="submitForm(timeLogData)"
 						variant="solid"
 						:loading="loading"
 						type="submit"
@@ -50,7 +52,7 @@
 						:loading="loading"
 						icon-left="clock"
 					>
-						{{ (__("Start a timer"), null, "HRMS Timer Scan") }}
+						{{ __("Start a timer", null, "HRMS Scan") }}
 					</Button>
 				</div>
 			</form>
@@ -85,7 +87,7 @@ const timeLogData = ref({
 
 onMounted(async () => {
 	try {
-		const response = await frappeRequest({
+		const timeLogFields = await frappeRequest({
 			method: "GET",
 			url: "hrms.api.get_doctype_fields",
 			params: { doctype: "Timesheet Detail" },
@@ -96,7 +98,7 @@ onMounted(async () => {
 			params: { doctype: "Timesheet" },
 		})
 		const employeeField = tsFields.find((df) => df.fieldname == "employee")
-		const fields = [employeeField, ...response]
+		const fields = [...timeLogFields, employeeField]
 
 		formFields.value = applyFilters(getFilteredFields(fields))
 	} catch (error) {
@@ -110,17 +112,18 @@ watch(
 		if (!id) {
 			return
 		}
-		const data = await getTimeLog(id)
-
+		try {
+			var data = await getTimeLog(id)
+		} catch (error) {
+			console.warn(error)
+			data = {}
+		}
 		populateFormWithQRData(data)
 	},
 	{ immediate: true }
 )
 
 function populateFormWithQRData(data) {
-	if (!data) {
-		throw new Error("expected data")
-	}
 	timeLogData.value = {
 		...data,
 		activity_type: data.activity_type || "",
@@ -153,7 +156,6 @@ watch(
 
 const loading = ref(false)
 const submitError = ref("")
-const successMessage = ref("")
 
 function getFilteredFields(fields) {
 	const excludeFields = [
@@ -178,19 +180,22 @@ function getFilteredFields(fields) {
 
 	return fields
 		.filter((field) => !excludeFields.includes(field.fieldname))
-		.filter((field) => !field.fieldtype.match(/Break/))
+		.filter((field) => !field.fieldtype.match(/Break/));
 }
 
 function applyFilters(fields) {
 	return fields
 }
 
-async function submitForm() {
+async function submitForm(data) {
 	try {
-		upsertTimeLog(timeLogData.value)
+		submitError.value = ""
+		loading.value = true
+		await upsertTimeLog(data)
 		router.back()
 	} catch (error) {
 		submitError.value = error.message || "An error occurred during form submission."
+		console.error(error)
 	} finally {
 		loading.value = false
 	}
@@ -201,12 +206,16 @@ const isAPendingTimer = computed(() => {
 })
 
 function startAsTimer() {
-	timeLogData.value.to_time = ""
-	submitForm()
+	submitForm({
+		...timeLogData.value,
+		to_time: "",
+	})
 }
 function closeTimer() {
-	timeLogData.value.to_time = ISOLocaleString(new Date())
-	submitForm()
+	submitForm({
+		...timeLogData.value,
+		to_time: ISOLocaleString(new Date()),
+	})
 }
 
 const isDocReadOnly = computed(() => {

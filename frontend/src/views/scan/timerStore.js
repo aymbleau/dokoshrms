@@ -2,10 +2,11 @@
 import { createResource, frappeRequest } from "frappe-ui";
 import { employeeResource } from "@/data/employee";
 import { toast } from "frappe-ui";
-
-/** @type {Array<{ timerId: string }>} */
 import { useLocalStorage } from "@vueuse/core";
-export const timerStore = useLocalStorage("test:timerStore", [])
+import { inject } from "vue";
+import { __ } from "../../plugins/translationsPlugin";
+
+export const timerStore = useLocalStorage("timerStore", [])
 
 
 // @TODO
@@ -69,7 +70,7 @@ export function ISOLocaleString(d) {
  * @returns {Promise<undefined>}
  */
 export async function upsertTimeLog(timeLog) {
-	// await employeeResource.promise
+	await employeeResource.promise
 
 	if (isTimer(timeLog) && timeLog.to_time) {
 		await upsertTimeLog({ ...timeLog, timerId: null })
@@ -86,30 +87,26 @@ export async function upsertTimeLog(timeLog) {
 		const timer = makeNewTimer()
 		Object.assign(timer, timeLog)
 		timerStore.value.push(timer);
-		toast({
-			title: "Success",
-			text: 'Timer Started!',
-			icon: "check-circle",
-			position: "bottom-center",
-			iconClasses: "text-green-500",
-		})
+		showTimerStartedToast()
 	} else {
+		const data = {
+			...timeLog,
+			doctype: "Timesheet Detail",
+		};
+		data.employee ??= employeeResource.data?.name;
 
-		timeLog.doctype = "Timesheet Detail";
-		timeLog.employee ??= employeeResource.data?.name;
-
-		if (!timeLog.to_time || !timeLog.activity_type) {
-			throw new Error("To Time and Activity Type are required.");
+		if (!timeLog.activity_type) {
+			throw new Error("Please select an activity type.");
+		}
+		if (!timeLog.to_time) {
+			throw new Error("Please set an end time or start the timer.");
 		}
 
-		const method = 'erpnext.projects.doctype.timesheet.timesheet.add_time_log';
-
-		const requestData = JSON.stringify(timeLog);
-
+		const method = "erpnext.projects.doctype.timesheet.timesheet.add_time_log";
 		await frappeRequest({
-			method: 'POST',
-			url: '/api/method/' + method,
-			params: { values: requestData },
+			method: "POST",
+			url: "/api/method/" + method,
+			params: { values: JSON.stringify(data) },
 		});
 		timeLogsListResource.reload();
 	}
@@ -130,8 +127,8 @@ export async function getTimeLog(id) {
 		return timer
 	} else {
 		const list = await frappeRequest({
-			method: 'POST',
-			url: '/api/method/' + 'erpnext.projects.doctype.timesheet.timesheet.get_time_logs',
+			method: "POST",
+			url: "/api/method/" + "erpnext.projects.doctype.timesheet.timesheet.get_time_logs",
 			params: {
 				start: "0000-01-01 00:00:00Z",
 				end: "9999-01-01 00:00:00Z",
@@ -147,9 +144,6 @@ export function isTimer(timeLog) {
 	if (timeLog.timerId) {
 		return true
 	}
-	// if (!timeLog.to_time) {
-	//     return true
-	// }
 	return false
 }
 
@@ -166,4 +160,14 @@ export function isTimerId(id) {
  */
 export function isReadOnly(doc) {
 	return (doc.docstatus || 0) !== 0;
+}
+
+export function showTimerStartedToast() {
+	toast({
+		title: "Success",
+		text: __("Timer started"),
+		icon: "check-circle",
+		position: "bottom-center",
+		iconClasses: "text-green-500",
+	})
 }
