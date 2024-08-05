@@ -89,8 +89,8 @@
 <script setup>
 import { IonPage, IonContent } from "@ionic/vue"
 import { inject, reactive, ref } from "vue"
-import { Input, Button, ErrorMessage, Dialog } from "frappe-ui"
-
+import { onMounted, Input, Button, ErrorMessage, Dialog } from "frappe-ui"
+import { websiteSettings } from "../data/session"
 import FrappeHRLogo from "@/components/icons/FrappeHRLogo.vue"
 
 const email = ref(null)
@@ -142,4 +142,8 @@ async function submit(e) {
 		errorMessage.value = error.messages.join("\n")
 	}
 }
+
+onMounted(async () => {
+	await websiteSettings.fetch()
+})
 </script>
