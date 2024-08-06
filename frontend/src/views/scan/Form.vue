@@ -15,14 +15,18 @@
 						:fieldtype="df.fieldtype"
 						v-bind="df"
 						v-model="timeLogData[df.fieldname]"
+						:label="__(df.label, null, 'Timesheet Detail')"
+						:description="__(df.description, null, 'Timesheet Detail')"
 						:read-only="isDocReadOnly"
 						v-if="df.fieldtype == 'Datetime' ? !!timeLogData[df.fieldname] : true"
 					/>
 				</div>
 
-				<ErrorMessage :message="submitError" class="my-2" />
+				<div class="my-2 border bg-red-50 border-red-700 text-red-700 text-sm rounded p-4" v-if="submitError">
+					{{ submitError }}
+				</div>
 
-				<div class="flex flex-row-reverse gap-3 sticky mt-auto bottom-4">
+				<div class="flex flex-col-reverse gap-3 sticky mt-auto bottom-4">
 					<Button
 						v-if="!isDocReadOnly"
 						class="w-full rounded py-5"
@@ -40,9 +44,9 @@
 						@click="closeTimer()"
 						variant="solid"
 						:loading="loading"
-						icon-left="check-square"
+						icon-right="check-circle"
 					>
-						{{ __("Close", null, "HRMS Scan") }}
+						{{ __("Stop timer", null, "HRMS Scan") }}
 					</Button>
 					<Button
 						v-if="!isAPendingTimer && !isDocReadOnly"
@@ -50,7 +54,7 @@
 						@click="startAsTimer()"
 						variant="solid"
 						:loading="loading"
-						icon-left="clock"
+						icon-right="clock"
 					>
 						{{ __("Start a timer", null, "HRMS Scan") }}
 					</Button>
@@ -63,7 +67,7 @@
 <script setup>
 import { ref, watch, onMounted, computed } from "vue"
 import { IonPage, IonContent } from "@ionic/vue"
-import { ErrorMessage, frappeRequest, FeatherIcon, Button } from "frappe-ui"
+import { frappeRequest, FeatherIcon, Button } from "frappe-ui"
 import FormField from "../../components/FormField.vue"
 import { useRouter } from "vue-router"
 import { ISOLocaleString, upsertTimeLog, getTimeLog, isTimer, isReadOnly } from "./timerStore"

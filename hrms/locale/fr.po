@@ -15409,3 +15409,22 @@ msgstr "{} est un statut de présence invalide"
 #: hr/doctype/job_requisition/job_requisition.js:22
 msgid "{} {} open for this position."
 msgstr "{} {}  ouverts pour ce poste."
+
+msgctxt "HRMS Scan"
+msgid "Start a timer"
+msgstr "Démarrer minuteur"
+
+msgctxt "HRMS Scan"
+msgid "Manual entry"
+msgstr "Saisie manuelle"
+
+msgctxt "HRMS Scan"
+msgid "Timesheets"
+msgstr "Feuilles de temps"
+
+msgctxt "HRMS Scan"
+msgid "Stop timer"
+msgstr "Clôturer minuteur"
+
+msgid "Scan a QR Code"
+msgstr "Scanner un code QR"
