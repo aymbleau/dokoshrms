@@ -103,15 +103,26 @@ export async function upsertTimeLog(timeLog) {
 		}
 
 		const method = "erpnext.projects.doctype.timesheet.timesheet.add_time_log";
-		await frappeRequest({
-			method: "POST",
-			url: "/api/method/" + method,
-			params: { values: JSON.stringify(data) },
-		});
+
+		let employees = new Set();
+		employees.add(data.employee);
+		for (const employee of (data.employees ?? []).filter(Boolean)) {
+			employees.add(employee);
+		}
+		delete data.employee;
+		delete data.employees;
+
+		for (const employee of Array.from(employees)) {
+			data.employee = employee
+			await frappeRequest({
+				method: "POST",
+				url: "/api/method/" + method,
+				params: { values: JSON.stringify(data) },
+			});
+		}
+
 		timeLogsListResource.reload();
 	}
-
-
 }
 
 /**

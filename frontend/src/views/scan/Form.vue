@@ -21,6 +21,32 @@
 						v-if="df.fieldtype == 'Datetime' ? !!timeLogData[df.fieldname] : true"
 					/>
 				</template>
+
+				<div v-if="employeeDf" class="flex flex-col gap-1">
+					<FormField
+						v-bind="employeeDf"
+						v-model="timeLogData.employee"
+						:label="__(employeeDf.label, null, 'Timesheet Detail')"
+						:description="__(employeeDf.description, null, 'Timesheet Detail')"
+						:read-only="isDocReadOnly"
+						reqd
+					/>
+					<template v-if="Array.isArray(timeLogData.employees)">
+						<div class="flex items-center w-full gap-1" v-for="_val, idx in timeLogData.employees">
+							<FormField
+								fieldtype="Link"
+								options="Employee"
+								v-model="timeLogData.employees[idx]"
+								:read-only="isDocReadOnly"
+								class="flex-1 -mt-1.5"
+							/>
+							<Button icon="x" @click="timeLogData.employees.splice(idx, 1)" :aria-label="__('Remove')" />
+						</div>
+						<div class="flex flex-row py-1 gap-1" v-if="!timeLogData.employees.length || timeLogData.employees[timeLogData.employees.length - 1]">
+							<Button v-if="!timeLogData.employees.length" class="flex-1" size="sm" variant="outline" @click="addTeam()" icon-left="users" :label="__('Add team', null, 'HRMS Scan')" />
+							<Button class="flex-1" size="sm" variant="outline" @click="addEmployee()" icon-left="user-plus" :label="__('Add employee', null, 'HRMS Scan')" />
+						</div>
+					</template>
 				</div>
 
 				<div class="border bg-red-50 border-red-700 text-red-700 text-sm rounded p-4" v-if="submitError">
@@ -31,7 +57,7 @@
 					<Button
 						v-if="!isDocReadOnly"
 						class="w-full rounded py-5"
-						@click="submitForm(timeLogData)"
+						@click="saveForm()"
 						variant="solid"
 						:loading="loading"
 						type="submit"
@@ -52,12 +78,12 @@
 					<Button
 						v-if="!isAPendingTimer && !isDocReadOnly"
 						class="w-full rounded py-5"
-						@click="startAsTimer()"
+						@click="duplicateAsTimer()"
 						variant="solid"
 						:loading="loading"
 						icon-right="clock"
 					>
-						{{ __("Start a timer", null, "HRMS Scan") }}
+						{{ __("Duplicate as timer", null, "HRMS Scan") }}
 					</Button>
 				</div>
 			</form>
@@ -68,14 +94,15 @@
 <script setup>
 import { ref, watch, onMounted, computed } from "vue"
 import { IonPage, IonContent } from "@ionic/vue"
-import { frappeRequest, FeatherIcon, Button } from "frappe-ui"
+import { frappeRequest, FeatherIcon, Button, createListResource } from "frappe-ui"
 import FormField from "../../components/FormField.vue"
-import { useRouter } from "vue-router"
+import { onBeforeRouteUpdate, useRouter } from "vue-router"
 import { ISOLocaleString, upsertTimeLog, getTimeLog, isTimer, isReadOnly } from "./timerStore"
 import { employeeResource } from "../../data/employee"
 const router = useRouter()
 
 const formFields = ref([])
+const employeeDf = ref(null)
 
 const props = defineProps({
 	id: {
@@ -107,8 +134,9 @@ onMounted(async () => {
 			employeeResource.promise,
 		])
 		const employeeField = tsFields.find((df) => df.fieldname == "employee")
-		const fields = [...timeLogFields, employeeField]
+		const fields = [...timeLogFields]
 
+		employeeDf.value = employeeField
 		formFields.value = getFilteredFields(fields)
 	} catch (error) {
 		console.error("Error:", error)
@@ -132,15 +160,20 @@ watch(
 	{ immediate: true }
 )
 
+onBeforeRouteUpdate((to, _from) => {
+	if (!to.params.id) {
+		// Reset form when navigating to it without an ID
+		populateFormWithQRData({})
+	}
+})
+
 function populateFormWithQRData(data) {
 	timeLogData.value = {
-		...data,
 		employee: employeeResource?.data?.name,
-		activity_type: data.activity_type || "",
+		...data,
+		employees: Array.isArray(data.employees) ? data.employees.filter(Boolean) : [],
 		from_time: data.from_time ?? ISOLocaleString(new Date()),
 		to_time: data.to_time ?? ISOLocaleString(new Date()),
-		hours: data.hours || 0,
-		project: data.project || "",
 	}
 }
 
@@ -168,7 +201,8 @@ const loading = ref(false)
 const submitError = ref("")
 
 function getFilteredFields(fields) {
-	const excludeFields = [
+	const prioritizedFields = ["from_time", "to_time", "activity_type", "project"]
+	const excludedFields = [
 		"naming_series",
 		"task",
 		"expected_hours",
@@ -188,9 +222,27 @@ function getFilteredFields(fields) {
 		"hours",
 	]
 
-	return fields
-		.filter((field) => !excludeFields.includes(field.fieldname))
-		.filter((field) => !field.fieldtype.match(/Break/));
+	const filteredFields = fields.filter((field) => {
+		if (excludedFields.includes(field.fieldname)) {
+			return false
+		}
+		if (field.fieldtype.match(/Break/)) {
+			return false
+		}
+		return true
+	})
+
+	filteredFields.sort((a, b) => {
+		const i = prioritizedFields.indexOf(a.fieldname)
+		const j = prioritizedFields.indexOf(b.fieldname)
+
+		if (i == -1 || j == -1) {
+			return i <= j ? 1 : -1
+		}
+		return i - j
+	})
+
+	return filteredFields
 }
 
 async function submitForm(data) {
@@ -211,12 +263,22 @@ const isAPendingTimer = computed(() => {
 	return isTimer(timeLogData.value)
 })
 
-function startAsTimer() {
+function restartAsTimer() {
 	submitForm({
 		...timeLogData.value,
 		to_time: "",
 	})
 }
+
+function duplicateAsTimer() {
+	submitForm({
+		...timeLogData.value,
+		from_time: ISOLocaleString(new Date()),
+		name: "",
+		to_time: "",
+	})
+}
+
 function closeTimer() {
 	submitForm({
 		...timeLogData.value,
@@ -224,7 +286,50 @@ function closeTimer() {
 	})
 }
 
+function saveForm() {
+	const allEmployees = [timeLogData.value.employee, ...(timeLogData.value.employees ?? [])].filter(Boolean)
+	const employees = []
+	const seen = new Set()
+
+	for (const name of allEmployees) {
+		if (!seen.has(name)) {
+			seen.add(name)
+			employees.push(name)
+		}
+	}
+
+	submitForm({
+		...timeLogData.value,
+		employee: employees[0],
+		employees: employees.slice(1),
+	})
+}
+
 const isDocReadOnly = computed(() => {
 	return isReadOnly(timeLogData.value)
 })
+
+async function addTeam() {
+	// Get all Employees
+	const res = createListResource({
+		doctype: "Employee",
+		auto: true,
+		transform: (data) => data.map((doc) => doc.name),
+	})
+	await res.list.promise
+
+	const seen = new Set(timeLogData.value.employees)
+	seen.add(timeLogData.value.employee)
+
+	for (const name of res.data) {
+		if (!seen.has(name)) {
+			seen.add(name)
+			addEmployee(name)
+		}
+	}
+}
+
+function addEmployee(name = "") {
+	timeLogData.value.employees.push(name)
+}
 </script>

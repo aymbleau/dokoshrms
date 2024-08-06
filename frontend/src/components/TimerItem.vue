@@ -14,6 +14,9 @@
         <div class="flex flex-col justify-end">
           <span class="whitespace-nowrap font-normal truncate">
             <EmployeeName :id="item.employee" />
+            <b v-if="item.employees?.length">
+              + {{ item.employees?.length }}
+            </b>
           </span>
           <div class="flex flex-col text-sm truncate">{{ item.project }}</div>
         </div>
