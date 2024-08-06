@@ -12,14 +12,18 @@
 <script setup>
 import CameraQR from "../../components/CameraQR.vue"
 import ItemTimerList from "../../components/TimerItem.vue"
+import { employeeResource } from "../../data/employee";
 import { upsertTimeLog, makeNewTimer, getListOfTimers, showTimerStartedToast } from "./timerStore"
 
-function handleQrScanned(result) {
+async function handleQrScanned(result) {
 	try {
 		var parsedResult = JSON.parse(result)
 	} catch (error) {
 		debugger
 	}
+
+	await employeeResource.promise
+	parsedResult.employee ??= employeeResource.data?.name
 
 	const timeLog = makeNewTimer(parsedResult)
 	upsertTimeLog(timeLog)
