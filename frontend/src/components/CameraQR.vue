@@ -1,6 +1,6 @@
 <template>
 	<div class="flex flex-col gap-2 items-center justify-center relative" :class="cameraActive ? 'QrScanner--active' : 'QrScanner--inactive'">
-		<video ref="videoRef"></video>
+		<video style="aspect-ratio: 16 / 9; width: 100%;" ref="videoRef"></video>
 
 		<div class="QrScanner__buttons absolute inset-0 flex items-center p-2 gap-2 w-full" v-if="!cameraActive">
 			<Button v-if="lastScannedData" variant="solid" class="w-full py-5 text-base" theme="blue" icon-right="check" @click="resubmitCode()">
@@ -18,9 +18,10 @@
 </template>
 
 <script setup>
-import { ref, onMounted, defineEmits } from "vue"
+import { ref, onMounted, defineEmits, watch } from "vue"
 import QrScanner from "qr-scanner"
 import { Button } from "frappe-ui";
+import { useElementVisibility } from "@vueuse/core";
 
 const props = defineProps({
 	askToSubmit: {
@@ -82,6 +83,15 @@ onMounted(() => {
 			},
 		);
 		qrScanner.value.start();
+	}
+})
+
+const videoVisible = useElementVisibility(videoRef)
+watch(videoVisible, (visible) => {
+	if (visible) {
+		qrScanner.value?.start();
+	} else {
+		qrScanner.value?.pause();
 	}
 })
 </script>
