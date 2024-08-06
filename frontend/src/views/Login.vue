@@ -88,7 +88,7 @@
 <script setup>
 import { IonPage, IonContent } from "@ionic/vue"
 import { inject, reactive, ref } from "vue"
-import { Input, Button, ErrorMessage, Dialog } from "frappe-ui"
+import { onMounted, Input, Button, ErrorMessage, Dialog } from "frappe-ui"
 import { websiteSettings } from "../data/session"
 import FrappeHRLogo from "@/components/icons/FrappeHRLogo.vue"
 
@@ -143,8 +143,6 @@ async function submit(e) {
 }
 
 onMounted(async () => {
-    await websiteSettings.fetch()
+	await websiteSettings.fetch()
 })
-
-const webSiteSettings = websiteSettings
 </script>
