@@ -71,6 +71,7 @@ import { frappeRequest, FeatherIcon, Button } from "frappe-ui"
 import FormField from "../../components/FormField.vue"
 import { useRouter } from "vue-router"
 import { ISOLocaleString, upsertTimeLog, getTimeLog, isTimer, isReadOnly } from "./timerStore"
+import { employeeResource } from "../../data/employee"
 const router = useRouter()
 
 const formFields = ref([])
@@ -91,22 +92,25 @@ const timeLogData = ref({
 
 onMounted(async () => {
 	try {
-		const timeLogFields = await frappeRequest({
-			method: "GET",
-			url: "hrms.api.get_doctype_fields",
-			params: { doctype: "Timesheet Detail" },
-		})
-		const tsFields = await frappeRequest({
-			method: "GET",
-			url: "hrms.api.get_doctype_fields",
-			params: { doctype: "Timesheet" },
-		})
+		const [tsFields, timeLogFields, ] = await Promise.all([
+			frappeRequest({
+				method: "GET",
+				url: "hrms.api.get_doctype_fields",
+				params: { doctype: "Timesheet" },
+			}),
+			frappeRequest({
+				method: "GET",
+				url: "hrms.api.get_doctype_fields",
+				params: { doctype: "Timesheet Detail" },
+			}),
+			employeeResource.promise,
+		])
 		const employeeField = tsFields.find((df) => df.fieldname == "employee")
 		const fields = [...timeLogFields, employeeField]
 
-		formFields.value = applyFilters(getFilteredFields(fields))
+		formFields.value = getFilteredFields(fields)
 	} catch (error) {
-		console.error("Error no Timesheets :", error)
+		console.error("Error:", error)
 	}
 })
 
@@ -114,7 +118,7 @@ watch(
 	() => props.id,
 	async (id) => {
 		if (!id) {
-			return
+			return populateFormWithQRData({})
 		}
 		try {
 			var data = await getTimeLog(id)
@@ -130,6 +134,7 @@ watch(
 function populateFormWithQRData(data) {
 	timeLogData.value = {
 		...data,
+		employee: employeeResource?.data?.name,
 		activity_type: data.activity_type || "",
 		from_time: data.from_time ?? ISOLocaleString(new Date()),
 		to_time: data.to_time ?? ISOLocaleString(new Date()),
@@ -185,10 +190,6 @@ function getFilteredFields(fields) {
 	return fields
 		.filter((field) => !excludeFields.includes(field.fieldname))
 		.filter((field) => !field.fieldtype.match(/Break/));
-}
-
-function applyFilters(fields) {
-	return fields
 }
 
 async function submitForm(data) {
