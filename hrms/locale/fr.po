@@ -9350,7 +9350,7 @@ msgstr "Non"
 #: hr/doctype/employee_attendance_tool/employee_attendance_tool.js:123
 #: public/js/utils/index.js:80
 msgid "No Data"
-msgstr "Aucune données"
+msgstr "Aucune donnée"
 
 #: payroll/doctype/salary_structure/salary_structure.py:237
 msgid "No Employee Found"
