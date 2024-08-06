@@ -132,7 +132,7 @@
 
 		<!-- Time -->
 		<!-- Datetime -->
-		<div v-else-if="props.fieldtype === 'Datetime'">
+		<div class="flex" v-else-if="props.fieldtype === 'Datetime'">
 			<ion-datetime-button :datetime="datetimeId"></ion-datetime-button>
 			<ion-modal :keep-contents-mounted="true">
 			  <ion-datetime
