@@ -15411,8 +15411,12 @@ msgid "{} {} open for this position."
 msgstr "{} {}  ouverts pour ce poste."
 
 msgctxt "HRMS Scan"
-msgid "Start a timer"
-msgstr "Démarrer minuteur"
+msgid "Start as timer"
+msgstr "Créer un minuteur"
+
+msgctxt "HRMS Scan"
+msgid "Duplicate as timer"
+msgstr "Dupliquer en minuteur"
 
 msgctxt "HRMS Scan"
 msgid "Manual entry"
@@ -15426,5 +15430,14 @@ msgctxt "HRMS Scan"
 msgid "Stop timer"
 msgstr "Clôturer minuteur"
 
+msgctxt "HRMS Scan"
 msgid "Scan a QR Code"
 msgstr "Scanner un code QR"
+
+msgctxt "HRMS Scan"
+msgid "Duplicate"
+msgstr "Dupliquer"
+
+msgctxt "HRMS Scan"
+msgid "New scan"
+msgstr "Nouveau scan"

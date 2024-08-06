@@ -2,13 +2,15 @@
 	<div class="flex flex-col gap-2 items-center justify-center relative" :class="cameraActive ? 'QrScanner--active' : 'QrScanner--inactive'">
 		<video style="aspect-ratio: 16 / 9; width: 100%;" ref="videoRef"></video>
 
-		<div class="QrScanner__buttons absolute inset-0 flex items-center p-2 gap-2 w-full" v-if="!cameraActive">
-			<Button v-if="lastScannedData" variant="solid" class="w-full py-5 text-base" theme="blue" icon-right="check" @click="resubmitCode()">
-				{{ __("Duplicate QR") }}
-			</Button>
-			<Button v-if="lastScannedData" variant="solid" class="w-full py-5 text-base" theme="blue" icon-right="camera" @click="showCamera()">
-				{{ __("New QR") }}
-			</Button>
+		<div class="QrScanner__buttons absolute inset-0 flex items-center p-2 gap-2 w-full">
+			<template v-if="!cameraActive && lastScannedData">
+				<Button variant="solid" class="w-full py-5 text-base" theme="blue" icon-right="check" @click="resubmitCode()">
+					{{ __("Duplicate", null, "HRMS Scan") }}
+				</Button>
+				<Button variant="solid" class="w-full py-5 text-base" theme="blue" icon-right="camera" @click="showCamera()">
+					{{ __("New scan", null, "HRMS Scan") }}
+				</Button>
+			</template>
 
 			<slot name="buttons" />
 		</div>
