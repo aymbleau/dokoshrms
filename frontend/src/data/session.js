@@ -48,3 +48,9 @@ export const session = reactive({
 	user: sessionUser(),
 	isLoggedIn: computed(() => !!session.user),
 })
+
+export const websiteSettings = createResource({
+	url: "hrms.api.get_website_settings",
+	auto: true,
+	cache: "hrms:website_settings",
+});
