@@ -8,8 +8,8 @@
 				<h2 class="text-xl font-semibold text-gray-900 ml-4"></h2>
 			</div>
 
-			<form @submit.prevent="() => {}" class="p-4 flex flex-col min-h-screen">
-				<div v-for="df in formFields" :key="df.fieldname" class="mb-4">
+			<form @submit.prevent="() => {}" class="p-4 flex flex-col min-h-screen bg-white gap-4">
+				<template v-for="df in formFields" :key="df.fieldname">
 					<FormField
 						:fieldname="df.fieldname"
 						:fieldtype="df.fieldtype"
@@ -20,9 +20,10 @@
 						:read-only="isDocReadOnly"
 						v-if="df.fieldtype == 'Datetime' ? !!timeLogData[df.fieldname] : true"
 					/>
+				</template>
 				</div>
 
-				<div class="my-2 border bg-red-50 border-red-700 text-red-700 text-sm rounded p-4" v-if="submitError">
+				<div class="border bg-red-50 border-red-700 text-red-700 text-sm rounded p-4" v-if="submitError">
 					{{ submitError }}
 				</div>
 
