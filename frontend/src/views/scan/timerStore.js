@@ -151,6 +151,17 @@ export async function getTimeLog(id) {
 	}
 }
 
+/**
+ * @param {string} id
+ */
+export function deleteTimer(id) {
+	const index = timerStore.value.findIndex(timer => timer.timerId === id);
+	if (index === -1) {
+		throw new Error("no such timer")
+	}
+	timerStore.value.splice(index, 1);
+}
+
 export function isTimer(timeLog) {
 	if (timeLog.timerId) {
 		return true

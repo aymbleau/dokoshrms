@@ -56,34 +56,51 @@
 				<div class="flex flex-col-reverse gap-3 sticky mt-auto bottom-4">
 					<Button
 						v-if="!isDocReadOnly"
-						class="w-full rounded py-5"
-						@click="saveForm()"
+						class="py-5"
 						variant="solid"
 						:loading="loading"
-						type="submit"
 						icon-right="check"
+						type="submit"
+						@click="saveForm()"
 					>
 						{{ isAPendingTimer ? __("OK") : __("Save") }}
 					</Button>
 					<Button
 						v-if="isAPendingTimer && !isDocReadOnly"
-						class="w-full rounded py-5"
-						@click="closeTimer()"
-						variant="solid"
+						class="py-5"
 						:loading="loading"
 						icon-right="check-circle"
+						@click="closeTimer()"
 					>
 						{{ __("Stop timer", null, "HRMS Scan") }}
 					</Button>
 					<Button
-						v-if="!isAPendingTimer && !isDocReadOnly"
-						class="w-full rounded py-5"
-						@click="duplicateAsTimer()"
-						variant="solid"
+						v-if="!isAPendingTimer && timeLogData.name"
+						class="py-5"
 						:loading="loading"
 						icon-right="clock"
+						@click="duplicateAsTimer()"
 					>
 						{{ __("Duplicate as timer", null, "HRMS Scan") }}
+					</Button>
+					<Button
+						v-if="!isAPendingTimer && !timeLogData.name"
+						class="py-5"
+						:loading="loading"
+						icon-right="clock"
+						@click="startAsTimer()"
+					>
+						{{ __("Start as timer", null, "HRMS Scan") }}
+					</Button>
+					<Button
+						v-if="isAPendingTimer && !isDocReadOnly"
+						class="py-5"
+						:loading="loading"
+						theme="red"
+						icon-right="x"
+						@click="deleteTimer(timeLogData.timerId); router.back()"
+					>
+						{{ __("Delete") }}
 					</Button>
 				</div>
 			</form>
@@ -97,7 +114,7 @@ import { IonPage, IonContent } from "@ionic/vue"
 import { frappeRequest, FeatherIcon, Button, createListResource } from "frappe-ui"
 import FormField from "../../components/FormField.vue"
 import { onBeforeRouteUpdate, useRouter } from "vue-router"
-import { ISOLocaleString, upsertTimeLog, getTimeLog, isTimer, isReadOnly } from "./timerStore"
+import { ISOLocaleString, upsertTimeLog, getTimeLog, isTimer, isReadOnly, deleteTimer } from "./timerStore"
 import { employeeResource } from "../../data/employee"
 const router = useRouter()
 
@@ -263,7 +280,7 @@ const isAPendingTimer = computed(() => {
 	return isTimer(timeLogData.value)
 })
 
-function restartAsTimer() {
+function startAsTimer() {
 	submitForm({
 		...timeLogData.value,
 		to_time: "",
