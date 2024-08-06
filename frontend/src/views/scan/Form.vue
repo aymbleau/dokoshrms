@@ -1,59 +1,59 @@
 <template>
 	<ion-page>
 		<ion-content :fullscreen="true">
-			<div class="header-container bg-white shadow-sm py-4 px-3 sticky top-0 z-[1000]">
+			<div class="header-container flex items-center bg-white shadow-sm py-4 px-3 sticky top-0 z-[1000]">
 				<Button variant="ghost" class="!pl-0 hover:bg-white" @click="router.back()">
 					<FeatherIcon name="chevron-left" class="h-5 w-5" />
 				</Button>
-				<h2 class="text-xl font-semibold text-gray-900 ml-4"></h2>
+				<h2 class="text-xl font-semibold text-gray-900">
+					{{ __("Timesheet Detail") }}
+				</h2>
 			</div>
 
-			<form @submit.prevent="() => {}" class="p-4 flex flex-col min-h-screen bg-white gap-4">
-				<template v-for="df in formFields" :key="df.fieldname">
-					<FormField
-						:fieldname="df.fieldname"
-						:fieldtype="df.fieldtype"
-						v-bind="df"
-						v-model="timeLogData[df.fieldname]"
-						:label="__(df.label, null, 'Timesheet Detail')"
-						:description="__(df.description, null, 'Timesheet Detail')"
-						:read-only="isDocReadOnly"
-						v-if="df.fieldtype == 'Datetime' ? !!timeLogData[df.fieldname] : true"
-					/>
-				</template>
-
-				<div v-if="employeeDf" class="flex flex-col gap-1">
-					<FormField
-						v-bind="employeeDf"
-						v-model="timeLogData.employee"
-						:label="__(employeeDf.label, null, 'Timesheet Detail')"
-						:description="__(employeeDf.description, null, 'Timesheet Detail')"
-						:read-only="isDocReadOnly"
-						reqd
-					/>
-					<template v-if="Array.isArray(timeLogData.employees)">
-						<div class="flex items-center w-full gap-1" v-for="_val, idx in timeLogData.employees">
-							<FormField
-								fieldtype="Link"
-								options="Employee"
-								v-model="timeLogData.employees[idx]"
-								:read-only="isDocReadOnly"
-								class="flex-1 -mt-1.5"
-							/>
-							<Button icon="x" @click="timeLogData.employees.splice(idx, 1)" :aria-label="__('Remove')" />
-						</div>
-						<div class="flex flex-row py-1 gap-1" v-if="!timeLogData.employees.length || timeLogData.employees[timeLogData.employees.length - 1]">
-							<Button v-if="!timeLogData.employees.length" class="flex-1" size="sm" variant="outline" @click="addTeam()" icon-left="users" :label="__('Add team', null, 'HRMS Scan')" />
-							<Button class="flex-1" size="sm" variant="outline" @click="addEmployee()" icon-left="user-plus" :label="__('Add employee', null, 'HRMS Scan')" />
-						</div>
+			<form @submit.prevent="() => {}" class="bg-white min-h-full flex flex-col">
+				<div class="flex flex-col gap-4 p-4 mb-4">
+					<template v-for="df in formFields" :key="df.fieldname">
+						<FormField
+							:fieldname="df.fieldname"
+							:fieldtype="df.fieldtype"
+							v-bind="df"
+							v-model="timeLogData[df.fieldname]"
+							:label="__(df.label, null, 'Timesheet Detail')"
+							:description="__(df.description, null, 'Timesheet Detail')"
+							:read-only="isDocReadOnly"
+							v-if="df.fieldtype == 'Datetime' ? !!timeLogData[df.fieldname] : true"
+						/>
 					</template>
+
+					<div v-if="employeeDf" class="flex flex-col gap-1">
+						<FormField
+							v-bind="employeeDf"
+							v-model="timeLogData.employee"
+							:label="__(employeeDf.label, null, 'Timesheet Detail')"
+							:description="__(employeeDf.description, null, 'Timesheet Detail')"
+							:read-only="isDocReadOnly"
+							reqd
+						/>
+						<template v-if="Array.isArray(timeLogData.employees)">
+							<div class="flex items-center w-full gap-1" v-for="_val, idx in timeLogData.employees">
+								<FormField
+									fieldtype="Link"
+									options="Employee"
+									v-model="timeLogData.employees[idx]"
+									:read-only="isDocReadOnly"
+									class="flex-1 -mt-1.5"
+								/>
+								<Button icon="x" @click="timeLogData.employees.splice(idx, 1)" :aria-label="__('Remove')" />
+							</div>
+							<div class="flex flex-row py-1 gap-1" v-if="!timeLogData.employees.length || timeLogData.employees[timeLogData.employees.length - 1]">
+								<Button v-if="!timeLogData.employees.length" class="flex-1" size="sm" variant="outline" @click="addTeam()" icon-left="users" :label="__('Add team', null, 'HRMS Scan')" />
+								<Button class="flex-1" size="sm" variant="outline" @click="addEmployee()" icon-left="user-plus" :label="__('Add employee', null, 'HRMS Scan')" />
+							</div>
+						</template>
+					</div>
 				</div>
 
-				<div class="border bg-red-50 border-red-700 text-red-700 text-sm rounded p-4" v-if="submitError">
-					{{ submitError }}
-				</div>
-
-				<div class="flex flex-col-reverse gap-3 sticky mt-auto bottom-4">
+				<div class="flex flex-col-reverse gap-3 mt-auto bg-white shadow px-4 pt-4 pb-4 standalone:pb-safe-bottom bg-white sticky bottom-0 w-full drop-shadow-xl z-40 border-t rounded-t-lg">
 					<Button
 						v-if="!isDocReadOnly"
 						class="py-5"
@@ -102,6 +102,10 @@
 					>
 						{{ __("Delete") }}
 					</Button>
+
+					<div class="border bg-red-50 border-red-700 text-red-700 text-sm rounded p-4" v-if="submitError">
+						{{ submitError }}
+					</div>
 				</div>
 			</form>
 		</ion-content>

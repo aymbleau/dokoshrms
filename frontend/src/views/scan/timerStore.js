@@ -1,9 +1,7 @@
 // @ts-check
-import { createResource, frappeRequest } from "frappe-ui";
 import { employeeResource } from "@/data/employee";
-import { toast } from "frappe-ui";
 import { useLocalStorage } from "@vueuse/core";
-import { inject } from "vue";
+import { createResource, frappeRequest, toast } from "frappe-ui";
 import { __ } from "../../plugins/translationsPlugin";
 
 export const timerStore = useLocalStorage("timerStore", [])
@@ -32,11 +30,10 @@ export const timeLogsListResource = createResource({
 });
 
 export function getListOfTimers() {
-
 	return timerStore.value
 }
-export function getListOfTimeLogs() {
 
+export function getListOfTimeLogs() {
 	return timeLogsListResource.data
 }
 
