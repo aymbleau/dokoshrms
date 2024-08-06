@@ -1,5 +1,14 @@
 <template>
 	<div class="flex flex-col gap-2 items-center justify-center relative" :class="cameraActive ? 'QrScanner--active' : 'QrScanner--inactive'">
+		<div class="QrScanner__label absolute h-full w-full flex flex-col items-center justify-center">
+			<span class="opacity-5 font-light text-[40px]">
+				{{ __("Camera") }}
+			</span>
+			<span class="text-sm text-red-400 px-2" v-if="errorMessage">
+				{{ errorMessage }}
+			</span>
+		</div>
+
 		<video style="aspect-ratio: 16 / 9; width: 100%;" ref="videoRef"></video>
 
 		<div class="QrScanner__buttons absolute inset-0 flex items-center p-2 gap-2 w-full">
@@ -35,11 +44,31 @@ const props = defineProps({
 })
 
 const emits = defineEmits(["qr-detected", "qr-scanned", "qr-submit"]);
-const videoRef = ref()
+
 /** @type {import('vue').Ref<QrScanner>} */
-const qrScanner = ref(null)
+const qrScanner = ref()
+const videoRef = ref()
 const cameraActive = ref(true)
 const lastScannedData = ref(null)
+const hasFlash = ref(false)
+const errorMessage = ref("")
+const videoVisible = useElementVisibility(videoRef)
+
+onMounted(async () => {
+	try {
+		await init()
+	} catch (error) {
+		errorMessage.value = error
+	}
+})
+
+watch(videoVisible, (visible) => {
+	if (visible) {
+		qrScanner.value?.start();
+	} else {
+		qrScanner.value?.pause();
+	}
+})
 
 function onScan(data) {
 	if (!data?.length) {
@@ -71,9 +100,7 @@ function resubmitCode() {
 	emits('qr-submit', lastScannedData.value)
 }
 
-const hasFlash = ref(false)
-
-onMounted(async () => {
+async function init() {
 	const videoElem = videoRef.value;
 	if (videoElem) {
 		qrScanner.value = new QrScanner(
@@ -86,22 +113,16 @@ onMounted(async () => {
 				highlightScanRegion: true,
 				highlightCodeOutline: true,
 				maxScansPerSecond: 5,
+				onDecodeError: (error) => {
+					errorMessage.value = error
+				},
 			},
 		);
 		await qrScanner.value.start();
 
 		hasFlash.value = await qrScanner.value.hasFlash();
 	}
-})
-
-const videoVisible = useElementVisibility(videoRef)
-watch(videoVisible, (visible) => {
-	if (visible) {
-		qrScanner.value?.start();
-	} else {
-		qrScanner.value?.pause();
-	}
-})
+}
 </script>
 
 <style>
