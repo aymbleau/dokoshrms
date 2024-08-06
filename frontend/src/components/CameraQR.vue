@@ -12,6 +12,8 @@
 				</Button>
 			</template>
 
+			<Button v-if="hasFlash" size="sm" variant="soft" class="p-4 m-2 bg-yellow-400 text-black absolute top-0 right-0" icon="zap" aria-label="Flash" @click="qrScanner.toggleFlash()" />
+
 			<slot name="buttons" />
 		</div>
 
@@ -69,7 +71,9 @@ function resubmitCode() {
 	emits('qr-submit', lastScannedData.value)
 }
 
-onMounted(() => {
+const hasFlash = ref(false)
+
+onMounted(async () => {
 	const videoElem = videoRef.value;
 	if (videoElem) {
 		qrScanner.value = new QrScanner(
@@ -84,7 +88,9 @@ onMounted(() => {
 				maxScansPerSecond: 5,
 			},
 		);
-		qrScanner.value.start();
+		await qrScanner.value.start();
+
+		hasFlash.value = await qrScanner.value.hasFlash();
 	}
 })
 
