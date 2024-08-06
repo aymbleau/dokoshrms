@@ -31,10 +31,10 @@
 							v-model="timeLogData.employee"
 							:label="__(employeeDf.label, null, 'Timesheet Detail')"
 							:description="__(employeeDf.description, null, 'Timesheet Detail')"
-							:read-only="isDocReadOnly"
+							:read-only="isDocReadOnly || timeLogData.name"
 							reqd
 						/>
-						<template v-if="Array.isArray(timeLogData.employees)">
+						<template v-if="!timeLogData.name && Array.isArray(timeLogData.employees)">
 							<div class="flex items-center w-full gap-1" v-for="_val, idx in timeLogData.employees">
 								<FormField
 									fieldtype="Link"

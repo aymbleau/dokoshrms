@@ -1,7 +1,7 @@
 <template>
 	<BaseLayout :pageTitle="__('Scan a QR code', null, 'HRMS Scan')">
 		<template #body>
-			<div class="flex flex-col mt-7 mb-7 p-4 gap-7">
+			<div class="flex flex-col p-4 gap-7">
 				<Summary />
 				<div class="w-full">
 					<router-link :to="{ name: 'ScanFormView' }" v-slot="{ navigate }">
