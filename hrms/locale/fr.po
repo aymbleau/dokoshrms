@@ -15431,7 +15431,7 @@ msgid "Stop timer"
 msgstr "Clôturer minuteur"
 
 msgctxt "HRMS Scan"
-msgid "Scan a QR Code"
+msgid "Scan a QR code"
 msgstr "Scanner un code QR"
 
 msgctxt "HRMS Scan"
@@ -15441,3 +15441,18 @@ msgstr "Dupliquer"
 msgctxt "HRMS Scan"
 msgid "New scan"
 msgstr "Nouveau scan"
+
+msgctxt "HRMS Scan"
+msgid "New scan"
+msgstr "Nouveau scan"
+
+msgctxt "HRMS Scan"
+msgid "Add team"
+msgstr "Ajouter équipe"
+
+msgctxt "HRMS Scan"
+msgid "Add employee"
+msgstr "Ajouter employé"
+
+msgid "Please select an activity type."
+msgstr "Veuillez sélectionner un type d'activité"

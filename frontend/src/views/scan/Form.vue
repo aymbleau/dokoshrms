@@ -31,7 +31,7 @@
 							v-model="timeLogData.employee"
 							:label="__(employeeDf.label, null, 'Timesheet Detail')"
 							:description="__(employeeDf.description, null, 'Timesheet Detail')"
-							:read-only="isDocReadOnly || timeLogData.name"
+							:read-only="isDocReadOnly || (!!timeLogData.name)"
 							reqd
 						/>
 						<template v-if="!timeLogData.name && Array.isArray(timeLogData.employees)">

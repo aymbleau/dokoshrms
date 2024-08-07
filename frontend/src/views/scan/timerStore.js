@@ -93,7 +93,7 @@ export async function upsertTimeLog(timeLog) {
 		data.employee ??= employeeResource.data?.name;
 
 		if (!timeLog.activity_type) {
-			throw new Error("Please select an activity type.");
+			throw new Error(__("Please select an activity type."));
 		}
 		if (!timeLog.to_time) {
 			throw new Error("Please set an end time or start the timer.");
