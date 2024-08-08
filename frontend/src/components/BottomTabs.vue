@@ -47,14 +47,14 @@ const tabItems = [
 		title: __("Leaves"),
 		route: "/dashboard/leaves",
 	},
+	// {
+	// 	icon: ExpenseIcon, // @dokos
+	// 	title: __("Expenses"),
+	// 	route: "/dashboard/expense-claims",
+	// },
 	{
 		icon: ExpenseIcon,
 		title: __("Expenses"),
-		route: "/dashboard/expense-claims",
-	},
-	{
-		icon: ExpenseIcon,
-		title: __("New Expense"),
 		route: "/dashboard/expense",
 	},
 	// {
