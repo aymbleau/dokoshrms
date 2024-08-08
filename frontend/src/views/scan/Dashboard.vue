@@ -19,7 +19,10 @@
 				</div>
 
                 <div class="flex flex-col gap-4">
-                    <div class="text-lg text-gray-800 font-bold">{{ __("Timesheets list") }} </div>
+                    <div class="flex justify-between items-center text-lg text-gray-800 font-bold">{{ __("Timesheets list") }} 
+                        <TimeSheetSubmitionDialog />
+                    </div>
+                    
                     <div class="flex flex-col bg-white rounded mt-5 overflow-auto">
                         <TimeSheetItems 
                         v-for="timesheet in timeLogsListResource.data" 
@@ -49,6 +52,8 @@ import Summary from './Summary.vue';
 import TimeSheetItems from '@/components/TimeSheetItems.vue';
 import { timeLogsListResource } from './timerStore';
 import { inject } from 'vue';
+import TimeSheetSubmitionDialog from '../../components/TimeSheetSubmitionDialog.vue';
 
-const __ = inject("$translate")
+
+const __ = inject("$translate");
 </script>
