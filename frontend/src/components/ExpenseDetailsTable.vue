@@ -35,7 +35,7 @@
 <script setup>
 import { IonButton, IonIcon } from '@ionic/vue';
 import { camera } from 'ionicons/icons';
-import { reactive, computed, defineEmits, ref } from "vue"
+import { reactive, computed, ref } from "vue"
 import FormField from "@/components/FormField.vue"
 import { Camera, CameraResultType } from '@capacitor/camera'
 import { FileAttachment } from "@/composables"

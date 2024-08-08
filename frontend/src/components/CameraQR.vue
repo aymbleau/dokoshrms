@@ -31,7 +31,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, defineEmits, watch } from "vue"
+import { ref, onMounted, watch } from "vue"
 import QrScanner from "qr-scanner"
 import { Button } from "frappe-ui";
 import { useElementVisibility } from "@vueuse/core";

@@ -28,7 +28,7 @@
 <script setup>
 // @ts-check
 import EmployeeName from "../components/EmployeeName.vue"
-import { computed, defineProps } from "vue"
+import { computed } from "vue"
 import { FeatherIcon } from "frappe-ui"
 
 const props = defineProps({
