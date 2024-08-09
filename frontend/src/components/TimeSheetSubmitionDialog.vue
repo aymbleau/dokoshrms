@@ -1,15 +1,15 @@
 <template>
     <Button @click="dialog = true" :variant="'solid'" >
         Submit
-        </Button>
-        <Dialog v-model="dialog">
+    </Button>
+    <Dialog v-model="dialog">
         <template #body-title>
             <h3>Submit Timesheets</h3>
         </template>
         <template #body-content>
             <div class="timesheet-container flex flex-col gap-2">
                 <label class="flex items-center gap-2 px-4 pb-2">
-                    <input @click="toggleSelectAll" type="checkbox" variant="solid" class="rounded-sm h-5 w-5 !ring-transparent" />
+                    <input @click="toggleSelectAll" type="checkbox" variant="solid" class="rounded-sm h-5 w-5 !ring-transparent" :checked="isAllSelected" />
                     {{ isAllSelected ? __('Deselect All') : __('Select All') }}
                 </label>
                 <template v-for="time_sheet in listTimeSheets.data" :key="time_sheet.name">
@@ -36,9 +36,12 @@
         </template>
         <template #actions>
             <div class="flex flex-row-reverse">
-                <Button @click="handleSubmit" variant="solid">
+                <Button @click="handleSubmit()" variant="solid">
                     Submit
                 </Button>
+            </div>
+            <div class="text-red-700 bg-red-100 rounded mt-4 p-4 font-semibold" v-if="errorText">
+                {{ errorText }}
             </div>
         </template>
         </Dialog>
@@ -46,14 +49,16 @@
 
 
 <script setup>
-import { ref, reactive, computed, watch } from 'vue';
-import { createListResource, Dialog, FeatherIcon } from 'frappe-ui';
+import { ref, reactive, computed, watch, inject } from 'vue';
+import { createListResource, Dialog, FeatherIcon, frappeRequest, toast } from 'frappe-ui';
 import EmployeeName from './EmployeeName.vue';
 
 const dialog = ref(false);
 const selection = reactive({});
+const errorText  = ref("");
+const __ = inject("$translate");
 
-const listTimeSheets = createListResource ({
+const listTimeSheets = createListResource({
     auto: true,
     doctype: 'Timesheet',
     fields: ['*'],
@@ -63,6 +68,7 @@ const listTimeSheets = createListResource ({
     orderBy: 'creation desc',
     start: 0,
 });
+
 
 const isAllSelected = computed(() => {
   return listTimeSheets.data.length > 0 && listTimeSheets.data.every(time_sheet => selection[time_sheet.name]);
@@ -77,21 +83,45 @@ const toggleSelectAll = () => {
 
 watch(() => listTimeSheets.data, (newList) => {
   newList.forEach(time_sheet => {
-    if (!selection.hasOwnProperty(time_sheet.name)) {
+    if (selection[time_sheet.name] == null) {
       selection[time_sheet.name] = false;
     }
   });
 });
 
-const handleSubmit = () => {
-  const selectedTimesheets = Object.keys(selection).filter(key => selection[key]);
-  selectedTimesheets.forEach(timesheet => {
-    console.log(`Timesheet selected: ${timesheet}`);
-  });
-};
-</script>
-<style scoped>
+const handleSubmit = async () => {
+    const timesheetNames = Object.keys(selection).filter(key => selection[key]);
+    if (!timesheetNames.length) {
+        return
+    }
+    
+    try {
+        errorText.value = "";
 
+        await frappeRequest({
+            url: "hrms.api.submit_timesheets",
+            params: { names: timesheetNames },
+        });
+
+        toast({
+            title: __("Success"),
+            text: __("Document has been submitted"),
+            icon: "check-circle",
+            position: "bottom-center",
+            iconClasses: "text-green-500",
+        });
+
+        dialog.value = false;
+    } catch(err) {
+        console.error(err);
+        errorText.value = err.messages?.join("\n") ?? String(err)
+    } finally {
+        // listTimeSheets.reload();
+    }
+}
+</script>
+
+<style>
 .timesheet-container {
     max-height: 300px; 
     overflow-y: auto; 
