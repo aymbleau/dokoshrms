@@ -45,6 +45,11 @@ const tabItems = [
 	},
 	{
 		icon: LeaveIcon,
+		title: __("Attendance"),
+		route: "/dashboard/attendance",
+	},
+	{
+		icon: LeaveIcon,
 		title: __("Leaves"),
 		route: "/dashboard/leaves",
 	},

@@ -32,6 +32,11 @@ const routes = [
 				component: () => import("@/views/scan/Dashboard.vue"),
 			},
 			{
+				path: "/dashboard/attendance",
+				name: "AttendanceDashboard",
+				component: () => import("@/views/attendance/Dashboard.vue"),
+			},
+			{
 				path: "/dashboard/leaves",
 				name: "LeavesDashboard",
 				component: () => import("@/views/leave/Dashboard.vue"),
