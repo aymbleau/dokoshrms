@@ -19,8 +19,3 @@ hrms/docs/current
 hrms/public/frontend
 hrms/www/hrms.html
 hrms/locale/main.pot
-
-
-# Translations
-*.mo
-*.pot
