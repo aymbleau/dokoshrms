@@ -1,12 +1,11 @@
 {
-    "appId": "com.example.app",
-    "appName": "hrms",
-    "webDir": "temp_public",
-    "bundledWebRuntime": false,
-    "plugins": {
-      "Camera": {
-        "synced": true
-      }
+ "appId": "com.example.app",
+ "appName": "hrms",
+ "webDir": "temp_public",
+ "bundledWebRuntime": false,
+ "plugins": {
+  "Camera": {
+   "synced": true
   }
+ }
 }
-  

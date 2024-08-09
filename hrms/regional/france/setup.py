@@ -3,11 +3,11 @@
 
 import frappe
 from frappe import make_property_setter
-from frappe.permissions import setup_custom_perms
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+from frappe.permissions import setup_custom_perms
 
-from hrms.regional.france.hr.leave_types import setup_default_leaves
 from hrms.regional.france.hr.expense_types import setup_default_expense_types
+from hrms.regional.france.hr.leave_types import setup_default_leaves
 
 
 def setup(company=None, patch=True):
@@ -105,9 +105,7 @@ def setup_document_permissions():
 	setup_custom_perms("Leave Encashment")
 
 	ptypes = [
-		field.fieldname
-		for field in frappe.get_meta("Custom DocPerm").fields
-		if field.fieldtype == "Check"
+		field.fieldname for field in frappe.get_meta("Custom DocPerm").fields if field.fieldtype == "Check"
 	]
 	for permdoc in frappe.get_all("Custom DocPerm", filters={"parent": "Leave Encashment"}):
 		doc = frappe.get_doc("Custom DocPerm", permdoc.name)
