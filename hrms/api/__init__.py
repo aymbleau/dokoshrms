@@ -82,6 +82,16 @@ def get_all_employees() -> list[dict]:
 	)
 
 
+# HR Settings
+@frappe.whitelist()
+def get_hr_settings() -> dict:
+	settings = frappe.db.get_singles_dict("HR Settings", cast=True)
+	return frappe._dict(
+		allow_employee_checkin_from_mobile_app=settings.allow_employee_checkin_from_mobile_app,
+		allow_geolocation_tracking=settings.allow_geolocation_tracking,
+	)
+
+
 # Notifications
 @frappe.whitelist()
 def get_unread_notifications_count() -> int:
@@ -372,9 +382,7 @@ def get_expense_claim_summary(employee: str) -> dict:
 	Claim = frappe.qb.DocType("Expense Claim")
 
 	pending_claims_case = (
-		frappe.qb.terms.Case()
-		.when(Claim.approval_status == "Draft", Claim.total_claimed_amount)
-		.else_(0)
+		frappe.qb.terms.Case().when(Claim.approval_status == "Draft", Claim.total_claimed_amount).else_(0)
 	)
 	sum_pending_claims = Sum(pending_claims_case).as_("total_pending_amount")
 
@@ -418,9 +426,7 @@ def get_expense_type_description(expense_type: str) -> str:
 def get_expense_claim_types() -> list[dict]:
 	ClaimType = frappe.qb.DocType("Expense Claim Type")
 
-	return (frappe.qb.from_(ClaimType).select(ClaimType.name, ClaimType.description)).run(
-		as_dict=True
-	)
+	return (frappe.qb.from_(ClaimType).select(ClaimType.name, ClaimType.description)).run(as_dict=True)
 
 
 @frappe.whitelist()
@@ -441,18 +447,14 @@ def get_expense_approval_details(employee: str) -> dict:
 	expense_approver_name = frappe.db.get_value("User", expense_approver, "full_name", cache=True)
 	department_approvers = get_department_approvers(department, "expense_approvers")
 
-	if expense_approver and expense_approver not in [
-		approver.name for approver in department_approvers
-	]:
+	if expense_approver and expense_approver not in [approver.name for approver in department_approvers]:
 		department_approvers.append({"name": expense_approver, "full_name": expense_approver_name})
 
 	return dict(
 		expense_approver=expense_approver,
 		expense_approver_name=expense_approver_name,
 		department_approvers=department_approvers,
-		is_mandatory=frappe.db.get_single_value(
-			"HR Settings", "expense_approver_mandatory_in_expense_claim"
-		),
+		is_mandatory=frappe.db.get_single_value("HR Settings", "expense_approver_mandatory_in_expense_claim"),
 	)
 
 
@@ -643,7 +645,7 @@ def upload_base64_file(content, filename, dt=None, dn=None, fieldname=None):
 			"attached_to_doctype": dt,
 			"attached_to_name": dn,
 			"attached_to_field": fieldname,
-			"folder": "Home",
+			# "folder": "Home",  # @dokos: Home might be translated
 			"file_name": filename,
 			"content": file_content,
 			"is_private": 1,
@@ -702,10 +704,7 @@ def get_workflow_state_field(doctype: str) -> str | None:
 
 def get_allowed_states_for_workflow(workflow: dict, user_id: str) -> list[str]:
 	user_roles = frappe.get_roles(user_id)
-	return [
-		transition.state for transition in workflow.transitions if transition.allowed in user_roles
-	]
-
+	return [transition.state for transition in workflow.transitions if transition.allowed in user_roles]
 
 
 # Permissions
