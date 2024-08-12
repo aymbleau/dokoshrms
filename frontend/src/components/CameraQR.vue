@@ -114,6 +114,9 @@ async function init() {
 				highlightCodeOutline: true,
 				maxScansPerSecond: 5,
 				onDecodeError: (error) => {
+					if (error == "No QR code found") {
+						error = ""
+					}
 					errorMessage.value = error
 				},
 			},
@@ -129,8 +132,5 @@ async function init() {
 .QrScanner--inactive > video {
 	opacity: 0.3;
 	filter: blur(4px);
-}
-.QrScanner__buttons {
-
 }
 </style>

@@ -15456,3 +15456,11 @@ msgstr "Ajouter employé"
 
 msgid "Please select an activity type."
 msgstr "Veuillez sélectionner un type d'activité"
+
+msgctxt "HRMS Scan"
+msgid "Timer started"
+msgstr "Minuteur démarré"
+
+msgctxt "HRMS Scan"
+msgid "Timer deleted"
+msgstr "Minuteur supprimé"

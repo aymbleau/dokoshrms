@@ -156,7 +156,21 @@ export function deleteTimer(id) {
 	if (index === -1) {
 		throw new Error("no such timer")
 	}
-	timerStore.value.splice(index, 1);
+	const spliced = timerStore.value.splice(index, 1);
+	const removed = spliced[0];
+
+	if (removed && isTimer(removed)) {
+		toast({
+			position: "bottom-center",
+			innerHTML: `<div class="flex items-center text-sm gap-2"><span>${__("Timer deleted", null, "HRMS Scan")}</span> <button class="text-white bg-gray-900 px-2 py-1.5 rounded ml-auto">${__("Restore")}</button></div>`,
+			onClick(event) {
+				event.currentTarget?.classList.add("hidden");
+				delete removed.timerId;
+				delete removed.to_time;
+				upsertTimeLog(removed);
+			},
+		})
+	}
 }
 
 export function isTimer(timeLog) {
@@ -183,8 +197,7 @@ export function isReadOnly(doc) {
 
 export function showTimerStartedToast() {
 	toast({
-		title: "Success",
-		text: __("Timer started"),
+		title: __("Timer started", null, "HRMS Scan"),
 		icon: "check-circle",
 		position: "bottom-center",
 		iconClasses: "text-green-500",
