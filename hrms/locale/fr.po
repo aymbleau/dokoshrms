@@ -1210,6 +1210,7 @@ msgid "Applies to Company"
 msgstr "S'applique à la société"
 
 #: www/jobs/index.html:352
+msgctxt "Job Opening"
 msgid "Apply"
 msgstr "Postuler"
 
@@ -7514,7 +7515,7 @@ msgstr "Le cycle d'entretien {0} est seulement applicable au poste {1}"
 
 #: hr/doctype/interview/interview.py:52
 msgid "Interview Round {0} is only for Designation {1}. Job Applicant has applied for the role {2}"
-msgstr "Le cycle d'entretien {0} est seulement pour le poste {1}. Le candidat a postuler pour le poste de {2}"
+msgstr "Le cycle d'entretien {0} est seulement pour le poste {1}. Le candidat a postulé pour le poste de {2}"
 
 #: hr/report/employee_exits/employee_exits.js:51
 #: hr/report/employee_exits/employee_exits.py:46
