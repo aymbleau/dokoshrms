@@ -31,7 +31,6 @@ const formFields = createResource({
 	url: "hrms.api.get_doctype_fields",
 	params: { doctype: "Expense" },
 	transform(fields) {
-		console.log("Fetched fields:", fields.map(f => f.fieldname));
 		return applyFilters(getFilteredFields(fields))
 
 	},
@@ -101,7 +100,7 @@ async function upsertExpenseDetail(newData) {
 			calculateTotals()
 			return
 		}
-		
+
 	}
 
 	newData.name = Math.random().toString().slice(2, 10)
@@ -111,7 +110,6 @@ async function upsertExpenseDetail(newData) {
 
 function deleteExpenseDetail(row) {
 	const table = expenseData.value.expense_details
-	console.log("deleteExpenseDetail", row.name, table)
 	calculateTotals()
 }
 
