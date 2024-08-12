@@ -25,8 +25,12 @@
                             </summary>
                             <dl>
                                 <div class="flex gap-1">
-                                    <dt class="font-bold">ID</dt>
-                                    <dd>{{ time_sheet.name }}</dd>
+                                    <dt class="font-bold">ID:</dt>
+                                    <dd>
+                                        <a class="underline text-blue-700" :href="`/app/timesheet/${time_sheet.name}`" target="_blank">
+                                            {{ time_sheet.name }}
+                                        </a>
+                                    </dd>
                                 </div>
                             </dl>
                         </details>
