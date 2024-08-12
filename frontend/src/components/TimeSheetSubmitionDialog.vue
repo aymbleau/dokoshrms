@@ -1,10 +1,10 @@
 <template>
     <Button @click="dialog = true" :variant="'solid'" >
-        Submit
+        {{ __('Submit') }}
     </Button>
     <Dialog v-model="dialog">
         <template #body-title>
-            <h3>Submit Timesheets</h3>
+            <h3> {{ __("Submit Timesheets") }}</h3>
         </template>
         <template #body-content>
             <div class="timesheet-container flex flex-col gap-2">
@@ -41,7 +41,7 @@
         <template #actions>
             <div class="flex flex-row-reverse">
                 <Button @click="handleSubmit()" variant="solid">
-                    Submit
+                {{ __("Submit") }} 
                 </Button>
             </div>
             <div class="text-red-700 bg-red-100 rounded mt-4 p-4 font-semibold" v-if="errorText">
