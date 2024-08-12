@@ -6,6 +6,7 @@ import claimRoutes from "./claims"
 import expenseRoutes from "./expense"
 import employeeAdvanceRoutes from "./advances"
 import salarySlipRoutes from "./salary_slips"
+import TimesheetRoutes from "./timesheet"
 
 const routes = [
 	{
@@ -24,6 +25,11 @@ const routes = [
 				path: "/home",
 				name: "Home",
 				component: () => import("@/views/Home.vue"),
+			},
+			{
+				path: "/scan",
+				name: "ScanDashboard",
+				component: () => import("@/views/scan/Dashboard.vue"),
 			},
 			{
 				path: "/dashboard/leaves",
@@ -73,6 +79,7 @@ const routes = [
 		component: () => import("@/views/InvalidEmployee.vue"),
 	},
 	...leaveRoutes,
+	...TimesheetRoutes,
 	...claimRoutes,
 	...expenseRoutes,
 	...employeeAdvanceRoutes,

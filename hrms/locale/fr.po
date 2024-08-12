@@ -15409,3 +15409,58 @@ msgstr "{} est un statut de présence invalide"
 #: hr/doctype/job_requisition/job_requisition.js:22
 msgid "{} {} open for this position."
 msgstr "{} {}  ouverts pour ce poste."
+
+msgctxt "HRMS Scan"
+msgid "Start as timer"
+msgstr "Créer un minuteur"
+
+msgctxt "HRMS Scan"
+msgid "Duplicate as timer"
+msgstr "Dupliquer en minuteur"
+
+msgctxt "HRMS Scan"
+msgid "Manual entry"
+msgstr "Saisie manuelle"
+
+msgctxt "HRMS Scan"
+msgid "Timesheets"
+msgstr "Feuilles de temps"
+
+msgctxt "HRMS Scan"
+msgid "Stop timer"
+msgstr "Clôturer minuteur"
+
+msgctxt "HRMS Scan"
+msgid "Scan a QR code"
+msgstr "Scanner un code QR"
+
+msgctxt "HRMS Scan"
+msgid "Duplicate"
+msgstr "Dupliquer"
+
+msgctxt "HRMS Scan"
+msgid "New scan"
+msgstr "Nouveau scan"
+
+msgctxt "HRMS Scan"
+msgid "New scan"
+msgstr "Nouveau scan"
+
+msgctxt "HRMS Scan"
+msgid "Add team"
+msgstr "Ajouter équipe"
+
+msgctxt "HRMS Scan"
+msgid "Add employee"
+msgstr "Ajouter employé"
+
+msgid "Please select an activity type."
+msgstr "Veuillez sélectionner un type d'activité"
+
+msgctxt "HRMS Scan"
+msgid "Timer started"
+msgstr "Minuteur démarré"
+
+msgctxt "HRMS Scan"
+msgid "Timer deleted"
+msgstr "Minuteur supprimé"
