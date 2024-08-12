@@ -245,7 +245,7 @@
   {
    "columns": 0,
    "hidden": 0,
-   "is_query_report": 0,
+   "is_query_report": 1,
    "label": "Employee Exits",
    "link_count": 0,
    "link_to": "Employee Exits",
@@ -311,7 +311,7 @@
    "type": "Link"
   }
  ],
- "modified": "2023-01-03 16:56:20.414672",
+ "modified": "2024-10-10 16:55:59.080694",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "HR",
