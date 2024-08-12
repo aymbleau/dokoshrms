@@ -1157,6 +1157,7 @@ msgid "Applies to Company"
 msgstr "Gilt für Unternehmen"
 
 #: www/jobs/index.html:352
+msgctxt "Job Opening"
 msgid "Apply"
 msgstr ""
 
