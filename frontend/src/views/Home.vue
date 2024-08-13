@@ -20,11 +20,17 @@ import RequestPanel from "@/components/RequestPanel.vue"
 import LeaveIcon from "@/components/icons/LeaveIcon.vue"
 import ExpenseIcon from "@/components/icons/ExpenseIcon.vue"
 import EmployeeAdvanceIcon from "@/components/icons/EmployeeAdvanceIcon.vue"
+import TimesheetIcon from "../components/icons/TimesheetIcon.vue"
 import SalaryIcon from "@/components/icons/SalaryIcon.vue"
 
 const __ = inject("$translate")
 
 const quickLinks = [
+	{
+		icon: markRaw(TimesheetIcon),
+		title: __("Scan a QR code", null, "HRMS Scan"),
+		route: "ScanDashboard",
+	},
 	{
 		icon: markRaw(LeaveIcon),
 		title: __("Request Leave"),
@@ -39,7 +45,7 @@ const quickLinks = [
 		icon: markRaw(EmployeeAdvanceIcon),
 		title: __("Request an Advance"),
 		route: "EmployeeAdvanceFormView",
-	}, 
+	},
 	{
 		icon: markRaw(ExpenseIcon),
 		title: __("New Expense"),

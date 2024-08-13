@@ -1,5 +1,5 @@
 <template>
-	<ion-button color="dark" @click="takePicture" >{{ __("Expense") }} 
+	<ion-button color="dark" @click="takePicture" >{{ __("Expense") }}
 		<ion-icon slot="end" :icon="camera"></ion-icon>
 	</ion-button>
 	<img v-if="imageUrl" :src="imageUrl" alt="Expense Image" />
@@ -35,7 +35,7 @@
 <script setup>
 import { IonButton, IonIcon } from '@ionic/vue';
 import { camera } from 'ionicons/icons';
-import { reactive, computed, defineEmits, ref } from "vue"
+import { reactive, computed, ref } from "vue"
 import FormField from "@/components/FormField.vue"
 import { Camera, CameraResultType } from '@capacitor/camera'
 import { FileAttachment } from "@/composables"
@@ -95,7 +95,6 @@ async function takePicture() {
 
     imageUrl.value = image.webPath;
     data.receipt = imageUrl.value;
-    console.log('Image URL:', imageUrl.value);
 
     const response = await fetch(image.webPath);
     const blob = await response.blob();

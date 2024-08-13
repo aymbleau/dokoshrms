@@ -81,3 +81,5 @@ export const translationsPlugin = {
 		app.provide("$translate", __);
 	},
 }
+
+export const __ = translate
