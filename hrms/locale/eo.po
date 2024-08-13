@@ -1139,6 +1139,7 @@ msgid "Applies to Company"
 msgstr "crwdns140984:0crwdne140984:0"
 
 #: www/jobs/index.html:352
+msgctxt "Job Opening"
 msgid "Apply"
 msgstr "crwdns140986:0crwdne140986:0"
 

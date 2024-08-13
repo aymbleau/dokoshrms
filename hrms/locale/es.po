@@ -1143,6 +1143,7 @@ msgid "Applies to Company"
 msgstr "Se aplica a la empresa"
 
 #: www/jobs/index.html:352
+msgctxt "Job Opening"
 msgid "Apply"
 msgstr ""
 
