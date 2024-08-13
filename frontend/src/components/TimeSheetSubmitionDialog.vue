@@ -23,28 +23,30 @@
                                 <EmployeeName :id="time_sheet.employee" />
                                 <FeatherIcon class="h-5 w-5 ml-auto" name="chevron-down" />
                             </summary>
-                            <dl>
-                                <div class="flex gap-1">
-                                    <dt class="font-bold">ID:</dt>
-                                    <dd>
-                                        <a class="underline text-blue-700" :href="`/app/timesheet/${time_sheet.name}`" target="_blank">
-                                            {{ time_sheet.name }}
-                                        </a>
-                                    </dd>
-                                </div>
-                                <div class="flex gap-1">
-                                <dt class="font-bold">Hours:</dt>
-                                <dd > {{ formatHours(time_sheet.total_hours) }} </dd>
-                            </div>  
-                            <div class="flex gap-1">
-                                <dt class="font-bold">Start date:</dt>
-                                <dd> {{ time_sheet.start_date }}</dd> 
-                            </div>
-                            <div class="flex gap-1">
-                                <dt class="font-bold">End date:</dt>
-                                <dd> {{ time_sheet.end_date }}</dd> 
-                            </div>
-                            </dl>
+                            <table class="min-w-full table-auto">
+                                <tbody>
+                                    <tr>
+                                        <th class="text-left font-bold">ID:</th>
+                                        <td>
+                                            <a class="underline text-blue-700" :href="`/app/timesheet/${time_sheet.name}`" target="_blank">
+                                                {{ time_sheet.name }}
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-left font-bold">Total hours:</th>
+                                        <td>{{ formatHours(time_sheet.total_hours) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-left font-bold">Start date:</th>
+                                        <td>{{ time_sheet.start_date }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-left font-bold">End date:</th>
+                                        <td>{{ time_sheet.end_date }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </details>
                     </div>
                 </template>
