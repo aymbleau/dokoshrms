@@ -32,6 +32,18 @@
                                         </a>
                                     </dd>
                                 </div>
+                                <div class="flex gap-1">
+                                <dt class="font-bold">Hours:</dt>
+                                <dd > {{ formatHours(time_sheet.total_hours) }} </dd>
+                            </div>  
+                            <div class="flex gap-1">
+                                <dt class="font-bold">Start date:</dt>
+                                <dd> {{ time_sheet.start_date }}</dd> 
+                            </div>
+                            <div class="flex gap-1">
+                                <dt class="font-bold">End date:</dt>
+                                <dd> {{ time_sheet.end_date }}</dd> 
+                            </div>
                             </dl>
                         </details>
                     </div>
@@ -122,6 +134,18 @@ const handleSubmit = async () => {
     } finally {
         // listTimeSheets.reload();
     }
+}
+
+function formatHours(hours) {
+    const h = Math.floor(hours);
+    let m = Math.round((hours - h) * 60);
+
+    if (m === 60) {
+        m = 0;
+        return `${h + 1}h00`;
+    }
+
+    return `${h}h${m.toString().padStart(2, '0')}`;
 }
 </script>
 
