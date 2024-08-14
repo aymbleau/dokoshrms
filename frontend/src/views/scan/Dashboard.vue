@@ -12,7 +12,11 @@
 				</div>
 
 				<div class="flex flex-col gap-4">
-					<div class="text-lg text-gray-800 font-bold">{{ __("Timesheets", null, "HRMS Scan") }}</div>
+					<div class="flex justify-between items-center text-lg text-gray-800 font-bold">
+						{{ __("Timesheets", null, "HRMS Scan") }} 
+						<TimeSheetSubmitionDialog />
+					</div>
+					
 					<div class="flex flex-col bg-white rounded overflow-auto">
 						<TimeSheetItems
 							v-for="timesheet in timeLogsListResource.data"
@@ -38,8 +42,9 @@
 </template>
 
 <script setup>
-import BaseLayout from "@/components/BaseLayout.vue"
-import Summary from "./Summary.vue"
-import TimeSheetItems from "@/components/TimeSheetItems.vue"
-import { timeLogsListResource } from "./timerStore"
+import BaseLayout from "@/components/BaseLayout.vue";
+import Summary from "./Summary.vue";
+import TimeSheetItems from "@/components/TimeSheetItems.vue";
+import { timeLogsListResource } from "./timerStore";
+import TimeSheetSubmitionDialog from "../../components/TimeSheetSubmitionDialog.vue";
 </script>
