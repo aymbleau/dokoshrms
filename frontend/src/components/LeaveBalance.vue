@@ -39,7 +39,7 @@
 			</div>
 		</div>
 
-		<EmptyState :message="emptyMessage" v-else />
+		<EmptyState :message="__('You have no leaves allocated')" v-else />
 	</div>
 </template>
 
@@ -47,10 +47,6 @@
 import SemicircleChart from "@/components/SemicircleChart.vue"
 
 import { leaveBalance } from "@/data/leaves"
-
-const emptyMessage = computed(() => {
-	return __("You have no leaves allocated")
-})
 
 const getChartColor = (index) => {
 	// note: tw colors - rose-400, pink-400 & purple-500 of the old frappeui palette #918ef5
