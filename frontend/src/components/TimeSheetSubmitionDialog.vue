@@ -134,7 +134,7 @@ const handleSubmit = async () => {
         console.error(err);
         errorText.value = err.messages?.join("\n") ?? String(err)
     } finally {
-        // listTimeSheets.reload();
+        listTimeSheets.reload();
     }
 }
 
