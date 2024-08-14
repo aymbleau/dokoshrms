@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
 "POT-Creation-Date: 2024-08-14 11:36+0009\n"
-"PO-Revision-Date: 2024-08-14 11:39+0200\n"
+"PO-Revision-Date: 2024-08-14 12:22+0200\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
 "Language: fr\n"
@@ -425,7 +425,7 @@ msgstr "Détails comptables"
 #. Label of a Link in the Salary Payout Workspace
 #: payroll/workspace/salary_payout/salary_payout.json
 msgid "Accounting Dimension"
-msgstr "Dimensions comptables"
+msgstr "Dimension comptable"
 
 #. Label of the accounting_dimensions_section (Section Break) field in DocType
 #. 'Expense'
