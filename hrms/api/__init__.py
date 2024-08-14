@@ -721,3 +721,12 @@ def get_website_settings() -> dict:
 		app_name=settings.app_name,
 		app_logo=settings.app_logo,
 	)
+
+# Timesheet
+@frappe.whitelist(allow_guest=False)
+def submit_timesheets(names: list[str]) -> dict:
+	names = frappe.parse_json(names)  # type: ignore
+
+	for name in names:
+		timesheet = frappe.get_doc("Timesheet", name)
+		timesheet.submit()
