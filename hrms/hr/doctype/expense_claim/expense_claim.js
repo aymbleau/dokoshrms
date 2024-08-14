@@ -432,6 +432,7 @@ frappe.ui.form.on("Expense Claim", {
 			callback: () => {
 				refresh_field("taxes");
 				frm.trigger("update_employee_advance_claimed_amount");
+				frm.trigger("calculate_grand_total"); // @dokos
 			},
 		});
 	},
