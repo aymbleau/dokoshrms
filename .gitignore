@@ -18,4 +18,7 @@ node_modules
 hrms/docs/current
 hrms/public/frontend
 hrms/www/hrms.html
-hrms/locale/main.pot
+
+# translations
+*.mo
+*.pot
