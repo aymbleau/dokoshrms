@@ -39,7 +39,7 @@
 			</div>
 		</div>
 
-		<EmptyState message="You have no leaves allocated" v-else />
+		<EmptyState :message="__('You have no leaves allocated')" v-else />
 	</div>
 </template>
 
