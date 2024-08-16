@@ -12758,8 +12758,8 @@ msgid "Setup"
 msgstr "Paramètres"
 
 #: hr/utils.py:699
-msgid "Shared with the user {0} with {1} access"
-msgstr "Partagé avec l'utiliseur {0} et le droit de {1}"
+msgid "Shared with the user {0} with 'submit' permission"
+msgstr "Partagé avec l'utiliseur {0} qui a la permission 'valider'"
 
 #. Label of the shift (Link) field in DocType 'Attendance'
 #. Label of the shift (Link) field in DocType 'Attendance Request'
@@ -15612,12 +15612,12 @@ msgid "{0} balance"
 msgstr "Solde de {0}"
 
 #: overrides/company.py:131
-msgid "{0} currency must be same as company's default currency. Please select another account."
-msgstr "La devise du  {0} doit être identique à la devise par défaut de la société. Veuillez sélectionner un autre compte."
+msgid "The currency of {0} should be same as the company's default currency. Please select another account."
+msgstr "La devise du {0} doit être identique à la devise par défaut de la société. Veuillez sélectionner un autre compte."
 
 #: hr/doctype/exit_interview/exit_interview.py:136
-msgid "{0} due to missing email information for employee(s): {1}"
-msgstr "{0} à cause d'une adresse email manquante pour les employés: {1}"
+msgid "Sending failed due to missing email information for employee(s): {1}"
+msgstr "L'envoi a échoué à cause d'une adresse email manquante pour les employés: {1}"
 
 #: hr/page/resource_planning_view/resource_planning_view.py:796
 msgid "{0} employees"
@@ -15670,8 +15670,8 @@ msgid "{0} on {1}"
 msgstr "{0} le {1}"
 
 #: hr/doctype/interview_feedback/interview_feedback.py:39
-msgid "{0} submission before {1} is not allowed"
-msgstr "La validation de l'{0} n'est pas autorisé avant {1}"
+msgid "Submission of {0} before {1} is not allowed"
+msgstr "La validation de l'{0} n'est pas autorisé avant la {1}"
 
 #: src/components/CheckInPanel.vue:191
 msgid "{0} successful!"
