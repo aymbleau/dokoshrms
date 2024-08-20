@@ -8248,10 +8248,8 @@ msgstr "Congés que vous pouvez réclamer pour un jour de congés pendant lequel
 
 #. Label of the lft (Int) field in DocType 'Goal'
 #: hr/doctype/goal/goal.json
-#: hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js:43
-#: hr/report/leave_ledger/leave_ledger.js:41
 msgid "Left"
-msgstr "Parti"
+msgstr "Gauche"
 
 #: hr/report/employee_leave_balance/employee_leave_balance.js:49
 msgctxt "Employee"
