@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2024-08-14 11:36+0009\n"
-"PO-Revision-Date: 2024-08-14 12:22+0200\n"
+"POT-Creation-Date: 2024-08-20 09:25+0009\n"
+"PO-Revision-Date: 2024-08-20 09:27+0200\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
 "Language: fr\n"
@@ -46,7 +46,7 @@ msgstr "% Utilisation (B + NB) / T"
 msgid "% Utilization (B / T)"
 msgstr "% Utilisation (B / T)"
 
-#: hr/doctype/employee_checkin/employee_checkin.py:111
+#: hr/doctype/employee_checkin/employee_checkin.py:114
 msgid "'employee_field_value' and 'timestamp' are required."
 msgstr "'employee_field_value' et 'timestamp' sont obligatoires."
 
@@ -1707,7 +1707,7 @@ msgstr "Août"
 msgid "Auto Attendance Settings"
 msgstr "Paramètres d'enregistrement automatique des présences"
 
-#: hr/doctype/employee_checkin/employee_checkin.py:282
+#: hr/doctype/employee_checkin/employee_checkin.py:296
 msgid "Auto Attendance skipped due to {0} attendance record: {1}"
 msgstr "La présence automatique a été ignorée à cause de présences {0} : {1}"
 
@@ -2211,7 +2211,7 @@ msgid "Check this option to allow encashment for this type of leaves."
 msgstr "Cochez cette case pour permettre l'encaissement de ce type de congés."
 
 #: hr/doctype/leave_policy_assignment/leave_policy_assignment.py:322
-#: hr/utils.py:857
+#: hr/utils.py:855
 msgid "Check {0} for more details"
 msgstr "Consultez {0} pour plus d'information"
 
@@ -2907,7 +2907,7 @@ msgstr "Création des fiches de paie en cours..."
 msgid "Creation Date"
 msgstr "Date de création"
 
-#: hr/utils.py:866 public/js/utils/index.js:149
+#: hr/utils.py:864 public/js/utils/index.js:149
 msgid "Creation Failed"
 msgstr "La création a échoué"
 
@@ -3869,7 +3869,7 @@ msgstr "Dupliquer en minuteur"
 msgid "Duration (Days)"
 msgstr "Durée (Jours)"
 
-#: hr/doctype/employee_checkin/employee_checkin.js:43
+#: hr/doctype/employee_checkin/employee_checkin.js:69
 msgid "ERROR({0}): {1}"
 msgstr "Erreur({0}): {1}"
 
@@ -4831,7 +4831,7 @@ msgstr "Les enregistrements de l'employé sont créés en utilisant l'option sé
 msgid "Employee was marked Absent due to missing Employee Checkins."
 msgstr "L'employé a été marqué absent parce qu'il n'a pas effectué de contrôles."
 
-#: hr/doctype/employee_checkin/employee_checkin.py:188
+#: hr/doctype/employee_checkin/employee_checkin.py:202
 msgid "Employee was marked Absent for not meeting the working hours threshold."
 msgstr "L'employé a été marqué absent parce qu'il n'a pas atteint le seuil d'heures de travail."
 
@@ -5145,7 +5145,7 @@ msgid "Error"
 msgstr "Erreur"
 
 #: hr/doctype/leave_policy_assignment/leave_policy_assignment.py:324
-#: hr/utils.py:859
+#: hr/utils.py:857
 msgid "Error Log"
 msgstr "Journal des erreurs"
 
@@ -5633,7 +5633,7 @@ msgstr "Export..."
 msgid "Failed"
 msgstr "Echec"
 
-#: hr/utils.py:854 public/js/utils/index.js:143
+#: hr/utils.py:852 public/js/utils/index.js:143
 msgid "Failed to create/submit {0} for employees:"
 msgstr "Echec de la création/validation de {0} pour les employés:"
 
@@ -5748,12 +5748,24 @@ msgstr "Commentaire {0} ajouté avec succès"
 msgid "Fetch Geolocation"
 msgstr "Récupérer la géolocalisation"
 
+#: hr/doctype/employee_checkin/employee_checkin.js:21
+msgid "Fetch Shift"
+msgstr "Obtenir un quart"
+
+#: hr/doctype/employee_checkin/employee_checkin_list.js:3
+msgid "Fetch Shifts"
+msgstr "Obtenir des quarts"
+
 #: hr/doctype/appraisal_cycle/appraisal_cycle.js:109
 #: payroll/doctype/payroll_entry/payroll_entry.js:114
 msgid "Fetching Employees"
 msgstr "Récupération des employés"
 
-#: hr/doctype/employee_checkin/employee_checkin.js:28
+#: hr/doctype/employee_checkin/employee_checkin.js:27
+msgid "Fetching Shift"
+msgstr "Récupération du quart"
+
+#: hr/doctype/employee_checkin/employee_checkin.js:54
 msgid "Fetching your geolocation"
 msgstr "Récupération de votre géolocalisation"
 
@@ -6184,12 +6196,12 @@ msgid "Geolocation"
 msgstr "Géolocalisation"
 
 # | msgid "Allocation Expired!"
-#: hr/doctype/employee_checkin/employee_checkin.js:21
 #: hr/doctype/employee_checkin/employee_checkin.js:47
+#: hr/doctype/employee_checkin/employee_checkin.js:73
 msgid "Geolocation Error"
 msgstr "Erreur de géolocalisation"
 
-#: hr/doctype/employee_checkin/employee_checkin.js:20
+#: hr/doctype/employee_checkin/employee_checkin.js:46
 msgid "Geolocation is not supported by your current browser"
 msgstr "La géolocalisation n'est pas supportée par votre navigateur actuel"
 
@@ -8327,7 +8339,7 @@ msgstr "Remboursement de prêt"
 msgid "Loan Repayment Entry"
 msgstr "Écriture de remboursement de prêt"
 
-#: hr/utils.py:747
+#: hr/utils.py:745
 msgid "Loan cannot be repayed from salary for Employee {0} because salary is processed in currency {1}"
 msgstr "Le prêt ne peut pas être remboursés sur salaire pour l'employé {0} car son salaire est généré en devise {1}"
 
@@ -8361,7 +8373,7 @@ msgstr "Hébergement requis"
 msgid "Log Type"
 msgstr "Type d'enregistrement"
 
-#: hr/doctype/employee_checkin/employee_checkin.py:55
+#: hr/doctype/employee_checkin/employee_checkin.py:60
 msgid "Log Type is required for check-ins falling in the shift: {0}."
 msgstr "Le type de journal est obligatoire pour les enregistrements entrants du quart: {0}"
 
@@ -8726,7 +8738,7 @@ msgid "Minimum Year for Gratuity"
 msgstr "Nombre d'années minimum pour les gratifications"
 
 # | msgid "Submission Failed"
-#: hr/utils.py:838
+#: hr/utils.py:836
 msgid "Missing Field"
 msgstr "Champ manquant"
 
@@ -9007,11 +9019,11 @@ msgstr "Aucune donnée"
 msgid "No Employee Found"
 msgstr "Aucun employé trouvé"
 
-#: hr/doctype/employee_checkin/employee_checkin.py:123
+#: hr/doctype/employee_checkin/employee_checkin.py:126
 msgid "No Employee found for the given employee field value. '{}': {}"
 msgstr "Aucun employé trouvé pour les valeurs de champs suivantes. '{}' : {}"
 
-#: hr/doctype/appraisal_cycle/appraisal_cycle.py:111 hr/utils.py:844
+#: hr/doctype/appraisal_cycle/appraisal_cycle.py:111 hr/utils.py:842
 msgid "No Employees Selected"
 msgstr "Aucun employé n'a été sélectionné"
 
@@ -9683,7 +9695,7 @@ msgstr "Objectif parent"
 msgid "Part-time"
 msgstr "Temps-Partiel"
 
-#: hr/utils.py:863 public/js/utils/index.js:154
+#: hr/utils.py:861 public/js/utils/index.js:154
 msgid "Partial Success"
 msgstr "Succès partiel"
 
@@ -10157,7 +10169,7 @@ msgstr "Veuillez sélectionner une date de début."
 msgid "Please select Shift Type and assignment date(s)."
 msgstr "Veuillez sélectionner les types de quart et les dates d'affectation."
 
-#: hr/utils.py:741
+#: hr/utils.py:739
 msgid "Please select a Company"
 msgstr "Veuillez sélectionner une société"
 
@@ -10178,7 +10190,7 @@ msgstr "Veuillez sélectionner un fichier csv"
 msgid "Please select a date."
 msgstr "Veuillez sélectionner une date."
 
-#: hr/utils.py:738
+#: hr/utils.py:736
 msgid "Please select an Applicant"
 msgstr "Veuillez sélectionner un postulant"
 
@@ -10186,7 +10198,7 @@ msgstr "Veuillez sélectionner un postulant"
 msgid "Please select at least one Shift Request to perform this action."
 msgstr "Veuillez sélectionner au moins une demande de quart pour effectuer cette action."
 
-#: hr/utils.py:843
+#: hr/utils.py:841
 msgid "Please select at least one employee to perform this action."
 msgstr "Veuillez sélectionner au moins un employé pour effectuer cette action."
 
@@ -10268,7 +10280,7 @@ msgstr "Veuillez définir un modèle par défaut pour la notification de statut 
 msgid "Please set the Appraisal Template for all the {0} or select the template in the Employees table below."
 msgstr "Veuillez définir un modèle d'évaluation pour tous les {0} ou sélectionnez un modèle pour les employés dans la table ci-dessous."
 
-#: hr/doctype/expense_claim/expense_claim.js:445
+#: hr/doctype/expense_claim/expense_claim.js:446
 msgid "Please set the Company"
 msgstr "Veuillez définir la Société"
 
@@ -10987,7 +10999,7 @@ msgstr "Voiture de location"
 msgid "Reopen"
 msgstr "Re-ouvrir"
 
-#: hr/utils.py:753
+#: hr/utils.py:751
 msgid "Repay From Salary can be selected only for term loans"
 msgstr "Le remboursement sur le salaire peut être sélectionné uniquement pour les prêts à terme"
 
@@ -11811,7 +11823,7 @@ msgstr "Sélectionner les termes et conditions"
 msgid "Select Users"
 msgstr "Sélectionner les utilisateurs"
 
-#: hr/doctype/expense_claim/expense_claim.js:488
+#: hr/doctype/expense_claim/expense_claim.js:489
 msgid "Select an employee to get the employee advance."
 msgstr "Sélectionnez un employé pour obtenir l'avance versée."
 
@@ -12133,7 +12145,7 @@ msgstr "Réglé"
 msgid "Setup"
 msgstr "Paramètres"
 
-#: hr/utils.py:701
+#: hr/utils.py:699
 msgid "Shared with the user {0} with {1} access"
 msgstr "Partagé avec l'utiliseur {0} et le droit de {1}"
 
@@ -12291,6 +12303,10 @@ msgstr "Horaires des quarts"
 #: hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Shift Type"
 msgstr "Type de quart"
+
+#: hr/doctype/employee_checkin/employee_checkin.js:33
+msgid "Shift has been successfully updated to {0}."
+msgstr "Le quart a été mis à jour avec succès à {0}."
 
 #. Label of a Card Break in the Shift & Attendance Workspace
 #: hr/workspace/shift_&_attendance/shift_&_attendance.json
@@ -12685,13 +12701,13 @@ msgstr "Soumission des bulletins de salaire ..."
 msgid "Subsidiary companies have already planned for {1} vacancies at a budget of {2}. Staffing Plan for {0} should allocate more vacancies and budget for {3} than planned for its subsidiary companies"
 msgstr "Les filiales ont déjà prévu {1} postes vacants pour un budget de {2}. Le plan de recrutement de {0} devrait allouer plus de postes vacants et de budget pour {3} que prévu pour ses filiales."
 
-#: hr/doctype/employee_referral/employee_referral.py:55 hr/utils.py:868
+#: hr/doctype/employee_referral/employee_referral.py:55 hr/utils.py:866
 #: payroll/doctype/payroll_entry/payroll_entry.py:1447
 #: public/js/utils/index.js:139
 msgid "Success"
 msgstr "Succès"
 
-#: hr/utils.py:871 public/js/utils/index.js:160
+#: hr/utils.py:869 public/js/utils/index.js:160
 msgid "Successfully created {0} for employees:"
 msgstr "{0} créé·e avec succès pour pour les employés:"
 
@@ -13842,7 +13858,7 @@ msgid "Transactions"
 msgstr "Transactions"
 
 # | msgid "Sanctioned Amount cannot be greater than Claim Amount in Row {0}."
-#: hr/utils.py:724
+#: hr/utils.py:722
 msgid "Transactions cannot be created for an Inactive Employee {0}."
 msgstr "Aucune transaction ne peut être créée pour l'employé inactif {0}."
 
@@ -13934,7 +13950,7 @@ msgstr "Type de preuve"
 msgid "Unable to find Salary Component {0}"
 msgstr "Impossible de trouver la composante de paie {0}"
 
-#: hr/doctype/employee_checkin/employee_checkin.js:41
+#: hr/doctype/employee_checkin/employee_checkin.js:67
 msgid "Unable to retrieve your location"
 msgstr "Nous n'arrivons pas à récupérer votre position"
 
@@ -14698,7 +14714,7 @@ msgstr "revue"
 msgid "reviews"
 msgstr "revues"
 
-#: hr/utils.py:701
+#: hr/utils.py:699
 msgid "submit"
 msgstr "valider"
 
@@ -14805,7 +14821,7 @@ msgstr "{0} n'est pas dans la liste des jours fériés facultatifs"
 msgid "{0} is not in a valid Payroll Period"
 msgstr "{0} n'est pas dans une période de paie valide"
 
-#: hr/utils.py:838
+#: hr/utils.py:836
 msgid "{0} is required"
 msgstr "{0} est requis"
 
@@ -14902,7 +14918,7 @@ msgstr "{} en attente"
 msgid "{} Unclaimed"
 msgstr "{} non réclamées"
 
-#: hr/doctype/employee_checkin/employee_checkin.py:201
+#: hr/doctype/employee_checkin/employee_checkin.py:215
 msgid "{} is an invalid Attendance Status."
 msgstr "{} est un statut de présence invalide."
 
