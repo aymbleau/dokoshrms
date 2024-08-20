@@ -86,3 +86,7 @@ unittests:
 
   script:
     - bench --site test_site run-parallel-tests --app hrms
+
+  after_script:
+    - bench generate-pot-file --app hrms
+    - bench update-po-files --app hrms --locale fr
