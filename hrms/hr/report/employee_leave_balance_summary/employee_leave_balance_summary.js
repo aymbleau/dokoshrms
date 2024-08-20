@@ -37,10 +37,10 @@ frappe.query_reports['Employee Leave Balance Summary'] = {
 			fieldtype: "Select",
 			options: [
 				"",
-				{ "value": "Active", "label": __("Active") },
-				{ "value": "Inactive", "label": __("Inactive") },
-				{ "value": "Suspended", "label": __("Suspended") },
-				{ "value": "Left", "label": __("Left") },
+				{ value: "Active", label: __("Active", null, "Employee") },
+				{ value: "Inactive", label: __("Inactive", null, "Employee") },
+				{ value: "Suspended", label: __("Suspended", null, "Employee") },
+				{ value: "Left", label: __("Left", null, "Employee") },
 			],
 			default: "Active",
 		}
