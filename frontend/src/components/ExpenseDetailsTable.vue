@@ -27,7 +27,7 @@
 			<FormField v-model="data.amount" :label="__('Amount')" fieldtype="Currency" reqd />
 			<FormField v-model="data.tax_rate" :label="__('Tax Rate')" fieldtype="Percent" reqd />
 			<FormField v-model="data.receipt" label="" fieldtype="Attach" :value="imageUrl" />
-			<Button v-if="data.amount > 0 && data.expense_type" class="scale-120" type="submit" @click="save" :icon="isNewRow ? 'plus-circle' : 'save'" variant="ghost" />
+			<Button v-if="data.amount > 0 && data.expense_type" class="w-full py-5 text-base" type="submit" theme="green" @click="save" :icon-right="isNewRow ? 'plus' : 'save'" variant="subtle" :label="isNewRow ? 'Insert' : 'Save'" />
 		</form>
 	</div>
 </template>
@@ -74,7 +74,7 @@ const save = () => {
 }
 
 const isNewRow = computed(() => {
-	return !data.nam
+	return !data.name
 })
 
 function getRowColor(row) {
