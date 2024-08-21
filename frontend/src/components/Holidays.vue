@@ -29,7 +29,7 @@
 			</div>
 		</div>
 
-		<EmptyState message="You have no upcoming holidays" v-else />
+		<EmptyState :message="__('You have no upcoming holidays')" v-else />
 	</div>
 
 	<ion-modal
