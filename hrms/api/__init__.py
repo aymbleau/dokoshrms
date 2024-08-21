@@ -60,6 +60,7 @@ def get_current_employee_info() -> dict:
 		],
 		as_dict=True,
 	)
+	employee["country"] = frappe.db.get_value("Company", employee.company, "country")
 	return employee
 
 
@@ -592,6 +593,11 @@ def get_company_cost_center_and_expense_account(company: str) -> dict:
 @frappe.whitelist()
 def get_doctype_fields(doctype: str) -> list[dict]:
 	fields = frappe.get_meta(doctype).fields
+	custom_labels = {ps.field_name: ps.value for ps in frappe.get_all("Property Setter", filters=dict(doc_type=doctype, property="label"), fields=["field_name", "value"])}
+	for field in fields:
+		if custom_labels.get(field.fieldname):
+			field.label = custom_labels[field.fieldname]
+
 	return [
 		field
 		for field in fields
