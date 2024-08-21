@@ -1,8 +1,8 @@
 <template>
 	<Autocomplete
-		ref="autocompleteRef"
 		size="sm"
 		v-model="value"
+		@update:query="searchText = $event"
 		:placeholder="__('Select {0}', [__(doctype)])"
 		:options="options.data"
 		:class="disabled ? 'pointer-events-none' : ''"
@@ -36,7 +36,6 @@ const props = defineProps({
 
 const emit = defineEmits(["update:modelValue"])
 
-const autocompleteRef = ref(null)
 const searchText = ref("")
 
 const value = computed({
@@ -85,7 +84,7 @@ watch(
 )
 
 watch(
-	() => autocompleteRef.value?.query,
+	() => searchText.value,
 	(val) => {
 		val = val || ""
 		if (searchText.value === val) return

@@ -113,12 +113,12 @@ async function init() {
 				highlightScanRegion: true,
 				highlightCodeOutline: true,
 				maxScansPerSecond: 5,
-				onDecodeError: (error) => {
-					if (error == "No QR code found") {
-						error = ""
-					}
-					errorMessage.value = error
-				},
+				// onDecodeError: (error) => {
+				// 	if (String(error).match(/No QR code found/)) {
+				// 		error = ""
+				// 	}
+				// 	errorMessage.value = error
+				// },
 			},
 		);
 		await qrScanner.value.start();
