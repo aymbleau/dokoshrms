@@ -41,11 +41,11 @@ const quickLinks = [
 		title: __("Claim an Expense"),
 		route: "ExpenseClaimFormView",
 	},
-	{
-		icon: markRaw(EmployeeAdvanceIcon),
-		title: __("Request an Advance"),
-		route: "EmployeeAdvanceFormView",
-	},
+	// {
+	// 	icon: markRaw(EmployeeAdvanceIcon),
+	// 	title: __("Request an Advance"),
+	// 	route: "EmployeeAdvanceFormView",
+	// },
 	{
 		icon: markRaw(ExpenseIcon),
 		title: __("New Expense"),
