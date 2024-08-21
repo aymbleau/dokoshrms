@@ -1,7 +1,7 @@
 <template>
 	<div class="w-full">
 		<TabButtons
-			:buttons="[{ label: 'My Requests' }, { label: 'Team Requests' }]"
+			:buttons="[{ label: __('My Requests'), key: 'My Requests' }, { label: __('Team Requests'), key: 'Team Requests' }]"
 			v-model="activeTab"
 		/>
 		<RequestList v-if="activeTab == 'My Requests'" :items="myRequests" />
