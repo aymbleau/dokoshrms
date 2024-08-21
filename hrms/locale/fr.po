@@ -5367,7 +5367,7 @@ msgstr "Entrez le nombre de jours de congés que vous souhaitez allouer à la p�
 #: public/frontend/assets/FormField-C444szYf.js:2
 #: src/components/FormField.vue:48
 msgid "Enter {0}"
-msgstr "Entrez {0}"
+msgstr "Entrez un·e {0}"
 
 #: hr/doctype/goal/goal_list.js:100 hr/doctype/goal/goal_list.js:108
 #: overrides/company.py:37 overrides/company.py:50
@@ -12442,7 +12442,7 @@ msgstr "Sélectionnez l'approbateur de congé, c'est à dire a personne qui appr
 #: public/frontend/assets/Link-DboolSFL.js:1 src/components/FormField.vue:21
 #: src/components/FormField.vue:123 src/components/Link.vue:6
 msgid "Select {0}"
-msgstr "Sélectionner {0}"
+msgstr "Sélectionner un·e {0}"
 
 #. Label of the self_appraisal_tab (Tab Break) field in DocType 'Appraisal'
 #: hr/doctype/appraisal/appraisal.json
@@ -13915,7 +13915,7 @@ msgstr "Au montant"
 #: payroll/doctype/salary_withholding_cycle/salary_withholding_cycle.json
 #: payroll/report/bank_remittance/bank_remittance.js:22
 msgid "To Date"
-msgstr "A la demande"
+msgstr "Date de fin"
 
 #: src/views/leave/Form.vue:165
 msgid "To Date cannot be before From Date"
