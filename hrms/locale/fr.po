@@ -3743,7 +3743,7 @@ msgstr "Description"
 msgid "Description of a Job Opening"
 msgstr "Description d'une Nouvelle Offre d'Emploi"
 
-#: src/components/TimeSheetSubmitionDialog.vue:13
+#: src/components/TimeSheetSubmitDialog.vue:13
 msgid "Deselect All"
 msgstr "Tout désélectionner"
 
@@ -3961,7 +3961,7 @@ msgstr "Voulez-vous mettre à jour la candidature {0} à {1} sur la base des ré
 msgid "Document Status"
 msgstr "Statut du document"
 
-#: src/components/TimeSheetSubmitionDialog.vue:126
+#: src/components/TimeSheetSubmitDialog.vue:126
 msgid "Document has been submitted"
 msgstr "Le document a été validé"
 
@@ -12357,7 +12357,7 @@ msgstr "Chercher un poste"
 msgid "Select"
 msgstr "Sélectionner"
 
-#: src/components/TimeSheetSubmitionDialog.vue:13
+#: src/components/TimeSheetSubmitDialog.vue:13
 msgid "Select All"
 msgstr "Tout sélectionner"
 
@@ -13264,8 +13264,8 @@ msgstr "La validation a échoué"
 #: hr/page/resource_planning_view/resource_planning_view.py:594
 #: public/js/performance/performance_feedback.js:99
 #: src/components/RequestActionSheet.vue:124
-#: src/components/TimeSheetSubmitionDialog.vue:3
-#: src/components/TimeSheetSubmitionDialog.vue:58
+#: src/components/TimeSheetSubmitDialog.vue:3
+#: src/components/TimeSheetSubmitDialog.vue:58
 msgid "Submit"
 msgstr "Valider"
 
@@ -13287,7 +13287,7 @@ msgstr "Valider la preuve"
 msgid "Submit Salary Slip"
 msgstr "Valider la Fiche de Paie"
 
-#: src/components/TimeSheetSubmitionDialog.vue:7
+#: src/components/TimeSheetSubmitDialog.vue:7
 msgid "Submit Timesheets"
 msgstr "Valider les feuilles de temps"
 
@@ -13330,7 +13330,7 @@ msgstr "Les filiales ont déjà prévu {1} postes vacants pour un budget de {2}.
 #: public/js/utils/index.js:139 src/components/CheckInPanel.vue:190
 #: src/components/FormView.vue:513 src/components/FormView.vue:546
 #: src/components/FormView.vue:568 src/components/RequestActionSheet.vue:300
-#: src/components/TimeSheetSubmitionDialog.vue:125 src/views/AppSettings.vue:95
+#: src/components/TimeSheetSubmitDialog.vue:125 src/views/AppSettings.vue:95
 msgid "Success"
 msgstr "Succès"
 

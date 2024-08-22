@@ -17,7 +17,7 @@
 						{{ __("Timesheets", null, "HRMS Scan") }}
 					</div>
 
-					<TimeSheetSubmitionDialog />
+					<TimeSheetSubmitDialog />
 
 					<div class="flex flex-col bg-white rounded overflow-auto">
 						<TimeSheetItems
@@ -48,7 +48,7 @@ import BaseLayout from "@/components/BaseLayout.vue";
 import Summary from "./Summary.vue";
 import TimeSheetItems from "@/components/TimeSheetItems.vue";
 import { timeLogsListResource } from "./timerStore";
-import TimeSheetSubmitionDialog from "../../components/TimeSheetSubmitionDialog.vue";
+import TimeSheetSubmitDialog from "../../components/TimeSheetSubmitDialog.vue";
 import TimeSheetStackColumns from '../../components/TimeSheetStackColumns.vue';
 import { onIonViewWillEnter } from "@ionic/vue";
 
