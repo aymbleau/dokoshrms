@@ -33,6 +33,7 @@ import { useElementVisibility, useRafFn } from '@vueuse/core';
 import { FeatherIcon } from 'frappe-ui';
 import { ref, defineProps, watch } from 'vue';
 import EmployeeName from '../components/EmployeeName.vue';
+import { formatDuration } from '../composables/formatDuration';
 
 const props = defineProps({
   item: {
@@ -48,17 +49,8 @@ const updateTimer = () => {
   const now = Date.now();
   const fromTime = new Date(props.item.from_time).getTime();
   const elapsed = now - fromTime;
-  const seconds = Math.floor(elapsed / 1000);
-  const minutes = Math.floor(seconds / 60);
-  const hours = Math.floor(minutes / 60);
 
-  const timeString = [
-    hours && `${hours}h`,
-    (hours || minutes) && `${minutes % 60}m`,
-    (true) && `${seconds % 60}s`,
-  ].filter(Boolean).join(" ")
-
-  progressRate.value = timeString;
+  progressRate.value = formatDuration(elapsed);
 }
 
 const { pause, resume } = useRafFn(updateTimer)
