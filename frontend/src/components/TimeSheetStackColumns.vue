@@ -9,7 +9,7 @@
 						{{ formatDuration(rangeTotalFiltered * 3.6e6, "shorter") }}
 					</template>
 					<template v-else>
-						{{ __("No data") }}
+						{{ __("No Data") }}
 					</template>
 				</div>
 

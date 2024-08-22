@@ -37,8 +37,7 @@
 							<table class="min-w-full table-auto">
 								<tbody>
 									<tr>
-										<th class="text-left font-bold">{{ __("ID") }}</th>
-										<td>
+										<td colspan="2">
 											<a
 												class="underline text-blue-700"
 												:href="`/app/timesheet/${time_sheet.name}`"
