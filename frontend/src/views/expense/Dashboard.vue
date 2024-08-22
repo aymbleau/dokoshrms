@@ -3,6 +3,11 @@
         <template #body>
             <div class="flex flex-col mt-7 mb-7 p-4 gap-7">
                 <ExpenseSummary />
+                <router-link :to="{ name: 'NewExpense' }" v-slot="{ navigate }">
+                    <Button @click="navigate" variant="solid" class="w-full py-5 text-base" icon-right="plus">
+                        {{ __("New Expense") }}
+                    </Button>
+                </router-link>
                 <div class="flex flex-col gap-4">
                     <div class="text-lg text-gray-800 font-bold">{{ __("Recent Expenses") }} </div>
                     <div class="flex flex-col bg-white rounded mt-5 overflow-auto">

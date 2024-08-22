@@ -4,12 +4,12 @@
 	</ion-button>
 	<img v-if="imageUrl" :src="imageUrl" alt="Expense Image" />
 	<div>
-		<table class="flex flex-col gap-1">
-			<th class="p-1 rounded flex flex-nowrap  gap-2">
-				<td class="text-left flex-1">{{ __("Expense") }}</td>
-				<td class="text-center flex-1">{{ __("Amount") }}</td>
-				<td class="text-left flex-1 ">{{ __("Tax Rate") }}</td>
-			</th>
+		<table class="flex flex-col gap-1" v-if="expense.expense_details?.length">
+			<tr class="p-1 rounded flex flex-nowrap gap-2">
+				<th class="text-left flex-1">{{ __("Expense") }}</th>
+				<th class="text-center flex-1">{{ __("Amount") }}</th>
+				<th class="text-left flex-1 ">{{ __("Tax Rate") }}</th>
+			</tr>
 			<template v-for="row in expense.expense_details">
 				<tr class="p-1 rounded border bg-gray-50 flex items-center gap-2" :class="getRowColor(row)" @click="setData(row)">
 					<td class="flex-1 text-lg">{{ __(row.expense_type) }}</td>
@@ -22,12 +22,16 @@
 			</template>
 		</table>
 
-		<form @submit.prevent="() => {}" class="mt-3 p-3 rounded border bg-gray-50">
+		<form @submit.prevent="() => {}" class="flex flex-col gap-2 mt-3 p-3 rounded border bg-gray-50">
 			<FormField v-model="data.expense_type" :label="__('Expense Type')" fieldtype="Link" options="Expense Claim Type" reqd />
 			<FormField v-model="data.amount" :label="__('Amount')" fieldtype="Currency" reqd />
-			<FormField v-model="data.tax_rate" :label="__('Tax Rate')" fieldtype="Percent" reqd />
+			<FormField v-if="data.tax_rate" v-model="data.tax_rate" :label="__('Tax Rate')" fieldtype="Percent" reqd />
 			<FormField v-model="data.receipt" label="" fieldtype="Attach" :value="imageUrl" />
-			<Button v-if="data.amount > 0 && data.expense_type" class="scale-120" type="submit" @click="save" :icon="isNewRow ? 'plus-circle' : 'save'" variant="ghost" />
+			<Button v-if="formValid" size="md" type="submit" :theme="formValid ? 'blue' : 'gray'" @click="save" variant="solid" :label="isNewRow ? __('Insert') : __('OK')" />
+			<div class="flex flex-row gap-2">
+				<Button v-if="formValid && data.name" @click="remove" :label="__('Delete')" class="grow" size="md" type="button" variant="solid" theme="red" />
+				<Button v-if="formValid && data.name" @click="cancel" :label="__('Cancel')" class="grow" size="md" type="reset" variant="solid" />
+			</div>
 		</form>
 	</div>
 </template>
@@ -74,37 +78,50 @@ const save = () => {
 }
 
 const isNewRow = computed(() => {
-	return !data.nam
+	return !data.name
 })
+
+const formValid = computed(() => {
+	return data.expense_type && data.amount
+})
+
+function cancel() {
+	setData()
+}
+
+function remove() {
+	emits("deleteExpenseDetail", data.name)
+	setData()
+}
 
 function getRowColor(row) {
 	if (row.name === data.name) {
-		return 'shadow-lg';
+		return 'shadow-lg border bg-yellow-200';
 	}
 }
 
 const imageUrl = ref('');
 
 async function takePicture() {
-  try {
-    const image = await Camera.getPhoto({
-      quality: 90,
-      allowEditing: true,
-      resultType: CameraResultType.Uri
-    });
+	try {
+		const image = await Camera.getPhoto({
+			quality: 90,
+			allowEditing: true,
+			resultType: CameraResultType.Uri
+		});
 
-    imageUrl.value = image.webPath;
-    data.receipt = imageUrl.value;
+		imageUrl.value = image.webPath;
+		data.receipt = imageUrl.value;
 
-    const response = await fetch(image.webPath);
-    const blob = await response.blob();
-    const file = new File([blob], "photo.png", { type: blob.type });
+		const response = await fetch(image.webPath);
+		const blob = await response.blob();
+		const file = new File([blob], "photo.png", { type: blob.type });
 
-    const fileAttachment = new FileAttachment(file);
-	emits("setReceipt", fileAttachment)
+		const fileAttachment = new FileAttachment(file);
+		emits("setReceipt", fileAttachment)
 
-  } catch (error) {
-    console.error('Error taking picture:', error);
-  }
+	} catch (error) {
+		console.error('Error taking picture:', error);
+	}
 }
 </script>
