@@ -7,17 +7,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2024-08-21 11:18+0009\n"
+"POT-Creation-Date: 2024-08-22 11:36+0009\n"
 "PO-Revision-Date: 2024-08-21 11:20+0200\n"
 "Last-Translator: contact@frappe.io\n"
-"Language-Team: contact@frappe.io\n"
 "Language: fr\n"
+"Language-Team: contact@frappe.io\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Generated-By: Babel 2.13.1\n"
-"X-Generator: Poedit 3.0.1\n"
 
 #: payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:32
 msgid ""
@@ -518,7 +517,6 @@ msgstr "Action à la validation"
 #: hr/doctype/shift_type/shift_type.js:52
 #: payroll/doctype/salary_structure/salary_structure.js:159
 #: payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:68
-#: public/frontend/assets/WorkflowActionSheet-Dl4nvbpN.js:1
 #: src/components/WorkflowActionSheet.vue:19
 msgid "Actions"
 msgstr "Actions"
@@ -603,12 +601,11 @@ msgstr "Ajouter une dépense"
 msgid "Add Feedback"
 msgstr "Ajouter un commentaire"
 
-#: public/frontend/assets/ExpenseTaxesTable-BL1hDBQx.js:1
 #: src/components/ExpenseTaxesTable.vue:118
 msgid "Add Tax"
 msgstr "Ajouter des taxes"
 
-#: public/frontend/assets/Form-4jIbeZSd.js:1 src/views/scan/Form.vue:50
+#: src/views/scan/Form.vue:50
 msgctxt "HRMS Scan"
 msgid "Add employee"
 msgstr "Ajouter employé"
@@ -617,7 +614,7 @@ msgstr "Ajouter employé"
 msgid "Add french bank holidays"
 msgstr "Ajouter les jours fériés français"
 
-#: public/frontend/assets/Form-4jIbeZSd.js:1 src/views/scan/Form.vue:49
+#: src/views/scan/Form.vue:49
 msgctxt "HRMS Scan"
 msgid "Add team"
 msgstr "Ajouter équipe"
@@ -1046,7 +1043,6 @@ msgstr "Document original"
 #: payroll/doctype/salary_component/salary_component.json
 #: payroll/doctype/salary_detail/salary_detail.json
 #: payroll/report/professional_tax_deductions/professional_tax_deductions.py:32
-#: public/frontend/assets/ExpenseDetailsTable-BAT3m82f.js:1
 #: src/components/ExpenseDetailsTable.vue:10
 #: src/components/ExpenseDetailsTable.vue:27
 msgid "Amount"
@@ -1105,7 +1101,7 @@ msgstr "Un montant de {0} a déjà été réclamé pour la composante {1}, défi
 msgid "Annual Allocation"
 msgstr "Allocation annuelle"
 
-#: setup.py:398
+#: setup.py:397
 msgid "Annual Salary"
 msgstr "Salaire Annuel"
 
@@ -1228,7 +1224,6 @@ msgstr "Postuler"
 msgid "Apply / Approve Leaves"
 msgstr "Appliquer / Approuver les Congés"
 
-#: public/frontend/assets/ListFiltersActionSheet-Dwim3iR9.js:1
 #: src/components/ListFiltersActionSheet.vue:83
 msgid "Apply Filters"
 msgstr "Appliquer des filtres"
@@ -1377,7 +1372,7 @@ msgstr "Personne évaluée"
 msgid "Appraisees: {0}"
 msgstr "Personnes évaluées: {0}"
 
-#: setup.py:390
+#: setup.py:389
 msgid "Apprentice"
 msgstr "Apprenti"
 
@@ -1412,7 +1407,6 @@ msgstr "Approuver"
 #: hr/doctype/expense_claim/expense_claim.json
 #: hr/doctype/leave_application/leave_application.json
 #: hr/doctype/shift_request/shift_request.json
-#: public/frontend/assets/ExpenseClaimSummary-CmOf2FpK.js:1
 #: src/components/ExpenseClaimSummary.vue:36
 #: src/components/RequestActionSheet.vue:282
 msgid "Approved"
@@ -1447,7 +1441,6 @@ msgstr "Archiver"
 msgid "Archived"
 msgstr "Archivé"
 
-#: public/frontend/assets/FileUploaderView-bg8WQqMc.js:1
 #: src/components/FileUploaderView.vue:53
 msgid "Are you sure you want to delete the attachment"
 msgstr "Etes-vous certain·e de vouloir supprimer cette pièce jointe ?"
@@ -1584,7 +1577,6 @@ msgstr "Joindre une preuve"
 #. Proof Submission'
 #: payroll/doctype/employee_benefit_claim/employee_benefit_claim.json
 #: payroll/doctype/employee_tax_exemption_proof_submission/employee_tax_exemption_proof_submission.json
-#: public/frontend/assets/FileUploaderView-bg8WQqMc.js:1
 #: src/components/FileUploaderView.vue:4
 #: src/components/RequestActionSheet.vue:54
 msgid "Attachments"
@@ -2115,7 +2107,7 @@ msgstr "Les congés acquis calculés seront arrondis à la valeur la plus proche
 msgid "Calculated in days"
 msgstr "Calculé en jours"
 
-#: regional/france/hr/expense_types.py:10 setup.py:326
+#: regional/france/hr/expense_types.py:10 setup.py:325
 msgid "Calls"
 msgstr "Appels"
 
@@ -2123,12 +2115,11 @@ msgstr "Appels"
 msgid "Camera"
 msgstr "Caméra"
 
-#: setup.py:395
+#: setup.py:394
 msgid "Campaign"
 msgstr "Campagne"
 
 #: hr/page/resource_planning_view/resource_planning_view.py:600
-#: public/frontend/assets/FileUploaderView-bg8WQqMc.js:1
 #: src/components/FileUploaderView.vue:65 src/components/FormView.vue:235
 #: src/components/RequestActionSheet.vue:141
 msgid "Cancel"
@@ -2222,7 +2213,7 @@ msgstr "Report"
 msgid "Carry Forwarded Leaves"
 msgstr "Congés reportés"
 
-#: setup.py:341 setup.py:342
+#: setup.py:340 setup.py:341
 msgid "Casual Leave"
 msgstr "Autres congés"
 
@@ -2326,8 +2317,7 @@ msgstr "Demander des avantages sociaux pour"
 msgid "Claim Date"
 msgstr "Date de réclamation"
 
-#: public/frontend/assets/Dashboard-BXCnaNfQ.js:1 src/views/Home.vue:41
-#: src/views/expense_claim/Dashboard.vue:17
+#: src/views/Home.vue:41 src/views/expense_claim/Dashboard.vue:17
 msgid "Claim an Expense"
 msgstr "Enregistrer une dépense"
 
@@ -2359,7 +2349,6 @@ msgstr "Demandes"
 msgid "Claims by Type"
 msgstr "Demandes par type"
 
-#: public/frontend/assets/ListFiltersActionSheet-Dwim3iR9.js:1
 #: src/components/ListFiltersActionSheet.vue:76 www/jobs/index.html:20
 #: www/jobs/index.html:351
 msgid "Clear All"
@@ -2383,9 +2372,7 @@ msgid "Click {0} to change the configuration and then resave salary slip"
 msgstr "Cliquez sur {0} pour modifier la configuration et ré-enregistrez la fiche de paie"
 
 # | msgid "Closed On"
-#: hr/doctype/goal/goal.js:88
-#: public/frontend/assets/WorkflowActionSheet-Dl4nvbpN.js:1
-#: src/components/FilePreviewModal.vue:6
+#: hr/doctype/goal/goal.js:88 src/components/FilePreviewModal.vue:6
 msgid "Close"
 msgstr "Fermer"
 
@@ -2443,7 +2430,7 @@ msgstr "Couleur"
 msgid "Comments"
 msgstr "Commentaires"
 
-#: setup.py:387
+#: setup.py:386
 msgid "Commission"
 msgstr "Commission"
 
@@ -2614,7 +2601,7 @@ msgstr "Information sur la société"
 msgid "Compensatory Leave Request"
 msgstr "Demande de congé compensatoire"
 
-#: setup.py:350 setup.py:351
+#: setup.py:349 setup.py:350
 msgid "Compensatory Off"
 msgstr "RTT"
 
@@ -2793,7 +2780,7 @@ msgid "Continue"
 msgstr "Continuer"
 
 # | msgid "Contracts"
-#: setup.py:386
+#: setup.py:385
 msgid "Contract"
 msgstr "Contrat"
 
@@ -3290,6 +3277,7 @@ msgstr "Date"
 # | msgid "Dates & Reason"
 #: hr/doctype/goal/goal_tree.js:38
 #: hr/report/daily_work_summary_replies/daily_work_summary_replies.js:16
+#: src/components/TimeSheetStackColumns.vue:39
 msgid "Date Range"
 msgstr "Intervalle de dates"
 
@@ -3321,7 +3309,7 @@ msgstr "Date de naissance"
 #: payroll/doctype/retention_bonus/retention_bonus.json
 #: payroll/doctype/salary_withholding/salary_withholding.json
 #: payroll/report/income_tax_computation/income_tax_computation.py:528
-#: payroll/report/salary_register/salary_register.py:127 setup.py:397
+#: payroll/report/salary_register/salary_register.py:127 setup.py:396
 msgid "Date of Joining"
 msgstr "Date d'embauche"
 
@@ -3484,9 +3472,6 @@ msgid "Define Opening Balance for Earning and Deductions"
 msgstr "Définir le solde d'ouverture pour les salaires et déductions"
 
 #: hr/page/resource_planning_view/resource_planning_view.py:596
-#: public/frontend/assets/ExpenseTaxesTable-BL1hDBQx.js:1
-#: public/frontend/assets/FileUploaderView-bg8WQqMc.js:1
-#: public/frontend/assets/Form-4jIbeZSd.js:1
 #: src/components/ExpenseTaxesTable.vue:104
 #: src/components/ExpensesTable.vue:107 src/components/FileUploaderView.vue:73
 #: src/components/FormView.vue:39 src/components/FormView.vue:243
@@ -3494,7 +3479,6 @@ msgstr "Définir le solde d'ouverture pour les salaires et déductions"
 msgid "Delete"
 msgstr "Supprimer"
 
-#: public/frontend/assets/FileUploaderView-bg8WQqMc.js:1
 #: src/components/FileUploaderView.vue:49
 msgid "Delete Attachment"
 msgstr "Supprimer la pièce jointe"
@@ -3625,7 +3609,7 @@ msgstr "Tournée de livraison"
 #: payroll/report/income_tax_computation/income_tax_computation.js:33
 #: payroll/report/income_tax_computation/income_tax_computation.py:515
 #: payroll/report/salary_register/salary_register.py:140
-#: public/js/salary_slip_deductions_report_filters.js:42 setup.py:403
+#: public/js/salary_slip_deductions_report_filters.js:42 setup.py:402
 #: templates/generators/job_opening.html:87
 msgid "Department"
 msgstr "Département"
@@ -3743,7 +3727,7 @@ msgstr "Description"
 msgid "Description of a Job Opening"
 msgstr "Description d'une Nouvelle Offre d'Emploi"
 
-#: src/components/TimeSheetSubmitionDialog.vue:13
+#: src/components/TimeSheetSubmitDialog.vue:19
 msgid "Deselect All"
 msgstr "Tout désélectionner"
 
@@ -3926,7 +3910,6 @@ msgstr "Désactivé"
 msgid "Disabling Push Notifications..."
 msgstr "Désactivation des notifications Push..."
 
-#: public/frontend/assets/WorkflowActionSheet-Dl4nvbpN.js:1
 #: src/components/WorkflowActionSheet.vue:108
 msgid "Dismiss"
 msgstr "Rejeter"
@@ -3961,7 +3944,7 @@ msgstr "Voulez-vous mettre à jour la candidature {0} à {1} sur la base des ré
 msgid "Document Status"
 msgstr "Statut du document"
 
-#: src/components/TimeSheetSubmitionDialog.vue:126
+#: src/components/TimeSheetSubmitDialog.vue:145
 msgid "Document has been submitted"
 msgstr "Le document a été validé"
 
@@ -3969,9 +3952,7 @@ msgstr "Le document a été validé"
 msgid "Document {0} failed!"
 msgstr "L'{0} du document a échouée"
 
-#: public/frontend/assets/BaseLayout-CScSIoo8.js:1
-#: public/frontend/assets/Login-a6EVx6rC.js:2 src/components/BaseLayout.vue:9
-#: src/views/Login.vue:10
+#: src/components/BaseLayout.vue:9 src/views/Login.vue:10
 msgid "Dokos HR"
 msgstr "Dokos RH"
 
@@ -3980,7 +3961,6 @@ msgstr "Dokos RH"
 msgid "Domestic"
 msgstr "National"
 
-#: public/frontend/assets/Detail-BmiZOZaG.js:1
 #: src/views/salary_slip/Detail.vue:39
 msgid "Download PDF"
 msgstr "Télécharger le PDF"
@@ -4045,10 +4025,14 @@ msgstr "Salaire avec structure remplacée en double"
 msgid "Duplicate Salary Withholding"
 msgstr "Prélèvement à la source en double"
 
-#: public/frontend/assets/Form-4jIbeZSd.js:1 src/views/scan/Form.vue:84
+#: src/views/scan/Form.vue:84
 msgctxt "HRMS Scan"
 msgid "Duplicate as timer"
 msgstr "Dupliquer en minuteur"
+
+#: src/components/TimeSheetSubmitDialog.vue:51
+msgid "Duration"
+msgstr "Durée"
 
 # | msgid "Evaluation Date"
 #. Label of the duration (Int) field in DocType 'Employee Boarding Activity'
@@ -4173,7 +4157,6 @@ msgstr "Modifier"
 msgid "Edit Expense Item"
 msgstr "Modifier la dépense"
 
-#: public/frontend/assets/ExpenseTaxesTable-BL1hDBQx.js:1
 #: src/components/ExpenseTaxesTable.vue:220
 msgid "Edit Expense Tax"
 msgstr "Modifier les taxes liées aux dépenses"
@@ -4202,7 +4185,7 @@ msgstr "Effectif à partir du"
 #. Settings'
 #: hr/doctype/employee_referral/employee_referral.json
 #: payroll/doctype/payroll_settings/payroll_settings.json
-#: public/frontend/assets/Login-a6EVx6rC.js:2 src/views/Login.vue:21
+#: src/views/Login.vue:21
 msgid "Email"
 msgstr "Email"
 
@@ -4432,7 +4415,6 @@ msgstr "Numéro de compte de l'employé"
 msgid "Employee Advance"
 msgstr "Avance versée aux employés"
 
-#: public/frontend/assets/Dashboard-BXCnaNfQ.js:1
 #: src/views/expense_claim/Dashboard.vue:35
 msgid "Employee Advance Balance"
 msgstr "Solde des avances aux employés"
@@ -4451,8 +4433,7 @@ msgid "Employee Advance Summary"
 msgstr "Avances aux employés"
 
 # | msgid "Employee Advance"
-#: overrides/company.py:113 public/frontend/assets/List-DJ_9gnYk.js:1
-#: src/views/employee_advance/List.vue:5
+#: overrides/company.py:113 src/views/employee_advance/List.vue:5
 msgid "Employee Advances"
 msgstr "Avance versée aux employés"
 
@@ -4494,7 +4475,7 @@ msgstr "Requête d'avantages sociaux"
 #. Label of the employee_benefits (Table) field in DocType 'Employee Benefit
 #. Application'
 #: payroll/doctype/employee_benefit_application/employee_benefit_application.json
-#: setup.py:400
+#: setup.py:399
 msgid "Employee Benefits"
 msgstr "Avantages de l'Employé"
 
@@ -4881,7 +4862,7 @@ msgstr "Historique des propriétés des champs de la fiche employé"
 #: hr/doctype/employee_referral/employee_referral.py:40
 #: hr/doctype/job_applicant/job_applicant.json
 #: hr/doctype/job_requisition/job_requisition.js:18
-#: hr/workspace/recruitment/recruitment.json setup.py:394
+#: hr/workspace/recruitment/recruitment.json setup.py:393
 msgid "Employee Referral"
 msgstr "Recommandations"
 
@@ -5110,6 +5091,7 @@ msgstr "Employé : {0} doit avoir accompli au moins {1} ans pour bénéficier de
 #: hr/doctype/training_event/training_event.json
 #: hr/doctype/training_result/training_result.json
 #: payroll/doctype/payroll_entry/payroll_entry.json
+#: src/components/TimeSheetStackColumns.vue:52
 msgid "Employees"
 msgstr "Employés"
 
@@ -5334,6 +5316,7 @@ msgstr "Fin"
 #: payroll/doctype/payroll_period_date/payroll_period_date.json
 #: payroll/doctype/salary_slip/salary_slip.json
 #: payroll/report/salary_register/salary_register.py:167
+#: src/components/TimeSheetSubmitDialog.vue:59
 msgid "End Date"
 msgstr "Date de fin"
 
@@ -5382,7 +5365,6 @@ msgstr "Entrez les heures travaillées standards pour un jour de travail normal.
 msgid "Enter the number of leaves you want to allocate for the period."
 msgstr "Entrez le nombre de jours de congés que vous souhaitez allouer à la période."
 
-#: public/frontend/assets/FormField-CQkbArlO.js:2
 #: src/components/FormField.vue:48
 msgid "Enter {0}"
 msgstr "Entrez un·e {0}"
@@ -5628,8 +5610,8 @@ msgstr "Questionnaire de départ"
 
 #: hr/doctype/exit_interview/test_exit_interview.py:108
 #: hr/doctype/exit_interview/test_exit_interview.py:118
-#: hr/doctype/exit_interview/test_exit_interview.py:120 setup.py:475
-#: setup.py:477 setup.py:498
+#: hr/doctype/exit_interview/test_exit_interview.py:120 setup.py:474
+#: setup.py:476 setup.py:497
 msgid "Exit Questionnaire Notification"
 msgstr "Notification de questionnaire de départ"
 
@@ -5709,9 +5691,7 @@ msgstr "Compétences attendues"
 #: hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hr/doctype/vehicle_service/vehicle_service.json
 #: hr/workspace/expense_claims/expense_claims.json
-#: overrides/dashboard_overrides.py:34
-#: public/frontend/assets/ExpenseDetailsTable-BAT3m82f.js:1
-#: src/components/ExpenseDetailsTable.vue:2
+#: overrides/dashboard_overrides.py:34 src/components/ExpenseDetailsTable.vue:2
 #: src/components/ExpenseDetailsTable.vue:9
 msgid "Expense"
 msgstr "Dépense"
@@ -5765,7 +5745,6 @@ msgstr "Avance sur Note de Frais"
 msgid "Expense Claim Detail"
 msgstr "Détail de la note de frais"
 
-#: public/frontend/assets/ExpenseClaimSummary-CmOf2FpK.js:1
 #: src/components/ExpenseClaimSummary.vue:3
 msgid "Expense Claim Summary"
 msgstr "Récapitulatif des notes de frais"
@@ -5797,7 +5776,6 @@ msgstr "Note de Frais {0} existe déjà pour l'Indémnité Kilométrique"
 #: hr/dashboard_chart/expense_claims/expense_claims.json
 #: hr/doctype/expense_claim_type/expense_claim_type_list.js:6
 #: hr/workspace/expense_claims/expense_claims.json
-#: public/frontend/assets/Dashboard-BXCnaNfQ.js:1
 #: src/views/expense_claim/Dashboard.vue:2
 msgid "Expense Claims"
 msgstr "Notes de frais"
@@ -5836,12 +5814,10 @@ msgstr "Article de dépense"
 msgid "Expense Proof"
 msgstr "Preuves de dépense"
 
-#: public/frontend/assets/ExpenseSummary-BEQxn3m3.js:1
 #: src/components/ExpenseSummary.vue:3
 msgid "Expense Summary This Month"
 msgstr "Récapitulatif des dépenses du mois"
 
-#: public/frontend/assets/ExpenseTaxesTable-BL1hDBQx.js:1
 #: src/components/ExpenseTaxesTable.vue:218
 msgid "Expense Tax"
 msgstr "Taxes sur les dépenses"
@@ -5862,7 +5838,6 @@ msgstr "Frais et charges de la note de frais"
 #. Label of the expense_type (Link) field in DocType 'Travel Request Costing'
 #: hr/doctype/expense_tax_row/expense_tax_row.json
 #: hr/doctype/travel_request_costing/travel_request_costing.json
-#: public/frontend/assets/ExpenseDetailsTable-BAT3m82f.js:1
 #: src/components/ExpenseDetailsTable.vue:26
 msgid "Expense Type"
 msgstr "Type de dépense"
@@ -6069,7 +6044,6 @@ msgstr "Récupération de votre géolocalisation"
 msgid "Field Name"
 msgstr "Nom du champ"
 
-#: public/frontend/assets/WorkflowActionSheet-Dl4nvbpN.js:1
 #: src/components/FilePreviewModal.vue:4
 msgid "File Preview"
 msgstr "Prévisualisation du fichier"
@@ -6114,7 +6088,6 @@ msgstr "Liste filtrée"
 #. Attendance Tool'
 #: hr/doctype/appraisal_cycle/appraisal_cycle.json
 #: hr/doctype/employee_attendance_tool/employee_attendance_tool.json
-#: public/frontend/assets/ListFiltersActionSheet-Dwim3iR9.js:1
 #: src/components/ListFiltersActionSheet.vue:7 www/jobs/index.html:19
 #: www/jobs/index.html:312
 msgid "Filters"
@@ -6200,7 +6173,7 @@ msgstr "En attente de la fiche de règlement final"
 msgid "Follow via Email"
 msgstr "Suivre par email"
 
-#: regional/france/hr/expense_types.py:10 setup.py:327
+#: regional/france/hr/expense_types.py:10 setup.py:326
 msgid "Food"
 msgstr "Alimentation"
 
@@ -6443,7 +6416,7 @@ msgstr "Solde de tout compte"
 msgid "Full and Final Statement"
 msgstr "Fiche de règlement final"
 
-#: setup.py:383
+#: setup.py:382
 msgid "Full-time"
 msgstr "Temps Plein"
 
@@ -6546,12 +6519,11 @@ msgstr "Installez l'application sur votre iPhone pour un accès rapide & une mei
 msgid "Gluten Free"
 msgstr "Sans gluten"
 
-#: public/frontend/assets/InvalidEmployee-DoS7hBsJ.js:1
 #: src/views/InvalidEmployee.vue:12
 msgid "Go to Login"
 msgstr "Se connecter"
 
-#: public/frontend/assets/Login-a6EVx6rC.js:2 src/views/Login.vue:59
+#: src/views/Login.vue:59
 msgid "Go to Reset Password page"
 msgstr "Page de réinitialisation de mot de passe"
 
@@ -7036,7 +7008,7 @@ msgstr "Congé"
 #: hr/doctype/shift_type/shift_type.json
 #: hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.js:22
 #: hr/report/leave_ledger/leave_ledger.py:111 hr/workspace/leaves/leaves.json
-#: public/frontend/assets/Holidays-B5yuX6ip.js:1 src/components/Holidays.vue:44
+#: src/components/Holidays.vue:44
 msgid "Holiday List"
 msgstr "Liste de jours fériés"
 
@@ -7336,7 +7308,7 @@ msgid "Incentive Amount"
 msgstr "Montant des avantages"
 
 #. Label of a Card Break in the Salary Payout Workspace
-#: payroll/workspace/salary_payout/salary_payout.json setup.py:408
+#: payroll/workspace/salary_payout/salary_payout.json setup.py:407
 msgid "Incentives"
 msgstr "Avantages"
 
@@ -7504,7 +7476,7 @@ msgstr "Compte de revenus des intérêts"
 msgid "Intermediate"
 msgstr "Intermédiaire"
 
-#: setup.py:389
+#: setup.py:388
 msgid "Intern"
 msgstr "Stagiaire"
 
@@ -7554,8 +7526,8 @@ msgstr "Commentaire"
 #: hr/doctype/interview/test_interview.py:302
 #: hr/doctype/interview/test_interview.py:311
 #: hr/doctype/interview/test_interview.py:313
-#: hr/doctype/interview/test_interview.py:320 setup.py:461 setup.py:463
-#: setup.py:496
+#: hr/doctype/interview/test_interview.py:320 setup.py:460 setup.py:462
+#: setup.py:495
 msgid "Interview Feedback Reminder"
 msgstr "Rappel de retour d'entretien"
 
@@ -7573,8 +7545,8 @@ msgstr "L'entretien n'a pas été re-planifié"
 #: hr/doctype/interview/test_interview.py:286
 #: hr/doctype/interview/test_interview.py:295
 #: hr/doctype/interview/test_interview.py:297
-#: hr/doctype/interview/test_interview.py:319 setup.py:449 setup.py:451
-#: setup.py:492
+#: hr/doctype/interview/test_interview.py:319 setup.py:448 setup.py:450
+#: setup.py:491
 msgid "Interview Reminder"
 msgstr "Rappel d'entretien"
 
@@ -7935,7 +7907,7 @@ msgstr "Statut de candidatures"
 #. Label of the job_description_tab (Tab Break) field in DocType 'Job
 #. Requisition'
 #. Label of the description (Text Editor) field in DocType 'Job Requisition'
-#: hr/doctype/job_requisition/job_requisition.json setup.py:404
+#: hr/doctype/job_requisition/job_requisition.json setup.py:403
 msgid "Job Description"
 msgstr "Description du poste"
 
@@ -8279,7 +8251,7 @@ msgstr "Notification de demande de congés"
 msgid "Leave Application period cannot be across two non-consecutive leave allocations {0} and {1}."
 msgstr "La période de demande de congé ne peut pas être comprise entre deux allocations de congé non consécutives {0} et {1}."
 
-#: setup.py:426 setup.py:428 setup.py:488
+#: setup.py:425 setup.py:427 setup.py:487
 msgid "Leave Approval Notification"
 msgstr "Notification d'approbation de congés"
 
@@ -8310,7 +8282,6 @@ msgstr "Nom de l'approbateur de congés"
 
 #. Label of the leave_balance (Float) field in DocType 'Leave Encashment'
 #: hr/doctype/leave_encashment/leave_encashment.json
-#: public/frontend/assets/LeaveBalance-CTVOyMmt.js:1
 #: src/components/LeaveBalance.vue:4
 msgid "Leave Balance"
 msgstr "Solde de congés"
@@ -8388,7 +8359,7 @@ msgstr "Congés accumulés à encaisser"
 msgid "Leave Encashment Amount Per Day"
 msgstr "Montant d'encaissement des congés par jour"
 
-#: public/frontend/assets/List-nvfNFqL5.js:1 src/views/leave/List.vue:5
+#: src/views/leave/List.vue:5
 msgid "Leave History"
 msgstr "Historique des congés"
 
@@ -8471,7 +8442,7 @@ msgstr "Détails de la politique de congés"
 msgid "Leave Policy: {0} already assigned for Employee {1} for period {2} to {3}"
 msgstr "Politique de congés: {0} a déjà été attribué à l'employé {1} pour la période {2} à {3}"
 
-#: setup.py:435 setup.py:437 setup.py:489
+#: setup.py:434 setup.py:436 setup.py:488
 msgid "Leave Status Notification"
 msgstr "Notification de statut des congés"
 
@@ -8560,8 +8531,8 @@ msgstr "Types de congés"
 
 #. Label of the leave_without_pay (Float) field in DocType 'Salary Slip'
 #: payroll/doctype/salary_slip/salary_slip.json
-#: payroll/report/salary_register/salary_register.py:173 setup.py:375
-#: setup.py:376
+#: payroll/report/salary_register/salary_register.py:173 setup.py:374
+#: setup.py:375
 msgid "Leave Without Pay"
 msgstr "Congés sans solde"
 
@@ -8637,7 +8608,6 @@ msgstr "Congé(s) pris"
 msgid "Leaves"
 msgstr "Congés"
 
-#: public/frontend/assets/Dashboard-CXfLZ9yE.js:1
 #: src/views/leave/Dashboard.vue:2
 msgid "Leaves & Holidays"
 msgstr "Congés & Jours fériés"
@@ -8657,7 +8627,7 @@ msgstr "Congés en attente d'approbation"
 msgid "Leaves for the Leave Type {0} won't be carry-forwarded since carry-forwarding is disabled."
 msgstr "Les congés pour le type de congé {0} ne seront pas reportés puisque le report est désactivé."
 
-#: setup.py:406
+#: setup.py:405
 msgid "Leaves per Year"
 msgstr "Congés par Année"
 
@@ -8722,7 +8692,7 @@ msgstr "Le projet {} et les tâches ont été supprimés."
 msgid "Links"
 msgstr "Liens rapides"
 
-#: src/views/scan/Dashboard.vue:34
+#: src/views/scan/Dashboard.vue:36
 msgid "Load more"
 msgstr "Charger plus d'éléments"
 
@@ -8799,12 +8769,10 @@ msgstr "Type d'enregistrement"
 msgid "Log Type is required for check-ins falling in the shift: {0}."
 msgstr "Le type de journal est obligatoire pour les enregistrements entrants du quart: {0}"
 
-#: public/frontend/assets/Login-a6EVx6rC.js:2 src/views/Login.vue:14
-#: src/views/Login.vue:40
+#: src/views/Login.vue:14 src/views/Login.vue:40
 msgid "Login"
 msgstr "Se connecter"
 
-#: public/frontend/assets/InvalidEmployee-DoS7hBsJ.js:1
 #: src/views/InvalidEmployee.vue:7
 msgid "Login Failed"
 msgstr "La connexion a échoué"
@@ -8874,7 +8842,6 @@ msgstr "Manuelle"
 msgid "Manual Rating"
 msgstr "Notation manuelle"
 
-#: public/frontend/assets/Dashboard-BdOSrvbC.js:1
 #: src/views/scan/Dashboard.vue:9
 msgctxt "HRMS Scan"
 msgid "Manual entry"
@@ -8901,7 +8868,6 @@ msgstr "Marquer la présence"
 msgid "Mark Auto Attendance on Holidays"
 msgstr "Enregistrer automatiquement les présences pendant les congés"
 
-#: public/frontend/assets/Notifications-BGk-4URa.js:1
 #: src/views/Notifications.vue:49
 msgid "Mark all as read"
 msgstr "Tout marquer comme lu"
@@ -8971,12 +8937,12 @@ msgstr "Enregistrement de la présence"
 msgid "Masters"
 msgstr "Données de base"
 
-#. Workspace header for Employee Lifecycle Workspace
-#. Workspace header for Expense Claims Workspace
-#. Workspace header for Leaves Workspace
-#. Workspace header for Recruitment Workspace
-#. Workspace header for Shift & Attendance Workspace
-#. Workspace header for Tax & Benefits Workspace
+#. Header text in the Employee Lifecycle Workspace
+#. Header text in the Expense Claims Workspace
+#. Header text in the Leaves Workspace
+#. Header text in the Recruitment Workspace
+#. Header text in the Shift & Attendance Workspace
+#. Header text in the Tax & Benefits Workspace
 #: hr/workspace/employee_lifecycle/employee_lifecycle.json
 #: hr/workspace/expense_claims/expense_claims.json
 #: hr/workspace/leaves/leaves.json hr/workspace/recruitment/recruitment.json
@@ -8985,7 +8951,7 @@ msgstr "Données de base"
 msgid "Masters &amp; Reports"
 msgstr "Données de base &amp; Rapports"
 
-#. Workspace header for Performance Workspace
+#. Header text in the Performance Workspace
 #: hr/workspace/performance/performance.json
 msgid "Masters &amp; Transactions"
 msgstr "Données de base &amp; Transactions"
@@ -9157,7 +9123,7 @@ msgstr "Mai"
 msgid "Meal Preference"
 msgstr "Préférence pour le repas"
 
-#: regional/france/hr/expense_types.py:10 setup.py:328
+#: regional/france/hr/expense_types.py:10 setup.py:327
 msgid "Medical"
 msgstr "Médical"
 
@@ -9340,11 +9306,10 @@ msgstr "Affectations de quart multiples"
 msgid "My Account"
 msgstr "Mon compte"
 
-#: public/frontend/assets/List-nvfNFqL5.js:1 src/views/leave/List.vue:17
+#: src/views/leave/List.vue:17
 msgid "My Leaves"
 msgstr "Mes congés"
 
-#: public/frontend/assets/RequestPanel-U9qcv8dK.js:1
 #: src/components/RequestPanel.vue:4
 msgid "My Requests"
 msgstr "Mes demandes"
@@ -9431,7 +9396,7 @@ msgstr "Le salaire net ne peut pas être négatif"
 #. Label of the new (Data) field in DocType 'Employee Property History'
 #: hr/doctype/employee_property_history/employee_property_history.json
 #: hr/employee_property_update.js:114 hr/employee_property_update.js:159
-#: public/frontend/assets/ListView-Bvf_0CyZ.js:1 src/components/ListView.vue:34
+#: src/components/ListView.vue:34
 msgid "New"
 msgstr "Nouveau·elle"
 
@@ -9453,7 +9418,6 @@ msgstr "Nouvelle dépense"
 msgid "New Expense Item"
 msgstr "Nouvelle ligne de dépense"
 
-#: public/frontend/assets/ExpenseTaxesTable-BL1hDBQx.js:1
 #: src/components/ExpenseTaxesTable.vue:220
 msgid "New Expense Tax"
 msgstr "Nouvelle taxe sur les dépenses"
@@ -9504,7 +9468,7 @@ msgid "No"
 msgstr "Non"
 
 #: hr/doctype/employee_attendance_tool/employee_attendance_tool.js:123
-#: public/js/utils/index.js:80
+#: public/js/utils/index.js:80 src/components/TimeSheetStackColumns.vue:12
 msgid "No Data"
 msgstr "Aucune donnée"
 
@@ -9561,7 +9525,6 @@ msgstr "Aucune demande de quart n'a été sélectionnée"
 msgid "No Staffing Plans found for this Designation"
 msgstr "Aucun plan de dotation trouvé pour ce poste"
 
-#: public/frontend/assets/InvalidEmployee-DoS7hBsJ.js:1
 #: src/views/InvalidEmployee.vue:8
 msgid "No active employee found associated with the email ID {0}. Try logging in with your employee email ID or contact your HR manager for access."
 msgstr "Aucun employé actif associé avec l'adresse email {0} n'a pu être trouvé. Veuillez vous connecter avec votre identifiant d'email employé ou contactez votre responsable RH pour avoir accès."
@@ -9574,7 +9537,6 @@ msgstr "Aucune Structure de Salaire active ou par défaut trouvée pour employé
 msgid "No additional expenses has been added"
 msgstr "Aucune dépense additionnelle n'a été ajoutée"
 
-#: public/frontend/assets/ExpenseAdvancesTable-NIS2C7X9.js:1
 #: src/components/ExpenseAdvancesTable.vue:63
 msgid "No advances found"
 msgstr "Aucune avance n'a pu être trouvée"
@@ -9665,7 +9627,6 @@ msgstr "Pas de réponse de"
 msgid "No salary slip found to submit for the above selected criteria OR salary slip already submitted"
 msgstr "Aucune fiche de paie ne peut être soumise pour les critères sélectionnés ci-dessus OU la fiche de paie est déjà soumise"
 
-#: public/frontend/assets/Dashboard-B-8bWbUm.js:1
 #: src/views/salary_slip/Dashboard.vue:50
 msgid "No salary slips found"
 msgstr "Aucune fiche de paie n'a pu être trouvée"
@@ -9684,7 +9645,7 @@ msgstr "Aucun utilisateur trouvé pour cet employé"
 msgid "No {0} Selected"
 msgstr "Aucun {0} n'a été sélectionné"
 
-#: public/frontend/assets/ListView-Bvf_0CyZ.js:1 src/components/ListView.vue:82
+#: src/components/ListView.vue:82
 msgid "No {0} found"
 msgstr "Aucun·e {0} n'a été trouvé·e"
 
@@ -9769,11 +9730,10 @@ msgstr "Notes"
 msgid "Nothing to change"
 msgstr "Rien à changer"
 
-#: setup.py:407
+#: setup.py:406
 msgid "Notice Period"
 msgstr "Période de Préavis"
 
-#: public/frontend/assets/Notifications-BGk-4URa.js:1
 #: src/views/Notifications.vue:17
 msgid "Notifications"
 msgstr "Notifications"
@@ -9822,7 +9782,7 @@ msgstr "Nombre de jours ne pouvant être encaissé pour ce type de congés. Chaq
 msgid "Number of leaves eligible for encashment based on leave type settings"
 msgstr "Nombre de jours de congés éligibles à l'encaissement sur la base des paramètres du type de congés"
 
-#: public/frontend/assets/Form-4jIbeZSd.js:1 src/views/scan/Form.vue:66
+#: src/views/scan/Form.vue:66
 msgid "OK"
 msgstr "OK"
 
@@ -10061,7 +10021,7 @@ msgstr "Autres paramètres"
 msgid "Other Taxes and Charges"
 msgstr "Autres frais et taxes"
 
-#: regional/france/hr/expense_types.py:10 setup.py:329
+#: regional/france/hr/expense_types.py:10 setup.py:328
 msgid "Others"
 msgstr "Autres"
 
@@ -10196,7 +10156,7 @@ msgstr "Paramètre"
 msgid "Parent Goal"
 msgstr "Objectif parent"
 
-#: setup.py:384
+#: setup.py:383
 msgid "Part-time"
 msgstr "Temps-Partiel"
 
@@ -10219,7 +10179,7 @@ msgstr "Partiellement réclamé et remboursé"
 msgid "Passport Number"
 msgstr "Numéro de passeport"
 
-#: public/frontend/assets/Login-a6EVx6rC.js:2 src/views/Login.vue:28
+#: src/views/Login.vue:28
 msgid "Password"
 msgstr "Mot de passe"
 
@@ -10450,7 +10410,6 @@ msgstr "Compte de paie"
 #: payroll/doctype/payroll_period/payroll_period.json
 #: payroll/report/income_tax_computation/income_tax_computation.js:18
 #: payroll/workspace/salary_payout/salary_payout.json
-#: public/frontend/assets/Dashboard-B-8bWbUm.js:1
 #: src/views/salary_slip/Dashboard.vue:21
 msgid "Payroll Period"
 msgstr "Période de paie"
@@ -10500,7 +10459,6 @@ msgstr "La date de paie ne peut pas être avant la date d'embauche de l'employé
 #: hr/doctype/exit_interview/exit_interview.json hr/doctype/goal/goal.json
 #: hr/doctype/interview/interview.json
 #: hr/doctype/job_requisition/job_requisition.json
-#: public/frontend/assets/ExpenseClaimSummary-CmOf2FpK.js:1
 #: src/components/ExpenseClaimSummary.vue:20
 msgid "Pending"
 msgstr "En attente"
@@ -10599,7 +10557,7 @@ msgstr "Valider définitivement {0}"
 msgid "Phone Number"
 msgstr "N° de téléphone"
 
-#: setup.py:388
+#: setup.py:387
 msgid "Piecework"
 msgstr "Travail à la Pièce"
 
@@ -10711,7 +10669,7 @@ msgstr "Veuillez sélectionner une date."
 msgid "Please select an Applicant"
 msgstr "Veuillez sélectionner un candidat"
 
-#: src/views/scan/timerStore.js:96
+#: src/views/scan/timerStore.js:97
 msgid "Please select an activity type."
 msgstr "Veuillez sélectionner un type d'activité."
 
@@ -10952,15 +10910,15 @@ msgstr "Imprimé le"
 msgid "Printing Details"
 msgstr "Détails d'impression"
 
-#: setup.py:367 setup.py:368
+#: setup.py:366 setup.py:367
 msgid "Privilege Leave"
 msgstr "Congés payés"
 
-#: setup.py:385
+#: setup.py:384
 msgid "Probation"
 msgstr "Essai"
 
-#: setup.py:399
+#: setup.py:398
 msgid "Probationary Period"
 msgstr "Période d'Essai"
 
@@ -11188,9 +11146,8 @@ msgid "Quick Filters"
 msgstr "Filtres rapides"
 
 #. Label of a Card Break in the Payroll Workspace
-#: payroll/workspace/payroll/payroll.json
-#: public/frontend/assets/QuickLinks-Cy3jrNYf.js:1
-#: src/components/QuickLinks.vue:3 src/views/Home.vue:6
+#: payroll/workspace/payroll/payroll.json src/components/QuickLinks.vue:3
+#: src/views/Home.vue:6
 msgid "Quick Links"
 msgstr "Liens rapides"
 
@@ -11294,13 +11251,10 @@ msgstr "Reçu"
 msgid "Receivables"
 msgstr "Créances"
 
-#: public/frontend/assets/Dashboard-BXCnaNfQ.js:1
-#: public/frontend/assets/Dashboard-nAiHxH7L.js:1
 #: src/views/expense/Dashboard.vue:7 src/views/expense_claim/Dashboard.vue:23
 msgid "Recent Expenses"
 msgstr "Dépenses récentes"
 
-#: public/frontend/assets/Dashboard-CXfLZ9yE.js:1
 #: src/views/leave/Dashboard.vue:21
 msgid "Recent Leaves"
 msgstr "Congés récents"
@@ -11456,7 +11410,6 @@ msgstr "Rejeter la recommandation d'employé"
 #: hr/doctype/job_requisition/job_requisition.json
 #: hr/doctype/leave_application/leave_application.json
 #: hr/doctype/shift_request/shift_request.json
-#: public/frontend/assets/ExpenseClaimSummary-CmOf2FpK.js:1
 #: src/components/ExpenseClaimSummary.vue:53
 msgid "Rejected"
 msgstr "Rejeté"
@@ -11551,7 +11504,7 @@ msgstr "Rappel"
 msgid "Reminders"
 msgstr "Rappels"
 
-#: public/frontend/assets/Form-4jIbeZSd.js:1 src/views/scan/Form.vue:46
+#: src/views/scan/Form.vue:46
 msgid "Remove"
 msgstr "Supprimer"
 
@@ -11606,7 +11559,7 @@ msgstr "Réponses"
 msgid "Reports"
 msgstr "Rapports"
 
-#. Workspace header for HR Workspace
+#. Header text in the HR Workspace
 #: hr/workspace/hr/hr.json
 msgid "Reports &amp; Masters"
 msgstr "Données de base &amp; Rapports"
@@ -11624,12 +11577,10 @@ msgstr "Responsable hiérarchique"
 msgid "Request Leave"
 msgstr "Demander un congé"
 
-#: public/frontend/assets/Dashboard-CXfLZ9yE.js:1
 #: src/views/leave/Dashboard.vue:17
 msgid "Request a Leave"
 msgstr "Demander un congé"
 
-#: public/frontend/assets/EmployeeAdvanceBalance-UloLcZ3t.js:1
 #: src/components/EmployeeAdvanceBalance.vue:21 src/views/Home.vue:46
 msgid "Request an Advance"
 msgstr "Demander une avance"
@@ -11664,7 +11615,7 @@ msgstr "Obligatoire pour la création d'un employé"
 msgid "Reschedule Interview"
 msgstr "Re-planifier l'entretien"
 
-#: public/frontend/assets/Login-a6EVx6rC.js:2 src/views/Login.vue:48
+#: src/views/Login.vue:48
 msgid "Reset Password"
 msgstr "Réinitialiser le mot de passe"
 
@@ -11706,11 +11657,11 @@ msgstr "Résolu par"
 msgid "Resource Planning"
 msgstr "Planification de ressources"
 
-#: setup.py:405
+#: setup.py:404
 msgid "Responsibilities"
 msgstr "Responsabilités"
 
-#: src/views/scan/timerStore.js:165
+#: src/views/scan/timerStore.js:167
 msgid "Restore"
 msgstr "Restaurer"
 
@@ -12145,7 +12096,6 @@ msgstr "Erreur pour la fiche de paie {0} et l'écriture de paie {0}"
 msgid "Salary Slip {0} failed. You can resolve the {1} and retry {0}."
 msgstr "La {0} de la fiche de paie a généré une erreur. Vous pouvez résoudre l'{1} et relancer la {0}"
 
-#: public/frontend/assets/Dashboard-B-8bWbUm.js:1
 #: src/views/salary_slip/Dashboard.vue:2
 msgid "Salary Slips"
 msgstr "Fiches de paie"
@@ -12303,12 +12253,11 @@ msgstr "Le Montant Approuvé ne peut pas être supérieur au Montant Réclamé �
 msgid "Saturday"
 msgstr "Samedi"
 
-#: public/frontend/assets/Form-4jIbeZSd.js:1 src/views/scan/Form.vue:66
+#: src/views/scan/Form.vue:66
 msgid "Save"
 msgstr "Enregistrer"
 
-#: public/frontend/assets/Dashboard-BdOSrvbC.js:1 src/views/Home.vue:31
-#: src/views/scan/Dashboard.vue:2
+#: src/views/Home.vue:31 src/views/scan/Dashboard.vue:2
 msgctxt "HRMS Scan"
 msgid "Scan a QR code"
 msgstr "Scanner un code QR"
@@ -12357,7 +12306,7 @@ msgstr "Chercher un poste"
 msgid "Select"
 msgstr "Sélectionner"
 
-#: src/components/TimeSheetSubmitionDialog.vue:13
+#: src/components/TimeSheetSubmitDialog.vue:19
 msgid "Select All"
 msgstr "Tout sélectionner"
 
@@ -12402,7 +12351,6 @@ msgstr "Sélectionner une compte de paiement pour faire l'écriture bancaire"
 msgid "Select Payroll Frequency."
 msgstr "Sélectionnez la fréquence de la paie."
 
-#: public/frontend/assets/Dashboard-B-8bWbUm.js:1
 #: src/views/salary_slip/Dashboard.vue:23
 msgid "Select Payroll Period"
 msgstr "Sélectionner la période de paie"
@@ -12474,9 +12422,8 @@ msgstr "Sélectionnez le type de congés que l'employé veut demander, comme un 
 msgid "Select your Leave Approver i.e. the person who approves or rejects your leaves."
 msgstr "Sélectionnez l'approbateur de congé, c'est à dire a personne qui approuve our rejette votre demande de congés."
 
-#: public/frontend/assets/FormField-CQkbArlO.js:2
-#: public/frontend/assets/Link-BCjvDyhE.js:1 src/components/FormField.vue:21
-#: src/components/FormField.vue:123 src/components/Link.vue:6
+#: src/components/FormField.vue:21 src/components/FormField.vue:123
+#: src/components/Link.vue:6
 msgid "Select {0}"
 msgstr "Sélectionner un·e {0}"
 
@@ -12736,7 +12683,6 @@ msgstr "Paramètres"
 msgid "Settings Missing"
 msgstr "Paramètres manquants"
 
-#: public/frontend/assets/ExpenseAdvancesTable-NIS2C7X9.js:1
 #: src/components/ExpenseAdvancesTable.vue:4
 msgid "Settle against Advances"
 msgstr "Réconcilier avec les avances"
@@ -12954,7 +12900,7 @@ msgstr "Afficher la Fiche de Salaire"
 msgid "Showing"
 msgstr "Affichage de"
 
-#: setup.py:359 setup.py:360
+#: setup.py:358 setup.py:359
 msgid "Sick Leave"
 msgstr "Congés maladie"
 
@@ -13102,6 +13048,7 @@ msgstr "Début"
 #: payroll/doctype/payroll_period_date/payroll_period_date.json
 #: payroll/doctype/salary_slip/salary_slip.json
 #: payroll/report/salary_register/salary_register.py:161
+#: src/components/TimeSheetSubmitDialog.vue:55
 msgid "Start Date"
 msgstr "Date de début"
 
@@ -13123,7 +13070,7 @@ msgstr "Les dates de début et de fin sont dans une période de paie invalide. I
 msgid "Start and end dates not in a valid Payroll Period, cannot calculate {0}."
 msgstr "Les dates de début et de fin ne figurant pas dans une période de paie valide, le système ne peut pas calculer {0}."
 
-#: public/frontend/assets/Form-4jIbeZSd.js:1 src/views/scan/Form.vue:93
+#: src/views/scan/Form.vue:93
 msgctxt "HRMS Scan"
 msgid "Start as timer"
 msgstr "Créer un minuteur"
@@ -13216,11 +13163,11 @@ msgstr "Composante statistique"
 msgid "Status"
 msgstr "Statut"
 
-#: setup.py:402
+#: setup.py:401
 msgid "Stock Options"
 msgstr "Options du Stock"
 
-#: public/frontend/assets/Form-4jIbeZSd.js:1 src/views/scan/Form.vue:75
+#: src/views/scan/Form.vue:75
 msgctxt "HRMS Scan"
 msgid "Stop timer"
 msgstr "Clôturer minuteur"
@@ -13264,8 +13211,7 @@ msgstr "La validation a échoué"
 #: hr/page/resource_planning_view/resource_planning_view.py:594
 #: public/js/performance/performance_feedback.js:99
 #: src/components/RequestActionSheet.vue:124
-#: src/components/TimeSheetSubmitionDialog.vue:3
-#: src/components/TimeSheetSubmitionDialog.vue:58
+#: src/components/TimeSheetSubmitDialog.vue:72
 msgid "Submit"
 msgstr "Valider"
 
@@ -13287,7 +13233,8 @@ msgstr "Valider la preuve"
 msgid "Submit Salary Slip"
 msgstr "Valider la Fiche de Paie"
 
-#: src/components/TimeSheetSubmitionDialog.vue:7
+#: src/components/TimeSheetSubmitDialog.vue:3
+#: src/components/TimeSheetSubmitDialog.vue:7
 msgid "Submit Timesheets"
 msgstr "Valider les feuilles de temps"
 
@@ -13330,7 +13277,7 @@ msgstr "Les filiales ont déjà prévu {1} postes vacants pour un budget de {2}.
 #: public/js/utils/index.js:139 src/components/CheckInPanel.vue:190
 #: src/components/FormView.vue:513 src/components/FormView.vue:546
 #: src/components/FormView.vue:568 src/components/RequestActionSheet.vue:300
-#: src/components/TimeSheetSubmitionDialog.vue:125 src/views/AppSettings.vue:95
+#: src/components/TimeSheetSubmitDialog.vue:144 src/views/AppSettings.vue:95
 msgid "Success"
 msgstr "Succès"
 
@@ -13512,7 +13459,6 @@ msgstr "Preuves d'exonération fiscale"
 # | msgid "Tax Template"
 #. Label of the tax_rate (Percent) field in DocType 'Expense Tax Row'
 #: hr/doctype/expense_tax_row/expense_tax_row.json
-#: public/frontend/assets/ExpenseDetailsTable-BAT3m82f.js:1
 #: src/components/ExpenseDetailsTable.vue:11
 #: src/components/ExpenseDetailsTable.vue:28
 msgid "Tax Rate"
@@ -13571,7 +13517,6 @@ msgstr "Tranches de salaire imposables"
 #. Label of the taxes_and_charges_sb (Section Break) field in DocType 'Expense
 #. Claim'
 #: hr/doctype/expense_claim/expense_claim.json
-#: public/frontend/assets/ExpenseTaxesTable-BL1hDBQx.js:1
 #: src/components/ExpenseTaxesTable.vue:4
 msgid "Taxes & Charges"
 msgstr "Taxes & Frais"
@@ -13587,11 +13532,10 @@ msgstr "Taxes et frais sur les impôts sur le revenu"
 msgid "Taxi"
 msgstr "Taxi"
 
-#: public/frontend/assets/List-nvfNFqL5.js:1 src/views/leave/List.vue:17
+#: src/views/leave/List.vue:17
 msgid "Team Leaves"
 msgstr "Congés de l'équipe"
 
-#: public/frontend/assets/RequestPanel-U9qcv8dK.js:1
 #: src/components/RequestPanel.vue:4
 msgid "Team Requests"
 msgstr "Demandes de l'équipe"
@@ -13851,17 +13795,16 @@ msgstr "Délai pour pourvoir un poste"
 msgid "Timelines"
 msgstr "Calendriers"
 
-#: public/frontend/assets/TimerItem-DcYxjtXn.js:1
 #: src/components/TimerItem.vue:7
 msgid "Timer"
 msgstr "Minuteur"
 
-#: src/views/scan/timerStore.js:165
+#: src/views/scan/timerStore.js:167
 msgctxt "HRMS Scan"
 msgid "Timer deleted"
 msgstr "Minuteur supprimé"
 
-#: src/views/scan/timerStore.js:200
+#: src/views/scan/timerStore.js:202
 msgctxt "HRMS Scan"
 msgid "Timer started"
 msgstr "Minuteur démarré"
@@ -13878,7 +13821,7 @@ msgstr "Feuille de temps"
 msgid "Timesheet Activity Breakup"
 msgstr "Détails des activités dans les feuilles de temps"
 
-#: public/frontend/assets/Form-4jIbeZSd.js:1 src/views/scan/Form.vue:9
+#: src/views/scan/Form.vue:9
 msgid "Timesheet Detail"
 msgstr "Détails de la feuille de temps"
 
@@ -13889,8 +13832,7 @@ msgstr "Détails de la feuille de temps"
 msgid "Timesheet Details"
 msgstr "Détails des feuilles de temps"
 
-#: public/frontend/assets/Dashboard-BdOSrvbC.js:1
-#: src/views/scan/Dashboard.vue:16
+#: src/views/scan/Dashboard.vue:17
 msgctxt "HRMS Scan"
 msgid "Timesheets"
 msgstr "Feuilles de temps"
@@ -14201,7 +14143,6 @@ msgstr "Coût total estimé"
 msgid "Total Exemption Amount"
 msgstr "Montant total de l'exonération"
 
-#: public/frontend/assets/ExpenseClaimSummary-CmOf2FpK.js:1
 #: src/components/ExpenseClaimSummary.vue:9
 msgid "Total Expense Amount"
 msgstr "Montant de dépenses totales"
@@ -14583,7 +14524,7 @@ msgstr "Type de transaction"
 msgid "Transactions"
 msgstr "Transactions"
 
-#. Workspace header for Salary Payout Workspace
+#. Header text in the Salary Payout Workspace
 #: payroll/workspace/salary_payout/salary_payout.json
 msgid "Transactions &amp; Reports"
 msgstr "Transactions &amp; Rapports"
@@ -14606,7 +14547,7 @@ msgstr "Transferts (Mois en cours)"
 
 #. Label of a Card Break in the Expense Claims Workspace
 #: hr/workspace/expense_claims/expense_claims.json
-#: regional/france/hr/expense_types.py:10 setup.py:330
+#: regional/france/hr/expense_types.py:10 setup.py:329
 msgid "Travel"
 msgstr "Déplacement"
 
@@ -14796,7 +14737,7 @@ msgstr "Heures non suivies (U)"
 msgid "Unused leaves"
 msgstr "Congés non utilisés"
 
-#: public/frontend/assets/Holidays-B5yuX6ip.js:1 src/components/Holidays.vue:4
+#: src/components/Holidays.vue:4
 msgid "Upcoming Holidays"
 msgstr "Jours fériés à venir"
 
@@ -14838,7 +14779,6 @@ msgstr "Mettre à jour les structures salariales"
 msgid "Update Status"
 msgstr "Mettre à jour le statut"
 
-#: public/frontend/assets/ExpenseTaxesTable-BL1hDBQx.js:1
 #: src/components/ExpenseTaxesTable.vue:118
 msgid "Update Tax"
 msgstr "Mettre à jour les taxes"
@@ -14883,7 +14823,6 @@ msgstr "HTML de chargement"
 msgid "Upload file"
 msgstr "Charger un fichier"
 
-#: public/frontend/assets/FileUploaderView-bg8WQqMc.js:1
 #: src/components/FileUploaderView.vue:11
 msgid "Upload images or documents"
 msgstr "Téléverser des images ou des documents"
@@ -15041,7 +14980,7 @@ msgstr "Service associé à un véhicule"
 msgid "View"
 msgstr "Vue"
 
-#: public/frontend/assets/Holidays-B5yuX6ip.js:1 src/components/Holidays.vue:10
+#: src/components/Holidays.vue:10
 msgid "View All"
 msgstr "Tout voir"
 
@@ -15050,7 +14989,6 @@ msgstr "Tout voir"
 msgid "View Goals"
 msgstr "Voir les objectifs"
 
-#: public/frontend/assets/LeaveBalance-CTVOyMmt.js:1
 #: src/components/LeaveBalance.vue:14
 msgid "View Leave History"
 msgstr "Voir l'historique des congés"
@@ -15059,8 +14997,6 @@ msgstr "Voir l'historique des congés"
 msgid "View Ledger"
 msgstr "Voir le grand livre"
 
-#: public/frontend/assets/Dashboard-BXCnaNfQ.js:1
-#: public/frontend/assets/RequestList-oF7Ea2my.js:2
 #: src/components/RequestList.vue:30 src/views/expense_claim/Dashboard.vue:41
 msgid "View List"
 msgstr "Voir la liste"
@@ -15073,7 +15009,7 @@ msgstr "Voir les fiches de paie"
 msgid "WARNING: Loan Management module has been separated from ERPNext."
 msgstr "ATTENTION: Le module de gestion des prêts à été séparé d'ERPNext."
 
-#: setup.py:393
+#: setup.py:392
 msgid "Walk In"
 msgstr "Spontané"
 
@@ -15103,7 +15039,7 @@ msgstr "Attention : la demande de congé contient les dates bloquées suivantes"
 msgid "Warning: {0} already has an active Shift Assignment {1} for some/all of these dates."
 msgstr "Attention: {0} a déjà une attribution de quart active {1} pour certaines/toutes ces dates."
 
-#: setup.py:392
+#: setup.py:391
 msgid "Website Listing"
 msgstr "Liste du site Web"
 
@@ -15251,7 +15187,7 @@ msgstr "Jours et heures travaillés"
 #. Label of the working_hours (Float) field in DocType 'Salary Slip Timesheet'
 #: hr/doctype/attendance/attendance.json
 #: payroll/doctype/salary_slip_timesheet/salary_slip_timesheet.json
-#: setup.py:401
+#: setup.py:400
 msgid "Working Hours"
 msgstr "Heures travaillées"
 
@@ -15325,7 +15261,6 @@ msgstr "Année"
 #. Label of the year_to_date (Currency) field in DocType 'Salary Slip'
 #: payroll/doctype/salary_detail/salary_detail.json
 #: payroll/doctype/salary_slip/salary_slip.json
-#: public/frontend/assets/Dashboard-B-8bWbUm.js:1
 #: src/views/salary_slip/Dashboard.vue:8
 msgid "Year To Date"
 msgstr "Depuis le début de l'année"
@@ -15386,17 +15321,15 @@ msgstr "Vous pouvez uniquement valider un encaissement de congé pour un montant
 msgid "You can only upload JPG, PNG, PDF, TXT or Microsoft documents."
 msgstr "Vous ne pouvez télécharger que des documents JPG, PNG, PDF, TXT ou des documents Microsoft."
 
-#: public/frontend/assets/LeaveBalance-CTVOyMmt.js:1
 #: src/components/LeaveBalance.vue:42
 msgid "You have no leaves allocated"
 msgstr "Aucun congé ne vous a été alloué"
 
-#: public/frontend/assets/RequestList-oF7Ea2my.js:2
 #: src/components/RequestList.vue:34
 msgid "You have no requests"
 msgstr "Vous n'avez pas de demande"
 
-#: public/frontend/assets/Holidays-B5yuX6ip.js:1 src/components/Holidays.vue:32
+#: src/components/Holidays.vue:32
 msgid "You have no upcoming holidays"
 msgstr "Vous n'avez aucun congé de prévu"
 
@@ -15412,16 +15345,16 @@ msgstr "Vous n'êtiez présent qu'une demi-journée le {}. Vous ne pouvez pas de
 msgid "Your Interview session is rescheduled from {0} {1} - {2} to {3} {4} - {5}"
 msgstr "Votre entretien a été re-planifié du {0} {1} - {2} au {3} {4} - {5}"
 
-#. Workspace header for Employee Lifecycle Workspace
-#. Workspace header for Expense Claims Workspace
-#. Workspace header for HR Workspace
-#. Workspace header for Leaves Workspace
-#. Workspace header for Performance Workspace
-#. Workspace header for Recruitment Workspace
-#. Workspace header for Shift & Attendance Workspace
-#. Workspace header for Payroll Workspace
-#. Workspace header for Salary Payout Workspace
-#. Workspace header for Tax & Benefits Workspace
+#. Header text in the Employee Lifecycle Workspace
+#. Header text in the Expense Claims Workspace
+#. Header text in the HR Workspace
+#. Header text in the Leaves Workspace
+#. Header text in the Performance Workspace
+#. Header text in the Recruitment Workspace
+#. Header text in the Shift & Attendance Workspace
+#. Header text in the Payroll Workspace
+#. Header text in the Salary Payout Workspace
+#. Header text in the Tax & Benefits Workspace
 #: hr/workspace/employee_lifecycle/employee_lifecycle.json
 #: hr/workspace/expense_claims/expense_claims.json hr/workspace/hr/hr.json
 #: hr/workspace/leaves/leaves.json hr/workspace/performance/performance.json
@@ -15602,10 +15535,6 @@ msgstr "L'employé {0} a déjà une demande de présence {1} pour quelques-unes 
 msgid "{0} applicable after {1} working days"
 msgstr "{0} applicable après {1} jours ouvrés"
 
-#: public/frontend/assets/LeaveBalance-CTVOyMmt.js:1
-msgid "{0} balance"
-msgstr "Solde de {0}"
-
 #: src/components/LeaveBalance.vue:37
 msgctxt "Leave Type"
 msgid "{0} balance"
@@ -15711,9 +15640,6 @@ msgstr "{0} : Du {0} de type {1}"
 
 #: hr/doctype/exit_interview/exit_interview.py:132 overrides/company.py:37
 #: overrides/company.py:50
-#: public/frontend/assets/ExpenseAdvancesTable-NIS2C7X9.js:1
-#: public/frontend/assets/ExpenseItems-DYcxuIaP.js:1
-#: public/frontend/assets/SalarySlipItem-CSVoXqAU.js:1
 msgid "{0}: {1}"
 msgstr "{0}: {1}"
 
@@ -15772,3 +15698,4 @@ msgstr "{} est un statut de présence invalide."
 #: hr/doctype/job_requisition/job_requisition.js:22
 msgid "{} {} open for this position."
 msgstr "{} {}  ouverts pour ce poste."
+

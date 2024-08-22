@@ -1,5 +1,6 @@
 // @ts-check
 import { employeeResource } from "@/data/employee";
+import { timesheetDetails } from "@/data/timesheetDetails";
 import { useLocalStorage } from "@vueuse/core";
 import { createResource, frappeRequest, toast } from "frappe-ui";
 import { __ } from "../../plugins/translationsPlugin";
@@ -119,6 +120,7 @@ export async function upsertTimeLog(timeLog) {
 		}
 
 		timeLogsListResource.reload();
+		timesheetDetails.reload();
 	}
 }
 

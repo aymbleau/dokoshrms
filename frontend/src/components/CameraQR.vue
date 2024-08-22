@@ -9,7 +9,7 @@
 			</span>
 		</div>
 
-		<video style="aspect-ratio: 16 / 9; width: 100%;" ref="videoRef"></video>
+		<video style="aspect-ratio: 1 / 1; width: 100%; object-fit: cover;" ref="videoRef"></video>
 
 		<div class="QrScanner__buttons absolute inset-0 flex items-center p-2 gap-2 w-full">
 			<template v-if="!cameraActive && lastScannedData">
