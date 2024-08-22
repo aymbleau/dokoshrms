@@ -3,20 +3,21 @@
 		<template #body>
 			<div class="flex flex-col p-4 gap-7">
 				<Summary />
-				<div class="w-full">
-					<router-link :to="{ name: 'ScanFormView' }" v-slot="{ navigate }">
-						<Button @click="navigate" variant="solid" class="w-full py-5 text-base" icon-right="plus">
-							{{ __("Manual entry", null, "HRMS Scan") }}
-						</Button>
-					</router-link>
-				</div>
+
+				<router-link :to="{ name: 'ScanFormView' }" v-slot="{ navigate }">
+					<Button @click="navigate" variant="solid" class="w-full py-5" icon-right="plus">
+						{{ __("Manual entry", null, "HRMS Scan") }}
+					</Button>
+				</router-link>
+
+				<TimeSheetStackColumns />
 
 				<div class="flex flex-col gap-4">
 					<div class="flex justify-between items-center text-lg text-gray-800 font-bold">
 						{{ __("Timesheets", null, "HRMS Scan") }}
-						<TimeSheetSubmitionDialog />
 					</div>
-					<TimeSheetStackColumns />
+
+					<TimeSheetSubmitionDialog />
 
 					<div class="flex flex-col bg-white rounded overflow-auto">
 						<TimeSheetItems
@@ -49,4 +50,9 @@ import TimeSheetItems from "@/components/TimeSheetItems.vue";
 import { timeLogsListResource } from "./timerStore";
 import TimeSheetSubmitionDialog from "../../components/TimeSheetSubmitionDialog.vue";
 import TimeSheetStackColumns from '../../components/TimeSheetStackColumns.vue';
+import { onIonViewWillEnter } from "@ionic/vue";
+
+onIonViewWillEnter(() => {
+	timeLogsListResource.fetch();
+});
 </script>

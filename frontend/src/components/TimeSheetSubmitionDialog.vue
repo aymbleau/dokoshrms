@@ -1,6 +1,6 @@
 <template>
-	<Button @click="dialog = true" :variant="'solid'">
-		{{ __("Submit") }}
+	<Button @click="dialog = true" variant="solid" class="w-full py-5" icon-right="check">
+		{{ __("Submit Timesheets") }}
 	</Button>
 	<Dialog v-model="dialog">
 		<template #body-title>
