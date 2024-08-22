@@ -9,6 +9,7 @@
 					<ExpenseDetailsTable
 						:expense="expenseData"
 						@upsertExpenseDetail="upsertExpenseDetail"
+						@deleteExpenseDetail="deleteExpenseDetail"
 						@setReceipt="setReceipt"
 					/>
 					<!-- :currency="expenseData.currency"
@@ -32,16 +33,15 @@ const formFields = createResource({
 	params: { doctype: "Expense" },
 	transform(fields) {
 		return applyFilters(getFilteredFields(fields))
-
 	},
 })
 formFields.reload()
 
 const props = defineProps({
-    id: {
-        type: String,
-        default: "",
-    },
+	id: {
+		type: String,
+		default: "",
+	},
 })
 
 const employee = inject("$employee")
@@ -100,7 +100,6 @@ async function upsertExpenseDetail(newData) {
 			calculateTotals()
 			return
 		}
-
 	}
 
 	newData.name = Math.random().toString().slice(2, 10)
@@ -108,9 +107,15 @@ async function upsertExpenseDetail(newData) {
 	calculateTotals()
 }
 
-function deleteExpenseDetail(row) {
+function deleteExpenseDetail(name) {
 	const table = expenseData.value.expense_details
-	calculateTotals()
+	for (let i = 0; i < table.length; i++) {
+		if (table[i].name === name) {
+			table.splice(i, 1)
+			calculateTotals()
+			break
+		}
+	}
 }
 
 
