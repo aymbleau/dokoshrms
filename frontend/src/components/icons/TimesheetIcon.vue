@@ -9,11 +9,8 @@
 		stroke-width="1.5"
 		stroke-linecap="round"
 		stroke-linejoin="round"
-		class="feather feather-camera"
-	>
-		<path
-			d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"
-		></path>
-		<circle cx="12" cy="13" r="4"></circle>
+		class="feather feather-clock">
+		<circle cx="12" cy="12" r="10"></circle>
+		<polyline points="12 6 12 12 16 14"></polyline>
 	</svg>
 </template>
