@@ -7,16 +7,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2024-08-22 11:36+0009\n"
-"PO-Revision-Date: 2024-08-21 11:20+0200\n"
+"POT-Creation-Date: 2024-08-23 22:58+0009\n"
+"PO-Revision-Date: 2024-08-23 22:59+0200\n"
 "Last-Translator: contact@frappe.io\n"
-"Language: fr\n"
 "Language-Team: contact@frappe.io\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Generated-By: Babel 2.13.1\n"
+"X-Generator: Poedit 3.0.1\n"
 
 #: payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:32
 msgid ""
@@ -37,11 +38,11 @@ msgstr ""
 msgid "\"From Date\" can not be greater than or equal to \"To Date\""
 msgstr "La date de début ne peut pas être supérieure ou égale à la date de début"
 
-#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:88
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:86
 msgid "% Utilization (B + NB) / T"
 msgstr "% Utilisation (B + NB) / T"
 
-#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:94
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:92
 msgid "% Utilization (B / T)"
 msgstr "% Utilisation (B / T)"
 
@@ -355,6 +356,7 @@ msgstr "Absences"
 #: hr/doctype/job_applicant/job_applicant.json
 #: hr/doctype/job_offer/job_offer.json overrides/employee_master.py:64
 #: overrides/employee_master.py:80
+#: payroll/doctype/additional_salary/additional_salary.py:113
 msgid "Accepted"
 msgstr "Accepté"
 
@@ -1058,6 +1060,7 @@ msgstr "Montant basé sur une formule"
 #. Detail'
 #: payroll/doctype/salary_component/salary_component.json
 #: payroll/doctype/salary_detail/salary_detail.json
+#: payroll/doctype/salary_structure/salary_structure.py:102
 msgid "Amount based on formula"
 msgstr "Montant basé sur une formule"
 
@@ -1809,11 +1812,11 @@ msgstr "Note moyenne des compétences reconnues"
 msgid "Avg Feedback Score"
 msgstr "Score moyen lié aux commentaires"
 
-#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:220
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:218
 msgid "Avg Utilization"
 msgstr "Usage moyen"
 
-#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:226
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:224
 msgid "Avg Utilization (Billed Only)"
 msgstr "Usage moyen (Facturé uniquement)"
 
@@ -1919,15 +1922,15 @@ msgstr "Avantages"
 msgid "Benefits"
 msgstr "Avantages"
 
-#: hr/report/project_profitability/project_profitability.py:171
+#: hr/report/project_profitability/project_profitability.py:169
 msgid "Bill Amount"
 msgstr "Montant facturé"
 
-#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:251
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:249
 msgid "Billed Hours"
 msgstr "Heures facturées"
 
-#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:70
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:68
 msgid "Billed Hours (B)"
 msgstr "Heures facturées (B)"
 
@@ -2120,6 +2123,7 @@ msgid "Campaign"
 msgstr "Campagne"
 
 #: hr/page/resource_planning_view/resource_planning_view.py:600
+#: src/components/ExpenseDetailsTable.vue:33
 #: src/components/FileUploaderView.vue:65 src/components/FormView.vue:235
 #: src/components/RequestActionSheet.vue:141
 msgid "Cancel"
@@ -2277,7 +2281,7 @@ msgid "Check this option to allow encashment for this type of leaves."
 msgstr "Cochez cette case pour permettre l'encaissement de ce type de congés."
 
 #: hr/doctype/leave_policy_assignment/leave_policy_assignment.py:322
-#: hr/utils.py:855
+#: hr/utils.py:853
 msgid "Check {0} for more details"
 msgstr "Consultez {0} pour plus d'information"
 
@@ -2803,7 +2807,7 @@ msgstr "Copie de l'invitation / annonce"
 # | msgid "Rent Cost"
 #. Label of the cost (Currency) field in DocType 'Full and Final Asset'
 #: hr/doctype/full_and_final_asset/full_and_final_asset.json
-#: hr/report/project_profitability/project_profitability.py:178
+#: hr/report/project_profitability/project_profitability.py:176
 msgid "Cost"
 msgstr "Coût"
 
@@ -2819,6 +2823,7 @@ msgstr "Coût"
 #: hr/doctype/expense/expense.json
 #: hr/doctype/expense_claim/expense_claim.js:130
 #: hr/doctype/expense_claim/expense_claim.json
+#: hr/doctype/expense_claim/expense_claim.py:290
 #: hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
 #: hr/doctype/travel_request/travel_request.json
@@ -3008,7 +3013,7 @@ msgstr "Création des fiches de paie en cours..."
 msgid "Creation Date"
 msgstr "Date de création"
 
-#: hr/utils.py:864 public/js/utils/index.js:149
+#: hr/utils.py:862 public/js/utils/index.js:149
 msgid "Creation Failed"
 msgstr "La création a échoué"
 
@@ -3065,7 +3070,7 @@ msgstr "Critère sur la base duquel noter l'employé dans les évaluations de pe
 #: hr/doctype/job_applicant/job_applicant.json
 #: hr/doctype/job_opening/job_opening.json
 #: hr/doctype/leave_encashment/leave_encashment.json
-#: hr/report/project_profitability/project_profitability.py:206
+#: hr/report/project_profitability/project_profitability.py:204
 #: hr/web_form/job_application/job_application.json
 #: payroll/doctype/additional_salary/additional_salary.json
 #: payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
@@ -3175,7 +3180,7 @@ msgstr "Fourchette personnalisée"
 
 # | msgid "Custom Range"
 #: hr/report/project_profitability/project_profitability.js:31
-#: hr/report/project_profitability/project_profitability.py:135
+#: hr/report/project_profitability/project_profitability.py:133
 msgid "Customer"
 msgstr "Client"
 
@@ -3472,6 +3477,7 @@ msgid "Define Opening Balance for Earning and Deductions"
 msgstr "Définir le solde d'ouverture pour les salaires et déductions"
 
 #: hr/page/resource_planning_view/resource_planning_view.py:596
+#: src/components/ExpenseDetailsTable.vue:32
 #: src/components/ExpenseTaxesTable.vue:104
 #: src/components/ExpensesTable.vue:107 src/components/FileUploaderView.vue:73
 #: src/components/FormView.vue:39 src/components/FormView.vue:243
@@ -3586,7 +3592,7 @@ msgstr "Tournée de livraison"
 #: hr/report/employee_exits/employee_exits.js:27
 #: hr/report/employee_exits/employee_exits.py:65
 #: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.js:37
-#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:62
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:60
 #: hr/report/employee_leave_balance/employee_leave_balance.js:30
 #: hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js:30
 #: hr/report/employee_leave_balance_summary/employee_leave_balance_summary.py:24
@@ -3656,6 +3662,11 @@ msgstr "Département: {0}"
 #: hr/doctype/travel_itinerary/travel_itinerary.json
 msgid "Departure Datetime"
 msgstr "Date/Heure de départ"
+
+#: payroll/doctype/salary_structure/salary_structure.py:103
+#: payroll/doctype/salary_structure/salary_structure.py:107
+msgid "Depends On Payment Days"
+msgstr "Dépend du nombre de jours de paiement"
 
 # | msgid "Depends on Payment Days"
 #. Label of the depends_on_payment_days (Check) field in DocType 'Salary
@@ -4353,7 +4364,7 @@ msgstr "Envoi des fiches de paie à l'employé par email en fonction de l'email 
 #: hr/report/employee_exits/employee_exits.js:39
 #: hr/report/employee_exits/employee_exits.py:24
 #: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.js:31
-#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:55
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:53
 #: hr/report/employee_leave_balance/employee_leave_balance.js:36
 #: hr/report/employee_leave_balance/employee_leave_balance.py:40
 #: hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js:24
@@ -4364,7 +4375,7 @@ msgstr "Envoi des fiches de paie à l'employé par email en fonction de l'email 
 #: hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:35
 #: hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:92
 #: hr/report/project_profitability/project_profitability.js:37
-#: hr/report/project_profitability/project_profitability.py:142
+#: hr/report/project_profitability/project_profitability.py:140
 #: hr/report/shift_attendance/shift_attendance.js:22
 #: hr/report/shift_attendance/shift_attendance.py:22
 #: hr/report/unpaid_expense_claim/unpaid_expense_claim.js:8
@@ -4756,7 +4767,7 @@ msgstr "Tableau de bord du cycle de vie de l'employé"
 #: hr/report/employee_leave_balance_summary/employee_leave_balance_summary.py:23
 #: hr/report/leave_ledger/leave_ledger.py:35
 #: hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:98
-#: hr/report/project_profitability/project_profitability.py:147
+#: hr/report/project_profitability/project_profitability.py:145
 #: hr/report/shift_attendance/shift_attendance.py:31
 #: hr/report/unpaid_expense_claim/unpaid_expense_claim.py:19
 #: payroll/doctype/additional_salary/additional_salary.json
@@ -5310,7 +5321,7 @@ msgstr "Fin"
 #: hr/doctype/shift_assignment/shift_assignment.json
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: hr/report/project_profitability/project_profitability.js:24
-#: hr/report/project_profitability/project_profitability.py:204
+#: hr/report/project_profitability/project_profitability.py:202
 #: payroll/doctype/payroll_entry/payroll_entry.json
 #: payroll/doctype/payroll_period/payroll_period.json
 #: payroll/doctype/payroll_period_date/payroll_period_date.json
@@ -5381,7 +5392,7 @@ msgid "Error"
 msgstr "Erreur"
 
 #: hr/doctype/leave_policy_assignment/leave_policy_assignment.py:324
-#: hr/utils.py:857
+#: hr/utils.py:855
 msgid "Error Log"
 msgstr "Journal des erreurs"
 
@@ -5629,6 +5640,7 @@ msgstr "Questionnaire de sortie en attente"
 
 #. Label of the exit_questionnaire_web_form (Link) field in DocType 'HR
 #. Settings'
+#: hr/doctype/exit_interview/exit_interview.py:121
 #: hr/doctype/hr_settings/hr_settings.json
 msgid "Exit Questionnaire Web Form"
 msgstr "Formulaire web de questionnaire de départ"
@@ -5753,8 +5765,8 @@ msgstr "Récapitulatif des notes de frais"
 #. Name of a DocType
 #. Label of the expense_type (Data) field in DocType 'Expense Claim Type'
 #. Label of a Link in the Expense Claims Workspace
-#: hr/doctype/expense_claim/expense_claim.py:595
-#: hr/doctype/expense_claim/expense_claim.py:618
+#: hr/doctype/expense_claim/expense_claim.py:599
+#: hr/doctype/expense_claim/expense_claim.py:622
 #: hr/doctype/expense_claim/expense_claim_list.js:5
 #: hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hr/doctype/expense_claim_type/expense_claim_type.json
@@ -5844,8 +5856,8 @@ msgstr "Type de dépense"
 
 # | msgid "Expense"
 #. Label of the expenses (Table) field in DocType 'Expense Claim'
-#: hr/doctype/expense_claim/expense_claim.json src/components/BottomTabs.vue:52
-#: src/components/BottomTabs.vue:57 src/components/ExpensesTable.vue:4
+#: hr/doctype/expense_claim/expense_claim.json src/components/BottomTabs.vue:53
+#: src/components/BottomTabs.vue:58 src/components/ExpensesTable.vue:4
 msgid "Expenses"
 msgstr "Dépenses"
 
@@ -5903,7 +5915,7 @@ msgstr "Export..."
 msgid "Failed"
 msgstr "Echec"
 
-#: hr/utils.py:852 public/js/utils/index.js:143
+#: hr/utils.py:850 public/js/utils/index.js:143
 msgid "Failed to create/submit {0} for employees:"
 msgstr "Echec de la création/validation de {0} pour les employés:"
 
@@ -6239,7 +6251,7 @@ msgid "Fraction of Daily Salary per Leave"
 msgstr "Fraction du salaire quotidien par jour de congés"
 
 # | msgid "Attrition Count"
-#: hr/report/project_profitability/project_profitability.py:193
+#: hr/report/project_profitability/project_profitability.py:191
 msgid "Fractional Cost"
 msgstr "Coût marginal"
 
@@ -7033,7 +7045,7 @@ msgstr "Jours fériés du mois"
 msgid "Holidays this Week."
 msgstr "Jours fériés de la semaine."
 
-#: src/components/BottomTabs.vue:42
+#: src/components/BottomTabs.vue:43
 msgid "Home"
 msgstr "Accueil"
 
@@ -7431,6 +7443,10 @@ msgstr "Allocation de pondération incorrecte"
 msgid "Indicates the number of leaves that cannot be encashed from the leave balance. E.g. with a leave balance of 10 and 4 Non-Encashable Leaves, you can encash 6, while the remaining 4 can be carried forward or expired"
 msgstr "Indique le nombre de congés qui peuvent être encaissés sur le solde de congés. Ex. avec un solde de congés de 10 et 4 non encaissables, vous pouvez en encaisser 6, pendant que les 4 restants peuvent être reportés pour expirer"
 
+#: src/components/ExpenseDetailsTable.vue:30
+msgid "Insert"
+msgstr "Insérer"
+
 #. Option for the 'Type' (Select) field in DocType 'Vehicle Service'
 #: hr/doctype/vehicle_service/vehicle_service.json
 msgid "Inspection"
@@ -7582,6 +7598,10 @@ msgstr "Le cycle d'entretien {0} est seulement applicable au poste {1}"
 #: hr/doctype/interview/interview.py:52
 msgid "Interview Round {0} is only for Designation {1}. Job Applicant has applied for the role {2}"
 msgstr "Le cycle d'entretien {0} est seulement pour le poste {1}. Le candidat a postulé pour le poste de {2}"
+
+#: hr/doctype/interview_feedback/interview_feedback.py:40
+msgid "Interview Scheduled Date"
+msgstr "Date programmée de l'entretien"
 
 #. Name of the Dashboard Chart'Interview Status'
 #: hr/dashboard_chart/interview_status/interview_status.json
@@ -8604,7 +8624,7 @@ msgstr "Congé(s) pris"
 #: hr/doctype/leave_policy_assignment/leave_policy_assignment_dashboard.py:8
 #: hr/report/leave_ledger/leave_ledger.py:59 hr/workspace/leaves/leaves.json
 #: payroll/doctype/salary_slip/salary_slip.json
-#: src/components/BottomTabs.vue:47
+#: src/components/BottomTabs.vue:48
 msgid "Leaves"
 msgstr "Congés"
 
@@ -8692,7 +8712,7 @@ msgstr "Le projet {} et les tâches ont été supprimés."
 msgid "Links"
 msgstr "Liens rapides"
 
-#: src/views/scan/Dashboard.vue:36
+#: src/views/scan/Dashboard.vue:45
 msgid "Load more"
 msgstr "Charger plus d'éléments"
 
@@ -8723,7 +8743,7 @@ msgstr "Remboursement de prêt"
 msgid "Loan Repayment Entry"
 msgstr "Écriture de remboursement de prêt"
 
-#: hr/utils.py:745
+#: hr/utils.py:743
 msgid "Loan cannot be repayed from salary for Employee {0} because salary is processed in currency {1}"
 msgstr "Le prêt ne peut pas être remboursés sur salaire pour l'employé {0} car son salaire est généré en devise {1}"
 
@@ -8842,7 +8862,7 @@ msgstr "Manuelle"
 msgid "Manual Rating"
 msgstr "Notation manuelle"
 
-#: src/views/scan/Dashboard.vue:9
+#: src/views/scan/Dashboard.vue:18
 msgctxt "HRMS Scan"
 msgid "Manual entry"
 msgstr "Saisie manuelle"
@@ -9159,7 +9179,7 @@ msgid "Minimum Year for Gratuity"
 msgstr "Nombre d'années minimum pour les gratifications"
 
 # | msgid "Submission Failed"
-#: hr/utils.py:836
+#: hr/utils.py:834
 msgid "Missing Field"
 msgstr "Champ manquant"
 
@@ -9306,11 +9326,19 @@ msgstr "Affectations de quart multiples"
 msgid "My Account"
 msgstr "Mon compte"
 
+#: src/views/employee_advance/List.vue:17
+msgid "My Advances"
+msgstr "Mes avances"
+
+#: src/views/expense_claim/List.vue:18
+msgid "My Claims"
+msgstr "Mes demandes"
+
 #: src/views/leave/List.vue:17
 msgid "My Leaves"
 msgstr "Mes congés"
 
-#: src/components/RequestPanel.vue:4
+#: src/components/RequestPanel.vue:33
 msgid "My Requests"
 msgstr "Mes demandes"
 
@@ -9410,7 +9438,7 @@ msgstr "Nouvelle société"
 msgid "New Employee ID"
 msgstr "Nouvel ID employé"
 
-#: src/views/Home.vue:51
+#: src/views/Home.vue:51 src/views/expense/Dashboard.vue:8
 msgid "New Expense"
 msgstr "Nouvelle dépense"
 
@@ -9451,6 +9479,11 @@ msgstr "Nouveaux congés alloués"
 msgid "New Leaves Allocated (In Days)"
 msgstr "Nouveaux congés alloués (en jours)"
 
+#: src/views/Home.vue:31 src/views/scan/Dashboard.vue:9
+msgctxt "HRMS Scan"
+msgid "New Timesheet"
+msgstr "Nouvelle feuille de temps"
+
 #: src/components/CameraQR.vue:20
 msgctxt "HRMS Scan"
 msgid "New scan"
@@ -9480,7 +9513,7 @@ msgstr "Aucun employé trouvé"
 msgid "No Employee found for the given employee field value. '{}': {}"
 msgstr "Aucun employé trouvé pour les valeurs de champs suivantes. '{}' : {}"
 
-#: hr/doctype/appraisal_cycle/appraisal_cycle.py:111 hr/utils.py:842
+#: hr/doctype/appraisal_cycle/appraisal_cycle.py:111 hr/utils.py:840
 #: src/components/EmployeeName.vue:14
 msgid "No Employees Selected"
 msgstr "Aucun employé n'a été sélectionné"
@@ -9660,11 +9693,11 @@ msgstr "Sans produits laitiers"
 msgid "Non Taxable Earnings"
 msgstr "Revenus non taxables"
 
-#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:252
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:250
 msgid "Non-Billed Hours"
 msgstr "Heures non facturées"
 
-#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:76
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:74
 msgid "Non-Billed Hours (NB)"
 msgstr "Heures non-facturées (NB)"
 
@@ -9734,6 +9767,10 @@ msgstr "Rien à changer"
 msgid "Notice Period"
 msgstr "Période de Préavis"
 
+#: hr/doctype/exit_interview/exit_interview.py:122
+msgid "Notification Template"
+msgstr "Modèle de notification"
+
 #: src/views/Notifications.vue:17
 msgid "Notifications"
 msgstr "Notifications"
@@ -9782,7 +9819,7 @@ msgstr "Nombre de jours ne pouvant être encaissé pour ce type de congés. Chaq
 msgid "Number of leaves eligible for encashment based on leave type settings"
 msgstr "Nombre de jours de congés éligibles à l'encaissement sur la base des paramètres du type de congés"
 
-#: src/views/scan/Form.vue:66
+#: src/components/ExpenseDetailsTable.vue:30 src/views/scan/Form.vue:66
 msgid "OK"
 msgstr "OK"
 
@@ -10160,7 +10197,7 @@ msgstr "Objectif parent"
 msgid "Part-time"
 msgstr "Temps-Partiel"
 
-#: hr/utils.py:861 public/js/utils/index.js:154
+#: hr/utils.py:859 public/js/utils/index.js:154
 msgid "Partial Success"
 msgstr "Succès partiel"
 
@@ -10287,7 +10324,7 @@ msgstr "Veuillez définir la base de calcul de la paie dans les paramètres de p
 msgid "Payment Entry"
 msgstr "Écriture de paiement"
 
-#: hr/doctype/expense_claim/expense_claim.py:549
+#: hr/doctype/expense_claim/expense_claim.py:553
 msgid "Payment against Expense Claim"
 msgstr "Paiement lié à une note de frais"
 
@@ -10644,7 +10681,7 @@ msgstr "Veuillez sélectionner une date de début."
 msgid "Please select Shift Type and assignment date(s)."
 msgstr "Veuillez sélectionner les types de quart et les dates d'affectation."
 
-#: hr/utils.py:739
+#: hr/utils.py:737
 msgid "Please select a Company"
 msgstr "Veuillez sélectionner une société"
 
@@ -10665,7 +10702,7 @@ msgstr "Veuillez sélectionner un fichier csv"
 msgid "Please select a date."
 msgstr "Veuillez sélectionner une date."
 
-#: hr/utils.py:736
+#: hr/utils.py:734
 msgid "Please select an Applicant"
 msgstr "Veuillez sélectionner un candidat"
 
@@ -10677,7 +10714,7 @@ msgstr "Veuillez sélectionner un type d'activité."
 msgid "Please select at least one Shift Request to perform this action."
 msgstr "Veuillez sélectionner au moins une demande de quart pour effectuer cette action."
 
-#: hr/utils.py:841
+#: hr/utils.py:839
 msgid "Please select at least one employee to perform this action."
 msgstr "Veuillez sélectionner au moins un employé pour effectuer cette action."
 
@@ -10981,7 +11018,7 @@ msgstr "Maîtrise"
 msgid "Profile"
 msgstr "Profil"
 
-#: hr/report/project_profitability/project_profitability.py:185
+#: hr/report/project_profitability/project_profitability.py:183
 msgid "Profit"
 msgstr "Profit"
 
@@ -11009,7 +11046,7 @@ msgstr "Avancement"
 #: hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
 #: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.js:43
 #: hr/report/project_profitability/project_profitability.js:43
-#: hr/report/project_profitability/project_profitability.py:164
+#: hr/report/project_profitability/project_profitability.py:162
 #: payroll/doctype/payroll_entry/payroll_entry.json
 msgid "Project"
 msgstr "Projet"
@@ -11251,7 +11288,7 @@ msgstr "Reçu"
 msgid "Receivables"
 msgstr "Créances"
 
-#: src/views/expense/Dashboard.vue:7 src/views/expense_claim/Dashboard.vue:23
+#: src/views/expense/Dashboard.vue:12 src/views/expense_claim/Dashboard.vue:23
 msgid "Recent Expenses"
 msgstr "Dépenses récentes"
 
@@ -11523,7 +11560,7 @@ msgstr "Voiture de location"
 msgid "Reopen"
 msgstr "Re-ouvrir"
 
-#: hr/utils.py:751
+#: hr/utils.py:749
 msgid "Repay From Salary can be selected only for term loans"
 msgstr "Le remboursement sur le salaire peut être sélectionné uniquement pour les prêts à terme"
 
@@ -11849,7 +11886,7 @@ msgstr "Ligne #{0}: La composante {1} a les options {2} et {3} activées."
 msgid "Row #{0}: Timesheet amount will overwrite the Earning component amount for the Salary Component {1}"
 msgstr "Ligne #{0}: Le montant de la feuille de temps écrasera le montant de la composante de revenus pour la composante de salaire {1}"
 
-#: hr/doctype/expense_claim/expense_claim.py:721
+#: hr/doctype/expense_claim/expense_claim.py:725
 msgid "Row No {0}: Amount cannot be greater than the Outstanding Amount against Expense Claim {1}. Outstanding Amount is {2}"
 msgstr "Ligne #{0}: Le montant ne peut pas être supérieur au montant restant dû pour la note de frais {1}. Le montant restant dû est {2}"
 
@@ -11902,7 +11939,7 @@ msgstr "Règles"
 #. Label of the salary_details_section (Section Break) field in DocType
 #. 'Additional Salary'
 #: payroll/doctype/additional_salary/additional_salary.json
-#: src/components/BottomTabs.vue:62
+#: src/components/BottomTabs.vue:68
 msgid "Salary"
 msgstr "Salaire"
 
@@ -12223,7 +12260,7 @@ msgstr "Les composantes de salaire doivent faire partie de la structure salarial
 msgid "Salary slip emails have been enqueued for sending. Check {0} for status."
 msgstr "Les emails contenant les fiches de paie ont été mis en attente avant envoi. Consultez {0} pour connaître leur statut."
 
-#: hr/report/project_profitability/project_profitability.py:150
+#: hr/report/project_profitability/project_profitability.py:148
 msgid "Sales Invoice"
 msgstr "Facture de vente"
 
@@ -12256,11 +12293,6 @@ msgstr "Samedi"
 #: src/views/scan/Form.vue:66
 msgid "Save"
 msgstr "Enregistrer"
-
-#: src/views/Home.vue:31 src/views/scan/Dashboard.vue:2
-msgctxt "HRMS Scan"
-msgid "Scan a QR code"
-msgstr "Scanner un code QR"
 
 #. Option for the 'Status' (Select) field in DocType 'Exit Interview'
 #. Option for the 'Event Status' (Select) field in DocType 'Training Event'
@@ -12508,14 +12540,18 @@ msgstr "Expéditeur"
 msgid "Sender Email"
 msgstr "Email de l'expéditeur"
 
-#: hr/doctype/exit_interview/exit_interview.py:137
-msgid "Sending Failed"
-msgstr "L'envoi à échoué"
+#: hr/doctype/exit_interview/exit_interview.py:136
+msgid "Sending Failed due to missing email information for employee(s): {1}"
+msgstr "L'envoi a échoué à cause des adresses email manquantes pour les employés: {1}"
 
 #. Option for the 'Status' (Select) field in DocType 'Daily Work Summary'
 #: hr/doctype/daily_work_summary/daily_work_summary.json
 msgid "Sent"
 msgstr "Envoyé"
+
+#: hr/doctype/exit_interview/exit_interview.py:132
+msgid "Sent Successfully: {0}"
+msgstr "Envoyé avec succès: {0}"
 
 #: hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:20
 #: public/js/salary_slip_deductions_report_filters.js:27
@@ -12620,7 +12656,7 @@ msgid "Set Relieving Date for Employee: {0}"
 msgstr "Enregistrez la date de départ de l'employé: {1}"
 
 # | msgid "Set the default account for the {0} {1}"
-#: hr/doctype/expense_claim/expense_claim.py:617
+#: hr/doctype/expense_claim/expense_claim.py:621
 msgid "Set a default tax template for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
 
@@ -12650,7 +12686,7 @@ msgstr "Définissez des filtres optionnels pour récupérer la liste des employ�
 msgid "Set taxes manually"
 msgstr "Ajouter les taxes manuellement"
 
-#: hr/doctype/expense_claim/expense_claim.py:594
+#: hr/doctype/expense_claim/expense_claim.py:598
 msgid "Set the default account for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
 
@@ -12703,7 +12739,7 @@ msgstr "Réglé"
 msgid "Setup"
 msgstr "Paramètres"
 
-#: hr/utils.py:699
+#: hr/utils.py:698
 msgid "Shared with the user {0} with 'submit' permission"
 msgstr "Partagé avec l'utiliseur {0} qui a la permission 'valider'"
 
@@ -13014,6 +13050,8 @@ msgstr "Montant d'exemption de taxes standard"
 
 #. Label of the standard_working_hours (Float) field in DocType 'HR Settings'
 #: hr/doctype/hr_settings/hr_settings.json
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:36
+#: hr/report/project_profitability/project_profitability.py:102
 msgid "Standard Working Hours"
 msgstr "Heures de travail par défaut"
 
@@ -13042,7 +13080,7 @@ msgstr "Début"
 #: hr/doctype/shift_assignment/shift_assignment.json
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: hr/report/project_profitability/project_profitability.js:17
-#: hr/report/project_profitability/project_profitability.py:203
+#: hr/report/project_profitability/project_profitability.py:201
 #: payroll/doctype/payroll_entry/payroll_entry.json
 #: payroll/doctype/payroll_period/payroll_period.json
 #: payroll/doctype/payroll_period_date/payroll_period_date.json
@@ -13207,6 +13245,10 @@ msgstr "Date de validation"
 msgid "Submission Failed"
 msgstr "La validation a échoué"
 
+#: hr/doctype/interview_feedback/interview_feedback.py:39
+msgid "Submission of {0} before {1} is not allowed"
+msgstr "La validation de l'{0} n'est pas autorisé avant la {1}"
+
 #: hr/doctype/job_requisition/job_requisition.js:75
 #: hr/page/resource_planning_view/resource_planning_view.py:594
 #: public/js/performance/performance_feedback.js:99
@@ -13272,7 +13314,7 @@ msgstr "Soumission des bulletins de salaire ..."
 msgid "Subsidiary companies have already planned for {1} vacancies at a budget of {2}. Staffing Plan for {0} should allocate more vacancies and budget for {3} than planned for its subsidiary companies"
 msgstr "Les filiales ont déjà prévu {1} postes vacants pour un budget de {2}. Le plan de recrutement de {0} devrait allouer plus de postes vacants et de budget pour {3} que prévu pour ses filiales."
 
-#: hr/doctype/employee_referral/employee_referral.py:55 hr/utils.py:866
+#: hr/doctype/employee_referral/employee_referral.py:55 hr/utils.py:864
 #: payroll/doctype/payroll_entry/payroll_entry.py:1447
 #: public/js/utils/index.js:139 src/components/CheckInPanel.vue:190
 #: src/components/FormView.vue:513 src/components/FormView.vue:546
@@ -13281,7 +13323,7 @@ msgstr "Les filiales ont déjà prévu {1} postes vacants pour un budget de {2}.
 msgid "Success"
 msgstr "Succès"
 
-#: hr/utils.py:869 public/js/utils/index.js:160
+#: hr/utils.py:867 public/js/utils/index.js:160
 msgid "Successfully created {0} for employees:"
 msgstr "{0} créé·e avec succès pour pour les employés:"
 
@@ -13532,11 +13574,19 @@ msgstr "Taxes et frais sur les impôts sur le revenu"
 msgid "Taxi"
 msgstr "Taxi"
 
+#: src/views/employee_advance/List.vue:17
+msgid "Team Advances"
+msgstr "Avances de l'équipe"
+
+#: src/views/expense_claim/List.vue:18
+msgid "Team Claims"
+msgstr "Demandes de l'équipe"
+
 #: src/views/leave/List.vue:17
 msgid "Team Leaves"
 msgstr "Congés de l'équipe"
 
-#: src/components/RequestPanel.vue:4
+#: src/components/RequestPanel.vue:33
 msgid "Team Requests"
 msgstr "Demandes de l'équipe"
 
@@ -13566,6 +13616,10 @@ msgstr "Termes et conditions"
 #: templates/emails/training_event.html:20
 msgid "Thank you"
 msgstr "Merci"
+
+#: overrides/company.py:131
+msgid "The currency of {0} should be same as the company's default currency. Please select another account."
+msgstr "La devise du {0} doit être identique à la devise par défaut de la société. Veuillez sélectionner un autre compte."
 
 #: hr/doctype/leave_type/leave_type.py:75
 msgid "The date must be between 1 and {0}"
@@ -13609,10 +13663,13 @@ msgstr "La fraction de salaire quotidien par congé doit être entre 0 et 1"
 msgid "The fraction of daily wages to be paid for half-day attendance"
 msgstr "Fraction du salaire journalier payé pour une présence d'une demi-journée"
 
-#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:35
 #: hr/report/project_profitability/project_profitability.py:101
-msgid "The metrics for this report are calculated based on the Standard Working Hours. Please set {0} in {1}."
-msgstr "Les indicateurs de ce rapport sont calculés sur la base des heures de travail standard. Veuillez définir {0} dans {1}."
+msgid "The metrics for this report are calculated based on the {0}. Please set {0} in {1}."
+msgstr "Les données de ce rapport sont calculées sur la base {0}. Veuillez définir {0} dans {1}."
+
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:35
+msgid "The metrics for this report are calculated based on {0}. Please set {0} in {1}."
+msgstr "Les données de ce rapport sont calculées sur la base {0}. Veuillez définir {0} dans {1}."
 
 # | msgid "The date must be between 1 and {0}"
 #: hr/doctype/leave_type/leave_type.py:64
@@ -13752,6 +13809,7 @@ msgstr "Jeudi"
 #. Label of a Card Break in the Shift & Attendance Workspace
 #: hr/doctype/employee_checkin/employee_checkin.json
 #: hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: src/components/BottomTabs.vue:63
 msgid "Time"
 msgstr "Heure"
 
@@ -13811,7 +13869,7 @@ msgstr "Minuteur démarré"
 
 # | msgid "Timesheet Details"
 #. Label of a Link in the Shift & Attendance Workspace
-#: hr/report/project_profitability/project_profitability.py:157
+#: hr/report/project_profitability/project_profitability.py:155
 #: hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Timesheet"
 msgstr "Feuille de temps"
@@ -13832,7 +13890,7 @@ msgstr "Détails de la feuille de temps"
 msgid "Timesheet Details"
 msgstr "Détails des feuilles de temps"
 
-#: src/views/scan/Dashboard.vue:17
+#: src/views/scan/Dashboard.vue:26
 msgctxt "HRMS Scan"
 msgid "Timesheets"
 msgstr "Feuilles de temps"
@@ -14064,8 +14122,8 @@ msgstr "Total des candidatures (Mois en cours)"
 msgid "Total Asset Recovery Cost"
 msgstr "Coût total de recouvrement des actifs"
 
-#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:229
-#: hr/report/project_profitability/project_profitability.py:199
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:227
+#: hr/report/project_profitability/project_profitability.py:197
 msgid "Total Billed Hours"
 msgstr "Total des heures facturées"
 
@@ -14162,7 +14220,7 @@ msgstr "Salaire brut"
 msgid "Total Holidays"
 msgstr "Total des congés"
 
-#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:68
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:66
 msgid "Total Hours (T)"
 msgstr "Heures totales (T)"
 
@@ -14209,7 +14267,7 @@ msgstr "Total des congés encaissés"
 msgid "Total Net Pay"
 msgstr "Salaire net total"
 
-#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:230
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:228
 msgid "Total Non-Billed Hours"
 msgstr "Total des heures non facturées"
 
@@ -14530,7 +14588,7 @@ msgid "Transactions &amp; Reports"
 msgstr "Transactions &amp; Rapports"
 
 # | msgid "Sanctioned Amount cannot be greater than Claim Amount in Row {0}."
-#: hr/utils.py:722
+#: hr/utils.py:720
 msgid "Transactions cannot be created for an Inactive Employee {0}."
 msgstr "Aucune transaction ne peut être créée pour l'employé inactif {0}."
 
@@ -14723,11 +14781,11 @@ msgstr "Transaction non réglées"
 msgid "Unsubmitted Appraisals"
 msgstr "Evaluation non validées"
 
-#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:253
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:251
 msgid "Untracked Hours"
 msgstr "Heures non suivies"
 
-#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:82
+#: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:80
 msgid "Untracked Hours (U)"
 msgstr "Heures non suivies (U)"
 
@@ -14870,7 +14928,7 @@ msgid "Users"
 msgstr "Utilisateurs"
 
 # | msgid "Application"
-#: hr/report/project_profitability/project_profitability.py:190
+#: hr/report/project_profitability/project_profitability.py:188
 msgid "Utilization"
 msgstr "Utilisation"
 
@@ -15331,7 +15389,7 @@ msgstr "Vous n'avez pas de demande"
 
 #: src/components/Holidays.vue:32
 msgid "You have no upcoming holidays"
-msgstr "Vous n'avez aucun congé de prévu"
+msgstr "Vous n'avez aucun jour férié prochainement"
 
 #: overrides/employee_master.py:83
 msgid "You may add additional details, if any, and submit the offer."
@@ -15415,6 +15473,11 @@ msgstr "créer/valider"
 msgid "created"
 msgstr "créé"
 
+#: src/components/LeaveRequestItem.vue:14
+msgctxt "Leave Days"
+msgid "d"
+msgstr "j"
+
 #. Label of the email (Read Only) field in DocType 'Daily Work Summary Group
 #. User'
 #: hr/doctype/daily_work_summary_group_user/daily_work_summary_group_user.json
@@ -15452,10 +15515,6 @@ msgstr "revue"
 #: public/js/templates/feedback_summary.html:16
 msgid "reviews"
 msgstr "revues"
-
-#: hr/utils.py:699
-msgid "submit"
-msgstr "valider"
 
 #: src/components/RequestActionSheet.vue:276
 msgid "submitted"
@@ -15540,13 +15599,13 @@ msgctxt "Leave Type"
 msgid "{0} balance"
 msgstr "Solde de {0}"
 
-#: overrides/company.py:131
-msgid "The currency of {0} should be same as the company's default currency. Please select another account."
-msgstr "La devise du {0} doit être identique à la devise par défaut de la société. Veuillez sélectionner un autre compte."
+#: src/components/FormView.vue:514
+msgid "{0} created successfully!"
+msgstr "{0} créé avec succès !"
 
-#: hr/doctype/exit_interview/exit_interview.py:136
-msgid "Sending failed due to missing email information for employee(s): {1}"
-msgstr "L'envoi a échoué à cause d'une adresse email manquante pour les employés: {1}"
+#: src/components/FormView.vue:569
+msgid "{0} deleted successfully!"
+msgstr "{0} supprimé avec succès !"
 
 #: hr/page/resource_planning_view/resource_planning_view.py:796
 msgid "{0} employees"
@@ -15581,7 +15640,7 @@ msgstr "{0} n'est pas dans la liste des jours fériés facultatifs"
 msgid "{0} is not in a valid Payroll Period"
 msgstr "{0} n'est pas dans une période de paie valide"
 
-#: hr/utils.py:836
+#: hr/utils.py:834
 msgid "{0} is required"
 msgstr "{0} est requis"
 
@@ -15598,10 +15657,6 @@ msgstr "{0} sur {1} terminés"
 msgid "{0} on {1}"
 msgstr "{0} le {1}"
 
-#: hr/doctype/interview_feedback/interview_feedback.py:39
-msgid "Submission of {0} before {1} is not allowed"
-msgstr "La validation de l'{0} n'est pas autorisé avant la {1}"
-
 #: src/components/CheckInPanel.vue:191
 msgid "{0} successful!"
 msgstr "{0} réussi·e !"
@@ -15609,6 +15664,10 @@ msgstr "{0} réussi·e !"
 #: src/components/RequestActionSheet.vue:273
 msgid "{0} successfully!"
 msgstr "{0} avec succès !"
+
+#: src/components/FormView.vue:547
+msgid "{0} updated successfully!"
+msgstr "{0} mis à jour avec succès !"
 
 #: hr/doctype/staffing_plan/staffing_plan.py:129
 msgid "{0} vacancies and {1} budget for {2} already planned for subsidiary companies of {3}. You can only plan for upto {4} vacancies and and budget {5} as per staffing plan {6} for parent company {3}."
@@ -15638,8 +15697,7 @@ msgstr "{0} : Adresse email de l'employé introuvable : l'email n'a pas été en
 msgid "{0}: From {0} of type {1}"
 msgstr "{0} : Du {0} de type {1}"
 
-#: hr/doctype/exit_interview/exit_interview.py:132 overrides/company.py:37
-#: overrides/company.py:50
+#: overrides/company.py:37 overrides/company.py:50
 msgid "{0}: {1}"
 msgstr "{0}: {1}"
 
@@ -15698,4 +15756,3 @@ msgstr "{} est un statut de présence invalide."
 #: hr/doctype/job_requisition/job_requisition.js:22
 msgid "{} {} open for this position."
 msgstr "{} {}  ouverts pour ce poste."
-

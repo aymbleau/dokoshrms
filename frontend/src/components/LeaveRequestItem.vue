@@ -11,7 +11,7 @@
 						<span>{{ props.doc.leave_dates || getLeaveDates(props.doc) }}</span>
 						<span class="whitespace-pre"> &middot; </span>
 						<span class="whitespace-nowrap">{{
-							`${props.doc.total_leave_days}d`
+							`${props.doc.total_leave_days}${__("d", null, "Leave Days")}`
 						}}</span>
 					</div>
 				</div>

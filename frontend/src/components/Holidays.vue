@@ -87,7 +87,7 @@ const holidays = createResource({
 		return data.map((holiday) => {
 			const holidayDate = dayjs(holiday.holiday_date)
 			holiday.is_upcoming = holidayDate.isAfter(dayjs())
-			holiday.formatted_holiday_date = holidayDate.format("ddd, D MMM YYYY")
+			holiday.formatted_holiday_date = holidayDate.locale(frappe.boot.lang).format("ddd, D MMM YYYY")
 			return holiday
 		})
 	},

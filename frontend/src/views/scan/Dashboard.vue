@@ -6,7 +6,7 @@
 					<FeatherIcon name="chevron-left" class="h-5 w-5" />
 				</Button>
 				<h2 class="text-xl font-semibold text-gray-900">
-					{{ __("Scan a QR code", null, "HRMS Scan") }}
+					{{ __("New Timesheet", null, "HRMS Scan") }}
 				</h2>
 			</div>
 
