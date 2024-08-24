@@ -32,8 +32,10 @@ frappe.tour['HR Settings'] = [
 		description: __('Enter the Standard Working Hours for a normal work day. These hours will be used in calculations of reports such as Employee Hours Utilization and Project Profitability analysis.'),
 	},
 	{
-		fieldname: 'leave_and_expense_claim_settings',
-		title: 'Leave and Expense Clain Settings',
-		description: __('Review various other settings related to Employee Leaves and Expense Claim')
-	}
+		fieldname: "leave_and_expense_claim_settings",
+		title: "Leave and Expense Claim Settings",
+		description: __(
+			"Review various other settings related to Employee Leaves and Expense Claim",
+		),
+	},
 ];
