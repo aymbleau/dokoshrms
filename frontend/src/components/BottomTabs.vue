@@ -30,6 +30,7 @@ import HomeIcon from "@/components/icons/HomeIcon.vue"
 import LeaveIcon from "@/components/icons/LeaveIcon.vue"
 import ExpenseIcon from "@/components/icons/ExpenseIcon.vue"
 import SalaryIcon from "@/components/icons/SalaryIcon.vue"
+import TimesheetIcon from "../components/icons/TimesheetIcon.vue"
 import { inject } from "vue"
 
 const __ = inject("$translate")
@@ -56,6 +57,11 @@ const tabItems = [
 		icon: ExpenseIcon,
 		title: __("Expenses"),
 		route: "/dashboard/expense",
+	},
+	{
+		icon: TimesheetIcon,
+		title: __("Time"),
+		route: "/scan",
 	},
 	// {
 	// 	icon: SalaryIcon, // @dokos
