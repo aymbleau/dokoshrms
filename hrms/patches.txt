@@ -30,4 +30,5 @@ hrms.patches.v15_0.add_loan_docperms_to_ess #2024-05-14
 hrms.patches.v1_0.hide_payroll_module_for_france
 hrms.patches.v2_0.migrate_expense_structure
 hrms.patches.v2_0.set_cancelled_expenses_status
+hrms.patches.v15_0.remove_employee_self_service
 #@dokos
