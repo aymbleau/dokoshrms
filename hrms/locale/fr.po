@@ -12741,7 +12741,7 @@ msgstr "Paramètres"
 
 #: hr/utils.py:698
 msgid "Shared with the user {0} with 'submit' permission"
-msgstr "Partagé avec l'utiliseur {0} qui a la permission 'valider'"
+msgstr "Partagé avec l'utilisateur {0} qui a la permission 'valider'"
 
 #. Label of the shift (Link) field in DocType 'Attendance'
 #. Label of the shift (Link) field in DocType 'Attendance Request'
