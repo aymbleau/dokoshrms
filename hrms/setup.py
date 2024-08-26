@@ -17,7 +17,7 @@ def after_install():
 	make_fixtures()
 	setup_notifications()
 	update_hr_defaults()
-	add_non_standard_user_types()
+	# add_non_standard_user_types() # @dokos
 	set_single_defaults()
 	create_default_role_profiles()
 	run_post_install_patches()
