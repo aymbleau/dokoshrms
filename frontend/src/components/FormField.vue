@@ -155,6 +155,8 @@ import { IonDatetime, IonDatetimeButton, IonModal } from '@ionic/vue';
 
 import Link from "@/components/Link.vue"
 
+const __ = inject("$translate")
+
 const datetimeId = computed(() => {
   return `datetime-${Math.random().toString(36).substr(2, 9)}`;
 });
@@ -221,7 +223,7 @@ const selectionList = computed(() => {
 	} else if (props.fieldtype == "Select" && props.options) {
 		const options = props.options.split("\n")
 		return options.map((option) => ({
-			label: option,
+			label: __(option),
 			value: option,
 		}))
 	}
