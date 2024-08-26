@@ -21,6 +21,7 @@ import { userResource } from "@/data/user"
 import { employeeResource } from "@/data/employee"
 
 import dayjs from "@/utils/dayjs"
+import 'dayjs/locale/fr'
 import getIonicConfig from "@/utils/ionicConfig"
 
 import FrappePushNotification from "../public/frappe-push-notification"
