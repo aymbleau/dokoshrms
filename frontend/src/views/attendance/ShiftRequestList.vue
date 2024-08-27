@@ -24,7 +24,7 @@ const SHIFT_REQUEST_FIELDS = [
 	"status",
 	"docstatus",
 ]
-const STATUS_FILTER_OPTIONS = ["Open", "Approved", "Rejected"]
+const STATUS_FILTER_OPTIONS = ["Draft", "Approved", "Rejected"]
 const FILTER_CONFIG = [
 	{
 		fieldname: "status",
