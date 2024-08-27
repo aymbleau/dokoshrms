@@ -101,6 +101,8 @@ const listTimeSheets = createListResource({
 	start: 0,
 })
 
+watch(dialog, () => listTimeSheets.fetch())
+
 const isAllSelected = computed(() => {
 	return (
 		listTimeSheets.data.length > 0 &&
