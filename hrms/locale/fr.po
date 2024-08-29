@@ -7741,7 +7741,7 @@ msgstr "Est applicable pour un bonus de recommandation"
 #: hr/doctype/leave_type/leave_type_tour.js:19
 #: hr/report/leave_ledger/leave_ledger.py:86
 msgid "Is Carry Forward"
-msgstr "Est un report"
+msgstr "Est reportable sur la période suivante"
 
 # | msgid "Is Compensatory"
 #. Label of the is_compensatory (Check) field in DocType 'Leave Type'
