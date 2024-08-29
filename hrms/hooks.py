@@ -6,6 +6,7 @@ app_email = "contact@frappe.io"
 app_license = "GNU General Public License (v3)"
 required_apps = ["erpnext"]
 source_link = "http://gitlab.com/dokos/hrms"
+app_logo_url = "/assets/hrms/images/frappe-hr-logo.svg"
 
 add_to_apps_screen = [
 	{
