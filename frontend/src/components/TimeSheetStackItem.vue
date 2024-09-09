@@ -1,7 +1,9 @@
 <template>
 	<div class="TimeSheetStackItem flex flex-col gap-0 pt-0.5 pl-0.5 rounded-sm border-b-2 border-white shadow-inner" :style="{ height, '--color': color }">
 		<div class="text-sm font-bold">{{ formatDuration(3.6e6 * detail.sum_hours, "short") }}</div>
-		<div class="text-xs truncate whitespace-pre-line">{{ detail.project }}</div>
+		<div class="text-xs truncate whitespace-pre-line" v-if="detail.project">
+			{{ detail.project }}
+		</div>
 	</div>
 </template>
 
@@ -22,7 +24,7 @@ const height = computed(() => {
 })
 
 const color = computed(() => {
-	const key = props.detail.project
+	const key = props.detail.project || ""
 	const hue = Math.round((stringHash32(key) >>> 16) % 360);
 	const saturation = 50;
 	const adjust = 20 + 0.5 * hue - (6.2e-2 * hue) ** 2 + (1.895e-2 * hue) ** 3;
