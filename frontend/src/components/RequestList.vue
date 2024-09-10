@@ -28,7 +28,7 @@
 			</Button>
 		</router-link>
 	</div>
-	<EmptyState :message="__('You have no requests')" v-else />
+	<EmptyState :message="emptyStateMessage || __('You have no requests')" v-else />
 
 	<ion-modal
 		ref="modal"
@@ -70,6 +70,10 @@ const props = defineProps({
 		default: false,
 	},
 	listButtonRoute: {
+		type: String,
+		default: "",
+	},
+	emptyStateMessage: {
 		type: String,
 		default: "",
 	},
