@@ -604,7 +604,7 @@ msgstr "Ajouter un commentaire"
 
 #: hr/doctype/leave_block_list/leave_block_list.js:7
 msgid "Add Leave Block Dates"
-msgstr ""
+msgstr "Ajouter des dates de blocage de congés"
 
 #: src/components/ExpenseTaxesTable.vue:118
 msgid "Add Tax"
@@ -1976,6 +1976,11 @@ msgstr "Jours bloqués"
 msgid "Block Holidays on important days."
 msgstr "Bloquer les jours fériés sur les jours importants."
 
+#. Option for the 'Roster Color' (Select) field in DocType 'Shift Type'
+#: hr/doctype/shift_type/shift_type.json
+msgid "Blue"
+msgstr "Bleu"
+
 #. Label of the body_section (Section Break) field in DocType 'Appointment
 #. Letter'
 #: hr/doctype/appointment_letter/appointment_letter.json
@@ -2158,6 +2163,22 @@ msgstr "Annulation mise en file d'attente"
 #: payroll/doctype/salary_slip/salary_slip.json
 msgid "Cancelled"
 msgstr "Annulé"
+
+#: api/roster.py:111
+msgid "Cannot break shift after end date"
+msgstr "Impossible d'interrompre le quart après la date de fin"
+
+#: api/roster.py:113
+msgid "Cannot break shift before start date"
+msgstr "Impossible d'interrompre le quart avant la date de début"
+
+#: hr/doctype/shift_assignment/shift_assignment.py:70
+msgid "Cannot cancel Shift Assignment: {0} as it is linked to Attendance: {1}"
+msgstr "Impossible d'annuler l'Affectation de Quart {0} car elle est liée à la Présence {1}"
+
+#: hr/doctype/shift_assignment/shift_assignment.py:53
+msgid "Cannot cancel Shift Assignment: {0} as it is linked to Employee Checkin: {1}"
+msgstr "Impossible d'annuler l'Affectation de Quart {0} car elle est liée à la Enregistrement d'employé {1}"
 
 #: payroll/doctype/salary_slip/salary_slip.py:256
 msgid "Cannot create Salary Slip for Employee joining after Payroll Period"
@@ -2986,6 +3007,12 @@ msgstr "Créer les fiches de paie"
 msgid "Create Separate Payment Entry Against Benefit Claim"
 msgstr "Créer une écriture de paiement distincte pour chaque demande d'avantages sociaux"
 
+#. Label of the create_shifts_after (Date) field in DocType 'Shift Assignment
+#. Schedule'
+#: hr/doctype/shift_assignment_schedule/shift_assignment_schedule.json
+msgid "Create Shifts After"
+msgstr "Create les quarts après"
+
 #: hr/doctype/expense/expense.js:25
 msgid "Create an expense claim"
 msgstr "Créer une note de frais"
@@ -3176,6 +3203,11 @@ msgstr "Fourchette personnalisée"
 #: hr/report/project_profitability/project_profitability.py:133
 msgid "Customer"
 msgstr "Client"
+
+#. Option for the 'Roster Color' (Select) field in DocType 'Shift Type'
+#: hr/doctype/shift_type/shift_type.json
+msgid "Cyan"
+msgstr "Cyan"
 
 #. Label of the cycle_name (Data) field in DocType 'Appraisal Cycle'
 #: hr/doctype/appraisal_cycle/appraisal_cycle.json
@@ -5452,11 +5484,35 @@ msgstr "Nom de l'événement"
 msgid "Event Status"
 msgstr "Statut de l'événement"
 
+#. Option for the 'Frequency' (Select) field in DocType 'Shift Assignment
+#. Schedule'
+#: hr/doctype/shift_assignment_schedule/shift_assignment_schedule.json
+msgid "Every 2 Weeks"
+msgstr "Toutes les 2 semaines"
+
+#. Option for the 'Frequency' (Select) field in DocType 'Shift Assignment
+#. Schedule'
+#: hr/doctype/shift_assignment_schedule/shift_assignment_schedule.json
+msgid "Every 3 Weeks"
+msgstr "Toutes les 3 semaines"
+
+#. Option for the 'Frequency' (Select) field in DocType 'Shift Assignment
+#. Schedule'
+#: hr/doctype/shift_assignment_schedule/shift_assignment_schedule.json
+msgid "Every 4 Weeks"
+msgstr "Toutes les 4 semaines"
+
 #. Option for the 'Working Hours Calculation Based On' (Select) field in
 #. DocType 'Shift Type'
 #: hr/doctype/shift_type/shift_type.json
 msgid "Every Valid Check-in and Check-out"
 msgstr "Tous les enregistrements entrants et sortants valides"
+
+#. Option for the 'Frequency' (Select) field in DocType 'Shift Assignment
+#. Schedule'
+#: hr/doctype/shift_assignment_schedule/shift_assignment_schedule.json
+msgid "Every Week"
+msgstr "Toutes les semaines"
 
 #: controllers/employee_reminders.py:218
 msgid "Everyone, let’s congratulate them on their work anniversary!"
@@ -6344,6 +6400,11 @@ msgstr "D'ici vous pouvez activer l'encaissement des soldes de congés"
 msgid "From(Year)"
 msgstr "De (Année)"
 
+#. Option for the 'Roster Color' (Select) field in DocType 'Shift Type'
+#: hr/doctype/shift_type/shift_type.json
+msgid "Fuchsia"
+msgstr "Fuchsia"
+
 #: hr/report/vehicle_expenses/vehicle_expenses.py:45
 msgid "Fuel Expense"
 msgstr "Dépenses de carburant"
@@ -6608,6 +6669,11 @@ msgstr "Règle de gratification"
 #: payroll/doctype/gratuity_rule_slab/gratuity_rule_slab.json
 msgid "Gratuity Rule Slab"
 msgstr "Tranche de règle de gratification"
+
+#. Option for the 'Roster Color' (Select) field in DocType 'Shift Type'
+#: hr/doctype/shift_type/shift_type.json
+msgid "Green"
+msgstr "Green"
 
 #. Label of a Card Break in the Employee Lifecycle Workspace
 #: hr/workspace/employee_lifecycle/employee_lifecycle.json
@@ -8632,6 +8698,11 @@ msgstr "Plaque d'immatriculation"
 msgid "Lifecycle"
 msgstr "Cycle de vie"
 
+#. Option for the 'Roster Color' (Select) field in DocType 'Shift Type'
+#: hr/doctype/shift_type/shift_type.json
+msgid "Lime"
+msgstr "Vert clair"
+
 #. Description of the 'Appraisal Linking' (Section Break) field in DocType
 #. 'Goal'
 #: hr/doctype/goal/goal.json hr/doctype/goal/goal_tree.js:99
@@ -9423,6 +9494,12 @@ msgctxt "HRMS Scan"
 msgid "New scan"
 msgstr "Nouveau scan"
 
+#. Description of the 'Create Shifts After' (Date) field in DocType 'Shift
+#. Assignment Schedule'
+#: hr/doctype/shift_assignment_schedule/shift_assignment_schedule.json
+msgid "New shift assignments will be created after this date."
+msgstr "Les nouvelles affectations de quart seront crées après cette date."
+
 #: src/components/FormView.vue:53
 msgid "New {0}"
 msgstr "Nouveau·elle {0}"
@@ -9949,6 +10026,11 @@ msgstr "Les congés optionnels sont des congés que les employés peuvent demand
 #: hr/doctype/leave_type/leave_type_tour.js:30
 msgid "Optional Leaves are holidays that Employees can choose to avail from a list of holidays published by the company. The Holiday List for Optional Leaves can have any number of holidays, but you can restrict the number of such leaves by setting the Max Days Leave Allowed field."
 msgstr "Les congés optionnels sont des jours fériés que les employés peuvent choisir dans une liste publiée par la société. La liste de jours fériés pour les congés optionnels peut contenir autant de jours que nécessaire, mais vous pouvez restreindre le nombre de ce type de congés en paramétrant un nombre maximum de jours de congés autorisés."
+
+#. Option for the 'Roster Color' (Select) field in DocType 'Shift Type'
+#: hr/doctype/shift_type/shift_type.json
+msgid "Orange"
+msgstr "Orange"
 
 #: hr/page/organizational_chart/organizational_chart.js:4
 msgid "Organizational Chart"
@@ -10519,6 +10601,11 @@ msgstr "N° de téléphone"
 #: setup.py:386
 msgid "Piecework"
 msgstr "Travail à la Pièce"
+
+#. Option for the 'Roster Color' (Select) field in DocType 'Shift Type'
+#: hr/doctype/shift_type/shift_type.json
+msgid "Pink"
+msgstr "Rose"
 
 #. Label of the planned_vacancies (Int) field in DocType 'Job Opening'
 #: hr/doctype/job_opening/job_opening.json
@@ -11229,6 +11316,11 @@ msgstr "Analyse des recrutements"
 msgid "Recruitment Dashboard"
 msgstr "Tableau de bord de recrutement"
 
+#. Option for the 'Roster Color' (Select) field in DocType 'Shift Type'
+#: hr/doctype/shift_type/shift_type.json
+msgid "Red"
+msgstr "Rouge"
+
 #. Label of the reference (Link) field in DocType 'Full and Final Asset'
 #: hr/doctype/expense_claim/expense_claim_dashboard.py:10
 #: hr/doctype/full_and_final_asset/full_and_final_asset.json
@@ -11466,6 +11558,12 @@ msgstr "Le remboursement sur le salaire peut être sélectionné uniquement pour
 #: hr/doctype/employee_advance/employee_advance.json
 msgid "Repay Unclaimed Amount from Salary"
 msgstr "Déduire le montant non réclamé du salaire"
+
+#. Label of the repeat_on_days (Table) field in DocType 'Shift Assignment
+#. Schedule'
+#: hr/doctype/shift_assignment_schedule/shift_assignment_schedule.json
+msgid "Repeat On Days"
+msgstr "Jours de répétition"
 
 #. Option for the 'Status' (Select) field in DocType 'Job Applicant'
 #: hr/doctype/job_applicant/job_applicant.json
@@ -11725,6 +11823,17 @@ msgstr "Role"
 #: hr/doctype/leave_application/leave_application.py:169
 msgid "Role Allowed to Create Backdated Leave Application"
 msgstr "Rôle autorisé à créer des demandes de congés antidatées"
+
+#. Label of a shortcut in the Shift & Attendance Workspace
+#: hr/doctype/shift_assignment/shift_assignment_list.js:12
+#: hr/workspace/shift_&_attendance/shift_&_attendance.json
+msgid "Roster"
+msgstr "Équipe"
+
+#. Label of the color (Select) field in DocType 'Shift Type'
+#: hr/doctype/shift_type/shift_type.json
+msgid "Roster Color"
+msgstr "Couleur de l'équipe"
 
 #. Label of the round_name (Data) field in DocType 'Interview Round'
 #: hr/doctype/interview_round/interview_round.json
@@ -12171,6 +12280,11 @@ msgstr "Samedi"
 msgid "Save"
 msgstr "Enregistrer"
 
+#. Label of the schedule (Link) field in DocType 'Shift Assignment'
+#: hr/doctype/shift_assignment/shift_assignment.json
+msgid "Schedule"
+msgstr "Planning"
+
 #. Option for the 'Status' (Select) field in DocType 'Exit Interview'
 #. Option for the 'Event Status' (Select) field in DocType 'Training Event'
 #. Option for the 'Status' (Select) field in DocType 'Training Program'
@@ -12322,6 +12436,12 @@ msgstr "Sélectionnez la date de fin de votre demande de congés."
 #: hr/doctype/leave_application/leave_application.js:270
 msgid "Select the start date for your Leave Application."
 msgstr "Sélectionnez la date de début de votre demande de congés."
+
+#. Description of the 'Enabled' (Check) field in DocType 'Shift Assignment
+#. Schedule'
+#: hr/doctype/shift_assignment_schedule/shift_assignment_schedule.json
+msgid "Select this if you want shift assignments to be automatically created indefinitely."
+msgstr "Sélectionnez cette option si vous souhaitez que les affectations soient automatiquement créées pour une durée indéterminée."
 
 #: hr/doctype/leave_application/leave_application.js:265
 msgid "Select type of leave the employee wants to apply for, like Sick Leave, Privilege Leave, Casual Leave, etc."
@@ -12681,6 +12801,13 @@ msgstr "Détail des affectation de quart"
 
 #. Name of a DocType
 #. Label of a Link in the Shift & Attendance Workspace
+#: hr/doctype/shift_assignment_schedule/shift_assignment_schedule.json
+#: hr/workspace/shift_&_attendance/shift_&_attendance.json
+msgid "Shift Assignment Schedule"
+msgstr "Planning d'affectation de quart"
+
+#. Name of a DocType
+#. Label of a Link in the Shift & Attendance Workspace
 #: hr/doctype/shift_assignment/shift_assignment_list.js:3
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: hr/doctype/shift_request/shift_request_list.js:3
@@ -12699,6 +12826,12 @@ msgstr "Affectation de quart: {0} créé pour l'employé: {1}"
 #: hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Shift Attendance"
 msgstr "Présence aux quarts"
+
+#. Label of the shift_details_section (Section Break) field in DocType 'Shift
+#. Assignment Schedule'
+#: hr/doctype/shift_assignment_schedule/shift_assignment_schedule.json
+msgid "Shift Details"
+msgstr "Détails du quart"
 
 # | msgid "Shift End"
 #. Label of the shift_end (Datetime) field in DocType 'Employee Checkin'
@@ -12884,6 +13017,10 @@ msgstr "Nom de la source"
 #: hr/doctype/job_applicant/job_applicant.json
 msgid "Source and Rating"
 msgstr "Source et Notation"
+
+#: api/roster.py:79
+msgid "Source and target shifts cannot be the same"
+msgstr "Les quarts source et cible ne peuvent pas être les mêmes"
 
 #. Label of the sponsored_amount (Currency) field in DocType 'Travel Request
 #. Costing'
@@ -13924,7 +14061,7 @@ msgstr "Aujourd'hui c'est l'anniversaire de {0} ! 🎉"
 
 #: controllers/employee_reminders.py:241
 msgid "Today {0} completed {1} year(s) at our Company! 🎉"
-msgstr ""
+msgstr "Aujourd'hui, {0} fête {1} année(s) au sein de notre entreprise ! 🎉"
 
 #. Label of the total (Currency) field in DocType 'Expense Taxes and Charges'
 #: hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
@@ -14931,6 +15068,11 @@ msgstr "Voir la liste"
 msgid "View Salary Slips"
 msgstr "Voir les fiches de paie"
 
+#. Option for the 'Roster Color' (Select) field in DocType 'Shift Type'
+#: hr/doctype/shift_type/shift_type.json
+msgid "Violet"
+msgstr "Violet"
+
 #: patches/v15_0/notify_about_loan_app_separation.py:16
 msgid "WARNING: Loan Management module has been separated from ERPNext."
 msgstr "ATTENTION: Le module de gestion des prêts à été séparé d'ERPNext."
@@ -15195,6 +15337,11 @@ msgstr "Depuis le début de l'année (Devise société)"
 msgid "Yearly"
 msgstr "Annuel"
 
+#. Option for the 'Roster Color' (Select) field in DocType 'Shift Type'
+#: hr/doctype/shift_type/shift_type.json
+msgid "Yellow"
+msgstr "Jaune"
+
 #. Option for the 'Is Active' (Select) field in DocType 'Salary Structure'
 #. Option for the 'Is Default' (Select) field in DocType 'Salary Structure'
 #: payroll/doctype/salary_structure/salary_structure.json
@@ -15455,7 +15602,7 @@ msgstr "Solde de {0}"
 
 #: controllers/employee_reminders.py:253
 msgid "{0} completed {1} year(s)"
-msgstr ""
+msgstr "{0} a passé {1} year(s)"
 
 #: src/components/FormView.vue:514
 msgid "{0} created successfully!"
