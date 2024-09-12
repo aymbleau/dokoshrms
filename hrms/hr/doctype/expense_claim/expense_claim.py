@@ -169,10 +169,17 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 	def make_gl_entries(self, cancel=False):
 		if flt(self.total_sanctioned_amount) > 0:
-			gl_entries = self.get_gl_entries()
-			make_gl_entries(gl_entries, cancel)
+			expense_gl_entries = self.get_expense_gl_entries() # @dokos
+			make_gl_entries(expense_gl_entries, cancel) # @dokos
 
-	def get_gl_entries(self):
+			if self.is_paid and self.grand_total: # @dokos
+				bank_gl_entries = self.get_bank_gl_entries() # @dokos
+				make_gl_entries(bank_gl_entries, cancel) # @dokos
+
+	def get_gl_entries(self):  # @dokos for retro-compatibility
+		return self.get_expense_gl_entries()
+
+	def get_expense_gl_entries(self): # @dokos
 		gl_entry = []
 		self.validate_account_details()
 
@@ -229,37 +236,39 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 			)
 
 		self.add_tax_gl_entries(gl_entry)
+		return gl_entry
 
-		if self.is_paid and self.grand_total:
-			# payment entry
-			payment_account = get_bank_cash_account(self.mode_of_payment, self.company).get("account")
-			gl_entry.append(
-				self.get_gl_dict(
-					{
-						"account": payment_account,
-						"credit": self.grand_total,
-						"credit_in_account_currency": self.grand_total,
-						"against": self.employee,
-					},
-					item=self,
-				)
+	def get_bank_gl_entries(self): # @dokos
+		gl_entry = []
+		# payment entry
+		payment_account = get_bank_cash_account(self.mode_of_payment, self.company).get("account")
+		gl_entry.append(
+			self.get_gl_dict(
+				{
+					"account": payment_account,
+					"credit": self.grand_total,
+					"credit_in_account_currency": self.grand_total,
+					"against": self.employee,
+				},
+				item=self,
 			)
+		)
 
-			gl_entry.append(
-				self.get_gl_dict(
-					{
-						"account": self.payable_account,
-						"party_type": "Employee",
-						"party": self.employee,
-						"against": payment_account,
-						"debit": self.grand_total,
-						"debit_in_account_currency": self.grand_total,
-						"against_voucher": self.name,
-						"against_voucher_type": self.doctype,
-					},
-					item=self,
-				)
+		gl_entry.append(
+			self.get_gl_dict(
+				{
+					"account": self.payable_account,
+					"party_type": "Employee",
+					"party": self.employee,
+					"against": payment_account,
+					"debit": self.grand_total,
+					"debit_in_account_currency": self.grand_total,
+					"against_voucher": self.name,
+					"against_voucher_type": self.doctype,
+				},
+				item=self,
 			)
+		)
 
 		return gl_entry
 
