@@ -391,7 +391,7 @@ msgstr "N° de compte"
 
 #: payroll/doctype/payroll_entry/payroll_entry.py:99
 msgid "Account type cannot be set for payroll payable account {0}, please remove and try again"
-msgstr "Le type de comte ne peut pas être défini pour le compte de paie {0}, veuillez le retirer et recommencer l'opération"
+msgstr "Le type de compte ne peut pas être défini pour le compte de paie {0}, veuillez le retirer et recommencer l'opération"
 
 # | msgid "Appraisal {0} does not belong to Employee {1}"
 #: overrides/company.py:124
@@ -650,7 +650,7 @@ msgstr "Ajouté le"
 
 #: payroll/doctype/salary_slip/salary_slip.py:1295
 msgid "Added tax components from the Salary Component master as the salary structure didn't have any tax component."
-msgstr "Des composantes de tases ont été ajoutées depuis les données de base des composantes de salaire car la structure de salaire n'avait pas de composante de taxe."
+msgstr "Des composantes de taxes ont été ajoutées depuis les données de base des composantes de salaire car la structure de salaire n'avait pas de composante de taxe."
 
 #: hr/employee_property_update.js:163
 msgid "Added to details"
@@ -12175,7 +12175,7 @@ msgstr "Fiches de paie validées pour la période du {0} au {1}"
 #: payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
 #: payroll/workspace/salary_payout/salary_payout.json
 msgid "Salary Structure"
-msgstr "Grille des Salaires"
+msgstr "Structure salariale"
 
 #. Name of a DocType
 #. Label of a Link in the Salary Payout Workspace
@@ -12196,7 +12196,7 @@ msgstr "Une attribution de grille de salaire existe déjà pour cet employé"
 
 #: payroll/doctype/salary_slip/salary_slip.py:384
 msgid "Salary Structure Missing"
-msgstr "Grille des Salaires Manquante"
+msgstr "La structure salariale est manquante"
 
 #: regional/india/utils.py:30
 msgid "Salary Structure must be submitted before submission of {0}"
