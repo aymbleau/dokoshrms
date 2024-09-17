@@ -49,9 +49,11 @@
 			ref="scrollContainer"
 			@scroll="() => handleScroll()"
 		>
-			<div class="w-full mt-5">
+			<div class="w-full">
 				<TabButtons
+					v-if="props.tabButtons"
 					:buttons="tabButtons"
+					class="mt-5"
 					v-model="activeTab"
 				/>
 
@@ -176,7 +178,7 @@ const props = defineProps({
 	},
 	tabButtons: {
 		type: Array,
-		required: true,
+		required: false,
 	},
 	pageTitle: {
 		type: String,
@@ -201,7 +203,7 @@ const dayjs = inject("$dayjs")
 const socket = inject("$socket")
 const employee = inject("$employee")
 const filterMap = reactive({})
-const activeTab = ref(getButtonKey(props.tabButtons[0]))
+const activeTab = ref(getButtonKey(props.tabButtons[0])) // @dokos
 const areFiltersApplied = ref(false)
 const appliedFilters = ref([])
 const workflowStateField = ref(null)
@@ -221,7 +223,7 @@ const listOptions = ref({
 
 // computed properties
 const isTeamRequest = computed(() => {
-	return activeTab.value === getButtonKey(props.tabButtons[1])
+	return activeTab.value === getButtonKey(props.tabButtons[1]) // @dokos
 })
 
 const formViewRoute = computed(() => {
