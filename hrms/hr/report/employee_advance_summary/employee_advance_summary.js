@@ -12,11 +12,11 @@ frappe.query_reports["Employee Advance Summary"] = {
 			"width": "80"
 		},
 		{
-			"fieldname":"from_date",
-			"label": __("From Date"),
-			"fieldtype": "Date",
-			"default": frappe.defaults.get_user_default("year_start_date"),
-			"width": "80"
+			fieldname: "from_date",
+			label: __("From Date"),
+			fieldtype: "Date",
+			default: erpnext.utils.get_fiscal_year(frappe.datetime.get_today(), true)[1],
+			width: "80",
 		},
 		{
 			"fieldname":"to_date",
