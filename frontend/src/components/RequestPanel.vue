@@ -19,7 +19,7 @@ import { ref, inject, onMounted, computed, markRaw } from "vue"
 import TabButtons from "@/components/TabButtons.vue"
 import RequestList from "@/components/RequestList.vue"
 
-import { myAttendanceRequests, myShiftRequests } from "@/data/attendance"
+import { myAttendanceRequests, myShiftRequests, teamShiftRequests } from "@/data/attendance"
 import { myClaims, teamClaims } from "@/data/claims"
 import { myLeaves, teamLeaves } from "@/data/leaves"
 
@@ -35,9 +35,11 @@ const socket = inject("$socket")
 
 const TAB_BUTTONS = ["My Requests", "Team Requests"] // __("My Requests"), __("Team Requests")
 
-const myRequests = computed(() => updateRequestDetails(myLeaves, myClaims, myAttendanceRequests, myShiftRequests))
+const myRequests = computed(() => updateRequestDetails(myLeaves, myClaims, myShiftRequests, myAttendanceRequests))
 
-const teamRequests = computed(() => updateRequestDetails(teamLeaves, teamClaims))
+const teamRequests = computed(() =>
+	updateRequestDetails(teamLeaves, teamClaims, teamShiftRequests)
+)
 
 function updateRequestDetails(leaves, claims, attendanceRequests, shiftRequests) {
 	const requests = [leaves, claims, attendanceRequests, shiftRequests].reduce(
@@ -48,8 +50,8 @@ function updateRequestDetails(leaves, claims, attendanceRequests, shiftRequests)
 	const componentMap = {
 		"Leave Application": LeaveRequestItem,
 		"Expense Claim": ExpenseClaimItem,
-		"Attendance Request": AttendanceRequestItem,
 		"Shift Request": ShiftRequestItem,
+		"Attendance Request": AttendanceRequestItem,
 	}
 	requests.forEach((request) => {
 		request.component = markRaw(componentMap[request.doctype])
