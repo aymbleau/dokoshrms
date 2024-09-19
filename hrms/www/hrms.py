@@ -23,6 +23,7 @@ def get_context_for_dev():
 def get_boot():
 	bootinfo = frappe._dict(
 		{
+			"site_name": frappe.local.site,
 			"push_relay_server_url": frappe.conf.get("push_relay_server_url") or "",
 		}
 	)
