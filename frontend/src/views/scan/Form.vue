@@ -227,7 +227,6 @@ function getFilteredFields(fields) {
 		"naming_series",
 		"task",
 		"expected_hours",
-		"description",
 		"completed",
 		"project_name",
 		"sales_invoice",
