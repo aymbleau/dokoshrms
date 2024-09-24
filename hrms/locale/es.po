@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2024-09-15 09:34+0000\n"
-"PO-Revision-Date: 2024-09-15 15:25\n"
+"POT-Creation-Date: 2024-09-22 09:34+0000\n"
+"PO-Revision-Date: 2024-09-22 17:05\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Spanish\n"
 "MIME-Version: 1.0\n"
@@ -530,7 +530,7 @@ msgstr "Acciones"
 #: hr/doctype/shift_assignment/shift_assignment.json
 #: hr/doctype/shift_assignment_schedule/shift_assignment_schedule.json
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.json
-#: hr/report/employee_leave_balance/employee_leave_balance.js:46
+#: hr/report/employee_leave_balance/employee_leave_balance.js:44
 #: hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js:40
 #: hr/report/leave_ledger/leave_ledger.js:38
 msgid "Active"
@@ -1263,7 +1263,7 @@ msgstr ""
 #: hr/doctype/appraisal/appraisal.json
 #: hr/doctype/appraisal_template/appraisal_template.json
 #: hr/doctype/appraisee/appraisee.json
-#: hr/workspace/performance/performance.json
+#: hr/workspace/performance/performance.json setup.py:162
 msgid "Appraisal Template"
 msgstr ""
 
@@ -1346,6 +1346,10 @@ msgstr "Aprobado"
 #: hr/doctype/shift_request/shift_request.json
 msgid "Approver"
 msgstr "Supervisor"
+
+#: setup.py:133 setup.py:235
+msgid "Approvers"
+msgstr ""
 
 #: hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:15
 #: public/js/salary_slip_deductions_report_filters.js:22
@@ -2353,7 +2357,7 @@ msgstr "Comisión"
 #: hr/report/employee_birthday/employee_birthday.py:28
 #: hr/report/employee_exits/employee_exits.js:21
 #: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.js:9
-#: hr/report/employee_leave_balance/employee_leave_balance.js:21
+#: hr/report/employee_leave_balance/employee_leave_balance.js:19
 #: hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js:16
 #: hr/report/leave_ledger/leave_ledger.js:46
 #: hr/report/leave_ledger/leave_ledger.py:104
@@ -2524,7 +2528,7 @@ msgstr ""
 msgid "Consider Unmarked Attendance As"
 msgstr "Considere la asistencia no marcada como"
 
-#: hr/report/employee_leave_balance/employee_leave_balance.js:55
+#: hr/report/employee_leave_balance/employee_leave_balance.js:53
 msgid "Consolidate Leave Types"
 msgstr ""
 
@@ -3048,6 +3052,10 @@ msgstr ""
 msgid "Dates Based On"
 msgstr ""
 
+#: setup.py:121
+msgid "Days for which Holidays are blocked for this department."
+msgstr ""
+
 #: payroll/report/bank_remittance/bank_remittance.py:19
 msgid "Debit A/C Number"
 msgstr "Número de débito A / C"
@@ -3155,7 +3163,15 @@ msgstr "Banco Predeterminado / Cuenta de Efectivo se actualizará automáticamen
 msgid "Default Base Pay"
 msgstr ""
 
-#: overrides/company.py:133
+#: setup.py:81
+msgid "Default Employee Advance Account"
+msgstr ""
+
+#: setup.py:73
+msgid "Default Expense Claim Payable Account"
+msgstr ""
+
+#: overrides/company.py:133 setup.py:96
 msgid "Default Payroll Payable Account"
 msgstr ""
 
@@ -3165,7 +3181,7 @@ msgstr ""
 msgid "Default Salary Structure"
 msgstr "Estructura de Salario Predeterminada"
 
-#: hr/doctype/shift_assignment_tool/shift_assignment_tool.js:181
+#: hr/doctype/shift_assignment_tool/shift_assignment_tool.js:181 setup.py:207
 msgid "Default Shift"
 msgstr ""
 
@@ -3282,7 +3298,7 @@ msgstr "Viaje de entrega"
 #: hr/report/employee_exits/employee_exits.py:65
 #: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.js:37
 #: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:60
-#: hr/report/employee_leave_balance/employee_leave_balance.js:30
+#: hr/report/employee_leave_balance/employee_leave_balance.js:28
 #: hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js:30
 #: hr/report/employee_leave_balance_summary/employee_leave_balance_summary.py:24
 #: hr/report/leave_ledger/leave_ledger.js:54
@@ -3911,7 +3927,7 @@ msgstr "Envíe por correo electrónico el recibo de salario al empleado basándo
 #: hr/report/employee_exits/employee_exits.py:24
 #: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.js:31
 #: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:53
-#: hr/report/employee_leave_balance/employee_leave_balance.js:36
+#: hr/report/employee_leave_balance/employee_leave_balance.js:34
 #: hr/report/employee_leave_balance/employee_leave_balance.py:40
 #: hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js:24
 #: hr/report/employee_leave_balance_summary/employee_leave_balance_summary.py:22
@@ -4214,6 +4230,10 @@ msgstr ""
 msgid "Employee Lifecycle Dashboard"
 msgstr ""
 
+#: setup.py:771
+msgid "Employee Loan"
+msgstr ""
+
 #. Label of the employee_name (Data) field in DocType 'Appraisal'
 #. Label of the employee_name (Data) field in DocType 'Appraisee'
 #. Label of the employee_name (Data) field in DocType 'Attendance'
@@ -4467,7 +4487,7 @@ msgid "Employee Skills"
 msgstr "Habilidades de los empleados"
 
 #: hr/report/employee_exits/employee_exits.py:194
-#: hr/report/employee_leave_balance/employee_leave_balance.js:42
+#: hr/report/employee_leave_balance/employee_leave_balance.js:40
 #: hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js:36
 #: hr/report/leave_ledger/leave_ledger.js:34
 msgid "Employee Status"
@@ -4678,7 +4698,7 @@ msgstr "Empleados que trabajan en un día festivo"
 #: hr/doctype/leave_control_panel/leave_control_panel.json
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
-#: templates/generators/job_opening.html:141
+#: setup.py:186 templates/generators/job_opening.html:141
 msgid "Employment Type"
 msgstr ""
 
@@ -5117,7 +5137,7 @@ msgstr "Cuenta de costos"
 #. Name of a role
 #. Label of the expense_approver (Link) field in DocType 'Expense Claim'
 #: hr/doctype/employee_advance/employee_advance.json
-#: hr/doctype/expense_claim/expense_claim.json
+#: hr/doctype/expense_claim/expense_claim.json setup.py:153 setup.py:241
 msgid "Expense Approver"
 msgstr ""
 
@@ -5892,6 +5912,7 @@ msgstr ""
 #: payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:173
 #: payroll/doctype/payroll_entry/payroll_entry.json
 #: payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
+#: setup.py:200
 msgid "Grade"
 msgstr ""
 
@@ -6006,8 +6027,16 @@ msgid "Guest"
 msgstr "Invitado"
 
 #. Name of a Workspace
-#: hr/workspace/hr/hr.json
+#: hr/workspace/hr/hr.json setup.py:315
 msgid "HR"
+msgstr ""
+
+#: setup.py:59
+msgid "HR & Payroll"
+msgstr ""
+
+#: setup.py:65
+msgid "HR & Payroll Settings"
 msgstr ""
 
 #. Label of a shortcut in the HR Workspace
@@ -6225,11 +6254,23 @@ msgstr "Semestral"
 msgid "Has Certificate"
 msgstr "Tiene Certificado"
 
+#: setup.py:215
+msgid "Health Insurance"
+msgstr ""
+
 #. Label of the health_insurance_name (Data) field in DocType 'Employee Health
 #. Insurance'
 #: hr/doctype/employee_health_insurance/employee_health_insurance.json
 msgid "Health Insurance Name"
 msgstr "Nombre del Seguro de Salud"
+
+#: setup.py:229
+msgid "Health Insurance No"
+msgstr ""
+
+#: setup.py:221
+msgid "Health Insurance Provider"
+msgstr ""
 
 #: hr/notification/training_feedback/training_feedback.html:1
 msgid "Hello"
@@ -6509,7 +6550,7 @@ msgstr ""
 #: hr/doctype/shift_assignment/shift_assignment.json
 #: hr/doctype/shift_assignment_schedule/shift_assignment_schedule.json
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.json
-#: hr/report/employee_leave_balance/employee_leave_balance.js:47
+#: hr/report/employee_leave_balance/employee_leave_balance.js:45
 #: hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js:41
 #: hr/report/leave_ledger/leave_ledger.js:39
 msgid "Inactive"
@@ -7035,7 +7076,7 @@ msgstr "Ene"
 #: hr/doctype/job_applicant/job_applicant.json
 #: hr/doctype/job_offer/job_offer.json
 #: hr/report/recruitment_analytics/recruitment_analytics.py:38
-#: hr/workspace/recruitment/recruitment.json
+#: hr/workspace/recruitment/recruitment.json setup.py:193
 msgid "Job Applicant"
 msgstr ""
 
@@ -7360,7 +7401,8 @@ msgstr "Plantilla de Notificación de Autorización de Vacaciones"
 
 #. Label of the leave_approver (Link) field in DocType 'Leave Application'
 #. Name of a role
-#: hr/doctype/leave_application/leave_application.json
+#: hr/doctype/leave_application/leave_application.json setup.py:146
+#: setup.py:248
 msgid "Leave Approver"
 msgstr ""
 
@@ -7388,7 +7430,7 @@ msgstr "Ausencias disponibles antes de la solicitud"
 #. Name of a DocType
 #. Label of a Link in the Leaves Workspace
 #: hr/doctype/leave_block_list/leave_block_list.json
-#: hr/workspace/leaves/leaves.json
+#: hr/workspace/leaves/leaves.json setup.py:125
 msgid "Leave Block List"
 msgstr ""
 
@@ -7600,7 +7642,7 @@ msgstr "Permiso / licencia sin goce de salario (LSS)"
 msgid "Leave Without Pay does not match with approved {} records"
 msgstr "La licencia sin paga no coincide con los registros de {} aprobados"
 
-#: hr/doctype/leave_ledger_entry/leave_ledger_entry.py:42
+#: hr/doctype/leave_ledger_entry/leave_ledger_entry.py:41
 msgid "Leave allocation {0} is linked with the Leave Application {1}"
 msgstr ""
 
@@ -7685,7 +7727,7 @@ msgstr ""
 msgid "Left"
 msgstr "Inactivo/Fuera"
 
-#: hr/report/employee_leave_balance/employee_leave_balance.js:49
+#: hr/report/employee_leave_balance/employee_leave_balance.js:47
 msgctxt "Employee"
 msgid "Left"
 msgstr "Inactivo/Fuera"
@@ -7745,7 +7787,7 @@ msgstr ""
 msgid "Loan Product"
 msgstr ""
 
-#: payroll/report/salary_register/salary_register.py:221
+#: payroll/report/salary_register/salary_register.py:221 setup.py:764
 msgid "Loan Repayment"
 msgstr ""
 
@@ -8701,7 +8743,7 @@ msgstr "Solo se puede enviar una solicitud de turno con el estado &#39;Aprobado&
 msgid "Only Tax Impact (Cannot Claim But Part of Taxable Income)"
 msgstr "Solo impacto impositivo (no se puede reclamar, pero parte de los ingresos imponibles)"
 
-#: hr/doctype/leave_ledger_entry/leave_ledger_entry.py:21
+#: hr/doctype/leave_ledger_entry/leave_ledger_entry.py:20
 msgid "Only expired allocation can be cancelled"
 msgstr "Solo se puede cancelar la asignación vencida"
 
@@ -9075,6 +9117,10 @@ msgstr "Nómina de sueldos"
 msgid "Payroll Based On"
 msgstr ""
 
+#: setup.py:111 setup.py:274
+msgid "Payroll Cost Center"
+msgstr ""
+
 #. Label of the section_break_17 (Section Break) field in DocType 'Salary
 #. Structure Assignment'
 #: payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
@@ -9148,6 +9194,7 @@ msgstr "Nómina por Pagar"
 #: payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: payroll/doctype/payroll_entry/payroll_entry.json
 #: payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
+#: setup.py:837
 msgid "Payroll Payable Account"
 msgstr ""
 
@@ -9622,7 +9669,7 @@ msgstr "Asistencia al proceso después"
 
 #. Label of the process_payroll_accounting_entry_based_on_employee (Check)
 #. field in DocType 'Payroll Settings'
-#: payroll/doctype/payroll_settings/payroll_settings.json
+#: payroll/doctype/payroll_settings/payroll_settings.json setup.py:848
 msgid "Process Payroll Accounting Entry based on Employee"
 msgstr ""
 
@@ -10119,6 +10166,10 @@ msgstr "Auto Rentado"
 msgid "Reopen"
 msgstr "Reabrir"
 
+#: setup.py:821 setup.py:830
+msgid "Repay From Salary"
+msgstr ""
+
 #: hr/utils.py:718
 msgid "Repay From Salary can be selected only for term loans"
 msgstr "Reembolsar desde el salario se puede seleccionar solo para préstamos a plazo"
@@ -10186,6 +10237,10 @@ msgstr ""
 #: hr/doctype/travel_request/travel_request.json
 msgid "Require Full Funding"
 msgstr "Requerir Fondos Completos"
+
+#: setup.py:170
+msgid "Required Skills"
+msgstr ""
 
 #. Label of the required_for_employee_creation (Check) field in DocType
 #. 'Employee Boarding Activity'
@@ -10574,7 +10629,7 @@ msgstr "Registro de Salario"
 #: payroll/doctype/payroll_settings/payroll_settings.json
 #: payroll/doctype/salary_slip/salary_slip.json
 #: payroll/workspace/payroll/payroll.json
-#: payroll/workspace/salary_payout/salary_payout.json
+#: payroll/workspace/salary_payout/salary_payout.json setup.py:302
 msgid "Salary Slip"
 msgstr ""
 
@@ -11276,6 +11331,10 @@ msgstr ""
 msgid "Shift Request"
 msgstr "Solicitud de Turno"
 
+#: setup.py:139 setup.py:260
+msgid "Shift Request Approver"
+msgstr ""
+
 #. Label of the shift_request_filters_section (Section Break) field in DocType
 #. 'Shift Assignment Tool'
 #: hr/doctype/shift_assignment_tool/shift_assignment_tool.json
@@ -11403,7 +11462,7 @@ msgstr "nombre de la habilidad"
 
 #. Label of the skills_section (Section Break) field in DocType 'Employee Skill
 #. Map'
-#: hr/doctype/employee_skill_map/employee_skill_map.json
+#: hr/doctype/employee_skill_map/employee_skill_map.json setup.py:176
 msgid "Skills"
 msgstr ""
 
@@ -11755,7 +11814,7 @@ msgstr "Domingo"
 msgid "Supplier"
 msgstr "Proveedor"
 
-#: hr/report/employee_leave_balance/employee_leave_balance.js:48
+#: hr/report/employee_leave_balance/employee_leave_balance.js:46
 #: hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js:42
 #: hr/report/leave_ledger/leave_ledger.js:40
 msgid "Suspended"
@@ -11981,6 +12040,10 @@ msgstr "El día (s) en el que está solicitando la licencia son los días festiv
 
 #: hr/doctype/compensatory_leave_request/compensatory_leave_request.py:63
 msgid "The days between {0} to {1} are not valid holidays."
+msgstr ""
+
+#: setup.py:130
+msgid "The first Approver in the list will be set as the default Approver."
 msgstr ""
 
 #: hr/doctype/leave_type/leave_type.py:50
@@ -12210,7 +12273,7 @@ msgstr "Al Monto"
 #: hr/report/employee_advance_summary/employee_advance_summary.js:23
 #: hr/report/employee_exits/employee_exits.js:15
 #: hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.js:24
-#: hr/report/employee_leave_balance/employee_leave_balance.js:15
+#: hr/report/employee_leave_balance/employee_leave_balance.js:14
 #: hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.js:15
 #: hr/report/leave_ledger/leave_ledger.js:15
 #: hr/report/leave_ledger/leave_ledger.py:53
@@ -12266,7 +12329,7 @@ msgstr "Fecha Hasta no puede ser mayor que la fecha de alivio del empleado"
 msgid "To date cannot be before from date"
 msgstr "Hasta la fecha no puede ser anterior a la fecha Desde"
 
-#: hr/doctype/leave_ledger_entry/leave_ledger_entry.py:14
+#: hr/doctype/leave_ledger_entry/leave_ledger_entry.py:13
 msgid "To date needs to be before from date"
 msgstr "Hasta la fecha debe ser anterior a la fecha"
 
@@ -12422,6 +12485,14 @@ msgstr "Costo Total Estimado"
 msgid "Total Exemption Amount"
 msgstr "Importe Total de Exención"
 
+#: setup.py:292
+msgid "Total Expense Claim (via Expense Claim)"
+msgstr ""
+
+#: setup.py:283
+msgid "Total Expense Claim (via Expense Claims)"
+msgstr ""
+
 #. Label of the total_score (Float) field in DocType 'Appraisal'
 #: hr/doctype/appraisal/appraisal.json
 #: hr/doctype/appraisal_cycle/appraisal_cycle.js:79
@@ -12443,6 +12514,10 @@ msgstr ""
 #. Label of the total_income_tax (Currency) field in DocType 'Salary Slip'
 #: payroll/doctype/salary_slip/salary_slip.json
 msgid "Total Income Tax"
+msgstr ""
+
+#: setup.py:794
+msgid "Total Interest Amount"
 msgstr ""
 
 #: hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:137
@@ -12474,6 +12549,10 @@ msgstr "Total de ausencias asigandas"
 msgid "Total Leaves Encashed"
 msgstr "Total de Licencias Cobradas"
 
+#: setup.py:808
+msgid "Total Loan Repayment"
+msgstr ""
+
 #: payroll/report/salary_payments_based_on_payment_mode/salary_payments_based_on_payment_mode.py:155
 msgid "Total Net Pay"
 msgstr ""
@@ -12496,6 +12575,10 @@ msgstr ""
 #: hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:112
 msgid "Total Present"
 msgstr "Total Presente"
+
+#: setup.py:785
+msgid "Total Principal Amount"
+msgstr ""
 
 #. Label of the total_receivable_amount (Currency) field in DocType 'Full and
 #. Final Statement'
