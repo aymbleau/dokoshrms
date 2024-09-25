@@ -356,4 +356,3 @@ override_doctype_dashboards = {
 # 	"hrms.auth.validate"
 # ]
 
-translation_paths = ["frontend"]
