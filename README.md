@@ -69,7 +69,8 @@ The Dodock framework on which Dokos is installed also allows the installation of
 
 **Description of the process and the branches to use**
 
-1. I create a ticket with my proposal
+1. [Documentation](https://doc.dokos.io/dokos/hrms) - Extensive documentation for Dokos HR.
+2. [User Forum](https://community.dokos.io/) - Engage with the community of ERPNext users and service providers.
 
 - if it is for a new feature
 

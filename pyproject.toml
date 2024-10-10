@@ -64,6 +64,7 @@ Homepage = "https://dokos.io/"
 Repository = "https://gitlab.com/dokos/hrms.git"
 "Bug Reports" = "https://gitlab.com/dokos/hrms/issues"
 
+
 [tool.bench.frappe-dependencies]
 frappe = ">=16.0.0-dev,<17.0.0"
 erpnext = ">=16.0.0-dev,<17.0.0"
