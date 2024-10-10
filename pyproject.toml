@@ -60,9 +60,9 @@ section-order = [
 ]
 
 [project.urls]
-Homepage = "https://frappe.io/hr"
-Repository = "https://github.com/frappe/hrms.git"
-"Bug Reports" = "https://github.com/frappe/hrms/issues"
+Homepage = "https://dokos.io/"
+Repository = "https://gitlab.com/dokos/hrms.git"
+"Bug Reports" = "https://gitlab.com/dokos/hrms/issues"
 
 
 [tool.bench.frappe-dependencies]
