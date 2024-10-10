@@ -9,6 +9,9 @@ from frappe.query_builder.functions import Sum
 from frappe.utils import cstr, flt, get_link_to_form
 
 import erpnext
+from erpnext.accounts.doctype.repost_accounting_ledger.repost_accounting_ledger import (
+	validate_docs_for_voucher_types,
+)
 from erpnext.accounts.doctype.sales_invoice.sales_invoice import get_bank_cash_account
 from erpnext.accounts.general_ledger import make_gl_entries
 from erpnext.controllers.accounts_controller import AccountsController
@@ -121,6 +124,11 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		self.update_claimed_amount_in_employee_advance()
 		self.update_unreconciled_amount()
 
+	def on_update_after_submit(self):
+		if self.check_if_fields_updated([], {"taxes": ("account_head")}):
+			validate_docs_for_voucher_types(["Expense Claim"])
+			self.repost_accounting_entries()
+
 	def on_cancel(self):
 		self.update_task_and_project()
 		self.ignore_linked_doctypes = (
@@ -169,17 +177,17 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 	def make_gl_entries(self, cancel=False):
 		if flt(self.total_sanctioned_amount) > 0:
-			expense_gl_entries = self.get_expense_gl_entries() # @dokos
-			make_gl_entries(expense_gl_entries, cancel) # @dokos
+			expense_gl_entries = self.get_expense_gl_entries()  # @dokos
+			make_gl_entries(expense_gl_entries, cancel)  # @dokos
 
-			if self.is_paid and self.grand_total: # @dokos
-				bank_gl_entries = self.get_bank_gl_entries() # @dokos
-				make_gl_entries(bank_gl_entries, cancel) # @dokos
+			if self.is_paid and self.grand_total:  # @dokos
+				bank_gl_entries = self.get_bank_gl_entries()  # @dokos
+				make_gl_entries(bank_gl_entries, cancel)  # @dokos
 
 	def get_gl_entries(self):  # @dokos for retro-compatibility
 		return self.get_expense_gl_entries()
 
-	def get_expense_gl_entries(self): # @dokos
+	def get_expense_gl_entries(self):  # @dokos
 		gl_entry = []
 		self.validate_account_details()
 
@@ -238,7 +246,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		self.add_tax_gl_entries(gl_entry)
 		return gl_entry
 
-	def get_bank_gl_entries(self): # @dokos
+	def get_bank_gl_entries(self):  # @dokos
 		gl_entry = []
 		# payment entry
 		payment_account = get_bank_cash_account(self.mode_of_payment, self.company).get("account")
