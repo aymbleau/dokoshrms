@@ -69,9 +69,8 @@ The Dodock framework on which Dokos is installed also allows the installation of
 
 **Description of the process and the branches to use**
 
-1. [Documentation](https://docs.frappe.io/hr) - Extensive documentation for Frappe HR.
-2. [User Forum](https://discuss.erpnext.com/) - Engage with the community of ERPNext users and service providers.
-3. [Telegram Group](https://t.me/frappehr) - Get instant help from the community of users.
+1. [Documentation](https://doc.dokos.io/dokos/hrms) - Extensive documentation for Dokos HR.
+2. [User Forum](https://community.dokos.io/) - Engage with the community of ERPNext users and service providers.
 
 - if it is for a new feature
 

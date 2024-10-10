@@ -4,13 +4,13 @@
  "description": "Open Source HR & Payroll System powered by the Frappe Framework",
  "repository": {
   "type": "git",
-  "url": "git+https://github.com/frappe/hrms.git"
+  "url": "git+https://gitlab.com/dokos/hrms.git"
  },
- "homepage": "https://frappe.io/hr",
- "author": "Frappe Technologies Pvt. Ltd.",
+ "homepage": "https://dokos.io/modules/ressources-humaines",
+ "author": "Dokos SAS",
  "license": "GPL-3.0",
  "bugs": {
-  "url": "https://github.com/frappe/hrms/issues"
+  "url": "https://gitlab.com/dokos/hrms/issues"
  },
  "workspaces": [
   "frontend",
