@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from "@ionic/vue-router"
 
 import TabbedView from "@/views/TabbedView.vue"
+import attendanceRoutes from "./attendance"
 import leaveRoutes from "./leaves"
 import claimRoutes from "./claims"
 import expenseRoutes from "./expense"
@@ -30,6 +31,11 @@ const routes = [
 				path: "/scan",
 				name: "ScanDashboard",
 				component: () => import("@/views/scan/Dashboard.vue"),
+			},
+			{
+				path: "/dashboard/attendance",
+				name: "AttendanceDashboard",
+				component: () => import("@/views/attendance/Dashboard.vue"),
 			},
 			{
 				path: "/dashboard/leaves",
@@ -78,6 +84,7 @@ const routes = [
 		name: "InvalidEmployee",
 		component: () => import("@/views/InvalidEmployee.vue"),
 	},
+	...attendanceRoutes,
 	...leaveRoutes,
 	...TimesheetRoutes,
 	...claimRoutes,

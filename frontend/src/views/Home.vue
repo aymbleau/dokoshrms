@@ -17,6 +17,8 @@ import CheckInPanel from "@/components/CheckInPanel.vue"
 import QuickLinks from "@/components/QuickLinks.vue"
 import BaseLayout from "@/components/BaseLayout.vue"
 import RequestPanel from "@/components/RequestPanel.vue"
+import AttendanceIcon from "@/components/icons/AttendanceIcon.vue"
+import ShiftIcon from "@/components/icons/ShiftIcon.vue"
 import LeaveIcon from "@/components/icons/LeaveIcon.vue"
 import ExpenseIcon from "@/components/icons/ExpenseIcon.vue"
 import EmployeeAdvanceIcon from "@/components/icons/EmployeeAdvanceIcon.vue"
@@ -30,6 +32,16 @@ const quickLinks = [
 		icon: markRaw(TimesheetIcon),
 		title: __("New Timesheet", null, "HRMS Scan"),
 		route: "ScanDashboard",
+	},
+	{
+		icon: markRaw(AttendanceIcon),
+		title: __("Request Attendance"),
+		route: "AttendanceRequestFormView",
+	},
+	{
+		icon: markRaw(ShiftIcon),
+		title: __("Request a Shift"),
+		route: "ShiftRequestFormView",
 	},
 	{
 		icon: markRaw(LeaveIcon),
