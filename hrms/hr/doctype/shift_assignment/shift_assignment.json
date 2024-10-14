@@ -9,7 +9,6 @@
  "field_order": [
   "employee",
   "employee_name",
-  "shift_type",
   "status",
   "column_break_3",
   "company",
