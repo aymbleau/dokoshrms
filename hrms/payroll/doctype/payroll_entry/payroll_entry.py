@@ -887,6 +887,9 @@ class PayrollEntry(Document):
 
 					salary_slip_total -= salary_detail.amount
 
+			salary_slip_total -= flt(salary_detail.get("total_loan_repayment"))
+
+		bank_entry = None
 		if salary_slip_total > 0:
 			self.set_accounting_entries_for_bank_entry(salary_slip_total, "salary")
 
@@ -902,6 +905,8 @@ class PayrollEntry(Document):
 				SalarySlip.name,
 				SalarySlip.employee,
 				SalarySlip.salary_structure,
+				SalarySlip.salary_withholding_cycle,
+				SalarySlip.total_loan_repayment,
 				SalaryDetail.salary_component,
 				SalaryDetail.amount,
 				SalaryDetail.parentfield,
