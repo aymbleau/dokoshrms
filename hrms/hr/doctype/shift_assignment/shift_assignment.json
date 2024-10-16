@@ -9,7 +9,6 @@
  "field_order": [
   "employee",
   "employee_name",
-  "status",
   "column_break_3",
   "company",
   "start_date",
