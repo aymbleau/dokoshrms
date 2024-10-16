@@ -1,6 +1,6 @@
 import frappe
 
-__version__ = "2.36.1"
+__version__ = "2.36.2"
 
 
 def refetch_resource(cache_key: str | list, user=None):
