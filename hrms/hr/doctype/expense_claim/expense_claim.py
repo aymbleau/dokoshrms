@@ -129,6 +129,11 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 			validate_docs_for_voucher_types(["Expense Claim"])
 			self.repost_accounting_entries()
 
+	def on_update_after_submit(self):
+		if self.check_if_fields_updated([], {"taxes": ("account_head")}):
+			validate_docs_for_voucher_types(["Expense Claim"])
+			self.repost_accounting_entries()
+
 	def on_cancel(self):
 		self.update_task_and_project()
 		self.ignore_linked_doctypes = (
