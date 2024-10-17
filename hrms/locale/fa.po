@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2024-09-29 09:34+0000\n"
-"PO-Revision-Date: 2024-10-02 20:14\n"
+"POT-Creation-Date: 2024-10-06 09:34+0000\n"
+"PO-Revision-Date: 2024-10-13 11:49\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Persian\n"
 "MIME-Version: 1.0\n"
@@ -271,7 +271,7 @@ msgstr ""
 #: hrms/hr/workspace/recruitment/recruitment.json
 #: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
 msgid "<span class=\"h4\"><b>Masters &amp; Reports</b></span>"
-msgstr ""
+msgstr "<span class=\"h4\"><b>مستندات و گزارش ها</b></span>"
 
 #. Header text in the Performance Workspace
 #: hrms/hr/workspace/performance/performance.json
@@ -281,12 +281,12 @@ msgstr ""
 #. Header text in the HR Workspace
 #: hrms/hr/workspace/hr/hr.json
 msgid "<span class=\"h4\"><b>Reports &amp; Masters</b></span>"
-msgstr ""
+msgstr "<span class=\"h4\"><b>گزارش ها و مستندات</b></span>"
 
 #. Header text in the Salary Payout Workspace
 #: hrms/payroll/workspace/salary_payout/salary_payout.json
 msgid "<span class=\"h4\"><b>Transactions &amp; Reports</b></span>"
-msgstr "<span class=\"h4\"><b>تراکنش‌ها &amp; گزارش‌ها</b></span>"
+msgstr "<span class=\"h4\"><b>تراکنش‌ها و گزارش‌ها</b></span>"
 
 #. Header text in the Employee Lifecycle Workspace
 #. Header text in the Expense Claims Workspace
@@ -313,7 +313,7 @@ msgstr "<span class=\"h4\"><b>میانبرهای شما</b></span>"
 #. Header text in the Shift & Attendance Workspace
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "<span style=\"font-size: 18px;\"><b>Masters &amp; Reports</b></span>"
-msgstr ""
+msgstr "<span style=\"font-size: 18px;\"><b>مستندات و گزارش ها</b></span>"
 
 #: hrms/public/js/utils/index.js:166
 msgid "<table class='table table-bordered'><tr><th>{0}</th><th>{1}</th></tr>"
@@ -630,7 +630,7 @@ msgstr "مرخصی‌های استفاده نشده از تخصیص دوره م�
 msgid "Added On"
 msgstr "اضافه شده در"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1294
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1297
 msgid "Added tax components from the Salary Component master as the salary structure didn't have any tax component."
 msgstr "مؤلفه‌های مالیاتی از Master Component حقوق اضافه شده است زیرا ساختار حقوق و دستمزد هیچ مؤلفه مالیاتی ندارد."
 
@@ -774,7 +774,7 @@ msgstr "اختصاص مرخصی"
 
 #: hrms/hr/doctype/leave_allocation/leave_allocation.js:66
 msgid "Allocate Leaves"
-msgstr ""
+msgstr "تخصیص مرخصی"
 
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:192
 msgid "Allocate leaves to {0} employee(s)?"
@@ -1112,7 +1112,7 @@ msgstr "قابل استفاده برای"
 #. 'Employee Boarding Activity'
 #: hrms/hr/doctype/employee_boarding_activity/employee_boarding_activity.json
 msgid "Applicable in the case of Employee Onboarding"
-msgstr "قابل اجرا در مورد حضور کارکنان"
+msgstr "قابل اجرا در مورد آشناسازی کارکنان"
 
 #. Label of the applicant_email (Data) field in DocType 'Job Offer'
 #: hrms/hr/doctype/job_offer/job_offer.json
@@ -1136,7 +1136,7 @@ msgstr "رتبه بندی متقاضی"
 #. Description of a DocType
 #: hrms/hr/doctype/job_applicant/job_applicant.json
 msgid "Applicant for a Job"
-msgstr ""
+msgstr "متقاضی کار"
 
 #: hrms/hr/report/recruitment_analytics/recruitment_analytics.py:44
 msgid "Applicant name"
@@ -1175,7 +1175,7 @@ msgstr "برای شرکت اعمال می شود"
 
 #: hrms/www/jobs/index.html:352
 msgid "Apply"
-msgstr ""
+msgstr "درخواست دادن"
 
 #. Description of a DocType
 #: hrms/hr/doctype/leave_application/leave_application.json
@@ -1567,7 +1567,7 @@ msgstr "درخواست حضور و غیاب"
 #. 'HR Settings'
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Attendance Settings"
-msgstr ""
+msgstr "تنظیمات حضور و غیاب"
 
 #. Label of the att_to_date (Date) field in DocType 'Upload Attendance'
 #: hrms/hr/doctype/upload_attendance/upload_attendance.json
@@ -1689,7 +1689,7 @@ msgstr "مرخصی(های) موجود"
 
 #: hrms/hr/doctype/leave_application/leave_application_dashboard.html:11
 msgid "Available Leaves"
-msgstr ""
+msgstr "مرخصی‌های موجود"
 
 #. Label of the avg_feedback_score (Float) field in DocType 'Appraisal'
 #: hrms/hr/doctype/appraisal/appraisal.json
@@ -1803,7 +1803,7 @@ msgstr "در زیر لیستی از تعطیلات آینده برای شما آ
 
 #: hrms/overrides/dashboard_overrides.py:35
 msgid "Benefit"
-msgstr "سود"
+msgstr "مزایا"
 
 #. Label of the section_break_4 (Section Break) field in DocType 'Employee
 #. Benefit Application'
@@ -1814,7 +1814,7 @@ msgstr "سود"
 #: hrms/payroll/doctype/employee_benefit_claim/employee_benefit_claim.json
 #: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
 msgid "Benefits"
-msgstr "فواید"
+msgstr "مزایا"
 
 #: hrms/hr/report/project_profitability/project_profitability.py:169
 msgid "Bill Amount"
@@ -2043,11 +2043,11 @@ msgstr ""
 msgid "Cannot cancel Shift Assignment: {0} as it is linked to Employee Checkin: {1}"
 msgstr ""
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:267
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:270
 msgid "Cannot create Salary Slip for Employee joining after Payroll Period"
 msgstr "نمی توان فیش حقوقی برای پیوستن کارمندان پس از دوره حقوق و دستمزد ایجاد کرد"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:270
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:273
 msgid "Cannot create Salary Slip for Employee who has left before Payroll Period"
 msgstr "نمی توان فیش حقوقی را برای کارمندی که قبل از دوره حقوق و دستمزد ترک کرده است ایجاد کرد"
 
@@ -2157,7 +2157,7 @@ msgstr "گره های فرزند را فقط می توان تحت گره های 
 #. Claim'
 #: hrms/payroll/doctype/employee_benefit_claim/employee_benefit_claim.json
 msgid "Claim Benefit For"
-msgstr "ادعای سود برای"
+msgstr "مطالبه مزایا برای"
 
 #. Label of the claim_date (Date) field in DocType 'Employee Benefit Claim'
 #: hrms/payroll/doctype/employee_benefit_claim/employee_benefit_claim.json
@@ -2459,7 +2459,7 @@ msgstr "تکمیل شد"
 
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.js:118
 msgid "Completing onboarding"
-msgstr "در حال تکمیل ورود"
+msgstr "در حال تکمیل آشناسازی"
 
 #. Label of the component (Data) field in DocType 'Full and Final Outstanding
 #. Statement'
@@ -2739,7 +2739,7 @@ msgstr "ایجاد فیش حقوقی"
 #. field in DocType 'Salary Component'
 #: hrms/payroll/doctype/salary_component/salary_component.json
 msgid "Create Separate Payment Entry Against Benefit Claim"
-msgstr "ایجاد ثبت پرداخت جداگانه در برابر ادعای سود"
+msgstr "ایجاد ثبت پرداخت جداگانه در برابر مطالبه مزایا"
 
 #. Label of the create_shifts_after (Date) field in DocType 'Shift Assignment
 #. Schedule'
@@ -2761,7 +2761,7 @@ msgstr "ایجاد فیش حقوقی ..."
 
 #: hrms/hr/report/leave_ledger/leave_ledger.py:41
 msgid "Creation Date"
-msgstr ""
+msgstr "تاریخ ایجاد"
 
 #: hrms/hr/utils.py:837
 msgid "Creation Failed"
@@ -3119,7 +3119,7 @@ msgstr "کسر مالیات کامل در تاریخ انتخاب شده حقو�
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "Deduct Tax For Unclaimed Employee Benefits"
-msgstr "کسر مالیات برای مزایای بی ادعای کارمندان"
+msgstr "کسر مالیات برای مزایای مطالبه نشده کارمندان"
 
 #. Label of the deduct_tax_for_unsubmitted_tax_exemption_proof (Check) field in
 #. DocType 'Payroll Entry'
@@ -4063,7 +4063,7 @@ msgstr "جزئیات درخواست مزایای کارکنان"
 #: hrms/payroll/doctype/employee_benefit_claim/employee_benefit_claim.json
 #: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
 msgid "Employee Benefit Claim"
-msgstr "ادعای مزایای کارکنان"
+msgstr "مطالبه مزایای کارکنان"
 
 #. Label of the employee_benefits (Table) field in DocType 'Employee Benefit
 #. Application'
@@ -4094,7 +4094,7 @@ msgstr "فعالیت شبانه روزی کارکنان"
 #: hrms/hr/workspace/hr/hr.json
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Employee Checkin"
-msgstr "ثبت نام کارمند"
+msgstr "اعلام ورود کارمند"
 
 #. Name of a DocType
 #: hrms/payroll/doctype/employee_cost_center/employee_cost_center.json
@@ -4240,7 +4240,7 @@ msgstr "اطلاعات استخدامی"
 #: hrms/hr/report/employee_leave_balance/employee_leave_balance.json
 #: hrms/hr/workspace/hr/hr.json hrms/hr/workspace/leaves/leaves.json
 msgid "Employee Leave Balance"
-msgstr "مانده مرخصی کارکنان"
+msgstr "تراز مرخصی کارکنان"
 
 #. Name of a report
 #. Label of a Link in the HR Workspace
@@ -4395,7 +4395,7 @@ msgstr "تعداد کارکنان"
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
 #: hrms/hr/workspace/employee_lifecycle/employee_lifecycle.json
 msgid "Employee Onboarding"
-msgstr "ورود کارکنان"
+msgstr "آشناسازی کارکنان"
 
 #. Label of the employee_onboarding_template (Link) field in DocType 'Employee
 #. Onboarding'
@@ -4405,11 +4405,11 @@ msgstr "ورود کارکنان"
 #: hrms/hr/doctype/employee_onboarding_template/employee_onboarding_template.json
 #: hrms/hr/workspace/employee_lifecycle/employee_lifecycle.json
 msgid "Employee Onboarding Template"
-msgstr "الگوی ورود کارکنان"
+msgstr "الگوی آشناسازی کارکنان"
 
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.py:32
 msgid "Employee Onboarding: {0} already exists for Job Applicant: {1}"
-msgstr "استخدام کارمند: {0} از قبل برای متقاضی شغل وجود دارد: {1}"
+msgstr "آشناسازی کارمند: {0} از قبل برای متقاضی شغل وجود دارد: {1}"
 
 #. Name of a DocType
 #: hrms/payroll/doctype/employee_other_income/employee_other_income.json
@@ -4636,7 +4636,7 @@ msgstr "کارمند {0} قبلاً برای {1} بین {2} و {3} درخواس�
 
 #: hrms/payroll/doctype/employee_benefit_claim/employee_benefit_claim.py:25
 msgid "Employee {0} has no maximum benefit amount"
-msgstr "کارمند {0} حداکثر مقدار سود ندارد"
+msgstr "کارمند {0} حداکثر مقدار مزایا ندارد"
 
 #: hrms/hr/doctype/attendance/attendance.py:210
 msgid "Employee {0} is not active or does not exist"
@@ -4654,7 +4654,7 @@ msgstr "کارمند {0} در شرکت کنندگان رویداد آموزشی 
 msgid "Employee {0} on Half day on {1}"
 msgstr "کارمند {0} در نیم روز در {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:575
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:578
 msgid "Employee {0} relieved on {1} must be set as 'Left'"
 msgstr ""
 
@@ -4747,7 +4747,7 @@ msgstr "علامت گذاری خروج زود هنگام را فعال کنید"
 #. Label of the enable_late_entry_marking (Check) field in DocType 'Shift Type'
 #: hrms/hr/doctype/shift_type/shift_type.json
 msgid "Enable Late Entry Marking"
-msgstr ""
+msgstr "فعال کردن علامت گذاری ورود دیرهنگام"
 
 #. Label of the enabled (Check) field in DocType 'Daily Work Summary Group'
 #. Label of the enabled (Check) field in DocType 'Shift Assignment Schedule'
@@ -4882,19 +4882,19 @@ msgstr "لاگ خطا"
 msgid "Error Message"
 msgstr "پیغام خطا"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1210
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1213
 msgid "Error in formula or condition"
 msgstr "خطا در فرمول یا شرایط"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2175
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2180
 msgid "Error in formula or condition: {0} in Income Tax Slab"
 msgstr "خطا در فرمول یا شرایط: {0} در صفحه مالیات بر درآمد"
 
 #: hrms/hr/doctype/upload_attendance/upload_attendance.js:57
 msgid "Error in some rows"
-msgstr ""
+msgstr "خطا در برخی ردیف ها"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2254
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2259
 msgid "Error while evaluating the {doctype} {doclink} at row {row_id}. <br><br> <b>Error:</b> {error} <br><br> <b>Hint:</b> {description}"
 msgstr "خطا هنگام ارزیابی {doctype} {doclink} در ردیف {row_id}. <br><br> <b>خطا:</b> {خطا} <br><br> <b>نکته:</b> {description}"
 
@@ -5074,21 +5074,21 @@ msgstr ""
 #: hrms/hr/report/employee_exits/employee_exits.py:39
 #: hrms/hr/workspace/employee_lifecycle/employee_lifecycle.json
 msgid "Exit Interview"
-msgstr "خروج از مصاحبه"
+msgstr "مصاحبه خروج"
 
 #: hrms/hr/report/employee_exits/employee_exits.js:63
 msgid "Exit Interview Pending"
-msgstr "خروج از مصاحبه در انتظار"
+msgstr "مصاحبه خروج در انتظار"
 
 #. Label of the exit_interview (Text Editor) field in DocType 'Employee
 #. Separation'
 #: hrms/hr/doctype/employee_separation/employee_separation.json
 msgid "Exit Interview Summary"
-msgstr "خروج از خلاصه مصاحبه"
+msgstr "خلاصه مصاحبه خروج"
 
 #: hrms/hr/doctype/exit_interview/exit_interview.py:33
 msgid "Exit Interview {0} already exists for Employee: {1}"
-msgstr "خروج از مصاحبه {0} از قبل برای کارمند وجود دارد: {1}"
+msgstr "مصاحبه خروج {0} از قبل برای کارمند وجود دارد: {1}"
 
 #. Label of the exit_questionnaire_section (Section Break) field in DocType
 #. 'Exit Interview'
@@ -5556,7 +5556,7 @@ msgstr "مدیر ناوگان"
 #. Component'
 #: hrms/payroll/doctype/salary_component/salary_component.json
 msgid "Flexible Benefits"
-msgstr "مزایای انعطاف پذیر"
+msgstr "مزایای انعطاف‌پذیر"
 
 #. Option for the 'Mode of Travel' (Select) field in DocType 'Travel Itinerary'
 #: hrms/hr/doctype/travel_itinerary/travel_itinerary.json
@@ -5791,7 +5791,7 @@ msgstr "دارایی کامل و نهایی"
 #. Name of a DocType
 #: hrms/hr/doctype/full_and_final_outstanding_statement/full_and_final_outstanding_statement.json
 msgid "Full and Final Outstanding Statement"
-msgstr "بیانیه کامل و نهایی برجسته"
+msgstr "صورت‌حساب کامل و نهایی معوقات"
 
 #. Label of a Link in the Employee Lifecycle Workspace
 #: hrms/hr/workspace/employee_lifecycle/employee_lifecycle.json
@@ -5802,7 +5802,7 @@ msgstr "تسویه حساب کامل و نهایی"
 #: hrms/hr/doctype/full_and_final_statement/full_and_final_statement.json
 #: hrms/hr/report/employee_exits/employee_exits.py:58
 msgid "Full and Final Statement"
-msgstr "بیانیه کامل و نهایی"
+msgstr "صورت کامل و نهایی"
 
 #: hrms/setup.py:382
 msgid "Full-time"
@@ -6070,11 +6070,11 @@ msgstr "منابع انسانی"
 
 #: hrms/setup.py:59
 msgid "HR & Payroll"
-msgstr ""
+msgstr "منابع انسانی و حقوق و دستمزد"
 
 #: hrms/setup.py:65
 msgid "HR & Payroll Settings"
-msgstr ""
+msgstr "تنظیمات منابع انسانی و حقوق و دستمزد"
 
 #. Label of a shortcut in the HR Workspace
 #: hrms/hr/workspace/hr/hr.json
@@ -6299,7 +6299,7 @@ msgstr "دارای گواهینامه"
 
 #: hrms/setup.py:215
 msgid "Health Insurance"
-msgstr ""
+msgstr "بیمه سلامت"
 
 #. Label of the health_insurance_name (Data) field in DocType 'Employee Health
 #. Insurance'
@@ -6309,11 +6309,11 @@ msgstr "نام بیمه سلامت"
 
 #: hrms/setup.py:229
 msgid "Health Insurance No"
-msgstr ""
+msgstr "شماره بیمه سلامت"
 
 #: hrms/setup.py:221
 msgid "Health Insurance Provider"
-msgstr ""
+msgstr "ارائه دهنده بیمه سلامت"
 
 #: hrms/hr/notification/training_feedback/training_feedback.html:1
 msgid "Hello"
@@ -6427,7 +6427,7 @@ msgstr "کد IFSC"
 #. Option for the 'Log Type' (Select) field in DocType 'Employee Checkin'
 #: hrms/hr/doctype/employee_checkin/employee_checkin.json
 msgid "IN"
-msgstr "که در"
+msgstr "ورود"
 
 #. Label of the personal_id_number (Data) field in DocType 'Travel Request'
 #: hrms/hr/doctype/travel_request/travel_request.json
@@ -6620,7 +6620,7 @@ msgstr "مشوق ها"
 
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:63
 msgid "Include Company Descendants"
-msgstr ""
+msgstr "شامل فرزندان شرکت می شود"
 
 #. Label of the include_holidays (Check) field in DocType 'Attendance Request'
 #: hrms/hr/doctype/attendance_request/attendance_request.json
@@ -6709,15 +6709,15 @@ msgstr "سایر هزینه های مالیات بر درآمد"
 msgid "Income Tax Slab is mandatory since the Salary Structure {0} has a tax component {1}"
 msgstr ""
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1538
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1541
 msgid "Income Tax Slab must be effective on or before Payroll Period Start Date: {0}"
 msgstr "صفحه مالیات بر درآمد باید در تاریخ شروع دوره حقوق و دستمزد یا قبل از آن مؤثر باشد: {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1526
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1529
 msgid "Income Tax Slab not set in Salary Structure Assignment: {0}"
 msgstr "صفحه مالیات بر درآمد در تخصیص ساختار حقوق تنظیم نشده است: {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1534
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1537
 msgid "Income Tax Slab: {0} is disabled"
 msgstr "صفحه مالیات بر درآمد: {0} غیرفعال است"
 
@@ -6744,7 +6744,7 @@ msgstr "بازرسی"
 
 #: hrms/hr/doctype/leave_application/leave_application.py:409
 msgid "Insufficient Balance"
-msgstr "تعادل ناکافی"
+msgstr "تراز ناکافی"
 
 #: hrms/hr/doctype/leave_application/leave_application.py:407
 msgid "Insufficient leave balance for Leave Type {0}"
@@ -7031,7 +7031,7 @@ msgstr "باطل شده"
 #: hrms/payroll/doctype/salary_component/salary_component.json
 #: hrms/payroll/doctype/salary_detail/salary_detail.json
 msgid "Is Flexible Benefit"
-msgstr "سود قابل انعطاف است"
+msgstr "مزایای قابل انعطاف است"
 
 #. Label of the is_group (Check) field in DocType 'Goal'
 #: hrms/hr/doctype/goal/goal.json hrms/hr/doctype/goal/goal_tree.js:51
@@ -7387,7 +7387,7 @@ msgstr "ورود دیرهنگام توسط"
 #. Label of the late_entry_grace_period (Int) field in DocType 'Shift Type'
 #: hrms/hr/doctype/shift_type/shift_type.json
 msgid "Late Entry Grace Period"
-msgstr ""
+msgstr "دوره مهلت ورود دیرهنگام"
 
 #. Label of the latitude (Float) field in DocType 'Employee Checkin'
 #: hrms/hr/doctype/employee_checkin/employee_checkin.json
@@ -7467,7 +7467,7 @@ msgstr "نام تأییدکننده را بگذارید"
 #. Label of the leave_balance (Float) field in DocType 'Leave Encashment'
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
 msgid "Leave Balance"
-msgstr "برهم زدن تعادل"
+msgstr "تراز مرخصی"
 
 #. Label of the leave_balance (Float) field in DocType 'Leave Application'
 #: hrms/hr/doctype/leave_application/leave_application.json
@@ -7541,7 +7541,7 @@ msgstr "مبلغ بازخرید مرخصی در روز"
 #. Name of a report
 #: hrms/hr/report/leave_ledger/leave_ledger.json
 msgid "Leave Ledger"
-msgstr ""
+msgstr "دفتر مرخصی"
 
 #. Name of a DocType
 #: hrms/hr/doctype/leave_ledger_entry/leave_ledger_entry.json
@@ -7686,7 +7686,7 @@ msgstr "نوع مرخصی {0} قابل بازخرید نیست"
 msgid "Leave Without Pay"
 msgstr "مرخصی بدون حقوق"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:466
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:469
 msgid "Leave Without Pay does not match with approved {} records"
 msgstr "مرخصی بدون حقوق با رکوردهای تایید شده {} مطابقت ندارد"
 
@@ -7755,7 +7755,7 @@ msgstr "مرخصی اختصاص داده شده است"
 
 #: hrms/hr/doctype/leave_application/leave_application_dashboard.html:10
 msgid "Leaves Pending Approval"
-msgstr ""
+msgstr "مرخصی‌های در انتظار تایید"
 
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:76
 msgid "Leaves for the Leave Type {0} won't be carry-forwarded since carry-forwarding is disabled."
@@ -8017,13 +8017,13 @@ msgstr "حداکثر مقدار واجد شرایط"
 #. Benefit Application Detail'
 #: hrms/payroll/doctype/employee_benefit_application_detail/employee_benefit_application_detail.json
 msgid "Max Benefit Amount"
-msgstr "حداکثر مبلغ سود"
+msgstr "حداکثر مبلغ مزایا"
 
 #. Label of the max_benefit_amount (Currency) field in DocType 'Salary
 #. Component'
 #: hrms/payroll/doctype/salary_component/salary_component.json
 msgid "Max Benefit Amount (Yearly)"
-msgstr "حداکثر مبلغ سود (سالانه)"
+msgstr "حداکثر مبلغ مزایا (سالانه)"
 
 #. Label of the max_benefits (Currency) field in DocType 'Salary Structure'
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
@@ -8108,20 +8108,20 @@ msgstr "حداکثر مقدار واجد شرایط برای مؤلفه {0} از
 
 #: hrms/payroll/doctype/employee_benefit_application/employee_benefit_application.py:140
 msgid "Maximum benefit amount of component {0} exceeds {1}"
-msgstr "حداکثر مقدار سود مؤلفه {0} از {1} بیشتر است"
+msgstr "حداکثر مقدار مزایای مؤلفه {0} از {1} بیشتر است"
 
 #: hrms/payroll/doctype/employee_benefit_application/employee_benefit_application.py:120
 #: hrms/payroll/doctype/employee_benefit_claim/employee_benefit_claim.py:54
 msgid "Maximum benefit amount of employee {0} exceeds {1}"
-msgstr "حداکثر میزان سود کارمند {0} از {1} بیشتر است"
+msgstr "حداکثر میزان مزایای کارمند {0} از {1} بیشتر است"
 
 #: hrms/payroll/doctype/employee_benefit_claim/employee_benefit_claim.py:87
 msgid "Maximum benefit of employee {0} exceeds {1} by the sum {2} of benefit application pro-rata component amount and previous claimed amount"
-msgstr "حداکثر سود کارمند {0} از مجموع {2} مبلغ به نسبت مؤلفه درخواست سود و مبلغ ادعا شده قبلی از {1} بیشتر است"
+msgstr "حداکثر مزایای کارمند {0} از {1} بیشتر است به میزان {2} که شامل مبلغ جزء نسبتاً متناسب درخواست مزایا و مبلغ قبلی مطالبه شده است"
 
 #: hrms/payroll/doctype/employee_benefit_claim/employee_benefit_claim.py:46
 msgid "Maximum benefit of employee {0} exceeds {1} by the sum {2} of previous claimed amount"
-msgstr "حداکثر سود کارمند {0} از مجموع {2} مبلغ ادعا شده قبلی بیشتر از {1} است"
+msgstr "حداکثر مزایای کارمند {0} از مجموع {2} مبلغ مطالبه شده قبلی بیشتر از {1} است"
 
 #: hrms/hr/doctype/leave_encashment/leave_encashment.py:122
 msgid "Maximum encashable leaves for {0} are {1}"
@@ -8188,7 +8188,7 @@ msgstr ""
 msgid "Missing Relieving Date"
 msgstr "از دست رفته تاریخ برکناری"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1529
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1532
 msgid "Missing Tax Slab"
 msgstr ""
 
@@ -8313,8 +8313,8 @@ msgstr "حساب من"
 msgid "Name"
 msgstr "نام"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1196
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2170
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1199
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2175
 msgid "Name error"
 msgstr "خطای نام"
 
@@ -8351,7 +8351,7 @@ msgstr "پرداخت خالص (ارز شرکت)"
 msgid "Net Pay Info"
 msgstr "اطلاعات پرداخت خالص"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:191
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:194
 msgid "Net Pay cannot be less than 0"
 msgstr "پرداخت خالص نمی تواند کمتر از 0 باشد"
 
@@ -8464,7 +8464,7 @@ msgstr ""
 msgid "No Staffing Plans found for this Designation"
 msgstr "هیچ طرح کارگزینی برای این نقش سازمانی یافت نشد"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:392
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:395
 msgid "No active or default Salary Structure found for employee {0} for the given dates"
 msgstr "هیچ ساختار حقوق و دستمزد فعال یا پیش‌فرض برای کارمند {0} برای تاریخ‌های داده شده یافت نشد"
 
@@ -8616,7 +8616,7 @@ msgstr "توجه: شیفت در رکوردهای حضور و غیاب موجود
 msgid "Note: Total allocated leaves {0} shouldn't be less than already approved leaves {1} for the period"
 msgstr "توجه: مجموع مرخصی‌های تخصیص‌یافته {0} نباید کمتر از مرخصی‌های تأیید شده قبلی {1} برای دوره باشد"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1862
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1865
 msgid "Note: Your salary slip is password protected, the password to unlock the PDF is of the format {0}."
 msgstr ""
 
@@ -8637,7 +8637,7 @@ msgstr "دوره اطلاعیه"
 
 #: hrms/hr/doctype/exit_interview/exit_interview.py:122
 msgid "Notification Template"
-msgstr ""
+msgstr "الگوی اعلان"
 
 #. Label of the notify_users_by_email (Check) field in DocType 'Employee
 #. Onboarding'
@@ -8679,7 +8679,7 @@ msgstr "تعداد مرخصی‌های واجد شرایط برای بازخری
 #. Option for the 'Log Type' (Select) field in DocType 'Employee Checkin'
 #: hrms/hr/doctype/employee_checkin/employee_checkin.json
 msgid "OUT"
-msgstr "خارج"
+msgstr "خروج"
 
 #. Label of the average_rating (Rating) field in DocType 'Interview'
 #: hrms/hr/doctype/interview/interview.json
@@ -8752,13 +8752,13 @@ msgstr "آشناسازی"
 #. Onboarding'
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
 msgid "Onboarding Activities"
-msgstr "فعالیت‌های ورود"
+msgstr "فعالیت‌های آشناسازی"
 
 #. Label of the boarding_begins_on (Date) field in DocType 'Employee
 #. Onboarding'
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
 msgid "Onboarding Begins On"
-msgstr "Onboarding شروع می شود"
+msgstr "آشناسازی شروع می شود"
 
 #: hrms/hr/doctype/shift_request/shift_request.py:78
 msgid "Only Approvers can Approve this Request."
@@ -9068,7 +9068,7 @@ msgstr "خط مشی رمز عبور برای فیش حقوقی تنظیم نشد
 #: hrms/payroll/doctype/employee_benefit_claim/employee_benefit_claim.json
 #: hrms/payroll/doctype/salary_component/salary_component.json
 msgid "Pay Against Benefit Claim"
-msgstr "پرداخت در مقابل ادعای سود"
+msgstr "پرداخت در مقابل مطالبه مزایا"
 
 #. Label of the pay_via_salary_slip (Check) field in DocType 'Gratuity'
 #: hrms/payroll/doctype/gratuity/gratuity.json
@@ -9166,11 +9166,11 @@ msgstr "حقوق و دستمزد"
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.js:287
 msgid "Payroll Based On"
-msgstr ""
+msgstr "حقوق و دستمزد بر اساس"
 
 #: hrms/setup.py:111 hrms/setup.py:274
 msgid "Payroll Cost Center"
-msgstr ""
+msgstr "مرکز هزینه حقوق و دستمزد"
 
 #. Label of the section_break_17 (Section Break) field in DocType 'Salary
 #. Structure Assignment'
@@ -9400,7 +9400,7 @@ msgstr "لطفاً مزایای باقیمانده {0} را به هر یک از 
 msgid "Please add the remaining benefits {0} to the application as pro-rata component"
 msgstr "لطفاً مزایای باقیمانده {0} را به عنوان جزء متناسب به برنامه اضافه کنید"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:759
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:762
 msgid "Please assign a Salary Structure for Employee {0} applicable from or before {1} first"
 msgstr "لطفاً ابتدا یک ساختار حقوق و دستمزد برای کارمند {0} اختصاص دهید که از {1} یا قبل از آن اعمال می شود."
 
@@ -9424,7 +9424,7 @@ msgstr "لطفاً قبل از ایجاد گروه خلاصه کار روزان�
 msgid "Please enter the designation"
 msgstr "لطفا نقش سازمانی را وارد کنید"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1851
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1854
 msgid "Please see attachment"
 msgstr ""
 
@@ -9534,7 +9534,7 @@ msgstr "لطفاً جزء اصلی و HRA را در شرکت {0} تنظیم کن
 msgid "Please set Earning Component for Leave type: {0}."
 msgstr "لطفاً مؤلفه درآمد را برای نوع مرخصی تنظیم کنید: {0}."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:450
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:453
 msgid "Please set Payroll based on in Payroll settings"
 msgstr "لطفاً حقوق و دستمزد را بر اساس تنظیمات حقوق و دستمزد تنظیم کنید"
 
@@ -9567,7 +9567,7 @@ msgstr "لطفاً الگوی ارزیابی را برای همه {0} تنظیم
 msgid "Please set the Company"
 msgstr "لطفا شرکت را تنظیم کنید"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:263
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:266
 msgid "Please set the Date Of Joining for employee {0}"
 msgstr "لطفاً تاریخ عضویت را برای کارمند تعیین کنید {0}"
 
@@ -9771,7 +9771,7 @@ msgstr "سود"
 #. Label of the progress (Percent) field in DocType 'Goal'
 #: hrms/hr/doctype/goal/goal.json hrms/hr/doctype/goal/goal_tree.js:76
 msgid "Progress"
-msgstr "پیش رفتن"
+msgstr "پیشرفت"
 
 #. Label of the project (Link) field in DocType 'Employee Onboarding'
 #. Label of the project (Link) field in DocType 'Employee Separation'
@@ -9974,7 +9974,7 @@ msgstr "دلیل درخواست"
 msgid "Reason for Withholding Salary"
 msgstr ""
 
-#: hrms/hr/doctype/employee_checkin/employee_checkin.py:287
+#: hrms/hr/doctype/employee_checkin/employee_checkin.py:288
 msgid "Reason for skipping auto attendance:"
 msgstr "دلیل عدم حضور خودکار:"
 
@@ -10222,7 +10222,7 @@ msgstr "دوباره باز کنید"
 
 #: hrms/setup.py:821 hrms/setup.py:830
 msgid "Repay From Salary"
-msgstr ""
+msgstr "بازپرداخت از حقوق"
 
 #: hrms/hr/utils.py:719
 msgid "Repay From Salary can be selected only for term loans"
@@ -10295,7 +10295,7 @@ msgstr "نیاز به بودجه کامل"
 
 #: hrms/setup.py:170
 msgid "Required Skills"
-msgstr ""
+msgstr "مهارت های مورد نیاز"
 
 #. Label of the required_for_employee_creation (Check) field in DocType
 #. 'Employee Boarding Activity'
@@ -10324,7 +10324,7 @@ msgstr "تاریخ حل و فصل"
 #. Grievance'
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
 msgid "Resolution Details"
-msgstr "جزئیات رزولوشن"
+msgstr "جزئیات حل و فصل"
 
 #. Option for the 'Status' (Select) field in DocType 'Employee Grievance'
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
@@ -10549,7 +10549,7 @@ msgstr "ردیف {0}: مبلغ پرداخت شده {1} بیشتر از مبلغ 
 
 #: hrms/hr/doctype/full_and_final_statement/full_and_final_statement.py:52
 msgid "Row {0}: {1}"
-msgstr ""
+msgstr "ردیف {0}: {1}"
 
 #: hrms/hr/doctype/expense_claim/expense_claim.py:263
 msgid "Row {0}: {1} is required in the expenses table to book an expense claim."
@@ -10729,11 +10729,11 @@ msgstr "فیش حقوق از قبل برای {0} برای تاریخ های دا
 msgid "Salary Slip creation is queued. It may take a few minutes"
 msgstr "ایجاد فیش حقوقی در صف است. ممکن است چند دقیقه طول بکشد"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:297
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:300
 msgid "Salary Slip of employee {0} already created for this period"
 msgstr "فیش حقوق کارمند {0} قبلاً برای این دوره ایجاد شده است"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:303
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:306
 msgid "Salary Slip of employee {0} already created for time sheet {1}"
 msgstr "فیش حقوق کارمند {0} قبلاً برای برگه زمانی {1} ایجاد شده است"
 
@@ -10799,7 +10799,7 @@ msgstr ""
 msgid "Salary Structure Assignment for Employee already exists"
 msgstr "تخصیص ساختار حقوق و دستمزد برای کارمند از قبل وجود دارد"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:395
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:398
 msgid "Salary Structure Missing"
 msgstr "ساختار حقوق و دستمزد وجود ندارد"
 
@@ -10830,7 +10830,7 @@ msgstr ""
 #: hrms/payroll/doctype/salary_withholding/salary_withholding.json
 #: hrms/payroll/workspace/salary_payout/salary_payout.json
 msgid "Salary Withholding"
-msgstr ""
+msgstr "کسر حقوق"
 
 #. Label of the salary_withholding_cycle (Data) field in DocType 'Salary Slip'
 #. Name of a DocType
@@ -10859,7 +10859,7 @@ msgstr "تفکیک حقوق بر اساس درآمد و کسر."
 msgid "Salary components should be part of the Salary Structure."
 msgstr "اجزای حقوق باید بخشی از ساختار حقوق و دستمزد باشد."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2319
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2324
 msgid "Salary slip emails have been enqueued for sending. Check {0} for status."
 msgstr "ایمیل های فیش حقوقی برای ارسال در نوبت قرار گرفته اند. وضعیت {0} را بررسی کنید."
 
@@ -11294,7 +11294,7 @@ msgstr ""
 #: hrms/hr/report/shift_attendance/shift_attendance.py:205
 #: hrms/overrides/dashboard_overrides.py:33
 msgid "Shift"
-msgstr "تغییر مکان"
+msgstr "شیفت"
 
 #. Name of a Workspace
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
@@ -11389,7 +11389,7 @@ msgstr "درخواست شیفت"
 
 #: hrms/setup.py:139 hrms/setup.py:260
 msgid "Shift Request Approver"
-msgstr ""
+msgstr "تایید کننده درخواست شیفت"
 
 #. Label of the shift_request_filters_section (Section Break) field in DocType
 #. 'Shift Assignment Tool'
@@ -11465,7 +11465,7 @@ msgstr "نشان دادن کارمند"
 #. 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Show Leave Balances in Salary Slip"
-msgstr "نمایش مانده مرخصی در فیش حقوقی"
+msgstr "نمایش تراز مرخصی در فیش حقوقی"
 
 #. Label of the show_leaves_of_all_department_members_in_calendar (Check) field
 #. in DocType 'HR Settings'
@@ -11645,7 +11645,7 @@ msgstr "زمان شروع"
 msgid "Start and end dates not in a valid Payroll Period, cannot calculate {0}"
 msgstr "تاریخ شروع و پایان در یک دوره حقوق و دستمزد معتبر نیست، نمی تواند {0} را محاسبه کند."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1471
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1474
 msgid "Start and end dates not in a valid Payroll Period, cannot calculate {0}."
 msgstr "تاریخ شروع و پایان در یک دوره حقوق و دستمزد معتبر نیست، نمی تواند {0} را محاسبه کند."
 
@@ -11881,13 +11881,13 @@ msgstr "معلق"
 
 #: hrms/payroll/doctype/salary_component/salary_component.js:83
 msgid "Sync {0}"
-msgstr ""
+msgstr "همگام سازی {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1203
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1206
 msgid "Syntax error"
 msgstr "اشتباه نوشتاری"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2173
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2178
 msgid "Syntax error in condition: {0} in Income Tax Slab"
 msgstr "خطای نحوی در شرایط: {0} در Income Tax Slab"
 
@@ -12016,7 +12016,7 @@ msgstr "مالیات بر حقوق اضافی"
 #. Detail'
 #: hrms/payroll/doctype/salary_detail/salary_detail.json
 msgid "Tax on flexible benefit"
-msgstr "مالیات بر سود قابل انعطاف"
+msgstr "مالیات بر مزایای قابل انعطاف"
 
 #. Label of the taxable_earnings_till_date (Currency) field in DocType 'Salary
 #. Structure Assignment'
@@ -12106,7 +12106,7 @@ msgstr "روزهای بین {0} تا {1} تعطیلات معتبر نیستند.
 
 #: hrms/setup.py:130
 msgid "The first Approver in the list will be set as the default Approver."
-msgstr ""
+msgstr "اولین تایید کننده در لیست به عنوان تایید کننده پیش فرض تنظیم می شود."
 
 #: hrms/hr/doctype/leave_type/leave_type.py:50
 msgid "The fraction of Daily Salary per Leave should be between 0 and 1"
@@ -12155,7 +12155,7 @@ msgstr "زمان قبل از زمان شروع شیفت که طی آن ورود 
 msgid "Theory"
 msgstr "تئوری"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:447
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:450
 msgid "There are more holidays than working days this month."
 msgstr "تعداد روزهای تعطیل در این ماه بیشتر از روزهای کاری است."
 
@@ -12190,15 +12190,15 @@ msgstr "این مرخصی جبرانی از {0} قابل اجرا خواهد ب�
 msgid "This employee already has a log with the same timestamp.{0}"
 msgstr "این کارمند قبلاً گزارشی با همان مهر زمانی دارد.{0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1211
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1214
 msgid "This error can be due to invalid formula or condition."
 msgstr "این خطا می تواند به دلیل فرمول یا شرایط نامعتبر باشد."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1204
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1207
 msgid "This error can be due to invalid syntax."
 msgstr "این خطا می تواند به دلیل نحو نامعتبر باشد."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1197
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1200
 msgid "This error can be due to missing or deleted field."
 msgstr "این خطا می تواند به دلیل گم شدن یا حذف شدن فیلد باشد."
 
@@ -12597,7 +12597,7 @@ msgstr "کل مرخصی‌ها"
 
 #: hrms/hr/report/leave_ledger/leave_ledger.py:193
 msgid "Total Leaves ({0})"
-msgstr ""
+msgstr "کل مرخصی‌ها ({0})"
 
 #. Label of the total_leaves_allocated (Float) field in DocType 'Leave
 #. Allocation'
@@ -12613,7 +12613,7 @@ msgstr "مجموع مرخصی‌های انباشته شده"
 
 #: hrms/setup.py:808
 msgid "Total Loan Repayment"
-msgstr ""
+msgstr "کل بازپرداخت وام"
 
 #: hrms/payroll/report/salary_payments_based_on_payment_mode/salary_payments_based_on_payment_mode.py:155
 msgid "Total Net Pay"
@@ -12695,7 +12695,7 @@ msgstr "مجموع مرخصی‌های تخصیص یافته {0} نمی توان
 
 #: hrms/payroll/doctype/salary_structure/salary_structure.py:170
 msgid "Total flexible benefit component amount {0} should not be less than max benefits {1}"
-msgstr "مجموع مبلغ مؤلفه سود انعطاف پذیر {0} نباید کمتر از حداکثر مزایا باشد {1}"
+msgstr "مجموع مبلغ مؤلفه مزایای انعطاف‌پذیر {0} نباید کمتر از حداکثر مزایا باشد {1}"
 
 #. Label of the total_in_words (Data) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
@@ -12745,7 +12745,7 @@ msgstr "سنجش کل برای همه {0} باید تا 100 جمع شود. در 
 msgid "Total working Days Per Year"
 msgstr "مجموع روزهای کاری در سال"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:164
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:167
 msgid "Total working hours should not be greater than max working hours {0}"
 msgstr "مجموع ساعات کاری نباید از حداکثر ساعات کاری بیشتر باشد {0}"
 
@@ -13141,7 +13141,7 @@ msgstr "مرخصی(های) استفاده شده"
 
 #: hrms/hr/doctype/leave_application/leave_application_dashboard.html:9
 msgid "Used Leaves"
-msgstr ""
+msgstr "مرخصی‌های استفاده شده"
 
 #. Label of the user (Link) field in DocType 'Daily Work Summary Group User'
 #. Label of the user (Link) field in DocType 'Employee Boarding Activity'
@@ -13310,7 +13310,7 @@ msgstr "هشدار: موجودی مرخصی برای نوع مرخصی {0} در 
 
 #: hrms/hr/doctype/leave_application/leave_application.py:400
 msgid "Warning: Insufficient leave balance for Leave Type {0}."
-msgstr "هشدار: مانده مرخصی برای نوع مرخصی {0} کافی نیست."
+msgstr "هشدار: تراز مرخصی برای نوع مرخصی {0} کافی نیست."
 
 #: hrms/hr/doctype/leave_application/leave_application.py:340
 msgid "Warning: Leave application contains following block dates"
@@ -13580,7 +13580,7 @@ msgstr "فعال"
 
 #: hrms/public/js/templates/feedback_summary.html:16
 msgid "based on"
-msgstr ""
+msgstr "بر اساس"
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:89
 msgid "changed the status from {0} to {1} via Attendance Request"
@@ -13642,7 +13642,7 @@ msgstr ""
 msgid "{0} & {1}"
 msgstr "{0} و {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2169
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2174
 msgid "{0} <br> This error can be due to missing or deleted field."
 msgstr "{0} <br> این خطا ممکن است به دلیل گم شدن یا حذف شدن فیلد باشد."
 
@@ -13739,7 +13739,7 @@ msgstr ""
 msgid "{0} {1} {2}?"
 msgstr "{0} {1} {2}؟"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1883
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1886
 msgid "{0}: Employee email not found, hence email not sent"
 msgstr "{0}: ایمیل کارمند یافت نشد، بنابراین ایمیل ارسال نشد"
 
