@@ -167,7 +167,7 @@ async function submit(e) {
 onMounted(async () => await websiteSettings.fetch()); // @dokos
 
 const authProviders = createResource({
-	url: "hrms.www.hrms.oauth_providers",
+	url: "hrms.api.oauth.oauth_providers",
 	auto: true,
 });
 </script>
