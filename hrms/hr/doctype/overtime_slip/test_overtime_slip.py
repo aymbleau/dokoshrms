@@ -18,12 +18,3 @@ class TestOvertimeSlip(UnitTestCase):
 	"""
 
 	pass
-
-
-class TestOvertimeSlip(IntegrationTestCase):
-	"""
-	Integration tests for OvertimeSlip.
-	Use this class for testing interactions between multiple components.
-	"""
-
-	pass

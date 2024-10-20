@@ -60,8 +60,6 @@ class OvertimeSlip(Document):
 			date_details = get_start_end_dates(
 				payroll_frequency, date, frappe.db.get_value("Employee", self.employee, "company")
 			)
-
-			print(date_details, date_details.start_date, date_details.end_date)
 			self.from_date = date_details.start_date
 			self.to_date = date_details.end_date
 			self.payroll_frequency = payroll_frequency
@@ -71,7 +69,6 @@ class OvertimeSlip(Document):
 	@frappe.whitelist()
 	def get_emp_and_overtime_details(self):
 		records = self.get_attendance_record()
-		print(records, "\n\n\n\n")
 		if len(records):
 			self.create_overtime_details_row_for_attendance(records)
 		if len(self.overtime_details):
@@ -98,20 +95,7 @@ class OvertimeSlip(Document):
 
 	def get_attendance_record(self):
 		records = []
-		print(self.from_date, self.to_date, "HR-EMP-00001")
 		if self.from_date and self.to_date:
-			# records = frappe.db.sql("""SELECT overtime_duration, name, attendance_date, overtime_type, shift_duration
-			# 	FROM `tabAttendance`
-			# 	WHERE
-			# 		attendance_date >= %s AND attendance_date <= %s
-			# 		AND employee = %s
-			# 		AND docstatus = 1 AND status= 'Present'
-			# 		AND (
-			# 			overtime_duration IS NOT NULL OR overtime_duration != '00:00:00.000000'
-			# 		)
-			# """, (getdate(self.from_date), getdate(self.to_date), self.employee), as_dict=1)
-			# Add additional conditions for overtime_duration
-
 			records = frappe.get_all(
 				"Attendance",
 				fields=[
@@ -126,10 +110,7 @@ class OvertimeSlip(Document):
 					"docstatus": DocStatus.submitted(),
 					"attendance_date": ("between", [getdate(self.from_date), getdate(self.to_date)]),
 					"status": "Present",
-					"overtime_type": ["is not", None],
 					"overtime_type": ["!=", ""],
 				},
-				debug=True,
 			)
-			print(records)
 		return records

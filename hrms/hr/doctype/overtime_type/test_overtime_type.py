@@ -18,12 +18,3 @@ class TestOvertimeType(UnitTestCase):
 	"""
 
 	pass
-
-
-class TestOvertimeType(IntegrationTestCase):
-	"""
-	Integration tests for OvertimeType.
-	Use this class for testing interactions between multiple components.
-	"""
-
-	pass
