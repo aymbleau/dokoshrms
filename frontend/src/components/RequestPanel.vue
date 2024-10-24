@@ -35,7 +35,9 @@ const socket = inject("$socket")
 
 const TAB_BUTTONS = ["My Requests", "Team Requests"] // __("My Requests"), __("Team Requests")
 
-const myRequests = computed(() => updateRequestDetails(myLeaves, myClaims, myShiftRequests, myAttendanceRequests))
+const myRequests = computed(() =>
+	updateRequestDetails(myLeaves, myClaims, myShiftRequests, myAttendanceRequests)
+)
 
 const teamRequests = computed(() =>
 	updateRequestDetails(teamLeaves, teamClaims, teamShiftRequests)

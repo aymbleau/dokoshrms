@@ -39,8 +39,6 @@
 import { FeatherIcon, Badge } from "frappe-ui"
 import { computed, inject } from "vue"
 
-// import { getCurrencySymbol } from "@/data/currencies"
-
 import ListItem from "@/components/ListItem.vue"
 import EmployeeAdvanceIcon from "@/components/icons/EmployeeAdvanceIcon.vue"
 import { formatCurrency } from "@/utils/formatters";
@@ -67,8 +65,6 @@ const colorMap = {
 	Returned: "gray",
 	"Partly Claimed and Returned": "orange",
 }
-
-// const currency = computed(() => getCurrencySymbol(props.doc.currency))
 
 const postingDate = computed(() => {
 	return dayjs(props.doc.posting_date).format("D MMM")
