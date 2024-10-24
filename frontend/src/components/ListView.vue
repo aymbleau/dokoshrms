@@ -51,7 +51,9 @@
 		>
 			<div class="w-full mt-5">
 				<TabButtons
-					:buttons="tabButtons"
+					v-if="props.tabButtons"
+					class="mt-5"
+					:buttons="props.tabButtons"
 					v-model="activeTab"
 				/>
 
@@ -174,7 +176,7 @@ const router = useRouter()
 const socket = inject("$socket")
 const employee = inject("$employee")
 const filterMap = reactive({})
-const activeTab = ref(getButtonKey(props.tabButtons[0]))
+const activeTab = ref(props.tabButtons ? getButtonKey(props.tabButtons[0]) : undefined)
 const areFiltersApplied = ref(false)
 const appliedFilters = ref([])
 const workflowStateField = ref(null)
@@ -192,7 +194,7 @@ const listOptions = ref({
 
 // computed properties
 const isTeamRequest = computed(() => {
-	return activeTab.value === getButtonKey(props.tabButtons[1])
+	return props.tabButtons && activeTab.value === getButtonKey(props.tabButtons[1])
 })
 
 const formViewRoute = computed(() => {
