@@ -4,7 +4,7 @@ function makeTranslationFunction() {
 		translate,
 		load: () => Promise.allSettled([
 			setup(),
-			setupDayjs(),
+			// TODO: load dayjs locales
 		]),
 	}
 
