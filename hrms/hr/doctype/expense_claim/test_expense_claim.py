@@ -2,7 +2,7 @@
 # See license.txt
 
 import frappe
-from frappe.tests.utils import FrappeTestCase, change_settings
+from frappe.tests import IntegrationTestCase
 from frappe.utils import flt, nowdate, random_string
 
 from erpnext.accounts.doctype.account.test_account import create_account
@@ -18,7 +18,7 @@ test_dependencies = ["Employee"]
 company_name = "_Test Company 3"
 
 
-class TestExpenseClaim(FrappeTestCase):
+class TestExpenseClaim(IntegrationTestCase):
 	def setUp(self):
 		if not frappe.db.get_value("Cost Center", {"company": company_name}):
 			cost_center = frappe.new_doc("Cost Center")
@@ -487,7 +487,7 @@ class TestExpenseClaim(FrappeTestCase):
 		self.assertEqual(dimensions.project, project)
 		self.assertEqual(dimensions.cost_center, expense_claim.cost_center)
 
-	@change_settings(
+	@IntegrationTestCase.change_settings(
 		"System Settings",
 		{"float_precision": 2},
 	)
