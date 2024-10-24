@@ -52,8 +52,8 @@
 			<div class="w-full">
 				<TabButtons
 					v-if="props.tabButtons"
-					:buttons="tabButtons"
 					class="mt-5"
+					:buttons="props.tabButtons"
 					v-model="activeTab"
 				/>
 
@@ -203,7 +203,7 @@ const dayjs = inject("$dayjs")
 const socket = inject("$socket")
 const employee = inject("$employee")
 const filterMap = reactive({})
-const activeTab = ref(getButtonKey(props.tabButtons[0])) // @dokos
+const activeTab = ref(props.tabButtons ? getButtonKey(props.tabButtons[0]) : undefined)
 const areFiltersApplied = ref(false)
 const appliedFilters = ref([])
 const workflowStateField = ref(null)
@@ -223,7 +223,7 @@ const listOptions = ref({
 
 // computed properties
 const isTeamRequest = computed(() => {
-	return activeTab.value === getButtonKey(props.tabButtons[1]) // @dokos
+	return props.tabButtons && activeTab.value === getButtonKey(props.tabButtons[1])
 })
 
 const formViewRoute = computed(() => {

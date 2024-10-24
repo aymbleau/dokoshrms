@@ -184,7 +184,7 @@ const submitLog = (logType) => {
 			},
 			onError() {
 				toast({
-					title: "Error",
+					title: __("Error"),
 					text: __("{0} failed!", [actionLabel]),
 					icon: "alert-circle",
 					position: "bottom-center",
