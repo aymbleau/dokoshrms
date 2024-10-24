@@ -63,7 +63,9 @@
 					<h2 class="text-lg font-bold">{{ __("Reset Password") }} </h2>
 				</template>
 				<template #body-content>
-					<p>Your password has expired. Please reset your password to continue</p>
+					<p>
+						{{ __("Your password has expired. Please reset your password to continue") }}
+					</p>
 				</template>
 				<template #actions>
 					<a

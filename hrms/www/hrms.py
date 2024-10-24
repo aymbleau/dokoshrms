@@ -28,7 +28,7 @@ def get_boot():
 		}
 	)
 
-	bootinfo.lang = frappe.local.lang  # @dokos
+	bootinfo.lang = frappe.local.lang
 	load_translations(bootinfo)  # @dokos
 
 	return bootinfo
