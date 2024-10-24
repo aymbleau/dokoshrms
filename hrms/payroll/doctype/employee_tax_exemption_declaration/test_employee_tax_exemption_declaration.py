@@ -2,7 +2,7 @@
 # See license.txt
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 from frappe.utils import add_months, flt, getdate
 
 import erpnext
@@ -15,7 +15,7 @@ PAYROLL_PERIOD_START = "2022-01-01"
 PAYROLL_PERIOD_END = "2022-12-31"
 
 
-class TestEmployeeTaxExemptionDeclaration(FrappeTestCase):
+class TestEmployeeTaxExemptionDeclaration(IntegrationTestCase):
 	def setUp(self):
 		frappe.db.delete("Employee Tax Exemption Declaration")
 		frappe.db.delete("Salary Structure Assignment")
@@ -133,9 +133,7 @@ class TestEmployeeTaxExemptionDeclaration(FrappeTestCase):
 
 		employee = frappe.get_value("Employee", {"user_id": "employee@taxexemption.com"}, "name")
 		# structure assigned before payroll period should still be considered as active
-		setup_hra_exemption_prerequisites(
-			"Monthly", employee, from_date=add_months(PAYROLL_PERIOD_START, -1)
-		)
+		setup_hra_exemption_prerequisites("Monthly", employee, from_date=add_months(PAYROLL_PERIOD_START, -1))
 
 		declaration = frappe.get_doc(
 			{

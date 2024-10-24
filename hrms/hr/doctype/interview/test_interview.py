@@ -7,7 +7,7 @@ import os
 import frappe
 from frappe import _
 from frappe.core.doctype.user_permission.test_user_permission import create_user
-from frappe.tests.utils import FrappeTestCase, change_settings
+from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, get_datetime, get_time, getdate, nowtime
 
 from erpnext.setup.doctype.designation.test_designation import create_designation
@@ -23,7 +23,7 @@ from hrms.hr.doctype.job_applicant.job_applicant import get_interview_details
 from hrms.tests.test_utils import create_job_applicant, get_email_by_subject
 
 
-class TestInterview(FrappeTestCase):
+class TestInterview(IntegrationTestCase):
 	def test_validations_for_designation(self):
 		job_applicant = create_job_applicant()
 		interview = create_interview_and_dependencies(
@@ -57,7 +57,7 @@ class TestInterview(FrappeTestCase):
 		)
 		self.assertIsNotNone(notification)
 
-	@change_settings("HR Settings", {"send_interview_reminder": 1})
+	@IntegrationTestCase.change_settings("HR Settings", {"send_interview_reminder": 1})
 	def test_notification_for_scheduling(self):
 		from hrms.hr.doctype.interview.interview import send_interview_reminder
 
@@ -78,7 +78,7 @@ class TestInterview(FrappeTestCase):
 		send_interview_reminder()
 		self.assertTrue(get_email_by_subject("Subject: Interview Reminder"))
 
-	@change_settings("HR Settings", {"send_interview_feedback_reminder": 1})
+	@IntegrationTestCase.change_settings("HR Settings", {"send_interview_feedback_reminder": 1})
 	def test_notification_for_feedback_submission(self):
 		from hrms.hr.doctype.interview.interview import send_daily_feedback_reminder
 
