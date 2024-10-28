@@ -887,6 +887,13 @@ class PayrollEntry(Document):
 
 					salary_slip_total -= salary_detail.amount
 
+		total_loan_repayment = sum(
+			flt(slip.get("total_loan_repayment", 0))
+			for slip in {slip["name"]: slip for slip in salary_slips}.values()
+		)
+		salary_slip_total -= total_loan_repayment
+
+		bank_entry = None
 		if salary_slip_total > 0:
 			self.set_accounting_entries_for_bank_entry(salary_slip_total, "salary")
 
