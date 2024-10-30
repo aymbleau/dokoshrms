@@ -118,7 +118,6 @@
 		<Input
 			v-else-if="props.fieldtype === 'Date'"
 			type="date"
-			v-model="date"
 			:value="modelValue"
 			:placeholder="__('Select {0}', [props.label])"
 			:formatValue="(val) => dayjs(val).format('DD-MM-YYYY')"
@@ -149,9 +148,8 @@
 </template>
 
 <script setup>
-import { Autocomplete, ErrorMessage } from "frappe-ui"
-import { ref, computed, onMounted, inject } from "vue"
-import { IonDatetime, IonDatetimeButton, IonModal } from '@ionic/vue';
+import { Autocomplete, DateTimePicker, ErrorMessage, Input } from "frappe-ui"
+import { computed, onMounted, inject } from "vue"
 
 import Link from "@/components/Link.vue"
 
