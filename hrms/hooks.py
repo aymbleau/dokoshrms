@@ -6,7 +6,7 @@ app_email = "contact@frappe.io"
 app_license = "GNU General Public License (v3)"
 required_apps = ["erpnext"]
 source_link = "http://gitlab.com/dokos/hrms"
-#app_logo_url = "/assets/hrms/images/hrms-logo.png" @dokos
+# app_logo_url = "/assets/hrms/images/hrms-logo.png" @dokos
 app_home = "/app/hr"
 
 add_to_apps_screen = [
@@ -314,6 +314,7 @@ override_doctype_dashboards = {
 	"Task": "hrms.overrides.dashboard_overrides.get_dashboard_for_project",
 	"Project": "hrms.overrides.dashboard_overrides.get_dashboard_for_project",
 	"Timesheet": "hrms.overrides.dashboard_overrides.get_dashboard_for_timesheet",
+	"Bank Account": "hrms.overrides.dashboard_overrides.get_dashboard_for_bank_account",
 }
 
 # exempt linked doctypes from being automatically cancelled
@@ -351,4 +352,3 @@ override_doctype_dashboards = {
 # auth_hooks = [
 # 	"hrms.auth.validate"
 # ]
-
