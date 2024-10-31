@@ -232,24 +232,6 @@ def create_earned_leave_type(leave_type, based_on_doj=False):
 	).insert()
 
 
-def create_leave_period(name, start_date=None):
-	frappe.delete_doc_if_exists("Leave Period", name, force=1)
-	if not start_date:
-		start_date = get_first_day(getdate())
-
-	return frappe.get_doc(
-		dict(
-			name=name,
-			doctype="Leave Period",
-			from_date=start_date,
-			to_date=add_months(start_date, 12),
-			company="_Test Company",
-			is_active=1,
-			leave_types=[{"leave_type": lt.name} for lt in frappe.get_all("Leave Type")],
-		)
-	).insert()
-
-
 def setup_leave_period_and_policy(start_date, based_on_doj=False):
 	leave_type = create_earned_leave_type("Test Earned Leave", based_on_doj)
 	leave_period = create_leave_period("Test Earned Leave Period", start_date=start_date)
