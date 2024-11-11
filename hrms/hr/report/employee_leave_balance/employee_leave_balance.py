@@ -211,8 +211,9 @@ def get_allocated_and_expired_leaves(
 				carry_forwarded_leaves += record.leaves
 			else:
 				new_allocation += record.leaves
-
-	return flt(new_allocation, 2), flt(expired_leaves, 2), flt(carry_forwarded_leaves, 2)
+	# carry forwarded leaves also get counted in expired, hence subtracting them
+	expired_leaves -= carry_forwarded_leaves
+	return new_allocation, expired_leaves, carry_forwarded_leaves
 
 
 def get_leave_ledger_entries(
