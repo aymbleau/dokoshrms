@@ -66,8 +66,8 @@ frappe.ui.form.on("Salary Structure", {
 		});
 	},
 
-	company: function(frm) {
-		frm.trigger('set_earning_deduction_component');
+	company: function (frm) {
+		frm.trigger("set_earning_deduction_component");
 	},
 
 	currency: function(frm) {
