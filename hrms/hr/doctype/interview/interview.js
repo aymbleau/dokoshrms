@@ -225,7 +225,10 @@ frappe.ui.form.on("Interview", {
 				interview_round: frm.doc.interview_round || "",
 			},
 			callback: function (r) {
-				r.message.forEach((interviewer) => frm.add_child("interview_details", interviewer));
+				frm.clear_table("interview_details");
+				r.message.forEach((interviewer) =>
+					frm.add_child("interview_details", interviewer),
+				);
 				refresh_field("interview_details");
 			},
 		});
