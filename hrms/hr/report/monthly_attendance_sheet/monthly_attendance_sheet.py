@@ -33,6 +33,9 @@ def execute(filters: Optional[Filters] = None) -> Tuple:
 	if not (filters.month and filters.year):
 		frappe.throw(_("Please select month and year."))
 
+	if not filters.company:
+		frappe.throw(_("Please select company."))
+
 	if filters.company:
 		filters.companies = [filters.company]
 		if filters.include_company_descendants:
