@@ -224,9 +224,19 @@
    "columns": 4,
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Planning d'affectation de quart",
+   "label": "Shift Schedule",
    "link_count": 0,
-   "link_to": "Shift Assignment Schedule",
+   "link_to": "Shift Schedule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Shift Schedule Assignment",
+   "link_count": 0,
+   "link_to": "Shift Schedule Assignment",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -254,7 +264,7 @@
    "type": "Link"
   }
  ],
- "modified": "2024-12-15 21:00:52.964661",
+ "modified": "2024-12-10 17:51:08.275060",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Shift & Attendance",
