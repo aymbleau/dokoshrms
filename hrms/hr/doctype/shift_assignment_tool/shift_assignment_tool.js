@@ -4,6 +4,13 @@
 frappe.ui.form.on("Shift Assignment Tool", {
 	setup(frm) {
 		hrms.setup_employee_filter_group(frm);
+		frm.set_query("department", function () {
+			return {
+				filters: {
+					is_group: false,
+				},
+			};
+		});
 	},
 
 	refresh(frm) {
