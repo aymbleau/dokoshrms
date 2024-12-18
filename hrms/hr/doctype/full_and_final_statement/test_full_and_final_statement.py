@@ -35,7 +35,7 @@ class TestFullandFinalStatement(FrappeTestCase):
 			"Leave Encashment",
 		]
 
-		receivable_bootstraped_component = ["Employee Advance"]
+		receivable_bootstraped_component = self.fnf.get_receivable_component()
 
 		# checking payables and receivables bootstraped value
 		self.assertEqual(
