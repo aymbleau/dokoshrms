@@ -48,7 +48,66 @@ frappe.ui.form.on("Leave Allocation", {
 		}
 	},
 
-	expire_allocation: function(frm) {
+	add_allocate_leaves_button: async function (frm) {
+		const { message: monthly_earned_leave } = await frappe.call({
+			method: "get_monthly_earned_leave",
+			doc: frm.doc,
+		});
+
+		frm.add_custom_button(
+			__("Allocate Leaves"),
+			function () {
+				const dialog = new frappe.ui.Dialog({
+					title: "Manual Leave Allocation",
+					fields: [
+						{
+							label: "New Leaves to be Allocated",
+							fieldname: "new_leaves",
+							fieldtype: "Float",
+							reqd: 1,
+						},
+						{
+							label: "From Date",
+							fieldname: "from_date",
+							fieldtype: "Date",
+							default: frappe.datetime.get_today(),
+						},
+						{
+							label: "To Date",
+							fieldname: "to_date",
+							fieldtype: "Date",
+							read_only: 1,
+							default: frm.doc.to_date,
+						},
+					],
+					primary_action_label: "Allocate",
+					primary_action({ new_leaves, from_date }) {
+						frappe.call({
+							method: "allocate_leaves_manually",
+							doc: frm.doc,
+							args: { new_leaves, from_date },
+							callback: function (r) {
+								if (!r.exc) {
+									dialog.hide();
+									frm.reload_doc();
+								}
+							},
+						});
+					},
+				});
+				dialog.fields_dict.new_leaves.set_value(monthly_earned_leave);
+				dialog.fields_dict.from_date.datepicker?.update({
+					minDate: frappe.datetime.str_to_obj(frm.doc.from_date),
+					maxDate: frappe.datetime.str_to_obj(frm.doc.to_date),
+				});
+
+				dialog.show();
+			},
+			__("Actions"),
+		);
+	},
+
+	expire_allocation: function (frm) {
 		frappe.call({
 			method: 'hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry.expire_allocation',
 			args: {
