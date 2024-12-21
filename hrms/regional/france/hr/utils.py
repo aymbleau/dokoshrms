@@ -128,7 +128,7 @@ class EarnedLeaveAllocator:
 			)
 		)
 		allocation.flags.no_max_leaves_validation = True  # TODO: re-design the whole allocation logic
-		allocation.save(ignore_permissions=True)
+		allocation.insert(ignore_permissions=True)
 		allocation.submit()
 
 		return [allocation]
@@ -163,9 +163,9 @@ class EarnedLeaveCalculator:
 			):
 				return
 
-			elif self.leave_type.allocate_on_day == "Date of Joining" and getdate(
-				nowdate()
-			) != get_last_day(getdate(nowdate())):
+			elif self.leave_type.allocate_on_day == "Date of Joining" and getdate(nowdate()) != get_last_day(
+				getdate(nowdate())
+			):
 				return
 
 		if self.allocation.leave_policy_assignment and self.allocation.leave_policy:
@@ -202,7 +202,8 @@ class EarnedLeaveCalculator:
 				"Yearly",
 			):
 				self.earned_leaves = (
-					flt(self.annual_allocation) / self.divide_by_frequency[self.leave_type.earned_leave_frequency]
+					flt(self.annual_allocation)
+					/ self.divide_by_frequency[self.leave_type.earned_leave_frequency]
 				)
 				if self.leave_type.rounding == "None":
 					pass
@@ -218,9 +219,7 @@ class EarnedLeaveCalculator:
 		allocation = frappe.get_doc("Leave Allocation", self.allocation.name)
 		new_allocation = flt(allocation.new_leaves_allocated) + flt(self.earned_leaves)
 
-		if (
-			new_allocation > self.leave_type.max_leaves_allowed and self.leave_type.max_leaves_allowed > 0
-		):
+		if new_allocation > self.leave_type.max_leaves_allowed and self.leave_type.max_leaves_allowed > 0:
 			new_allocation = self.leave_type.max_leaves_allowed
 
 		if new_allocation == allocation.total_leaves_allocated:
@@ -274,9 +273,7 @@ class EarnedLeaveCalculator:
 		allocation = frappe.get_doc("Leave Allocation", self.allocation.name)
 		new_allocation = flt(allocation.new_leaves_allocated) + flt(self.earned_leaves, precision=2)
 
-		if (
-			new_allocation > self.leave_type.max_leaves_allowed and self.leave_type.max_leaves_allowed > 0
-		):
+		if new_allocation > self.leave_type.max_leaves_allowed and self.leave_type.max_leaves_allowed > 0:
 			new_allocation = self.leave_type.max_leaves_allowed
 
 		if new_allocation == allocation.total_leaves_allocated:
@@ -429,9 +426,9 @@ def get_regional_number_of_leave_days(
 	leave_type: str,
 	from_date: str,
 	to_date: str,
-	half_day: Optional[int] = None,
-	half_day_date: Optional[str] = None,
-	holiday_list: Optional[str] = None,
+	half_day: int | None = None,
+	half_day_date: str | None = None,
+	holiday_list: str | None = None,
 ) -> float:
 	"""Returns number of leave days between 2 dates after considering half day and holidays
 	(Based on the include_holiday setting in Leave Type)"""
@@ -439,12 +436,7 @@ def get_regional_number_of_leave_days(
 	leave_type = frappe.db.get_value(
 		"Leave Type",
 		leave_type,
-		[
-			"include_holiday",
-			"is_earned_leave",
-			"earned_leave_frequency",
-			"calculate_in_business_days"
-		],
+		["include_holiday", "is_earned_leave", "earned_leave_frequency", "calculate_in_business_days"],
 		as_dict=True,
 	)
 	holidays = get_holidays_for_leave_type(leave_type, employee, from_date, to_date)
@@ -474,10 +466,8 @@ def get_regional_number_of_leave_days(
 
 def get_holidays_for_leave_type(leave_type, employee, from_date, to_date):
 	if (
-		(leave_type.is_earned_leave
-		and leave_type.earned_leave_frequency == "Congés payés sur jours ouvrables")
-		or leave_type.calculate_in_business_days
-	):
+		leave_type.is_earned_leave and leave_type.earned_leave_frequency == "Congés payés sur jours ouvrables"
+	) or leave_type.calculate_in_business_days:
 		holidays = [
 			d.holiday_date
 			for d in get_holidays_for_employee(employee, from_date, add_days(to_date, -1))
@@ -529,16 +519,13 @@ def validate_leave_overlap(leave_application):
 	leave_type = frappe.db.get_value(
 		"Leave Type",
 		leave_application.leave_type,
-		[
-			"include_holiday",
-			"is_earned_leave",
-			"earned_leave_frequency",
-			"calculate_in_business_days"
-		],
+		["include_holiday", "is_earned_leave", "earned_leave_frequency", "calculate_in_business_days"],
 		as_dict=True,
 	)
 
-	holidays = get_holidays_for_leave_type(leave_type, leave_application.employee, leave_application.from_date, leave_application.to_date)
+	holidays = get_holidays_for_leave_type(
+		leave_type, leave_application.employee, leave_application.from_date, leave_application.to_date
+	)
 
 	next_expected_working_day = get_next_expected_working_day(holidays, leave_application.from_date)
 	previous_expected_working_day = get_previous_expected_working_day(holidays, leave_application.to_date)
@@ -547,10 +534,20 @@ def validate_leave_overlap(leave_application):
 	for d in (
 		frappe.qb.from_(leave_application_dt)
 		.select(leave_application_dt.name, leave_application_dt.leave_type, leave_application_dt.posting_date)
-		.select(leave_application_dt.from_date, leave_application_dt.to_date, leave_application_dt.total_leave_days)
+		.select(
+			leave_application_dt.from_date,
+			leave_application_dt.to_date,
+			leave_application_dt.total_leave_days,
+		)
 		.select(leave_application_dt.half_day_date)
-		.where((leave_application_dt.employee == leave_application.employee) & (leave_application_dt.name != leave_application.name))
-		.where((leave_application_dt.to_date > next_expected_working_day) & (leave_application_dt.from_date < previous_expected_working_day))
+		.where(
+			(leave_application_dt.employee == leave_application.employee)
+			& (leave_application_dt.name != leave_application.name)
+		)
+		.where(
+			(leave_application_dt.to_date > next_expected_working_day)
+			& (leave_application_dt.from_date < previous_expected_working_day)
+		)
 	).run(as_dict=True):
 		if (
 			cint(leave_application.half_day) == 1
@@ -561,7 +558,6 @@ def validate_leave_overlap(leave_application):
 				or getdate(previous_expected_working_day) == getdate(d.from_date)
 			)
 		):
-
 			total_leaves_on_half_day = leave_application.get_total_leaves_on_half_day()
 			if total_leaves_on_half_day >= 1:
 				throw_overlap_error(leave_application, d)
