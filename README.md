@@ -1,60 +1,84 @@
-# HR Management System
+<div align="center">
+	<a href="https://frappe.io/hr">
+		<img src=".github/frappe-hr-logo.png" height="80px" width="80px" alt="Frappe HR Logo">
+	</a>
+	<h2>Frappe HR</h2>
+	<p align="center">
+		<p>Open Source, modern, and easy-to-use HR and Payroll Software</p>
+	</p>
 
 ## :hammer_and_wrench: How the HR Management System directory works
 
-Open Source, modern, and easy-to-use HR and Payroll Software for all organizations.
-Based on [Frappe HR](https://frappe.io/hr)
+</div>
 
-Dokos HRMS offers over 13 different modules from Employee Management to Onboarding, Leaves, Payroll or Taxation.
+<div align="center">
+	<img src=".github/hrms-hero.png"/>
+</div>
 
-> Warning: Some functionalities may not be applicable for all countries
+<div align="center">
+	<a href="https://frappe.io/hr">Website</a>
+	-
+	<a href="https://docs.frappe.io/hr/introduction">Documentation</a>
+</div>
 
-![HRMS](hrms.png)
+## Frappe HR
+
+Frappe HR has everything you need to drive excellence within the company. It's a complete HRMS solution with over 13 different modules right from Employee Management, Onboarding, Leaves, to Payroll, Taxation, and more!
+
+## Motivation
+When Frappe team started growing in terms of size, we needed an open-source HR and Payroll software. We didn't find any "true" open-source out there and so decided to build one ourselves.
+Initially, it was a set of modules within ERPNext but version 14 onwards, as the modules became more mature, Frappe HR was created as a separate product.
 
 ### Key Features
 
-- Employee Management
-- Employee Lifecycle
-- Leave and Attendance
-- Shift Management
-- Expense Claims and Advances
-- Hiring
-- Performance Management
-- Fleet Management
-- Training
-- Payroll
-- Taxation
-- Compensation
-- Analytics
+- **Employee Lifecycle**: From onboarding employees, managing promotions and transfers, all the way to documenating feedback with exit interviews, make life easier for employees throughtout their life cycle.
+- **Leave and Attendance**: Configure leave policies, pull regional holidays with a click, check-in and check-out with geolocation capturing track leave balances and attendance with reports.
+- **Expense Claims and Advances**: Manage employee advances, claim expenses, configure multi-level approval workflows all this with seamless integration with ERPNext accounting.
+- **Performance Management**: Track goals, align goals with key result areas (KRAs), enable employees to evaluate themselves, managing appraisal cycles has never been easy.
+- **Payroll & Taxation**: Create salary structures, configure income tax slabs run standard payroll, accomodate additonal salaries and off cycle payments, view income breakup on salary slips and so much more.
+- **Frappe HR mobile app**: Apply for and approve leaves on the go, check-in and check-out, access employee profile right from the mobile app.
 
-## :rocket: Dokos project
+<details open>
 
-Dokos is a 100% open-source management software that is based on ERPNext.
+<summary>View Screenshots</summary>
+	<img src=".github/hrms-appraisal.png"/>
+	<img src=".github/hrms-requisition.png"/>
+	<img src=".github/hrms-attendance.png"/>
+	<img src=".github/hrms-salary.png"/>
+	<img src=".github/hrms-pwa.png"/>
+</details>
 
-It is distributed under the GPLv3 license.
+### Under the Hood
 
-The 100% web architecture of Dokos allows you to use it in a public cloud as well as in a private cloud.
+- [**Frappe Framework**](https://github.com/frappe/frappe): A full-stack web application framework written in Python and Javascript. The framework provides a robust foundation for building web applications, including a database abstraction layer, user authentication, and a REST API.
 
-You can install it on your own servers.
+- [**Frappe UI**](https://github.com/frappe/frappe-ui): A Vue-based UI library, to provide a modern user interface. The Frappe UI library provides a variety of components that can be used to build single-page applications on top of the Frappe Framework.
 
-The Dodock framework on which Dokos is installed also allows the installation of other applications. You can thus develop your own customizations, host them on your server and make them evolve in parallel with Dokos, without modifying its source code.
+## Production Setup
 
-## :books: Use and documentation
+### Managed Hosting
 
-#### Installation and use :construction:
+You can try [Frappe Cloud](https://frappecloud.com), a simple, user-friendly and sophisticated [open-source](https://github.com/frappe/press) platform to host Frappe applications with peace of mind.
 
-##### 1. Installation
+It takes care of installation, setup, upgrades, monitoring, maintenance and support of your Frappe deployments. It is a fully featured developer platform with an ability to manage and control multiple Frappe deployments.
 
-1. [Install Dokos Cli and Dodock](https://doc.dokos.io/fr/getting-started).
-2. [Install Dokos](https://gitlab.com/dokos/dokos).
-3. Once Dokos is installed, add the HRMS application to your bench by running
+<div>
+	<a href="https://frappecloud.com/hrms/signup" target="_blank">
+		<picture>
+			<source media="(prefers-color-scheme: dark)" srcset="https://frappe.io/files/try-on-fc-white.png">
+			<img src="https://frappe.io/files/try-on-fc-black.png" alt="Try on Frappe Cloud" height="28" />
+		</picture>
+	</a>
+</div>
 
-    ```sh
-    $ bench get-app hrms --branch <version branch>
-    ```
 
-> Example: If you want to use this application with Dokos v3, you should use branch `v3.x.x`  
-> `$ bench get-app hrms --branch v3.x.x`
+## Development setup
+
+### Local
+
+1. Set up bench by following the [Installation Steps](https://frappeframework.com/docs/user/en/installation)
+2. After setting up bench, [Install ERPNext](https://github.com/frappe/erpnext#installation)
+3. Once ERPNext is installed, add the hrms app to your bench by running
 
 4. After that, you can install the hrms app on the required site by running
 	```sh
@@ -69,49 +93,31 @@ The Dodock framework on which Dokos is installed also allows the installation of
 
 **Description of the process and the branches to use**
 
-1. [Documentation](https://doc.dokos.io/dokos/hrms) - Extensive documentation for Dokos HR.
-2. [User Forum](https://community.dokos.io/) - Engage with the community of ERPNext users and service providers.
+1. [Frappe School](https://frappe.school) - Learn Frappe Framework and ERPNext from the various courses by the maintainers or from the community.
+2. [Documentation](https://docs.frappe.io/hr) - Extensive documentation for Frappe HR.
+3. [User Forum](https://discuss.erpnext.com/) - Engage with the community of ERPNext users and service providers.
+4. [Telegram Group](https://t.me/frappehr) - Get instant help from the community of users.
 
-- if it is for a new feature
 
-- if a discussion is needed before making a Merge Request
+## Contributing
 
-2. I propose a Merge Request with my fixes/new features
+1. [Issue Guidelines](https://github.com/frappe/erpnext/wiki/Issue-Guidelines)
+1. [Report Security Vulnerabilities](https://erpnext.com/security)
+1. [Pull Request Requirements](https://github.com/frappe/erpnext/wiki/Contribution-Guidelines)
 
-3. The merge request must always be proposed on the develop branch and a retrofit request must be made in the merge request description
 
-4. The merge request must contain a complete description and possibly screenshots
+## Logo and Trademark Policy
 
-5. If a documentation is needed, it must be created on the wiki before the Merge Request is sent for validation
+Please read our [Logo and Trademark Policy](TRADEMARK_POLICY.md).
 
-:point_right: Link to submit a ticket: **[Here](https://gitlab.com/dokos/dokos/-/issues)**
+<br />
+<br />
+<div align="center" style="padding-top: 0.75rem;">
+	<a href="https://frappe.io" target="_blank">
+		<picture>
+			<source media="(prefers-color-scheme: dark)" srcset="https://frappe.io/files/Frappe-white.png">
+			<img src="https://frappe.io/files/Frappe-black.png" alt="Frappe Technologies" height="28"/>
+		</picture>
+	</a>
+</div>
 
-### :link: Useful links
-
-- Detailed documentation: [doc.dokos.io](https://doc.dokos.io/fr/home)
-
-- Community forum: [community.dokos.io](https://community.dokos.io/)
-
-- Youtube channel: [Dokos Youtube](https://www.youtube.com/channel/UC2f3m8QANAVfKi2Pzw2fBlw)
-
-- The Facebook page: [Dokos Facebook](https://www.facebook.com/dokos.io)
-
-- The Linkedin page: [Dokos Linkedin](https://www.linkedin.com/company/dokos.io)
-
-### :grey_question: Others informations
-
-#### Website :card_index_dividers:
-
-For details and documentation, see the website
-
-[https://dokos.io](https://dokos.io)
-
-## License
-
-GNU GPL V3. (See [license.txt](license.txt) for more information).
-
-The HRMS code is licensed as GNU General Public License (v3) and the copyright is owned by Frappe Technologies Pvt Ltd (Frappe), Dokos SAS and Contributors.
-
-#### Publisher :pushpin:
-
-Dokos SAS
