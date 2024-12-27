@@ -1,21 +1,25 @@
 <template>
-	<div class="flex flex-col w-full justify-center gap-2.5">
-		<div class="flex flex-row items-center justify-between">
-			<div class="flex flex-row items-start gap-3 grow">
-				<ExpenseIcon class="h-5 w-5 text-gray-500" />
-				<div class="flex flex-col items-start gap-1.5">
-					<div class="text-base font-normal text-gray-800">
-						{{ claimTitle }}
-					</div>
-					<div class="text-xs font-normal text-gray-500">
-						<span>
-							{{ formatCurrency(props.doc.total_claimed_amount, currency) }}
-						</span>
-						<span class="whitespace-pre"> &middot; </span>
-						<span class="whitespace-nowrap">
-							{{ claimDates }}
-						</span>
-					</div>
+	<ListItem
+		:isTeamRequest="props.isTeamRequest"
+		:employee="props.doc.employee"
+		:employeeName="props.doc.employee_name"
+	>
+		<template #left>
+			<ExpenseIcon class="h-5 w-5 text-gray-500" />
+			<div class="flex flex-col items-start gap-1.5">
+				<div class="text-base font-normal text-gray-800">
+					{{ claimTitle }}
+				</div>
+				<div class="text-xs font-normal text-gray-500">
+					<span>{{ claimDates }}</span>
+					<span class="whitespace-pre"> &middot; </span>
+					<span class="whitespace-nowrap">
+						{{ formatCurrency(props.doc.total_claimed_amount, currency) }}
+					</span>
+					<span class="whitespace-pre"> &middot; </span>
+					<span class="whitespace-nowrap">
+						{{ claimDates }}
+					</span>
 				</div>
 			</div>
 			<div class="flex flex-row justify-end items-center gap-2">
