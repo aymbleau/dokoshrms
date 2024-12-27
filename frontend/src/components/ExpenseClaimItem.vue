@@ -12,11 +12,11 @@
 				</div>
 				<div class="text-xs font-normal text-gray-500">
 					<span class="whitespace-nowrap">
-						{{ formatCurrency(props.doc.total_claimed_amount, currency) }}
+						{{ claimDates }}
 					</span>
 					<span class="whitespace-pre"> &middot; </span>
 					<span class="whitespace-nowrap">
-						{{ claimDates }}
+						{{ formatCurrency(props.doc.total_claimed_amount, currency) }}
 					</span>
 				</div>
 			</div>
