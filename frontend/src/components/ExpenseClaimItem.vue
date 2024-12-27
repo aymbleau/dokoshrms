@@ -15,7 +15,7 @@
 						{{ claimDates }}
 					</span>
 					<span class="whitespace-pre"> &middot; </span>
-					<span>
+					<span class="whitespace-nowrap">
 						{{ formatCurrency(props.doc.total_claimed_amount, currency) }}
 					</span>
 				</div>
