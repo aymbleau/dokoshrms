@@ -398,7 +398,7 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 		leave_application.employee = self.employee
 		leave_application.leave_type = leave_type.name
 		leave_application.from_date = "2025-01-06"  # TODO: Make future proof tests
-		leave_application.to_date = "2025-01-09"
+		leave_application.to_date = "2025-01-10"
 		leave_application.insert()
 		self.assertEqual(leave_application.total_leave_days, 3)
 
