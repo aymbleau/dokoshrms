@@ -4,17 +4,17 @@ app_publisher = "Frappe Technologies Pvt. Ltd."
 app_description = "Modern HR and Payroll Software"
 app_email = "contact@frappe.io"
 app_license = "GNU General Public License (v3)"
-required_apps = ["erpnext"]
-source_link = "http://gitlab.com/dokos/hrms"
-# app_logo_url = "/assets/hrms/images/hrms-logo.png" @dokos
-app_home = "/app/hr"
+required_apps = ["frappe/erpnext"]
+source_link = "http://github.com/frappe/hrms"
+app_logo_url = "/assets/hrms/images/frappe-hr-logo.svg"
+app_home = "/app/hr-overview"
 
 add_to_apps_screen = [
 	{
 		"name": "hrms",
-		"logo": "/assets/hrms/images/hrms-logo.png",
-		"title": "Dokos HR",
-		"route": "/app/hr",
+		"logo": "/assets/hrms/images/frappe-hr-logo.svg",
+		"title": "Frappe HR",
+		"route": "/app/hr-overview",
 		"has_permission": "hrms.hr.utils.check_app_permission",
 	}
 ]
