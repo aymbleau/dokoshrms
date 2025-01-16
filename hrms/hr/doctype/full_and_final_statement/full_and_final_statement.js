@@ -129,7 +129,8 @@ frappe.ui.form.on("Full and Final Outstanding Statement", {
 				method: "hrms.hr.doctype.full_and_final_statement.full_and_final_statement.get_account_and_amount",
 				args: {
 					ref_doctype: child.reference_document_type,
-					ref_document: child.reference_document
+					ref_document: child.reference_document,
+					company: frm.doc.company,
 				},
 				callback: function(r) {
 					if (r.message) {
