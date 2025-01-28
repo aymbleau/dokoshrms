@@ -52,18 +52,48 @@ def before_app_uninstall(app_name):
 
 def get_custom_fields():
 	"""HR specific custom fields that need to be added to the masters in ERPNext"""
+	# For translations
+	__ = _("HR & Payroll")
+	__ = _("HR & Payroll Settings")
+	__ = _("Default Expense Claim Payable Account")
+	__ = _("Default Employee Advance Account")
+	__ = _("Default Payroll Payable Account")
+	__ = _("Payroll Cost Center")
+	__ = _("Leave Block List")
+	__ = _("Approvers")
+	__ = _("The first Approver in the list will be set as the default Approver.")
+	__ = _("Shift Request Approver")
+	__ = _("Days for which Holidays are blocked for this department.")
+	__ = _("Leave Approver")
+	__ = _("Expense Approver")
+	__ = _("Appraisal Template")
+	__ = _("Required Skills")
+	__ = _("Skills")
+	__ = _("Employment Type")
+	__ = _("Job Applicant")
+	__ = _("Grade")
+	__ = _("Default Shift")
+	__ = _("Health Insurance")
+	__ = _("Health Insurance Provider")
+	__ = _("Health Insurance No")
+	__ = _("Shift Request Approver")
+	__ = _("Payroll Cost Center")
+	__ = _("Total Expense Claim (via Expense Claims)")
+	__ = _("Salary Slip")
+	__ = _("HR")
+
 	return {
 		"Company": [
 			{
 				"fieldname": "hr_and_payroll_tab",
 				"fieldtype": "Tab Break",
-				"label": _("HR & Payroll"),
+				"label": "HR & Payroll",
 				"insert_after": "credit_limit",
 			},
 			{
 				"fieldname": "hr_settings_section",
 				"fieldtype": "Section Break",
-				"label": _("HR & Payroll Settings"),
+				"label": "HR & Payroll Settings",
 				"insert_after": "hr_and_payroll_tab",
 			},
 			{
@@ -71,7 +101,7 @@ def get_custom_fields():
 				"fieldname": "default_expense_claim_payable_account",
 				"fieldtype": "Link",
 				"ignore_user_permissions": 1,
-				"label": _("Default Expense Claim Payable Account"),
+				"label": "Default Expense Claim Payable Account",
 				"no_copy": 1,
 				"options": "Account",
 				"insert_after": "hr_settings_section",
@@ -79,7 +109,7 @@ def get_custom_fields():
 			{
 				"fieldname": "default_employee_advance_account",
 				"fieldtype": "Link",
-				"label": _("Default Employee Advance Account"),
+				"label": "Default Employee Advance Account",
 				"no_copy": 1,
 				"options": "Account",
 				"insert_after": "default_expense_claim_payable_account",
@@ -94,7 +124,7 @@ def get_custom_fields():
 				"fieldname": "default_payroll_payable_account",
 				"fieldtype": "Link",
 				"ignore_user_permissions": 1,
-				"label": _("Default Payroll Payable Account"),
+				"label": "Default Payroll Payable Account",
 				"no_copy": 1,
 				"options": "Account",
 				"insert_after": "column_break_10",
@@ -109,7 +139,7 @@ def get_custom_fields():
 			{
 				"fieldname": "payroll_cost_center",
 				"fieldtype": "Link",
-				"label": _("Payroll Cost Center"),
+				"label": "Payroll Cost Center",
 				"options": "Cost Center",
 				"insert_after": "section_break_4",
 			},
@@ -119,39 +149,39 @@ def get_custom_fields():
 				"insert_after": "payroll_cost_center",
 			},
 			{
-				"description": _("Days for which Holidays are blocked for this department."),
+				"description": "Days for which Holidays are blocked for this department.",
 				"fieldname": "leave_block_list",
 				"fieldtype": "Link",
 				"in_list_view": 1,
-				"label": _("Leave Block List"),
+				"label": "Leave Block List",
 				"options": "Leave Block List",
 				"insert_after": "column_break_9",
 			},
 			{
-				"description": _("The first Approver in the list will be set as the default Approver."),
+				"description": "The first Approver in the list will be set as the default Approver.",
 				"fieldname": "approvers",
 				"fieldtype": "Section Break",
-				"label": _("Approvers"),
+				"label": "Approvers",
 				"insert_after": "leave_block_list",
 			},
 			{
 				"fieldname": "shift_request_approver",
 				"fieldtype": "Table",
-				"label": _("Shift Request Approver"),
+				"label": "Shift Request Approver",
 				"options": "Department Approver",
 				"insert_after": "approvers",
 			},
 			{
 				"fieldname": "leave_approvers",
 				"fieldtype": "Table",
-				"label": _("Leave Approver"),
+				"label": "Leave Approver",
 				"options": "Department Approver",
 				"insert_after": "shift_request_approver",
 			},
 			{
 				"fieldname": "expense_approvers",
 				"fieldtype": "Table",
-				"label": _("Expense Approver"),
+				"label": "Expense Approver",
 				"options": "Department Approver",
 				"insert_after": "leave_approvers",
 			},
@@ -160,7 +190,7 @@ def get_custom_fields():
 			{
 				"fieldname": "appraisal_template",
 				"fieldtype": "Link",
-				"label": _("Appraisal Template"),
+				"label": "Appraisal Template",
 				"options": "Appraisal Template",
 				"insert_after": "description",
 				"allow_in_quick_entry": 1,
@@ -168,13 +198,13 @@ def get_custom_fields():
 			{
 				"fieldname": "required_skills_section",
 				"fieldtype": "Section Break",
-				"label": _("Required Skills"),
+				"label": "Required Skills",
 				"insert_after": "appraisal_template",
 			},
 			{
 				"fieldname": "skills",
 				"fieldtype": "Table",
-				"label": _("Skills"),
+				"label": "Skills",
 				"options": "Designation Skill",
 				"insert_after": "required_skills_section",
 			},
@@ -184,28 +214,28 @@ def get_custom_fields():
 				"fieldname": "employment_type",
 				"fieldtype": "Link",
 				"ignore_user_permissions": 1,
-				"label": _("Employment Type"),
+				"label": "Employment Type",
 				"options": "Employment Type",
 				"insert_after": "department",
 			},
 			{
 				"fieldname": "job_applicant",
 				"fieldtype": "Link",
-				"label": _("Job Applicant"),
+				"label": "Job Applicant",
 				"options": "Job Applicant",
 				"insert_after": "employment_details",
 			},
 			{
 				"fieldname": "grade",
 				"fieldtype": "Link",
-				"label": _("Grade"),
+				"label": "Grade",
 				"options": "Employee Grade",
 				"insert_after": "branch",
 			},
 			{
 				"fieldname": "default_shift",
 				"fieldtype": "Link",
-				"label": _("Default Shift"),
+				"label": "Default Shift",
 				"options": "Shift Type",
 				"insert_after": "holiday_list",
 			},
@@ -213,13 +243,13 @@ def get_custom_fields():
 				"collapsible": 1,
 				"fieldname": "health_insurance_section",
 				"fieldtype": "Section Break",
-				"label": _("Health Insurance"),
+				"label": "Health Insurance",
 				"insert_after": "health_details",
 			},
 			{
 				"fieldname": "health_insurance_provider",
 				"fieldtype": "Link",
-				"label": _("Health Insurance Provider"),
+				"label": "Health Insurance Provider",
 				"options": "Employee Health Insurance",
 				"insert_after": "health_insurance_section",
 			},
@@ -227,26 +257,26 @@ def get_custom_fields():
 				"depends_on": "eval:doc.health_insurance_provider",
 				"fieldname": "health_insurance_no",
 				"fieldtype": "Data",
-				"label": _("Health Insurance No"),
+				"label": "Health Insurance No",
 				"insert_after": "health_insurance_provider",
 			},
 			{
 				"fieldname": "approvers_section",
 				"fieldtype": "Section Break",
-				"label": _("Approvers"),
+				"label": "Approvers",
 				"insert_after": "default_shift",
 			},
 			{
 				"fieldname": "expense_approver",
 				"fieldtype": "Link",
-				"label": _("Expense Approver"),
+				"label": "Expense Approver",
 				"options": "User",
 				"insert_after": "approvers_section",
 			},
 			{
 				"fieldname": "leave_approver",
 				"fieldtype": "Link",
-				"label": _("Leave Approver"),
+				"label": "Leave Approver",
 				"options": "User",
 				"insert_after": "expense_approver",
 			},
@@ -258,7 +288,7 @@ def get_custom_fields():
 			{
 				"fieldname": "shift_request_approver",
 				"fieldtype": "Link",
-				"label": _("Shift Request Approver"),
+				"label": "Shift Request Approver",
 				"options": "User",
 				"insert_after": "column_break_45",
 			},
@@ -272,7 +302,7 @@ def get_custom_fields():
 				"fetch_if_empty": 1,
 				"fieldname": "payroll_cost_center",
 				"fieldtype": "Link",
-				"label": _("Payroll Cost Center"),
+				"label": "Payroll Cost Center",
 				"options": "Cost Center",
 				"insert_after": "salary_cb",
 			},
@@ -281,7 +311,7 @@ def get_custom_fields():
 			{
 				"fieldname": "total_expense_claim",
 				"fieldtype": "Currency",
-				"label": _("Total Expense Claim (via Expense Claims)"),
+				"label": "Total Expense Claim (via Expense Claims)",
 				"read_only": 1,
 				"insert_after": "total_costing_amount",
 			},
@@ -290,7 +320,7 @@ def get_custom_fields():
 			{
 				"fieldname": "total_expense_claim",
 				"fieldtype": "Currency",
-				"label": _("Total Expense Claim (via Expense Claim)"),
+				"label": "Total Expense Claim (via Expense Claim)",
 				"options": "Company:company:default_currency",
 				"read_only": 1,
 				"insert_after": "total_costing_amount",
@@ -300,7 +330,7 @@ def get_custom_fields():
 			{
 				"fieldname": "salary_slip",
 				"fieldtype": "Link",
-				"label": _("Salary Slip"),
+				"label": "Salary Slip",
 				"no_copy": 1,
 				"options": "Salary Slip",
 				"print_hide": 1,
@@ -313,7 +343,7 @@ def get_custom_fields():
 				"default": "1",
 				"fieldname": "hr",
 				"fieldtype": "Check",
-				"label": _("HR"),
+				"label": "HR",
 				"insert_after": "buying",
 			},
 		],
@@ -751,19 +781,29 @@ DEFAULT_ROLE_PROFILES = {
 
 
 def get_salary_slip_loan_fields():
+	# For translations
+	__ = _("Loan Repayment")
+	__ = _("Employee Loan")
+	__ = _("Total Principal Amount")
+	__ = _("Total Interest Amount")
+	__ = _("Total Loan Repayment")
+	__ = _("Repay From Salary")
+	__ = _("Payroll Payable Account")
+	__ = _("Process Payroll Accounting Entry based on Employee")
+
 	return {
 		"Salary Slip": [
 			{
 				"fieldname": "loan_repayment_sb_1",
 				"fieldtype": "Section Break",
-				"label": _("Loan Repayment"),
+				"label": "Loan Repayment",
 				"depends_on": "total_loan_repayment",
 				"insert_after": "base_total_deduction",
 			},
 			{
 				"fieldname": "loans",
 				"fieldtype": "Table",
-				"label": _("Employee Loan"),
+				"label": "Employee Loan",
 				"options": "Salary Slip Loan",
 				"print_hide": 1,
 				"insert_after": "loan_repayment_sb_1",
@@ -777,7 +817,7 @@ def get_salary_slip_loan_fields():
 			{
 				"fieldname": "total_principal_amount",
 				"fieldtype": "Currency",
-				"label": _("Total Principal Amount"),
+				"label": "Total Principal Amount",
 				"default": "0",
 				"options": "Company:company:default_currency",
 				"read_only": 1,
@@ -786,7 +826,7 @@ def get_salary_slip_loan_fields():
 			{
 				"fieldname": "total_interest_amount",
 				"fieldtype": "Currency",
-				"label": _("Total Interest Amount"),
+				"label": "Total Interest Amount",
 				"default": "0",
 				"options": "Company:company:default_currency",
 				"read_only": 1,
@@ -800,7 +840,7 @@ def get_salary_slip_loan_fields():
 			{
 				"fieldname": "total_loan_repayment",
 				"fieldtype": "Currency",
-				"label": _("Total Loan Repayment"),
+				"label": "Total Loan Repayment",
 				"default": "0",
 				"options": "Company:company:default_currency",
 				"read_only": 1,
@@ -813,7 +853,7 @@ def get_salary_slip_loan_fields():
 				"depends_on": 'eval:doc.applicant_type=="Employee"',
 				"fieldname": "repay_from_salary",
 				"fieldtype": "Check",
-				"label": _("Repay From Salary"),
+				"label": "Repay From Salary",
 				"insert_after": "status",
 			},
 		],
@@ -822,14 +862,14 @@ def get_salary_slip_loan_fields():
 				"default": "0",
 				"fieldname": "repay_from_salary",
 				"fieldtype": "Check",
-				"label": _("Repay From Salary"),
+				"label": "Repay From Salary",
 				"insert_after": "is_term_loan",
 			},
 			{
 				"depends_on": "eval:doc.repay_from_salary",
 				"fieldname": "payroll_payable_account",
 				"fieldtype": "Link",
-				"label": _("Payroll Payable Account"),
+				"label": "Payroll Payable Account",
 				"mandatory_depends_on": "eval:doc.repay_from_salary",
 				"options": "Account",
 				"insert_after": "payment_account",
@@ -840,7 +880,7 @@ def get_salary_slip_loan_fields():
 				"fieldname": "process_payroll_accounting_entry_based_on_employee",
 				"hidden": 1,
 				"fieldtype": "Check",
-				"label": _("Process Payroll Accounting Entry based on Employee"),
+				"label": "Process Payroll Accounting Entry based on Employee",
 				"insert_after": "repay_from_salary",
 			},
 		],
