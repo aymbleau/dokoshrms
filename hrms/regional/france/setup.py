@@ -2,8 +2,7 @@
 # License: GNU General Public License v3. See license.txt
 
 import frappe
-from frappe import _
-from frappe import make_property_setter
+from frappe import _, make_property_setter
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 from frappe.permissions import setup_custom_perms
 
@@ -67,12 +66,14 @@ def make_property_setters():
 
 def make_custom_fields(update=True):
 	# Keep for translations:
-	_("Calculate attendances")
-	_("Allocate Leaves from Contracts")
-	_("Attendances for each employee will be calculated and don't need to be explicitely registered")
-	_("Leave allocations will automatically attributed based on the rule defined in the employment contract")
-	_("If checked the associated leave request will be calculated in business days")
-	_("Calculate in Business Days")
+	__ = _("Calculate attendances")
+	__ = _("Allocate Leaves from Contracts")
+	__ = _("Attendances for each employee will be calculated and don't need to be explicitely registered")
+	__ = _(
+		"Leave allocations will automatically attributed based on the rule defined in the employment contract"
+	)
+	__ = _("If checked the associated leave request will be calculated in business days")
+	__ = _("Calculate in Business Days")
 
 	custom_fields = {
 		"HR Settings": [
