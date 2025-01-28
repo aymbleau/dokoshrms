@@ -1,6 +1,10 @@
 [pre_model_sync]
 hrms.patches.v15_0.check_version_compatibility_with_frappe #2023-06-27
 
+# @dokos
+hrms.patches.dokos.v5_0.flatten_workspaces
+# @dokos
+
 [post_model_sync]
 hrms.patches.post_install.set_payroll_entry_status
 hrms.patches.v1_0.rearrange_employee_fields

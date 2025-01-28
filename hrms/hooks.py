@@ -7,7 +7,7 @@ app_license = "GNU General Public License (v3)"
 required_apps = ["erpnext"]
 source_link = "http://gitlab.com/dokos/hrms"
 # app_logo_url = "/assets/hrms/images/hrms-logo.png" @dokos
-app_home = "/app/hr"
+app_home = "/app/overview"
 
 
 add_to_apps_screen = [
