@@ -113,12 +113,13 @@ frappe.ui.form.on('Employee Advance', {
 		return frappe.call({
 			method: "hrms.hr.doctype.expense_claim.expense_claim.get_expense_claim",
 			args: {
-				"employee_name": frm.doc.employee,
-				"company": frm.doc.company,
-				"employee_advance_name": frm.doc.name,
-				"posting_date": frm.doc.posting_date,
-				"paid_amount": frm.doc.paid_amount,
-				"claimed_amount": frm.doc.claimed_amount
+				employee_name: frm.doc.employee,
+				company: frm.doc.company,
+				employee_advance_name: frm.doc.name,
+				posting_date: frm.doc.posting_date,
+				paid_amount: frm.doc.paid_amount,
+				claimed_amount: frm.doc.claimed_amount,
+				return_amount: frm.doc.return_amount,
 			},
 			callback: function(r) {
 				const doclist = frappe.model.sync(r.message);
