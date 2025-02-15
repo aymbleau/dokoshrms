@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
 "POT-Creation-Date: 2025-02-09 09:33+0000\n"
-"PO-Revision-Date: 2025-02-16 14:04\n"
+"PO-Revision-Date: 2025-02-15 14:07\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Swedish\n"
 "MIME-Version: 1.0\n"
@@ -1983,7 +1983,7 @@ msgstr "Mass Tilldelningar"
 
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment_list.js:3
 msgid "Bulk Leave Policy Assignment"
-msgstr "Mass Frånvaro Princip Tilldelning"
+msgstr "Mass Frånvaro Regel Tilldelning"
 
 #. Name of a DocType
 #. Label of a Link in the Salary Payout Workspace
@@ -7261,7 +7261,7 @@ msgstr "Är Vidarebefodrad"
 #. Label of the is_compensatory (Check) field in DocType 'Leave Type'
 #: hrms/hr/doctype/leave_type/leave_type.json
 msgid "Is Compensatory"
-msgstr "Är Kompensation"
+msgstr "Är Kompensation Frånvaro"
 
 #: hrms/hr/doctype/leave_type/leave_type.py:40
 msgid "Is Compensatory Leave"
