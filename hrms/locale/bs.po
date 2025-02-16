@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
 "POT-Creation-Date: 2025-02-09 09:33+0000\n"
-"PO-Revision-Date: 2025-02-15 14:07\n"
+"PO-Revision-Date: 2025-02-16 14:04\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Bosnian\n"
 "MIME-Version: 1.0\n"
@@ -6296,7 +6296,7 @@ msgstr "Personal"
 
 #: hrms/setup.py:59
 msgid "HR & Payroll"
-msgstr "Resursi & Obračun Plata"
+msgstr "Personal & Obračun Plata"
 
 #: hrms/setup.py:65
 msgid "HR & Payroll Settings"
