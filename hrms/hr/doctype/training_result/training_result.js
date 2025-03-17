@@ -1,13 +1,9 @@
 // Copyright (c) 2016, Frappe Technologies Pvt. Ltd. and contributors
 // For license information, please see license.txt
 
-frappe.ui.form.on('Training Result', {
-	onload: function(frm) {
-		frm.trigger("training_event");
-	},
-
+frappe.ui.form.on("Training Result", {
 	training_event: function (frm) {
-		if (frm.doc.training_event && !frm.doc.docstatus && !frm.doc.employees.length) {
+		if (frm.doc.training_event && !frm.doc.docstatus) {
 			frappe.call({
 				method: "hrms.hr.doctype.training_result.training_result.get_employees",
 				args: {
