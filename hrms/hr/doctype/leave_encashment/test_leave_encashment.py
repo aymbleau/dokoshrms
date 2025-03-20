@@ -74,6 +74,11 @@ class TestLeaveEncashment(FrappeTestCase):
 			other_details={"leave_encashment_amount_per_day": 50},
 		)
 
+		bank_account = frappe.db.get_value(
+			"Account", {"account_type": "Bank", "account_currency": "INR", "company": "_Test Company"}
+		)  # @dokos
+		frappe.db.set_value("Company", "_Test Company", "default_bank_account", bank_account)  # @dokos
+
 	@set_holiday_list("_Test Leave Encashment", "_Test Company")
 	def test_leave_balance_value_and_amount(self):
 		leave_encashment = self.create_test_leave_encashment()
@@ -348,10 +353,15 @@ class TestLeaveEncashment(FrappeTestCase):
 		leave_encashment.reload()
 		self.assertEqual(leave_encashment.status, "Unpaid")
 
-	def test_status_of_leave_encashment_after_payment_via_payment_entry(self):
+	def test_status_of_leave_encashment_after_payment_via_payment_entry_and_fnf(self):
+		from hrms.hr.doctype.full_and_final_statement.test_full_and_final_statement import (
+			create_full_and_final_statement,
+		)
 		from hrms.overrides.employee_payment_entry import get_payment_entry_for_employee
 
-		leave_encashment = self.create_test_leave_encashment(pay_via_payment_entry=1)
+		leave_encashment = self.create_test_leave_encashment(
+			pay_via_payment_entry=1, payable_account="Payroll Payable - _TC"
+		)
 		leave_encashment.submit()
 
 		pe = get_payment_entry_for_employee(leave_encashment.doctype, leave_encashment.name)
@@ -361,8 +371,43 @@ class TestLeaveEncashment(FrappeTestCase):
 		pe.submit()
 
 		leave_encashment.reload()
-
 		self.assertEqual(leave_encashment.status, "Paid")
+
+		pe.cancel()
+		leave_encashment.reload()
+		self.assertEqual(leave_encashment.status, "Unpaid")
+
+		frappe.db.set_value("Employee", self.employee, "relieving_date", getdate())
+
+		fnf = create_full_and_final_statement(self.employee)
+		fnf.payables = []
+		fnf.receivables = []
+		fnf.append(
+			"payables",
+			{
+				"component": "Leave Encashment",
+				"reference_document_type": "Leave Encashment",
+				"reference_document": leave_encashment.name,
+				"amount": leave_encashment.encashment_amount,
+				"account": leave_encashment.payable_account,
+				"status": "Settled",
+			},
+		)
+		fnf.submit()
+
+		jv = fnf.create_journal_entry()
+		jv.accounts[1].account = frappe.get_cached_value("Company", "_Test Company", "default_bank_account")
+		jv.cheque_no = "123456"
+		jv.cheque_date = getdate()
+		jv.save()
+		jv.submit()
+
+		leave_encashment.reload()
+		self.assertEqual(leave_encashment.status, "Paid")
+
+		jv.cancel()
+		leave_encashment.reload()
+		self.assertEqual(leave_encashment.status, "Unpaid")
 
 	def create_test_leave_encashment(self, **kwargs):
 		"""Helper method to create leave encashment with default values"""
@@ -388,7 +433,7 @@ def create_leave_encashment(**args):
 	leave_encashment.leave_period = args.leave_period
 	leave_encashment.encashment_date = args.encashment_date or getdate()
 	leave_encashment.currency = args.currency or frappe.get_cached_value(
-		"Company", "_Test Company", "default_payable_account"
+		"Company", "_Test Company", "default_currency"
 	)
 	leave_encashment.pay_via_payment_entry = args.pay_via_payment_entry or 0
 	if leave_encashment.pay_via_payment_entry:
