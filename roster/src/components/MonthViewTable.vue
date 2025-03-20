@@ -11,7 +11,7 @@
 						<Autocomplete
 							:options="employeeSearchOptions"
 							v-model="employeeSearch"
-							placeholder="Search Employee"
+							:placeholder="__('Search Employee')"
 							:multiple="true"
 						/>
 					</th>
@@ -23,7 +23,7 @@
 						class="font-medium border-b"
 						:class="{ 'border-l': idx }"
 					>
-						{{ day.dayName }} {{ dayjs(day.date).format("DD") }}
+						{{ __(day.dayName) }} {{ dayjs(day.date).format("DD") }}
 					</th>
 				</tr>
 			</thead>
@@ -115,7 +115,7 @@
 							<div
 								v-html="
 									events.data[employee.name][day.date].weekly_off
-										? '<strong>WO</strong>'
+										? `<strong>${__('WO')}</strong>`
 										: events.data[employee.name][day.date].description
 								"
 							></div>
@@ -512,6 +512,17 @@ const sortShiftsByStartTime = (mappedEvents: MappedEvents, employee: string, key
 			a.start_time.localeCompare(b.start_time),
 		);
 };
+
+/* FOR TRANSLATIONS */
+/*
+	__("Sun")
+	__("Mon")
+	__("Tue")
+	__("Wed")
+	__("Thu")
+	__("Fri")
+	__("Sat")
+*/
 </script>
 
 <style>
