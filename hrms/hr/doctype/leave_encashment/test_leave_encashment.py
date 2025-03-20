@@ -74,6 +74,11 @@ class TestLeaveEncashment(FrappeTestCase):
 			other_details={"leave_encashment_amount_per_day": 50},
 		)
 
+		bank_account = frappe.db.get_value(
+			"Account", {"account_type": "Bank", "account_currency": "INR", "company": "_Test Company"}
+		)  # @dokos
+		frappe.db.set_value("Company", "_Test Company", "default_bank_account", bank_account)  # @dokos
+
 	@set_holiday_list("_Test Leave Encashment", "_Test Company")
 	def test_leave_balance_value_and_amount(self):
 		leave_encashment = self.create_test_leave_encashment()
