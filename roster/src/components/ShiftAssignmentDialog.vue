@@ -59,10 +59,10 @@
 				class="mt-6 space-y-6"
 			>
 				<hr />
-				<h4 class="font-semibold">Schedule Settings</h4>
+				<h4 class="font-semibold">{{ __("Schedule Settings") }}</h4>
 				<div class="grid grid-cols-2 gap-6">
 					<div class="space-y-1.5">
-						<div class="text-xs text-gray-600">Repeat On Days</div>
+						<div class="text-xs text-gray-600">{{ __("Repeat On Days") }}</div>
 						<div
 							class="border rounded grid grid-flow-col h-7 justify-stretch overflow-clip"
 						>
@@ -77,7 +77,7 @@
 								@click="repeatOnDays[day] = !repeatOnDays[day]"
 							>
 								<div class="text-center text-sm my-auto">
-									{{ day.substring(0, 3) }}
+									{{ __(day.substring(0, 3)) }}
 								</div>
 							</div>
 						</div>
@@ -85,12 +85,12 @@
 					<FormControl
 						type="select"
 						:options="[
-							'Every Week',
-							'Every 2 Weeks',
-							'Every 3 Weeks',
-							'Every 4 Weeks',
+							{ label: __('Every Week'), value: 'Every Week' },
+							{ label: __('Every 2 Weeks'), value: 'Every 2 Weeks' },
+							{ label: __('Every 3 Weeks'), value: 'Every 3 Weeks' },
+							{ label: __('Every 4 Weeks'), value: 'Every 4 Weeks' },
 						]"
-						label="Frequency"
+						:label="__('Frequency')"
 						v-model="frequency"
 						:disabled="!!props.shiftAssignmentName"
 					/>
@@ -103,7 +103,7 @@
 					title: deleteDialogOptions.title,
 					actions: [
 						{
-							label: 'Confirm',
+							label: __('Confirm'),
 							variant: 'solid',
 							onClick: deleteDialogOptions.action,
 						},
@@ -135,7 +135,7 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref, computed, watch } from "vue";
+import { reactive, ref, computed, watch, inject } from "vue";
 import {
 	DatePicker,
 	Dialog,
@@ -147,6 +147,8 @@ import {
 } from "frappe-ui";
 
 import { dayjs, raiseToast } from "../utils";
+
+const __ = inject("$translate");
 
 type Status = "Active" | "Inactive";
 
@@ -229,8 +231,8 @@ const dialog = computed(() => {
 				form.end_date === shiftAssignment.value?.doc?.end_date,
 		};
 	return {
-		title: "New Shift Assignment",
-		button: "Submit",
+		title: __("New Shift Assignment"),
+		button: __("Submit"),
 		action: createShiftAssigment,
 		actionDisabled: false,
 	};
@@ -239,10 +241,10 @@ const dialog = computed(() => {
 const actions = computed(() => {
 	const options = [
 		{
-			label: `Shift for ${selectedDate.value}`,
+			label: __("Shift for {0}", [selectedDate.value]),
 			onClick: () => {
 				deleteDialogOptions.value = {
-					title: "Delete Shift?",
+					title: __("Delete Shift?"),
 					message: `This will remove Shift Assignment: <a href='/app/shift-assignment/${props.shiftAssignmentName}' target='_blank'><u>${props.shiftAssignmentName}</u></a> scheduled for <b>${selectedDate.value}</b>.`,
 					action: () => deleteCurrentShift.submit(),
 				};
@@ -250,17 +252,17 @@ const actions = computed(() => {
 			},
 		},
 		{
-			label: "All Consecutive Shifts",
+			label: __("All Consecutive Shifts"),
 			onClick: () => {
+				const message_end = form.end_date
+					? " " + __("to <b>{0}</b>", [form.end_date])
+					: "";
 				deleteDialogOptions.value = {
-					title: "Delete Shift Assignment?",
-					message: `This will delete Shift Assignment: <a href='/app/shift-assignment/${
-						props.shiftAssignmentName
-					}' target='_blank'><u>${
-						props.shiftAssignmentName
-					}</u></a> (scheduled from <b>${form.start_date}</b>${
-						form.end_date ? ` to <b>${form.end_date}</b>` : ""
-					}).`,
+					title: __("Delete Shift Assignment?"),
+					message: __(
+						"This will delete Shift Assignment: <a href='/app/shift-assignment/{0}' target='_blank'><u>{0}</u></a> (scheduled from <b>{1}</b>{2}).",
+						[props.shiftAssignmentName, form.start_date, message_end],
+					),
 					action: async () => {
 						await shiftAssignment.value.setValue.submit({ docstatus: 2 });
 						shiftAssignments.delete.submit(props.shiftAssignmentName);
@@ -272,11 +274,14 @@ const actions = computed(() => {
 	];
 	if (form.shift_schedule_assignment)
 		options.push({
-			label: "Shift Schedule Assignment",
+			label: __("Shift Schedule Assignment"),
 			onClick: () => {
 				deleteDialogOptions.value = {
-					title: "Delete Shift Schedule Assignment?",
-					message: `This will delete Shift Schedule Assignment: <a href='/app/shift-schedule-assignment/${form.shift_schedule_assignment}' target='_blank'><u>${form.shift_schedule_assignment}</u></a> and all the shifts associated with it.`,
+					title: __("Delete Shift Schedule Assignment?"),
+					message: __(
+						"This will delete Shift Schedule Assignment: <a href='/app/shift-schedule-assignment/{0}' target='_blank'><u>{0}</u></a> and all the shifts associated with it.",
+						[form.shift_schedule_assignment],
+					),
 					action: () => deleteShiftScheduleAssignment.submit(),
 				};
 				showDeleteDialog.value = true;
@@ -377,7 +382,7 @@ const getShiftAssignment = (name: string) =>
 		},
 		setValue: {
 			onSuccess() {
-				raiseToast("success", "Shift Assignment updated successfully!");
+				raiseToast("success", __("Shift Assignment updated successfully!"));
 				emit("fetchEvents");
 			},
 			onError(error: { messages: string[] }) {

@@ -4,7 +4,7 @@
 		<div class="flex items-center bg-gray-50 rounded-md space-x-0.5">
 			<Button icon="chevron-left" variant="ghost" @click="emit('addToMonth', -1)" />
 			<span class="w-32 text-center font-medium text-base">
-				{{ props.firstOfMonth.format("MMMM") }}, {{ firstOfMonth.format("YYYY") }}
+				{{ __(props.firstOfMonth.format("MMMM")) }}, {{ firstOfMonth.format("YYYY") }}
 			</span>
 			<Button icon="chevron-right" variant="ghost" @click="emit('addToMonth', 1)" />
 		</div>
@@ -14,7 +14,7 @@
 			<div v-for="[key, value] of Object.entries(filters)" :key="key" class="w-40">
 				<FormControl
 					type="autocomplete"
-					:placeholder="toTitleCase(key)"
+					:placeholder="__(toTitleCase(key))"
 					:options="value.options"
 					v-model="value.model"
 					:disabled="!value.options.length"
@@ -121,4 +121,20 @@ const getFilterOptions = (field: FilterField, listFilters: { company?: string } 
 		},
 	});
 };
+
+/* FOR TRANSLATIONS */
+/*
+	__("January")
+	__("February")
+	__("March")
+	__("April")
+	__("May")
+	__("June")
+	__("July")
+	__("August")
+	__("September")
+	__("October")
+	__("November")
+	__("December")
+*/
 </script>
