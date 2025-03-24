@@ -31,7 +31,6 @@ class TestOvertimeSlip(IntegrationTestCase):
 		]
 		for doctype in doctypes_to_clear:
 			frappe.db.delete(doctype)
-		clear_cache()
 
 	def test_create_overtime_slip(self):
 		employee = make_employee("test_overtime_slip@example.com", company=TEST_COMPANY)
@@ -62,29 +61,29 @@ class TestOvertimeSlip(IntegrationTestCase):
 
 		overtime_type, overtime_slip, total_overtime_hours = setup_overtime(employee)
 		salary_slip = make_salary_slip(
-			salary_structure.name, employee=employee, posting_date=overtime_slip.from_date
+			salary_structure.name,
+			employee=employee,
+			posting_date=overtime_slip.from_date,
 		)
 
 		standard_working_hours = convert_str_time_to_hours(
 			overtime_slip.overtime_details[0].standard_working_hours
 		)
-		applicable_amount = next(
-			(
-				earning.amount
-				for earning in salary_slip.earnings
-				if earning.salary_component == "Basic Salary"
-			),
-			0,
-		)
 
-		actual_overtime_amount = frappe.db.get_value(
-			"Additional Salary", {"ref_docname": overtime_slip.name}, "amount"
+		applicable_amount = sum(
+			[
+				data.amount
+				for data in salary_slip.earnings
+				if data.salary_component in ["Basic Salary"] and not data.get("additional_salary", None)
+			]
 		)
-
 		daily_wages = applicable_amount / salary_slip.payment_days
 		hourly_rate = daily_wages / standard_working_hours
 		expected_overtime_amount = hourly_rate * total_overtime_hours * overtime_type.standard_multiplier
 
+		actual_overtime_amount = frappe.db.get_value(
+			"Additional Salary", {"ref_docname": overtime_slip.name}, "amount"
+		)
 		self.assertEqual(flt(expected_overtime_amount, 2), flt(actual_overtime_amount, 2))
 
 	def test_overtime_calculation_for_fixed_hourly_rate(self):
