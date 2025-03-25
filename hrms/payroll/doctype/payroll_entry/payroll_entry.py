@@ -948,6 +948,10 @@ class PayrollEntry(Document):
 					- (employee_details.get("deductions", 0) or 0)
 					- (employee_details.get("total_loan_repayment", 0) or 0)
 				)
+
+				if not je_payment_amount:
+					continue
+
 				exchange_rate, amount = self.get_amount_and_exchange_rate_for_journal_entry(
 					self.payment_account, je_payment_amount, company_currency, currencies
 				)
