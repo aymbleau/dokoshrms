@@ -909,9 +909,6 @@ def notify_bulk_action_status(doctype: str, failure: list, success: list) -> Non
 
 def check_app_permission():
 	"""Check if user has permission to access the app (for showing the app on app screen)"""
-	if "erpnext" in frappe.get_installed_apps():
-		return False
-
 	if frappe.session.user == "Administrator":
 		return True
 
