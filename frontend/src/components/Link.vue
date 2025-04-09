@@ -69,6 +69,7 @@ const reloadOptions = (searchTextVal) => {
 		params: {
 			txt: searchTextVal,
 			doctype: props.doctype,
+			filters: props.filters,
 		},
 	})
 	options.reload()
@@ -89,4 +90,6 @@ watch(
 	},
 	{ immediate: true }
 )
+
+watch(() => props.filters, reloadOptions(searchText.value));
 </script>
