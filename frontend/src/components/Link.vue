@@ -91,5 +91,5 @@ watch(
 	{ immediate: true }
 )
 
-watch(() => props.filters, reloadOptions(searchText.value));
+watch(() => props.filters, () => reloadOptions(searchText.value));
 </script>
