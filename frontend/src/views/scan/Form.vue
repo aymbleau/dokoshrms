@@ -21,6 +21,7 @@
 							:label="__(df.label, null, 'Timesheet Detail')"
 							:description="__(df.description, null, 'Timesheet Detail')"
 							:read-only="isDocReadOnly"
+							:linkFilters="df.fieldname == 'project' ? { status: 'Open' } : null"
 							v-if="df.fieldtype == 'Datetime' ? !!timeLogData[df.fieldname] : true"
 						/>
 					</template>
