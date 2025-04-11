@@ -728,7 +728,7 @@ class TestEmployeeCheckin(FrappeTestCase):
 		in_log = make_checkin(emp, in_time)
 		out_log = make_checkin(emp, out_time)
 		attendance_name = mark_attendance(
-			employee=emp, attendance_date=nowdate(), status="Half Day", half_day_status="Absent"
+			employee=emp.name, attendance_date=nowdate(), status="Half Day", half_day_status="Absent"
 		)
 		mark_attendance_and_link_log(
 			[in_log, out_log], "Half Day", nowdate(), 4, in_time=in_time, out_time=out_time, shift=shift.name
