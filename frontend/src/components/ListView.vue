@@ -81,7 +81,7 @@
 					</div>
 				</div>
 				<EmptyState
-					:message="__('No {0} found', [__(props.doctype)])"
+					:message="__('No {0} found', [props.doctype?.toLowerCase()])"
 					v-else-if="!documents.loading"
 				/>
 
@@ -137,6 +137,7 @@ import CustomIonModal from "@/components/CustomIonModal.vue"
 import useWorkflow from "@/composables/workflow"
 import { useListUpdate } from "@/composables/realtime"
 
+const __ = inject("$translate")
 const props = defineProps({
 	doctype: {
 		type: String,

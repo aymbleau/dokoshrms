@@ -70,6 +70,7 @@ let periodsByName = ref({})
 const employee = inject("$employee")
 const dayjs = inject("$dayjs")
 const socket = inject("$socket")
+const __ = inject("$translate")
 
 const payrollPeriods = createListResource({
 	doctype: "Payroll Period",

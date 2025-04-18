@@ -31,7 +31,7 @@
 			</Button>
 		</router-link>
 	</div>
-	<EmptyState :message="__('You have no requests')" v-else />
+	<EmptyState :message="emptyStateMessage || __('You have no requests')" v-else />
 
 	<ion-modal
 		ref="modal"
@@ -61,6 +61,7 @@ import {
 	EXPENSE_CLAIM_FIELDS,
 } from "@/data/config/requestSummaryFields"
 
+const __ = inject("$translate")
 const props = defineProps({
 	component: {
 		type: Object,
