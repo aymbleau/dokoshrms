@@ -2159,7 +2159,7 @@ def calculate_tax_by_tax_slab(
 ):
 	eval_locals.update({"annual_taxable_earning": annual_taxable_earning})
 	tax_amount = 0
-	other_taxes_and_charges = 0
+	total_other_taxes_and_charges = 0
 
 	for slab in tax_slab.slabs:
 		cond = cstr(slab.condition).strip()
@@ -2181,10 +2181,13 @@ def calculate_tax_by_tax_slab(
 		if flt(d.max_taxable_income) and flt(d.max_taxable_income) < annual_taxable_earning:
 			continue
 
-		other_taxes_and_charges += tax_amount * flt(d.percent) / 100
-		tax_amount += other_taxes_and_charges
+			if flt(d.max_taxable_income) and flt(d.max_taxable_income) < annual_taxable_earning:
+				continue
+			other_taxes_and_charges = tax_amount * flt(d.percent) / 100
+			tax_amount += other_taxes_and_charges
+			total_other_taxes_and_charges += other_taxes_and_charges
 
-	return tax_amount, other_taxes_and_charges
+	return tax_amount, total_other_taxes_and_charges
 
 
 def eval_tax_slab_condition(condition, eval_globals=None, eval_locals=None):
