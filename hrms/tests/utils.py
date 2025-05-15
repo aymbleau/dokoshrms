@@ -36,7 +36,7 @@ class HRMSTestSuite(ERPNextTestSuite):
 		]
 		cls.departments = []
 		for x in records:
-			if not frappe.db.exists("Department", x.get("department_name")):
+			if not frappe.db.exists("Department", dict(department_name=x.get("department_name"))):  # @dokos
 				cls.departments.append(frappe.get_doc(x).insert())
 			else:
 				cls.departments.append(frappe.get_doc("Department", x.get("department_name")))
