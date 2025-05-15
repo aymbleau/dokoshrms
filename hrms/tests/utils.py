@@ -39,7 +39,9 @@ class HRMSTestSuite(ERPNextTestSuite):
 			if not frappe.db.exists("Department", dict(department_name=x.get("department_name"))):  # @dokos
 				cls.departments.append(frappe.get_doc(x).insert())
 			else:
-				cls.departments.append(frappe.get_doc("Department", x.get("department_name")))
+				cls.departments.append(
+					frappe.get_doc("Department", dict(department_name=x.get("department_name")))
+				)  # @dokos
 
 	@classmethod
 	def make_leave_types(cls):
