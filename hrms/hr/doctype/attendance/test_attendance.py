@@ -26,8 +26,6 @@ from hrms.hr.doctype.attendance.attendance import (
 )
 from hrms.tests.test_utils import get_first_sunday
 
-test_records = frappe.get_test_records("Attendance")
-
 
 @unittest.skip("@dokos: TODO fix these tests")
 class TestAttendance(IntegrationTestCase):
