@@ -2,8 +2,8 @@
 // For license information, please see license.txt
 frappe.views.calendar["Attendance"] = {
 	field_map: {
-		start: "start",
-		end: "end",
+		start: "attendance_date",
+		end: "attendance_date",
 		id: "name",
 		title: "title",
 		allDay: "all_day",
@@ -21,11 +21,11 @@ frappe.views.calendar["Attendance"] = {
 		}
 	},
 	secondary_status_color: {
-		"Present": "green",
+		Present: "green",
 		"Work From Home": "red",
-		"Absent": "red",
+		Absent: "red",
 		"On Leave": "red",
-		"Half Day": "orange"
+		"Half Day": "orange",
 	},
 	options: {
 		header: {
@@ -33,9 +33,16 @@ frappe.views.calendar["Attendance"] = {
 			center: "title",
 			right: "month",
 		},
-		displayEventTime: false
+		displayEventTime: false,
 	},
 	get_events_method: "hrms.hr.doctype.attendance.attendance.get_events",
 	default_resource: "employee",
-	excluded_resources: ["naming_series", "status", "shift", "leave_type", "leave_application", "attendance_request"]
+	excluded_resources: [
+		"naming_series",
+		"status",
+		"shift",
+		"leave_type",
+		"leave_application",
+		"attendance_request",
+	],
 };
