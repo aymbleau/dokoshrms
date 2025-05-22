@@ -28,7 +28,6 @@ from hrms.hr.doctype.attendance.attendance import (
 from hrms.tests.test_utils import get_first_sunday
 
 
-@unittest.skip("@dokos: TODO fix these tests")
 class TestAttendance(IntegrationTestCase):
 	def setUp(self):
 		from hrms.payroll.doctype.salary_slip.test_salary_slip import make_holiday_list
