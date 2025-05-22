@@ -260,8 +260,7 @@ def add_attendance(filters):
 		fields=[
 			"name",
 			"'Attendance' as doctype",
-			"attendance_date as start",
-			"attendance_date as end",
+			"attendance_date",
 			"employee_name",
 			"status",
 			"docstatus",
@@ -279,19 +278,15 @@ def add_holidays(events, start, end, employee=None, fields=None):
 		return
 
 	for holiday in holidays:
-		holiday_event = {
-			"doctype": "Holiday",
-			"start": holiday.holiday_date,
-			"end": holiday.holiday_date,
-			"title": _("Holiday") + ": " + cstr(holiday.description),
-			"name": holiday.name if fields else _("Holiday") + ": " + cstr(holiday.description),
-			"all_day": 1,
-		}
-
-		if holiday_event not in events:
-			if fields:
-				holiday_event["employee"] = employee
-			events.append(holiday_event)
+		events.append(
+			{
+				"doctype": "Holiday",
+				"attendance_date": holiday.holiday_date,
+				"title": _("Holiday") + ": " + cstr(holiday.description),
+				"name": holiday.name,
+				"allDay": 1,
+			}
+		)
 
 
 def mark_attendance(
