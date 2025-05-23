@@ -51,11 +51,11 @@ const formFields = createResource({
 
 			if (employee.data.country == "France") {
 				if (field.fieldname === "to_date") {
-					field.label = "Last working day before leave"
+					field.label = "First working day after leave"
 				}
 
 				if (field.fieldname === "from_date") {
-					field.label = "First working day after leave"
+					field.label = "Last working day before leave"
 				}
 			}
 
