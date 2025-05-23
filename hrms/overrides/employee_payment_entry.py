@@ -153,7 +153,11 @@ def get_grand_total_and_outstanding_amount(doc, party_amount, party_account_curr
 		grand_total = outstanding_amount = party_amount
 
 	elif doc.doctype == "Expense Claim":
-		grand_total = flt(doc.total_sanctioned_amount) + flt(doc.total_taxes_and_charges)
+		grand_total = (
+			(flt(doc.total_sanctioned_amount) + flt(doc.total_taxes_and_charges))
+			if (flt(doc.total_sanctioned_amount) != flt(doc.grand_total))
+			else flt(doc.total_sanctioned_amount)
+		)
 		outstanding_amount = get_outstanding_amount_for_claim(doc.name)
 
 	elif doc.doctype == "Employee Advance":
