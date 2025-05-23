@@ -29,7 +29,7 @@ from hrms.tests.test_utils import get_first_sunday
 
 test_records = frappe.get_test_records("Attendance")
 
-class TestAttendance(IntegrationTestCase):
+class TestAttendance(FrappeTestCase):
 	def setUp(self):
 		from hrms.payroll.doctype.salary_slip.test_salary_slip import make_holiday_list
 
