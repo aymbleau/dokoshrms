@@ -164,14 +164,6 @@ def has_overlapping_timings(shift_1: str, shift_2: str) -> bool:
 
 @frappe.whitelist()
 def get_events(start, end, filters=None):
-	employee = frappe.db.get_value(
-		"Employee", {"user_id": frappe.session.user}, ["name", "company"], as_dict=True
-	)
-	if employee:
-		employee = employee.name
-	else:
-		employee = ""
-
 	assignments = get_shift_assignments(start, end, filters)
 	return get_shift_events(assignments)
 
@@ -200,6 +192,9 @@ def get_shift_assignments(start: str, end: str, filters: str | list | None = Non
 			"employee",
 			"docstatus",
 			"shift_type",
+			"company",  # @dokos
+			"shift_location",  # @dokos
+			"department",  # @dokos
 		],
 	)
 
@@ -234,6 +229,7 @@ def get_shift_events(assignments: list[dict]) -> list[dict]:
 				"allDay": 0,
 				"convertToUserTz": 0,
 			}
+			event = dict(d, **event)  # @dokos
 			if event not in events:
 				events.append(event)
 
