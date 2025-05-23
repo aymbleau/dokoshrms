@@ -10,5 +10,13 @@ frappe.views.calendar["Shift Assignment"] = {
 		"allDay": "allDay",
 		"convertToUserTz": "convertToUserTz",
 	},
-	get_events_method: "hrms.hr.doctype.shift_assignment.shift_assignment.get_events"
+	get_events_method: "hrms.hr.doctype.shift_assignment.shift_assignment.get_events",
+	default_resource: "employee",
+	excluded_resources: [
+		"naming_series",
+		"status",
+		"shift",
+		"shift_request",
+		"shift_type",
+	],
 }
