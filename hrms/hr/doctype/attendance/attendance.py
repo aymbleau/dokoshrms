@@ -32,6 +32,15 @@ class OverlappingShiftAttendanceError(frappe.ValidationError):
 	pass
 
 
+ATTENDANCE_COLOR_STATUSES = {
+	"Present": "green",
+	"Work From Home": "green",
+	"Absent": "red",
+	"On Leave": "grey",
+	"Half Day": "orange",
+}
+
+
 class Attendance(Document):
 	def before_insert(self):
 		if self.half_day_status == "":
@@ -227,19 +236,28 @@ class Attendance(Document):
 
 
 @frappe.whitelist()
-def get_events(start, end, filters=None):
-	employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user})
-	if not employee:
-		return []
+def get_events(start, end, filters=None, fields=None): # @dokos
+	# employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user}) @dokos: we filter all employees for which the current user has permissions
+	# if not employee:
+	# 	return []
+
 	if isinstance(filters, str):
 		import json
-
 		filters = json.loads(filters)
-	if not filters:
-		filters = []
+
+	if not filters or not any("employee" in f for f in filters): # @dokos
+		employees = frappe.db.get_list("Employee", pluck="name")
+		filters.append({"employee": ("in", employees)})
+	else:
+		employee_filter = next(f for f in filters if "employee" in f) # @dokos
+		employees = [employee_filter[3]] if isinstance(employee_filter[3], str) else employee_filter[3]
+
+
 	filters.append(["attendance_date", "between", [get_datetime(start).date(), get_datetime(end).date()]])
 	attendance_records = add_attendance(filters)
-	add_holidays(attendance_records, start, end, employee)
+	for employee in employees:
+		add_holidays(attendance_records, start, end, employee, fields)
+
 	return attendance_records
 
 
@@ -253,11 +271,16 @@ def add_attendance(filters):
 			"employee_name",
 			"status",
 			"docstatus",
+			"employee", # @dokos
+			"department", # @dokos
+			"company", # @dokos
 		],
 		filters=filters,
 	)
 	for record in attendance:
-		record["title"] = f"{record.employee_name} : {record.status}"
+		record["title"] = f"{cstr(record.employee_name)}: {cstr(_(record.status))}"
+		record["color"] = ATTENDANCE_COLOR_STATUSES.get(record.status) # @dokos
+
 	return attendance
 
 
@@ -267,15 +290,18 @@ def add_holidays(events, start, end, employee=None, fields=None):
 		return
 
 	for holiday in holidays:
-		events.append(
-			{
-				"doctype": "Holiday",
-				"attendance_date": holiday.holiday_date,
-				"title": _("Holiday") + ": " + cstr(holiday.description),
-				"name": holiday.name,
-				"allDay": 1,
-			}
-		)
+		holiday_event = {
+			"doctype": "Holiday",
+			"attendance_date": holiday.holiday_date,
+			"title": _("Holiday") + ": " + cstr(holiday.description),
+			"name": holiday.name if fields else _("Holiday") + ": " + cstr(holiday.description), # @dokos
+			"allDay": 1,
+		}
+
+		if holiday_event not in events: # @dokos
+			if fields:
+				holiday_event["employee"] = employee
+
 
 
 def mark_attendance(
