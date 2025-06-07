@@ -723,7 +723,9 @@ class TestShiftType(IntegrationTestCase):
 		from hrms.hr.doctype.attendance.attendance import mark_attendance
 		from hrms.hr.doctype.employee_checkin.test_employee_checkin import make_checkin
 
-		employee = make_employee("test_employee_checkin@example.com", company="_Test Company")
+		employee = make_employee(
+			"test_employee_checkin@example.com", company="_Test Company", default_shift=None
+		)  # @dokos
 		shift_1 = setup_shift_type(shift_type="Shift 1", start_time="08:00:00", end_time="10:00:00")
 		shift_2 = setup_shift_type(shift_type="Shift 2", start_time="09:30:00", end_time="11:00:00")
 
