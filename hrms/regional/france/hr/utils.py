@@ -22,11 +22,13 @@ from frappe.utils import (
 
 import erpnext
 
+from hrms.hr.doctype.leave_policy_assignment.leave_policy_assignment import calculate_pro_rated_leaves
 from hrms.hr.utils import (
 	create_additional_leave_ledger_entry,
 	get_earned_leaves,
 	get_holidays_for_employee,
 	get_leave_allocations,
+	round_earned_leaves,
 )
 
 BDAY_MAP = {
@@ -567,3 +569,36 @@ def validate_leave_overlap(leave_application):
 				throw_overlap_error(leave_application, d)
 		else:
 			throw_overlap_error(leave_application, d)
+
+
+@frappe.whitelist()
+def get_monthly_earned_leave(
+	date_of_joining,
+	annual_leaves,
+	frequency,
+	rounding,
+	period_start_date=None,
+	period_end_date=None,
+	pro_rated=True,
+):
+	if frequency in ["Congés payés sur jours ouvrables", "Congés payés sur jours ouvrés"]:
+		frequency = "Monthly"
+
+	earned_leaves = 0.0
+	divide_by_frequency = {"Yearly": 1, "Half-Yearly": 2, "Quarterly": 4, "Monthly": 12}
+	if annual_leaves:
+		earned_leaves = flt(annual_leaves) / divide_by_frequency[frequency]
+
+		if pro_rated:
+			if not (period_start_date or period_end_date):
+				today_date = frappe.flags.current_date or getdate()
+				period_end_date = get_last_day(today_date)
+				period_start_date = get_first_day(today_date)
+
+			earned_leaves = calculate_pro_rated_leaves(
+				earned_leaves, date_of_joining, period_start_date, period_end_date, is_earned_leave=True
+			)
+
+		earned_leaves = round_earned_leaves(earned_leaves, rounding)
+
+	return earned_leaves
