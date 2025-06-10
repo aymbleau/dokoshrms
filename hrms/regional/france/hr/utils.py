@@ -165,10 +165,10 @@ class EarnedLeaveCalculator:
 			):
 				return
 
-			elif self.leave_type.allocate_on_day == "Date of Joining" and getdate(
-				nowdate()
-			) != get_last_day(getdate(nowdate())):
-				return
+			elif self.leave_type.allocate_on_day == "Date of Joining":
+				date_of_joining = frappe.db.get_value("Employee", self.allocation.employee, "date_of_joining")
+				if getdate(nowdate()).day != getdate(date_of_joining).day:
+					return
 
 		if self.allocation.leave_policy_assignment and self.allocation.leave_policy:
 			leave_policy = (
