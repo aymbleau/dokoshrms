@@ -137,7 +137,7 @@ class TestLeavePolicyAssignment(HRMSTestSuite):
 		leave_type = create_leave_type(
 			leave_type_name="_Test Earned Leave", is_earned_leave=True, allocate_on_day="First Day"
 		)
-		leave_policy = create_leave_policy(leave_type=leave_type, annual_allocation=annual_allocation)
+		leave_policy = create_leave_policy(leave_type=leave_type.name, annual_allocation=annual_allocation)
 		leave_policy.submit()
 
 		data = {
@@ -228,7 +228,7 @@ class TestLeavePolicyAssignment(HRMSTestSuite):
 			leave_type_name="_Test Earned Leave", is_earned_leave=True, allocate_on_day="Last Day"
 		)
 		annual_earned_leaves = 10
-		leave_policy = create_leave_policy(leave_type=leave_type, annual_allocation=annual_earned_leaves)
+		leave_policy = create_leave_policy(leave_type=leave_type.name, annual_allocation=annual_earned_leaves)
 		leave_policy.submit()
 
 		data = {
@@ -255,7 +255,7 @@ class TestLeavePolicyAssignment(HRMSTestSuite):
 			leave_type_name="_Test Earned Leave", is_earned_leave=True, allocate_on_day="Last Day"
 		)
 		annual_earned_leaves = 24
-		leave_policy = create_leave_policy(leave_type=leave_type, annual_allocation=annual_earned_leaves)
+		leave_policy = create_leave_policy(leave_type=leave_type.name, annual_allocation=annual_earned_leaves)
 		leave_policy.submit()
 
 		data = {
