@@ -209,6 +209,8 @@ def get_attendance_requests(
 	limit: int | None = None,
 ) -> list[dict]:
 	filters = get_filters("Attendance Request", employee, None, for_approval)
+	filters.pop("status", None)  # @dokos: Status field does not exist
+
 	fields = [
 		"name",
 		"reason",

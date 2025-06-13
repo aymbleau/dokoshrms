@@ -6,15 +6,18 @@
 				:tabs="tabs" tabbed-view showFormButton>
 
 				<template #expense_details="{ isFormReadOnly }">
+					<ExpenseDetailsCamera
+						v-model="expenseData.receipt"
+						:name="expenseData.name"
+						:disabled="isFormReadOnly"
+					/>
 					<ExpenseDetailsTable
 						:expense="expenseData"
 						@upsertExpenseDetail="upsertExpenseDetail"
 						@deleteExpenseDetail="deleteExpenseDetail"
-						@setReceipt="setReceipt"
 					/>
 					<!-- :currency="expenseData.currency"
 					:isReadOnly="isFormReadOnly" -->
-
 				</template>
 			</FormView>
 		</ion-content>
@@ -26,6 +29,7 @@ import { ref, inject } from 'vue'
 import { IonPage, IonContent } from "@ionic/vue"
 import { createResource, frappeRequest } from "frappe-ui"
 import FormView from "@/components/FormView.vue"
+import ExpenseDetailsCamera from '../../components/ExpenseDetailsCamera.vue'
 import ExpenseDetailsTable from '../../components/ExpenseDetailsTable.vue'
 
 const formFields = createResource({
@@ -154,10 +158,4 @@ async function get_vat_rate(expense_type) {
 	});
 	return message.tax_rate;
 }
-
-async function setReceipt(fileAttachment) {
-	const fileDoc = await fileAttachment.upload('Expense',expenseData.value.name, 'receipt');
-	expenseData.value.receipt = fileDoc.file_url;
-}
-
 </script>
