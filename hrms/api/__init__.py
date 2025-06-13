@@ -138,6 +138,43 @@ def get_leave_applications(
 		"employee_name",
 		"leave_type",
 		"status",
+		"approver",
+		"docstatus",
+		"creation",
+	]
+
+	if workflow_state_field := get_workflow_state_field("Shift Request"):
+		fields.append(workflow_state_field)
+
+	shift_requests = frappe.get_list(
+		"Shift Request",
+		fields=fields,
+		filters=filters,
+		order_by="creation desc",
+		limit=limit,
+	)
+
+	if workflow_state_field:
+		for application in shift_requests:
+			application["workflow_state_field"] = workflow_state_field
+
+	return shift_requests
+
+
+@frappe.whitelist()
+def get_attendance_requests(
+	employee: str,
+	for_approval: bool = False,
+	limit: int | None = None,
+) -> list[dict]:
+	filters = get_filters("Attendance Request", employee, None, for_approval)
+	filters.pop("status", None)  # @dokos: Status field does not exist
+
+	fields = [
+		"name",
+		"reason",
+		"employee",
+		"employee_name",
 		"from_date",
 		"to_date",
 		"half_day",
