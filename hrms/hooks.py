@@ -13,7 +13,7 @@ app_home = "/app/overview"
 add_to_apps_screen = [
 	{
 		"name": "hrms",
-		"logo": "/assets/hrms/images/hrms-logo.png",
+		"logo": "/assets/hrms/images/frappe-hr-logo.png",
 		"title": "HR",
 		"route": "/app/overview",
 		"has_permission": "hrms.hr.utils.check_app_permission",
