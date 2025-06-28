@@ -21,7 +21,7 @@ class TestProjectProfitability(IntegrationTestCase):
 		emp = make_employee("test_employee_9@salary.com", company="_Test Company")
 
 		frappe.db.set_single_value("HR Settings", "standard_working_hours", 8)
-		frappe.db.set_single_value("Payroll Settings", "include_holidays_in_total_working_days", 0)
+		frappe.db.set_single_value("Payroll Settings", "include_holidays_in_total_working_days", 1)  # @dokos
 
 		if not frappe.db.exists("Salary Component", "Timesheet Component"):
 			frappe.get_doc(
