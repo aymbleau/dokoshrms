@@ -34,10 +34,4 @@ hrms.patches.v15_0.create_accounting_dimensions_in_leave_encashment
 hrms.patches.v15_0.set_half_day_status_to_present_in_exisiting_half_day_attendance
 hrms.patches.v14_0.create_marginal_relief_field_for_india_localisation
 hrms.patches.v15_0.create_marginal_relief_field_for_india_localisation
-
-#@dokos
-hrms.patches.v1_0.hide_payroll_module_for_france
-hrms.patches.v2_0.migrate_expense_structure
-hrms.patches.v2_0.set_cancelled_expenses_status
-hrms.patches.v15_0.remove_employee_self_service
-#@dokos
+hrms.patches.v15_0.fix_timesheet_status
