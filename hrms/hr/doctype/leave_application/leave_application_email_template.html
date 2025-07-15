@@ -12,15 +12,15 @@
 		</tr>
 		<tr>
 			<td>{{ _("From Date") }}</td>
-			<td>{{from_date}}</td>
+			<td>{{frappe.utils.format_date(from_date)}}</td>
 		</tr>
 		<tr>
 			<td>{{ _("To Date") }}</td>
-			<td>{{to_date}}</td>
+			<td>{{frappe.utils.format_date(to_date)}}</td>
 		</tr>
 		<tr>
 			<td>{{ _("Status") }}</td>
-			<td>{{status}}</td>
+			<td>{{_(status)}}</td>
 		</tr>
 	</table>
 
