@@ -7,6 +7,8 @@ from frappe.model.workflow import get_workflow_name
 from frappe.query_builder import Order
 from frappe.utils import getdate, strip_html
 
+from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
+
 if TYPE_CHECKING:
 	from frappe.workflow.doctype.workflow.workflow import Workflow
 
@@ -122,15 +124,45 @@ def are_push_notifications_enabled() -> bool:
 		return False
 
 
+def get_filters(
+	doctype: str,
+	employee: str,
+	approver_id: str | None = None,
+	for_approval: bool = False,
+) -> dict:
+	filters = frappe._dict()
+	if for_approval:
+		filters.docstatus = 0
+		filters.employee = ("!=", employee)
+
+		if workflow := get_workflow(doctype):
+			allowed_states = get_allowed_states_for_workflow(workflow, approver_id)
+			filters[workflow.workflow_state_field] = ("in", allowed_states)
+		elif doctype != "Attendance Request":
+			approver_field_map = {
+				"Shift Request": "approver",
+				"Leave Application": "leave_approver",
+				"Expense Claim": "expense_approver",
+			}
+			filters.status = "Open" if doctype == "Leave Application" else "Draft"
+			if approver_id:
+				filters[approver_field_map[doctype]] = approver_id
+	else:
+		filters.docstatus = ("!=", 2)
+		filters.employee = employee
+
+	return filters
+
+
 # Leaves and Holidays
 @frappe.whitelist()
 def get_leave_applications(
 	employee: str,
-	approver_id: str = None,
+	approver_id: str | None = None,
 	for_approval: bool = False,
 	limit: int | None = None,
 ) -> list[dict]:
-	filters = get_leave_application_filters(employee, approver_id, for_approval)
+	filters = get_filters("Leave Application", employee, approver_id, for_approval)
 	fields = [
 		"name",
 		"posting_date",
@@ -138,43 +170,6 @@ def get_leave_applications(
 		"employee_name",
 		"leave_type",
 		"status",
-		"approver",
-		"docstatus",
-		"creation",
-	]
-
-	if workflow_state_field := get_workflow_state_field("Shift Request"):
-		fields.append(workflow_state_field)
-
-	shift_requests = frappe.get_list(
-		"Shift Request",
-		fields=fields,
-		filters=filters,
-		order_by="creation desc",
-		limit=limit,
-	)
-
-	if workflow_state_field:
-		for application in shift_requests:
-			application["workflow_state_field"] = workflow_state_field
-
-	return shift_requests
-
-
-@frappe.whitelist()
-def get_attendance_requests(
-	employee: str,
-	for_approval: bool = False,
-	limit: int | None = None,
-) -> list[dict]:
-	filters = get_filters("Attendance Request", employee, None, for_approval)
-	filters.pop("status", None)  # @dokos: Status field does not exist
-
-	fields = [
-		"name",
-		"reason",
-		"employee",
-		"employee_name",
 		"from_date",
 		"to_date",
 		"half_day",
@@ -184,6 +179,7 @@ def get_attendance_requests(
 		"leave_balance",
 		"leave_approver",
 		"posting_date",
+		"creation",
 	]
 
 	if workflow_state_field := get_workflow_state_field("Leave Application"):
@@ -202,29 +198,6 @@ def get_attendance_requests(
 			application["workflow_state_field"] = workflow_state_field
 
 	return applications
-
-
-def get_leave_application_filters(
-	employee: str,
-	approver_id: str = None,
-	for_approval: bool = False,
-) -> dict:
-	filters = frappe._dict()
-	if for_approval:
-		filters.docstatus = 0
-		filters.employee = ("!=", employee)
-
-		if workflow := get_workflow("Leave Application"):
-			allowed_states = get_allowed_states_for_workflow(workflow, approver_id)
-			filters[workflow.workflow_state_field] = ("in", allowed_states)
-		else:
-			filters.status = "Open"
-			filters.leave_approver = approver_id
-	else:
-		filters.docstatus = ("!=", 2)
-		filters.employee = employee
-
-	return filters
 
 
 @frappe.whitelist()
@@ -255,8 +228,6 @@ def get_leave_balance_map(employee: str) -> dict[str, dict[str, float]]:
 
 @frappe.whitelist()
 def get_holidays_for_employee(employee: str) -> list[dict]:
-	from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
-
 	holiday_list = get_holiday_list_for_employee(employee, raise_exception=False)
 	if not holiday_list:
 		return []
@@ -350,11 +321,11 @@ def get_leave_types(employee: str, date: str) -> list:
 @frappe.whitelist()
 def get_expense_claims(
 	employee: str,
-	approver_id: str = None,
+	approver_id: str | None = None,
 	for_approval: bool = False,
 	limit: int | None = None,
 ) -> list[dict]:
-	filters = get_expense_claim_filters(employee, approver_id, for_approval)
+	filters = get_filters("Expense Claim", employee, approver_id, for_approval)
 	fields = [
 		"`tabExpense Claim`.name",
 		"`tabExpense Claim`.posting_date",
@@ -366,6 +337,7 @@ def get_expense_claims(
 		"`tabExpense Claim`.total_claimed_amount",
 		"`tabExpense Claim`.posting_date",
 		"`tabExpense Claim`.company",
+		"`tabExpense Claim`.creation",
 		"`tabExpense Claim Detail`.expense_type",
 		"count(`tabExpense Claim Detail`.expense_type) as total_expenses",
 	]
@@ -387,30 +359,6 @@ def get_expense_claims(
 			claim["workflow_state_field"] = workflow_state_field
 
 	return claims
-
-
-def get_expense_claim_filters(
-	employee: str,
-	approver_id: str = None,
-	for_approval: bool = False,
-) -> dict:
-	filters = frappe._dict()
-
-	if for_approval:
-		filters.docstatus = 0
-		filters.employee = ("!=", employee)
-
-		if workflow := get_workflow("Expense Claim"):
-			allowed_states = get_allowed_states_for_workflow(workflow, approver_id)
-			filters[workflow.workflow_state_field] = ("in", allowed_states)
-		else:
-			filters.status = "Draft"
-			filters.expense_approver = approver_id
-	else:
-		filters.docstatus = ("!=", 2)
-		filters.employee = employee
-
-	return filters
 
 
 @frappe.whitelist()
@@ -630,7 +578,14 @@ def get_company_cost_center_and_expense_account(company: str) -> dict:
 @frappe.whitelist()
 def get_doctype_fields(doctype: str) -> list[dict]:
 	fields = frappe.get_meta(doctype).fields
-	custom_labels = {ps.field_name: ps.value for ps in frappe.get_all("Property Setter", filters=dict(doc_type=doctype, property="label"), fields=["field_name", "value"])}
+	custom_labels = {
+		ps.field_name: ps.value
+		for ps in frappe.get_all(
+			"Property Setter",
+			filters=dict(doc_type=doctype, property="label"),
+			fields=["field_name", "value"],
+		)
+	}
 	for field in fields:
 		if custom_labels.get(field.fieldname):
 			field.label = custom_labels[field.fieldname]
@@ -764,6 +719,7 @@ def get_website_settings() -> dict:
 		app_name=settings.app_name,
 		app_logo=settings.app_logo,
 	)
+
 
 # Timesheet
 @frappe.whitelist(allow_guest=False)
