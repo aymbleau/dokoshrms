@@ -2,8 +2,8 @@
 
 ## :hammer_and_wrench: How the HR Management System directory works
 
-Open Source, modern, and easy-to-use HR and Payroll Software for all organizations.
-Based on [Frappe HR](https://frappe.io/hr)
+<a href="https://trendshift.io/repositories/10972" target="_blank"><img src="https://trendshift.io/api/badge/repositories/10972" alt="frappe%2Fhrms | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+</div>
 
 Dokos HRMS offers over 13 different modules from Employee Management to Onboarding, Leaves, Payroll or Taxation.
 
