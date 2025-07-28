@@ -112,82 +112,7 @@ frappe.ui.form.on("Expense Claim", {
 				__("Create"),
 			);
 		}
-
-		if (frm.doc.docstatus == 0) {
-			// @dokos: Expenses
-			frm.add_custom_button(__("Get Pending Expenses"), function () {
-				const d = new frappe.ui.form.MultiSelectDialog({
-					doctype: "Expense",
-					target: frm,
-					setters: [
-						{
-							fieldname: "expense_date",
-							fieldtype: "Date",
-							label: __("Date"),
-						},
-						{
-							fieldname: "grand_total",
-							fieldtype: "Currency",
-							options: ":Currency",
-							label: __("Amount"),
-						},
-						{
-							fieldname: "cost_center",
-							fieldtype: "Link",
-							options: "Cost Center",
-							label: __("Cost Center"),
-						},
-						{
-							fieldname: "project",
-							fieldtype: "Link",
-							options: "Project",
-							label: __("Project"),
-						},
-					],
-					get_query: () => {
-						return {
-							query: "hrms.hr.doctype.expense.expense.get_expenses_for_expense_claims",
-							filters: {
-								company: frm.doc.company,
-							},
-						};
-					},
-					primary_action_label: __("Select"),
-					action: function (selections, args) {
-						frappe
-							.call({
-								method: "hrms.hr.doctype.expense.expense.get_expenses",
-								args: {
-									selected_expenses: selections,
-								},
-							})
-							.then((r) => {
-								if (r.message) {
-									if (
-										frm.doc.expenses.length == 1 &&
-										!frm.doc.expenses[0].expense_claim_type &&
-										!frm.doc.expenses[0].amount
-									) {
-										frm.set_value("expenses", "");
-									}
-									r.message.map((exp) => {
-										delete exp.amended_from;
-										exp.expense_details.forEach((details) => {
-											const split_expense = exp;
-											split_expense.expense_type = details.expense_type;
-											split_expense.amount = details.amount;
-											split_expense.sanctioned_amount = details.amount;
-											frm.add_child("expenses", split_expense);
-										});
-									});
-								}
-								frm.refresh();
-								d.dialog.hide();
-							});
-					},
-				});
-			});
-		}
+		frm.trigger("set_form_buttons");
 	},
 
 	validate: function (frm) {
@@ -444,10 +369,27 @@ frappe.ui.form.on("Expense Claim", {
 			});
 		}
 	},
-
-	tax_included: function (frm) {
-		// @dokos: Grand total with tax included
-		frm.trigger("get_taxes");
+	set_form_buttons: async function (frm) {
+		let self_approval_not_allowed = frm.doc.__onload
+			? frm.doc.__onload.self_expense_approval_not_allowed
+			: 0;
+		let current_employee = await hrms.get_current_employee();
+		if (
+			frm.doc.docstatus === 0 &&
+			!frm.is_dirty() &&
+			!frappe.model.has_workflow(frm.doctype)
+		) {
+			if (self_approval_not_allowed && current_employee == frm.doc.employee) {
+				frm.set_df_property("status", "read_only", 1);
+				frm.trigger("show_save_button");
+			}
+		}
+	},
+	show_save_button: function (frm) {
+		frm.page.set_primary_action("Save", () => {
+			frm.save();
+		});
+		$(".form-message").prop("hidden", true);
 	},
 });
 
