@@ -823,7 +823,8 @@ def get_ec_matching_query(
 
 	filters.append(ec.docstatus == 1)
 	filters.append(ec.is_paid == 1)
-	filters.append(ec.clearance_date.isnull())
+	# filters.append(ec.clearance_date.isnull()) @dokos
+	filters.append(ec.unreconciled_amount != 0.0)  # @dokos
 	if mode_of_payments:
 		filters.append(ec.mode_of_payment.isin(mode_of_payments))
 
