@@ -15,6 +15,7 @@ class LeaveType(Document):
 	def validate(self):
 		self.validate_lwp()
 		self.validate_leave_types()
+		self.validate_allocated_earned_leave()
 
 	def validate_lwp(self):
 		if self.is_lwp:
@@ -54,7 +55,29 @@ class LeaveType(Document):
 
 		self.validate_periods()  # @dokos
 
-	# @dokos
+	def validate_allocated_earned_leave(self):
+		old_configuration = self.get_doc_before_save()
+
+		if (
+			old_configuration
+			and old_configuration.is_earned_leave
+			and old_configuration.max_leaves_allowed > self.max_leaves_allowed
+		):
+			earned_leave_allocation_exists = frappe.db.exists(
+				"Leave Allocation",
+				{"leave_type": self.name, "from_date": ("<=", today()), "to_date": (">=", today())},
+				cache=True,
+			)
+			if earned_leave_allocation_exists:
+				frappe.msgprint(
+					title=_("Leave Allocation Exists"),
+					msg=_(
+						"Reducing maximum leaves allowed after allocation may cause scheduler to allocate incorrect number of earned leaves. Proceed with caution."
+					),
+				)
+
+		# @dokos
+
 	def validate_periods(self):
 		if frappe.flags.in_install or frappe.flags.in_migrate:
 			return
@@ -76,9 +99,7 @@ class LeaveType(Document):
 
 	# @dokos
 	def get_period_start_date(self, date=None):
-		current_year_start = getdate(date).replace(
-			month=self.period_start_month, day=self.period_start_day
-		)
+		current_year_start = getdate(date).replace(month=self.period_start_month, day=self.period_start_day)
 		if current_year_start > getdate(date):
 			return getdate(add_to_date(current_year_start, years=-1))
 		elif current_year_start == getdate(date):
