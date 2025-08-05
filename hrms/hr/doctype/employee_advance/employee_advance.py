@@ -25,7 +25,6 @@ class EmployeeAdvance(Document):
 			"Accounts Settings", "make_payment_via_journal_entry"
 		)
 
-
 	def validate(self):
 		validate_active_employee(self.employee)
 		self.validate_exchange_rate()
@@ -48,7 +47,7 @@ class EmployeeAdvance(Document):
 				)
 
 	def on_cancel(self):
-		self.ignore_linked_doctypes = ("GL Entry", "Payment Ledger Entry")
+		self.ignore_linked_doctypes = ("GL Entry", "Payment Ledger Entry", "Advance Payment Ledger Entry")
 		self.check_linked_payment_entry()
 		self.set_status(update=True)
 
