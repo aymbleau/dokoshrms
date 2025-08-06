@@ -2937,7 +2937,7 @@ msgstr "Centre de coûts"
 # | msgid "Appraisal {0} does not belong to Employee {1}"
 #: hrms/hr/doctype/expense/expense.py:61
 msgid "Cost Center {1} does not belong to company {2}"
-msgstr "Le centre de coûts {0} n'appartient pas à la société: {1}"
+msgstr "Le centre de coûts {1} n'appartient pas à la société : {2}"
 
 # | msgid "Payroll Cost Center"
 #. Label of the payroll_cost_centers (Table) field in DocType 'Salary Structure
@@ -7693,7 +7693,7 @@ msgstr "Autres frais par tranche d'impôt sur le revenu"
 
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:77
 msgid "Income Tax Slab is mandatory since the Salary Structure {0} has a tax component {1}"
-msgstr "Tranche de taux d'imposition non définie dans l'attribution de grille de salaire: {0}"
+msgstr "La tranche de taux d'imposition est obligatoire, car la structure salariale {0} comporte une composante fiscale {1}."
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1563
 msgid "Income Tax Slab must be effective on or before Payroll Period Start Date: {0}"
@@ -10332,7 +10332,7 @@ msgstr "Seuls les documents complétés peuvent être validés"
 # | "submitted"
 #: hrms/hr/doctype/employee_grievance/employee_grievance.py:13
 msgid "Only Employee Grievance with status {0} or {1} can be submitted"
-msgstr "Seules les Demandes de Congés avec le statut 'Appouvée' ou 'Rejetée' peuvent être soumises"
+msgstr "Seules les Demandes de Congés avec le statut '{0}' ou '{0}' peuvent être soumises"
 
 #: hrms/hr/doctype/interview/interview.py:322
 msgid "Only Interviewer Are allowed to submit Interview Feedback"
@@ -11545,7 +11545,7 @@ msgstr "Profitabilité du projet"
 # | msgid "Appraisal {0} does not belong to Employee {1}"
 #: hrms/hr/doctype/expense/expense.py:73
 msgid "Project {1} does not belong to company {2}"
-msgstr "Le projet {0} n'appartient pas à la société: {1}"
+msgstr "Le projet {1} n'appartient pas à la société : {2}"
 
 #: hrms/hr/page/resource_planning_view/resource_calendar.js:26
 msgid "Projects"
@@ -12689,7 +12689,7 @@ msgstr "La validation de la fiche de paie est en attente. Cela peut prendre quel
 
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1411
 msgid "Salary Slip {0} failed for Payroll Entry {1}"
-msgstr "Erreur pour la fiche de paie {0} et l'écriture de paie {0}"
+msgstr "Erreur pour la fiche de paie {0} et l'écriture de paie {1}"
 
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.js:95
 msgid "Salary Slip {0} failed. You can resolve the {1} and retry {0}."
@@ -13244,7 +13244,7 @@ msgstr "Définir les détails des congés"
 
 #: hrms/hr/doctype/full_and_final_statement/full_and_final_statement.py:75
 msgid "Set Relieving Date for Employee: {0}"
-msgstr "Enregistrez la date de départ de l'employé: {1}"
+msgstr "Définir la date de départ de l'employé : {0}"
 
 # | msgid "Set the default account for the {0} {1}"
 #: hrms/hr/doctype/expense_claim/expense_claim.py:654
@@ -16158,7 +16158,7 @@ msgstr "Vous ne pouvez pas définir plusieurs tranches si vous avez une tranche 
 
 #: hrms/hr/doctype/shift_request/shift_request.py:69
 msgid "You can not request for your Default Shift: {0}"
-msgstr "Vous ne pouvez pas faire de demande pour votre quart par défaut"
+msgstr "Vous ne pouvez pas faire de demande pour votre quart par défaut : {0}"
 
 #: hrms/hr/doctype/staffing_plan/staffing_plan.py:95
 msgid "You can only plan for upto {0} vacancies and budget {1} for {2} as per staffing plan {3} for parent company {4}."
@@ -16466,7 +16466,7 @@ msgstr "{0} mis à jour avec succès !"
 
 #: hrms/hr/doctype/staffing_plan/staffing_plan.py:129
 msgid "{0} vacancies and {1} budget for {2} already planned for subsidiary companies of {3}. You can only plan for upto {4} vacancies and and budget {5} as per staffing plan {6} for parent company {3}."
-msgstr "{0} ouvertures de poste et un budget de {1} pour {3} sont déjà planifiés pour les sociétés filiales de {3}. Vous pouvez seulement planifier jusqu'à {4} ouvertures de poste et un budget de {5} d'après le plan de recrutement {6} pour la société parente {3}."
+msgstr "{0} ouvertures de poste et un budget de {1} pour {2} sont déjà planifiés pour les sociétés filiales de {3}. Vous pouvez seulement planifier jusqu'à {4} ouvertures de poste et un budget de {5} d'après le plan de recrutement {6} pour la société parente {3}."
 
 #: hrms/payroll/doctype/salary_component/salary_component.js:114
 msgid "{0} will be updated for the following Salary Structures: {1}."
