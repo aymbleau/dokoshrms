@@ -115,6 +115,15 @@ class EmployeeAdvance(Document):
 			paid_amount_condition = aple.amount < 0
 			returned_amount_condition = aple.amount > 0
 
+		account_type = frappe.db.get_value("Account", self.advance_account, "account_type")
+
+		if account_type == "Receivable":
+			paid_amount_condition = aple.amount > 0
+			returned_amount_condition = aple.amount < 0
+		elif account_type == "Payable":
+			paid_amount_condition = aple.amount < 0
+			returned_amount_condition = aple.amount > 0
+
 		paid_amount = (
 			frappe.qb.from_(aple)
 			.select(Abs(Sum(aple.amount)).as_("paid_amount"))
