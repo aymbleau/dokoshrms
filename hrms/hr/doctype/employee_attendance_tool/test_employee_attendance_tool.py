@@ -161,7 +161,7 @@ class TestEmployeeAttendanceTool(IntegrationTestCase):
 				"doctype": "Shift Type",
 				"name": "Shift 1",
 				"start_time": "09:00:00",
-				"end_time": "end_time",
+				"end_time": "17:00:00",
 			}
 		).insert()
 		self.employee1 = frappe.get_doc(
@@ -183,7 +183,7 @@ class TestEmployeeAttendanceTool(IntegrationTestCase):
 				"employee": "EMP002",
 				"date_of_birth": "1992-01-01",
 				"date_of_joining": "2023-01-01",
-				"default_shift": self.shift,
+				"default_shift": self.shift.name,
 				"gender": "Male",
 			}
 		).insert()
@@ -205,7 +205,7 @@ class TestEmployeeAttendanceTool(IntegrationTestCase):
 			{
 				"doctype": "Shift Assignment",
 				"employee": self.employee1.name,
-				"shift_type": self.shift,
+				"shift_type": self.shift.name,
 				"start_date": frappe.utils.getdate("2023-02-28"),
 				"end_date": frappe.utils.getdate("2023-03-10"),
 			}
@@ -217,7 +217,7 @@ class TestEmployeeAttendanceTool(IntegrationTestCase):
 			{"employee": self.employee3.name},
 		]
 
-		shift = "Morning Shift"
+		shift = self.shift.name
 		date = "2023-03-01"
 
 		result = _get_unmarked_attendance_with_shift(unmarked_attendance, shift, date)
