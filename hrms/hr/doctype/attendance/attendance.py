@@ -258,10 +258,11 @@ class Attendance(Document):
 
 
 @frappe.whitelist()
-def get_events(start, end, filters=None):
-	employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user})
-	if not employee:
-		return []
+def get_events(start, end, filters=None, fields=None):  # @dokos
+	# employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user}) @dokos: we filter all employees for which the current user has permissions
+	# if not employee:
+	# 	return []
+
 	if isinstance(filters, str):
 		import json
 
