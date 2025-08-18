@@ -533,80 +533,55 @@ class TestLeaveAllocation(HRMSTestSuite):
 
 		self.assertRaises(frappe.ValidationError, leave_allocation.allocate_leaves_manually, 1)
 
-	def test_quarterly_earned_leaves_allocated_in_the_middle_of_leave_period(self):
-		frappe.flags.current_date = add_months(get_year_start(getdate()), 5)
-
+	def test_quarterly_earned_leaves_allocated_on_last_day_in_the_middle_of_leave_period(self):
 		employee = frappe.get_doc("Employee", "_T-Employee-00002")
 		# allocated after one quarter
 		frappe.flags.current_date = add_months(get_year_start(getdate()), 4)
-		leave_type = create_earned_leave_type(
-			"Quarterly", earned_leave_frequency="Quarterly", allocate_on_day="Last Day", rounding=0.5
-		)
-		leave_policy = frappe.get_doc(
-			{
-				"doctype": "Leave Policy",
-				"title": leave_type.name,
-				"leave_policy_details": [{"leave_type": leave_type.name, "annual_allocation": 12}],
-			}
-		).insert()
-		leave_period = create_leave_period("Year", start_date=get_year_start(getdate()))
-		lpa = frappe.get_doc(
-			{
-				"doctype": "Leave Policy Assignment",
-				"leave_policy": leave_policy.name,
-				"assignment_based_on": "Leave Period",
-				"leave_period": leave_period.name,
-				"employee": employee.name,
-			}
-		).insert()
-		lpa.submit()
 
-		allocate_earned_leaves()
+		assignment = make_policy_assignment(
+			employee,
+			allocate_on_day="Last Day",
+			earned_leave_frequency="Quarterly",
+			annual_allocation=12,
+			assignment_based_on="Leave Period",
+			start_date=get_year_start(getdate()),
+			end_date=get_year_ending(getdate()),
+		)[0]
+
 		# quarter passed 1 so leaves allocated should be 3
 		total_leaves_allocated = frappe.get_value(
 			"Leave Allocation",
-			{"employee": employee.name, "leave_type": leave_type.name},
+			{"employee": employee.name, "leave_policy_assignment": assignment},
 			"total_leaves_allocated",
 		)
 
 		self.assertEqual(total_leaves_allocated, 3.0)
 
-	def test_quarterly_earned_leaves_allocated_at_the_start(self):
+	def test_quarterly_earned_leaves_allocated_on_last_day_at_the_start_of_leave_period(self):
 		frappe.flags.current_date = get_year_start(getdate())
 
 		employee = frappe.get_doc("Employee", "_T-Employee-00002")
 
-		leave_type = create_earned_leave_type(
-			"Quarterly", earned_leave_frequency="Quarterly", allocate_on_day="Last Day", rounding=0.5
-		)
-		leave_policy = frappe.get_doc(
-			{
-				"doctype": "Leave Policy",
-				"title": leave_type.name,
-				"leave_policy_details": [{"leave_type": leave_type.name, "annual_allocation": 12}],
-			}
-		).insert()
-		leave_period = create_leave_period("Year", start_date=get_year_start(getdate()))
-		lpa = frappe.get_doc(
-			{
-				"doctype": "Leave Policy Assignment",
-				"leave_policy": leave_policy.name,
-				"assignment_based_on": "Leave Period",
-				"leave_period": leave_period.name,
-				"employee": employee.name,
-			}
-		).insert()
-		lpa.submit()
-
-		allocate_earned_leaves()
+		assignment = make_policy_assignment(
+			employee,
+			allocate_on_day="Last Day",
+			earned_leave_frequency="Quarterly",
+			annual_allocation=12,
+			assignment_based_on="Leave Period",
+			start_date=get_year_start(getdate()),
+			end_date=get_year_ending(getdate()),
+		)[0]
 
 		total_leaves_allocated = frappe.get_value(
 			"Leave Allocation",
-			{"employee": employee.name, "leave_type": leave_type.name},
+			{"employee": employee.name, "leave_policy_assignment": assignment},
 			"total_leaves_allocated",
 		)
 
 		self.assertEqual(total_leaves_allocated, 0.0)
+
+	def test_quarterly_earned_leaves_allocated_on_first_day_at_the_start(self):
+		frappe.flags.current_date = get_year_start(getdate())
 
 	def tearDown(self):
 		frappe.db.set_value("Employee", self.employee.name, "date_of_joining", self.original_doj)
@@ -663,7 +638,9 @@ def make_policy_assignment(
 	carry_forward=0,
 	assignment_based_on="Leave Period",
 ):
-	leave_type = create_earned_leave_type("Test Earned Leave", allocate_on_day, rounding)
+	leave_type = create_earned_leave_type(
+		"Test Earned Leave", allocate_on_day, rounding, earned_leave_frequency=earned_leave_frequency
+	)
 	leave_period = create_leave_period("Test Earned Leave Period", start_date=start_date, end_date=end_date)
 	leave_policy = frappe.get_doc(
 		{
