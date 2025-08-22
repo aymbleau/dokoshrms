@@ -8,7 +8,6 @@ from frappe import _, bold
 from frappe.model.document import Document
 from frappe.utils import (
 	add_months,
-	add_to_date,
 	cint,
 	comma_and,
 	date_diff,
@@ -20,7 +19,6 @@ from frappe.utils import (
 	get_quarter_ending,
 	get_quarter_start,
 	getdate,
-	month_diff,
 	rounded,
 )
 
@@ -144,17 +142,10 @@ class LeavePolicyAssignment(Document):
 		if leave_details.is_compensatory:
 			new_leaves_allocated = 0
 		# if earned leave is being allcated after the effective period, then let them be calculated pro-rata
-
 		elif leave_details.is_earned_leave and current_date < getdate(self.effective_to):
-			if leave_details.earned_leave_frequency == "Quarterly":
-				new_leaves_allocated = self.get_leaves_for_passed_quarters(
-					annual_allocation, leave_details, date_of_joining
-				)
-			else:
-				new_leaves_allocated = self.get_leaves_for_passed_months(
-					annual_allocation, leave_details, date_of_joining
-				)
-
+			new_leaves_allocated = self.get_leaves_for_passed_period(
+				annual_allocation, leave_details, date_of_joining
+			)
 		else:
 			# calculate pro-rated leaves for other leave types
 			new_leaves_allocated = calculate_pro_rated_leaves(
@@ -171,82 +162,26 @@ class LeavePolicyAssignment(Document):
 
 		return flt(new_leaves_allocated, precision)
 
-	def get_leaves_for_passed_months(self, annual_allocation, leave_details, date_of_joining):
-		from hrms.hr.utils import get_monthly_earned_leave
-
-		def _get_months_passed(current_date, from_date, consider_current_month):
-			months_passed = 0
-			if current_date.year == from_date.year and current_date.month >= from_date.month:
-				months_passed = current_date.month - from_date.month
-				if consider_current_month:
-					months_passed += 1
-
-			elif current_date.year > from_date.year:
-				months_passed = (
-					(12 - from_date.month)
-					+ (current_date.year - from_date.year - 1) * 12
-					+ current_date.month
-				)
-				if consider_current_month:
-					months_passed += 1
-
-			return months_passed
-
-		def _get_pro_rata_period_end_date(consider_current_month):
-			# for earned leave, pro-rata period ends on the last day of the month
-			date = getdate(frappe.flags.current_date) or getdate()
-			if consider_current_month:
-				period_end_date = get_last_day(date)
-			else:
-				period_end_date = get_last_day(add_months(date, -1))
-
-			return period_end_date
-
-		def _calculate_leaves_for_passed_months(consider_current_month):
-			monthly_earned_leave = get_monthly_earned_leave(
-				date_of_joining,
-				annual_allocation,
-				leave_details.earned_leave_frequency,
-				leave_details.rounding,
-				pro_rated=False,
-			)
-
-			period_end_date = _get_pro_rata_period_end_date(consider_current_month)
-
-			if getdate(self.effective_from) <= date_of_joining <= period_end_date:
-				# if the employee joined within the allocation period in some previous month,
-				# calculate pro-rated leave for that month
-				# and normal monthly earned leave for remaining passed months
-				leaves = get_monthly_earned_leave(
-					date_of_joining,
-					annual_allocation,
-					leave_details.earned_leave_frequency,
-					leave_details.rounding,
-					get_first_day(date_of_joining),
-					get_last_day(date_of_joining),
-				)
-
-				leaves += monthly_earned_leave * (months_passed - 1)
-			else:
-				leaves = monthly_earned_leave * months_passed
-
-			return leaves
-
-		consider_current_month = is_earned_leave_applicable_for_current_month(
-			date_of_joining, leave_details.allocate_on_day
+	def get_leaves_for_passed_period(self, annual_allocation, leave_details, date_of_joining):
+		consider_current_period = is_earned_leave_applicable_for_current_period(
+			date_of_joining, leave_details.allocate_on_day, leave_details.earned_leave_frequency
 		)
 		current_date, from_date = self.get_current_and_from_date(date_of_joining)
-		months_passed = _get_months_passed(current_date, from_date, consider_current_month)
-
-		if months_passed > 0:
-			new_leaves_allocated = _calculate_leaves_for_passed_months(consider_current_month)
+		periods_passed = self.get_periods_passed(
+			leave_details.earned_leave_frequency, current_date, from_date, consider_current_period
+		)
+		print(periods_passed, leave_details.earned_leave_frequency)
+		if periods_passed > 0:
+			new_leaves_allocated = self.calculate_leaves_for_passed_period(
+				annual_allocation, leave_details, date_of_joining, periods_passed, consider_current_period
+			)
 		else:
 			new_leaves_allocated = 0
 
 		return new_leaves_allocated
 
 	def get_current_and_from_date(self, date_of_joining):
-		current_date = frappe.flags.current_date or getdate()
+		current_date = getdate(frappe.flags.current_date) or getdate()
 		if current_date > getdate(self.effective_to):
 			current_date = getdate(self.effective_to)
 
@@ -256,31 +191,23 @@ class LeavePolicyAssignment(Document):
 
 		return current_date, from_date
 
-	def get_leaves_for_passed_quarters(self, annual_allocation, leave_details, date_of_joining):
-		from hrms.hr.utils import get_monthly_earned_leave
+	def get_periods_passed(self, earned_leave_frequency, current_date, from_date, consider_current_period):
+		frequency_map = {
+			"Monthly": get_months_passed,
+			"Quarterly": get_quarters_passed,
+		}
+		calculate_periods_passed = frequency_map.get(earned_leave_frequency)
 
-		def _get_passed_quarters(current_date, from_date, consider_current_quarter):
-			quarters_passed = 0
-			current_date = getdate(frappe.flags.current_date)
-			from_date = getdate(from_date)
+		periods_passed = calculate_periods_passed(current_date, from_date, consider_current_period)
 
-			from_quarter = (from_date.year * 4) + ((from_date.month - 1) // 3)
-			current_quarter = (current_date.year * 4) + ((current_date.month - 1) // 3)
+		return periods_passed
 
-			quarters_passed = current_quarter - from_quarter
+	def calculate_leaves_for_passed_period(
+		self, annual_allocation, leave_details, date_of_joining, periods_passed, consider_current_period
+	):
+		from hrms.hr.utils import get_monthly_earned_leave as get_periodically_earned_leave
 
-			if consider_current_quarter:
-				quarters_passed += 1
-
-			return quarters_passed
-
-		current_date, from_date = self.get_current_and_from_date(date_of_joining)
-		consider_current_quarter = is_earned_leave_applicable_for_current_quarter(
-			leave_details.allocate_on_day
-		)
-		number_of_passed_quarters = _get_passed_quarters(current_date, from_date, consider_current_quarter)
-
-		quarterly_earned_leave = get_monthly_earned_leave(
+		periodically_earned_leave = get_periodically_earned_leave(
 			date_of_joining,
 			annual_allocation,
 			leave_details.earned_leave_frequency,
@@ -288,10 +215,91 @@ class LeavePolicyAssignment(Document):
 			pro_rated=False,
 		)
 
-		if number_of_passed_quarters > 0:
-			return number_of_passed_quarters * quarterly_earned_leave
+		period_end_date = get_pro_rata_period_end_date(consider_current_period)
+
+		if getdate(self.effective_from) <= date_of_joining <= period_end_date:
+			# if the employee joined within the allocation period in some previous month,
+			# calculate pro-rated leave for that month
+			# and normal monthly earned leave for remaining passed months
+			leaves = get_periodically_earned_leave(
+				date_of_joining,
+				annual_allocation,
+				leave_details.earned_leave_frequency,
+				leave_details.rounding,
+				get_first_day(date_of_joining),
+				get_last_day(date_of_joining),
+			)
+
+			leaves += periodically_earned_leave * (periods_passed - 1)
 		else:
-			return 0
+			leaves = periodically_earned_leave * periods_passed
+
+		return leaves
+
+
+def get_pro_rata_period_end_date(consider_current_month):
+	# for earned leave, pro-rata period ends on the last day of the month
+	# pro rata period end date is different for different periods
+
+	date = getdate(frappe.flags.current_date) or getdate()
+	if consider_current_month:
+		period_end_date = get_last_day(date)
+	else:
+		period_end_date = get_last_day(add_months(date, -1))
+
+	return period_end_date
+
+
+def get_months_passed(current_date, from_date, consider_current_month):
+	months_passed = 0
+	if current_date.year == from_date.year and current_date.month >= from_date.month:
+		months_passed = current_date.month - from_date.month
+		if consider_current_month:
+			months_passed += 1
+
+	elif current_date.year > from_date.year:
+		months_passed = (
+			(12 - from_date.month) + (current_date.year - from_date.year - 1) * 12 + current_date.month
+		)
+		if consider_current_month:
+			months_passed += 1
+
+	return months_passed
+
+
+def get_quarters_passed(current_date, from_date, consider_current_quarter):
+	quarters_passed = 0
+	current_date = getdate(frappe.flags.current_date)
+	from_date = getdate(from_date)
+
+	from_quarter = (from_date.year * 4) + ((from_date.month - 1) // 3)
+	current_quarter = (current_date.year * 4) + ((current_date.month - 1) // 3)
+
+	quarters_passed = current_quarter - from_quarter
+
+	if consider_current_quarter:
+		quarters_passed += 1
+
+	return quarters_passed
+
+
+def is_earned_leave_applicable_for_current_period(date_of_joining, allocate_on_day, earned_leave_frequency):
+	date = getdate(frappe.flags.current_date) or getdate()
+	# If the date of assignment creation is >= the leave type's "Allocate On" date,
+	# then the current month should be considered
+	# because the employee is already entitled for the leave of that month
+
+	condition_map = {
+		"Monthly": (
+			(allocate_on_day == "Date of Joining" and date.day >= date_of_joining.day)
+			or (allocate_on_day == "First Day" and date >= get_first_day(date))
+			or (allocate_on_day == "Last Day" and date == get_last_day(date))
+		),
+		"Quarterly": (allocate_on_day == "First Day" and date >= get_quarter_start(date))
+		or (allocate_on_day == "Last Day" and date == get_quarter_ending(date)),
+	}
+
+	return condition_map.get(earned_leave_frequency)
 
 
 def calculate_pro_rated_leaves(
@@ -309,32 +317,6 @@ def calculate_pro_rated_leaves(
 	if is_earned_leave:
 		return flt(leaves, precision)
 	return rounded(leaves)
-
-
-def is_earned_leave_applicable_for_current_month(date_of_joining, allocate_on_day):
-	date = getdate(frappe.flags.current_date) or getdate()
-
-	# If the date of assignment creation is >= the leave type's "Allocate On" date,
-	# then the current month should be considered
-	# because the employee is already entitled for the leave of that month
-	if (
-		(allocate_on_day == "Date of Joining" and date.day >= date_of_joining.day)
-		or (allocate_on_day == "First Day" and date >= get_first_day(date))
-		or (allocate_on_day == "Last Day" and date == get_last_day(date))
-	):
-		return True
-	return False
-
-
-def is_earned_leave_applicable_for_current_quarter(allocate_on_day):
-	date = getdate(frappe.flags.current_date)
-
-	if (allocate_on_day == "First Day" and date >= get_quarter_start(date)) or (
-		allocate_on_day == "Last Day" and date == get_quarter_ending(date)
-	):
-		return True
-
-	return False
 
 
 @frappe.whitelist()
