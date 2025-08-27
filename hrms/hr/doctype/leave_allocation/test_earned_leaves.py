@@ -3,6 +3,7 @@ from frappe.utils import (
 	add_days,
 	add_months,
 	add_to_date,
+	flt,
 	get_first_day,
 	get_last_day,
 	get_year_ending,
