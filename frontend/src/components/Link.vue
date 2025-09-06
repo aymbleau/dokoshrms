@@ -70,7 +70,7 @@ const reloadOptions = (searchTextVal) => {
 		params: {
 			txt: searchTextVal,
 			doctype: props.doctype,
-			filters: props.filters,
+			filters: props.filters
 		},
 	})
 	options.reload()
