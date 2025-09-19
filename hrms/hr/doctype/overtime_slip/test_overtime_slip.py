@@ -22,7 +22,7 @@ class TestOvertimeSlip(IntegrationTestCase):
 		frappe.db.delete("Shift Assignment")
 		frappe.db.delete("Salary Structure Assignment")
 		frappe.db.delete("Salary Structure")
-		frappe.db.delete("Employee")
+		# frappe.db.delete("Employee") @dokos
 		frappe.db.delete("Shift Type", {"name": "_Test Overtime Shift"})
 
 	def test_overtime_calculation_and_additional_salary_creation(self):
