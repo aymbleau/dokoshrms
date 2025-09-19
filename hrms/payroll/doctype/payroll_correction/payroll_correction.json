@@ -10,24 +10,24 @@
   "amended_from",
   "employee",
   "employee_name",
+  "payroll_date",
   "column_break_uuzk",
   "company",
-  "currency",
   "payroll_period",
-  "payroll_date",
+  "currency",
   "section_break_xdag",
   "month_for_lwp_reversal",
-  "salary_slip_reference",
   "working_days",
   "absent_days",
   "lwp_days",
   "column_break_uyjn",
+  "salary_slip_reference",
   "total_lwp_applied",
   "days_to_reverse",
   "section_break_giud",
-  "earning_arrear_details",
-  "section_break_tezq",
-  "deductions_arrear_details"
+  "earning_arrears",
+  "deduction_arrears",
+  "accrual_arrears"
  ],
  "fields": [
   {
@@ -75,10 +75,10 @@
    "reqd": 1
   },
   {
+   "depends_on": "eval: doc.company && doc.employee",
    "fetch_from": "company.default_currency",
    "fieldname": "currency",
    "fieldtype": "Link",
-   "hidden": 1,
    "label": "Currency",
    "options": "Currency"
   },
@@ -105,6 +105,7 @@
    "reqd": 1
   },
   {
+   "depends_on": "month_for_lwp_reversal",
    "fieldname": "salary_slip_reference",
    "fieldtype": "Link",
    "label": "Salary Slip Reference",
@@ -113,18 +114,21 @@
    "reqd": 1
   },
   {
+   "depends_on": "salary_slip_reference",
    "fieldname": "working_days",
    "fieldtype": "Float",
    "label": "Working Days",
    "read_only": 1
   },
   {
+   "depends_on": "salary_slip_reference",
    "fieldname": "absent_days",
    "fieldtype": "Float",
    "label": "Absent Days",
    "read_only": 1
   },
   {
+   "depends_on": "salary_slip_reference",
    "fieldname": "lwp_days",
    "fieldtype": "Float",
    "label": "LWP Days",
@@ -135,12 +139,14 @@
    "fieldtype": "Column Break"
   },
   {
+   "depends_on": "salary_slip_reference",
    "fieldname": "total_lwp_applied",
    "fieldtype": "Float",
    "label": "Total LWP Applied",
    "read_only": 1
   },
   {
+   "depends_on": "salary_slip_reference",
    "description": "Enter the number of Leave Without Pay (LWP) days you want to reverse. This value cannot exceed the total LWP days recorded for the selected month",
    "fieldname": "days_to_reverse",
    "fieldtype": "Float",
@@ -153,20 +159,18 @@
    "fieldtype": "Section Break"
   },
   {
-   "fieldname": "earning_arrear_details",
+   "depends_on": "earning_arrears",
+   "fieldname": "earning_arrears",
    "fieldtype": "Table",
-   "label": "Earnings Arrear Details",
+   "label": "Earning Arrears",
    "options": "Payroll Correction Child",
    "read_only": 1
   },
   {
-   "fieldname": "section_break_tezq",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "deductions_arrear_details",
+   "depends_on": "deduction_arrears",
+   "fieldname": "deduction_arrears",
    "fieldtype": "Table",
-   "label": "Deductions Arrear Details",
+   "label": "Deduction Arrears",
    "options": "Payroll Correction Child",
    "read_only": 1
   },
@@ -176,6 +180,13 @@
    "fieldtype": "Date",
    "label": "Payroll Date",
    "reqd": 1
+  },
+  {
+   "fieldname": "accrual_arrears",
+   "fieldtype": "Table",
+   "label": "Accrual Arrears",
+   "options": "Payroll Correction Child",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
@@ -187,7 +198,7 @@
    "link_fieldname": "ref_docname"
   }
  ],
- "modified": "2025-09-10 15:56:47.763383",
+ "modified": "2025-09-19 15:36:12.309986",
  "modified_by": "Administrator",
  "module": "Payroll",
  "name": "Payroll Correction",
@@ -233,6 +244,17 @@
    "select": 1,
    "share": 1,
    "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Employee",
+   "share": 1,
    "write": 1
   }
  ],
