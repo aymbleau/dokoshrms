@@ -101,7 +101,6 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Select Month for LWP Reversal",
-   "options": "\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember",
    "reqd": 1
   },
   {
@@ -182,6 +181,7 @@
    "reqd": 1
   },
   {
+   "depends_on": "accrual_arrears",
    "fieldname": "accrual_arrears",
    "fieldtype": "Table",
    "label": "Accrual Arrears",
@@ -198,7 +198,7 @@
    "link_fieldname": "ref_docname"
   }
  ],
- "modified": "2025-09-19 15:36:12.309986",
+ "modified": "2025-09-19 21:32:53.714783",
  "modified_by": "Administrator",
  "module": "Payroll",
  "name": "Payroll Correction",
