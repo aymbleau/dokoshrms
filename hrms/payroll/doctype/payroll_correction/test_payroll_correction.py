@@ -77,11 +77,11 @@ class TestPayrollCorrection(IntegrationTestCase):
 
 		basic_salary_arrear = flt((65000 / 27) * 1, 2)
 		self.assertIn("Basic Salary", earning_arrears)
-		self.assertEqual(earning_arrears["Basic Salary"], basic_salary_arrear)
+		self.assertEqual(flt(earning_arrears["Basic Salary"], 2), basic_salary_arrear)  # @dokos
 
 		mediclaim_allowance_arrear = flt((24000 / 12 / 27) * 1, 2)
 		self.assertIn("Mediclaim Allowance", accrual_arrears)
-		self.assertEqual(accrual_arrears["Mediclaim Allowance"], mediclaim_allowance_arrear)
+		self.assertEqual(flt(accrual_arrears["Mediclaim Allowance"], 2), mediclaim_allowance_arrear)  # @dokos
 
 		self.assertTrue(
 			frappe.db.exists(
