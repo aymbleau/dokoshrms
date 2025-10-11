@@ -13,7 +13,7 @@ frappe.ui.form.on("Attendance", {
 			};
 		});
 
-		if (frm.doc.docstatus === 1 && frm.doc.status == "Absent") {
+		if (frm.doc.docstatus === 1 && frm.doc.status === "Absent") {
 			frm.add_custom_button(
 				__("Attendance Request"),
 				() => {
