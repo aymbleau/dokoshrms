@@ -705,9 +705,9 @@ class TestShiftType(IntegrationTestCase):
 		from hrms.hr.doctype.attendance.attendance import mark_attendance
 		from hrms.hr.doctype.employee_checkin.test_employee_checkin import make_checkin
 
+		shift_type = setup_shift_type()
 		employee = make_employee("test_employee_checkin@example.com", company="_Test Company")
 
-		shift_type = setup_shift_type()
 		date = getdate()
 
 		# mark attendance
