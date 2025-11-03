@@ -524,8 +524,7 @@ def create_additional_leave_ledger_entry(allocation, leaves, date):
 
 
 def check_effective_date(from_date, today, frequency, allocate_on_day):
-	from_date = get_datetime(from_date)
-	today = frappe.flags.current_date or get_datetime(today)
+	from_date = getdate(from_date)
 
 	expected_date = {
 		"Monthly": {
@@ -927,30 +926,6 @@ def notify_bulk_action_status(doctype: str, failure: list, success: list) -> Non
 		is_minimizable=True,
 	)
 
-
-def check_app_permission():
-	"""Check if user has permission to access the app (for showing the app on app screen)"""
-	if frappe.session.user == "Administrator":
-		return True
-
-	if frappe.has_permission("Employee", ptype="read"):
-		return True
-
-	return False
-
-
-def get_exact_month_diff(string_ed_date: DateTimeLikeObject, string_st_date: DateTimeLikeObject) -> int:
-	"""Return the difference between given two dates in months."""
-	ed_date = getdate(string_ed_date)
-	st_date = getdate(string_st_date)
-	diff = (ed_date.year - st_date.year) * 12 + ed_date.month - st_date.month
-
-	# count the last month only if end date's day > start date's day
-	# to handle cases like 16th Jul 2024 - 15th Jul 2025
-	# where framework's month_diff will calculate diff as 13 months
-	if ed_date.day > st_date.day:
-		diff += 1
-	return diff
 
 
 @frappe.whitelist()
