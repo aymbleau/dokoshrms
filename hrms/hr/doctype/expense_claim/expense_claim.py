@@ -163,6 +163,8 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		if not frappe.db.get_single_value("Accounts Settings", "make_payment_via_journal_entry"):
 			self.update_against_claim_in_pe()
 
+		self.update_unreconciled_amount()  # @dokos
+
 	def on_update_after_submit(self):
 		if self.check_if_fields_updated([], {"taxes": ("account_head",), "expenses": ()}):
 			validate_docs_for_voucher_types(["Expense Claim"])
@@ -186,7 +188,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		self.publish_update()
 		unlink_ref_doc_from_payment_entries(self)
 
-	def update_linked_expenses(self):
+	def update_linked_expenses(self):  # @dokos
 		for expense in self.expenses:
 			if expense.expense:
 				frappe.get_doc("Expense", expense.expense).run_method("set_status")
@@ -304,6 +306,9 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		self.add_tax_gl_entries(gl_entry)
 		return gl_entry
 
+	def get_bank_gl_entries(self):  # @dokos
+		gl_entry = []
+
 		if self.is_paid and self.grand_total:
 			# payment entry
 			payment_account = get_bank_cash_account(self.mode_of_payment, self.company).get("account")
@@ -321,7 +326,6 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 					item=self,
 				)
 			)
-		)
 
 			gl_entry.append(
 				self.get_gl_dict(
@@ -341,7 +345,6 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 					item=self,
 				)
 			)
-		)
 
 		return gl_entry
 
@@ -531,6 +534,55 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		self.round_floats_in(self, ["grand_total"])
 		self.set_base_fields_amount(self, ["grand_total"])
 
+	def auto_set_taxes(self):  # @dokos
+		self.set("taxes", [])
+		for expense in self.expenses:
+			if expense.tax_template:
+				tax_template = frappe.get_cached_doc(
+					"Purchase Taxes and Charges Template", expense.tax_template
+				)
+				for row in tax_template.taxes:
+					if row.account_head not in [tax.account_head for tax in self.taxes]:
+						self.append(
+							"taxes",
+							{
+								"account_head": row.account_head,
+								"rate": row.rate or 0.0,
+								"tax_amount": row.tax_amount or 0.0,
+								"cost_center": row.cost_center,
+								"description": row.description,
+								"total": 0.0,
+							},
+						)
+
+					if row.included_in_print_rate and row.rate:
+						tax_amount = flt(
+							(expense.sanctioned_amount or 0.0)
+							- (expense.sanctioned_amount or 0.0) / (1 + (row.rate or 0.0) / 100.0),
+							row.precision("tax_amount"),
+						)
+
+						expense.net_expense_amount = flt(
+							(expense.sanctioned_amount or 0.0) / (1 + row.rate / 100.0),
+							row.precision("tax_amount"),
+						)
+
+						total = expense.sanctioned_amount or 0.0
+
+					else:
+						tax_amount = flt(
+							expense.sanctioned_amount * row.rate / 100, row.precision("tax_amount")
+						)
+
+						total = tax_amount + expense.sanctioned_amount
+
+					for tax in self.taxes:
+						if tax.account_head == row.account_head:
+							tax.tax_amount += tax_amount
+							tax.total += total
+
+		self.total_taxes_and_charges = sum(tax.tax_amount for tax in self.taxes)
+
 	def validate_advances(self):
 		self.total_advance_amount = 0
 		precision = self.precision("total_advance_amount")
@@ -592,6 +644,9 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 					"account"
 				]
 
+			if not expense.tax_template or not validate:  # @dokos
+				expense.tax_template = get_tax_template(expense.expense_type, self.company)
+
 	def update_against_claim_in_pe(self):
 		reference_against_pe = []
 		for advance in self.advances:
@@ -620,6 +675,11 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 			for pe_ref in reference_against_pe:
 				payment_entry = frappe.get_doc("Payment Entry", pe_ref.voucher_no)
 				update_reference_in_payment_entry(pe_ref, payment_entry, skip_ref_details_update_for_pe=True)
+
+	def update_unreconciled_amount(self):
+		self.db_set(
+			"unreconciled_amount", self.total_sanctioned_amount if self.is_paid else 0, update_modified=False
+		)
 
 
 def update_reimbursed_amount(doc):

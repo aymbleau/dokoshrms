@@ -152,6 +152,20 @@
    "print_hide": 1,
    "print_width": "150px",
    "width": "150px"
+  },
+  {
+   "fieldname": "expense",
+   "fieldtype": "Link",
+   "label": "Expense",
+   "options": "Expense",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_template",
+   "fieldtype": "Link",
+   "label": "Tax Template",
+   "options": "Purchase Taxes and Charges Template",
+   "read_only": 1
   }
  ],
  "idx": 1,
