@@ -76,6 +76,9 @@ class TestInterview(IntegrationTestCase):
 
 		frappe.db.set_single_value("HR Settings", "send_interview_reminder", 1)
 		send_interview_reminder()
+		import time
+
+		time.sleep(1)
 		self.assertTrue(get_email_by_subject("Subject: Interview Reminder"))
 
 	@IntegrationTestCase.change_settings("HR Settings", {"send_interview_feedback_reminder": 1})
