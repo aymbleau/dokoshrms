@@ -2,6 +2,7 @@
 # See license.txt
 
 import frappe
+from frappe.tests import IntegrationTestCase
 from frappe.utils import flt, nowdate, random_string, today
 
 from erpnext import get_company_currency
