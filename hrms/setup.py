@@ -86,8 +86,8 @@ def get_custom_fields():
 			{
 				"fieldname": "hr_and_payroll_tab",
 				"fieldtype": "Tab Break",
-				"label": "HR & Payroll",
-				"insert_after": "credit_limit",
+				"label": _("HR & Payroll"),
+				"insert_after": "purchase_expense_contra_account",
 			},
 			{
 				"fieldname": "hr_settings_section",
