@@ -6,7 +6,7 @@ import datetime
 import frappe
 from frappe import _
 from frappe.model.workflow import get_workflow_name
-from frappe.query_builder.functions import Max, Min, Sum
+from frappe.query_builder.functions import IfNull, Max, Min, Sum
 from frappe.utils import (
 	add_days,
 	cint,
@@ -927,12 +927,13 @@ def get_leave_details(employee, date, for_salary_slip=False):
 
 	# For leaves allocated from contracts, a leave allocation may not be present the first month
 	# @dokos
+	EC = frappe.qb.DocType("Employment Contract")
 	if not leave_allocation and cint(
 		frappe.db.get_single_value("HR Settings", "allocate_leaves_from_contracts")
 	):
 		leave_types = frappe.get_all(
 			"Employment Contract",
-			filters={"ifnull(relieving_date, '3999-12-31')": (">=", date), "employee": employee},
+			filters={IfNull(EC.relieving_date, "3999-12-31"): (">=", date), "employee": employee},
 			fields=["`tabEmployment Contract Leaves`.leave_type"],
 		)
 		for lt in leave_types:
