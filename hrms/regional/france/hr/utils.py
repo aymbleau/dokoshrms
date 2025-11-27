@@ -7,6 +7,7 @@ from typing import Optional
 
 import frappe
 from frappe import _
+from frappe.query_builder.functions import IfNull
 from frappe.utils import (
 	add_days,
 	cint,
@@ -22,7 +23,9 @@ from frappe.utils import (
 
 import erpnext
 
-from hrms.hr.doctype.leave_policy_assignment.leave_policy_assignment import calculate_pro_rated_leaves
+from hrms.hr.doctype.leave_policy_assignment.leave_policy_assignment import (
+	calculate_pro_rated_leaves,
+)
 from hrms.hr.utils import (
 	create_additional_leave_ledger_entry,
 	get_earned_leaves,
@@ -56,9 +59,10 @@ class EarnedLeaveAllocator:
 		self.allocate_immediately = allocate_immediately
 
 	def allocate(self):
+		EC = frappe.qb.DocType("Employment Contract")
 		if cint(frappe.db.get_single_value("HR Settings", "allocate_leaves_from_contracts")):
 			for contract in frappe.get_all(
-				"Employment Contract", filters={"ifnull(relieving_date, '3999-12-31')": (">=", nowdate())}
+				"Employment Contract", filters={IfNull(EC.relieving_date, "3999-12-31"): (">=", nowdate())}
 			):
 				self.allocate_leaves_from_contract(contract.name)
 
@@ -371,6 +375,7 @@ class EarnedLeaveCalculator:
 			)
 		]
 
+		EC = frappe.qb.DocType("Employment Contract")
 		contracts_working_days = [
 			BDAY_MAP.get(key)
 			for x in frappe.get_all(
@@ -379,7 +384,7 @@ class EarnedLeaveCalculator:
 					"employee": self.allocation.employee,
 					"company": self.allocation.company,
 					"date_of_joining": ("<=", start_date),
-					"ifnull(relieving_date, '2999-12-31')": (">=", end_date),
+					IfNull(EC.relieving_date, "2999-12-31"): (">=", end_date),
 				},
 				fields=["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
 			)

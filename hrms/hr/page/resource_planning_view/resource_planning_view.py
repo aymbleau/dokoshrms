@@ -3,6 +3,7 @@ from collections import defaultdict
 import frappe
 from frappe import _
 from frappe.desk.form.assign_to import add
+from frappe.query_builder.functions import IfNull
 from frappe.utils import (
 	add_days,
 	cstr,
@@ -55,7 +56,7 @@ def get_resources(
 
 class ResourceQuery:
 	def __init__(self, **kwargs):
-		for (k, v) in kwargs.items():
+		for k, v in kwargs.items():
 			setattr(self, k, v)
 
 		self.start = getdate(self.start)
@@ -100,11 +101,10 @@ class ResourceQuery:
 			fields=["name", "employee_name", "department", "company", "user_id", "designation"],
 		)
 
-		self.resources_dict = {
-			x.name: [x.company, x.user_id, x.employee_name] for x in self.resource_list
-		}
+		self.resources_dict = {x.name: [x.company, x.user_id, x.employee_name] for x in self.resource_list}
 
 	def get_working_time(self):
+		EC = frappe.qb.DocType("Employment Contract")
 		self.working_time = {
 			x.employee: {
 				"weekly_working_hours": x.weekly_working_hours,
@@ -121,7 +121,7 @@ class ResourceQuery:
 				filters={
 					"employee": ("in", self.resources_dict.keys()),
 					"date_of_joining": ("<=", nowdate()),
-					"ifnull(relieving_date, '3999-12-31')": (">=", nowdate()),
+					IfNull(EC.relieving_date, "3999-12-31"): (">=", nowdate()),
 				},
 				fields=[
 					"employee",
@@ -244,9 +244,7 @@ def get_resources_total(start, end, group_by=None):
 		if not a.get("docstatus") == 1 or a.get("start") > getdate(end):
 			continue
 
-		calc_start = (
-			a.get("start") if getdate(end) >= a.get("start") >= getdate(start) else getdate(start)
-		)
+		calc_start = a.get("start") if getdate(end) >= a.get("start") >= getdate(start) else getdate(start)
 		calc_end = a.get("end") if a.get("end") <= getdate(end) else getdate(end)
 		number_of_days = date_diff(calc_end, calc_start) or 1
 		total[a.get("resourceId")] += flt(a.get("duration")) * flt(number_of_days)
@@ -287,10 +285,11 @@ def get_tasks(start, end, projects=None):
 	else:
 		projects = frappe.parse_json(projects)
 
+	T = frappe.qb.DocType("Task")
 	query_filters = {
 		"status": ("in", ("Open", "Working", "Pending Review", "Overdue")),
-		"ifnull(exp_end_date, '2999-12-31')": (">=", start),
-		"ifnull(exp_start_date, '1900-01-01')": ("<=", end),
+		IfNull(T.exp_end_date, "2999-12-31"): (">=", start),
+		IfNull(T.exp_start_date, "1900-01-01"): ("<=", end),
 	}
 	if projects:
 		query_filters.update({"project": ("in", projects)})
@@ -340,9 +339,7 @@ def submit_shift_assignment(doctype, name):
 
 
 @frappe.whitelist()
-def get_events(
-	start, end, filters=None, group_by=None, with_tasks=False, resources_view="Employee"
-):
+def get_events(start, end, filters=None, group_by=None, with_tasks=False, resources_view="Employee"):
 	if filters:
 		filters = frappe.parse_json(filters)
 
@@ -695,13 +692,14 @@ def get_assignment_requests(start, end, filters=None, group_by=None):
 def get_assigned_tasks(start, end, filters=None, group_by=None):
 	query_filters = {"status": ("in", ("Open", "Working", "Pending Review", "Overdue"))}
 
+	T = frappe.qb.DocType("Task")
 	if start and end:
 		start_date = add_days(getdate(start), -1)
 		end_date = add_days(getdate(end), 1)
 		query_filters.update(
 			{
-				f"ifnull(exp_start_date, {frappe.db.escape(start)})": (">=", start_date),
-				f"ifnull(exp_end_date, {frappe.db.escape(end)})": (">=", end_date),
+				IfNull(T.exp_start_date, start): (">=", start_date),
+				IfNull(T.exp_end_date, end): (">=", end_date),
 			}
 		)
 
@@ -774,7 +772,6 @@ def get_shift_type_totals(start, end, filters, group_by=None):
 	out = []
 	for shift_type in shift_types:
 		for date in get_dates_from_timegrain(start, end):
-
 			ass_by_res = defaultdict(int)
 			for assignment in assignments:
 				resourceId = shift_type.get("name")
@@ -783,7 +780,8 @@ def get_shift_type_totals(start, end, filters, group_by=None):
 					resourceId += f"_{assignment.get(group_by.lower())}"
 
 				if assignment.get("shift_type") == shift_type.get("name") and (
-					getdate(assignment.get("start_date")) <= date and getdate(assignment.get("end_date")) >= date
+					getdate(assignment.get("start_date")) <= date
+					and getdate(assignment.get("end_date")) >= date
 				):
 					ass_by_res[resourceId] += 1
 
