@@ -494,6 +494,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 			)
 
 		self.round_floats_in(self, ["grand_total"])
+		self.set_base_fields_amount(self, ["grand_total"])
 
 	def calculate_manual_taxes(self):
 		for tax in self.taxes:
