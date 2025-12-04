@@ -461,7 +461,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 			if doc.get(f):
 				val = flt(
 					flt(doc.get(f), doc.precision(f))
-					* (exchange_rate if exchange_rate else self.exchange_rate),
+					* (exchange_rate if exchange_rate else (self.exchange_rate or 1.0)),
 					doc.precision("base_" + f),
 				)
 				doc.set("base_" + f, val)
