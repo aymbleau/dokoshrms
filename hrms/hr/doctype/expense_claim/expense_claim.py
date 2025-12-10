@@ -59,6 +59,8 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		self.calculate_total_amount()
 		self.validate_advances()
 		self.set_expense_account(validate=True)
+		self.set_payable_account()  # @dokos
+		self.set_cost_center()  # @dokos
 		self.set_default_accounting_dimension()
 		self.calculate_taxes()
 		self.set_status()
