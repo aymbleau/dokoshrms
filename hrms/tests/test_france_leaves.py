@@ -16,6 +16,8 @@ PERIODS = [
 	("2022-06-01", "2023-05-31"),
 	("2023-06-01", "2024-05-31"),
 	("2024-06-01", "2025-05-31"),
+	("2025-06-01", "2026-05-31"),
+	("2026-06-01", "2027-05-31"),
 ]
 
 
@@ -359,8 +361,8 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 		leave_application = frappe.new_doc("Leave Application")
 		leave_application.employee = self.employee
 		leave_application.leave_type = leave_type.name
-		leave_application.from_date = "2025-01-06"  # TODO: Make future proof tests
-		leave_application.to_date = "2025-01-11"
+		leave_application.from_date = "2026-01-05"  # TODO: Make future proof tests
+		leave_application.to_date = "2026-01-10"
 		leave_application.insert()
 		self.assertEqual(leave_application.total_leave_days, 4)
 
@@ -397,8 +399,8 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 		leave_application = frappe.new_doc("Leave Application")
 		leave_application.employee = self.employee
 		leave_application.leave_type = leave_type.name
-		leave_application.from_date = "2025-01-06"  # TODO: Make future proof tests
-		leave_application.to_date = "2025-01-10"
+		leave_application.from_date = "2026-01-05"  # TODO: Make future proof tests
+		leave_application.to_date = "2026-01-06"
 		leave_application.insert()
 		self.assertEqual(leave_application.total_leave_days, 3)
 

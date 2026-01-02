@@ -1,8 +1,14 @@
+from typing import TYPE_CHECKING
+
 import frappe
 
 from erpnext.setup.doctype.holiday_list.test_holiday_list import make_holiday_list
+
 from hrms.regional.france.hr.bank_holidays import get_french_bank_holidays
 from hrms.regional.france.setup import setup
+
+if TYPE_CHECKING:
+	from erpnext.setup.doctype.holiday_list.holiday_list import HolidayList
 
 
 def setup_tests_for_france():
@@ -32,7 +38,7 @@ def setup_tests_for_france():
 			"period_start_day": 1,
 			"period_start_month": 6,
 			"period_end_day": 31,
-			"period_end_month": 5
+			"period_end_month": 5,
 		},
 		{
 			"doctype": "Leave Type",
@@ -49,17 +55,20 @@ def setup_tests_for_france():
 			"period_start_day": 1,
 			"period_start_month": 6,
 			"period_end_day": 31,
-			"period_end_month": 5
+			"period_end_month": 5,
 		},
 	]
 	for leave_type in leave_types:
-			doc = frappe.get_doc(leave_type)
-			doc.insert(ignore_permissions=True, ignore_if_duplicate=True)
+		doc = frappe.get_doc(leave_type)
+		doc.insert(ignore_permissions=True, ignore_if_duplicate=True)
 
 	last_holiday_list = None
-	for year in [2018, 2019, 2020, 2021, 2022, 2023, 2024]:
-		bank_holidays = [{"holiday_date": value, "description": key} for key, value in get_french_bank_holidays(year).items()]
-		holiday_list = make_holiday_list(
+	for year in [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027]:
+		bank_holidays = [
+			{"holiday_date": value, "description": key}
+			for key, value in get_french_bank_holidays(year).items()
+		]
+		holiday_list: HolidayList = make_holiday_list(
 			f"_Test France Holiday List {year}", f"{year}-01-01", f"{year}-12-31", bank_holidays
 		)
 		holiday_list.weekly_off = "Saturday"
@@ -72,7 +81,9 @@ def setup_tests_for_france():
 		last_holiday_list = holiday_list.name
 
 	for contract_type in ["Temps plein", "Temps partiel"]:
-		frappe.get_doc({
-			"doctype": "Employment Contract Type",
-			"employment_contract_type": contract_type,
-		}).insert(ignore_if_duplicate=True)
+		frappe.get_doc(
+			{
+				"doctype": "Employment Contract Type",
+				"employment_contract_type": contract_type,
+			}
+		).insert(ignore_if_duplicate=True)
