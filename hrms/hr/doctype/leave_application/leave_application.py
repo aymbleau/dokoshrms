@@ -989,13 +989,14 @@ def get_leave_balance_on(
 	allocation_records = get_leave_allocation_records(employee, date, leave_type)
 	allocation = allocation_records.get(leave_type, frappe._dict())
 
-	end_date = allocation.to_date if cint(consider_all_leaves_in_the_allocation_period) else date
+	end_date = (
+		allocation.to_date if (allocation and cint(consider_all_leaves_in_the_allocation_period)) else date
+	)
 	cf_expiry = get_allocation_expiry_for_cf_leaves(employee, leave_type, to_date, allocation.from_date)
 
 	leaves_taken = get_leaves_for_period(employee, leave_type, allocation.from_date, end_date)
-
 	manually_expired_leaves = get_manually_expired_leaves(
-		employee, leave_type, allocation.from_date, end_date
+		employee, leave_type, allocation.from_date, end_date, date
 	)
 
 	remaining_leaves = get_remaining_leaves(
@@ -1154,10 +1155,11 @@ def get_remaining_leaves(
 
 
 def get_manually_expired_leaves(
-	employee: str, leave_type: str, from_date: datetime.date, end_date: datetime.date
+	employee: str, leave_type: str, from_date: datetime.date, end_date: datetime.date, date: datetime.date
 ):
 	ledger = frappe.qb.DocType("Leave Ledger Entry")
-
+	if date < end_date:
+		end_date = date
 	leaves = (
 		frappe.qb.from_(ledger)
 		.select(ledger.leaves)
