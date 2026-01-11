@@ -62,23 +62,37 @@ def setup_tests_for_france():
 		doc = frappe.get_doc(leave_type)
 		doc.insert(ignore_permissions=True, ignore_if_duplicate=True)
 
-	last_holiday_list = None
 	for year in [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027]:
 		bank_holidays = [
 			{"holiday_date": value, "description": key}
 			for key, value in get_french_bank_holidays(year).items()
 		]
 		holiday_list: HolidayList = make_holiday_list(
-			f"_Test France Holiday List {year}", f"{year}-01-01", f"{year}-12-31", bank_holidays
+			f"_Test France Holiday List {year} - Jours ouvrés",
+			f"{year}-01-01",
+			f"{year}-12-31",
+			bank_holidays,
 		)
 		holiday_list.weekly_off = "Saturday"
 		holiday_list.get_weekly_off_dates()
 		holiday_list.weekly_off = "Sunday"
 		holiday_list.get_weekly_off_dates()
-		holiday_list.replaces_holiday_list = last_holiday_list
 		holiday_list.save()
 
-		last_holiday_list = holiday_list.name
+	for year in [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027]:
+		bank_holidays = [
+			{"holiday_date": value, "description": key}
+			for key, value in get_french_bank_holidays(year).items()
+		]
+		holiday_list: HolidayList = make_holiday_list(
+			f"_Test France Holiday List {year} - Jours ouvrables",
+			f"{year}-01-01",
+			f"{year}-12-31",
+			bank_holidays,
+		)
+		holiday_list.weekly_off = "Sunday"
+		holiday_list.get_weekly_off_dates()
+		holiday_list.save()
 
 	for contract_type in ["Temps plein", "Temps partiel"]:
 		frappe.get_doc(

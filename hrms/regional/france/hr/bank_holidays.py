@@ -2,8 +2,9 @@
 # License: See license.txt
 
 from datetime import date, timedelta
+from typing import ClassVar
 
-import frappe
+from frappe import _
 from frappe.utils import cint
 
 """
@@ -11,8 +12,8 @@ Source code: https://github.com/etalab/jours-feries-france
 """
 
 
-class JoursFeries(object):
-	ZONES = [
+class JoursFeries:
+	ZONES: ClassVar = [
 		"Métropole",
 		"Alsace-Moselle",
 		"Guadeloupe",
@@ -29,7 +30,7 @@ class JoursFeries(object):
 	]
 
 	def __init__(self):
-		super(JoursFeries, self).__init__()
+		super().__init__()
 
 	@staticmethod
 	def check_zone(zone):
@@ -37,7 +38,7 @@ class JoursFeries(object):
 
 		if zone not in JoursFeries.ZONES:
 			valid_values = ", ".join(JoursFeries.ZONES)
-			raise ValueError("%s is invalid. Supported values: %s" % (zone, valid_values))
+			raise ValueError(_("{} is invalid. Supported values: {}").format(zone, valid_values))
 
 		return zone
 
@@ -50,7 +51,7 @@ class JoursFeries(object):
 		while not JoursFeries.is_bank_holiday(date, zone):
 			date = date + timedelta(days=1)
 
-		return [(k, v) for k, v in JoursFeries.for_year(date.year, zone).items() if v == date][0]
+		return next(iter([(k, v) for k, v in JoursFeries.for_year(date.year, zone).items() if v == date]))
 
 	@staticmethod
 	def for_year(year, zone=None):
@@ -198,11 +199,9 @@ class JoursFeries(object):
 		return None
 
 
-@frappe.whitelist()
 def get_french_zones():
 	return JoursFeries.ZONES
 
 
-@frappe.whitelist()
 def get_french_bank_holidays(year, zone=None):
 	return JoursFeries.for_year(cint(year), zone)

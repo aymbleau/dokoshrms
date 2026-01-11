@@ -89,7 +89,7 @@ class ResourceQuery:
 
 		if self.department and not self.group_by == "Department":
 			query_filters.update(
-				{"department": ("in", [self.department] + get_descendants_of("Department", self.department))}
+				{"department": ("in", [self.department, *get_descendants_of("Department", self.department)])}
 			)
 
 		if self.employee:
@@ -165,7 +165,7 @@ class ResourceQuery:
 			event_query_filters.update({"employee": self.employee})
 		if self.department:
 			event_query_filters.update(
-				{"department": ("in", [self.department] + get_descendants_of("Department", self.department))}
+				{"department": ("in", [self.department, *get_descendants_of("Department", self.department)])}
 			)
 
 		events = get_events(self.start, self.end, event_query_filters, with_tasks=self.with_tasks)
@@ -181,11 +181,11 @@ class ResourceQuery:
 		query_filters = {"company": self.company} if meta.has_field("company") else {}
 		if self.department and self.group_by == "Department":
 			query_filters.update(
-				{"name": ("in", [self.department] + get_descendants_of("Department", self.department))}
+				{"name": ("in", [self.department, *get_descendants_of("Department", self.department)])}
 			)
 		elif self.department:
 			query_filters.update(
-				{"department": ("in", [self.department] + get_descendants_of("Department", self.department))}
+				{"department": ("in", [self.department, *get_descendants_of("Department", self.department)])}
 			)
 
 		group_by = frappe.get_list(self.group_by, filters=query_filters)
@@ -401,32 +401,9 @@ def get_holidays(start_date, end_date, filters=None):
 
 
 def get_holidays_for_employee(employee, start_date, end_date):
-	from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
+	from hrms.utils.holiday_list import get_holiday_dates_between_range
 
-	holiday_list = get_holiday_list_for_employee(employee)
-
-	def linked_holiday_lists(hl):
-		former_hl = hl
-		while former_hl is not None:
-			former_hl = frappe.db.get_value("Holiday List", hl, "replaces_holiday_list")
-			if former_hl:
-				hl = former_hl
-				yield former_hl
-
-	linked_holiday_lists = list(linked_holiday_lists(holiday_list))
-	total_holidays = [holiday_list] + linked_holiday_lists
-
-	holidays = frappe.db.sql(
-		"""select name, holiday_date, description from `tabHoliday`
-		where
-			parent in %(holiday_list)s
-			and holiday_date >= %(start_date)s
-			and holiday_date <= %(end_date)s""",
-		{"holiday_list": tuple(total_holidays), "start_date": start_date, "end_date": end_date},
-		as_dict=True,
-	)
-
-	return holidays
+	return get_holiday_dates_between_range(employee, start_date, end_date)
 
 
 def get_leave_applications(start, end, filters=None):

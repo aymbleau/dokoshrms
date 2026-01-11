@@ -1,9 +1,12 @@
 import frappe
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 from frappe.utils import flt, get_last_day, getdate, month_diff
 
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
+from hrms.hr.doctype.holiday_list_assignment.test_holiday_list_assignment import (
+	create_holiday_list_assignment,
+)
 from hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry import process_expired_allocation
 from hrms.regional.france.hr.utils import allocate_earned_leaves, daterange
 from hrms.regional.france.tests.utils import setup_tests_for_france
@@ -21,7 +24,7 @@ PERIODS = [
 ]
 
 
-class TestFranceLeavesCalculation(FrappeTestCase):
+class TestFranceLeavesCalculation(IntegrationTestCase):
 	@classmethod
 	def setUpClass(cls):
 		setup_tests_for_france()
@@ -32,13 +35,22 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 
 	def setUp(self):
 		self.employee = make_employee("testfranceleavesemp@example.com", company="_Test Company")
-		frappe.db.set_value("Employee", self.employee, "holiday_list", "_Test France Holiday List 2024")
 
 		frappe.db.delete("Leave Ledger Entry")
 		frappe.db.delete("Leave Allocation")
 		frappe.db.delete("Leave Application")
 
+	def tearDown(self):
+		frappe.db.delete("Holiday List Assignment")
+
+	def add_holiday_list(self, holiday_list_type):
+		for year in [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027]:
+			holiday_list = f"_Test France Holiday List {year} - {holiday_list_type}"
+			create_holiday_list_assignment("Employee", self.employee, holiday_list)
+
 	def test_conges_payes_sur_jours_ouvrables(self):
+		self.add_holiday_list("Jours ouvrables")
+
 		contract = frappe.get_doc(
 			{
 				"doctype": "Employment Contract",
@@ -60,6 +72,8 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 		self.calculate_leaves("Congés Payés sur jours ouvrables", 2.5, 30)
 
 	def test_conges_payes_sur_jours_ouvres(self):
+		self.add_holiday_list("Jours ouvrés")
+
 		contract = frappe.get_doc(
 			{
 				"doctype": "Employment Contract",
@@ -81,6 +95,8 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 		self.calculate_leaves("Congés Payés sur jours ouvrés", 2.08, 25)
 
 	def test_conges_payes_sur_jours_ouvrables_temps_partiel(self):
+		self.add_holiday_list("Jours ouvrables")
+
 		contract = frappe.get_doc(
 			{
 				"doctype": "Employment Contract",
@@ -102,6 +118,8 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 		self.calculate_leaves("Congés Payés sur jours ouvrables", 2.5, 30)
 
 	def test_conges_payes_sur_jours_ouvres_temps_partiel(self):
+		self.add_holiday_list("Jours ouvrés")
+
 		contract = frappe.get_doc(
 			{
 				"doctype": "Employment Contract",
@@ -123,17 +141,7 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 		self.calculate_leaves("Congés Payés sur jours ouvrés", 2.08, 25)
 
 	def calculate_leaves(self, leave_type, monthly, yearly, periods=None):
-		current_year = None
 		for period in periods or PERIODS:
-			if current_year != getdate(period[0]).year:
-				frappe.db.set_value(
-					"Employee",
-					self.employee,
-					"holiday_list",
-					f"_Test France Holiday List {getdate(period[0]).year}",
-				)
-				current_year = getdate(period[0]).year
-
 			for date in daterange(getdate(period[0]), getdate(period[1])):
 				frappe.flags.current_date = date
 				allocate_earned_leaves(date)
@@ -176,6 +184,7 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 		contract.append("leave_types", {"leave_type": "Congés Payés sur jours ouvrables"})
 		contract.insert(ignore_if_duplicate=True)
 
+		self.add_holiday_list("Jours ouvrables")
 		self.calculate_leaves("Congés Payés sur jours ouvrables", 2.5, 30, PERIODS[1:2])
 
 		leaves = [
@@ -195,6 +204,7 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 					"from_date": leave[0],
 					"to_date": leave[1],
 					"leave_approver": frappe.db.get_value("Employee", approver, "user_id"),
+					"status": "Approved",
 				}
 			).insert()
 			self.assertEqual(total_leaves.get(index), doc.total_leave_days)
@@ -222,6 +232,7 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 		contract.append("leave_types", {"leave_type": "Congés Payés sur jours ouvrés"})
 		contract.insert(ignore_if_duplicate=True)
 
+		self.add_holiday_list("Jours ouvrés")
 		self.calculate_leaves("Congés Payés sur jours ouvrés", 2.08, 25, PERIODS[1:2])
 
 		leaves = [
@@ -250,6 +261,8 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 		approver = frappe.db.get_value("Employee", emp, "user_id")
 		frappe.db.set_value("Employee", self.employee, "leave_approver", approver)
 		leave_type = "Congés Payés sur jours ouvrables"
+
+		self.add_holiday_list("Jours ouvrables")
 
 		contract = frappe.get_doc(
 			{
@@ -290,17 +303,8 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 			2020: 22,
 		}
 
-		current_year = None
 		for period in PERIODS[0:3]:
-			if current_year != getdate(period[0]).year:
-				frappe.db.set_value(
-					"Employee",
-					self.employee,
-					"holiday_list",
-					f"_Test France Holiday List {getdate(period[0]).year}",
-				)
-				current_year = getdate(period[0]).year
-
+			current_year = getdate(period[0]).year
 			for leave in leaves[current_year]:
 				doc = frappe.get_doc(
 					{
@@ -367,6 +371,8 @@ class TestFranceLeavesCalculation(FrappeTestCase):
 		self.assertEqual(leave_application.total_leave_days, 4)
 
 	def test_calculate_non_earned_leaves_in_working_days(self):
+		self.add_holiday_list("Jours ouvrés")
+
 		leave_type = frappe.get_doc(
 			{
 				"doctype": "Leave Type",
