@@ -393,7 +393,6 @@ class EarnedLeaveCalculator:
 		]
 		if contracts_working_days:
 			attendance_dates = [x for x in attendance_dates if x.weekday() in contracts_working_days]
-
 		absence_dates = [
 			x.attendance_date
 			for x in attendance

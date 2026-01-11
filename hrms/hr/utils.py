@@ -35,12 +35,13 @@ import erpnext
 from erpnext import get_company_currency
 from erpnext.setup.doctype.employee.employee import (
 	InactiveEmployeeStatusError,
-	get_holiday_list_for_employee,
+	get_holiday_list_for_employee,  # @dokos
 )
 
 from hrms.hr.doctype.leave_policy_assignment.leave_policy_assignment import (
 	calculate_pro_rated_leaves,
 )
+from hrms.utils.holiday_list import get_holiday_lists_for_employee  # @dokos
 
 DateTimeLikeObject = str | datetime.date | datetime.datetime
 
@@ -694,35 +695,9 @@ def get_holidays_for_employee(employee, start_date, end_date, raise_exception=Tr
 
 	return: list of dicts with `holiday_date` and `description`
 	"""
-	holiday_lists = []
-	holiday_list = get_holiday_list_for_employee(employee, raise_exception=raise_exception)
-
-	if holiday_list:
-		holiday_lists.append(holiday_list)
-
-		while holiday_list:
-			current_holiday_list = holiday_list
-			holiday_list_starts_end = frappe.db.get_value(
-				"Holiday List", holiday_list, ["from_date", "to_date"], as_dict=True
-			)
-			if holiday_list_starts_end.get("from_date") > getdate(start_date):
-				if prev_holiday_list := frappe.db.get_value(
-					"Holiday List", holiday_list, "replaces_holiday_list"
-				):
-					if prev_holiday_list not in holiday_lists:
-						holiday_lists.append(prev_holiday_list)
-						holiday_list = prev_holiday_list
-
-			if holiday_list_starts_end.get("to_date") < getdate(end_date):
-				if next_holiday_list := frappe.db.get_value(
-					"Holiday List", dict(replaces_holiday_list=holiday_list)
-				):
-					if next_holiday_list not in holiday_lists:
-						holiday_lists.append(next_holiday_list)
-						holiday_list = next_holiday_list
-
-			if holiday_list == current_holiday_list:
-				break
+	holiday_lists = get_holiday_lists_for_employee(
+		employee, raise_exception=raise_exception, from_date=start_date, to_date=end_date
+	)  # @dokos
 
 	if not holiday_lists:
 		return []
@@ -733,10 +708,7 @@ def get_holidays_for_employee(employee, start_date, end_date, raise_exception=Tr
 		filters["weekly_off"] = False
 
 	holidays = frappe.get_all(
-		"Holiday",
-		fields=["description", "holiday_date", "weekly_off"],
-		filters=filters,
-		order_by="holiday_date",
+		"Holiday", fields=["description", "holiday_date"], filters=filters, order_by="holiday_date"
 	)
 
 	return holidays
