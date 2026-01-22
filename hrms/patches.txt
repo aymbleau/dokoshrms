@@ -43,3 +43,10 @@ hrms.patches.v16_0.delete_old_workspaces #2026-01-09
 hrms.patches.v16_0.create_holiday_list_assignments
 hrms.patches.v16_0.set_base_paid_amount_in_employee_advance
 hrms.patches.v16_0.set_currency_and_base_fields_in_expense_claim
+
+#@dokos
+hrms.patches.v1_0.hide_payroll_module_for_france
+hrms.patches.v2_0.migrate_expense_structure
+hrms.patches.v2_0.set_cancelled_expenses_status
+hrms.patches.v15_0.remove_employee_self_service
+#@dokos
