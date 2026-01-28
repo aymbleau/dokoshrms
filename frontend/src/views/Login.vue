@@ -170,6 +170,8 @@ async function submit(e) {
 	}
 }
 
+onMounted(async () => await websiteSettings.fetch()); // @dokos
+
 const user_pass_login_disabled = createResource({
 	url: "hrms.api.system_settings.get_user_pass_login_disabled",
 	method: 'GET',
