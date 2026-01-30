@@ -72,29 +72,19 @@ The Dodock framework on which Dokos is installed also allows the installation of
 1. [Documentation](https://doc.dokos.io/dokos/hrms) - Extensive documentation for Dokos HR.
 2. [User Forum](https://community.dokos.io/) - Engage with the community of ERPNext users and service providers.
 
-- if it is for a new feature
-
-- if a discussion is needed before making a Merge Request
-
-2. I propose a Merge Request with my fixes/new features
-
-3. The merge request must always be proposed on the develop branch and a retrofit request must be made in the merge request description
-
-4. The merge request must contain a complete description and possibly screenshots
-
-5. If a documentation is needed, it must be created on the wiki before the Merge Request is sent for validation
-
-:point_right: Link to submit a ticket: **[Here](https://gitlab.com/dokos/dokos/-/issues)**
-
-### :link: Useful links
-
-- Detailed documentation: [doc.dokos.io](https://doc.dokos.io/fr/home)
-
-- Community forum: [community.dokos.io](https://community.dokos.io/)
-
-- Youtube channel: [Dokos Youtube](https://www.youtube.com/channel/UC2f3m8QANAVfKi2Pzw2fBlw)
-
-- The Facebook page: [Dokos Facebook](https://www.facebook.com/dokos.io)
+1. Set up bench by following the [Installation Steps](https://frappeframework.com/docs/user/en/installation) and start the server and keep it running
+	```sh
+	$ bench start
+	```
+2. In a separate terminal window, run the following commands
+	```sh
+	$ bench new-site hrms.localhost
+	$ bench get-app erpnext
+	$ bench get-app hrms
+	$ bench --site hrms.localhost install-app hrms
+	$ bench --site hrms.localhost add-to-hosts
+	```
+3. You can access the site at `http://hrms.localhost:8080`
 
 - The Linkedin page: [Dokos Linkedin](https://www.linkedin.com/company/dokos.io)
 
