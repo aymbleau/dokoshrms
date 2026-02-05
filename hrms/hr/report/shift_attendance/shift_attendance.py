@@ -280,6 +280,7 @@ def get_base_attendance_query(filters):
 			query = query.where(attendance[field] == filters[field])
 
 	query = query.where(Criterion.all(build_qb_match_conditions("Attendance")))
+
 	return query
 
 
