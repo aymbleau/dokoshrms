@@ -262,9 +262,9 @@ class Attendance(Document):
 
 @frappe.whitelist()
 def get_events(start: date | str, end: date | str, filters: str | list | None = None) -> list[dict]:
-	employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user})
-	if not employee:
-		return []
+	# employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user})
+	# if not employee:
+	# 	return []
 
 	if isinstance(filters, str):
 		import json
@@ -304,6 +304,8 @@ def add_attendance(filters):
 	)
 	for record in attendance:
 		record["title"] = f"{record['employee_name']} : {record['status']}"
+		record["color"] = ATTENDANCE_COLOR_STATUSES.get(record.status)  # @dokos
+
 	return attendance
 
 
