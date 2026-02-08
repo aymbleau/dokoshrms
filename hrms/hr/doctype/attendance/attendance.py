@@ -261,7 +261,7 @@ class Attendance(Document):
 
 
 @frappe.whitelist()
-def get_events(start: date | str, end: date | str, filters: str | list | None = None) -> list[dict]:
+def get_events(start: date | str, end: date | str, filters: str | list | None = None, fields: list | None = None)) -> list[dict]: # @dokos
 	# employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user})
 	# if not employee:
 	# 	return []
