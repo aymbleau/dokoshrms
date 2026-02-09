@@ -2,9 +2,12 @@
 # License: GNU General Public License v3. See license.txt
 
 
+from datetime import date
+
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from frappe.query_builder.terms import ValueWrapper
 from frappe.utils import (
 	add_days,
 	cint,
@@ -258,7 +261,9 @@ class Attendance(Document):
 
 
 @frappe.whitelist()
-def get_events(start, end, filters=None, fields=None):  # @dokos
+def get_events(
+	start: date | str, end: date | str, filters: str | list | None = None, fields: list | None = None
+) -> list[dict]:  # @dokos
 	# employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user}) @dokos: we filter all employees for which the current user has permissions
 	# if not employee:
 	# 	return []
@@ -268,9 +273,12 @@ def get_events(start, end, filters=None, fields=None):  # @dokos
 
 		filters = json.loads(filters)
 
+	if not filters:
+		filters = []
+
 	if not filters or not any("employee" in f for f in filters):  # @dokos
 		employees = frappe.db.get_list("Employee", pluck="name")
-		filters.append({"employee": ("in", employees)})
+		filters.append(["employee", "in", employees])
 	else:
 		employee_filter = next(f for f in filters if "employee" in f)  # @dokos
 		employees = [employee_filter[3]] if isinstance(employee_filter[3], str) else employee_filter[3]
@@ -288,7 +296,7 @@ def add_attendance(filters):
 		"Attendance",
 		fields=[
 			"name",
-			"'Attendance' as doctype",
+			ValueWrapper("Attendance").as_("doctype"),
 			"attendance_date",
 			"employee_name",
 			"status",
@@ -300,7 +308,7 @@ def add_attendance(filters):
 		filters=filters,
 	)
 	for record in attendance:
-		record["title"] = f"{cstr(record.employee_name)}: {cstr(_(record.status))}"
+		record["title"] = f"{record['employee_name']} : {record['status']}"
 		record["color"] = ATTENDANCE_COLOR_STATUSES.get(record.status)  # @dokos
 
 	return attendance
@@ -363,7 +371,7 @@ def mark_attendance(
 
 
 @frappe.whitelist()
-def mark_bulk_attendance(data):
+def mark_bulk_attendance(data: str | dict):
 	import json
 
 	if isinstance(data, str):
@@ -376,11 +384,11 @@ def mark_bulk_attendance(data):
 		frappe.throw(_("Please select a date."))
 		return
 
-	for date in data.unmarked_days:
+	for attendance_date in data.unmarked_days:
 		doc_dict = {
 			"doctype": "Attendance",
 			"employee": data.employee,
-			"attendance_date": get_datetime(date),
+			"attendance_date": get_datetime(attendance_date),
 			"status": data.status,
 			"half_day_status": "Absent" if data.status == "Half Day" else None,
 			"shift": data.shift,
