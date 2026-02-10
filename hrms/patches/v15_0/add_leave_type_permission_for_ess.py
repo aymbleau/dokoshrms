@@ -2,6 +2,9 @@ import frappe
 
 
 def execute():
+	if not frappe.db.exists("User Type", "Employee Self Service"):
+		return
+
 	doc = frappe.get_doc("User Type", "Employee Self Service")
 
 	existing = {d.document_type for d in doc.user_doctypes}
