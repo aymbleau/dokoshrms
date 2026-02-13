@@ -23,7 +23,7 @@ from frappe.utils import (
 import erpnext
 from erpnext import get_region
 from erpnext.buying.doctype.supplier_scorecard.supplier_scorecard import daterange
-from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
+from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee, is_holiday
 
 import hrms
 from hrms.api import get_current_employee_info
@@ -240,6 +240,13 @@ class LeaveApplication(Document, PWANotificationsMixin):
 			)
 		):
 			frappe.throw(_("Half Day Date should be between From Date and To Date"))
+
+		if (
+			self.half_day
+			and self.half_day_date
+			and is_holiday(employee=self.employee, date=self.half_day_date)
+		):
+			frappe.throw(_("Half Day Date cannot be a holiday"))
 
 		if not is_lwp(self.leave_type):
 			self.validate_dates_across_allocation()
@@ -907,25 +914,14 @@ def get_allocation_expiry_for_cf_leaves(
 
 
 @frappe.whitelist()
-def get_leave_metrics_and_details(
-	employee: str,
-	leave_type: str,
-	from_date: datetime.date,
-	to_date: datetime.date,
-	half_day: int | str | None = None,
-	half_day_date: datetime.date | str | None = None,
-) -> dict:
-	frappe.has_permission("Employee", "read", employee, throw=True)
-	number_of_leave_days = get_number_of_leave_days(
-		employee, leave_type, from_date, to_date, half_day, half_day_date
-	)
+def get_half_day_validation(employee, from_date, to_date, half_day_date):
+	if is_holiday(employee=employee, date=half_day_date):
+		return False
 
-	details = get_leave_details(employee, from_date)
+	if not (getdate(from_date) <= getdate(half_day_date) <= getdate(to_date)):
+		return False
 
-	return {
-		"number_of_leave_days": number_of_leave_days,
-		"leave_allocation": details["leave_allocation"],
-	}
+	return True
 
 
 @frappe.whitelist()
@@ -954,9 +950,15 @@ def get_number_of_leave_days(
 		return number_of_days
 
 	if cint(half_day) == 1:
+		half_day_is_holiday = is_holiday(employee=employee, date=half_day_date)
+
 		if getdate(from_date) == getdate(to_date):
 			number_of_days = 0.5
-		elif half_day_date and getdate(from_date) <= getdate(half_day_date) <= getdate(to_date):
+		elif (
+			half_day_date
+			and getdate(from_date) <= getdate(half_day_date) <= getdate(to_date)
+			and not half_day_is_holiday
+		):
 			number_of_days = date_diff(to_date, from_date) + 0.5
 		else:
 			number_of_days = date_diff(to_date, from_date) + 1
