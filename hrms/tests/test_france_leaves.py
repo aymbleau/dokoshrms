@@ -248,7 +248,7 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 				{
 					"doctype": "Leave Application",
 					"employee": self.employee,
-					"leave_type": "Congés Payés sur jours ouvres",
+					"leave_type": "Congés Payés sur jours ouvrés",
 					"from_date": leave[0],
 					"to_date": leave[1],
 					"leave_approver": frappe.db.get_value("Employee", approver, "user_id"),
