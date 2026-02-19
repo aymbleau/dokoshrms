@@ -34,7 +34,7 @@ class TestBulkSalaryStructureAssignment(IntegrationTestCase):
 		self.emp4 = make_employee("employee4@bssa.com", company="_Test Company")
 		# different domain in employee_name
 		self.emp5 = make_employee(
-			"employee5@test.com", company="_Test Company", department="Accounts- _TC "
+			"employee5@test.com", company="_Test Company", department="Accounts - _TC "
 		)  # @dokos
 
 	def tearDown(self):
