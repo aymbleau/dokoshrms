@@ -4,7 +4,6 @@
 from datetime import timedelta
 
 import frappe
-from frappe.tests import IntegrationTestCase
 from frappe.utils import add_months, getdate
 
 from erpnext.setup.doctype.employee.test_employee import make_employee
@@ -15,11 +14,12 @@ from hrms.hr.doctype.holiday_list_assignment.test_holiday_list_assignment import
 )
 from hrms.hr.doctype.hr_settings.hr_settings import set_proceed_with_frequency_change
 from hrms.hr.utils import get_holidays_for_employee
+from hrms.tests.utils import HRMSTestSuite
 
 test_dependencies = ["Employee"]
 
 
-class TestEmployeeReminders(IntegrationTestCase):
+class TestEmployeeReminders(HRMSTestSuite):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
