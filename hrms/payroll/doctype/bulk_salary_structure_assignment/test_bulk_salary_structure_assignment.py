@@ -17,24 +17,25 @@ from hrms.tests.test_utils import create_company, create_department, create_empl
 class TestBulkSalaryStructureAssignment(IntegrationTestCase):
 	def setUp(self):
 		create_company()
-		create_department("Accounts")
+		self.department = create_department("Accounts")
 		self.grade = create_employee_grade("Test Grade")
+		frappe.db.commit()
 
 		# employee grade with default base pay 50000
 		self.emp1 = make_employee(
-			"employee1@bssa.com", company="_Test Company", department="Accounts - _TC", grade="Test Grade"
+			"employee1@bssa.com", company="_Test Company", department=self.department, grade="Test Grade"
 		)  # @dokos
 		self.emp2 = make_employee(
-			"employee2@bssa.com", company="_Test Company", department="Accounts - _TC"
+			"employee2@bssa.com", company="_Test Company", department=self.department
 		)  # @dokos
 		self.emp3 = make_employee(
-			"employee3@bssa.com", company="_Test Company", department="Accounts - _TC"
+			"employee3@bssa.com", company="_Test Company", department=self.department
 		)  # @dokos
 		# no department
 		self.emp4 = make_employee("employee4@bssa.com", company="_Test Company")
 		# different domain in employee_name
 		self.emp5 = make_employee(
-			"employee5@test.com", company="_Test Company", department="Accounts - _TC "
+			"employee5@test.com", company="_Test Company", department=self.department
 		)  # @dokos
 
 	def tearDown(self):
@@ -49,7 +50,7 @@ class TestBulkSalaryStructureAssignment(IntegrationTestCase):
 		args = {
 			"doctype": "Bulk Salary Structure Assignment",
 			"from_date": today,
-			"department": "Accounts",
+			"department": self.department,  # @dokos
 		}
 		bulk_assignment = BulkSalaryStructureAssignment(args)
 
