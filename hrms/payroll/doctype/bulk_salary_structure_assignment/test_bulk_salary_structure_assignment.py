@@ -23,20 +23,14 @@ class TestBulkSalaryStructureAssignment(IntegrationTestCase):
 
 		# employee grade with default base pay 50000
 		self.emp1 = make_employee(
-			"employee1@bssa.com", company="_Test Company", department=self.department, grade="Test Grade"
-		)  # @dokos
-		self.emp2 = make_employee(
-			"employee2@bssa.com", company="_Test Company", department=self.department
-		)  # @dokos
-		self.emp3 = make_employee(
-			"employee3@bssa.com", company="_Test Company", department=self.department
-		)  # @dokos
+			"employee1@bssa.com", company="_Test Company", department=self.department, grade=self.grade.name
+		)
+		self.emp2 = make_employee("employee2@bssa.com", company="_Test Company", department=self.department)
+		self.emp3 = make_employee("employee3@bssa.com", company="_Test Company", department=self.department)
 		# no department
 		self.emp4 = make_employee("employee4@bssa.com", company="_Test Company")
 		# different domain in employee_name
-		self.emp5 = make_employee(
-			"employee5@test.com", company="_Test Company", department=self.department
-		)  # @dokos
+		self.emp5 = make_employee("employee5@test.com", company="_Test Company", department=self.department)
 
 	def tearDown(self):
 		frappe.db.rollback()
@@ -50,7 +44,7 @@ class TestBulkSalaryStructureAssignment(IntegrationTestCase):
 		args = {
 			"doctype": "Bulk Salary Structure Assignment",
 			"from_date": today,
-			"department": self.department,  # @dokos
+			"department": self.department,
 		}
 		bulk_assignment = BulkSalaryStructureAssignment(args)
 
