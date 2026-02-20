@@ -2,7 +2,8 @@ import frappe
 
 
 def execute():
-	if not frappe.db.exists("User Type", "Employee Self Service"):
+	usertype = frappe.get_all("User Type", filters={"name": "Employee Self Service"})
+	if not usertype:
 		return
 
 	doc = frappe.get_doc("User Type", "Employee Self Service")
