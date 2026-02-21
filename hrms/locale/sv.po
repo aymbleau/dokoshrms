@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
 "POT-Creation-Date: 2026-02-15 09:43+0000\n"
-"PO-Revision-Date: 2026-02-19 04:58\n"
+"PO-Revision-Date: 2026-02-21 05:57\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Swedish\n"
 "MIME-Version: 1.0\n"
@@ -6281,7 +6281,7 @@ msgstr "Lime"
 #. 'Goal'
 #: hrms/hr/doctype/goal/goal.json hrms/hr/doctype/goal/goal_tree.js:97
 msgid "Link the cycle and tag KRA to your goal to update the appraisal's goal score based on the goal progress"
-msgstr "Länka intervall och tagga Nyckel Resultat Område till ditt mål för att uppdatera utvärdering mål poäng baserat på mål framsteg"
+msgstr "Länka cykeln och tagga Nyckel Resultat Område till ditt mål för att uppdatera utvärdering mål poäng baserat på mål framsteg"
 
 #: hrms/controllers/employee_boarding_controller.py:154
 msgid "Linked Project {} and Tasks deleted."
