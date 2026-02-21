@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
 "POT-Creation-Date: 2026-02-15 09:43+0000\n"
-"PO-Revision-Date: 2026-02-18 04:50\n"
+"PO-Revision-Date: 2026-02-21 05:57\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Thai\n"
 "MIME-Version: 1.0\n"
@@ -611,7 +611,7 @@ msgstr "{1} บัญชีล่วงหน้าเป็นสิ่งท�
 
 #: hrms/hr/doctype/employee_advance/employee_advance.py:99
 msgid "Advance Account {} currency should be same as Salary Currency of Employee {}. Please select same currency Advance Account"
-msgstr ""
+msgstr "บัญชีเงินกู้ล่วงหน้า {} ควรใช้สกุลเงินเดียวกับเงินเดือนของพนักงาน {}. กรุณาเลือกสกุลเงินเดียวกันสำหรับบัญชีเงินกู้ล่วงหน้า"
 
 #. Label of the advanced_filters_section (Section Break) field in DocType
 #. 'Leave Control Panel'
@@ -1600,16 +1600,6 @@ msgstr "สวัสดิการ"
 #: hrms/payroll/doctype/employee_benefit_detail/employee_benefit_detail.json
 msgid "Benefit Amount"
 msgstr "จำนวนผลประโยชน์"
-
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/tax_&_benefits.json
-msgid "Benefit Application"
-msgstr ""
-
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/tax_&_benefits.json
-msgid "Benefit Claim"
-msgstr ""
 
 #. Label of the employee_benefit_details_section (Section Break) field in
 #. DocType 'Employee Benefit Ledger'
@@ -3061,11 +3051,6 @@ msgstr "ความคับข้องใจของพนักงาน"
 msgid "Employee Health Insurance"
 msgstr "ประกันสุขภาพพนักงาน"
 
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/shift_&_attendance.json
-msgid "Employee Hours Utilization"
-msgstr ""
-
 #. Name of a report
 #. Label of a Link in the Shift & Attendance Workspace
 #: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.json
@@ -3718,11 +3703,6 @@ msgstr "ทุกคน ขอแสดงความยินดีกับ {
 msgid "Exam"
 msgstr "การสอบ"
 
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/tax_&_benefits.json
-msgid "Excemption Submission Proof"
-msgstr ""
-
 #. Description of the 'Exchange Rate' (Float) field in DocType 'Expense Claim
 #. Advance'
 #: hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json
@@ -3761,11 +3741,6 @@ msgstr "การยกเว้น"
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Exemption Category"
 msgstr "หมวดหมู่การยกเว้น"
-
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/tax_&_benefits.json
-msgid "Exemption Declaration"
-msgstr ""
 
 #. Label of the exemption_proofs_details_tab (Tab Break) field in DocType
 #. 'Employee Tax Exemption Proof Submission'
@@ -5904,11 +5879,6 @@ msgstr "ยอดวันลาคงเหลือ"
 #: hrms/hr/doctype/leave_application/leave_application.json
 msgid "Leave Balance Before Application"
 msgstr "ยอดวันลาคงเหลือก่อนการสมัคร"
-
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/leaves.json
-msgid "Leave Balance Summary"
-msgstr ""
 
 #. Name of a DocType
 #. Label of a Link in the Leaves Workspace
