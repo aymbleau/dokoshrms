@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
 "POT-Creation-Date: 2026-02-22 09:43+0000\n"
-"PO-Revision-Date: 2026-02-23 06:20\n"
+"PO-Revision-Date: 2026-02-25 06:45\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Swedish\n"
 "MIME-Version: 1.0\n"
@@ -1604,12 +1604,12 @@ msgstr "Förmån Belopp"
 #. Label of a Workspace Sidebar Item
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Benefit Application"
-msgstr ""
+msgstr "Förmån Ansökan"
 
 #. Label of a Workspace Sidebar Item
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Benefit Claim"
-msgstr ""
+msgstr "Förmån Anspråk"
 
 #. Label of the employee_benefit_details_section (Section Break) field in
 #. DocType 'Employee Benefit Ledger'
@@ -3064,7 +3064,7 @@ msgstr "Sjukförsäkring"
 #. Label of a Workspace Sidebar Item
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Employee Hours Utilization"
-msgstr ""
+msgstr "Personal Arbetstimmar Utnyttjande"
 
 #. Name of a report
 #. Label of a Link in the Shift & Attendance Workspace
@@ -3721,7 +3721,7 @@ msgstr "Examen"
 #. Label of a Workspace Sidebar Item
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Excemption Submission Proof"
-msgstr ""
+msgstr "Undantag Inlämning Bevis"
 
 #. Description of the 'Exchange Rate' (Float) field in DocType 'Expense Claim
 #. Advance'
@@ -3765,7 +3765,7 @@ msgstr "Undantag Kategori"
 #. Label of a Workspace Sidebar Item
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Exemption Declaration"
-msgstr ""
+msgstr "Undantag Deklaration"
 
 #. Label of the exemption_proofs_details_tab (Tab Break) field in DocType
 #. 'Employee Tax Exemption Proof Submission'
@@ -5908,7 +5908,7 @@ msgstr "Frånvaro Saldo Före Ansökan"
 #. Label of a Workspace Sidebar Item
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Balance Summary"
-msgstr ""
+msgstr "Frånvaro Saldo Översikt"
 
 #. Name of a DocType
 #. Label of a Link in the Leaves Workspace
@@ -6281,7 +6281,7 @@ msgstr "Lime"
 #. 'Goal'
 #: hrms/hr/doctype/goal/goal.json hrms/hr/doctype/goal/goal_tree.js:97
 msgid "Link the cycle and tag KRA to your goal to update the appraisal's goal score based on the goal progress"
-msgstr "Länka cykeln och tagga Nyckel Resultat Område till ditt mål för att uppdatera utvärdering mål poäng baserat på mål framsteg"
+msgstr "Länka intervall och tagga Nyckel Resultat Område till ditt mål för att uppdatera utvärdering mål poäng baserat på mål framsteg"
 
 #: hrms/controllers/employee_boarding_controller.py:154
 msgid "Linked Project {} and Tasks deleted."
