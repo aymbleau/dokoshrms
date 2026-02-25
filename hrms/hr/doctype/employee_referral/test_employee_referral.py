@@ -48,7 +48,7 @@ class TestEmployeeReferral(IntegrationTestCase):
 		# Check for Referral reference in additional salary
 
 		add_sal = create_additional_salary(emp_ref.name)
-		self.assertTrue(add_sal.ref_docname, emp_ref.name)
+		self.assertEqual(add_sal.ref_docname, emp_ref.name)
 
 	def test_status_on_discard(self):
 		refarral = create_employee_referral(do_not_submit=True)
