@@ -1298,7 +1298,7 @@ def get_leave_entries(employee, leave_type, from_date, to_date):
 
 
 @frappe.whitelist()
-def get_holidays(employee: str, from_date: str | datetime.date, to_date: str | datetime.date) -> int:
+def get_holidays(employee: str, from_date: str, to_date: str) -> int:
 	"""get holidays between two dates for the given employee"""
 	holidays = get_holiday_dates_between_range(employee, from_date, to_date)
 	return len(holidays)
@@ -1310,7 +1310,7 @@ def is_lwp(leave_type):
 
 
 @frappe.whitelist()
-def get_events(start: str, end: str, filters: str | None = None) -> list[dict]:
+def get_events(start: str, end: str, filters: str | dict | None = None) -> list[dict]:
 	import json
 
 	filters = json.loads(filters)
