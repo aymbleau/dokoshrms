@@ -398,7 +398,9 @@ def mark_bulk_attendance(data: str | dict):
 
 
 @frappe.whitelist()
-def get_unmarked_days(employee: str, from_date: str, to_date: str, exclude_holidays: str | int = 0) -> int:
+def get_unmarked_days(
+	employee: str, from_date: str | date, to_date: str | date, exclude_holidays: str | int = 0
+) -> int:
 	joining_date, relieving_date = frappe.get_cached_value(
 		"Employee", employee, ["date_of_joining", "relieving_date"]
 	)
