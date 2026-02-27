@@ -460,8 +460,8 @@ def get_prev_or_next_shift(
 	if consider_default_shift and default_shift:
 		direction = -1 if next_shift_direction == "reverse" else 1
 		for i in range(MAX_DAYS):
-			date = for_timestamp + timedelta(days=direction * (i + 1))
-			shift_details = get_employee_shift(employee, date, consider_default_shift, None)
+			date_time = for_timestamp + timedelta(days=direction * (i + 1))
+			shift_details = get_employee_shift(employee, date_time, consider_default_shift, None)
 			if shift_details:
 				return shift_details
 	else:
