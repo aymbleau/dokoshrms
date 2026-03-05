@@ -41,7 +41,10 @@ const searchText = ref("")
 const value = computed({
 	get: () => props.modelValue,
 	set: (val) => {
-		const newVal = (val && typeof val === "object" && val.value !== undefined) ? val.value : val
+		const newVal =
+			val && typeof val === "object" && val.value !== undefined
+				? val.value
+				: val
 		emit("update:modelValue", newVal || "")
 	},
 })
@@ -70,20 +73,20 @@ const reloadOptions = (searchTextVal) => {
 		params: {
 			txt: searchTextVal,
 			doctype: props.doctype,
-			filters: props.filters
+			filters: props.filters,
 		},
 	})
 	options.reload()
 }
 
 const handleQueryUpdate = debounce((newQuery) => {
-    const val = newQuery || ""
+	const val = newQuery || ""
 
-    if (val === "" && props.modelValue) return
+	if (val === "" && props.modelValue) return
 
-    if (searchText.value === val) return
-    searchText.value = val
-    reloadOptions(val)
+	if (searchText.value === val) return
+	searchText.value = val
+	reloadOptions(val)
 }, 300)
 
 watch(
@@ -93,5 +96,10 @@ watch(
 		reloadOptions(props.modelValue)
 	},
 	{ immediate: true }
+)
+
+watch(
+	() => props.filters,
+	() => reloadOptions(''),
 )
 </script>
