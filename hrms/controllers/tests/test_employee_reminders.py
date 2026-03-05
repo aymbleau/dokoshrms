@@ -20,13 +20,11 @@ test_dependencies = ["Employee"]
 
 
 class TestEmployeeReminders(HRMSTestSuite):
-	@classmethod
-	def setUpClass(cls):
-		super().setUpClass()
+	def setUp(self):
 		from erpnext.setup.doctype.holiday_list.test_holiday_list import make_holiday_list
 
 		# Create a test holiday list
-		test_holiday_dates = cls.get_test_holiday_dates()
+		test_holiday_dates = self.get_test_holiday_dates()
 		test_holiday_list1 = make_holiday_list(
 			"TestHolidayRemindersList",
 			holiday_dates=[
@@ -47,8 +45,8 @@ class TestEmployeeReminders(HRMSTestSuite):
 		create_holiday_list_assignment("Employee", test_employee.name, test_holiday_list1.name)
 
 		# Attach to class
-		cls.test_employee = test_employee
-		cls.test_holiday_dates = test_holiday_dates
+		self.test_employee = test_employee
+		self.test_holiday_dates = test_holiday_dates
 
 		# Employee without holidays in this month/week
 		test_employee_2 = make_employee("test@empwithoutholiday.io", company="_Test Company")
@@ -63,8 +61,12 @@ class TestEmployeeReminders(HRMSTestSuite):
 			to_date=add_months(getdate(), 2),
 		)
 		create_holiday_list_assignment("Employee", test_employee_2.name, test_holiday_list2.name)
-		cls.test_employee_2 = test_employee_2
-		cls.holiday_list_2 = test_holiday_list2
+		self.test_employee_2 = test_employee_2
+		self.holiday_list_2 = test_holiday_list2
+
+		# Clear Email Queue
+		frappe.db.sql("delete from `tabEmail Queue`")
+		frappe.db.sql("delete from `tabEmail Queue Recipient`")
 
 	@classmethod
 	def get_test_holiday_dates(cls):
@@ -77,11 +79,6 @@ class TestEmployeeReminders(HRMSTestSuite):
 			today_date + timedelta(days=3),
 			today_date + timedelta(weeks=3),
 		]
-
-	def setUp(self):
-		# Clear Email Queue
-		frappe.db.sql("delete from `tabEmail Queue`")
-		frappe.db.sql("delete from `tabEmail Queue Recipient`")
 
 	def test_is_holiday(self):
 		from erpnext.setup.doctype.employee.employee import is_holiday
