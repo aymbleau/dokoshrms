@@ -47,6 +47,10 @@ def set_defaults():
 	frappe.db.set_value("Company", "_Test Company", "default_holiday_list", "Salary Slip Test Holiday List")
 	create_holiday_list_assignment("Company", "_Test Company", "Salary Slip Test Holiday List")
 
+	frappe.db.set_single_value(
+		"Stock Settings", "enable_serial_and_batch_no_for_item", 1
+	)  # @dokos: Temporary
+
 
 def get_first_sunday(holiday_list="Salary Slip Test Holiday List", for_date=None, find_after_for_date=False):
 	date = for_date or getdate()
