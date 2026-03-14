@@ -1,9 +1,14 @@
 {
  "app": "hrms",
  "charts": [],
- "content": "[{\"id\":\"MUnSuJ_4ZW\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Masters &amp; Reports</b></span>\",\"col\":12}},{\"id\":\"rgbG6r_PeK\",\"type\":\"card\",\"data\":{\"card_name\":\"Tax Setup\",\"col\":4}},{\"id\":\"yJJhpwR32W\",\"type\":\"card\",\"data\":{\"card_name\":\"Exemption\",\"col\":4}},{\"id\":\"fklpIA_dvG\",\"type\":\"card\",\"data\":{\"card_name\":\"Benefits\",\"col\":4}},{\"id\":\"V_L6VdkAlV\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}}]",
+ "content": "[{\"id\":\"france-payroll-notice\",\"type\":\"custom_block\",\"data\":{\"custom_block_name\":\"France Payroll Notice\",\"col\":12}},{\"id\":\"MUnSuJ_4ZW\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Masters &amp; Reports</b></span>\",\"col\":12}},{\"id\":\"rgbG6r_PeK\",\"type\":\"card\",\"data\":{\"card_name\":\"Tax Setup\",\"col\":4}},{\"id\":\"yJJhpwR32W\",\"type\":\"card\",\"data\":{\"card_name\":\"Exemption\",\"col\":4}},{\"id\":\"fklpIA_dvG\",\"type\":\"card\",\"data\":{\"card_name\":\"Benefits\",\"col\":4}},{\"id\":\"V_L6VdkAlV\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}}]",
  "creation": "2022-08-20 17:04:52.350699",
- "custom_blocks": [],
+ "custom_blocks": [
+  {
+   "custom_block_name": "France Payroll Notice",
+   "label": "France Payroll Notice"
+  }
+ ],
  "docstatus": 0,
  "doctype": "Workspace",
  "for_user": "",
@@ -150,7 +155,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-01-09 17:58:37.952323",
+ "modified": "2026-03-13 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Payroll",
  "name": "Tax & Benefits",

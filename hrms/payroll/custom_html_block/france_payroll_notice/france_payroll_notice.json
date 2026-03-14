@@ -1,0 +1,17 @@
+{
+ "creation": "2026-03-13 00:00:00",
+ "docstatus": 0,
+ "doctype": "Custom HTML Block",
+ "html": "<div id=\"france-payroll-notice\" class=\"france-payroll-notice\" style=\"display:none\">\n <div class=\"notice-icon\">\n  <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"16\" x2=\"12.01\" y2=\"16\"/></svg>\n </div>\n <div class=\"notice-content\">\n  <span class=\"notice-title\">Module Paie — France</span>\n  <span class=\"notice-message\">Le module de paie n'est pas supporté pour la France.</span>\n </div>\n</div>",
+ "idx": 0,
+ "is_standard": 1,
+ "modified": "2026-03-13 21:54:59.167929",
+ "modified_by": "Administrator",
+ "module": "Payroll",
+ "name": "France Payroll Notice",
+ "owner": "Administrator",
+ "private": 0,
+ "roles": [],
+ "script": "var notice = root_element.getElementById('france-payroll-notice');\nif (frappe.boot.sysdefaults && frappe.boot.sysdefaults.country === 'France') {\n\tnotice.style.display = 'flex';\n}",
+ "style": ".france-payroll-notice {\n\tdisplay: flex;\n\talign-items: flex-start;\n\tgap: 12px;\n\tpadding: 14px 18px;\n\tborder-radius: var(--border-radius-md, 8px);\n\tbackground: var(--blue-50, #eff6ff);\n\tborder: 1px solid var(--blue-200, #bfdbfe);\n\tcolor: var(--blue-800, #1e40af);\n\twidth: 100%;\n\tbox-sizing: border-box;\n}\n\n.notice-icon {\n\tflex-shrink: 0;\n\tmargin-top: 1px;\n\tcolor: var(--blue-500, #3b82f6);\n}\n\n.notice-content {\n\tdisplay: flex;\n\tflex-direction: column;\n\tgap: 2px;\n}\n\n.notice-title {\n\tfont-weight: 600;\n\tfont-size: 14px;\n}\n\n.notice-message {\n\tfont-size: 13px;\n\tcolor: var(--blue-700, #1d4ed8);\n}"
+}
