@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-03-13 20:58+0009\n"
+"POT-Creation-Date: 2026-03-13 21:40+0009\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language: fr\n"
@@ -2884,7 +2884,9 @@ msgstr "Voulez-vous mettre à jour la candidature {0} à {1} sur la base des ré
 msgid "Document {0} failed!"
 msgstr "L'{0} du document a échouée"
 
+#. Label of a Desktop Icon
 #: frontend/src/components/BaseLayout.vue:9 frontend/src/views/Login.vue:10
+#: hrms/desktop_icon/frappe_hr.json
 msgid "Dokos HR"
 msgstr "Dokos RH"
 
@@ -4720,11 +4722,6 @@ msgstr "Fraction du salaire quotidien par jour de congés"
 msgid "Fractional Cost"
 msgstr "Coût marginal"
 
-#. Label of a Desktop Icon
-#: hrms/desktop_icon/frappe_hr.json
-msgid "Frappe HR"
-msgstr "Frappe RH"
-
 #: hrms/hr/doctype/leave_type/leave_type_tour.js:70
 msgid "Frequency of leave earnings."
 msgstr "Fréquence des acquisition de congés."
@@ -5092,6 +5089,11 @@ msgstr "RH et Paie"
 #: hrms/setup.py:56
 msgid "HR & Payroll Settings"
 msgstr "Paramètres RH et Paie"
+
+#. Label of a Desktop Icon
+#: hrms/desktop_icon/hr_expenses.json
+msgid "HR Expenses"
+msgstr "Notes de frais"
 
 #. Name of a DocType
 #. Label of a Link in the People Workspace
@@ -8540,7 +8542,7 @@ msgstr "Questionnaires en attente"
 #: hrms/desktop_icon/people.json hrms/hr/workspace/people/people.json
 #: hrms/workspace_sidebar/people.json
 msgid "People"
-msgstr "Personnes"
+msgstr "Salariés"
 
 #. Label of the percent_deduction (Percent) field in DocType 'Taxable Salary
 #. Slab'
