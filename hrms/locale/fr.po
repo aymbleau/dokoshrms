@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-03-13 21:40+0009\n"
+"POT-Creation-Date: 2026-03-14 18:04+0009\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language: fr\n"
@@ -371,6 +371,11 @@ msgstr "Jours d'absence"
 #: hrms/hr/report/shift_attendance/shift_attendance.py:178
 msgid "Absent Records"
 msgstr "Absences"
+
+#. Name of the Number Card'Accepted Job Applicants'
+#: hrms/hr/number_card/accepted_job_applicants/accepted_job_applicants.json
+msgid "Accepted Job Applicants"
+msgstr "Candidats retenus"
 
 # | msgid "PF Account"
 #: hrms/payroll/report/salary_payments_via_ecs/salary_payments_via_ecs.py:56
@@ -1003,6 +1008,11 @@ msgstr "Candidat à un Emploi"
 msgid "Applicant name"
 msgstr "Nom du candidat"
 
+#. Name of the Number Card'Applicant-to-Hire Percentage'
+#: hrms/hr/number_card/applicant_to_hire_percentage/applicant_to_hire_percentage.json
+msgid "Applicant-to-Hire Percentage"
+msgstr "Taux de conversion candidat/embauche"
+
 #. Label of a Card Break in the Leaves Workspace
 #: hrms/hr/workspace/leaves/leaves.json
 msgid "Application"
@@ -1135,9 +1145,11 @@ msgstr "Résultat clé de l'évaluation"
 msgid "Appraisal Linking"
 msgstr "Lien avec l'évaluation"
 
+#. Name of the Dashboard Chart'Appraisal Overview'
 #. Name of a report
 #. Label of a chart in the Performance Workspace
 #. Label of a Workspace Sidebar Item
+#: hrms/hr/dashboard_chart/appraisal_overview/appraisal_overview.json
 #: hrms/hr/report/appraisal_overview/appraisal_overview.json
 #: hrms/hr/workspace/performance/performance.json
 #: hrms/workspace_sidebar/performance.json
@@ -1233,6 +1245,11 @@ msgstr "Approuver"
 #: hrms/hr/doctype/shift_request/shift_request.json
 msgid "Approved"
 msgstr "Approuvé"
+
+#. Name of the Number Card'Approved Claims (This Month)'
+#: hrms/hr/number_card/approved_claims_(this_month)/approved_claims_(this_month).json
+msgid "Approved Claims (This Month)"
+msgstr "Remboursements approuvés (ce mois)"
 
 # | msgid "Approver"
 #. Label of the approver (Link) field in DocType 'Department Approver'
@@ -1424,7 +1441,9 @@ msgstr "Présence"
 msgid "Attendance Calendar"
 msgstr "Calendrier de présence"
 
+#. Name of the Dashboard Chart'Attendance Count'
 #. Label of a chart in the Shift & Attendance Workspace
+#: hrms/hr/dashboard_chart/attendance_count/attendance_count.json
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Attendance Count"
 msgstr "Décompte de présence"
@@ -2144,6 +2163,11 @@ msgstr "Le montant réclamé de l'employé {0} doit être supérieur à 0"
 msgid "Claims"
 msgstr "Demandes"
 
+#. Name of the Dashboard Chart'Claims by Type'
+#: hrms/hr/dashboard_chart/claims_by_type/claims_by_type.json
+msgid "Claims by Type"
+msgstr "Remboursements par type"
+
 #. Option for the 'Status' (Select) field in DocType 'Interview'
 #. Option for the 'Result' (Select) field in DocType 'Interview Feedback'
 #: hrms/hr/doctype/interview/interview.json
@@ -2773,10 +2797,32 @@ msgstr "Supprimer {0}"
 msgid "Department Approver"
 msgstr "Approbateur du département"
 
+#. Name of the Dashboard Chart'Department Wise Employee Count'
+#: hrms/hr/dashboard_chart/department_wise_employee_count/department_wise_employee_count.json
+msgid "Department Wise Employee Count"
+msgstr "Effectif par département"
+
+#. Name of the Dashboard Chart'Department Wise Openings'
 #. Label of a chart in the Recruitment Workspace
+#: hrms/hr/dashboard_chart/department_wise_openings/department_wise_openings.json
 #: hrms/hr/workspace/recruitment/recruitment.json
 msgid "Department Wise Openings"
 msgstr "Ouvertures par département"
+
+#. Name of the Dashboard Chart'Department Wise Salary(Last Month)'
+#: hrms/payroll/dashboard_chart/department_wise_salary(last_month)/department_wise_salary(last_month).json
+msgid "Department Wise Salary(Last Month)"
+msgstr "Salaires par département (mois dernier)"
+
+#. Name of the Dashboard Chart'Department wise Expense Claims'
+#: hrms/hr/dashboard_chart/department_wise_expense_claims/department_wise_expense_claims.json
+msgid "Department wise Expense Claims"
+msgstr "Notes de frais par département"
+
+#. Name of the Dashboard Chart'Department wise Timesheet Hours'
+#: hrms/hr/dashboard_chart/department_wise_timesheet_hours/department_wise_timesheet_hours.json
+msgid "Department wise Timesheet Hours"
+msgstr "Heures de feuilles de temps par département"
 
 #: hrms/hr/doctype/expense_claim/expense_claim.py:163
 msgid "Department {0} does not belong to company: {1}"
@@ -2820,6 +2866,21 @@ msgstr "Tout désélectionner"
 #: hrms/hr/doctype/designation_skill/designation_skill.json
 msgid "Designation Skill"
 msgstr "Compétences par poste"
+
+#. Name of the Dashboard Chart'Designation Wise Employee Count'
+#: hrms/hr/dashboard_chart/designation_wise_employee_count/designation_wise_employee_count.json
+msgid "Designation Wise Employee Count"
+msgstr "Effectif par poste"
+
+#. Name of the Dashboard Chart'Designation Wise Openings'
+#: hrms/hr/dashboard_chart/designation_wise_openings/designation_wise_openings.json
+msgid "Designation Wise Openings"
+msgstr "Offres d'emploi par poste"
+
+#. Name of the Dashboard Chart'Designation Wise Salary(Last Month)'
+#: hrms/payroll/dashboard_chart/designation_wise_salary(last_month)/designation_wise_salary(last_month).json
+msgid "Designation Wise Salary(Last Month)"
+msgstr "Salaires par poste (mois dernier)"
 
 # | msgid "Designation Skill"
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:277
@@ -2944,6 +3005,11 @@ msgstr "Erreur({0}): {1}"
 #: hrms/hr/report/shift_attendance/shift_attendance.js:53
 msgid "Early Exit"
 msgstr "Départ anticipé"
+
+#. Name of the Number Card'Early Exit (This Month)'
+#: hrms/hr/number_card/early_exit_(this_month)/early_exit_(this_month).json
+msgid "Early Exit (This Month)"
+msgstr "Sorties anticipées (ce mois)"
 
 #: hrms/hr/report/shift_attendance/shift_attendance.py:94
 msgid "Early Exit By"
@@ -3114,6 +3180,11 @@ msgstr "Compte d'avance employé"
 msgid "Employee Advance Balance"
 msgstr "Solde des avances aux employés"
 
+#. Name of the Dashboard Chart'Employee Advance Status'
+#: hrms/hr/dashboard_chart/employee_advance_status/employee_advance_status.json
+msgid "Employee Advance Status"
+msgstr "État des avances employés"
+
 #. Name of a report
 #. Label of a Link in the Expenses Workspace
 #. Label of a Link in the People Workspace
@@ -3274,6 +3345,11 @@ msgstr "Paramètres de départ des employés"
 #: hrms/workspace_sidebar/tenure.json
 msgid "Employee Exits"
 msgstr "Départs des employés"
+
+#. Name of the Number Card'Employee Exits (This Year)'
+#: hrms/hr/number_card/employee_exits_(this_year)/employee_exits_(this_year).json
+msgid "Employee Exits (This Year)"
+msgstr "Départs d'employés (cette année)"
 
 #. Name of a DocType
 #. Label of a Workspace Sidebar Item
@@ -3712,11 +3788,41 @@ msgstr "Employé : {0} doit avoir accompli au moins {1} ans pour bénéficier de
 msgid "Employees HTML"
 msgstr "Employés HTML"
 
+#. Name of the Number Card'Employees Joining (This Quarter)'
+#: hrms/hr/number_card/employees_joining_(this_quarter)/employees_joining_(this_quarter).json
+msgid "Employees Joining (This Quarter)"
+msgstr "Employés recrutés (ce trimestre)"
+
+#. Name of the Number Card'Employees Relieving (This Quarter)'
+#: hrms/hr/number_card/employees_relieving_(this_quarter)/employees_relieving_(this_quarter).json
+msgid "Employees Relieving (This Quarter)"
+msgstr "Employés quittant (ce trimestre)"
+
 #. Label of a Link in the People Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/workspace/people/people.json hrms/workspace_sidebar/leaves.json
 msgid "Employees Working on a Holiday"
 msgstr "Employés travaillant un jour férié"
+
+#. Name of the Dashboard Chart'Employees by Age'
+#: hrms/hr/dashboard_chart/employees_by_age/employees_by_age.json
+msgid "Employees by Age"
+msgstr "Employés par âge"
+
+#. Name of the Dashboard Chart'Employees by Branch'
+#: hrms/hr/dashboard_chart/employees_by_branch/employees_by_branch.json
+msgid "Employees by Branch"
+msgstr "Employés par agence"
+
+#. Name of the Dashboard Chart'Employees by Grade'
+#: hrms/hr/dashboard_chart/employees_by_grade/employees_by_grade.json
+msgid "Employees by Grade"
+msgstr "Employés par grade"
+
+#. Name of the Dashboard Chart'Employees by Type'
+#: hrms/hr/dashboard_chart/employees_by_type/employees_by_type.json
+msgid "Employees by Type"
+msgstr "Employés par type"
 
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.py:60
 msgid "Employees cannot give feedback to themselves. Use {0} instead: {1}"
@@ -4305,6 +4411,11 @@ msgstr "Note de Frais pour Indémnité Kilométrique {0}"
 msgid "Expense Claim {0} already exists for the Vehicle Log"
 msgstr "Note de Frais {0} existe déjà pour l'Indémnité Kilométrique"
 
+#. Name of the Number Card'Expense Claims (This Month)'
+#: hrms/hr/number_card/expense_claims_(this_month)/expense_claims_(this_month).json
+msgid "Expense Claims (This Month)"
+msgstr "Notes de frais (ce mois)"
+
 # | msgid "Expense Date"
 #. Label of the expense_date (Date) field in DocType 'Expense'
 #. Label of the expense_date (Date) field in DocType 'Expense Claim Detail'
@@ -4312,12 +4423,6 @@ msgstr "Note de Frais {0} existe déjà pour l'Indémnité Kilométrique"
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 msgid "Expense Date"
 msgstr "Date de la dépense"
-
-# | msgid "Expense Claim Detail"
-#. Label of the expense_details (Table) field in DocType 'Expense'
-#: hrms/hr/doctype/expense/expense.json
-msgid "Expense Details"
-msgstr "Détail de la note de frais"
 
 #: frontend/src/components/ExpensesTable.vue:211
 msgid "Expense Item"
@@ -4849,6 +4954,11 @@ msgstr "Dates futures non autorisées"
 msgid "Gain Loss Account"
 msgstr "Compte de gain/perte"
 
+#. Name of the Dashboard Chart'Gender Diversity Ratio'
+#: hrms/hr/dashboard_chart/gender_diversity_ratio/gender_diversity_ratio.json
+msgid "Gender Diversity Ratio"
+msgstr "Ratio de diversité de genre"
+
 # | msgid "Allocation Expired!"
 #: hrms/public/js/utils/index.js:184 hrms/public/js/utils/index.js:212
 msgid "Geolocation Error"
@@ -5022,10 +5132,12 @@ msgid "Grievance Details"
 msgstr "Détails de la réclamation"
 
 # | msgid "Grievance"
+#. Name of the Dashboard Chart'Grievance Type'
 #. Label of the grievance_type (Link) field in DocType 'Employee Grievance'
 #. Name of a DocType
 #. Label of a Link in the Tenure Workspace
 #. Label of a Workspace Sidebar Item
+#: hrms/hr/dashboard_chart/grievance_type/grievance_type.json
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
 #: hrms/hr/doctype/grievance_type/grievance_type.json
 #: hrms/hr/workspace/tenure/tenure.json hrms/workspace_sidebar/tenure.json
@@ -5208,6 +5320,11 @@ msgstr "Décompte des embauches"
 msgid "Hiring Settings"
 msgstr "Paramètres de recrutement"
 
+#. Name of the Dashboard Chart'Hiring vs Attrition Count'
+#: hrms/hr/dashboard_chart/hiring_vs_attrition_count/hiring_vs_attrition_count.json
+msgid "Hiring vs Attrition Count"
+msgstr "Recrutements vs Départs"
+
 #. Name of a DocType
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
@@ -5237,7 +5354,9 @@ msgstr "Début de la liste de jours fériés"
 msgid "Holiday List for Optional Leave"
 msgstr "Liste de jours fériés pour congé facultatif"
 
+#. Name of the Number Card'Holidays in this month'
 #. Label of a number card in the Leaves Workspace
+#: hrms/hr/number_card/holidays_in_this_month/holidays_in_this_month.json
 #: hrms/hr/workspace/leaves/leaves.json
 msgid "Holidays in this month"
 msgstr "Jours fériés ce mois-ci"
@@ -5793,6 +5912,8 @@ msgstr "Le cycle d'entretien {0} est seulement pour le poste {1}. Le candidat a 
 msgid "Interview Scheduled Date"
 msgstr "Date programmée de l'entretien"
 
+#. Name of the Dashboard Chart'Interview Status'
+#: hrms/hr/dashboard_chart/interview_status/interview_status.json
 #: hrms/hr/report/employee_exits/employee_exits.js:51
 #: hrms/hr/report/employee_exits/employee_exits.py:46
 msgid "Interview Status"
@@ -6065,7 +6186,14 @@ msgstr "Janvier"
 msgid "Job Applicant"
 msgstr "Candidature"
 
+#. Name of the Dashboard Chart'Job Applicant Pipeline'
+#: hrms/hr/dashboard_chart/job_applicant_pipeline/job_applicant_pipeline.json
+msgid "Job Applicant Pipeline"
+msgstr "Pipeline des candidats"
+
+#. Name of the Dashboard Chart'Job Applicant Source'
 #. Name of a DocType
+#: hrms/hr/dashboard_chart/job_applicant_source/job_applicant_source.json
 #: hrms/hr/doctype/job_applicant_source/job_applicant_source.json
 msgid "Job Applicant Source"
 msgstr "Source du candidat"
@@ -6078,16 +6206,31 @@ msgstr "Candidature {0} créé avec succès."
 msgid "Job Applicants are not allowed to appear twice for the same Interview round. Interview {0} already scheduled for Job Applicant {1}"
 msgstr "Les candidats ne sont pas autorisés à se présenter deux fois à la même série d'entretiens. L'entretien {0} est déjà programmé pour le candidat {1}."
 
+#. Name of the Dashboard Chart'Job Applicants by Country'
+#: hrms/hr/dashboard_chart/job_applicants_by_country/job_applicants_by_country.json
+msgid "Job Applicants by Country"
+msgstr "Candidats par pays"
+
 #. Title of the job-application Web Form
 #: hrms/hr/web_form/job_application/job_application.json
 msgid "Job Application"
 msgstr "Postual"
+
+#. Name of the Dashboard Chart'Job Application Frequency'
+#: hrms/hr/dashboard_chart/job_application_frequency/job_application_frequency.json
+msgid "Job Application Frequency"
+msgstr "Fréquence des candidatures"
 
 # | msgid "Job Application"
 #. Label of the job_application_route (Data) field in DocType 'Job Opening'
 #: hrms/hr/doctype/job_opening/job_opening.json
 msgid "Job Application Route"
 msgstr "Route vers le formulaire de candidature"
+
+#. Name of the Dashboard Chart'Job Application Status'
+#: hrms/hr/dashboard_chart/job_application_status/job_application_status.json
+msgid "Job Application Status"
+msgstr "Statut des candidatures"
 
 #. Label of the job_description_tab (Tab Break) field in DocType 'Job
 #. Requisition'
@@ -6109,6 +6252,16 @@ msgstr "Description du poste"
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Job Offer"
 msgstr "Proposition de poste"
+
+#. Name of the Number Card'Job Offer Acceptance Rate'
+#: hrms/hr/number_card/job_offer_acceptance_rate/job_offer_acceptance_rate.json
+msgid "Job Offer Acceptance Rate"
+msgstr "Taux d'acceptation des offres d'emploi"
+
+#. Name of the Dashboard Chart'Job Offer Status'
+#: hrms/hr/dashboard_chart/job_offer_status/job_offer_status.json
+msgid "Job Offer Status"
+msgstr "Statut des offres d'emploi"
 
 #. Name of a DocType
 #: hrms/hr/doctype/job_offer_term/job_offer_term.json
@@ -6136,6 +6289,11 @@ msgstr "Statut de la proposition de poste"
 #: hrms/hr/doctype/job_offer/job_offer.py:50
 msgid "Job Offer: {0} is already for Job Applicant: {1}"
 msgstr "Proposition de poste: il existe déjà {0} pour le candidat: {1}"
+
+#. Name of the Number Card'Job Offers (This Month)'
+#: hrms/hr/number_card/job_offers_(this_month)/job_offers_(this_month).json
+msgid "Job Offers (This Month)"
+msgstr "Offres d'emploi (ce mois)"
 
 #. Label of the job_opening (Link) field in DocType 'Interview'
 #. Label of the job_title (Link) field in DocType 'Job Applicant'
@@ -6165,6 +6323,8 @@ msgstr "Demande d'ouverture de poste associée"
 msgid "Job Opening Template"
 msgstr "Modèle d'offre d'emploi"
 
+#. Name of the Number Card'Job Openings'
+#: hrms/hr/number_card/job_openings/job_openings.json
 #: hrms/www/jobs/index.html:2 hrms/www/jobs/index.html:5
 msgid "Job Openings"
 msgstr "Offres d'emploi"
@@ -6334,6 +6494,11 @@ msgstr "Arrivée tardive"
 #: hrms/hr/doctype/shift_type/shift_type.json
 msgid "Late Entry & Early Exit Settings for Auto Attendance"
 msgstr "Paramètres des arrivées tardives & départs anticipés pour les présences automatiques"
+
+#. Name of the Number Card'Late Entry (This Month)'
+#: hrms/hr/number_card/late_entry_(this_month)/late_entry_(this_month).json
+msgid "Late Entry (This Month)"
+msgstr "Arrivées tardives (ce mois)"
 
 #: hrms/hr/report/shift_attendance/shift_attendance.py:88
 msgid "Late Entry By"
@@ -7458,6 +7623,11 @@ msgstr "Nouveau commentaire"
 msgid "New Hires (This Month)"
 msgstr "Nouvelles embauches (Mois en cours)"
 
+#. Name of the Number Card'New Hires (This Year)'
+#: hrms/hr/number_card/new_hires_(this_year)/new_hires_(this_year).json
+msgid "New Hires (This Year)"
+msgstr "Nouvelles embauches (cette année)"
+
 #: hrms/hr/report/employee_leave_balance/employee_leave_balance.py:61
 msgid "New Leave(s) Allocated"
 msgstr "Nouveaux congés alloués"
@@ -7814,6 +7984,16 @@ msgstr "Nombre d'employés"
 msgid "Number Of Positions"
 msgstr "Nombre de postes"
 
+#. Name of the Number Card'Number of Employees on Leave (This Month)'
+#: hrms/hr/number_card/number_of_employees_on_leave_(this_month)/number_of_employees_on_leave_(this_month).json
+msgid "Number of Employees on Leave (This Month)"
+msgstr "Nombre d'employés en congé (ce mois)"
+
+#. Name of the Number Card'Number of Employees on Leave (Today)'
+#: hrms/hr/number_card/number_of_employees_on_leave_(today)/number_of_employees_on_leave_(today).json
+msgid "Number of Employees on Leave (Today)"
+msgstr "Nombre d'employés en congé (aujourd'hui)"
+
 #. Label of the number_of_leaves (Float) field in DocType 'Earned Leave
 #. Schedule'
 #: hrms/hr/doctype/earned_leave_schedule/earned_leave_schedule.json
@@ -7935,6 +8115,11 @@ msgstr "Activités d'accueil des nouveaux employés"
 msgid "Onboarding Begins On"
 msgstr "L'onboarding commence le"
 
+#. Name of the Number Card'Onboardings (This Month)'
+#: hrms/hr/number_card/onboardings_(this_month)/onboardings_(this_month).json
+msgid "Onboardings (This Month)"
+msgstr "Intégrations (ce mois)"
+
 #: hrms/hr/doctype/shift_request/shift_request.py:115
 msgid "Only Approvers can Approve this Request."
 msgstr "Seuls les approbateurs peuvent approuver cette demande."
@@ -8035,7 +8220,9 @@ msgstr "Autres frais et taxes"
 msgid "Out Time"
 msgstr "Heure de sortie"
 
+#. Name of the Dashboard Chart'Outgoing Salary'
 #. Label of a chart in the Payroll Workspace
+#: hrms/payroll/dashboard_chart/outgoing_salary/outgoing_salary.json
 #: hrms/payroll/workspace/payroll/payroll.json
 msgid "Outgoing Salary"
 msgstr "Salaire sortant"
@@ -9055,6 +9242,11 @@ msgstr "Le projet {1} n'appartient pas à la société : {2}"
 msgid "Promotion Date"
 msgstr "Date de promotion"
 
+#. Name of the Number Card'Promotions (This Month)'
+#: hrms/hr/number_card/promotions_(this_month)/promotions_(this_month).json
+msgid "Promotions (This Month)"
+msgstr "Promotions (ce mois)"
+
 #: hrms/hr/employee_property_update.js:172
 msgid "Property already added"
 msgstr "Propriété déjà ajoutée"
@@ -9324,6 +9516,16 @@ msgstr "Rejeter"
 #: hrms/hr/doctype/employee_referral/employee_referral.js:7
 msgid "Reject Employee Referral"
 msgstr "Rejeter la recommandation d'employé"
+
+#. Name of the Number Card'Rejected Claims (This Month)'
+#: hrms/hr/number_card/rejected_claims_(this_month)/rejected_claims_(this_month).json
+msgid "Rejected Claims (This Month)"
+msgstr "Remboursements rejetés (ce mois)"
+
+#. Name of the Number Card'Rejected Job Applicants'
+#: hrms/hr/number_card/rejected_job_applicants/rejected_job_applicants.json
+msgid "Rejected Job Applicants"
+msgstr "Candidats rejetés"
 
 #: frontend/src/components/RequestActionSheet.vue:290
 msgid "Rejection"
@@ -10319,6 +10521,11 @@ msgstr "Activités liées au départ"
 msgid "Separation Begins On"
 msgstr "Les activités de départ démarrent le"
 
+#. Name of the Number Card'Separations (This Month)'
+#: hrms/hr/number_card/separations_(this_month)/separations_(this_month).json
+msgid "Separations (This Month)"
+msgstr "Séparations (ce mois)"
+
 #: roster/src/components/MonthViewHeader.vue:135
 msgid "September"
 msgstr "Septembre"
@@ -10459,6 +10666,11 @@ msgstr "Heure de début réelle du quart"
 #: roster/src/views/MonthView.vue:20
 msgid "Shift Assignment"
 msgstr "Affectation de quart"
+
+#. Name of the Dashboard Chart'Shift Assignment Breakup'
+#: hrms/hr/dashboard_chart/shift_assignment_breakup/shift_assignment_breakup.json
+msgid "Shift Assignment Breakup"
+msgstr "Répartition des affectations de quart"
 
 #. Label of the shift_assignment_details_section (Section Break) field in
 #. DocType 'Shift Assignment Tool'
@@ -11363,7 +11575,9 @@ msgstr "Durée nécessaire pour pourvoir les positions ouvertes"
 
 # | msgid "Time to Fill"
 #. Label of the time_to_fill (Duration) field in DocType 'Job Requisition'
+#. Name of the Number Card'Time to Fill'
 #: hrms/hr/doctype/job_requisition/job_requisition.json
+#: hrms/hr/number_card/time_to_fill/time_to_fill.json
 msgid "Time to Fill"
 msgstr "Délai pour pourvoir un poste"
 
@@ -11383,6 +11597,11 @@ msgstr "Minuteur supprimé"
 msgctxt "HRMS Scan"
 msgid "Timer started"
 msgstr "Minuteur démarré"
+
+#. Name of the Dashboard Chart'Timesheet Activity Breakup'
+#: hrms/hr/dashboard_chart/timesheet_activity_breakup/timesheet_activity_breakup.json
+msgid "Timesheet Activity Breakup"
+msgstr "Répartition des activités de feuilles de temps"
 
 # | msgid "Timesheet Details"
 #. Label of the timesheets_section (Section Break) field in DocType 'Salary
@@ -11478,6 +11697,11 @@ msgstr "Aujourd'hui, {0} a accompli {1} {2} dans notre entreprise ! 🎉"
 msgid "Total Absent"
 msgstr "Total des absences"
 
+#. Name of the Number Card'Total Absent (This Month)'
+#: hrms/hr/number_card/total_absent_(this_month)/total_absent_(this_month).json
+msgid "Total Absent (This Month)"
+msgstr "Total des absences (ce mois)"
+
 #: hrms/payroll/report/accrued_earnings_report/accrued_earnings_report.py:46
 msgid "Total Accrued"
 msgstr "Total accumulé"
@@ -11520,6 +11744,11 @@ msgstr "Montant total remboursé"
 msgid "Total Amount cannot be zero"
 msgstr "Le montant total ne peut être égale à zéro"
 
+#. Name of the Number Card'Total Applicants (This month)'
+#: hrms/hr/number_card/total_applicants_(this_month)/total_applicants_(this_month).json
+msgid "Total Applicants (This month)"
+msgstr "Total des candidats (ce mois)"
+
 # | msgid "Total Estimated Cost"
 #. Label of the total_asset_recovery_cost (Currency) field in DocType 'Full and
 #. Final Statement'
@@ -11544,6 +11773,11 @@ msgstr "Montant total réclamé (Devise de la société)"
 #: hrms/payroll/doctype/payroll_correction/payroll_correction.json
 msgid "Total Days Without Pay"
 msgstr "Total de jours sans salaire"
+
+#. Name of the Number Card'Total Declaration Submitted'
+#: hrms/payroll/number_card/total_declaration_submitted/total_declaration_submitted.json
+msgid "Total Declaration Submitted"
+msgstr "Total des déclarations soumises"
 
 #. Label of the total_declared_amount (Currency) field in DocType 'Employee Tax
 #. Exemption Declaration'
@@ -11578,6 +11812,11 @@ msgstr "Total Revenus"
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "Total Earnings"
 msgstr "Revenus totaux"
+
+#. Name of the Number Card'Total Employees'
+#: hrms/hr/number_card/total_employees/total_employees.json
+msgid "Total Employees"
+msgstr "Total des employés"
 
 # | msgid "Total Estimated Budget"
 #. Label of the total_estimated_budget (Currency) field in DocType 'Staffing
@@ -11626,6 +11865,11 @@ msgstr "Salaire brut"
 #: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:66
 msgid "Total Hours (T)"
 msgstr "Heures totales (T)"
+
+#. Name of the Number Card'Total Incentive Given(Last month)'
+#: hrms/payroll/number_card/total_incentive_given(last_month)/total_incentive_given(last_month).json
+msgid "Total Incentive Given(Last month)"
+msgstr "Total des primes accordées (mois dernier)"
 
 #. Label of the total_income_tax (Currency) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
@@ -11677,6 +11921,11 @@ msgstr "Salaire net total"
 msgid "Total Non-Billed Hours"
 msgstr "Total des heures non facturées"
 
+#. Name of the Number Card'Total Outgoing Salary(Last month)'
+#: hrms/payroll/number_card/total_outgoing_salary(last_month)/total_outgoing_salary(last_month).json
+msgid "Total Outgoing Salary(Last month)"
+msgstr "Total des salaires versés (mois dernier)"
+
 #. Label of the total_overtime_duration (Float) field in DocType 'Overtime
 #. Slip'
 #: hrms/hr/doctype/overtime_slip/overtime_slip.json
@@ -11702,6 +11951,11 @@ msgstr "Paiement total"
 msgid "Total Present"
 msgstr "Total des Présents"
 
+#. Name of the Number Card'Total Present (This Month)'
+#: hrms/hr/number_card/total_present_(this_month)/total_present_(this_month).json
+msgid "Total Present (This Month)"
+msgstr "Total des présences (ce mois)"
+
 #: hrms/setup.py:801
 msgid "Total Principal Amount"
 msgstr "Montant total du principal"
@@ -11716,6 +11970,11 @@ msgstr "Montant total à recevoir"
 #: hrms/hr/report/employee_exits/employee_exits.py:215
 msgid "Total Resignations"
 msgstr "Démissions totales"
+
+#. Name of the Number Card'Total Salary Structure'
+#: hrms/payroll/number_card/total_salary_structure/total_salary_structure.json
+msgid "Total Salary Structure"
+msgstr "Total des structures salariales"
 
 #. Label of the total_sanctioned_amount (Currency) field in DocType 'Expense
 #. Claim'
@@ -11920,6 +12179,11 @@ msgstr "Résultat de la Formation"
 msgid "Training Result Employee"
 msgstr "Résultat de la Formation – Employé"
 
+#. Name of the Dashboard Chart'Training Type'
+#: hrms/hr/dashboard_chart/training_type/training_type.json
+msgid "Training Type"
+msgstr "Type de formation"
+
 # | msgid "Trainings"
 #. Label of the trainings_section (Section Break) field in DocType 'Employee
 #. Skill Map'
@@ -11927,6 +12191,11 @@ msgstr "Résultat de la Formation – Employé"
 #: hrms/hr/doctype/employee_skill_map/employee_skill_map.json
 msgid "Trainings"
 msgstr "Formations"
+
+#. Name of the Number Card'Trainings (This Month)'
+#: hrms/hr/number_card/trainings_(this_month)/trainings_(this_month).json
+msgid "Trainings (This Month)"
+msgstr "Formations (ce mois)"
 
 #. Label of a quick_list in the Tenure Workspace
 #: hrms/hr/workspace/tenure/tenure.json
@@ -11948,6 +12217,11 @@ msgstr "Aucune transaction ne peut être créée pour l'employé inactif {0}."
 #: hrms/hr/doctype/employee_transfer/employee_transfer.json
 msgid "Transfer Date"
 msgstr "Date de transfert"
+
+#. Name of the Number Card'Transfers (This Month)'
+#: hrms/hr/number_card/transfers_(this_month)/transfers_(this_month).json
+msgid "Transfers (This Month)"
+msgstr "Mutations (ce mois)"
 
 #. Label of a Card Break in the Expenses Workspace
 #. Label of a Workspace Sidebar Item
@@ -12553,6 +12827,16 @@ msgstr "Seuil en dessous duquel seule une demi-journée de présence est consid�
 #: hrms/hr/doctype/training_event/training_event.json
 msgid "Workshop"
 msgstr "Atelier"
+
+#. Name of the Dashboard Chart'Y-O-Y Promotions'
+#: hrms/hr/dashboard_chart/y_o_y_promotions/y_o_y_promotions.json
+msgid "Y-O-Y Promotions"
+msgstr "Promotions annuelles (A/A)"
+
+#. Name of the Dashboard Chart'Y-O-Y Transfers'
+#: hrms/hr/dashboard_chart/y_o_y_transfers/y_o_y_transfers.json
+msgid "Y-O-Y Transfers"
+msgstr "Mutations annuelles (A/A)"
 
 # | msgid "Attendance To Date"
 #. Label of the year_to_date (Currency) field in DocType 'Salary Detail'
