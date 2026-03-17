@@ -2,6 +2,7 @@
  "attach_print": 0,
  "channel": "Email",
  "condition": "doc.docstatus==1",
+ "condition_type": "Python",
  "creation": "2018-05-15 18:52:36.362838",
  "date_changed": "bonus_payment_date",
  "days_in_advance": 14,
@@ -12,16 +13,18 @@
  "event": "Days Before",
  "idx": 0,
  "is_standard": 1,
- "message": "<p>{{ _(\"Hello\") }},</p>\n\n<p> {{ _(\"Retention Bonus for\") }} {{ doc.employee_name }} {{ _(\"due on\") }} {{ doc.bonus_payment_date }}</p>",
- "modified": "2018-05-15 19:00:24.294418",
+ "message": "<p>{{ _(\"Hello\") }},</p>\n\n<p> {{ _(\"Retention Bonus for\") }} {{ doc.employee_name }} {{ _(\"due on\") }} {{ doc.bonus_payment_date }}</p>\n",
+ "message_type": "HTML",
+ "minutes_offset": 0,
+ "modified": "2026-03-17 18:01:19.424531",
  "modified_by": "Administrator",
  "module": "Payroll",
  "name": "Retention Bonus",
  "owner": "Administrator",
  "recipients": [
-  {
-   "email_by_role": "HR Manager"
-  }
+  {}
  ],
+ "send_system_notification": 0,
+ "send_to_all_assignees": 0,
  "subject": "Retention Bonus alert for {{ doc.employee }}"
 }
