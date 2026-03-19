@@ -903,7 +903,7 @@ class TestLeaveApplication(HRMSTestSuite):
 			expire_carry_forwarded_leaves_after_days=90,
 			include_holiday=True,
 		)
-		leave_type.submit()
+		leave_type.insert()  # @dokos
 
 		create_carry_forwarded_allocation(employee, leave_type)
 
@@ -942,7 +942,7 @@ class TestLeaveApplication(HRMSTestSuite):
 			is_carry_forward=1,
 			expire_carry_forwarded_leaves_after_days=90,
 		)
-		leave_type.submit()
+		leave_type.insert()  # @dokos
 
 		create_carry_forwarded_allocation(employee, leave_type)
 
