@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-03-08 09:41+0000\n"
-"PO-Revision-Date: 2026-03-13 11:36\n"
+"POT-Creation-Date: 2026-03-15 09:44+0000\n"
+"PO-Revision-Date: 2026-03-19 12:43\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Swedish\n"
 "MIME-Version: 1.0\n"
@@ -3337,6 +3337,10 @@ msgstr "Personal kan namnges med Personal ID, om det finns, eller via Namngivnin
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
 msgid "Employee name"
 msgstr "Personal Namn"
+
+#: hrms/api/__init__.py:84
+msgid "Employee not found"
+msgstr "Personal hittades inte"
 
 #. Description of the 'Employee Naming By' (Select) field in DocType 'HR
 #. Settings'
