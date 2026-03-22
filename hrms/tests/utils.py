@@ -189,7 +189,7 @@ class BootStrapTestData:
 				"to_date": "2019-12-31",
 				"leave_types": [
 					{"leave_type": "_Test Leave Type"},
-					{"leave_type": "Test Leave Type LWP"},
+					{"leave_type": "_Test Leave Type LWP"},
 					{"leave_type": "_Test Leave Type Encashment"},
 					{"leave_type": "_Test Leave Type Earned"},
 				],
