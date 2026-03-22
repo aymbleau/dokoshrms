@@ -57,7 +57,7 @@ class TestInterview(HRMSTestSuite):
 		)
 		self.assertIsNotNone(notification)
 
-	@IntegrationTestCase.change_settings("HR Settings", {"send_interview_reminder": 1})
+	@HRMSTestSuite.change_settings("HR Settings", {"send_interview_reminder": 1})
 	def test_notification_for_scheduling(self):
 		from hrms.hr.doctype.interview.interview import send_interview_reminder
 
@@ -81,7 +81,7 @@ class TestInterview(HRMSTestSuite):
 		time.sleep(1)
 		self.assertTrue(get_email_by_subject("Subject: Interview Reminder"))
 
-	@IntegrationTestCase.change_settings("HR Settings", {"send_interview_feedback_reminder": 1})
+	@HRMSTestSuite.change_settings("HR Settings", {"send_interview_feedback_reminder": 1})
 	def test_notification_for_feedback_submission(self):
 		from hrms.hr.doctype.interview.interview import send_daily_feedback_reminder
 

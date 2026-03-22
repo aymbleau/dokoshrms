@@ -2,7 +2,6 @@
 # See license.txt
 
 import frappe
-from frappe.tests import IntegrationTestCase
 from frappe.utils import flt, nowdate, random_string, today
 
 from erpnext import get_company_currency
@@ -538,7 +537,7 @@ class TestExpenseClaim(HRMSTestSuite):
 		self.assertEqual(dimensions.project, project)
 		self.assertEqual(dimensions.cost_center, expense_claim.cost_center)
 
-	@IntegrationTestCase.change_settings(
+	@HRMSTestSuite.change_settings(
 		"System Settings",
 		{"float_precision": 2},
 	)
