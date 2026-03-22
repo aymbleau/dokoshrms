@@ -1,5 +1,4 @@
 import frappe
-from frappe.tests import IntegrationTestCase
 from frappe.utils import flt, get_last_day, getdate, month_diff
 
 from erpnext.setup.doctype.employee.test_employee import make_employee
@@ -10,6 +9,7 @@ from hrms.hr.doctype.holiday_list_assignment.test_holiday_list_assignment import
 from hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry import process_expired_allocation
 from hrms.regional.france.hr.utils import allocate_earned_leaves, daterange
 from hrms.regional.france.tests.utils import setup_tests_for_france
+from hrms.tests.utils import HRMSTestSuite
 
 PERIODS = [
 	("2018-06-01", "2019-05-31"),
@@ -24,7 +24,7 @@ PERIODS = [
 ]
 
 
-class TestFranceLeavesCalculation(IntegrationTestCase):
+class TestFranceLeavesCalculation(HRMSTestSuite):
 	@classmethod
 	def setUpClass(cls):
 		setup_tests_for_france()
