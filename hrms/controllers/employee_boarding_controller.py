@@ -156,7 +156,7 @@ class EmployeeBoardingController(Document):
 
 
 @frappe.whitelist()
-def get_onboarding_details(parent, parenttype):
+def get_onboarding_details(parent: str, parenttype: str):
 	return frappe.get_all(
 		"Employee Boarding Activity",
 		fields=[
@@ -172,6 +172,7 @@ def get_onboarding_details(parent, parenttype):
 		filters={"parent": parent, "parenttype": parenttype},
 		order_by="idx",
 	)
+
 
 # TODO: trigger this function on task update also
 def update_employee_boarding_status(project, method=None):
