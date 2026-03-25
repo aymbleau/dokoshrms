@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-03-08 09:41+0000\n"
-"PO-Revision-Date: 2026-03-09 10:36\n"
+"POT-Creation-Date: 2026-03-22 09:44+0000\n"
+"PO-Revision-Date: 2026-03-23 13:22\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Russian\n"
 "MIME-Version: 1.0\n"
@@ -1360,7 +1360,6 @@ msgid "Attendance ID"
 msgstr "ID посещения"
 
 #. Label of the attendance (Link) field in DocType 'Employee Checkin'
-#: hrms/hr/doctype/attendance/attendance_list.js:122
 #: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.js:102
 #: hrms/hr/doctype/employee_checkin/employee_checkin.json
 msgid "Attendance Marked"
@@ -1403,7 +1402,7 @@ msgstr "Посещаемость обновлена"
 msgid "Attendance Warnings"
 msgstr "Предупреждения о посещаемости"
 
-#: hrms/hr/doctype/attendance/attendance.py:95
+#: hrms/hr/doctype/attendance/attendance.py:97
 msgid "Attendance date {0} can not be less than employee {1}'s joining date: {2}"
 msgstr "Дата посещения {0} не может быть меньше даты прихода сотрудника {1}: {2}"
 
@@ -1411,11 +1410,11 @@ msgstr "Дата посещения {0} не может быть меньше д
 msgid "Attendance for all the employees under this criteria has been marked already."
 msgstr "Посещаемость всех сотрудников по данному критерию уже отмечена."
 
-#: hrms/hr/doctype/attendance/attendance.py:153
+#: hrms/hr/doctype/attendance/attendance.py:155
 msgid "Attendance for employee {0} is already marked for an overlapping shift {1}: {2}"
 msgstr "Посещаемость сотрудника {0} уже отмечена для перекрывающейся смены {1}: {2}"
 
-#: hrms/hr/doctype/attendance/attendance.py:107
+#: hrms/hr/doctype/attendance/attendance.py:109
 msgid "Attendance for employee {0} is already marked for the date {1}: {2}"
 msgstr "Явка сотрудника {0} уже отмечена на дату {1}: {2}"
 
@@ -1427,7 +1426,7 @@ msgstr "Посещаемость для сотрудника {0} уже отме
 msgid "Attendance for the following dates will be skipped/overwritten on submission"
 msgstr "Посещение следующих дат будет пропущено/переписано при подаче заявки"
 
-#: hrms/hr/doctype/attendance/attendance_list.js:102
+#: hrms/hr/doctype/attendance/attendance_list.js:101
 msgid "Attendance from {0} to {1} has already been marked for the Employee {2}"
 msgstr "Посещаемость с {0} по {1} уже отмечена для сотрудника {2}"
 
@@ -1442,6 +1441,10 @@ msgstr "Ожидается присутствие этих сотруднико�
 #: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.js:291
 msgid "Attendance marked successfully"
 msgstr "Посещаемость отмечена успешно"
+
+#: hrms/hr/doctype/attendance/attendance.py:404
+msgid "Attendance marked successfully."
+msgstr "Посещаемость отмечена успешно."
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:163
 msgid "Attendance not submitted for {0} as it is a Holiday."
@@ -1738,6 +1741,14 @@ msgstr "Массовое назначение политики отпусков"
 msgid "Bulk Salary Structure Assignment"
 msgstr "Массовое назначение структуры заработной платы"
 
+#: hrms/hr/doctype/attendance/attendance.py:398
+msgid "Bulk attendance marking is already in progress for employee {0}. You can monitor the job status {1}"
+msgstr ""
+
+#: hrms/hr/doctype/attendance/attendance.py:394
+msgid "Bulk attendance marking is queued with a background job. It may take a while. You can monitor the job status {0}"
+msgstr ""
+
 #. Description of the 'Calculate Final Score based on Formula' (Check) field in
 #. DocType 'Appraisal Cycle'
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
@@ -1832,7 +1843,7 @@ msgstr "Невозможно создать или изменить транза
 msgid "Cannot find active Leave Period"
 msgstr "Невозможно найти активный период отпуска"
 
-#: hrms/hr/doctype/attendance/attendance.py:187
+#: hrms/hr/doctype/attendance/attendance.py:189
 msgid "Cannot mark attendance for an Inactive employee {0}"
 msgstr "Невозможно отметить присутствие неактивного сотрудника {0}"
 
@@ -1891,7 +1902,7 @@ msgstr "Изменение KRA в этой родительской цели п�
 msgid "Check <a href='/app/List/Error Log?reference_doctype={0}'>{1}</a> for more details"
 msgstr "Проверьте <a href='/app/List/Error Log?reference_doctype={0}'>{1}</a> для более подробной информации"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1576
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1582
 msgid "Check Error Log {0} for more details."
 msgstr "Более подробную информацию смотрите в журнале ошибок {0}."
 
@@ -2005,7 +2016,7 @@ msgstr "Претензии"
 msgid "Cleared"
 msgstr "Очищено"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.js:292
+#: hrms/payroll/doctype/salary_slip/salary_slip.js:300
 msgid "Click {0} to change the configuration and then resave salary slip"
 msgstr "Нажмите {0}, чтобы изменить конфигурацию, а затем повторно сохранить зарплатную квитанцию"
 
@@ -2067,7 +2078,7 @@ msgstr "Свойства компонентов и ссылки "
 msgid "Condition & Formula"
 msgstr "Условие и формула"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:8
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:9
 #: hrms/payroll/doctype/salary_structure/salary_structure.js:12
 msgid "Condition and Formula Help"
 msgstr "Помощь по условию и формуле"
@@ -2100,7 +2111,7 @@ msgstr "Рассмотрите льготный период"
 #. Label of the consider_marked_attendance_on_holidays (Check) field in DocType
 #. 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
-#: hrms/payroll/doctype/salary_slip/salary_slip.js:282
+#: hrms/payroll/doctype/salary_slip/salary_slip.js:287
 msgid "Consider Marked Attendance on Holidays"
 msgstr "Рассмотрите возможность посещения занятий в праздничные дни"
 
@@ -2111,7 +2122,7 @@ msgstr "Рассмотрите декларацию об освобождени�
 #. Label of the consider_unmarked_attendance_as (Select) field in DocType
 #. 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
-#: hrms/payroll/doctype/salary_slip/salary_slip.js:282
+#: hrms/payroll/doctype/salary_slip/salary_slip.js:286
 msgid "Consider Unmarked Attendance As"
 msgstr "Рассматривайте неотмеченное присутствие как"
 
@@ -2133,7 +2144,7 @@ msgstr "Контактный номер"
 msgid "Copy of Invitation/Announcement"
 msgstr "Копия приглашения/объявления"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1639
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1647
 msgid "Could not submit some Salary Slips: {}"
 msgstr "Не удалось отправить некоторые расчетные листки: {}"
 
@@ -2233,7 +2244,7 @@ msgstr "Создание оценки"
 msgid "Creating Payment Entries......"
 msgstr "Создание платежных записей......"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1599
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1605
 msgid "Creating Salary Slips..."
 msgstr "Создание расчетных листков..."
 
@@ -2662,7 +2673,7 @@ msgstr "Внутренний"
 msgid "Duplicate Assignment"
 msgstr ""
 
-#: hrms/hr/doctype/attendance/attendance.py:112
+#: hrms/hr/doctype/attendance/attendance.py:114
 msgid "Duplicate Attendance"
 msgstr "Дублировать отметку о посещаемости"
 
@@ -3344,7 +3355,7 @@ msgstr "Имя сотрудника"
 msgid "Employee records are created using the selected option"
 msgstr "Записи сотрудников создаются с помощью выбранного параметра"
 
-#: hrms/hr/doctype/shift_type/shift_type.py:323
+#: hrms/hr/doctype/shift_type/shift_type.py:325
 msgid "Employee was marked Absent due to missing Employee Checkins."
 msgstr "Сотрудник был отмечен как отсутствующий из-за отсутствия отметок о входе."
 
@@ -3352,7 +3363,7 @@ msgstr "Сотрудник был отмечен как отсутствующи
 msgid "Employee was marked Absent for not meeting the working hours threshold."
 msgstr "Сотрудник был отмечен как отсутствующий за неполное выполнение установленного рабочего времени."
 
-#: hrms/hr/doctype/shift_type/shift_type.py:452
+#: hrms/hr/doctype/shift_type/shift_type.py:459
 msgid "Employee was marked Absent for other half due to missing Employee Checkins."
 msgstr "Сотрудник был отмечен отсутствующим на второй половине дня из-за отсутствующих отметок о входе/выходе."
 
@@ -3384,11 +3395,11 @@ msgstr "Сотрудник {0} уже подал заявку на {1} в пер
 msgid "Employee {0} has already claimed the benefit '{1}' for {2} ({3}).<br>To prevent overpayments, only one claim per benefit type is allowed in each payroll cycle."
 msgstr "Сотрудник {0} уже подал заявку на пособие '{1}' для {2} ({3}).<br>Во избежание переплат допускается только одно заявление на каждый тип пособия в каждом расчетном периоде."
 
-#: hrms/hr/doctype/attendance/attendance.py:246
+#: hrms/hr/doctype/attendance/attendance.py:248
 msgid "Employee {0} is not active or does not exist"
 msgstr "Сотрудник {0} не активен или не существует"
 
-#: hrms/hr/doctype/attendance/attendance.py:222
+#: hrms/hr/doctype/attendance/attendance.py:224
 msgid "Employee {0} is on Leave on {1}"
 msgstr "Сотрудник {0} в отпуске {1}"
 
@@ -3396,7 +3407,7 @@ msgstr "Сотрудник {0} в отпуске {1}"
 msgid "Employee {0} not found in Training Event Participants."
 msgstr "Сотрудник {0} не найден среди участников обучающего мероприятия."
 
-#: hrms/hr/doctype/attendance/attendance.py:215
+#: hrms/hr/doctype/attendance/attendance.py:217
 msgid "Employee {0} on Half day on {1}"
 msgstr "Сотрудник {0} на половине дня {1}"
 
@@ -3724,7 +3735,7 @@ msgstr "Экзамен"
 msgid "Exchange rate of Payment Entry against Employee Advance"
 msgstr "Обменный курс платежной записи против аванса сотрудника"
 
-#: hrms/hr/doctype/attendance/attendance_list.js:85
+#: hrms/hr/doctype/attendance/attendance_list.js:84
 msgid "Exclude Holidays"
 msgstr "Исключить праздники"
 
@@ -3829,9 +3840,9 @@ msgstr "Интервью при увольнении {0} уже существу
 msgid "Exit Questionnaire"
 msgstr "Анкета при увольнении"
 
-#: hrms/hr/doctype/exit_interview/test_exit_interview.py:116
-#: hrms/hr/doctype/exit_interview/test_exit_interview.py:126
-#: hrms/hr/doctype/exit_interview/test_exit_interview.py:128 hrms/setup.py:481
+#: hrms/hr/doctype/exit_interview/test_exit_interview.py:110
+#: hrms/hr/doctype/exit_interview/test_exit_interview.py:120
+#: hrms/hr/doctype/exit_interview/test_exit_interview.py:122 hrms/setup.py:481
 #: hrms/setup.py:483 hrms/setup.py:504
 msgid "Exit Questionnaire Notification"
 msgstr "Уведомление о анкете при увольнении"
@@ -3930,7 +3941,7 @@ msgstr "Итоги заявки на возмещение расходов"
 #. Label of the expense_type (Data) field in DocType 'Expense Claim Type'
 #. Label of a Link in the Expenses Workspace
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/doctype/expense_claim/expense_claim.py:739
+#: hrms/hr/doctype/expense_claim/expense_claim.py:743
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/expense_claim_type/expense_claim_type.json
 #: hrms/hr/workspace/expenses/expenses.json
@@ -4221,7 +4232,7 @@ msgstr "Первый день"
 msgid "First Name "
 msgstr "Имя "
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1559
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1565
 msgid "Fiscal Year {0} not found"
 msgstr "Финансовый год {0} не найден"
 
@@ -4286,7 +4297,7 @@ msgstr "Для обозначения "
 
 #. Label of the employee (Link) field in DocType 'Employee Performance
 #. Feedback'
-#: hrms/hr/doctype/attendance/attendance_list.js:29
+#: hrms/hr/doctype/attendance/attendance_list.js:28
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json
 msgid "For Employee"
 msgstr "Для сотрудника"
@@ -5230,10 +5241,10 @@ msgstr "Детали интервью"
 msgid "Interview Feedback"
 msgstr "Отзыв об интервью"
 
-#: hrms/hr/doctype/interview/test_interview.py:312
-#: hrms/hr/doctype/interview/test_interview.py:321
-#: hrms/hr/doctype/interview/test_interview.py:323
-#: hrms/hr/doctype/interview/test_interview.py:330 hrms/setup.py:467
+#: hrms/hr/doctype/interview/test_interview.py:309
+#: hrms/hr/doctype/interview/test_interview.py:318
+#: hrms/hr/doctype/interview/test_interview.py:320
+#: hrms/hr/doctype/interview/test_interview.py:327 hrms/setup.py:467
 #: hrms/setup.py:469 hrms/setup.py:502
 msgid "Interview Feedback Reminder"
 msgstr "Напоминание об отзыве на интервью"
@@ -5246,10 +5257,10 @@ msgstr "Отзыв об интервью {0} успешно отправлен"
 msgid "Interview Not Rescheduled"
 msgstr "Интервью не перепланировано"
 
-#: hrms/hr/doctype/interview/test_interview.py:296
-#: hrms/hr/doctype/interview/test_interview.py:305
-#: hrms/hr/doctype/interview/test_interview.py:307
-#: hrms/hr/doctype/interview/test_interview.py:329 hrms/setup.py:455
+#: hrms/hr/doctype/interview/test_interview.py:293
+#: hrms/hr/doctype/interview/test_interview.py:302
+#: hrms/hr/doctype/interview/test_interview.py:304
+#: hrms/hr/doctype/interview/test_interview.py:326 hrms/setup.py:455
 #: hrms/setup.py:457 hrms/setup.py:498
 msgid "Interview Reminder"
 msgstr "Напоминание об интервью"
@@ -5391,7 +5402,7 @@ msgstr "Неверный счет для выплаты заработной п�
 msgid "Invalid Shift Times"
 msgstr "Недопустимое время смены"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:987
+#: hrms/hr/doctype/expense_claim/expense_claim.py:991
 msgid "Invalid parameters provided. Please pass the required arguments."
 msgstr "Предоставлены неверные параметры. Пожалуйста, передайте необходимые аргументы."
 
@@ -6394,9 +6405,9 @@ msgstr "Вручную"
 msgid "Mar"
 msgstr "Mar"
 
-#: hrms/hr/doctype/attendance/attendance_list.js:17
-#: hrms/hr/doctype/attendance/attendance_list.js:25
-#: hrms/hr/doctype/attendance/attendance_list.js:135
+#: hrms/hr/doctype/attendance/attendance_list.js:16
+#: hrms/hr/doctype/attendance/attendance_list.js:24
+#: hrms/hr/doctype/attendance/attendance_list.js:125
 #: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.js:232
 #: hrms/hr/doctype/shift_type/shift_type.js:13
 msgid "Mark Attendance"
@@ -6423,7 +6434,7 @@ msgstr "Отметить как «В процессе»"
 msgid "Mark as {0}"
 msgstr "Отметить как {0}"
 
-#: hrms/hr/doctype/attendance/attendance_list.js:109
+#: hrms/hr/doctype/attendance/attendance_list.js:108
 msgid "Mark attendance as {0} for {1} on selected dates?"
 msgstr "Отметить посещаемость как {0} для {1} в выбранные даты?"
 
@@ -6954,7 +6965,7 @@ msgstr "Элементы не выбраны"
 msgid "No leave allocation found for {0} for {1} on given date."
 msgstr "Не найдено распределение отпуска для {0} для {1} на указанную дату."
 
-#: hrms/hr/doctype/attendance/attendance.py:232
+#: hrms/hr/doctype/attendance/attendance.py:234
 msgid "No leave record found for employee {0} on {1}"
 msgstr "Не найдена запись об отпуске для сотрудника {0} на {1}"
 
@@ -6979,7 +6990,7 @@ msgstr "Количество должностей"
 msgid "No replies from"
 msgstr "Нет ответов от"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1625
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1633
 msgid "No salary slip found to submit for the above selected criteria OR salary slip already submitted"
 msgstr "Не найдено расчетного листа по зарплате для отправки по выбранным выше критериям ИЛИ расчетный лист уже отправлен"
 
@@ -7296,7 +7307,7 @@ msgstr "Общий средний рейтинг"
 msgid "Overlapping Attendance Request"
 msgstr "Запрос на перекрывающееся присутствие"
 
-#: hrms/hr/doctype/attendance/attendance.py:158
+#: hrms/hr/doctype/attendance/attendance.py:160
 msgid "Overlapping Shift Attendance"
 msgstr "Посещаемость перекрывающихся смен"
 
@@ -7387,11 +7398,11 @@ msgstr "Подана заявка на сверхурочную работу"
 msgid "Overtime Slip created for {0} employee(s)"
 msgstr "Создан талон сверхурочной работы для {0} сотрудников"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1286
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1290
 msgid "Overtime Slip creation is queued. It may take a few minutes"
 msgstr "Создание заявки на сверхурочную работу поставлено в очередь. Это может занять несколько минут"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1310
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1314
 msgid "Overtime Slip submission is queued. It may take a few minutes"
 msgstr "Подача заявления на сверхурочную работу поставлена в очередь. Это может занять несколько минут"
 
@@ -7552,7 +7563,7 @@ msgstr "Помощь в расчете платежных дней"
 msgid "Payment Days Dependency"
 msgstr "Зависимость от дней оплаты"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.js:282
+#: hrms/payroll/doctype/salary_slip/salary_slip.js:284
 msgid "Payment Days calculations are based on these Payroll Settings"
 msgstr "Расчеты дней оплаты производятся на основе этих настроек расчета заработной платы."
 
@@ -7561,7 +7572,7 @@ msgstr "Расчеты дней оплаты производятся на ос�
 msgid "Payment and Accounting"
 msgstr "Оплата и учет"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1136
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1140
 msgid "Payment of {0} from {1} to {2}"
 msgstr "Выплата {0} с {1} до {2}"
 
@@ -7596,7 +7607,7 @@ msgstr "Выплата невостребованной суммы в после
 msgid "Payroll"
 msgstr "Расчет зарплаты"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.js:282
+#: hrms/payroll/doctype/salary_slip/salary_slip.js:285
 msgid "Payroll Based On"
 msgstr "Расчет заработной платы на основе"
 
@@ -7902,7 +7913,7 @@ msgstr "Сначала выберите компанию."
 msgid "Please select a csv file"
 msgstr "Пожалуйста, выберите CSV-файл"
 
-#: hrms/hr/doctype/attendance/attendance.py:384
+#: hrms/hr/doctype/attendance/attendance.py:386
 msgid "Please select a date."
 msgstr "Пожалуйста, выберите дату."
 
@@ -8752,7 +8763,7 @@ msgstr "Строка #{0}: компонент {1} имеет включенны�
 msgid "Row #{0}: Timesheet amount will overwrite the Earning component amount for the Salary Component {1}"
 msgstr "Строка #{0}: Сумма табеля учета рабочего времени заменит сумму компонента заработка для компонента зарплаты {1}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:955
+#: hrms/hr/doctype/expense_claim/expense_claim.py:959
 msgid "Row No {0}: Amount cannot be greater than the Outstanding Amount against Expense Claim {1}. Outstanding Amount is {2}"
 msgstr "Номер строки {0}: Сумма не может быть больше суммы задолженности по претензии на возмещение расходов {1}. Сумма задолженности составляет {2}"
 
@@ -8996,7 +9007,7 @@ msgstr "Расчетный лист сотрудника {0} уже создан
 msgid "Salary Slip submission is queued. It may take a few minutes"
 msgstr "Подача заявления о зарплате поставлена в очередь. Это может занять несколько минут"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1564
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1570
 msgid "Salary Slip {0} failed for Payroll Entry {1}"
 msgstr "Расчетный листок {0} не подошел для ввода заработной платы {1}"
 
@@ -9018,11 +9029,11 @@ msgstr "Созданы зарплатные листки"
 msgid "Salary Slips Submitted"
 msgstr "Представленные расчетные листы"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1606
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1612
 msgid "Salary Slips already exist for employees {}, and will not be processed by this payroll."
 msgstr "Зарплатные листки уже существуют для сотрудников {} и не будут обработаны этой платежной ведомостью."
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1631
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1639
 msgid "Salary Slips submitted for period from {0} to {1}"
 msgstr "Расчетные листки, представленные за период с {0} по {1}"
 
@@ -9196,7 +9207,7 @@ msgstr "Выберите месяц для отмены LWP"
 msgid "Select Payment Account to make Bank Entry"
 msgstr "Выберите счет для совершения банковского перевода"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1769
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1783
 msgid "Select Payroll Frequency."
 msgstr "Выберите периодичность выплаты заработной платы."
 
@@ -9421,7 +9432,7 @@ msgstr "Установить начальный баланс по доходам
 msgid "Set optional filters to fetch employees in the appraisee list"
 msgstr "Установите дополнительные фильтры для извлечения сотрудников из списка аттестуемых"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:738
+#: hrms/hr/doctype/expense_claim/expense_claim.py:742
 msgid "Set the default account for the {0} {1}"
 msgstr "Установить учетную запись по умолчанию для {0} {1}"
 
@@ -9948,7 +9959,7 @@ msgstr "Подано через Payroll Entry"
 msgid "Submitting Salary Slips and creating Journal Entry..."
 msgstr "Отправка расчетных листков и создание журнальных записей..."
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1686
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1694
 msgid "Submitting Salary Slips..."
 msgstr "Отправка расчетных листков..."
 
@@ -10915,15 +10926,15 @@ msgstr "Невостребованная сумма (валюта компани
 msgid "Under Review"
 msgstr "На рассмотрении"
 
-#: hrms/hr/doctype/attendance/attendance.py:266
+#: hrms/hr/doctype/attendance/attendance.py:268
 msgid "Unlinked Attendance record from Employee Checkins: {}"
 msgstr "Несвязанная запись о посещаемости из проверок сотрудников: {}"
 
-#: hrms/hr/doctype/attendance/attendance.py:269
+#: hrms/hr/doctype/attendance/attendance.py:271
 msgid "Unlinked logs"
 msgstr "Несвязанные журналы"
 
-#: hrms/hr/doctype/attendance/attendance_list.js:91
+#: hrms/hr/doctype/attendance/attendance_list.js:90
 msgid "Unmarked Attendance for days"
 msgstr "Неотмеченная посещаемость в течение дней"
 
