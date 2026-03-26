@@ -1,11 +1,14 @@
 import os
 
 import frappe
+from frappe.core.doctype.custom_docperm.custom_docperm import update_custom_docperm
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 from frappe.desk.page.setup_wizard.install_fixtures import (
 	_,  # NOTE: this is not the real translation function
 )
 from frappe.desk.page.setup_wizard.setup_wizard import make_records
+from frappe.installer import update_site_config
+from frappe.permissions import add_permission
 
 from hrms.overrides.company import delete_company_fixtures
 
@@ -893,13 +896,22 @@ def get_salary_slip_loan_fields():
 	}
 
 
-def make_people_workspace_standard():
-	if frappe.db.exists("Workspace Sidebar", "People"):
-		frappe.db.set_value("Workspace Sidebar", "People", "standard", 1)
+# Add default permission
+def add_docperms():
+	role_permissions = {
+		"HR User": {
+			"Role": {"read": 1},
+			"Currency": {"read": 1},
+		},
+		"HR Manager": {
+			"Role": {"read": 1},
+			"Currency": {"read": 1},
+			"Email Account": {"read": 1},
+		},
+	}
 
-
-def setup_repost_defaults():
-	accounts_settings = frappe.get_doc("Accounts Settings")
-	for x in frappe.get_hooks("repost_allowed_doctypes"):
-		accounts_settings.append("repost_allowed_types", {"document_type": x})
-	accounts_settings.save()
+	for role, permissions in role_permissions.items():
+		for doctype, ptypes in permissions.items():
+			docperm = add_permission(doctype, role)
+			if docperm:
+				update_custom_docperm(docperm, ptypes)
