@@ -4,7 +4,7 @@
 		<h2 class="text-base font-semibold text-gray-800">{{ __("Expenses") }} </h2>
 		<div class="flex flex-row gap-3 items-center">
 			<span class="text-base font-semibold text-gray-800">
-				{{ formatCurrency(expenseClaim.total_claimed_amount, currency) }}
+				{{ formatCurrency(expenseClaim.total_claimed_amount, expenseClaim.currency) }}
 			</span>
 			<!-- <Button
 				v-if="!isReadOnly" // @dokos
@@ -40,7 +40,7 @@
 									{{
 										__("{0}: {1}", [
 											__("Sanctioned"),
-											formatCurrency(item.sanctioned_amount || 0, currency),
+											formatCurrency(item.sanctioned_amount || 0, expenseClaim.currency),
 										])
 									}}
 								</span>
@@ -53,7 +53,7 @@
 					</div>
 					<div class="flex flex-row justify-end items-center gap-2">
 						<span class="text-gray-700 font-normal rounded text-base">
-							{{ formatCurrency(item.amount, currency) }}
+							{{ formatCurrency(item.amount, expenseClaim.currency) }}
 						</span>
 						<FeatherIcon name="chevron-right" class="h-5 w-5 text-gray-500" />
 					</div>
@@ -145,10 +145,6 @@ import { updateCurrencyLabels, updateBaseFieldsAmount } from "@/composables/useC
 const props = defineProps({
 	expenseClaim: {
 		type: Object,
-		required: true,
-	},
-	currency: {
-		type: String,
 		required: true,
 	},
 	isReadOnly: {
@@ -266,8 +262,8 @@ watch(
 	() => {
 		if (expenseItem.value) {
 			updateBaseFieldsAmount({
-				doc: expenseItem.value, 
-				fields: ['amount', 'sanctioned_amount'], 
+				doc: expenseItem.value,
+				fields: ['amount', 'sanctioned_amount'],
 				exchangeRate: props.expenseClaim.exchange_rate,
 			});
 		}
@@ -280,8 +276,8 @@ watch(
 		if (props.expenseClaim.expenses) {
 			props.expenseClaim.expenses.forEach(row => {
 				updateBaseFieldsAmount({
-					doc:row,
-					fields:['amount', 'sanctioned_amount'],
+					doc: row,
+					fields: ['amount', 'sanctioned_amount'],
 					exchangeRate: exchangeRate
 				});
 			});
