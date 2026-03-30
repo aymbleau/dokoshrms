@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-03-22 09:44+0000\n"
-"PO-Revision-Date: 2026-03-23 13:22\n"
+"POT-Creation-Date: 2026-03-29 09:45+0000\n"
+"PO-Revision-Date: 2026-03-30 13:52\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Thai\n"
 "MIME-Version: 1.0\n"
@@ -1076,7 +1076,7 @@ msgstr "ภาพรวมการประเมินผล"
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/appraisal_template/appraisal_template.json
-#: hrms/hr/doctype/appraisee/appraisee.json hrms/setup.py:162
+#: hrms/hr/doctype/appraisee/appraisee.json hrms/setup.py:161
 #: hrms/workspace_sidebar/performance.json
 msgid "Appraisal Template"
 msgstr "แม่แบบการประเมินผล"
@@ -1165,7 +1165,7 @@ msgstr "อนุมัติแล้ว"
 msgid "Approver"
 msgstr "ผู้อนุมัติ"
 
-#: hrms/setup.py:133 hrms/setup.py:235
+#: hrms/setup.py:132 hrms/setup.py:235
 msgid "Approvers"
 msgstr "ผู้อนุมัติ"
 
@@ -1314,8 +1314,8 @@ msgstr "พยายาม"
 
 #. Name of a DocType
 #. Label of the attendance (Select) field in DocType 'Training Event Employee'
-#. Label of a Card Break in the People Workspace
-#. Label of a Link in the People Workspace
+#. Label of a Card Break in the HR Setup Workspace
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Card Break in the Shift & Attendance Workspace
 #. Label of a Link in the Shift & Attendance Workspace
 #. Option for the 'Calculate Payroll Working Days Based On' (Select) field in
@@ -1323,7 +1323,7 @@ msgstr "พยายาม"
 #: frontend/src/components/BottomTabs.vue:48
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/training_event_employee/training_event_employee.json
-#: hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 #: hrms/overrides/dashboard_overrides.py:10
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
@@ -1367,13 +1367,13 @@ msgstr "บันทึกการเข้างานแล้ว"
 
 #. Label of the attendance_request (Link) field in DocType 'Attendance'
 #. Name of a DocType
-#. Label of a Link in the People Workspace
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Shift & Attendance Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/attendance/attendance.js:18
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/attendance_request/attendance_request.json
-#: hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Attendance Request"
@@ -2005,7 +2005,7 @@ msgstr "จำนวนเงินที่อ้างโดยพนักง
 
 #. Label of a Card Break in the Expenses Workspace
 #: hrms/hr/workspace/expenses/expenses.json
-#: hrms/overrides/dashboard_overrides.py:84
+#: hrms/overrides/dashboard_overrides.py:87
 msgid "Claims"
 msgstr "การเบิก"
 
@@ -2050,11 +2050,12 @@ msgstr "ข้อมูลบริษัท"
 
 #. Name of a DocType
 #. Label of the compensatory_request (Link) field in DocType 'Leave Allocation'
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Leaves Workspace
-#. Label of a Link in the People Workspace
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.json
 #: hrms/hr/doctype/leave_allocation/leave_allocation.json
-#: hrms/hr/workspace/leaves/leaves.json hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr/workspace/leaves/leaves.json
 msgid "Compensatory Leave Request"
 msgstr "คำขอลาชดเชย"
 
@@ -2374,12 +2375,13 @@ msgstr "สรุปงานประจำวัน"
 #. Label of the daily_work_summary_group (Link) field in DocType 'Daily Work
 #. Summary'
 #. Name of a DocType
-#. Label of a Link in the People Workspace
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Tenure Workspace
 #: hrms/hr/doctype/daily_work_summary/daily_work_summary.json
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 #: hrms/hr/page/team_updates/team_updates.js:12
-#: hrms/hr/workspace/people/people.json hrms/hr/workspace/tenure/tenure.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr/workspace/tenure/tenure.json
 msgid "Daily Work Summary Group"
 msgstr "กลุ่มสรุปงานประจำวัน"
 
@@ -2389,10 +2391,11 @@ msgid "Daily Work Summary Group User"
 msgstr "ผู้ใช้กลุ่มสรุปงานประจำวัน"
 
 #. Name of a report
-#. Label of a Link in the People Workspace
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Tenure Workspace
 #: hrms/hr/report/daily_work_summary_replies/daily_work_summary_replies.json
-#: hrms/hr/workspace/people/people.json hrms/hr/workspace/tenure/tenure.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr/workspace/tenure/tenure.json
 msgid "Daily Work Summary Replies"
 msgstr "การตอบกลับสรุปงานประจำวัน"
 
@@ -2419,7 +2422,7 @@ msgstr "วันที่และเหตุผล"
 msgid "Dates Based On"
 msgstr "วันที่ตาม"
 
-#: hrms/setup.py:121
+#: hrms/setup.py:120
 msgid "Days for which Holidays are blocked for this department."
 msgstr "วันที่ซึ่งวันหยุดถูกบล็อกสำหรับแผนกนี้"
 
@@ -2530,15 +2533,15 @@ msgstr "บัญชีธนาคาร/เงินสดเริ่มต�
 msgid "Default Base Pay"
 msgstr "ค่าจ้างพื้นฐานเริ่มต้น"
 
-#: hrms/setup.py:81
+#: hrms/setup.py:80
 msgid "Default Employee Advance Account"
 msgstr "บัญชีเงินทดรองจ่ายพนักงานเริ่มต้น"
 
-#: hrms/setup.py:73
+#: hrms/setup.py:72
 msgid "Default Expense Claim Payable Account"
 msgstr "บัญชีเจ้าหนี้ค่าใช้จ่ายเริ่มต้น"
 
-#: hrms/overrides/company.py:133 hrms/setup.py:96
+#: hrms/overrides/company.py:133 hrms/setup.py:95
 msgid "Default Payroll Payable Account"
 msgstr "บัญชีเจ้าหนี้เงินเดือนเริ่มต้น"
 
@@ -2861,20 +2864,20 @@ msgstr "ยอดคงเหลือเงินล่วงหน้าพน
 
 #. Name of a report
 #. Label of a Link in the Expenses Workspace
-#. Label of a Link in the People Workspace
+#. Label of a Link in the HR Setup Workspace
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.json
 #: hrms/hr/workspace/expenses/expenses.json
-#: hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
 msgid "Employee Advance Summary"
 msgstr "สรุปเงินล่วงหน้าพนักงาน"
 
 #. Name of a report
-#. Label of a Link in the People Workspace
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Tenure Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/employee_analytics/employee_analytics.json
-#: hrms/hr/workspace/people/people.json hrms/hr/workspace/tenure/tenure.json
-#: hrms/workspace_sidebar/tenure.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr/workspace/tenure/tenure.json hrms/workspace_sidebar/tenure.json
 msgid "Employee Analytics"
 msgstr "การวิเคราะห์ข้อมูลพนักงาน"
 
@@ -2924,12 +2927,12 @@ msgid "Employee Benefits"
 msgstr "สวัสดิการพนักงาน"
 
 #. Name of a report
-#. Label of a Link in the People Workspace
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Tenure Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/employee_birthday/employee_birthday.json
-#: hrms/hr/workspace/people/people.json hrms/hr/workspace/tenure/tenure.json
-#: hrms/workspace_sidebar/tenure.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr/workspace/tenure/tenure.json hrms/workspace_sidebar/tenure.json
 msgid "Employee Birthday"
 msgstr "วันเกิดพนักงาน"
 
@@ -2939,11 +2942,11 @@ msgid "Employee Boarding Activity"
 msgstr "กิจกรรมการเริ่มงานของพนักงาน"
 
 #. Name of a DocType
-#. Label of a Link in the People Workspace
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Shift & Attendance Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/employee_checkin/employee_checkin.json
-#: hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Employee Checkin"
@@ -3009,12 +3012,12 @@ msgid "Employee Exit Settings"
 msgstr "การตั้งค่าการพ้นสภาพของพนักงาน"
 
 #. Name of a report
-#. Label of a Link in the People Workspace
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Tenure Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/employee_exits/employee_exits.json
-#: hrms/hr/workspace/people/people.json hrms/hr/workspace/tenure/tenure.json
-#: hrms/workspace_sidebar/tenure.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr/workspace/tenure/tenure.json hrms/workspace_sidebar/tenure.json
 msgid "Employee Exits"
 msgstr "การพ้นสภาพของพนักงาน"
 
@@ -3041,7 +3044,7 @@ msgstr "คะแนนข้อเสนอแนะของพนักงา
 #. Template'
 #. Label of the employee_grade (Link) field in DocType 'Leave Control Panel'
 #. Label of the grade (Link) field in DocType 'Shift Assignment Tool'
-#. Label of a Link in the People Workspace
+#. Label of a Link in the HR Setup Workspace
 #. Label of the grade (Link) field in DocType 'Bulk Salary Structure
 #. Assignment'
 #. Label of a Workspace Sidebar Item
@@ -3053,9 +3056,9 @@ msgstr "คะแนนข้อเสนอแนะของพนักงา
 #: hrms/hr/doctype/employee_separation_template/employee_separation_template.json
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
-#: hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
-#: hrms/workspace_sidebar/people.json
+#: hrms/workspace_sidebar/hr_setup.json
 msgid "Employee Grade"
 msgstr "ระดับพนักงาน"
 
@@ -3102,32 +3105,34 @@ msgid "Employee Info"
 msgstr "ข้อมูลพนักงาน"
 
 #. Name of a report
-#. Label of a Link in the People Workspace
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Tenure Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/employee_information/employee_information.json
-#: hrms/hr/workspace/people/people.json hrms/hr/workspace/tenure/tenure.json
-#: hrms/workspace_sidebar/tenure.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr/workspace/tenure/tenure.json hrms/workspace_sidebar/tenure.json
 msgid "Employee Information"
 msgstr "ข้อมูลพนักงาน"
 
 #. Name of a report
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Leaves Workspace
-#. Label of a Link in the People Workspace
 #: hrms/hr/report/employee_leave_balance/employee_leave_balance.json
-#: hrms/hr/workspace/leaves/leaves.json hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr/workspace/leaves/leaves.json
 msgid "Employee Leave Balance"
 msgstr "ยอดวันลาคงเหลือของพนักงาน"
 
 #. Name of a report
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Leaves Workspace
-#. Label of a Link in the People Workspace
 #: hrms/hr/report/employee_leave_balance_summary/employee_leave_balance_summary.json
-#: hrms/hr/workspace/leaves/leaves.json hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr/workspace/leaves/leaves.json
 msgid "Employee Leave Balance Summary"
 msgstr "สรุปยอดวันลาคงเหลือของพนักงาน"
 
-#: hrms/setup.py:780
+#: hrms/setup.py:768
 msgid "Employee Loan"
 msgstr "เงินกู้พนักงาน"
 
@@ -3429,9 +3434,9 @@ msgstr "พนักงาน: {0} ต้องทำงานครบ {1} ป�
 msgid "Employees HTML"
 msgstr "พนักงาน HTML"
 
-#. Label of a Link in the People Workspace
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/workspace/people/people.json hrms/workspace_sidebar/leaves.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json hrms/workspace_sidebar/leaves.json
 msgid "Employees Working on a Holiday"
 msgstr "พนักงานที่ทำงานในวันหยุด"
 
@@ -3493,7 +3498,7 @@ msgstr "พนักงานที่ทำงานในวันหยุด
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
-#: hrms/setup.py:186 hrms/templates/generators/job_opening.html:141
+#: hrms/setup.py:185 hrms/templates/generators/job_opening.html:141
 msgid "Employment Type"
 msgstr "ประเภทการจ้างงาน"
 
@@ -3650,7 +3655,7 @@ msgstr "เกิดข้อผิดพลาดขณะประมวลผ
 msgid "Estimated Cost Per Position"
 msgstr "ต้นทุนโดยประมาณต่อตำแหน่ง"
 
-#: hrms/overrides/dashboard_overrides.py:52
+#: hrms/overrides/dashboard_overrides.py:55
 msgid "Evaluation"
 msgstr "การประเมิน"
 
@@ -3906,7 +3911,7 @@ msgstr "ชุดทักษะที่คาดหวัง"
 #. Name of a role
 #. Label of the expense_approver (Link) field in DocType 'Expense Claim'
 #: hrms/hr/doctype/employee_advance/employee_advance.json
-#: hrms/hr/doctype/expense_claim/expense_claim.json hrms/setup.py:153
+#: hrms/hr/doctype/expense_claim/expense_claim.json hrms/setup.py:152
 #: hrms/setup.py:241
 msgid "Expense Approver"
 msgstr "ผู้อนุมัติค่าใช้จ่าย"
@@ -4046,7 +4051,7 @@ msgstr "ไม่สามารถสร้าง/ส่ง {0} สำหรั
 msgid "Failed to delete defaults for country {0}."
 msgstr "ไม่สามารถลบค่าเริ่มต้นสำหรับประเทศ {0} ได้"
 
-#: hrms/api/__init__.py:771
+#: hrms/api/__init__.py:787
 msgid "Failed to download PDF: {0}"
 msgstr "ไม่สามารถดาวน์โหลด PDF: {0}"
 
@@ -4666,21 +4671,29 @@ msgstr "ความคืบหน้าของเป้าหมายกล
 msgid "HR"
 msgstr "ฝ่ายบุคคล"
 
-#: hrms/setup.py:59
+#: hrms/setup.py:58
 msgid "HR & Payroll"
 msgstr "ฝ่ายบุคคลและบัญชีเงินเดือน"
 
-#: hrms/setup.py:65
+#: hrms/setup.py:64
 msgid "HR & Payroll Settings"
 msgstr "การตั้งค่าฝ่ายบุคคลและบัญชีเงินเดือน"
 
 #. Name of a DocType
-#. Label of a Link in the People Workspace
+#. Label of a Link in the HR Setup Workspace
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 #: hrms/hr/doctype/leave_application/leave_application.py:218
-#: hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
 msgid "HR Settings"
 msgstr "การตั้งค่าฝ่ายบุคคล"
+
+#. Label of a Desktop Icon
+#. Name of a Workspace
+#. Title of a Workspace Sidebar
+#: hrms/desktop_icon/hr_setup.json hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/workspace_sidebar/hr_setup.json
+msgid "HR Setup"
+msgstr ""
 
 #: hrms/config/desktop.py:5
 msgid "HRMS"
@@ -5860,13 +5873,13 @@ msgstr "การจัดสรรวันลา"
 
 #. Label of the leave_application (Link) field in DocType 'Attendance'
 #. Name of a DocType
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Leaves Workspace
-#. Label of a Link in the People Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/leave_application/leave_application.json
-#: hrms/hr/workspace/leaves/leaves.json hrms/hr/workspace/people/people.json
-#: hrms/workspace_sidebar/leaves.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr/workspace/leaves/leaves.json hrms/workspace_sidebar/leaves.json
 msgid "Leave Application"
 msgstr "ใบลา"
 
@@ -5887,7 +5900,7 @@ msgstr "แม่แบบการแจ้งเตือนการอนุ
 #. Label of the leave_approver (Link) field in DocType 'Leave Application'
 #. Name of a role
 #: hrms/hr/doctype/leave_application/leave_application.json
-#: hrms/hr/doctype/overtime_slip/overtime_slip.json hrms/setup.py:146
+#: hrms/hr/doctype/overtime_slip/overtime_slip.json hrms/setup.py:145
 #: hrms/setup.py:248
 msgid "Leave Approver"
 msgstr "ผู้อนุมัติการลา"
@@ -5925,7 +5938,7 @@ msgstr ""
 #. Label of a Link in the Leaves Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/leave_block_list/leave_block_list.json
-#: hrms/hr/workspace/leaves/leaves.json hrms/setup.py:125
+#: hrms/hr/workspace/leaves/leaves.json hrms/setup.py:124
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Block List"
 msgstr "รายการวันที่ห้ามลา"
@@ -6214,8 +6227,8 @@ msgstr "จำนวนวันที่ลาไปแล้ว"
 #. Label of a Desktop Icon
 #. Label of the leaves_tab (Tab Break) field in DocType 'HR Settings'
 #. Label of the leaves (Float) field in DocType 'Leave Ledger Entry'
+#. Label of a Card Break in the HR Setup Workspace
 #. Name of a Workspace
-#. Label of a Card Break in the People Workspace
 #. Label of the leave_details_section (Tab Break) field in DocType 'Salary
 #. Slip'
 #. Title of a Workspace Sidebar
@@ -6225,7 +6238,8 @@ msgstr "จำนวนวันที่ลาไปแล้ว"
 #: hrms/hr/doctype/leave_policy/leave_policy_dashboard.py:8
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment_dashboard.py:8
 #: hrms/hr/report/leave_ledger/leave_ledger.py:59
-#: hrms/hr/workspace/leaves/leaves.json hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr/workspace/leaves/leaves.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leaves"
@@ -6308,7 +6322,7 @@ msgstr "บัญชีเงินกู้"
 msgid "Loan Product"
 msgstr "ผลิตภัณฑ์สินเชื่อ"
 
-#: hrms/payroll/report/salary_register/salary_register.py:233 hrms/setup.py:773
+#: hrms/payroll/report/salary_register/salary_register.py:233 hrms/setup.py:761
 msgid "Loan Repayment"
 msgstr "การชำระคืนเงินกู้"
 
@@ -6676,11 +6690,11 @@ msgid "Month To Date(Company Currency)"
 msgstr "ตั้งแต่ต้นเดือนจนถึงปัจจุบัน (สกุลเงินบริษัท)"
 
 #. Name of a report
-#. Label of a Link in the People Workspace
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Shift & Attendance Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.json
-#: hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Monthly Attendance Sheet"
@@ -7274,7 +7288,7 @@ msgstr "วันหยุดเลือกได้คือวันหยุ
 
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/page/organizational_chart/organizational_chart.js:4
-#: hrms/workspace_sidebar/people.json
+#: hrms/workspace_sidebar/hr_setup.json
 msgid "Organizational Chart"
 msgstr "แผนผังองค์กร"
 
@@ -7601,7 +7615,7 @@ msgstr "การจ่ายเงินจำนวนที่ไม่ได
 #: hrms/desktop_icon/payroll.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
 #: hrms/overrides/dashboard_overrides.py:37
-#: hrms/overrides/dashboard_overrides.py:77
+#: hrms/overrides/dashboard_overrides.py:80
 #: hrms/payroll/workspace/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Payroll"
@@ -7621,7 +7635,7 @@ msgstr "การแก้ไขเงินเดือน"
 msgid "Payroll Correction Child"
 msgstr "การแก้ไขเงินเดือน บุตร"
 
-#: hrms/setup.py:111 hrms/setup.py:281
+#: hrms/setup.py:110 hrms/setup.py:281
 msgid "Payroll Cost Center"
 msgstr "ศูนย์ต้นทุนบัญชีเงินเดือน"
 
@@ -7685,7 +7699,7 @@ msgstr "หมายเลขบัญชีเงินเดือน"
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/setup.py:846
+#: hrms/setup.py:834
 msgid "Payroll Payable Account"
 msgstr "บัญชีเงินเดือนค้างจ่าย"
 
@@ -7734,9 +7748,9 @@ msgstr "รอบการจ่ายเงินเดือน"
 msgid "Payroll Reports"
 msgstr "รายงานบัญชีเงินเดือน"
 
-#. Label of a Link in the People Workspace
+#. Label of a Link in the HR Setup Workspace
 #. Name of a DocType
-#: hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Payroll Settings"
 msgstr "การตั้งค่าบัญชีเงินเดือน"
@@ -7778,14 +7792,6 @@ msgstr "การสัมภาษณ์ที่รอดำเนินกา
 #: hrms/hr/report/employee_exits/employee_exits.py:233
 msgid "Pending Questionnaires"
 msgstr "แบบสอบถามที่รอดำเนินการ"
-
-#. Label of a Desktop Icon
-#. Name of a Workspace
-#. Title of a Workspace Sidebar
-#: hrms/desktop_icon/people.json hrms/hr/workspace/people/people.json
-#: hrms/workspace_sidebar/people.json
-msgid "People"
-msgstr "ผู้คน"
 
 #. Label of the percent_deduction (Percent) field in DocType 'Taxable Salary
 #. Slab'
@@ -8167,7 +8173,7 @@ msgstr "ประมวลผลการเข้างานหลัง"
 #. Label of the process_payroll_accounting_entry_based_on_employee (Check)
 #. field in DocType 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
-#: hrms/setup.py:857
+#: hrms/setup.py:845
 msgid "Process Payroll Accounting Entry based on Employee"
 msgstr "ประมวลผลรายการบัญชีเงินเดือนตามพนักงาน"
 
@@ -8399,11 +8405,11 @@ msgid "Recruitment"
 msgstr "การสรรหาบุคลากร"
 
 #. Name of a report
-#. Label of a Link in the People Workspace
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Recruitment Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/recruitment_analytics/recruitment_analytics.json
-#: hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/hr/workspace/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Recruitment Analytics"
@@ -8531,7 +8537,7 @@ msgstr "ลบออกหากมีค่าเป็นศูนย์"
 msgid "Rented Car"
 msgstr "รถเช่า"
 
-#: hrms/setup.py:830 hrms/setup.py:839
+#: hrms/setup.py:818 hrms/setup.py:827
 msgid "Repay From Salary"
 msgstr "ชำระคืนจากเงินเดือน"
 
@@ -8602,7 +8608,7 @@ msgstr "ร้องขอโดย (ชื่อ)"
 msgid "Require Full Funding"
 msgstr "ต้องการเงินทุนเต็มจำนวน"
 
-#: hrms/setup.py:170
+#: hrms/setup.py:169
 msgid "Required Skills"
 msgstr "ทักษะที่ต้องการ"
 
@@ -9587,7 +9593,7 @@ msgstr "ที่ตั้งของกะ"
 msgid "Shift Request"
 msgstr "คำขอกะ"
 
-#: hrms/setup.py:139 hrms/setup.py:260
+#: hrms/setup.py:138 hrms/setup.py:260
 msgid "Shift Request Approver"
 msgstr "ผู้อนุมัติคำขอกะ"
 
@@ -9767,7 +9773,7 @@ msgstr "ชื่อทักษะ"
 
 #. Label of the skills_section (Section Break) field in DocType 'Employee Skill
 #. Map'
-#: hrms/hr/doctype/employee_skill_map/employee_skill_map.json hrms/setup.py:176
+#: hrms/hr/doctype/employee_skill_map/employee_skill_map.json hrms/setup.py:175
 msgid "Skills"
 msgstr "ทักษะ"
 
@@ -10160,7 +10166,7 @@ msgstr "วันที่คุณยื่นขอลาเป็นวัน
 msgid "The days between {0} to {1} are not valid holidays."
 msgstr "วันที่ระหว่าง {0} ถึง {1} ไม่ใช่วันหยุดที่ถูกต้อง"
 
-#: hrms/setup.py:130
+#: hrms/setup.py:129
 msgid "The first Approver in the list will be set as the default Approver."
 msgstr "ผู้อนุมัติคนแรกในรายการจะถูกตั้งเป็นผู้อนุมัติเริ่มต้น"
 
@@ -10274,7 +10280,7 @@ msgstr "ฟิลด์นี้ให้คุณตั้งค่าจำน
 msgid "This field allows you to set the maximum number of leaves that can be allocated annually for this Leave Type while creating the Leave Policy"
 msgstr "ฟิลด์นี้ให้คุณตั้งค่าจำนวนวันลาสูงสุดที่สามารถจัดสรรได้ต่อปีสำหรับประเภทการลานี้ขณะสร้างนโยบายการลา"
 
-#: hrms/overrides/dashboard_overrides.py:60
+#: hrms/overrides/dashboard_overrides.py:63
 msgid "This is based on the attendance of this Employee"
 msgstr "นี่คือข้อมูลตามการเข้างานของพนักงานคนนี้"
 
@@ -10549,7 +10555,7 @@ msgstr "ชั่วโมงทั้งหมด (T)"
 msgid "Total Income Tax"
 msgstr "ภาษีเงินได้ทั้งหมด"
 
-#: hrms/setup.py:803
+#: hrms/setup.py:791
 msgid "Total Interest Amount"
 msgstr "จำนวนดอกเบี้ยทั้งหมด"
 
@@ -10582,7 +10588,7 @@ msgstr "จำนวนวันลาที่จัดสรรทั้งห
 msgid "Total Leaves Encashed"
 msgstr "จำนวนวันลาที่แลกเป็นเงินสดทั้งหมด"
 
-#: hrms/setup.py:817
+#: hrms/setup.py:805
 msgid "Total Loan Repayment"
 msgstr "การชำระคืนเงินกู้ทั้งหมด"
 
@@ -10619,7 +10625,7 @@ msgstr "ยอดการจ่ายทั้งหมด"
 msgid "Total Present"
 msgstr "มาทำงานทั้งหมด"
 
-#: hrms/setup.py:794
+#: hrms/setup.py:782
 msgid "Total Principal Amount"
 msgstr "จำนวนเงินต้นทั้งหมด"
 
@@ -10745,7 +10751,7 @@ msgstr "ชื่อผู้ฝึกอบรม"
 #. Label of a Card Break in the Tenure Workspace
 #: hrms/hr/doctype/employee_training/employee_training.json
 #: hrms/hr/workspace/tenure/tenure.json
-#: hrms/overrides/dashboard_overrides.py:49
+#: hrms/overrides/dashboard_overrides.py:52
 msgid "Training"
 msgstr "การฝึกอบรม"
 
@@ -10871,11 +10877,12 @@ msgstr "แผนการเดินทาง"
 
 #. Name of a DocType
 #. Label of a Link in the Expenses Workspace
-#. Label of a Link in the People Workspace
+#. Label of a Link in the HR Setup Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/travel_request/travel_request.json
 #: hrms/hr/workspace/expenses/expenses.json
-#: hrms/hr/workspace/people/people.json hrms/workspace_sidebar/expenses.json
+#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/workspace_sidebar/expenses.json
 msgid "Travel Request"
 msgstr "คำขอเดินทาง"
 
@@ -11429,7 +11436,7 @@ msgstr "คุณสามารถวางแผนได้สูงสุด
 msgid "You can only submit Leave Encashment for a valid encashment amount"
 msgstr "คุณสามารถส่งการแลกวันลาเป็นเงินสดได้เฉพาะสำหรับจำนวนเงินที่ถูกต้องเท่านั้น"
 
-#: hrms/api/__init__.py:728
+#: hrms/api/__init__.py:744
 msgid "You can only upload JPG, PNG, PDF, TXT or Microsoft documents."
 msgstr "คุณสามารถอัปโหลดได้เฉพาะเอกสาร JPG, PNG, PDF, TXT หรือ Microsoft เท่านั้น"
 
