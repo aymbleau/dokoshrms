@@ -76,6 +76,7 @@ class TestGratuity(HRMSTestSuite):
 		self.assertTrue(frappe.db.exists("Additional Salary", {"ref_docname": gratuity.name}))
 
 		# gratuity should be marked "Paid" on the next salary slip submission
+		frappe.db.set_value("Employee", self.employee, "status", "Left")
 		salary_slip = make_salary_slip("Test Gratuity", employee=self.employee)
 		salary_slip.posting_date = getdate()
 		salary_slip.insert()

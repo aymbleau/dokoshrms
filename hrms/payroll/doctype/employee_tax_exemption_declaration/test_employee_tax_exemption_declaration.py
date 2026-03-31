@@ -2,7 +2,7 @@
 # See license.txt
 
 import frappe
-from frappe.utils import add_months, getdate
+from frappe.utils import add_months, flt, getdate
 
 import erpnext
 from erpnext.setup.doctype.employee.test_employee import make_employee

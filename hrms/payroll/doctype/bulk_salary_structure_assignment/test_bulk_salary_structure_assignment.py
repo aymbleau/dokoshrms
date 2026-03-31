@@ -19,7 +19,6 @@ class TestBulkSalaryStructureAssignment(HRMSTestSuite):
 		create_company()
 		self.department = create_department("Accounts")
 		self.grade = create_employee_grade("Test Grade")
-		frappe.db.commit()
 
 		# employee grade with default base pay 50000
 		self.emp1 = make_employee(
