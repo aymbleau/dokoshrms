@@ -488,7 +488,7 @@ class TestLeaveApplication(HRMSTestSuite):
 	@assign_holiday_list("Salary Slip Test Holiday List", "_Test Company")
 	def test_optional_leave(self):
 		leave_period = get_leave_period(current=True)
-		today = nowdate()
+		# today = nowdate() @dokos
 		holiday_list = "Test Holiday List for Optional Holiday"
 		employee = get_employee()
 
@@ -500,8 +500,8 @@ class TestLeaveApplication(HRMSTestSuite):
 				dict(
 					doctype="Holiday List",
 					holiday_list_name=holiday_list,
-					from_date=add_months(today, -6),
-					to_date=add_months(today, 6),
+					from_date=get_year_start(optional_leave_date),  # @dokos
+					to_date=get_year_ending(optional_leave_date),  # @dokos
 					holidays=[dict(holiday_date=optional_leave_date, description="Test")],
 				)
 			).insert()
