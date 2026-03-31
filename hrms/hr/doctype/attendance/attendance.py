@@ -453,10 +453,10 @@ def process_bulk_attendance_in_batches(data, chunk_size=20):
 				attendance = frappe.get_doc(doc_dict).insert()
 				attendance.submit()
 			except (DuplicateAttendanceError, OverlappingShiftAttendanceError, Exception):
-				if not frappe.flags.in_test:
+				if not frappe.in_test:
 					frappe.db.rollback(save_point=savepoint)
 				continue
-		if not frappe.flags.in_test:
+		if not frappe.in_test:
 			frappe.db.commit()  # nosemgrep
 
 
