@@ -19,9 +19,6 @@ def setup_tests_for_france():
 
 	setup()
 
-	frappe.db.set_single_value("HR Settings", "allocate_leaves_from_contracts", 1)
-	frappe.db.set_single_value("HR Settings", "calculate_attendances", 1)
-
 	leave_types = [
 		{
 			"doctype": "Leave Type",
