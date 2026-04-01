@@ -22,6 +22,7 @@ class TestFranceLeaveApplication(HRMSTestSuite):
 		frappe.db.delete("Leave Allocation")
 		frappe.db.delete("Leave Application")
 
+	@HRMSTestSuite.change_settings("HR Settings", {"calculate_attendances": True})
 	def test_leave_application_overlap(self):
 		leave_application = make_leave_application(
 			employee=self.employee,
