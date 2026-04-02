@@ -353,15 +353,7 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
 	)
 	def test_calculate_non_earned_leaves_in_business_days(self):
-		leave_type = frappe.get_doc(
-			{
-				"doctype": "Leave Type",
-				"leave_type_name": "Mariage - Non cadres",
-				"name": "Mariage - enfant",
-				"max_leaves_allowed": 4,
-				"calculate_in_business_days": 1,
-			}
-		).insert(ignore_if_duplicate=True)
+		leave_type = "Mariage - Non cadres"
 
 		contract = frappe.get_doc(
 			{
@@ -378,13 +370,13 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 				"friday": 7,
 			}
 		)
-		contract.append("leave_types", {"leave_type": leave_type.name})
+		contract.append("leave_types", {"leave_type": leave_type})
 		contract.insert(ignore_if_duplicate=True)
 		contract.run_method("update_leaves")
 
 		leave_application = frappe.new_doc("Leave Application")
 		leave_application.employee = self.employee
-		leave_application.leave_type = leave_type.name
+		leave_application.leave_type = leave_type
 		leave_application.from_date = "2026-01-05"  # TODO: Make future proof tests
 		leave_application.to_date = "2026-01-10"
 		leave_application.insert()
@@ -395,16 +387,7 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 	)
 	def test_calculate_non_earned_leaves_in_working_days(self):
 		self.add_holiday_list("Jours ouvrés")
-
-		leave_type = frappe.get_doc(
-			{
-				"doctype": "Leave Type",
-				"leave_type_name": "Mariage - Cadres",
-				"name": "Mariage - enfant",
-				"max_leaves_allowed": 4,
-				"calculate_in_business_days": 0,
-			}
-		).insert(ignore_if_duplicate=True)
+		leave_type = "Mariage - Cadres"
 
 		contract = frappe.get_doc(
 			{
@@ -421,13 +404,13 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 				"friday": 7,
 			}
 		)
-		contract.append("leave_types", {"leave_type": leave_type.name})
+		contract.append("leave_types", {"leave_type": leave_type})
 		contract.insert(ignore_if_duplicate=True)
 		contract.run_method("update_leaves")
 
 		leave_application = frappe.new_doc("Leave Application")
 		leave_application.employee = self.employee
-		leave_application.leave_type = leave_type.name
+		leave_application.leave_type = leave_type
 		leave_application.from_date = "2026-01-05"  # TODO: Make future proof tests
 		leave_application.to_date = "2026-01-09"
 		leave_application.insert()
