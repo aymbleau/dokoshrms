@@ -54,6 +54,20 @@ def setup_tests_for_france():
 			"period_end_day": 31,
 			"period_end_month": 5,
 		},
+		{
+			"doctype": "Leave Type",
+			"leave_type_name": "Mariage - Cadres",
+			"name": "Mariage - enfant",
+			"max_leaves_allowed": 4,
+			"calculate_in_business_days": 0,
+		},
+		{
+			"doctype": "Leave Type",
+			"leave_type_name": "Mariage - Non cadres",
+			"name": "Mariage - enfant",
+			"max_leaves_allowed": 4,
+			"calculate_in_business_days": 1,
+		},
 	]
 	for leave_type in leave_types:
 		doc = frappe.get_doc(leave_type)
