@@ -12,6 +12,7 @@ from hrms.tests.utils import HRMSTestSuite
 
 class TestFranceLeaveApplication(HRMSTestSuite):
 	def setUp(self):
+		super().setUp()
 		setup_tests_for_france()
 		self.employee = make_employee("testfranceleavesemp@example.com", company="_Test Company")
 		create_holiday_list_assignment(
@@ -21,6 +22,10 @@ class TestFranceLeaveApplication(HRMSTestSuite):
 		frappe.db.delete("Leave Ledger Entry")
 		frappe.db.delete("Leave Allocation")
 		frappe.db.delete("Leave Application")
+
+	def tearDown(self):
+		frappe.flags.country = None
+		super().tearDown()
 
 	@HRMSTestSuite.change_settings("HR Settings", {"calculate_attendances": True})
 	def test_leave_application_overlap(self):
