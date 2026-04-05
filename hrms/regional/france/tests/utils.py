@@ -15,8 +15,6 @@ def setup_tests_for_france():
 	frappe.flags.country = "France"
 	frappe.flags.company = None
 
-	frappe.db.delete("Leave Type")
-
 	setup()
 
 	leave_types = [

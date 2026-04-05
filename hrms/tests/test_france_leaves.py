@@ -26,6 +26,7 @@ PERIODS = [
 
 class TestFranceLeavesCalculation(HRMSTestSuite):
 	def setUp(self):
+		super().setUp()
 		setup_tests_for_france()
 		self.employee = make_employee("testfranceleavesemp@example.com", company="_Test Company")
 
@@ -35,6 +36,8 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 
 	def tearDown(self):
 		frappe.db.delete("Holiday List Assignment")
+		frappe.flags.country = None
+		super().tearDown()
 
 	def add_holiday_list(self, holiday_list_type):
 		for year in [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027]:
