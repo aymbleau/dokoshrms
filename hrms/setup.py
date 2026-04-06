@@ -271,6 +271,7 @@ def get_custom_fields():
 				"label": "Expense Approver",
 				"options": "User",
 				"insert_after": "approvers_section",
+				"ignore_user_permissions": 1,
 			},
 			{
 				"fieldname": "leave_approver",
@@ -278,6 +279,7 @@ def get_custom_fields():
 				"label": "Leave Approver",
 				"options": "User",
 				"insert_after": "expense_approver",
+				"ignore_user_permissions": 1,
 			},
 			{
 				"fieldname": "column_break_45",
@@ -290,6 +292,7 @@ def get_custom_fields():
 				"label": "Shift Request Approver",
 				"options": "User",
 				"insert_after": "column_break_45",
+				"ignore_user_permissions": 1,
 			},
 			{
 				"fieldname": "employee_advance_account",
