@@ -321,6 +321,8 @@ class OvertimeSlip(Document):
 
 		if not hasattr(self, "_cached_salary_slip"):
 			salary_structure = get_assigned_salary_structure(self.employee, self.start_date)
+			if not salary_structure:
+				return 0.0
 			self._cached_salary_slip = self._make_salary_slip(salary_structure)
 
 		if not components or not hasattr(self, "_cached_salary_slip"):

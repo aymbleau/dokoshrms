@@ -1,5 +1,4 @@
 import frappe
-from frappe.tests.utils import FrappeTestCase
 
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
@@ -8,18 +7,13 @@ from hrms.hr.doctype.holiday_list_assignment.test_holiday_list_assignment import
 )
 from hrms.hr.doctype.leave_application.leave_application import OverlapError
 from hrms.regional.france.tests.utils import setup_tests_for_france
+from hrms.tests.utils import HRMSTestSuite
 
 
-class TestFranceLeaveApplication(FrappeTestCase):
-	@classmethod
-	def setUpClass(cls):
-		setup_tests_for_france()
-
-	@classmethod
-	def tearDownClass(cls):
-		frappe.db.rollback()
-
+class TestFranceLeaveApplication(HRMSTestSuite):
 	def setUp(self):
+		super().setUp()
+		setup_tests_for_france()
 		self.employee = make_employee("testfranceleavesemp@example.com", company="_Test Company")
 		create_holiday_list_assignment(
 			"Employee", self.employee, "_Test France Holiday List 2024 - Jours ouvrés"
@@ -29,6 +23,11 @@ class TestFranceLeaveApplication(FrappeTestCase):
 		frappe.db.delete("Leave Allocation")
 		frappe.db.delete("Leave Application")
 
+	def tearDown(self):
+		frappe.flags.country = None
+		super().tearDown()
+
+	@HRMSTestSuite.change_settings("HR Settings", {"calculate_attendances": True})
 	def test_leave_application_overlap(self):
 		leave_application = make_leave_application(
 			employee=self.employee,

@@ -62,15 +62,12 @@ def get_first_sunday(holiday_list="Salary Slip Test Holiday List", for_date=None
 		month_start_date = date
 
 	month_end_date = get_last_day(date)
-	first_sunday = frappe.db.sql(
-		"""
-		select holiday_date from `tabHoliday`
-		where parent = %s
-			and holiday_date between %s and %s
-		order by holiday_date
-	""",
-		(holiday_list, month_start_date, month_end_date),
-	)[0][0]
+	first_sunday = frappe.get_value(
+		"Holiday",
+		{"parent": holiday_list, "holiday_date": ("between", (month_start_date, month_end_date))},
+		"holiday_date",
+		order_by="holiday_date asc",
+	)
 
 	return first_sunday
 
@@ -83,14 +80,17 @@ def get_first_day_for_prev_month():
 
 def add_date_to_holiday_list(date: str, holiday_list: str, is_half_day: bool = 0) -> None:
 	if frappe.db.exists("Holiday", {"parent": holiday_list, "holiday_date": date}):
+		frappe.db.set_value(
+			"Holiday", {"parent": holiday_list, "holiday_date": date}, "is_half_day", is_half_day
+		)
 		return
 
-	holiday_list = frappe.get_doc("Holiday List", holiday_list)
-	holiday_list.append(
+	holiday_list_doc = frappe.get_doc("Holiday List", holiday_list)
+	holiday_list_doc.append(
 		"holidays",
 		{"holiday_date": date, "description": "test", "is_half_day": is_half_day},
 	)
-	holiday_list.save()
+	holiday_list_doc.save()
 
 
 def create_company(name: str = "_Test Company", is_group: 0 | 1 = 0, parent_company: str | None = None):
