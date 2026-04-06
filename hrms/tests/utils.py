@@ -369,4 +369,7 @@ BootStrapTestData()
 class HRMSTestSuite(ERPNextTestSuite):
 	"""Class for creating HRMS test records"""
 
-	pass
+	def tearDown(self):
+		frappe.flags.current_date = None
+		frappe.flags.current_datetime = None
+		super().tearDown()
