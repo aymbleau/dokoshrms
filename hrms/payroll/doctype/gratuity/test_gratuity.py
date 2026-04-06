@@ -4,7 +4,6 @@
 import unittest
 
 import frappe
-from frappe.tests import IntegrationTestCase, change_settings
 from frappe.utils import add_days, add_months, floor, flt, get_datetime, get_first_day, getdate
 
 from erpnext.setup.doctype.employee.test_employee import make_employee
@@ -19,11 +18,10 @@ from hrms.payroll.doctype.salary_slip.test_salary_slip import (
 	make_holiday_list,
 )
 from hrms.payroll.doctype.salary_structure.salary_structure import make_salary_slip
+from hrms.tests.utils import HRMSTestSuite
 
-test_dependencies = ["Salary Component", "Salary Slip", "Account"]
 
-
-class TestGratuity(IntegrationTestCase):
+class TestGratuity(HRMSTestSuite):
 	def setUp(self):
 		for dt in ["Gratuity", "Salary Slip", "Additional Salary"]:
 			frappe.db.delete(dt)
@@ -78,6 +76,7 @@ class TestGratuity(IntegrationTestCase):
 		self.assertTrue(frappe.db.exists("Additional Salary", {"ref_docname": gratuity.name}))
 
 		# gratuity should be marked "Paid" on the next salary slip submission
+		frappe.db.set_value("Employee", self.employee, "status", "Left")
 		salary_slip = make_salary_slip("Test Gratuity", employee=self.employee)
 		salary_slip.posting_date = getdate()
 		salary_slip.insert()
@@ -167,7 +166,7 @@ class TestGratuity(IntegrationTestCase):
 		self.assertEqual(gratuity.status, "Unpaid")
 		self.assertEqual(gratuity.paid_amount, 0)
 
-	@change_settings(
+	@HRMSTestSuite.change_settings(
 		"Payroll Settings",
 		{
 			"payroll_based_on": "Attendance",

@@ -55,7 +55,7 @@ tests:
     - wait $build_pid
 
   script:
-    - bench --site test_site run-parallel-tests --app hrms
+    - bench --site test_site run-parallel-tests --app hrms --lightmode
 
   after_script:
     - bench generate-pot-file --app hrms

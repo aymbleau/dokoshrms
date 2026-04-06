@@ -15,12 +15,7 @@ def setup_tests_for_france():
 	frappe.flags.country = "France"
 	frappe.flags.company = None
 
-	frappe.db.delete("Leave Type")
-
 	setup()
-
-	frappe.db.set_single_value("HR Settings", "allocate_leaves_from_contracts", 1)
-	frappe.db.set_single_value("HR Settings", "calculate_attendances", 1)
 
 	leave_types = [
 		{
@@ -56,6 +51,20 @@ def setup_tests_for_france():
 			"period_start_month": 6,
 			"period_end_day": 31,
 			"period_end_month": 5,
+		},
+		{
+			"doctype": "Leave Type",
+			"leave_type_name": "Mariage - Cadres",
+			"name": "Mariage - enfant",
+			"max_leaves_allowed": 4,
+			"calculate_in_business_days": 0,
+		},
+		{
+			"doctype": "Leave Type",
+			"leave_type_name": "Mariage - Non cadres",
+			"name": "Mariage - enfant",
+			"max_leaves_allowed": 4,
+			"calculate_in_business_days": 1,
 		},
 	]
 	for leave_type in leave_types:
