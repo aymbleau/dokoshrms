@@ -37,6 +37,7 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 	def tearDown(self):
 		frappe.db.delete("Holiday List Assignment")
 		frappe.flags.country = None
+		frappe.flags.current_date = None
 		super().tearDown()
 
 	def add_holiday_list(self, holiday_list_type):
