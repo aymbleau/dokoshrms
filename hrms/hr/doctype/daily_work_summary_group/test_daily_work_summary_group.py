@@ -2,7 +2,8 @@
 # For license information, please see license.txt
 
 # import frappe
-from frappe.tests.utils import FrappeTestCase
+from hrms.tests.utils import HRMSTestSuite
 
-class TestDailyWorkSummaryGroup(FrappeTestCase):
+
+class TestDailyWorkSummaryGroup(HRMSTestSuite):
 	pass

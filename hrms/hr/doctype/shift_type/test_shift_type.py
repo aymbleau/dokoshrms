@@ -3,7 +3,6 @@
 from datetime import datetime, timedelta
 
 import frappe
-from frappe.tests import IntegrationTestCase
 from frappe.utils import (
 	add_days,
 	get_datetime,
@@ -21,15 +20,11 @@ from hrms.hr.doctype.leave_application.test_leave_application import get_first_s
 from hrms.hr.doctype.shift_type.shift_type import update_last_sync_of_checkin
 from hrms.payroll.doctype.salary_slip.test_salary_slip import make_holiday_list
 from hrms.tests.test_utils import add_date_to_holiday_list
+from hrms.tests.utils import HRMSTestSuite
 
 
-class TestShiftType(IntegrationTestCase):
+class TestShiftType(HRMSTestSuite):
 	def setUp(self):
-		frappe.db.delete("Shift Type")
-		frappe.db.delete("Shift Assignment")
-		frappe.db.delete("Employee Checkin")
-		frappe.db.delete("Attendance")
-
 		from_date = get_year_start(getdate())
 		to_date = get_year_ending(getdate())
 		self.holiday_list = make_holiday_list(from_date=from_date, to_date=to_date)
@@ -971,6 +966,10 @@ class TestShiftType(IntegrationTestCase):
 def setup_shift_type(**args):
 	args = frappe._dict(args)
 	date = getdate()
+
+	args.setdefault("last_sync_of_checkin", now_datetime() + timedelta(days=1))
+	args.setdefault("process_attendance_after", add_days(date, -2))
+
 	if not frappe.db.get_value("Shift Type", args.shift_type):
 		shift_type = frappe.get_doc(
 			{
@@ -983,8 +982,8 @@ def setup_shift_type(**args):
 				"working_hours_calculation_based_on": "First Check-in and Last Check-out",
 				"begin_check_in_before_shift_start_time": args.begin_check_in_before_shift_start_time or 60,
 				"allow_check_out_after_shift_end_time": args.allow_check_out_after_shift_end_time or 60,
-				"process_attendance_after": add_days(date, -2),
-				"last_sync_of_checkin": args.last_sync_of_checkin or now_datetime() + timedelta(days=1),
+				"process_attendance_after": args.process_attendance_after,
+				"last_sync_of_checkin": args.last_sync_of_checkin,
 				"mark_auto_attendance_on_holidays": args.mark_auto_attendance_on_holidays or 0,
 				"allow_overtime": args.allow_overtime or 0,
 				"overtime_type": args.overtime_type or None,

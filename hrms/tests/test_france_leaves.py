@@ -1,5 +1,4 @@
 import frappe
-from frappe.tests import IntegrationTestCase
 from frappe.utils import flt, get_last_day, getdate, month_diff
 
 from erpnext.setup.doctype.employee.test_employee import make_employee
@@ -10,6 +9,7 @@ from hrms.hr.doctype.holiday_list_assignment.test_holiday_list_assignment import
 from hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry import process_expired_allocation
 from hrms.regional.france.hr.utils import allocate_earned_leaves, daterange
 from hrms.regional.france.tests.utils import setup_tests_for_france
+from hrms.tests.utils import HRMSTestSuite
 
 PERIODS = [
 	("2018-06-01", "2019-05-31"),
@@ -24,16 +24,10 @@ PERIODS = [
 ]
 
 
-class TestFranceLeavesCalculation(IntegrationTestCase):
-	@classmethod
-	def setUpClass(cls):
-		setup_tests_for_france()
-
-	@classmethod
-	def tearDownClass(cls):
-		frappe.db.rollback()
-
+class TestFranceLeavesCalculation(HRMSTestSuite):
 	def setUp(self):
+		super().setUp()
+		setup_tests_for_france()
 		self.employee = make_employee("testfranceleavesemp@example.com", company="_Test Company")
 
 		frappe.db.delete("Leave Ledger Entry")
@@ -42,12 +36,18 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 
 	def tearDown(self):
 		frappe.db.delete("Holiday List Assignment")
+		frappe.flags.country = None
+		frappe.flags.current_date = None
+		super().tearDown()
 
 	def add_holiday_list(self, holiday_list_type):
 		for year in [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027]:
 			holiday_list = f"_Test France Holiday List {year} - {holiday_list_type}"
 			create_holiday_list_assignment("Employee", self.employee, holiday_list)
 
+	@HRMSTestSuite.change_settings(
+		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
+	)
 	def test_conges_payes_sur_jours_ouvrables(self):
 		self.add_holiday_list("Jours ouvrables")
 
@@ -58,7 +58,7 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 				"company": "_Test Company",
 				"date_of_joining": frappe.db.get_value("Employee", self.employee, "date_of_joining"),
 				"contract_type": "Temps plein",
-				"designation": "Analyst",
+				"designation": "Engineer",
 				"monday": 7,
 				"tuesday": 7,
 				"wednesday": 7,
@@ -71,6 +71,9 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 
 		self.calculate_leaves("Congés Payés sur jours ouvrables", 2.5, 30)
 
+	@HRMSTestSuite.change_settings(
+		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
+	)
 	def test_conges_payes_sur_jours_ouvres(self):
 		self.add_holiday_list("Jours ouvrés")
 
@@ -81,7 +84,7 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 				"company": "_Test Company",
 				"date_of_joining": frappe.db.get_value("Employee", self.employee, "date_of_joining"),
 				"contract_type": "Temps plein",
-				"designation": "Analyst",
+				"designation": "Engineer",
 				"monday": 7,
 				"tuesday": 7,
 				"wednesday": 7,
@@ -94,6 +97,9 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 
 		self.calculate_leaves("Congés Payés sur jours ouvrés", 2.08, 25)
 
+	@HRMSTestSuite.change_settings(
+		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
+	)
 	def test_conges_payes_sur_jours_ouvrables_temps_partiel(self):
 		self.add_holiday_list("Jours ouvrables")
 
@@ -104,7 +110,7 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 				"company": "_Test Company",
 				"date_of_joining": frappe.db.get_value("Employee", self.employee, "date_of_joining"),
 				"contract_type": "Temps plein",
-				"designation": "Analyst",
+				"designation": "Engineer",
 				"monday": 7,
 				"tuesday": 7,
 				"wednesday": 0,
@@ -117,6 +123,9 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 
 		self.calculate_leaves("Congés Payés sur jours ouvrables", 2.5, 30)
 
+	@HRMSTestSuite.change_settings(
+		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
+	)
 	def test_conges_payes_sur_jours_ouvres_temps_partiel(self):
 		self.add_holiday_list("Jours ouvrés")
 
@@ -127,7 +136,7 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 				"company": "_Test Company",
 				"date_of_joining": frappe.db.get_value("Employee", self.employee, "date_of_joining"),
 				"contract_type": "Temps plein",
-				"designation": "Analyst",
+				"designation": "Engineer",
 				"monday": 7,
 				"tuesday": 7,
 				"wednesday": 0,
@@ -140,6 +149,9 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 
 		self.calculate_leaves("Congés Payés sur jours ouvrés", 2.08, 25)
 
+	@HRMSTestSuite.change_settings(
+		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
+	)
 	def calculate_leaves(self, leave_type, monthly, yearly, periods=None):
 		for period in periods or PERIODS:
 			for date in daterange(getdate(period[0]), getdate(period[1])):
@@ -161,6 +173,9 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 							flt(monthly * month_diff(date, getdate(period[0])), 2),
 						)
 
+	@HRMSTestSuite.change_settings(
+		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
+	)
 	def test_leave_application_jours_ouvrables(self):
 		emp = make_employee("testfranceleavesappro@example.com", company="_Test Company")
 		approver = frappe.db.get_value("Employee", emp, "user_id")
@@ -173,7 +188,7 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 				"company": "_Test Company",
 				"date_of_joining": frappe.db.get_value("Employee", self.employee, "date_of_joining"),
 				"contract_type": "Temps plein",
-				"designation": "Analyst",
+				"designation": "Engineer",
 				"monday": 7,
 				"tuesday": 7,
 				"wednesday": 0,
@@ -209,6 +224,9 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 			).insert()
 			self.assertEqual(total_leaves.get(index), doc.total_leave_days)
 
+	@HRMSTestSuite.change_settings(
+		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
+	)
 	def test_leave_application_jours_ouvres(self):
 		emp = make_employee("testfranceleavesappro@example.com", company="_Test Company")
 		approver = frappe.db.get_value("Employee", emp, "user_id")
@@ -221,7 +239,7 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 				"company": "_Test Company",
 				"date_of_joining": frappe.db.get_value("Employee", self.employee, "date_of_joining"),
 				"contract_type": "Temps plein",
-				"designation": "Analyst",
+				"designation": "Engineer",
 				"monday": 7,
 				"tuesday": 7,
 				"wednesday": 0,
@@ -256,6 +274,9 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 			).insert()
 			self.assertEqual(total_leaves.get(index), doc.total_leave_days)
 
+	@HRMSTestSuite.change_settings(
+		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
+	)
 	def test_carry_forward(self):
 		emp = make_employee("testfranceleavesappro@example.com", company="_Test Company")
 		approver = frappe.db.get_value("Employee", emp, "user_id")
@@ -271,7 +292,7 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 				"company": "_Test Company",
 				"date_of_joining": frappe.db.get_value("Employee", self.employee, "date_of_joining"),
 				"contract_type": "Temps plein",
-				"designation": "Analyst",
+				"designation": "Engineer",
 				"monday": 7,
 				"tuesday": 7,
 				"wednesday": 0,
@@ -332,16 +353,11 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 
 			self.assertEqual(leave_allocation.unused_leaves, unused_leaves[current_year])
 
+	@HRMSTestSuite.change_settings(
+		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
+	)
 	def test_calculate_non_earned_leaves_in_business_days(self):
-		leave_type = frappe.get_doc(
-			{
-				"doctype": "Leave Type",
-				"leave_type_name": "Mariage - Non cadres",
-				"name": "Mariage - enfant",
-				"max_leaves_allowed": 4,
-				"calculate_in_business_days": 1,
-			}
-		).insert(ignore_if_duplicate=True)
+		leave_type = "Mariage - Non cadres"
 
 		contract = frappe.get_doc(
 			{
@@ -350,7 +366,7 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 				"company": "_Test Company",
 				"date_of_joining": frappe.db.get_value("Employee", self.employee, "date_of_joining"),
 				"contract_type": "Temps plein",
-				"designation": "Associate",
+				"designation": "Accountant",
 				"monday": 7,
 				"tuesday": 7,
 				"wednesday": 7,
@@ -358,30 +374,24 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 				"friday": 7,
 			}
 		)
-		contract.append("leave_types", {"leave_type": leave_type.name})
+		contract.append("leave_types", {"leave_type": leave_type})
 		contract.insert(ignore_if_duplicate=True)
 		contract.run_method("update_leaves")
 
 		leave_application = frappe.new_doc("Leave Application")
 		leave_application.employee = self.employee
-		leave_application.leave_type = leave_type.name
+		leave_application.leave_type = leave_type
 		leave_application.from_date = "2026-01-05"  # TODO: Make future proof tests
 		leave_application.to_date = "2026-01-10"
 		leave_application.insert()
 		self.assertEqual(leave_application.total_leave_days, 4)
 
+	@HRMSTestSuite.change_settings(
+		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
+	)
 	def test_calculate_non_earned_leaves_in_working_days(self):
 		self.add_holiday_list("Jours ouvrés")
-
-		leave_type = frappe.get_doc(
-			{
-				"doctype": "Leave Type",
-				"leave_type_name": "Mariage - Cadres",
-				"name": "Mariage - enfant",
-				"max_leaves_allowed": 4,
-				"calculate_in_business_days": 0,
-			}
-		).insert(ignore_if_duplicate=True)
+		leave_type = "Mariage - Cadres"
 
 		contract = frappe.get_doc(
 			{
@@ -390,7 +400,7 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 				"company": "_Test Company",
 				"date_of_joining": frappe.db.get_value("Employee", self.employee, "date_of_joining"),
 				"contract_type": "Temps plein",
-				"designation": "Associate",
+				"designation": "Accountant",
 				"monday": 7,
 				"tuesday": 7,
 				"wednesday": 7,
@@ -398,13 +408,13 @@ class TestFranceLeavesCalculation(IntegrationTestCase):
 				"friday": 7,
 			}
 		)
-		contract.append("leave_types", {"leave_type": leave_type.name})
+		contract.append("leave_types", {"leave_type": leave_type})
 		contract.insert(ignore_if_duplicate=True)
 		contract.run_method("update_leaves")
 
 		leave_application = frappe.new_doc("Leave Application")
 		leave_application.employee = self.employee
-		leave_application.leave_type = leave_type.name
+		leave_application.leave_type = leave_type
 		leave_application.from_date = "2026-01-05"  # TODO: Make future proof tests
 		leave_application.to_date = "2026-01-09"
 		leave_application.insert()
