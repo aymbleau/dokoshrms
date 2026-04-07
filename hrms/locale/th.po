@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-03-29 09:45+0000\n"
-"PO-Revision-Date: 2026-03-30 13:52\n"
+"POT-Creation-Date: 2026-04-05 09:45+0000\n"
+"PO-Revision-Date: 2026-04-06 14:49\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Thai\n"
 "MIME-Version: 1.0\n"
@@ -868,7 +868,7 @@ msgstr "การจัดสรรประจำปี"
 msgid "Annual Allocation Exceeded"
 msgstr "เกินการจัดสรรประจำปี"
 
-#: hrms/setup.py:404
+#: hrms/setup.py:407
 msgid "Annual Salary"
 msgstr "เงินเดือนประจำปี"
 
@@ -1120,7 +1120,7 @@ msgstr "ผู้ถูกประเมิน"
 msgid "Appraisees: {0}"
 msgstr "ผู้ถูกประเมิน: {0}"
 
-#: hrms/setup.py:396
+#: hrms/setup.py:399
 msgid "Apprentice"
 msgstr "ผู้ฝึกงาน"
 
@@ -1783,7 +1783,7 @@ msgstr "คำนวณวันทำงานของบัญชีเงิ
 msgid "Calculated in days"
 msgstr "คำนวณเป็นวัน"
 
-#: hrms/setup.py:332
+#: hrms/setup.py:335
 msgid "Calls"
 msgstr "การโทร"
 
@@ -1860,6 +1860,7 @@ msgid "Cannot update status of Goal groups"
 msgstr "ไม่สามารถอัปเดตสถานะของกลุ่มเป้าหมายได้"
 
 #. Label of the carry_forward (Check) field in DocType 'Leave Control Panel'
+#. Label of the is_carry_forward (Check) field in DocType 'Leave Type'
 #. Label of the carry_forward_section (Section Break) field in DocType 'Leave
 #. Type'
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
@@ -1873,7 +1874,7 @@ msgstr "ยอดยกไป"
 msgid "Carry Forwarded Leaves"
 msgstr "วันลายกไป"
 
-#: hrms/setup.py:347 hrms/setup.py:348
+#: hrms/setup.py:350 hrms/setup.py:351
 msgid "Casual Leave"
 msgstr "ลากิจ"
 
@@ -2059,7 +2060,7 @@ msgstr "ข้อมูลบริษัท"
 msgid "Compensatory Leave Request"
 msgstr "คำขอลาชดเชย"
 
-#: hrms/setup.py:356 hrms/setup.py:357
+#: hrms/setup.py:359 hrms/setup.py:360
 msgid "Compensatory Off"
 msgstr "การหยุดชดเชย"
 
@@ -2854,7 +2855,7 @@ msgid "Employee A/C Number"
 msgstr "เลขที่บัญชีพนักงาน"
 
 #: hrms/patches/v16_0/create_custom_field_for_employee_advance_in_employee_master.py:11
-#: hrms/setup.py:267
+#: hrms/setup.py:270
 msgid "Employee Advance Account"
 msgstr "บัญชีเงินกู้ล่วงหน้าพนักงาน"
 
@@ -2922,7 +2923,7 @@ msgstr "บัญชีแยกประเภทผลประโยชน์
 #. Label of the employee_benefits_section (Section Break) field in DocType
 #. 'Salary Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/setup.py:406
+#: hrms/setup.py:409
 msgid "Employee Benefits"
 msgstr "สวัสดิการพนักงาน"
 
@@ -3004,6 +3005,10 @@ msgstr "รายละเอียดพนักงาน"
 #: hrms/hr/doctype/training_result/training_result.json
 msgid "Employee Emails"
 msgstr "อีเมลพนักงาน"
+
+#: hrms/overrides/dashboard_overrides.py:25
+msgid "Employee Exit"
+msgstr "การพ้นสภาพพนักงาน"
 
 #. Label of the employee_exit_settings_section (Section Break) field in DocType
 #. 'HR Settings'
@@ -3132,7 +3137,7 @@ msgstr "ยอดวันลาคงเหลือของพนักงา
 msgid "Employee Leave Balance Summary"
 msgstr "สรุปยอดวันลาคงเหลือของพนักงาน"
 
-#: hrms/setup.py:768
+#: hrms/setup.py:771
 msgid "Employee Loan"
 msgstr "เงินกู้พนักงาน"
 
@@ -3203,7 +3208,7 @@ msgstr "ประวัติคุณสมบัติพนักงาน"
 #: hrms/hr/doctype/employee_referral/employee_referral.json
 #: hrms/hr/doctype/job_applicant/job_applicant.json
 #: hrms/hr/doctype/job_requisition/job_requisition.js:18
-#: hrms/hr/workspace/recruitment/recruitment.json hrms/setup.py:400
+#: hrms/hr/workspace/recruitment/recruitment.json hrms/setup.py:403
 msgid "Employee Referral"
 msgstr "การแนะนำพนักงาน"
 
@@ -3847,8 +3852,8 @@ msgstr "แบบสอบถามก่อนลาออก"
 
 #: hrms/hr/doctype/exit_interview/test_exit_interview.py:110
 #: hrms/hr/doctype/exit_interview/test_exit_interview.py:120
-#: hrms/hr/doctype/exit_interview/test_exit_interview.py:122 hrms/setup.py:481
-#: hrms/setup.py:483 hrms/setup.py:504
+#: hrms/hr/doctype/exit_interview/test_exit_interview.py:122 hrms/setup.py:484
+#: hrms/setup.py:486 hrms/setup.py:507
 msgid "Exit Questionnaire Notification"
 msgstr "การแจ้งเตือนแบบสอบถามก่อนลาออก"
 
@@ -3911,7 +3916,8 @@ msgstr "ชุดทักษะที่คาดหวัง"
 #. Name of a role
 #. Label of the expense_approver (Link) field in DocType 'Expense Claim'
 #: hrms/hr/doctype/employee_advance/employee_advance.json
-#: hrms/hr/doctype/expense_claim/expense_claim.json hrms/setup.py:152
+#: hrms/hr/doctype/expense_claim/expense_claim.json
+#: hrms/patches/v15_0/update_approver_custom_fields.py:11 hrms/setup.py:152
 #: hrms/setup.py:241
 msgid "Expense Approver"
 msgstr "ผู้อนุมัติค่าใช้จ่าย"
@@ -4291,7 +4297,7 @@ msgstr "รอการชำระเงินงวดสุดท้าย"
 msgid "Follow via Email"
 msgstr "ติดตามผ่านอีเมล"
 
-#: hrms/setup.py:333
+#: hrms/setup.py:336
 msgid "Food"
 msgstr "อาหาร"
 
@@ -4433,7 +4439,7 @@ msgstr "สินทรัพย์สุดท้ายและสมบูร
 msgid "Full and Final Outstanding Statement"
 msgstr "ใบแจ้งยอดค้างชำระสุดท้ายและสมบูรณ์"
 
-#: hrms/setup.py:389
+#: hrms/setup.py:392
 msgid "Full-time"
 msgstr "เต็มเวลา"
 
@@ -4667,7 +4673,7 @@ msgstr "รายรับรวมตั้งแต่ต้นปี (สก�
 msgid "Group goal's progress is auto-calculated based on the child goals."
 msgstr "ความคืบหน้าของเป้าหมายกลุ่มจะคำนวณโดยอัตโนมัติตามเป้าหมายย่อย"
 
-#: hrms/setup.py:322
+#: hrms/setup.py:325
 msgid "HR"
 msgstr "ฝ่ายบุคคล"
 
@@ -5208,7 +5214,7 @@ msgstr "จำนวนดอกเบี้ย"
 msgid "Interest Income Account"
 msgstr "บัญชีรายได้ดอกเบี้ย"
 
-#: hrms/setup.py:395
+#: hrms/setup.py:398
 msgid "Intern"
 msgstr "นักศึกษาฝึกงาน"
 
@@ -5257,8 +5263,8 @@ msgstr "ข้อเสนอแนะการสัมภาษณ์"
 #: hrms/hr/doctype/interview/test_interview.py:309
 #: hrms/hr/doctype/interview/test_interview.py:318
 #: hrms/hr/doctype/interview/test_interview.py:320
-#: hrms/hr/doctype/interview/test_interview.py:327 hrms/setup.py:467
-#: hrms/setup.py:469 hrms/setup.py:502
+#: hrms/hr/doctype/interview/test_interview.py:327 hrms/setup.py:470
+#: hrms/setup.py:472 hrms/setup.py:505
 msgid "Interview Feedback Reminder"
 msgstr "การแจ้งเตือนข้อเสนอแนะการสัมภาษณ์"
 
@@ -5273,8 +5279,8 @@ msgstr "การสัมภาษณ์ไม่ได้ถูกเลื่
 #: hrms/hr/doctype/interview/test_interview.py:293
 #: hrms/hr/doctype/interview/test_interview.py:302
 #: hrms/hr/doctype/interview/test_interview.py:304
-#: hrms/hr/doctype/interview/test_interview.py:326 hrms/setup.py:455
-#: hrms/setup.py:457 hrms/setup.py:498
+#: hrms/hr/doctype/interview/test_interview.py:326 hrms/setup.py:458
+#: hrms/setup.py:460 hrms/setup.py:501
 msgid "Interview Reminder"
 msgstr "การแจ้งเตือนการสัมภาษณ์"
 
@@ -5452,9 +5458,7 @@ msgid "Is Applicable for Referral Bonus"
 msgstr "ใช้สำหรับโบนัสการแนะนำได้"
 
 #. Label of the is_carry_forward (Check) field in DocType 'Leave Ledger Entry'
-#. Label of the is_carry_forward (Check) field in DocType 'Leave Type'
 #: hrms/hr/doctype/leave_ledger_entry/leave_ledger_entry.json
-#: hrms/hr/doctype/leave_type/leave_type.json
 #: hrms/hr/report/leave_ledger/leave_ledger.py:85
 msgid "Is Carry Forward"
 msgstr "เป็นยอดยกไป"
@@ -5500,11 +5504,6 @@ msgstr "เป็นองค์ประกอบภาษีเงินได
 #: hrms/hr/report/leave_ledger/leave_ledger.py:97
 msgid "Is Leave Without Pay"
 msgstr "เป็นการลาโดยไม่ได้รับค่าจ้าง"
-
-#. Label of the is_optional_leave (Check) field in DocType 'Leave Type'
-#: hrms/hr/doctype/leave_type/leave_type.json
-msgid "Is Optional Leave"
-msgstr "เป็นการลาที่เลือกได้"
 
 #. Label of the is_ppl (Check) field in DocType 'Leave Type'
 #: hrms/hr/doctype/leave_type/leave_type.json
@@ -5592,7 +5591,7 @@ msgstr "เส้นทางการสมัครงาน"
 #. Label of the job_description_tab (Tab Break) field in DocType 'Job
 #. Requisition'
 #. Label of the description (Text Editor) field in DocType 'Job Requisition'
-#: hrms/hr/doctype/job_requisition/job_requisition.json hrms/setup.py:410
+#: hrms/hr/doctype/job_requisition/job_requisition.json hrms/setup.py:413
 msgid "Job Description"
 msgstr "รายละเอียดงาน"
 
@@ -5887,7 +5886,7 @@ msgstr "ใบลา"
 msgid "Leave Application period cannot be across two non-consecutive leave allocations {0} and {1}."
 msgstr "ช่วงเวลาการลาไม่สามารถคร่อมสองการจัดสรรวันลาที่ไม่ต่อเนื่องกัน {0} และ {1} ได้"
 
-#: hrms/setup.py:432 hrms/setup.py:434 hrms/setup.py:494
+#: hrms/setup.py:435 hrms/setup.py:437 hrms/setup.py:497
 msgid "Leave Approval Notification"
 msgstr "การแจ้งเตือนการอนุมัติการลา"
 
@@ -5900,8 +5899,9 @@ msgstr "แม่แบบการแจ้งเตือนการอนุ
 #. Label of the leave_approver (Link) field in DocType 'Leave Application'
 #. Name of a role
 #: hrms/hr/doctype/leave_application/leave_application.json
-#: hrms/hr/doctype/overtime_slip/overtime_slip.json hrms/setup.py:145
-#: hrms/setup.py:248
+#: hrms/hr/doctype/overtime_slip/overtime_slip.json
+#: hrms/patches/v15_0/update_approver_custom_fields.py:19 hrms/setup.py:145
+#: hrms/setup.py:249
 msgid "Leave Approver"
 msgstr "ผู้อนุมัติการลา"
 
@@ -6096,7 +6096,7 @@ msgstr "นโยบายการลา: {0} ได้ถูกกำหนด
 msgid "Leave Settings"
 msgstr "ออกจากตั้งค่า"
 
-#: hrms/setup.py:441 hrms/setup.py:443 hrms/setup.py:495
+#: hrms/setup.py:444 hrms/setup.py:446 hrms/setup.py:498
 msgid "Leave Status Notification"
 msgstr "การแจ้งเตือนสถานะการลา"
 
@@ -6174,8 +6174,8 @@ msgstr "ประเภทการลา {0} ไม่สามารถแล�
 
 #. Label of the leave_without_pay (Float) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
-#: hrms/payroll/report/salary_register/salary_register.py:179 hrms/setup.py:381
-#: hrms/setup.py:382
+#: hrms/payroll/report/salary_register/salary_register.py:179 hrms/setup.py:384
+#: hrms/setup.py:385
 msgid "Leave Without Pay"
 msgstr "การลาโดยไม่ได้รับค่าจ้าง"
 
@@ -6206,6 +6206,11 @@ msgstr "ไม่สามารถจัดสรรวันลาก่อน
 #: hrms/hr/doctype/leave_application/leave_application.py:294
 msgid "Leave cannot be applied/cancelled before {0}, as leave balance has already been carry-forwarded in the future leave allocation record {1}"
 msgstr "ไม่สามารถยื่น/ยกเลิกการลาก่อนวันที่ {0} ได้ เนื่องจากยอดวันลาคงเหลือได้ถูกยกยอดไปในบันทึกการจัดสรรวันลาในอนาคต {1} แล้ว"
+
+#. Label of the is_optional_leave (Check) field in DocType 'Leave Type'
+#: hrms/hr/doctype/leave_type/leave_type.json
+msgid "Leave for optional holiday"
+msgstr ""
 
 #: hrms/hr/doctype/leave_application/leave_application.py:565
 msgid "Leave of type {0} cannot be longer than {1}."
@@ -6273,7 +6278,7 @@ msgstr "วันลาที่รอดำเนินการอนุมั
 msgid "Leaves for the Leave Type {0} won't be carry-forwarded since carry-forwarding is disabled."
 msgstr "วันลาสำหรับประเภทการลา {0} จะไม่ถูกยอดยกไปเนื่องจากการยอดยกไปถูกปิดใช้งาน"
 
-#: hrms/setup.py:412
+#: hrms/setup.py:415
 msgid "Leaves per Year"
 msgstr "จำนวนวันลาต่อปี"
 
@@ -6302,6 +6307,11 @@ msgstr "วงจรการทำงาน"
 msgid "Lime"
 msgstr "สีเขียวมะนาว"
 
+#. Label of the limits_tab (Tab Break) field in DocType 'Leave Type'
+#: hrms/hr/doctype/leave_type/leave_type.json
+msgid "Limits"
+msgstr ""
+
 #. Description of the 'Appraisal Linking' (Section Break) field in DocType
 #. 'Goal'
 #: hrms/hr/doctype/goal/goal.json hrms/hr/doctype/goal/goal_tree.js:97
@@ -6322,7 +6332,7 @@ msgstr "บัญชีเงินกู้"
 msgid "Loan Product"
 msgstr "ผลิตภัณฑ์สินเชื่อ"
 
-#: hrms/payroll/report/salary_register/salary_register.py:233 hrms/setup.py:761
+#: hrms/payroll/report/salary_register/salary_register.py:233 hrms/setup.py:764
 msgid "Loan Repayment"
 msgstr "การชำระคืนเงินกู้"
 
@@ -6619,7 +6629,7 @@ msgstr "พ.ค."
 msgid "Meal Preference"
 msgstr "ความต้องการด้านอาหาร"
 
-#: hrms/setup.py:334
+#: hrms/setup.py:337
 msgid "Medical"
 msgstr "ทางการแพทย์"
 
@@ -7079,7 +7089,7 @@ msgstr "หมายเหตุ: สลิปเงินเดือนขอ�
 msgid "Nothing to change"
 msgstr "ไม่มีอะไรจะเปลี่ยนแปลง"
 
-#: hrms/setup.py:413
+#: hrms/setup.py:416
 msgid "Notice Period"
 msgstr "ระยะเวลาแจ้งให้ทราบล่วงหน้า"
 
@@ -7501,7 +7511,7 @@ msgstr "ชำระผ่านสลิปเงินเดือน"
 msgid "Parent Goal"
 msgstr "เป้าหมายหลัก"
 
-#: hrms/setup.py:390
+#: hrms/setup.py:393
 msgid "Part-time"
 msgstr "นอกเวลา"
 
@@ -7635,7 +7645,7 @@ msgstr "การแก้ไขเงินเดือน"
 msgid "Payroll Correction Child"
 msgstr "การแก้ไขเงินเดือน บุตร"
 
-#: hrms/setup.py:110 hrms/setup.py:281
+#: hrms/setup.py:110 hrms/setup.py:284
 msgid "Payroll Cost Center"
 msgstr "ศูนย์ต้นทุนบัญชีเงินเดือน"
 
@@ -7699,7 +7709,7 @@ msgstr "หมายเลขบัญชีเงินเดือน"
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/setup.py:834
+#: hrms/setup.py:837
 msgid "Payroll Payable Account"
 msgstr "บัญชีเงินเดือนค้างจ่าย"
 
@@ -7816,7 +7826,7 @@ msgstr "ยกเลิก {0} อย่างถาวร"
 msgid "Permanently submit {0}"
 msgstr "ส่ง {0} อย่างถาวร"
 
-#: hrms/setup.py:394
+#: hrms/setup.py:397
 msgid "Piecework"
 msgstr "การจ้างงานแบบเหมาจ่าย"
 
@@ -8153,15 +8163,15 @@ msgstr "จำนวนเงินต้น"
 msgid "Printed On {0}"
 msgstr "พิมพ์เมื่อ {0}"
 
-#: hrms/setup.py:373 hrms/setup.py:374
+#: hrms/setup.py:376 hrms/setup.py:377
 msgid "Privilege Leave"
 msgstr "สิทธิ์การลาพักร้อน"
 
-#: hrms/setup.py:391
+#: hrms/setup.py:394
 msgid "Probation"
 msgstr "การทดลองงาน"
 
-#: hrms/setup.py:405
+#: hrms/setup.py:408
 msgid "Probationary Period"
 msgstr "ช่วงทดลองงาน"
 
@@ -8173,7 +8183,7 @@ msgstr "ประมวลผลการเข้างานหลัง"
 #. Label of the process_payroll_accounting_entry_based_on_employee (Check)
 #. field in DocType 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
-#: hrms/setup.py:845
+#: hrms/setup.py:848
 msgid "Process Payroll Accounting Entry based on Employee"
 msgstr "ประมวลผลรายการบัญชีเงินเดือนตามพนักงาน"
 
@@ -8537,7 +8547,7 @@ msgstr "ลบออกหากมีค่าเป็นศูนย์"
 msgid "Rented Car"
 msgstr "รถเช่า"
 
-#: hrms/setup.py:818 hrms/setup.py:827
+#: hrms/setup.py:821 hrms/setup.py:830
 msgid "Repay From Salary"
 msgstr "ชำระคืนจากเงินเดือน"
 
@@ -8622,7 +8632,7 @@ msgstr "จำเป็นสำหรับการสร้างพนัก
 msgid "Reschedule Interview"
 msgstr "เลื่อนการสัมภาษณ์"
 
-#: hrms/setup.py:411
+#: hrms/setup.py:414
 msgid "Responsibilities"
 msgstr "ความรับผิดชอบ"
 
@@ -8945,7 +8955,7 @@ msgstr "ทะเบียนเงินเดือน"
 #: hrms/payroll/doctype/employee_benefit_ledger/employee_benefit_ledger.json
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
-#: hrms/payroll/workspace/payroll/payroll.json hrms/setup.py:309
+#: hrms/payroll/workspace/payroll/payroll.json hrms/setup.py:312
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Slip"
 msgstr "สลิปเงินเดือน"
@@ -9593,7 +9603,8 @@ msgstr "ที่ตั้งของกะ"
 msgid "Shift Request"
 msgstr "คำขอกะ"
 
-#: hrms/setup.py:138 hrms/setup.py:260
+#: hrms/patches/v15_0/update_approver_custom_fields.py:27 hrms/setup.py:138
+#: hrms/setup.py:262
 msgid "Shift Request Approver"
 msgstr "ผู้อนุมัติคำขอกะ"
 
@@ -9736,7 +9747,7 @@ msgstr "แสดงสลิปเงินเดือน"
 msgid "Showing"
 msgstr "กำลังแสดง"
 
-#: hrms/setup.py:365 hrms/setup.py:366
+#: hrms/setup.py:368 hrms/setup.py:369
 msgid "Sick Leave"
 msgstr "ลาป่วย"
 
@@ -9891,7 +9902,7 @@ msgstr "องค์ประกอบทางสถิติ"
 msgid "Status for Other Half"
 msgstr "สถานะสำหรับอีกครึ่งวัน"
 
-#: hrms/setup.py:408
+#: hrms/setup.py:411
 msgid "Stock Options"
 msgstr "สิทธิซื้อหุ้น"
 
@@ -10239,7 +10250,8 @@ msgstr "ไม่มีโครงสร้างเงินเดือนท
 msgid "There's no Employee with Salary Structure: {0}. Assign {1} to an Employee to preview Salary Slip"
 msgstr "ไม่มีพนักงานที่มีโครงสร้างเงินเดือน: {0} โปรดกำหนด {1} ให้กับพนักงานเพื่อดูตัวอย่างสลิปเงินเดือน"
 
-#. Description of the 'Is Optional Leave' (Check) field in DocType 'Leave Type'
+#. Description of the 'Leave for optional holiday' (Check) field in DocType
+#. 'Leave Type'
 #: hrms/hr/doctype/leave_type/leave_type.json
 msgid "These leaves are holidays permitted by the company however, availing it is optional for an Employee."
 msgstr "การลาเหล่านี้เป็นวันหยุดที่บริษัทอนุญาต อย่างไรก็ตาม การใช้สิทธิ์เป็นทางเลือกสำหรับพนักงาน"
@@ -10528,11 +10540,11 @@ msgstr "กำไร/ขาดทุนจากการแลกเปลี�
 msgid "Total Exemption Amount"
 msgstr "จำนวนเงินยกเว้นทั้งหมด"
 
-#: hrms/setup.py:299
+#: hrms/setup.py:302
 msgid "Total Expense Claim (via Expense Claim)"
 msgstr "การเบิกค่าใช้จ่ายทั้งหมด (ผ่านการเบิกค่าใช้จ่าย)"
 
-#: hrms/setup.py:290
+#: hrms/setup.py:293
 msgid "Total Expense Claim (via Expense Claims)"
 msgstr "การเบิกค่าใช้จ่ายทั้งหมด (ผ่านการเบิกค่าใช้จ่าย)"
 
@@ -10555,7 +10567,7 @@ msgstr "ชั่วโมงทั้งหมด (T)"
 msgid "Total Income Tax"
 msgstr "ภาษีเงินได้ทั้งหมด"
 
-#: hrms/setup.py:791
+#: hrms/setup.py:794
 msgid "Total Interest Amount"
 msgstr "จำนวนดอกเบี้ยทั้งหมด"
 
@@ -10588,7 +10600,7 @@ msgstr "จำนวนวันลาที่จัดสรรทั้งห
 msgid "Total Leaves Encashed"
 msgstr "จำนวนวันลาที่แลกเป็นเงินสดทั้งหมด"
 
-#: hrms/setup.py:805
+#: hrms/setup.py:808
 msgid "Total Loan Repayment"
 msgstr "การชำระคืนเงินกู้ทั้งหมด"
 
@@ -10625,7 +10637,7 @@ msgstr "ยอดการจ่ายทั้งหมด"
 msgid "Total Present"
 msgstr "มาทำงานทั้งหมด"
 
-#: hrms/setup.py:782
+#: hrms/setup.py:785
 msgid "Total Principal Amount"
 msgstr "จำนวนเงินต้นทั้งหมด"
 
@@ -10846,7 +10858,7 @@ msgstr "วันที่โอน"
 
 #. Label of a Card Break in the Expenses Workspace
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/workspace/expenses/expenses.json hrms/setup.py:336
+#: hrms/hr/workspace/expenses/expenses.json hrms/setup.py:339
 #: hrms/workspace_sidebar/expenses.json
 msgid "Travel"
 msgstr "การเดินทาง"
@@ -11234,7 +11246,7 @@ msgstr "คำเตือน: ใบลาประกอบด้วยวั�
 msgid "Warning: {0} already has an active Shift Assignment {1} for some/all of these dates."
 msgstr "คำเตือน: {0} มีการมอบหมายกะที่ใช้งานอยู่ {1} สำหรับบางส่วน/ทั้งหมดของวันที่เหล่านี้แล้ว"
 
-#: hrms/setup.py:398
+#: hrms/setup.py:401
 msgid "Website Listing"
 msgstr "รายการบนเว็บไซต์"
 
