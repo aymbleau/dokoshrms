@@ -18,15 +18,6 @@ hrms.HierarchyChart = class {
 		this.setup_node_class();
 	}
 
-	setup_page_style() {
-		this.page.main.css({
-			"min-height": "300px",
-			"max-height": "700px",
-			overflow: "auto",
-			position: "relative",
-		});
-	}
-
 	setup_node_class() {
 		let me = this;
 		this.Node = class {
