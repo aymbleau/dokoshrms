@@ -2,6 +2,10 @@
 hrms.patches.v15_0.check_version_compatibility_with_frappe #2023-06-27
 hrms.patches.v16_0.merge_interview_round_with_interview_type
 
+# @dokos
+hrms.patches.dokos.v5_0.flatten_workspaces
+# @dokos
+
 [post_model_sync]
 hrms.patches.post_install.set_payroll_entry_status
 hrms.patches.v1_0.rearrange_employee_fields
@@ -45,3 +49,9 @@ hrms.patches.v16_0.set_base_paid_amount_in_employee_advance
 hrms.patches.v16_0.set_currency_and_base_fields_in_expense_claim
 hrms.patches.v16_0.remove_ess_user_type_limit
 
+#@dokos
+hrms.patches.v1_0.hide_payroll_module_for_france
+hrms.patches.v2_0.migrate_expense_structure
+hrms.patches.v2_0.set_cancelled_expenses_status
+hrms.patches.v15_0.remove_employee_self_service
+#@dokos
