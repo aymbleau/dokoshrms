@@ -11,6 +11,6 @@ def execute():
 				it = frappe.new_doc("Interview Type")
 				it.name = interview_round
 				it.flags.name_set = True
-				it.insert()
+				it.insert(ignore_if_duplicate=True)
 			else:
 				rename_doc("Interview Type", interview_type, interview_round)
