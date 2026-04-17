@@ -21,7 +21,6 @@ from frappe.utils import (
 )
 
 import erpnext
-from erpnext import get_region
 from erpnext.buying.doctype.supplier_scorecard.supplier_scorecard import daterange
 from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee, is_holiday
 
@@ -111,6 +110,7 @@ class LeaveApplication(Document, PWANotificationsMixin):
 		validate_active_employee(self.employee)
 		set_employee_name(self)
 		self.validate_dates()
+		self.validate_real_leave_dates()
 		self.validate_balance_leaves()
 		self.validate_leave_overlap()
 		self.validate_max_days()
@@ -237,6 +237,47 @@ class LeaveApplication(Document, PWANotificationsMixin):
 			self.validate_dates_across_allocation()
 			self.validate_back_dated_application()
 
+	def validate_real_leave_dates(self):
+		"""
+		For French companies, warn when from_date or to_date falls on a Sunday or
+		a public holiday. The bookend conversion in get_regional_number_of_leave_days
+		will skip that day, which may surprise the employee.
+		"""
+		if (
+			frappe.flags.country != "France"
+			and not frappe.db.get_value("Company", self.company, "country") == "France"
+		):
+			return
+		if not (self.from_date and self.to_date):
+			return
+
+		from hrms.hr.utils import get_holidays_for_employee
+
+		for _field, date in (("from_date", self.from_date), ("to_date", self.to_date)):
+			d = getdate(date)
+			if d.weekday() == 6:
+				frappe.msgprint(
+					_("{0} falls on a Sunday. No leave days will be counted for that boundary.").format(
+						frappe.bold(date)
+					),
+					indicator="orange",
+					alert=True,
+				)
+				continue
+			holidays = [
+				h.holiday_date
+				for h in get_holidays_for_employee(self.employee, date, date)
+				if not h.weekly_off
+			]
+			if getdate(date) in holidays:
+				frappe.msgprint(
+					_(
+						"{0} falls on a public holiday. No leave days will be counted for that boundary."
+					).format(frappe.bold(date)),
+					indicator="orange",
+					alert=True,
+				)
+
 	def validate_dates_across_allocation(self):
 		if frappe.db.get_value("Leave Type", self.leave_type, "allow_negative"):
 			return
@@ -311,10 +352,6 @@ class LeaveApplication(Document, PWANotificationsMixin):
 
 		from_date = getdate(self.from_date)
 		to_date = getdate(self.to_date)
-
-		if get_region() == "France":
-			from_date = add_days(from_date, 1)
-			to_date = add_days(to_date, -1)
 
 		holiday_dates = []
 		if not frappe.db.get_value("Leave Type", self.leave_type, "include_holiday"):
@@ -1012,6 +1049,8 @@ def get_leave_details(employee: str, date: str | datetime.date, for_salary_slip:
 			"leaves_taken": flt(leaves_taken, precision),
 			"leaves_pending_approval": flt(leaves_pending, precision),
 			"remaining_leaves": flt(remaining_leaves, precision),
+			"carry_forward_leaves": flt(allocation.unused_leaves, precision),
+			"new_leaves": flt(allocation.new_leaves_allocated, precision),
 		}
 
 	# For leaves allocated from contracts, a leave allocation may not be present the first month
@@ -1033,6 +1072,8 @@ def get_leave_details(employee: str, date: str | datetime.date, for_salary_slip:
 					"leaves_taken": 0.0,
 					"leaves_pending_approval": 0.0,
 					"remaining_leaves": 0.0,
+					"carry_forward_leaves": 0.0,
+					"new_leaves": 0.0,
 				}
 	# @dokos
 
