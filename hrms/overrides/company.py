@@ -5,6 +5,7 @@ import json
 
 import frappe
 from frappe import _
+from frappe.utils import nowdate
 
 from erpnext.accounts.doctype.account.account import get_account_currency
 
@@ -95,6 +96,37 @@ def read_data_file(file_path):
 			return f.read()
 	except OSError:
 		return "{}"
+
+
+def sync_default_holiday_list_assignment(doc, method=None):
+	"""Create a Holiday List Assignment for the company when default_holiday_list is set."""
+	if not doc.default_holiday_list:
+		return
+
+	already_assigned = frappe.db.exists(
+		"Holiday List Assignment",
+		{
+			"applicable_for": "Company",
+			"assigned_to": doc.name,
+			"holiday_list": doc.default_holiday_list,
+			"docstatus": 1,
+		},
+	)
+	if already_assigned:
+		return
+
+	assignment = frappe.get_doc(
+		{
+			"doctype": "Holiday List Assignment",
+			"applicable_for": "Company",
+			"assigned_to": doc.name,
+			"holiday_list": doc.default_holiday_list,
+			"from_date": nowdate(),
+		}
+	)
+	assignment.flags.ignore_permissions = True
+	assignment.insert()
+	assignment.submit()
 
 
 def set_default_hr_accounts(doc, method=None):
