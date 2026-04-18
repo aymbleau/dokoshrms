@@ -176,6 +176,7 @@ class FranceLeaveTestBase(HRMSTestSuite):
 		super().tearDown()
 
 	def add_holiday_list(self, holiday_list_type):
+		frappe.db.delete("Holiday List Assignment", {"employee": self.employee})
 		for year in range(2023, 2028):
 			create_holiday_list_assignment(
 				"Employee", self.employee, f"_Test France Holiday List {year} - {holiday_list_type}"
@@ -225,6 +226,7 @@ class TestFranceLeaveAllocation(FranceLeaveTestBase):
 	)
 	def test_part_time_ouvrables_monthly_rate(self):
 		"""
+		self.add_holiday_list("Jours ouvrés")
 		Part-time Mon+Thu (2 days/week): under calendar-equivalent rule, acquires
 		the SAME monthly rate as a full-time employee (2.5/month, 30/year).
 		Consumption equality is ensured at the request stage, not the acquisition stage.
@@ -334,7 +336,6 @@ class TestFranceLeaveRequestTypes(FranceLeaveTestBase):
 	def setUp(self):
 		super().setUp()
 		self.add_holiday_list("Jours ouvrables")
-		self.add_holiday_list("Jours ouvrés")
 		make_contract(
 			self.employee,
 			{"monday": 7, "tuesday": 7, "wednesday": 7, "thursday": 7, "friday": 7},
@@ -451,6 +452,7 @@ class TestFranceLeaveRequestTypes(FranceLeaveTestBase):
 		Full-time, 1-week leave. Bookend: from=17/04 (last Fri), to=27/04 (first Mon).
 		Expected: 5 jours ouvrés consumed.
 		"""
+		self.add_holiday_list("Jours ouvrés")
 		run_allocation_for_period(self.employee, "Congés Payés sur jours ouvrés", PERIOD_N_MINUS_1)
 		doc = make_leave_application(
 			self.employee,
@@ -475,6 +477,7 @@ class TestFranceLeaveRequestTypes(FranceLeaveTestBase):
 	@unittest.skip("real-date-model: requires get_bookend_dates() implementation")
 	def test_cp_ouvres_part_time_same_dates_as_full_time(self):
 		"""Part-time (Mon+Thu), real dates Mon 20/04 → Fri 24/04: 5 ouvrés (calendar equivalent)."""
+		self.add_holiday_list("Jours ouvrés")
 		frappe.db.delete("Employment Contract", {"employee": self.employee})
 		make_contract(
 			self.employee,
@@ -495,6 +498,7 @@ class TestFranceLeaveRequestTypes(FranceLeaveTestBase):
 
 	def test_rtt_consumes_balance(self):
 		"""RTT leave of 1 day reduces balance by 1. Balance is not earned — uses manual allocation."""
+		self.add_holiday_list("Jours ouvrés")
 		balance_before = get_leave_balance_on(self.employee, "RTT", "2026-09-01")
 		doc = make_leave_application(
 			self.employee,
@@ -508,6 +512,7 @@ class TestFranceLeaveRequestTypes(FranceLeaveTestBase):
 
 	def test_rtt_not_carried_forward(self):
 		"""RTT balance expires at end of year without carry-forward."""
+		self.add_holiday_list("Jours ouvrés")
 		# Leave some RTT balance unused; run the expiry job.
 		process_expired_allocation()
 		# Verify no carry-forward ledger entry exists for RTT.
@@ -521,6 +526,7 @@ class TestFranceLeaveRequestTypes(FranceLeaveTestBase):
 	)
 	def test_absence_lwp_does_not_consume_cp_balance(self):
 		"""
+		self.add_holiday_list("Jours ouvrés")
 		Arrêt maladie is LWP: submitting an absence application must not reduce
 		the employee's CP balance.
 		"""
@@ -578,9 +584,11 @@ class TestFranceLeaveRequestTypes(FranceLeaveTestBase):
 
 	def test_work_from_home_does_not_create_leave_application(self):
 		"""
+		self.add_holiday_list("Jours ouvrés")
 		A Work From Home attendance record must not be linked to a leave application
 		and must not consume any leave balance.
 		"""
+		self.add_holiday_list("Jours ouvrés")
 		attendance = frappe.get_doc(
 			{
 				"doctype": "Attendance",
@@ -616,7 +624,6 @@ class TestFranceCrossPeriodLeave(FranceLeaveTestBase):
 	def setUp(self):
 		super().setUp()
 		self.add_holiday_list("Jours ouvrables")
-		self.add_holiday_list("Jours ouvrés")
 		make_contract(
 			self.employee,
 			{"monday": 7, "tuesday": 7, "wednesday": 7, "thursday": 7, "friday": 7},
@@ -677,6 +684,7 @@ class TestFranceCrossPeriodLeave(FranceLeaveTestBase):
 		Total: 10 jours ouvrés.
 		Bookend ouvrés: from=2026-05-22 (Fri), to=2026-06-08 (Mon).
 		"""
+		self.add_holiday_list("Jours ouvrés")
 		run_allocation_for_period(self.employee, "Congés Payés sur jours ouvrés", PERIOD_N_MINUS_1)
 		run_allocation_for_period(self.employee, "Congés Payés sur jours ouvrés", PERIOD_N)
 		doc = make_leave_application(
