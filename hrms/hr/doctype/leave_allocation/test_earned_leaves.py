@@ -471,6 +471,8 @@ class TestLeaveAllocation(HRMSTestSuite):
 			"leaves_taken": 1.0,
 			"leaves_pending_approval": 0.0,
 			"remaining_leaves": 1.0,
+			"carry_forward_leaves": 0.0,  # @dokos
+			"new_leaves": 2.0,  # @dokos
 		}
 		self.assertEqual(leave_allocation, expected)
 
@@ -483,6 +485,8 @@ class TestLeaveAllocation(HRMSTestSuite):
 			"leaves_taken": 1.0,
 			"leaves_pending_approval": 0.0,
 			"remaining_leaves": 4.0,
+			"carry_forward_leaves": 0.0,  # @dokos
+			"new_leaves": 5.0,  # @dokos
 		}
 		self.assertEqual(leave_allocation, expected)
 
