@@ -5,7 +5,7 @@ import json
 
 import frappe
 from frappe import _
-from frappe.utils import nowdate
+from frappe.utils import getdate, nowdate
 
 from erpnext.accounts.doctype.account.account import get_account_currency
 
@@ -115,13 +115,29 @@ def sync_default_holiday_list_assignment(doc, method=None):
 	if already_assigned:
 		return
 
+	holiday_list_dates = frappe.db.get_value(
+		"Holiday List", doc.default_holiday_list, ["from_date", "to_date"]
+	)
+
+	if not holiday_list_dates:
+		return
+
+	hl_from_date = getdate(holiday_list_dates[0])
+	hl_to_date = getdate(holiday_list_dates[1])
+	from_date = getdate(nowdate())
+
+	if hl_from_date and from_date < hl_from_date:
+		from_date = hl_from_date
+	elif hl_to_date and from_date > hl_to_date:
+		from_date = hl_to_date
+
 	assignment = frappe.get_doc(
 		{
 			"doctype": "Holiday List Assignment",
 			"applicable_for": "Company",
 			"assigned_to": doc.name,
 			"holiday_list": doc.default_holiday_list,
-			"from_date": nowdate(),
+			"from_date": from_date,
 		}
 	)
 	assignment.flags.ignore_permissions = True
