@@ -350,67 +350,27 @@ class TestFranceLeaveRequestTypes(FranceLeaveTestBase):
 		# Give the employee enough balance for non-earned types
 		make_allocation(self.employee, "RTT", "2026-01-01", "2026-12-31", 10)
 
-	# ── CP jours ouvrables (bookend model — current) ─────────────────────────
+	# ── CP jours ouvrables ────────────────────────────────────────────────────
 
 	@HRMSTestSuite.change_settings(
 		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
 	)
-	def test_cp_ouvrables_full_week_bookend(self):
-		"""
-		Full-time, 1-week leave (Mon 20/04 → Fri 24/04/2026).
-		Bookend dates: from=18/04 (last Sat), to=27/04 (first Mon).
-		Expected: 6 jours ouvrables consumed.
-		"""
+	def test_cp_ouvrables_full_week(self):
+		"""Full-time, 1-week leave Mon 20/04 → Fri 24/04/2026: 6 jours ouvrables consumed."""
 		run_allocation_for_period(self.employee, "Congés Payés sur jours ouvrables", PERIOD_N_MINUS_1)
 		doc = make_leave_application(
 			self.employee,
 			"Congés Payés sur jours ouvrables",
-			from_date="2026-04-18",  # bookend: last Sat before leave
-			to_date="2026-04-27",  # bookend: first Mon after leave
+			from_date="2026-04-20",
+			to_date="2026-04-24",
 		)
 		self.assertEqual(doc.total_leave_days, 6)
 
 	@HRMSTestSuite.change_settings(
 		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
 	)
-	def test_cp_ouvrables_single_day_bookend(self):
-		"""
-		Full-time, 1-day leave (Thursday 23/04/2026).
-		Bookend dates: from=22/04 (last Wed), to=24/04 (next Fri).
-		Expected: 1 jour ouvrable consumed.
-		"""
-		run_allocation_for_period(self.employee, "Congés Payés sur jours ouvrables", PERIOD_N_MINUS_1)
-		doc = make_leave_application(
-			self.employee,
-			"Congés Payés sur jours ouvrables",
-			from_date="2026-04-22",  # bookend: last Wed before leave
-			to_date="2026-04-24",  # bookend: first Fri after leave
-		)
-		self.assertEqual(doc.total_leave_days, 1)
-
-	# ── CP jours ouvrables (real-date model — requires get_bookend_dates) ─────
-
-	@unittest.skip("real-date-model: requires get_bookend_dates() implementation")
-	def test_cp_ouvrables_full_week_real_dates(self):
-		"""
-		Full-time, 1-week leave entered as real dates Mon 20/04 → Fri 24/04/2026.
-		System must derive bookend internally and produce 6 jours ouvrables.
-		"""
-		run_allocation_for_period(self.employee, "Congés Payés sur jours ouvrables", PERIOD_N_MINUS_1)
-		doc = make_leave_application(
-			self.employee,
-			"Congés Payés sur jours ouvrables",
-			from_date="2026-04-20",  # real: Monday — first day of leave
-			to_date="2026-04-24",  # real: Friday — last day of leave
-		)
-		self.assertEqual(doc.total_leave_days, 6)
-
-	@unittest.skip("real-date-model: requires get_bookend_dates() implementation")
-	def test_cp_ouvrables_single_day_real_dates(self):
-		"""
-		Full-time, single-day leave Thursday 23/04/2026 as real dates.
-		Expected: 1 jour ouvrable. Must not produce 0 (current broken behaviour).
-		"""
+	def test_cp_ouvrables_single_day(self):
+		"""Full-time, single-day leave Thursday 23/04/2026: 1 jour ouvrable consumed."""
 		run_allocation_for_period(self.employee, "Congés Payés sur jours ouvrables", PERIOD_N_MINUS_1)
 		doc = make_leave_application(
 			self.employee,
@@ -420,10 +380,12 @@ class TestFranceLeaveRequestTypes(FranceLeaveTestBase):
 		)
 		self.assertEqual(doc.total_leave_days, 1)
 
-	@unittest.skip("real-date-model: requires get_bookend_dates() implementation")
+	@HRMSTestSuite.change_settings(
+		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
+	)
 	def test_cp_ouvrables_part_time_same_dates_as_full_time(self):
 		"""
-		Part-time (Mon+Thu only), same real dates Mon 20/04 → Fri 24/04/2026.
+		Part-time (Mon+Thu only), real dates Mon 20/04 → Fri 24/04/2026.
 		Under calendar-equivalent rule, consumed days = 6 ouvrables (same as full-time).
 		"""
 		frappe.db.delete("Employment Contract", {"employee": self.employee})
@@ -447,24 +409,9 @@ class TestFranceLeaveRequestTypes(FranceLeaveTestBase):
 	@HRMSTestSuite.change_settings(
 		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
 	)
-	def test_cp_ouvres_full_week_bookend(self):
-		"""
-		Full-time, 1-week leave. Bookend: from=17/04 (last Fri), to=27/04 (first Mon).
-		Expected: 5 jours ouvrés consumed.
-		"""
+	def test_cp_ouvres_full_week(self):
+		"""Full-time, 1-week leave Mon 20/04 → Fri 24/04/2026: 5 jours ouvrés consumed."""
 		self.add_holiday_list("Jours ouvrés")
-		run_allocation_for_period(self.employee, "Congés Payés sur jours ouvrés", PERIOD_N_MINUS_1)
-		doc = make_leave_application(
-			self.employee,
-			"Congés Payés sur jours ouvrés",
-			from_date="2026-04-17",
-			to_date="2026-04-27",
-		)
-		self.assertEqual(doc.total_leave_days, 5)
-
-	@unittest.skip("real-date-model: requires get_bookend_dates() implementation")
-	def test_cp_ouvres_full_week_real_dates(self):
-		"""Real dates Mon 20/04 → Fri 24/04: 5 jours ouvrés."""
 		run_allocation_for_period(self.employee, "Congés Payés sur jours ouvrés", PERIOD_N_MINUS_1)
 		doc = make_leave_application(
 			self.employee,
@@ -474,7 +421,9 @@ class TestFranceLeaveRequestTypes(FranceLeaveTestBase):
 		)
 		self.assertEqual(doc.total_leave_days, 5)
 
-	@unittest.skip("real-date-model: requires get_bookend_dates() implementation")
+	@HRMSTestSuite.change_settings(
+		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
+	)
 	def test_cp_ouvres_part_time_same_dates_as_full_time(self):
 		"""Part-time (Mon+Thu), real dates Mon 20/04 → Fri 24/04: 5 ouvrés (calendar equivalent)."""
 		self.add_holiday_list("Jours ouvrés")

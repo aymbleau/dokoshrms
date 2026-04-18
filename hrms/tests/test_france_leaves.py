@@ -415,8 +415,8 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 		leave_application = frappe.new_doc("Leave Application")
 		leave_application.employee = self.employee
 		leave_application.leave_type = leave_type
-		leave_application.from_date = "2026-01-05"  # TODO: Make future proof tests
-		leave_application.to_date = "2026-01-09"
+		leave_application.from_date = "2026-01-06"  # Tue — real first day of leave
+		leave_application.to_date = "2026-01-08"  # Thu — real last day of leave
 		leave_application.insert()
 		self.assertEqual(leave_application.total_leave_days, 3)
 
