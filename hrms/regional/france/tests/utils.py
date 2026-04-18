@@ -55,14 +55,14 @@ def setup_tests_for_france():
 		{
 			"doctype": "Leave Type",
 			"leave_type_name": "Mariage - Cadres",
-			"name": "Mariage - enfant",
+			"name": "Mariage - Cadres",
 			"max_leaves_allowed": 4,
 			"calculate_in_business_days": 0,
 		},
 		{
 			"doctype": "Leave Type",
 			"leave_type_name": "Mariage - Non cadres",
-			"name": "Mariage - enfant",
+			"name": "Mariage - Non cadres",
 			"max_leaves_allowed": 4,
 			"calculate_in_business_days": 1,
 		},
