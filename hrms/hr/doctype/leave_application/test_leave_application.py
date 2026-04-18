@@ -1060,6 +1060,8 @@ class TestLeaveApplication(HRMSTestSuite):
 			"leaves_taken": 0.0,
 			"leaves_pending_approval": 0.0,
 			"remaining_leaves": 15.0,
+			"carry_forward_leaves": 15.0,  # @dokos
+			"new_leaves": 15.0,  # @dokos
 		}
 
 		self.assertEqual(leave_details["leave_allocation"][leave_type.name], expected_data)
@@ -1096,6 +1098,8 @@ class TestLeaveApplication(HRMSTestSuite):
 			"leaves_taken": 4.0,
 			"leaves_pending_approval": 0.0,
 			"remaining_leaves": 12.0,
+			"carry_forward_leaves": 15.0,  # @dokos
+			"new_leaves": 15.0,  # @dokos
 		}
 
 		self.assertEqual(leave_details["leave_allocation"][leave_type.name], expected_data)
@@ -1135,6 +1139,8 @@ class TestLeaveApplication(HRMSTestSuite):
 			"leaves_taken": 20.0,
 			"leaves_pending_approval": 0.0,
 			"remaining_leaves": 10.0,
+			"carry_forward_leaves": 15.0,  # @dokos
+			"new_leaves": 15.0,  # @dokos
 		}
 
 		self.assertEqual(leave_details["leave_allocation"][leave_type.name], expected_data)
@@ -1171,6 +1177,8 @@ class TestLeaveApplication(HRMSTestSuite):
 			"leaves_taken": 4.0,
 			"leaves_pending_approval": 0.0,
 			"remaining_leaves": 11.0,
+			"carry_forward_leaves": 15.0,  # @dokos
+			"new_leaves": 15.0,  # @dokos
 		}
 
 		self.assertEqual(leave_details["leave_allocation"][leave_type.name], expected_data)
