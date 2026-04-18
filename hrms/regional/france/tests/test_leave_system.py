@@ -176,7 +176,9 @@ class FranceLeaveTestBase(HRMSTestSuite):
 		super().tearDown()
 
 	def add_holiday_list(self, holiday_list_type):
-		frappe.db.delete("Holiday List Assignment", {"employee": self.employee})
+		frappe.db.delete(
+			"Holiday List Assignment", {"assigned_to": self.employee, "applicable_for": "Employee"}
+		)
 		for year in range(2023, 2028):
 			create_holiday_list_assignment(
 				"Employee", self.employee, f"_Test France Holiday List {year} - {holiday_list_type}"
