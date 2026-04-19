@@ -187,7 +187,7 @@ def process_expired_allocation():
 						OR (is_carry_forward = 0 AND leave_type not in %s)
 			)))
 			AND transaction_type = 'Leave Allocation'
-			AND to_date <= %s""",
+			AND to_date <= %s""",  # @dokos: changed < to <= to expire CF entries on the first day of new period
 		(leave_type, today()),
 		as_dict=1,
 	)
