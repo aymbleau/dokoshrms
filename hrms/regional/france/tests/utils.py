@@ -34,6 +34,7 @@ def setup_tests_for_france():
 			"period_start_month": 6,
 			"period_end_day": 31,
 			"period_end_month": 5,
+			"expire_carry_forwarded_leaves_after_days": 1,
 		},
 		{
 			"doctype": "Leave Type",
@@ -51,6 +52,7 @@ def setup_tests_for_france():
 			"period_start_month": 6,
 			"period_end_day": 31,
 			"period_end_month": 5,
+			"expire_carry_forwarded_leaves_after_days": 1,
 		},
 		{
 			"doctype": "Leave Type",

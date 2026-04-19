@@ -298,6 +298,7 @@ regional_overrides = {
 	"France": {
 		"hrms.hr.doctype.leave_application.leave_application.get_regional_number_of_leave_days": "hrms.regional.france.hr.utils.get_regional_number_of_leave_days",
 		"hrms.hr.doctype.leave_application.leave_application.validate_leave_overlap": "hrms.regional.france.hr.utils.validate_leave_overlap",
+		"hrms.hr.doctype.leave_application.leave_application.create_leave_application_ledger_entry": "hrms.regional.france.hr.utils.create_leave_application_ledger_entry",
 		"hrms.hr.utils.allocate_earned_leaves": "hrms.regional.france.hr.utils.allocate_earned_leaves",
 		"hrms.hr.utils.get_monthly_earned_leave": "hrms.regional.france.hr.utils.get_monthly_earned_leave",
 	},

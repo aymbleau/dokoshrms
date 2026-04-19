@@ -187,7 +187,7 @@ def process_expired_allocation():
 						OR (is_carry_forward = 0 AND leave_type not in %s)
 			)))
 			AND transaction_type = 'Leave Allocation'
-			AND to_date < %s""",
+			AND to_date <= %s""",
 		(leave_type, today()),
 		as_dict=1,
 	)
