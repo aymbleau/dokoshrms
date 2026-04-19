@@ -1207,7 +1207,9 @@ def get_leave_allocation_records(employee, date, leave_type=None):
 					"to_date": d.to_date,
 					"total_leaves_allocated": flt(d.cf_leaves) + flt(d.new_leaves),
 					"unused_leaves": d.cf_leaves,
+					"cf_leaves": d.cf_leaves,
 					"new_leaves_allocated": d.new_leaves,
+					"new_leaves": d.new_leaves,
 					"leave_type": d.leave_type,
 					"employee": d.employee,
 				}
