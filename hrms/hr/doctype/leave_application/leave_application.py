@@ -1154,10 +1154,10 @@ def get_leave_allocation_records(employee, date, leave_type=None):
 	LeaveAllocation = frappe.qb.DocType("Leave Allocation")
 	LeaveAdjustment = frappe.qb.DocType("Leave Adjustment")
 
-	cf_leave_case = frappe.qb.terms.Case().when(Ledger.is_carry_forward == "1", Ledger.leaves).else_(0)
+	cf_leave_case = frappe.qb.terms.Case().when(Ledger.is_carry_forward == 1, Ledger.leaves).else_(0)
 	sum_cf_leaves = Sum(cf_leave_case).as_("cf_leaves")
 
-	new_leaves_case = frappe.qb.terms.Case().when(Ledger.is_carry_forward == "0", Ledger.leaves).else_(0)
+	new_leaves_case = frappe.qb.terms.Case().when(Ledger.is_carry_forward == 0, Ledger.leaves).else_(0)
 	sum_new_leaves = Sum(new_leaves_case).as_("new_leaves")
 
 	query = (
@@ -1243,8 +1243,8 @@ def _get_consumed_leave_balance(employee: str, leave_type: str, date, alloc_from
 	"""
 	Ledger = frappe.qb.DocType("Leave Ledger Entry")
 
-	cf_case = frappe.qb.terms.Case().when(Ledger.is_carry_forward == "1", Ledger.leaves).else_(0)
-	new_case = frappe.qb.terms.Case().when(Ledger.is_carry_forward == "0", Ledger.leaves).else_(0)
+	cf_case = frappe.qb.terms.Case().when(Ledger.is_carry_forward == 1, Ledger.leaves).else_(0)
+	new_case = frappe.qb.terms.Case().when(Ledger.is_carry_forward == 0, Ledger.leaves).else_(0)
 
 	result = (
 		frappe.qb.from_(Ledger)
@@ -1303,9 +1303,9 @@ def get_remaining_leaves(
 		# allocation contains both carry forwarded and new leaves
 		new_leaves_taken, cf_leaves_taken = get_new_and_cf_leaves_taken(allocation, cf_expiry)
 
-		if getdate(date) >= getdate(
+		if getdate(date) > getdate(
 			cf_expiry
-		):  # @dokos: changed > to >= to zero CF on the expiry date itself
+		):  # @dokos: changed >= back to > to allow CF on the expiry date itself
 			# carry forwarded leaves have expired (on or after expiry date)
 			cf_leaves = remaining_cf_leaves = 0
 		else:
