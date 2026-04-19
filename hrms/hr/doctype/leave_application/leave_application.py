@@ -781,7 +781,7 @@ class LeaveApplication(Document, PWANotificationsMixin):
 				self.create_separate_ledger_entries(alloc_on_from_date, alloc_on_to_date, submit, lwp)
 			else:
 				raise_exception = False if frappe.flags.in_patch else True
-				create_leave_application_ledger_entry(
+				create_leave_application_ledger_entry(  # @dokos
 					self, self.total_leave_days, self.from_date, self.to_date, lwp, submit, raise_exception
 				)
 
@@ -940,7 +940,7 @@ def get_allocation_expiry_for_cf_leaves(
 	return expiry[0][0] if expiry else ""
 
 
-@erpnext.allow_regional
+@erpnext.allow_regional  # @dokos
 def create_leave_application_ledger_entry(
 	leave_application, total_leave_days, from_date, to_date, lwp, submit, raise_exception=True
 ):
@@ -1227,9 +1227,7 @@ def get_leave_allocation_records(employee, date, leave_type=None):
 			),
 		)
 
-	# Adjust cf_leaves and new_leaves to reflect net remaining balance (subtract consumed
-	# from leave applications and any expired carry-forward entries within the allocation period).
-	# unused_leaves and new_leaves_allocated remain allocation-only for backward compatibility.
+	# @dokos: adjust cf_leaves and new_leaves to reflect net remaining balance
 	for lt, alloc in allocated_leaves.items():
 		consumed = _get_consumed_leave_balance(employee, lt, date, alloc.from_date)
 		alloc["cf_leaves"] = flt(alloc.unused_leaves) + flt(consumed.cf_consumed)
@@ -1238,6 +1236,7 @@ def get_leave_allocation_records(employee, date, leave_type=None):
 	return allocated_leaves
 
 
+# @dokos
 def _get_consumed_leave_balance(employee: str, leave_type: str, date, alloc_from_date) -> frappe._dict:
 	"""Returns sum of CF and new leaves consumed from applications and expiry entries
 	within the active allocation period (alloc_from_date to date).
@@ -1304,7 +1303,9 @@ def get_remaining_leaves(
 		# allocation contains both carry forwarded and new leaves
 		new_leaves_taken, cf_leaves_taken = get_new_and_cf_leaves_taken(allocation, cf_expiry)
 
-		if getdate(date) >= getdate(cf_expiry):
+		if getdate(date) >= getdate(
+			cf_expiry
+		):  # @dokos: changed > to >= to zero CF on the expiry date itself
 			# carry forwarded leaves have expired (on or after expiry date)
 			cf_leaves = remaining_cf_leaves = 0
 		else:
