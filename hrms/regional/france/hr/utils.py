@@ -653,6 +653,84 @@ def validate_leave_overlap(leave_application):
 			throw_overlap_error(leave_application, d)
 
 
+@erpnext.allow_regional
+def create_leave_application_ledger_entry(
+	leave_application, total_leave_days, from_date, to_date, lwp, submit, raise_exception=True
+):
+	"""France FIFO: consume carry-forward (N-1) leaves before current-period (N) leaves."""
+	from hrms.hr.doctype.leave_application.leave_application import (
+		get_holiday_list_for_employee,
+		get_leave_allocation_records,
+	)
+	from hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry import create_leave_ledger_entry
+
+	is_cf_leave_type = frappe.db.get_value("Leave Type", leave_application.leave_type, "is_carry_forward")
+
+	if not is_cf_leave_type or lwp:
+		args = dict(
+			leaves=flt(total_leave_days) * -1,
+			from_date=from_date,
+			to_date=to_date,
+			is_lwp=lwp,
+			holiday_list=get_holiday_list_for_employee(
+				leave_application.employee, raise_exception=raise_exception
+			)
+			or "",
+		)
+		create_leave_ledger_entry(leave_application, args, submit)
+		return
+
+	records = get_leave_allocation_records(
+		leave_application.employee, from_date, leave_application.leave_type
+	)
+	alloc = records.get(leave_application.leave_type, frappe._dict())
+	cf_available = flt(alloc.get("cf_leaves", 0))
+	holiday_list = (
+		get_holiday_list_for_employee(leave_application.employee, raise_exception=raise_exception) or ""
+	)
+
+	if cf_available <= 0:
+		args = dict(
+			leaves=flt(total_leave_days) * -1,
+			from_date=from_date,
+			to_date=to_date,
+			is_lwp=lwp,
+			is_carry_forward=0,
+			holiday_list=holiday_list,
+		)
+		create_leave_ledger_entry(leave_application, args, submit)
+	elif cf_available >= flt(total_leave_days):
+		args = dict(
+			leaves=flt(total_leave_days) * -1,
+			from_date=from_date,
+			to_date=to_date,
+			is_lwp=lwp,
+			is_carry_forward=1,
+			holiday_list=holiday_list,
+		)
+		create_leave_ledger_entry(leave_application, args, submit)
+	else:
+		args_cf = dict(
+			leaves=cf_available * -1,
+			from_date=from_date,
+			to_date=to_date,
+			is_lwp=lwp,
+			is_carry_forward=1,
+			holiday_list=holiday_list,
+		)
+		create_leave_ledger_entry(leave_application, args_cf, submit)
+		remaining = flt(total_leave_days) - cf_available
+		args_new = dict(
+			leaves=remaining * -1,
+			from_date=from_date,
+			to_date=to_date,
+			is_lwp=lwp,
+			is_carry_forward=0,
+			holiday_list=holiday_list,
+		)
+		create_leave_ledger_entry(leave_application, args_new, submit)
+
+
 @frappe.whitelist()
 def get_monthly_earned_leave(
 	date_of_joining,
