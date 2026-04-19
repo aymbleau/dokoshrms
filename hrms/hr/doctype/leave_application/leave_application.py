@@ -1132,7 +1132,10 @@ def get_leave_balance_on(
 	end_date = (
 		allocation.to_date if (allocation and cint(consider_all_leaves_in_the_allocation_period)) else date
 	)
-	cf_expiry = get_allocation_expiry_for_cf_leaves(employee, leave_type, to_date, allocation.from_date)
+	# use max(date, to_date) so we can find CF expiry for future-dated balance checks
+	cf_expiry = get_allocation_expiry_for_cf_leaves(
+		employee, leave_type, max(getdate(date), getdate(to_date)), allocation.from_date
+	)
 
 	leaves_taken = get_leaves_for_period(employee, leave_type, allocation.from_date, end_date)
 	manually_expired_leaves = get_manually_expired_leaves(
@@ -1304,10 +1307,12 @@ def get_remaining_leaves(
 		# allocation contains both carry forwarded and new leaves
 		new_leaves_taken, cf_leaves_taken = get_new_and_cf_leaves_taken(allocation, cf_expiry)
 
-		if getdate(date) > getdate(
-			cf_expiry
-		):  # @dokos: changed >= back to > to allow CF on the expiry date itself
-			# carry forwarded leaves have expired (on or after expiry date)
+		# also treat CF as expired if the scheduler has already zeroed it in the ledger (cf_leaves <= 0)
+		net_cf_in_ledger = allocation.get("cf_leaves")
+		if getdate(date) > getdate(cf_expiry) or (  # @dokos: > (not >=) to allow CF on expiry date
+			net_cf_in_ledger is not None and flt(net_cf_in_ledger) <= 0
+		):
+			# carry forwarded leaves have expired (by date or already expired in ledger)
 			cf_leaves = remaining_cf_leaves = 0
 		else:
 			cf_leaves = flt(allocation.unused_leaves) + flt(cf_leaves_taken)
