@@ -350,7 +350,7 @@ class TestFranceLeaveRequestTypes(FranceLeaveTestBase):
 			],
 		)
 		# Give the employee enough balance for non-earned types
-		make_allocation(self.employee, "RTT", "2026-01-01", "2026-12-31", 10)
+		make_allocation(self.employee, "RTT", "2026-01-01", "2026-12-31", 8)
 
 	# ── CP jours ouvrables ────────────────────────────────────────────────────
 
