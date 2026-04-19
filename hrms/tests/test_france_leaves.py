@@ -357,6 +357,7 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
 	)
 	def test_calculate_non_earned_leaves_in_business_days(self):
+		self.add_holiday_list("Jours ouvrables")
 		leave_type = "Mariage - Non cadres"
 
 		contract = frappe.get_doc(
@@ -381,8 +382,9 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 		leave_application = frappe.new_doc("Leave Application")
 		leave_application.employee = self.employee
 		leave_application.leave_type = leave_type
-		leave_application.from_date = "2026-01-05"  # TODO: Make future proof tests
-		leave_application.to_date = "2026-01-10"
+		# Mon 20/04 → Thu 23/04/2026: bookend_from=Sat 18/04, bookend_to=Fri 24/04 → 4 ouvrables
+		leave_application.from_date = "2026-04-20"
+		leave_application.to_date = "2026-04-23"
 		leave_application.insert()
 		self.assertEqual(leave_application.total_leave_days, 4)
 

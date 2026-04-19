@@ -1205,7 +1205,9 @@ class TestLeaveApplication(HRMSTestSuite):
 			"to_date": getdate(leave_alloc.to_date),
 			"total_leaves_allocated": 30.0,
 			"unused_leaves": 15.0,
+			"cf_leaves": 15.0,  # @dokos
 			"new_leaves_allocated": 15.0,
+			"new_leaves": 15.0,  # @dokos
 			"leave_type": leave_type.name,
 			"employee": employee.name,
 		}
