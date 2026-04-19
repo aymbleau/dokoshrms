@@ -91,7 +91,9 @@ class EarnedLeaveAllocator:
 						allocate_immediately=self.allocate_immediately,
 					).calculate_allocation()
 
-			elif not leave_allocations:
+			elif not leave_allocations and not frappe.db.get_value(
+				"Leave Type", leave_type.leave_type, "is_lwp"
+			):
 				leave_allocations = self.create_leave_allocation(doc, leave_type.leave_type, self.today)
 
 	def get_employee_leave_allocations(self, date, leave_type, employee):
