@@ -766,19 +766,20 @@ class LeaveApplication(Document, PWANotificationsMixin):
 		if self.status != "Approved" and submit:
 			return
 
-		expiry_date = get_allocation_expiry_for_cf_leaves(
-			self.employee, self.leave_type, self.to_date, self.from_date
-		)
 		lwp = frappe.db.get_value("Leave Type", self.leave_type, "is_lwp")
+		alloc_on_from_date, alloc_on_to_date = self.get_allocation_based_on_application_dates()
 
-		if expiry_date:
-			self.create_ledger_entry_for_intermediate_allocation_expiry(expiry_date, submit, lwp)
+		if self.is_separate_ledger_entry_required(alloc_on_from_date, alloc_on_to_date):
+			# required only if negative balance is allowed for leave type
+			# else will be stopped in validation itself
+			# Cross-period check takes priority over CF expiry split @dokos
+			self.create_separate_ledger_entries(alloc_on_from_date, alloc_on_to_date, submit, lwp)
 		else:
-			alloc_on_from_date, alloc_on_to_date = self.get_allocation_based_on_application_dates()
-			if self.is_separate_ledger_entry_required(alloc_on_from_date, alloc_on_to_date):
-				# required only if negative balance is allowed for leave type
-				# else will be stopped in validation itself
-				self.create_separate_ledger_entries(alloc_on_from_date, alloc_on_to_date, submit, lwp)
+			expiry_date = get_allocation_expiry_for_cf_leaves(
+				self.employee, self.leave_type, self.to_date, self.from_date
+			)
+			if expiry_date:
+				self.create_ledger_entry_for_intermediate_allocation_expiry(expiry_date, submit, lwp)
 			else:
 				raise_exception = False if frappe.flags.in_patch else True
 				create_leave_application_ledger_entry(  # @dokos

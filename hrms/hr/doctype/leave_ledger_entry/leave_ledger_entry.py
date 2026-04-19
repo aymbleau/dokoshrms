@@ -188,7 +188,10 @@ def process_expired_allocation():
 			)))
 			AND transaction_type = 'Leave Allocation'
 			AND to_date <= %s""",  # @dokos: changed < to <= to expire CF entries on the first day of new period
-		(leave_type, today()),
+		(
+			leave_type,
+			getdate(frappe.flags.current_date or today()),
+		),  # @dokos: respect frappe.flags.current_date for testing
 		as_dict=1,
 	)
 
