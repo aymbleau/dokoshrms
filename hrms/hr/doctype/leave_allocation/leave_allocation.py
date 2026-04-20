@@ -580,12 +580,7 @@ def get_carry_forwarded_leaves(employee, leave_type, date, carry_forward=None):
 
 
 def get_unused_leaves(employee, leave_type, from_date, to_date):
-	"""Returns unused leaves between the given period.
-
-	Carry-forward expiry entries (is_carry_forward=1, is_expired=1) are excluded so that
-	expired CF does not reduce the carry-forward balance — the balance is always
-	(new earned + incoming CF) - total taken, regardless of whether CF expired mid-period.
-	"""
+	"""Returns unused leaves between the given period."""
 	Ledger = frappe.qb.DocType("Leave Ledger Entry")
 
 	result = (
@@ -596,7 +591,6 @@ def get_unused_leaves(employee, leave_type, from_date, to_date):
 			& (Ledger.leave_type == leave_type)
 			& (Ledger.from_date >= from_date)
 			& (Ledger.to_date <= to_date)
-			& ~((Ledger.is_carry_forward == 1) & (Ledger.is_expired == 1))
 		)
 	).run()
 
