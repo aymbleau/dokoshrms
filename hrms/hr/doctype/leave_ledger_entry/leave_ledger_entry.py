@@ -261,11 +261,15 @@ def expire_carried_forward_allocation(allocation):
 	"""Expires remaining leaves in the on carried forward allocation"""
 	from hrms.hr.doctype.leave_application.leave_application import get_leaves_for_period
 
+	# Use the full Leave Allocation period end date so that leaves consumed later
+	# in the period (e.g. via FIFO when expire_carry_forwarded_leaves_after_days=1)
+	# are counted when deciding whether remaining CF truly needs an expiry entry.
+	alloc_period_end = frappe.db.get_value("Leave Allocation", allocation.name, "to_date")
 	leaves_taken = get_leaves_for_period(
 		allocation.employee,
 		allocation.leave_type,
 		allocation.from_date,
-		allocation.to_date,
+		alloc_period_end or allocation.to_date,
 		skip_expired_leaves=False,
 	)
 	leaves = flt(allocation.leaves) + flt(leaves_taken)
