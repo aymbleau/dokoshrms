@@ -5,6 +5,7 @@ import datetime
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from frappe.query_builder.functions import Sum
 from frappe.utils import add_days, date_diff, flt, formatdate, get_link_to_form, getdate
 
 from hrms.hr.doctype.leave_application.leave_application import get_approved_leaves_for_period
@@ -541,8 +542,6 @@ def get_previous_allocation(from_date, leave_type, employee):
 
 
 def get_leave_allocation_for_period(employee, leave_type, from_date, to_date, exclude_allocation=None):
-	from frappe.query_builder.functions import Sum
-
 	Allocation = frappe.qb.DocType("Leave Allocation")
 	return (
 		frappe.qb.from_(Allocation)
@@ -581,18 +580,27 @@ def get_carry_forwarded_leaves(employee, leave_type, date, carry_forward=None):
 
 
 def get_unused_leaves(employee, leave_type, from_date, to_date):
-	"""Returns unused leaves between the given period including expiry entries so expired CF cancels out"""
-	leaves = frappe.get_all(
-		"Leave Ledger Entry",
-		filters={
-			"employee": employee,
-			"leave_type": leave_type,
-			"from_date": (">=", from_date),
-			"to_date": ("<=", to_date),
-		},
-		fields=[{"SUM": "leaves", "as": "leaves"}],
-	)
-	return flt(leaves[0]["leaves"])
+	"""Returns unused leaves between the given period.
+
+	Carry-forward expiry entries (is_carry_forward=1, is_expired=1) are excluded so that
+	expired CF does not reduce the carry-forward balance — the balance is always
+	(new earned + incoming CF) - total taken, regardless of whether CF expired mid-period.
+	"""
+	Ledger = frappe.qb.DocType("Leave Ledger Entry")
+
+	result = (
+		frappe.qb.from_(Ledger)
+		.select(Sum(Ledger.leaves))
+		.where(
+			(Ledger.employee == employee)
+			& (Ledger.leave_type == leave_type)
+			& (Ledger.from_date >= from_date)
+			& (Ledger.to_date <= to_date)
+			& ~((Ledger.is_carry_forward == 1) & (Ledger.is_expired == 1))
+		)
+	).run()
+
+	return flt(result[0][0] if result else 0)
 
 
 def validate_carry_forward(leave_type):
