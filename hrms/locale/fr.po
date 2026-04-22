@@ -10,12 +10,12 @@ msgstr ""
 "POT-Creation-Date: 2026-03-14 18:04+0009\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
-"Language: fr\n"
 "Language-Team: contact@frappe.io\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Generated-By: Babel 2.16.0\n"
 
 #. Description of the 'Arrear Start Date' (Date) field in DocType 'Arrear'
@@ -1122,7 +1122,8 @@ msgstr "Evaluation"
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json
-#: hrms/hr/doctype/goal/goal.json hrms/hr/doctype/goal/goal_tree.js:17
+#: hrms/hr/doctype/goal/goal.json
+#: hrms/hr/doctype/goal/goal_tree.js:17
 #: hrms/hr/doctype/goal/goal_tree.js:105
 #: hrms/hr/report/appraisal_overview/appraisal_overview.js:18
 #: hrms/hr/report/appraisal_overview/appraisal_overview.py:37
@@ -1141,7 +1142,8 @@ msgid "Appraisal KRA"
 msgstr "Résultat clé de l'évaluation"
 
 #. Label of the section_break_cycle (Section Break) field in DocType 'Goal'
-#: hrms/hr/doctype/goal/goal.json hrms/hr/doctype/goal/goal_tree.js:96
+#: hrms/hr/doctype/goal/goal.json
+#: hrms/hr/doctype/goal/goal_tree.js:96
 msgid "Appraisal Linking"
 msgstr "Lien avec l'évaluation"
 
@@ -1162,7 +1164,8 @@ msgstr "Vue d'ensemble de l'évaluation"
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/appraisal_template/appraisal_template.json
-#: hrms/hr/doctype/appraisee/appraisee.json hrms/setup.py:68
+#: hrms/hr/doctype/appraisee/appraisee.json
+#: hrms/setup.py:68
 #: hrms/workspace_sidebar/performance.json
 msgid "Appraisal Template"
 msgstr "Modèle d'évaluation"
@@ -1916,7 +1919,8 @@ msgstr "Les congés acquis calculés seront arrondis à la valeur la plus proche
 msgid "Calculated in days"
 msgstr "Calculé en jours"
 
-#: hrms/regional/france/hr/expense_types.py:10 hrms/setup.py:362
+#: hrms/regional/france/hr/expense_types.py:10
+#: hrms/setup.py:362
 msgid "Calls"
 msgstr "Appels"
 
@@ -2004,7 +2008,8 @@ msgstr "Il n'est pas possible de mettre à jour le statut des groupes d'objectif
 msgid "Carry Forwarded Leaves"
 msgstr "Congés reportés"
 
-#: hrms/setup.py:377 hrms/setup.py:378
+#: hrms/setup.py:377
+#: hrms/setup.py:378
 msgid "Casual Leave"
 msgstr "Autres congés"
 
@@ -2214,11 +2219,13 @@ msgstr "Information sur la société"
 #. Label of a Link in the People Workspace
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.json
 #: hrms/hr/doctype/leave_allocation/leave_allocation.json
-#: hrms/hr/workspace/leaves/leaves.json hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/hr/workspace/people/people.json
 msgid "Compensatory Leave Request"
 msgstr "Demande de congé compensatoire"
 
-#: hrms/setup.py:386 hrms/setup.py:387
+#: hrms/setup.py:386
+#: hrms/setup.py:387
 msgid "Compensatory Off"
 msgstr "RTT"
 
@@ -2458,7 +2465,8 @@ msgstr "Création des fiches de paie en cours..."
 msgid "Creating {0}..."
 msgstr "Création de {0}..."
 
-#: hrms/hr/utils.py:952 hrms/public/js/utils/index.js:149
+#: hrms/hr/utils.py:952
+#: hrms/public/js/utils/index.js:149
 msgid "Creation Failed"
 msgstr "La création a échoué"
 
@@ -2588,7 +2596,8 @@ msgstr "Récapitulatif de travail quotidien"
 #: hrms/hr/doctype/daily_work_summary/daily_work_summary.json
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 #: hrms/hr/page/team_updates/team_updates.js:12
-#: hrms/hr/workspace/people/people.json hrms/hr/workspace/tenure/tenure.json
+#: hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/tenure/tenure.json
 msgid "Daily Work Summary Group"
 msgstr "Groupe de récapitulatif quotidien"
 
@@ -2601,7 +2610,8 @@ msgstr "Utilisateur du groupe de récapitulatif quotidien"
 #. Label of a Link in the People Workspace
 #. Label of a Link in the Tenure Workspace
 #: hrms/hr/report/daily_work_summary_replies/daily_work_summary_replies.json
-#: hrms/hr/workspace/people/people.json hrms/hr/workspace/tenure/tenure.json
+#: hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/tenure/tenure.json
 msgid "Daily Work Summary Replies"
 msgstr "Récapitulatif des récapitulatifs de travail quotidien"
 
@@ -2756,7 +2766,8 @@ msgstr "Salaire de base par défaut"
 msgid "Default Employee Advance Account"
 msgstr "Compte d'avance employé par défaut"
 
-#: hrms/overrides/company.py:133 hrms/setup.py:59
+#: hrms/overrides/company.py:133
+#: hrms/setup.py:59
 msgid "Default Payroll Payable Account"
 msgstr "Compte de paie par défaut"
 
@@ -2946,7 +2957,8 @@ msgid "Document {0} failed!"
 msgstr "L'{0} du document a échouée"
 
 #. Label of a Desktop Icon
-#: frontend/src/components/BaseLayout.vue:9 frontend/src/views/Login.vue:10
+#: frontend/src/components/BaseLayout.vue:9
+#: frontend/src/views/Login.vue:10
 #: hrms/desktop_icon/frappe_hr.json
 msgid "Dokos HR"
 msgstr "Dokos RH"
@@ -3199,7 +3211,8 @@ msgstr "Avances aux employés"
 #. Label of a Link in the Tenure Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/employee_analytics/employee_analytics.json
-#: hrms/hr/workspace/people/people.json hrms/hr/workspace/tenure/tenure.json
+#: hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Employee Analytics"
 msgstr "Analyse des employés"
@@ -3254,7 +3267,8 @@ msgstr "Avantages de l'Employé"
 #. Label of a Link in the Tenure Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/employee_birthday/employee_birthday.json
-#: hrms/hr/workspace/people/people.json hrms/hr/workspace/tenure/tenure.json
+#: hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Employee Birthday"
 msgstr "Anniversaires des employés"
@@ -3341,7 +3355,8 @@ msgstr "Paramètres de départ des employés"
 #. Label of a Link in the Tenure Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/employee_exits/employee_exits.json
-#: hrms/hr/workspace/people/people.json hrms/hr/workspace/tenure/tenure.json
+#: hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Employee Exits"
 msgstr "Départs des employés"
@@ -3395,7 +3410,8 @@ msgstr "Echelon des employés"
 #. Label of a Link in the Tenure Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
-#: hrms/hr/workspace/tenure/tenure.json hrms/workspace_sidebar/tenure.json
+#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/workspace_sidebar/tenure.json
 msgid "Employee Grievance"
 msgstr "Griefs des employés"
 
@@ -3440,7 +3456,8 @@ msgstr "Informations de l'employé"
 #. Label of a Link in the Tenure Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/employee_information/employee_information.json
-#: hrms/hr/workspace/people/people.json hrms/hr/workspace/tenure/tenure.json
+#: hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Employee Information"
 msgstr "Informations sur les employés"
@@ -3449,7 +3466,8 @@ msgstr "Informations sur les employés"
 #. Label of a Link in the Leaves Workspace
 #. Label of a Link in the People Workspace
 #: hrms/hr/report/employee_leave_balance/employee_leave_balance.json
-#: hrms/hr/workspace/leaves/leaves.json hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/hr/workspace/people/people.json
 msgid "Employee Leave Balance"
 msgstr "Solde de congés des employés"
 
@@ -3457,7 +3475,8 @@ msgstr "Solde de congés des employés"
 #. Label of a Link in the Leaves Workspace
 #. Label of a Link in the People Workspace
 #: hrms/hr/report/employee_leave_balance_summary/employee_leave_balance_summary.json
-#: hrms/hr/workspace/leaves/leaves.json hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/hr/workspace/people/people.json
 msgid "Employee Leave Balance Summary"
 msgstr "Récapitulatif du solde de congés des employés"
 
@@ -3479,7 +3498,8 @@ msgstr "Règle de nommage des employés"
 #. Label of a Link in the Tenure Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
-#: hrms/hr/workspace/tenure/tenure.json hrms/workspace_sidebar/tenure.json
+#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/workspace_sidebar/tenure.json
 msgid "Employee Onboarding"
 msgstr "Embauche des employés"
 
@@ -3541,7 +3561,8 @@ msgstr "Historique des propriétés des champs de la fiche employé"
 #: hrms/hr/doctype/employee_referral/employee_referral.py:89
 #: hrms/hr/doctype/job_applicant/job_applicant.json
 #: hrms/hr/doctype/job_requisition/job_requisition.js:18
-#: hrms/hr/workspace/recruitment/recruitment.json hrms/setup.py:430
+#: hrms/hr/workspace/recruitment/recruitment.json
+#: hrms/setup.py:430
 msgid "Employee Referral"
 msgstr "Recommandations"
 
@@ -3599,7 +3620,8 @@ msgstr "Compétence de l'employé"
 #. Label of a Link in the Tenure Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/employee_skill_map/employee_skill_map.json
-#: hrms/hr/workspace/tenure/tenure.json hrms/workspace_sidebar/tenure.json
+#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/workspace_sidebar/tenure.json
 msgid "Employee Skill Map"
 msgstr "Carte de compétence des employés"
 
@@ -3800,7 +3822,8 @@ msgstr "Employés quittant (ce trimestre)"
 
 #. Label of a Link in the People Workspace
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/workspace/people/people.json hrms/workspace_sidebar/leaves.json
+#: hrms/hr/workspace/people/people.json
+#: hrms/workspace_sidebar/leaves.json
 msgid "Employees Working on a Holiday"
 msgstr "Employés travaillant un jour férié"
 
@@ -3907,7 +3930,8 @@ msgstr "Période d'embauche"
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
-#: hrms/setup.py:71 hrms/templates/generators/job_opening.html:141
+#: hrms/setup.py:71
+#: hrms/templates/generators/job_opening.html:141
 msgid "Employment Type"
 msgstr "Type de poste"
 
@@ -4287,8 +4311,10 @@ msgstr "Questionnaire de départ"
 
 #: hrms/hr/doctype/exit_interview/test_exit_interview.py:116
 #: hrms/hr/doctype/exit_interview/test_exit_interview.py:126
-#: hrms/hr/doctype/exit_interview/test_exit_interview.py:128 hrms/setup.py:511
-#: hrms/setup.py:513 hrms/setup.py:534
+#: hrms/hr/doctype/exit_interview/test_exit_interview.py:128
+#: hrms/setup.py:511
+#: hrms/setup.py:513
+#: hrms/setup.py:534
 msgid "Exit Questionnaire Notification"
 msgstr "Notification de questionnaire de départ"
 
@@ -4357,7 +4383,8 @@ msgstr "Compétences attendues"
 #. Name of a role
 #. Label of the expense_approver (Link) field in DocType 'Expense Claim'
 #: hrms/hr/doctype/employee_advance/employee_advance.json
-#: hrms/hr/doctype/expense_claim/expense_claim.json hrms/setup.py:67
+#: hrms/hr/doctype/expense_claim/expense_claim.json
+#: hrms/setup.py:67
 msgid "Expense Approver"
 msgstr "Approbateur de notes de frais"
 
@@ -4510,7 +4537,8 @@ msgstr "Explication"
 msgid "Exporting..."
 msgstr "Export..."
 
-#: hrms/hr/utils.py:940 hrms/public/js/utils/index.js:143
+#: hrms/hr/utils.py:940
+#: hrms/public/js/utils/index.js:143
 msgid "Failed to create/submit {0} for employees:"
 msgstr "Echec de la création/validation de {0} pour les employés:"
 
@@ -4770,7 +4798,8 @@ msgstr "En attente de la fiche de règlement final"
 msgid "Follow via Email"
 msgstr "Suivre par email"
 
-#: hrms/regional/france/hr/expense_types.py:10 hrms/setup.py:363
+#: hrms/regional/france/hr/expense_types.py:10
+#: hrms/setup.py:363
 msgid "Food"
 msgstr "Alimentation"
 
@@ -4960,7 +4989,8 @@ msgid "Gender Diversity Ratio"
 msgstr "Ratio de diversité de genre"
 
 # | msgid "Allocation Expired!"
-#: hrms/public/js/utils/index.js:184 hrms/public/js/utils/index.js:212
+#: hrms/public/js/utils/index.js:184
+#: hrms/public/js/utils/index.js:212
 msgid "Geolocation Error"
 msgstr "Erreur de géolocalisation"
 
@@ -5140,7 +5170,8 @@ msgstr "Détails de la réclamation"
 #: hrms/hr/dashboard_chart/grievance_type/grievance_type.json
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
 #: hrms/hr/doctype/grievance_type/grievance_type.json
-#: hrms/hr/workspace/tenure/tenure.json hrms/workspace_sidebar/tenure.json
+#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/workspace_sidebar/tenure.json
 msgid "Grievance Type"
 msgstr "Type de grief"
 
@@ -5194,7 +5225,8 @@ msgstr "L'avancement des groupes d'objectifs est calculé automatiquement sur la
 msgid "HR"
 msgstr "RH"
 
-#: hrms/setup.py:55 hrms/setup.py:89
+#: hrms/setup.py:55
+#: hrms/setup.py:89
 msgid "HR & Payroll"
 msgstr "RH et Paie"
 
@@ -5753,7 +5785,8 @@ msgid "Income from Other Sources"
 msgstr "Revenus d'autres sources"
 
 # | msgid "Leave Allocation"
-#: hrms/hr/doctype/appraisal/appraisal.py:196 hrms/mixins/appraisal.py:20
+#: hrms/hr/doctype/appraisal/appraisal.py:196
+#: hrms/mixins/appraisal.py:20
 msgid "Incorrect Weightage Allocation"
 msgstr "Allocation de pondération incorrecte"
 
@@ -5849,8 +5882,10 @@ msgstr "Commentaire"
 #: hrms/hr/doctype/interview/test_interview.py:314
 #: hrms/hr/doctype/interview/test_interview.py:323
 #: hrms/hr/doctype/interview/test_interview.py:325
-#: hrms/hr/doctype/interview/test_interview.py:332 hrms/setup.py:497
-#: hrms/setup.py:499 hrms/setup.py:532
+#: hrms/hr/doctype/interview/test_interview.py:332
+#: hrms/setup.py:497
+#: hrms/setup.py:499
+#: hrms/setup.py:532
 msgid "Interview Feedback Reminder"
 msgstr "Rappel de retour d'entretien"
 
@@ -5868,8 +5903,10 @@ msgstr "L'entretien n'a pas été re-planifié"
 #: hrms/hr/doctype/interview/test_interview.py:298
 #: hrms/hr/doctype/interview/test_interview.py:307
 #: hrms/hr/doctype/interview/test_interview.py:309
-#: hrms/hr/doctype/interview/test_interview.py:331 hrms/setup.py:485
-#: hrms/setup.py:487 hrms/setup.py:528
+#: hrms/hr/doctype/interview/test_interview.py:331
+#: hrms/setup.py:485
+#: hrms/setup.py:487
+#: hrms/setup.py:528
 msgid "Interview Reminder"
 msgstr "Rappel d'entretien"
 
@@ -6181,7 +6218,8 @@ msgstr "Janvier"
 #: hrms/hr/doctype/job_applicant/job_applicant.json
 #: hrms/hr/doctype/job_offer/job_offer.json
 #: hrms/hr/report/recruitment_analytics/recruitment_analytics.py:38
-#: hrms/hr/workspace/recruitment/recruitment.json hrms/setup.py:72
+#: hrms/hr/workspace/recruitment/recruitment.json
+#: hrms/setup.py:72
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Job Applicant"
 msgstr "Candidature"
@@ -6235,7 +6273,8 @@ msgstr "Statut des candidatures"
 #. Label of the job_description_tab (Tab Break) field in DocType 'Job
 #. Requisition'
 #. Label of the description (Text Editor) field in DocType 'Job Requisition'
-#: hrms/hr/doctype/job_requisition/job_requisition.json hrms/setup.py:440
+#: hrms/hr/doctype/job_requisition/job_requisition.json
+#: hrms/setup.py:440
 msgid "Job Description"
 msgstr "Description du poste"
 
@@ -6325,7 +6364,8 @@ msgstr "Modèle d'offre d'emploi"
 
 #. Name of the Number Card'Job Openings'
 #: hrms/hr/number_card/job_openings/job_openings.json
-#: hrms/www/jobs/index.html:2 hrms/www/jobs/index.html:5
+#: hrms/www/jobs/index.html:2
+#: hrms/www/jobs/index.html:5
 msgid "Job Openings"
 msgstr "Offres d'emploi"
 
@@ -6389,8 +6429,10 @@ msgstr "Juin"
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/appraisal_kra/appraisal_kra.json
 #: hrms/hr/doctype/appraisal_template_goal/appraisal_template_goal.json
-#: hrms/hr/doctype/goal/goal.json hrms/hr/doctype/goal/goal_tree.js:134
-#: hrms/hr/doctype/kra/kra.json hrms/workspace_sidebar/performance.json
+#: hrms/hr/doctype/goal/goal.json
+#: hrms/hr/doctype/goal/goal_tree.js:134
+#: hrms/hr/doctype/kra/kra.json
+#: hrms/workspace_sidebar/performance.json
 msgid "KRA"
 msgstr "KRA"
 
@@ -6546,7 +6588,8 @@ msgstr "L'ajustement de congé pour cette allocation existe déjà : {0}. Veuill
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.json
 #: hrms/hr/doctype/leave_allocation/leave_allocation.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
-#: hrms/hr/workspace/leaves/leaves.json hrms/workspace_sidebar/leaves.json
+#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/workspace_sidebar/leaves.json
 msgid "Leave Allocation"
 msgstr "Allocation de congés"
 
@@ -6568,7 +6611,8 @@ msgstr "Allocations de congé"
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/leave_application/leave_application.json
-#: hrms/hr/workspace/leaves/leaves.json hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/hr/workspace/people/people.json
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Application"
 msgstr "Demande de congés"
@@ -6581,7 +6625,9 @@ msgstr "Notification de demande de congés"
 msgid "Leave Application period cannot be across two non-consecutive leave allocations {0} and {1}."
 msgstr "La période de demande de congé ne peut pas être comprise entre deux allocations de congé non consécutives {0} et {1}."
 
-#: hrms/setup.py:462 hrms/setup.py:464 hrms/setup.py:524
+#: hrms/setup.py:462
+#: hrms/setup.py:464
+#: hrms/setup.py:524
 msgid "Leave Approval Notification"
 msgstr "Notification d'approbation de congés"
 
@@ -6595,7 +6641,8 @@ msgstr "Modèle de notification d'approbation de congés"
 #. Label of the leave_approver (Link) field in DocType 'Leave Application'
 #. Name of a role
 #: hrms/hr/doctype/leave_application/leave_application.json
-#: hrms/hr/doctype/overtime_slip/overtime_slip.json hrms/setup.py:66
+#: hrms/hr/doctype/overtime_slip/overtime_slip.json
+#: hrms/setup.py:66
 msgid "Leave Approver"
 msgstr "Approbateur de congés"
 
@@ -6633,7 +6680,8 @@ msgstr "Récapitulatif du solde de congés"
 #. Label of a Link in the Leaves Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/leave_block_list/leave_block_list.json
-#: hrms/hr/workspace/leaves/leaves.json hrms/setup.py:61
+#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/setup.py:61
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Block List"
 msgstr "Liste de blocage des congés"
@@ -6676,7 +6724,8 @@ msgstr "Laisser Verrouillé"
 #. Label of a Link in the Leaves Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
-#: hrms/hr/workspace/leaves/leaves.json hrms/workspace_sidebar/leaves.json
+#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/workspace_sidebar/leaves.json
 msgid "Leave Control Panel"
 msgstr "Panneau de configuration des congés"
 
@@ -6690,7 +6739,8 @@ msgstr "Détails des congés"
 #. Label of a Link in the Leaves Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
-#: hrms/hr/workspace/leaves/leaves.json hrms/workspace_sidebar/leaves.json
+#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/workspace_sidebar/leaves.json
 msgid "Leave Encashment"
 msgstr "Congés accumulés à encaisser"
 
@@ -6740,7 +6790,8 @@ msgstr "La date de fin de l'écriture de grand livre de congés doit être aprè
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
 #: hrms/hr/doctype/leave_period/leave_period.json
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
-#: hrms/hr/workspace/leaves/leaves.json hrms/workspace_sidebar/leaves.json
+#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/workspace_sidebar/leaves.json
 msgid "Leave Period"
 msgstr "Période de congé"
 
@@ -6759,7 +6810,8 @@ msgstr "Types de congés de la période"
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 #: hrms/hr/doctype/leave_policy/leave_policy.json
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
-#: hrms/hr/workspace/leaves/leaves.json hrms/workspace_sidebar/leaves.json
+#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/workspace_sidebar/leaves.json
 msgid "Leave Policy"
 msgstr "Politique de congés"
 
@@ -6773,7 +6825,8 @@ msgstr "Politique de congés"
 #: hrms/hr/doctype/earned_leave_schedule/earned_leave_schedule.json
 #: hrms/hr/doctype/leave_allocation/leave_allocation.json
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
-#: hrms/hr/workspace/leaves/leaves.json hrms/workspace_sidebar/leaves.json
+#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/workspace_sidebar/leaves.json
 msgid "Leave Policy Assignment"
 msgstr "Attribution de politique de congés"
 
@@ -6803,7 +6856,9 @@ msgstr "Politique de congés: {0} a déjà été attribué à l'employé {1} pou
 msgid "Leave Settings"
 msgstr "Paramètres des congés"
 
-#: hrms/setup.py:471 hrms/setup.py:473 hrms/setup.py:525
+#: hrms/setup.py:471
+#: hrms/setup.py:473
+#: hrms/setup.py:525
 msgid "Leave Status Notification"
 msgstr "Notification de statut des congés"
 
@@ -6899,7 +6954,8 @@ msgstr "Types de congés"
 
 #. Label of the leave_without_pay (Float) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
-#: hrms/payroll/report/salary_register/salary_register.py:179 hrms/setup.py:411
+#: hrms/payroll/report/salary_register/salary_register.py:179
+#: hrms/setup.py:411
 #: hrms/setup.py:412
 msgid "Leave Without Pay"
 msgstr "Congés sans solde"
@@ -6968,14 +7024,16 @@ msgstr "Congé(s) pris"
 #. Label of the leave_details_section (Tab Break) field in DocType 'Salary
 #. Slip'
 #. Title of a Workspace Sidebar
-#: frontend/src/components/BottomTabs.vue:54 hrms/desktop_icon/leaves.json
+#: frontend/src/components/BottomTabs.vue:54
+#: hrms/desktop_icon/leaves.json
 #: hrms/hr/doctype/employment_contract/employment_contract.json
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 #: hrms/hr/doctype/leave_ledger_entry/leave_ledger_entry.json
 #: hrms/hr/doctype/leave_policy/leave_policy_dashboard.py:8
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment_dashboard.py:8
 #: hrms/hr/report/leave_ledger/leave_ledger.py:59
-#: hrms/hr/workspace/leaves/leaves.json hrms/hr/workspace/people/people.json
+#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/hr/workspace/people/people.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leaves"
@@ -7044,7 +7102,8 @@ msgstr "Vert clair"
 
 #. Description of the 'Appraisal Linking' (Section Break) field in DocType
 #. 'Goal'
-#: hrms/hr/doctype/goal/goal.json hrms/hr/doctype/goal/goal_tree.js:97
+#: hrms/hr/doctype/goal/goal.json
+#: hrms/hr/doctype/goal/goal_tree.js:97
 msgid "Link the cycle and tag KRA to your goal to update the appraisal's goal score based on the goal progress"
 msgstr "Liez le cycle et un indicateur à votre objectif pour mettre à jour le score lié aux objectifs dans votre évaluation sur la base de son avancement"
 
@@ -7064,7 +7123,8 @@ msgid "Loan Product"
 msgstr "Produit de prêt"
 
 # | msgid "Loan Repayment Entry"
-#: hrms/payroll/report/salary_register/salary_register.py:233 hrms/setup.py:799
+#: hrms/payroll/report/salary_register/salary_register.py:233
+#: hrms/setup.py:799
 msgid "Loan Repayment"
 msgstr "Remboursement de prêt"
 
@@ -7094,7 +7154,8 @@ msgstr "ID du lieu / appareil"
 msgid "Lodging Required"
 msgstr "Hébergement requis"
 
-#: frontend/src/views/Profile.vue:107 roster/src/components/NavBar.vue:19
+#: frontend/src/views/Profile.vue:107
+#: roster/src/components/NavBar.vue:19
 msgid "Log Out"
 msgstr "Se déconnecter"
 
@@ -7419,7 +7480,8 @@ msgstr "Mai"
 msgid "Meal Preference"
 msgstr "Préférence pour le repas"
 
-#: hrms/regional/france/hr/expense_types.py:10 hrms/setup.py:364
+#: hrms/regional/france/hr/expense_types.py:10
+#: hrms/setup.py:364
 msgid "Medical"
 msgstr "Médical"
 
@@ -7602,7 +7664,8 @@ msgstr "Le salaire net ne peut pas être négatif"
 msgid "New Employee ID"
 msgstr "Nouvel ID employé"
 
-#: frontend/src/views/Home.vue:63 frontend/src/views/expense/Dashboard.vue:8
+#: frontend/src/views/Home.vue:63
+#: frontend/src/views/expense/Dashboard.vue:8
 msgid "New Expense"
 msgstr "Nouvelle dépense"
 
@@ -7647,7 +7710,8 @@ msgstr "Nouveaux congés alloués (en jours)"
 msgid "New Shift Assignment"
 msgstr "Nouvelle attribution de shift"
 
-#: frontend/src/views/Home.vue:33 frontend/src/views/scan/Dashboard.vue:9
+#: frontend/src/views/Home.vue:33
+#: frontend/src/views/scan/Dashboard.vue:9
 msgctxt "HRMS Scan"
 msgid "New Timesheet"
 msgstr "Nouvelle feuille de temps"
@@ -7676,7 +7740,8 @@ msgid "No Employee found for the given employee field value. '{}': {}"
 msgstr "Aucun employé trouvé pour les valeurs de champs suivantes. '{}' : {}"
 
 #: frontend/src/components/EmployeeName.vue:14
-#: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:136 hrms/hr/utils.py:930
+#: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:136
+#: hrms/hr/utils.py:930
 msgid "No Employees Selected"
 msgstr "Aucun employé n'a été sélectionné"
 
@@ -8562,7 +8627,8 @@ msgstr "Correction de paie"
 msgid "Payroll Correction Child"
 msgstr "Enfant de correction de paie"
 
-#: hrms/setup.py:60 hrms/setup.py:79
+#: hrms/setup.py:60
+#: hrms/setup.py:79
 msgid "Payroll Cost Center"
 msgstr "Centre de coûts de paie"
 
@@ -8726,7 +8792,8 @@ msgstr "Questionnaires en attente"
 #. Label of a Desktop Icon
 #. Name of a Workspace
 #. Title of a Workspace Sidebar
-#: hrms/desktop_icon/people.json hrms/hr/workspace/people/people.json
+#: hrms/desktop_icon/people.json
+#: hrms/hr/workspace/people/people.json
 #: hrms/workspace_sidebar/people.json
 msgid "People"
 msgstr "Salariés"
@@ -9142,7 +9209,8 @@ msgstr "Montant du principal"
 msgid "Printed On {0}"
 msgstr "Imprimé le {0}"
 
-#: hrms/setup.py:403 hrms/setup.py:404
+#: hrms/setup.py:403
+#: hrms/setup.py:404
 msgid "Privilege Leave"
 msgstr "Congés payés"
 
@@ -9331,7 +9399,8 @@ msgstr "L'email avec le questionnaire a été envoyé"
 msgid "Quick Filters"
 msgstr "Filtres rapides"
 
-#: frontend/src/components/QuickLinks.vue:3 frontend/src/views/Home.vue:6
+#: frontend/src/components/QuickLinks.vue:3
+#: frontend/src/views/Home.vue:6
 msgid "Quick Links"
 msgstr "Liens rapides"
 
@@ -9618,7 +9687,8 @@ msgstr "Réponses"
 msgid "Reports To"
 msgstr "Responsable hiérarchique"
 
-#: frontend/src/views/Home.vue:38 frontend/src/views/attendance/Dashboard.vue:9
+#: frontend/src/views/Home.vue:38
+#: frontend/src/views/attendance/Dashboard.vue:9
 msgid "Request Attendance"
 msgstr "Demander la présence"
 
@@ -9786,7 +9856,8 @@ msgid "Role Allowed to Create Backdated Leave Application"
 msgstr "Rôle autorisé à créer des demandes de congés antidatées"
 
 #. Label of a Workspace Sidebar Item
-#: hrms/public/js/utils/index.js:250 hrms/public/js/utils/index.js:271
+#: hrms/public/js/utils/index.js:250
+#: hrms/public/js/utils/index.js:271
 #: hrms/workspace_sidebar/shift_&_attendance.json
 #: roster/src/components/NavBar.vue:9
 msgid "Roster"
@@ -9915,7 +9986,8 @@ msgstr "Ligne {0}: {1} est obligatoire dans la table des dépenses pour comptabi
 #: hrms/payroll/report/accrued_earnings_report/accrued_earnings_report.js:77
 #: hrms/payroll/report/accrued_earnings_report/accrued_earnings_report.py:33
 #: hrms/payroll/workspace/payroll/payroll.json
-#: hrms/public/js/utils/payroll_utils.js:23 hrms/workspace_sidebar/payroll.json
+#: hrms/public/js/utils/payroll_utils.js:23
+#: hrms/workspace_sidebar/payroll.json
 msgid "Salary Component"
 msgstr "Composante salarial"
 
@@ -10034,7 +10106,8 @@ msgstr "Registre des salaires"
 #: hrms/payroll/doctype/employee_benefit_ledger/employee_benefit_ledger.json
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
-#: hrms/payroll/workspace/payroll/payroll.json hrms/setup.py:81
+#: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/setup.py:81
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Slip"
 msgstr "Fiche de paie"
@@ -10686,7 +10759,8 @@ msgstr "Historique d'affectation de poste"
 #. Label of a Link in the Shift & Attendance Workspace
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
-#: hrms/public/js/utils/index.js:238 hrms/public/js/utils/index.js:260
+#: hrms/public/js/utils/index.js:238
+#: hrms/public/js/utils/index.js:260
 msgid "Shift Assignment Tool"
 msgstr "Outil d'affectation de quart"
 
@@ -10758,7 +10832,8 @@ msgstr "Emplacement de poste"
 msgid "Shift Request"
 msgstr "Demande de quart"
 
-#: hrms/setup.py:64 hrms/setup.py:78
+#: hrms/setup.py:64
+#: hrms/setup.py:78
 msgid "Shift Request Approver"
 msgstr "Approbateur de demande de poste"
 
@@ -10833,8 +10908,10 @@ msgstr "Statut de poste"
 msgid "Shift Timings"
 msgstr "Horaires des quarts"
 
-#: hrms/public/js/utils/index.js:246 hrms/public/js/utils/index.js:254
-#: hrms/public/js/utils/index.js:268 hrms/public/js/utils/index.js:275
+#: hrms/public/js/utils/index.js:246
+#: hrms/public/js/utils/index.js:254
+#: hrms/public/js/utils/index.js:268
+#: hrms/public/js/utils/index.js:275
 msgid "Shift Tools"
 msgstr "Outils de poste"
 
@@ -10906,7 +10983,8 @@ msgstr "Afficher les congés de tous les membres du département dans le calendr
 msgid "Show Salary Slip"
 msgstr "Afficher la Fiche de Salaire"
 
-#: hrms/setup.py:395 hrms/setup.py:396
+#: hrms/setup.py:395
+#: hrms/setup.py:396
 msgid "Sick Leave"
 msgstr "Congés maladie"
 
@@ -10944,7 +11022,8 @@ msgstr "Nom de la compétence"
 # | msgid "Skill"
 #. Label of the skills_section (Section Break) field in DocType 'Employee Skill
 #. Map'
-#: hrms/hr/doctype/employee_skill_map/employee_skill_map.json hrms/setup.py:70
+#: hrms/hr/doctype/employee_skill_map/employee_skill_map.json
+#: hrms/setup.py:70
 msgid "Skills"
 msgstr "Compétences"
 
@@ -11157,7 +11236,8 @@ msgstr "Soumission des bulletins de salaire ..."
 msgid "Subsidiary companies have already planned for {1} vacancies at a budget of {2}. Staffing Plan for {0} should allocate more vacancies and budget for {3} than planned for its subsidiary companies"
 msgstr "Les filiales ont déjà prévu {1} postes vacants pour un budget de {2}. Le plan de recrutement de {0} devrait allouer plus de postes vacants et de budget pour {3} que prévu pour ses filiales."
 
-#: hrms/hr/utils.py:957 hrms/public/js/utils/index.js:160
+#: hrms/hr/utils.py:957
+#: hrms/public/js/utils/index.js:160
 msgid "Successfully created {0} for employees:"
 msgstr "{0} créé·e avec succès pour pour les employés:"
 
@@ -11341,8 +11421,10 @@ msgstr "Mises à Jour de l'Équipe"
 #. Label of the tenure_tab (Tab Break) field in DocType 'HR Settings'
 #. Name of a Workspace
 #. Title of a Workspace Sidebar
-#: hrms/desktop_icon/tenure.json hrms/hr/doctype/hr_settings/hr_settings.json
-#: hrms/hr/workspace/tenure/tenure.json hrms/workspace_sidebar/tenure.json
+#: hrms/desktop_icon/tenure.json
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/workspace_sidebar/tenure.json
 msgid "Tenure"
 msgstr "Ancienneté"
 
@@ -12066,7 +12148,8 @@ msgstr "Montant total des salaires enregistrés pour cet employé du début du m
 msgid "Total salary booked for this employee from the beginning of the year (payroll period or fiscal year) up to the current salary slip's end date."
 msgstr "Montant total des salaires enregistrés pour cet employé du début de l'année (période de paie ou exercice fiscal) à la date de fin de la fiche de paie en cours."
 
-#: hrms/hr/doctype/appraisal/appraisal.py:193 hrms/mixins/appraisal.py:17
+#: hrms/hr/doctype/appraisal/appraisal.py:193
+#: hrms/mixins/appraisal.py:17
 msgid "Total weightage for all {0} must add up to 100. Currently, it is {1}%"
 msgstr "La pondération totale pour tous les {0} doit être égale à 100. Actuellement elle est de {1}%"
 
@@ -12150,7 +12233,8 @@ msgstr "Événements de formation"
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/training_event/training_event.js:16
 #: hrms/hr/doctype/training_feedback/training_feedback.json
-#: hrms/hr/workspace/tenure/tenure.json hrms/workspace_sidebar/tenure.json
+#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/workspace_sidebar/tenure.json
 msgid "Training Feedback"
 msgstr "Retour d'Expérience sur la Formation"
 
@@ -12161,7 +12245,8 @@ msgstr "Retour d'Expérience sur la Formation"
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/training_event/training_event.json
 #: hrms/hr/doctype/training_program/training_program.json
-#: hrms/hr/workspace/tenure/tenure.json hrms/workspace_sidebar/tenure.json
+#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/workspace_sidebar/tenure.json
 msgid "Training Program"
 msgstr "Programme de formation"
 
@@ -12170,7 +12255,8 @@ msgstr "Programme de formation"
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/training_event/training_event.js:10
 #: hrms/hr/doctype/training_result/training_result.json
-#: hrms/hr/workspace/tenure/tenure.json hrms/workspace_sidebar/tenure.json
+#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/workspace_sidebar/tenure.json
 msgid "Training Result"
 msgstr "Résultat de la Formation"
 
@@ -12226,7 +12312,8 @@ msgstr "Mutations (ce mois)"
 #. Label of a Card Break in the Expenses Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/workspace/expenses/expenses.json
-#: hrms/regional/france/hr/expense_types.py:10 hrms/setup.py:366
+#: hrms/regional/france/hr/expense_types.py:10
+#: hrms/setup.py:366
 #: hrms/workspace_sidebar/expenses.json
 msgid "Travel"
 msgstr "Déplacement"
@@ -12264,7 +12351,8 @@ msgstr "Itinéraire du déplacement"
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/travel_request/travel_request.json
 #: hrms/hr/workspace/expenses/expenses.json
-#: hrms/hr/workspace/people/people.json hrms/workspace_sidebar/expenses.json
+#: hrms/hr/workspace/people/people.json
+#: hrms/workspace_sidebar/expenses.json
 msgid "Travel Request"
 msgstr "Demande de déplacement"
 
@@ -12429,7 +12517,8 @@ msgstr "Mettre à jour la dépense"
 msgid "Update Job Applicant"
 msgstr "Mettre à jour une candidature"
 
-#: hrms/hr/doctype/goal/goal_tree.js:232 hrms/hr/doctype/goal/goal_tree.js:238
+#: hrms/hr/doctype/goal/goal_tree.js:232
+#: hrms/hr/doctype/goal/goal_tree.js:238
 msgid "Update Progress"
 msgstr "Mettre à jour l'avancement"
 
@@ -12954,7 +13043,8 @@ msgstr "Votre mot de passe a expiré. Veuillez réinitialiser votre mot de passe
 msgid "active"
 msgstr "actif"
 
-#: hrms/regional/france/hr/utils.py:240 hrms/regional/france/hr/utils.py:303
+#: hrms/regional/france/hr/utils.py:240
+#: hrms/regional/france/hr/utils.py:303
 msgid "allocated {0} leave(s) via scheduler on {1}"
 msgstr "{0} congé(s) alloués via une tâche de fond le {1}"
 
@@ -13236,3 +13326,1671 @@ msgstr "{} est invalide. Valeurs acceptées : {}"
 msgid "{} {} open for this position."
 msgstr "{} {}  ouverts pour ce poste."
 
+msgid "0.00"
+msgstr "0.00"
+
+msgid "06:00"
+msgstr "06:00"
+
+msgid "09:00"
+msgstr "09:00"
+
+msgid "1.0"
+msgstr "1.0"
+
+msgid "17:00"
+msgstr "17:00"
+
+msgid "21:00"
+msgstr "21:00"
+
+msgid "60"
+msgstr "60"
+
+msgid ":Company"
+msgstr ":Société"
+
+msgid "Abbr"
+msgstr "Abrév."
+
+msgid "Accepted"
+msgstr "Accepté"
+
+msgid "Account"
+msgstr "Compte"
+
+msgid "Account Head"
+msgstr "En-tête de compte"
+
+msgid "Account Not Found"
+msgstr "Compte introuvable"
+
+msgid "Accounting"
+msgstr "Comptabilité"
+
+msgid "Accounting Details"
+msgstr "Détails comptables"
+
+msgid "Accounting Dimension"
+msgstr "Dimension comptable"
+
+msgid "Accounting Dimensions"
+msgstr "Dimensions comptables"
+
+msgid "Accounting Entries"
+msgstr "Écritures comptables"
+
+msgid "Accounting Ledger"
+msgstr "Grand livre"
+
+msgid "Accounts"
+msgstr "Comptes"
+
+msgid "Accounts Payable"
+msgstr "Comptes fournisseurs"
+
+msgid "Accounts Receivable"
+msgstr "Comptes clients"
+
+msgid "Accounts Settings"
+msgstr "Paramètres des comptes"
+
+msgid "Action"
+msgstr "Action"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Active"
+msgstr "Actif"
+
+msgid "Activities"
+msgstr "Activités"
+
+msgid "Activity Type"
+msgstr "Type d'activité"
+
+msgid "Actual Cost"
+msgstr "Coût réel"
+
+msgid "Added On"
+msgstr "Ajouté le"
+
+msgid "Administrator"
+msgstr "Administrateur"
+
+msgid "Advance Account"
+msgstr "Compte d'avance"
+
+msgid "Advance Amount"
+msgstr "Montant de l'avance"
+
+msgid "Advance Paid"
+msgstr "Avance payée"
+
+msgid "Advance Paid (Company Currency)"
+msgstr "Avance payée (devise de la société)"
+
+msgid "Advance Payments"
+msgstr "Paiements d'avance"
+
+msgid "Advances"
+msgstr "Avances"
+
+msgid "All"
+msgstr "Tous"
+
+msgid "Allocate"
+msgstr "Allouer"
+
+msgid "Allocated"
+msgstr "Alloué"
+
+msgid "Allocated Amount"
+msgstr "Montant alloué"
+
+msgid "Allocation"
+msgstr "Allocation"
+
+msgid "Allow Overtime"
+msgstr "Autoriser les heures supplémentaires"
+
+msgid "Amended From"
+msgstr "Amendé depuis"
+
+msgid "Amount"
+msgstr "Montant"
+
+msgid "Amount (Company Currency)"
+msgstr "Montant (devise de la société)"
+
+msgid "Applicable For"
+msgstr "Applicable pour"
+
+msgid "Application Web Form Route"
+msgstr "Route du formulaire web de candidature"
+
+msgid "Apply Filters"
+msgstr "Appliquer les filtres"
+
+msgid "Appointment"
+msgstr "Rendez-vous"
+
+msgid "Archive"
+msgstr "Archiver"
+
+msgid "Archived"
+msgstr "Archivé"
+
+msgid "Are you sure you want to proceed?"
+msgstr "Êtes-vous sûr de vouloir continuer ?"
+
+msgid "Arrear Component"
+msgstr "Composante d'arriéré"
+
+msgid "Asset Name"
+msgstr "Nom de l'immobilisation"
+
+msgid "Assigned To"
+msgstr "Assigné à"
+
+msgid "Assigning..."
+msgstr "Assignation en cours..."
+
+msgid "Attachment"
+msgstr "Pièce jointe"
+
+msgid "Attachments"
+msgstr "Pièces jointes"
+
+msgid "Attendance marked successfully."
+msgstr "Présence marquée avec succès."
+
+msgid "Bank"
+msgstr "Banque"
+
+msgid "Bank / Cash Account"
+msgstr "Compte bancaire / de caisse"
+
+msgid "Bank Account"
+msgstr "Compte bancaire"
+
+msgid "Bank Account No"
+msgstr "N° de compte bancaire"
+
+msgid "Bank Details"
+msgstr "Coordonnées bancaires"
+
+msgid "Bank Name"
+msgstr "Nom de la banque"
+
+msgid "Bank Transactions"
+msgstr "Transactions bancaires"
+
+msgid "Basic"
+msgstr "De base"
+
+msgid "Begin On (Days)"
+msgstr "Commencer à (jours)"
+
+msgid "Beginner"
+msgstr "Débutant"
+
+msgid "Blue"
+msgstr "Bleu"
+
+msgid "Body"
+msgstr "Corps"
+
+msgid "Branch"
+msgstr "Succursale"
+
+msgid "Bulk attendance marking is already in progress for employee {0}. You can monitor the job status {1}"
+msgstr "Le marquage de présence en masse est déjà en cours pour l'employé {0}. Vous pouvez suivre le statut du traitement {1}"
+
+msgid "Bulk attendance marking is queued with a background job. It may take a while. You can monitor the job status {0}"
+msgstr "Le marquage de présence en masse est mis en file d'attente en tâche de fond. Cela peut prendre un moment. Vous pouvez suivre le statut du traitement {0}"
+
+msgid "Camera"
+msgstr "Caméra"
+
+msgid "Campaign"
+msgstr "Campagne"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Cancelled"
+msgstr "Annulé"
+
+msgid "Carry Forward"
+msgstr "Report"
+
+msgid "Change"
+msgstr "Modifier"
+
+msgid "Chart of Accounts"
+msgstr "Plan comptable"
+
+msgid "Chart of Cost Centers"
+msgstr "Plan des centres de coûts"
+
+msgid ""
+"Choose how the hourly overtime amount is calculated:\n"
+"<ol style=\"padding-left:15px\"><li>Fixed Hourly Rate: A fixed, manually entered hourly rate.</li>\n"
+"<li>Salary Component-Based:\n"
+"\n"
+"(Sum of selected component amounts) ÷ (Payment Days) ÷ (Standard Daily Hours)</li></ol>"
+msgstr ""
+"Choisissez comment le montant des heures supplémentaires est calculé :\n"
+"<ol style=\"padding-left:15px\"><li>Taux horaire fixe : un taux horaire fixe saisi manuellement.</li>\n"
+"<li>Basé sur une composante de salaire :\n"
+"\n"
+"(Somme des montants des composantes sélectionnées) ÷ (Jours de paiement) ÷ (Heures journalières standard)</li></ol>"
+
+msgid "Clear All"
+msgstr "Tout effacer"
+
+msgid "Clearance Date"
+msgstr "Date de valeur"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Closed"
+msgstr "Clôturé"
+
+msgid "Closing Balance"
+msgstr "Solde de clôture"
+
+msgid "Collapse All"
+msgstr "Tout réduire"
+
+msgid "Color"
+msgstr "Couleur"
+
+msgid "Comments"
+msgstr "Commentaires"
+
+msgid "Commission"
+msgstr "Commission"
+
+msgid "Company"
+msgstr "Société"
+
+msgid "Company Details"
+msgstr "Détails de la société"
+
+msgid "Completed"
+msgstr "Terminé"
+
+msgid "Completed On"
+msgstr "Terminé le"
+
+msgid "Component"
+msgstr "Composante"
+
+msgid "Condition"
+msgstr "Condition"
+
+msgid "Conditions"
+msgstr "Conditions"
+
+msgid "Confirm"
+msgstr ""
+
+msgid "Connections"
+msgstr ""
+
+msgid "Contact Email"
+msgstr ""
+
+msgid "Contact Information"
+msgstr ""
+
+msgid "Contact No."
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+msgid "Contract"
+msgstr ""
+
+msgid "Cost"
+msgstr ""
+
+msgid "Cost Center"
+msgstr ""
+
+msgid "Cost Centers"
+msgstr ""
+
+msgid "Costing"
+msgstr ""
+
+msgid "Costing Details"
+msgstr ""
+
+msgid "Country"
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "Create Employee"
+msgstr ""
+
+msgid "Create Job Offer"
+msgstr ""
+
+msgid "Create Journal Entry"
+msgstr ""
+
+msgid "Create Payment Entry"
+msgstr ""
+
+msgid "Create a new {0}"
+msgstr ""
+
+msgid "Create {0}"
+msgstr ""
+
+msgid "Creation Date"
+msgstr ""
+
+msgid "Criteria"
+msgstr ""
+
+msgid "Currency"
+msgstr ""
+
+msgid "Current"
+msgstr ""
+
+msgid "Customer"
+msgstr ""
+
+msgid "Cyan"
+msgstr ""
+
+msgid "Daily"
+msgstr ""
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Date Range"
+msgstr ""
+
+msgid "Date of Birth"
+msgstr ""
+
+msgid "Date of Joining"
+msgstr ""
+
+msgid "Day"
+msgstr ""
+
+msgid "Default Account"
+msgstr ""
+
+msgid "Default Expense Claim Payable Account"
+msgstr ""
+
+msgid "Deferred Expense Account"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Delivery Trip"
+msgstr ""
+
+msgid "Department"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Designation"
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+msgid "Disable"
+msgstr ""
+
+msgid "Disable Rounded Total"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Dismiss"
+msgstr ""
+
+msgid "Do you still want to proceed?"
+msgstr ""
+
+msgid "Document Status"
+msgstr ""
+
+msgid "Document has been submitted"
+msgstr ""
+
+msgid "Download PDF"
+msgstr ""
+
+msgid "Download Template"
+msgstr ""
+
+msgid "Draft"
+msgstr ""
+
+msgid "Driver"
+msgstr ""
+
+msgid "Duplicate Entry"
+msgstr ""
+
+msgid "Duration"
+msgstr ""
+
+msgid "Duration (Days)"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
+msgid "Email Address"
+msgstr ""
+
+msgid "Email ID"
+msgstr ""
+
+msgid "Email Template"
+msgstr ""
+
+msgid "Email sent to {0}"
+msgstr ""
+
+msgid "Employee"
+msgstr ""
+
+msgid "Employee Advance"
+msgstr ""
+
+msgid "Employee Advances"
+msgstr ""
+
+msgid "Employee Exit"
+msgstr ""
+
+msgid "Employee Group"
+msgstr ""
+
+msgid "Employee Name"
+msgstr ""
+
+msgid "Employee Number"
+msgstr ""
+
+msgid "Employee Required"
+msgstr ""
+
+msgid "Employees"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Encashment Date"
+msgstr ""
+
+msgid "End"
+msgstr ""
+
+msgid "End Date"
+msgstr ""
+
+msgid "End Time"
+msgstr ""
+
+msgid "Enter Interview Type"
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "Error Log"
+msgstr ""
+
+msgid "Error Message"
+msgstr ""
+
+msgid "Exchange Gain/Loss"
+msgstr ""
+
+msgid "Exchange Rate"
+msgstr ""
+
+msgid "Exit Interview Scheduled:"
+msgstr ""
+
+msgid "Expand All"
+msgstr ""
+
+msgid "Expense"
+msgstr ""
+
+msgid "Expense Account"
+msgstr ""
+
+msgid "Expense Claim"
+msgstr ""
+
+msgid "Expense Claims"
+msgstr ""
+
+msgid "Expense Details"
+msgstr ""
+
+msgid "Expenses"
+msgstr ""
+
+msgid "Expired"
+msgstr ""
+
+msgid "Export"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "Failure"
+msgstr ""
+
+msgid "Feedback"
+msgstr ""
+
+msgid "Field Name"
+msgstr ""
+
+msgid "Filter Based On"
+msgstr ""
+
+msgid "Filter List"
+msgstr ""
+
+msgid "Filters"
+msgstr ""
+
+msgid "Fiscal Year"
+msgstr ""
+
+msgid "Fleet Manager"
+msgstr ""
+
+msgid "Fortnightly"
+msgstr ""
+
+msgid "Frequency"
+msgstr ""
+
+msgid "Friday"
+msgstr ""
+
+msgid "From Date"
+msgstr ""
+
+msgid "From Date cannot be greater than To Date"
+msgstr ""
+
+msgid "From Employee"
+msgstr ""
+
+msgid "From Time"
+msgstr ""
+
+msgid "From User"
+msgstr ""
+
+msgid "Full Name"
+msgstr ""
+
+msgid "Full and Final Statement"
+msgstr ""
+
+msgid "Gender"
+msgstr ""
+
+msgid "General Ledger"
+msgstr ""
+
+msgid "Geolocation"
+msgstr ""
+
+msgid "Goal"
+msgstr ""
+
+msgid "Goals"
+msgstr ""
+
+msgid "Grand Total"
+msgstr ""
+
+msgid "Grand Total (Company Currency)"
+msgstr ""
+
+msgid "Green"
+msgstr ""
+
+msgid "Group"
+msgstr ""
+
+msgid "Group By"
+msgstr ""
+
+msgid "HR Manager"
+msgstr ""
+
+msgid "HR Setup"
+msgstr ""
+
+msgid "HR User"
+msgstr ""
+
+msgid "Half Yearly"
+msgstr ""
+
+msgid "Half-Yearly"
+msgstr ""
+
+msgid "Hello"
+msgstr ""
+
+msgid "Help"
+msgstr ""
+
+msgid "Hold"
+msgstr ""
+
+msgid "Holiday"
+msgstr ""
+
+msgid "Holiday List"
+msgstr ""
+
+msgid "Holidays"
+msgstr ""
+
+msgid "Home"
+msgstr ""
+
+msgid "Hour Rate"
+msgstr ""
+
+msgid "Hours"
+msgstr ""
+
+msgid "Import Log"
+msgstr ""
+
+msgid "Import Successful"
+msgstr ""
+
+msgid "Importing {0} of {1}"
+msgstr ""
+
+msgid "In Process"
+msgstr ""
+
+msgid "In Progress"
+msgstr ""
+
+msgid "Inactive"
+msgstr ""
+
+msgid "Incentives"
+msgstr ""
+
+msgid "Insert"
+msgstr ""
+
+msgid "Interest"
+msgstr ""
+
+msgid "Intermediate"
+msgstr ""
+
+msgid "Interview Document"
+msgstr ""
+
+msgid "Interview Type Name"
+msgstr ""
+
+msgid "Interview Type {0} is only applicable for the Designation {1}"
+msgstr ""
+
+msgid "Interview Type {0} is only for Designation {1}. Job Applicant has applied for the role {2}"
+msgstr ""
+
+msgid "Introduction"
+msgstr ""
+
+msgid "Invalid"
+msgstr ""
+
+msgid "Invalid Action"
+msgstr ""
+
+msgid "Invalid Cost Center"
+msgstr ""
+
+msgid "Is Active"
+msgstr ""
+
+msgid "Is Default"
+msgstr ""
+
+msgid "Is Group"
+msgstr ""
+
+msgid "Is Mandatory"
+msgstr ""
+
+msgid "Is Paid"
+msgstr ""
+
+msgid "Job Applicants are not allowed to appear twice for the same Interview Type. Interview {0} already scheduled for Job Applicant {1}"
+msgstr ""
+
+msgid "Job Portal"
+msgstr ""
+
+msgid "Job Title"
+msgstr ""
+
+msgid "Journal Entry"
+msgstr ""
+
+msgid "Key Reports"
+msgstr ""
+
+msgid "Last Name"
+msgstr ""
+
+msgid "Latitude"
+msgstr ""
+
+msgid "Leave Approver Missing"
+msgstr ""
+
+msgid "Leave for optional holiday"
+msgstr ""
+
+msgid "Left"
+msgstr ""
+
+msgid "Letter Head"
+msgstr ""
+
+msgid "Level"
+msgstr ""
+
+msgid "License Plate"
+msgstr ""
+
+msgid "Limits"
+msgstr ""
+
+msgid "Link"
+msgstr ""
+
+msgid "Links"
+msgstr ""
+
+msgid "Load more"
+msgstr ""
+
+msgid "Loan"
+msgstr ""
+
+msgid "Location"
+msgstr ""
+
+msgid "Location Name"
+msgstr ""
+
+msgid "Login"
+msgstr ""
+
+msgid "Longitude"
+msgstr ""
+
+msgid "Make"
+msgstr ""
+
+msgid "Mandatory"
+msgstr ""
+
+msgid "Mandatory fields required in {0}"
+msgstr ""
+
+msgid "Manual"
+msgstr ""
+
+msgid "Mark all as read"
+msgstr ""
+
+msgid "Masters"
+msgstr ""
+
+msgid "Masters &amp; Reports"
+msgstr ""
+
+msgid "Menu"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "Missing Field"
+msgstr ""
+
+msgid "Missing Fields"
+msgstr ""
+
+msgid "Mode Of Payment"
+msgstr ""
+
+msgid "Mode of Payment"
+msgstr ""
+
+msgid "Model"
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Monthly"
+msgstr ""
+
+msgid "More"
+msgstr ""
+
+msgid "More Info"
+msgstr ""
+
+msgid "My Account"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Naming Series"
+msgstr ""
+
+msgid "Net Amount"
+msgstr ""
+
+msgid "Net Total"
+msgstr ""
+
+msgid "New"
+msgstr ""
+
+msgid "New Company"
+msgstr ""
+
+msgid "New {0}"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "No Data"
+msgstr ""
+
+msgid "No attendance records to create due to following reasons"
+msgstr ""
+
+msgid "No record found"
+msgstr ""
+
+msgid "No {0} found"
+msgstr ""
+
+msgid "Not Allowed"
+msgstr ""
+
+msgid "Not Permitted"
+msgstr ""
+
+msgid "Not Started"
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "Note: This Training Event is mandatory"
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
+msgid "Notifications"
+msgstr ""
+
+msgid "Now"
+msgstr ""
+
+msgid "Offer Date"
+msgstr ""
+
+msgid "Old Parent"
+msgstr ""
+
+msgid "On Hold"
+msgstr ""
+
+msgid "Onboarding"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Open Full Form"
+msgstr ""
+
+msgid "Open Resume in New Tab"
+msgstr ""
+
+msgid "Opening Balance"
+msgstr ""
+
+msgid "Opening Balances"
+msgstr ""
+
+msgid "Orange"
+msgstr ""
+
+msgid "Other Details"
+msgstr ""
+
+msgid "Other Reports"
+msgstr ""
+
+msgid "Other Settings"
+msgstr ""
+
+msgid "Others"
+msgstr ""
+
+msgid "Outstanding Amount"
+msgstr ""
+
+msgid "Overview"
+msgstr ""
+
+msgid "Owned"
+msgstr ""
+
+msgid "Paid"
+msgstr ""
+
+msgid "Paid Amount"
+msgstr ""
+
+msgid "Paid Amount (Company Currency)"
+msgstr ""
+
+msgid "Parameter"
+msgstr ""
+
+msgid "Partial Success"
+msgstr ""
+
+msgid "Passport Number"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Pay Details"
+msgstr ""
+
+msgid "Payable Account"
+msgstr ""
+
+msgid "Payables"
+msgstr ""
+
+msgid "Payment"
+msgstr ""
+
+msgid "Payment Account"
+msgstr ""
+
+msgid "Payment Entry"
+msgstr ""
+
+msgid "Payment Entry Reference"
+msgstr ""
+
+msgid "Payroll Entry"
+msgstr ""
+
+msgid "Payroll Payable"
+msgstr ""
+
+msgid "Pending"
+msgstr ""
+
+msgid "Pending Amount"
+msgstr ""
+
+msgid "Percent"
+msgstr ""
+
+msgid "Percentage (%)"
+msgstr ""
+
+msgid "Phone Number"
+msgstr ""
+
+msgid "Pink"
+msgstr ""
+
+msgid "Planning"
+msgstr ""
+
+msgid "Please select a Company"
+msgstr ""
+
+msgid "Please select an Employee before continuing."
+msgstr ""
+
+msgid "Please select {0}"
+msgstr ""
+
+msgid "Please set Leave Approver for the Employee: {0}"
+msgstr ""
+
+msgid "Posting Date"
+msgstr ""
+
+msgid "Posting date"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "Print Heading"
+msgstr ""
+
+msgid "Printing Details"
+msgstr ""
+
+msgid "Profile"
+msgstr ""
+
+msgid "Progress"
+msgstr ""
+
+msgid "Project"
+msgstr ""
+
+msgid "Projects"
+msgstr ""
+
+msgid "Property"
+msgstr ""
+
+msgid "Provide a short reason for leave."
+msgstr ""
+
+msgid "Purpose"
+msgstr ""
+
+msgid "Quarterly"
+msgstr ""
+
+msgid "Queued"
+msgstr ""
+
+msgid "Raised By"
+msgstr ""
+
+msgid "Rate"
+msgstr ""
+
+msgid "Rating"
+msgstr ""
+
+msgid "Read"
+msgstr ""
+
+msgid "Reason"
+msgstr ""
+
+msgid "Receipt"
+msgstr ""
+
+msgid "Receivable"
+msgstr ""
+
+msgid "Receivables"
+msgstr ""
+
+msgid "Red"
+msgstr ""
+
+msgid "Reference"
+msgstr ""
+
+msgid "Reference Doctype"
+msgstr ""
+
+msgid "Reference Document"
+msgstr ""
+
+msgid "Reference Document Name"
+msgstr ""
+
+msgid "Reference Document Type"
+msgstr ""
+
+msgid "References"
+msgstr ""
+
+msgid "Referrer"
+msgstr ""
+
+msgid "Rejected"
+msgstr ""
+
+msgid "Relieving Date"
+msgstr ""
+
+msgid "Reload"
+msgstr ""
+
+msgid "Remaining"
+msgstr ""
+
+msgid "Remark"
+msgstr ""
+
+msgid "Remarks"
+msgstr ""
+
+msgid "Reminder"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Reopen"
+msgstr ""
+
+msgid "Replace"
+msgstr ""
+
+msgid "Replied"
+msgstr ""
+
+msgid "Reports"
+msgstr ""
+
+msgid "Reports &amp; Masters"
+msgstr ""
+
+msgid "Reset Password"
+msgstr ""
+
+msgid "Resignation Letter Date"
+msgstr ""
+
+msgid "Resolution Date"
+msgstr ""
+
+msgid "Resolution Details"
+msgstr ""
+
+msgid "Resolved"
+msgstr ""
+
+msgid "Resolved By"
+msgstr ""
+
+msgid "Restore"
+msgstr ""
+
+msgid "Result"
+msgstr ""
+
+msgid "Resume"
+msgstr ""
+
+msgid "Retention Bonus for"
+msgstr ""
+
+msgid "Return"
+msgstr ""
+
+msgid "Returned"
+msgstr ""
+
+msgid "Returned Amount"
+msgstr ""
+
+msgid "Right"
+msgstr ""
+
+msgid "Role"
+msgstr ""
+
+msgid "Rounded Total"
+msgstr ""
+
+msgid "Rounded Total (Company Currency)"
+msgstr ""
+
+msgid "Route"
+msgstr ""
+
+msgid "Row {0}: Cost Center {1} does not belong to Company {2}"
+msgstr ""
+
+msgid "Rules"
+msgstr ""
+
+msgid "Salary"
+msgstr ""
+
+msgid "Salary Currency"
+msgstr ""
+
+msgid "Sales Invoice"
+msgstr ""
+
+msgid "Same Company is entered more than once"
+msgstr ""
+
+msgid "Sanctioned"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Scheduled"
+msgstr ""
+
+msgid "Scheduler"
+msgstr ""
+
+msgid "Score"
+msgstr ""
+
+msgid "Select"
+msgstr ""
+
+msgid "Select All"
+msgstr ""
+
+msgid "Select Company"
+msgstr ""
+
+msgid "Select Employees"
+msgstr ""
+
+msgid "Select Interview Type First"
+msgstr ""
+
+msgid "Select if any of the days selected for request are holidays"
+msgstr ""
+
+msgid "Select {0}"
+msgstr ""
+
+msgid "Selected employee advance is not of employee {0}"
+msgstr ""
+
+msgid "Selected employee advance is not of employee {}"
+msgstr ""
+
+msgid "Sender"
+msgstr ""
+
+msgid "Sender Email"
+msgstr ""
+
+msgid "Sent"
+msgstr ""
+
+msgid "Series"
+msgstr ""
+
+msgid "Service"
+msgstr ""
+
+msgid "Service Expenses"
+msgstr ""
+
+msgid "Service Item"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Settled"
+msgstr ""
+
+msgid "Setup"
+msgstr ""
+
+msgid "Shift"
+msgstr ""
+
+msgid "Shortlist"
+msgstr ""
+
+msgid "Shortlisted"
+msgstr ""
+
+msgid "Showing"
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "Source Name"
+msgstr ""
+
+msgid "Start"
+msgstr ""
+
+msgid "Start Date"
+msgstr ""
+
+msgid "Start Time"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Subject"
+msgstr ""
+
+msgid "Submission Date"
+msgstr ""
+
+msgid "Submit"
+msgstr ""
+
+msgid "Submitted"
+msgstr ""
+
+msgid "Success"
+msgstr ""
+
+msgid "Sunday"
+msgstr ""
+
+msgid "Supplier"
+msgstr ""
+
+msgid "Suspended"
+msgstr ""
+
+msgid "System Manager"
+msgstr ""
+
+msgid "Task"
+msgstr ""
+
+msgid "Task Weight"
+msgstr ""
+
+msgid "Tax Amount"
+msgstr ""
+
+msgid "Tax Rate"
+msgstr ""
+
+msgid "Tax Template"
+msgstr ""
+
+msgid "Template Name"
+msgstr ""
+
+msgid "Template Title"
+msgstr ""
+
+msgid "Terms"
+msgstr ""
+
+msgid "Terms and Conditions"
+msgstr ""
+
+msgid "Thank you"
+msgstr ""
+
+msgid "There are multiple shifts assigned to the employee for the same period. Please mention the shift"
+msgstr ""
+
+msgid "Thursday"
+msgstr ""
+
+msgid "Time"
+msgstr ""
+
+msgid "Time Interval"
+msgstr ""
+
+msgid "Time Sheet"
+msgstr ""
+
+msgid "Timer"
+msgstr ""
+
+msgid "Timesheet"
+msgstr ""
+
+msgid "Timesheet Detail"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "To Date"
+msgstr ""
+
+msgid "To Date cannot be before From Date"
+msgstr ""
+
+msgid "To Time"
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "Total (Company Currency)"
+msgstr ""
+
+msgid "Total Amount"
+msgstr ""
+
+msgid "Total Billed Hours"
+msgstr ""
+
+msgid "Total Holidays"
+msgstr ""
+
+msgid "Total Taxes and Charges"
+msgstr ""
+
+msgid "Total Taxes and Charges (Company Currency)"
+msgstr ""
+
+msgid "Total Working Hours"
+msgstr ""
+
+msgid "Total percentage against cost centers should be 100"
+msgstr ""
+
+msgid "Totals"
+msgstr ""
+
+msgid "Transaction Date"
+msgstr ""
+
+msgid "Transaction Name"
+msgstr ""
+
+msgid "Transaction Type"
+msgstr ""
+
+msgid "Transactions"
+msgstr ""
+
+msgid "Tuesday"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Unable to load leave allocation details right now."
+msgstr ""
+
+msgid "Unpaid"
+msgstr ""
+
+msgid "Unreconciled Amount"
+msgstr ""
+
+msgid "Update"
+msgstr ""
+
+msgid "Upload file"
+msgstr ""
+
+msgid "Used"
+msgstr ""
+
+msgid "User"
+msgstr ""
+
+msgid "Users"
+msgstr ""
+
+msgid "Utilization"
+msgstr ""
+
+msgid "Vehicle"
+msgstr ""
+
+msgid "Verify"
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid "View All"
+msgstr ""
+
+msgid "View Exchange Gain/Loss Journals"
+msgstr ""
+
+msgid "View Job Offer"
+msgstr ""
+
+msgid "View Ledger"
+msgstr ""
+
+msgid "View List"
+msgstr ""
+
+msgid "Walk In"
+msgstr ""
+
+msgid "Warning"
+msgstr ""
+
+msgid "Wednesday"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Weekly"
+msgstr ""
+
+msgid "Working Hours"
+msgstr ""
+
+msgid "Year"
+msgstr ""
+
+msgid "Yearly"
+msgstr ""
+
+msgid "Yellow"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "You haven't created a {0} for {1} yet."
+msgstr ""
+
+msgid "Your browser does not support the audio element."
+msgstr ""
+
+msgid "Your browser does not support the video element."
+msgstr ""
+
+msgid "action"
+msgstr ""
+
+msgid "created"
+msgstr ""
+
+msgid "due on"
+msgstr ""
+
+msgid "email"
+msgstr ""
+
+msgid "reason"
+msgstr ""
+
+msgid "the selected company"
+msgstr ""
+
+msgid "{0} is mandatory"
+msgstr ""
+
+msgid "{0} is required"
+msgstr ""
+
+msgid "{0}: {1}"
+msgstr ""
