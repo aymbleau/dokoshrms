@@ -13637,304 +13637,304 @@ msgid "Conditions"
 msgstr "Conditions"
 
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmer"
 
 msgid "Connections"
-msgstr ""
+msgstr "Connexions"
 
 msgid "Contact Email"
-msgstr ""
+msgstr "Email de contact"
 
 msgid "Contact Information"
-msgstr ""
+msgstr "Informations de contact"
 
 msgid "Contact No."
-msgstr ""
+msgstr "N° de contact"
 
 msgid "Continue"
-msgstr ""
+msgstr "Continuer"
 
 msgid "Contract"
-msgstr ""
+msgstr "Contrat"
 
 msgid "Cost"
-msgstr ""
+msgstr "Coût"
 
 msgid "Cost Center"
-msgstr ""
+msgstr "Centre de coût"
 
 msgid "Cost Centers"
-msgstr ""
+msgstr "Centres de coût"
 
 msgid "Costing"
-msgstr ""
+msgstr "Calcul des coûts"
 
 msgid "Costing Details"
-msgstr ""
+msgstr "Détails des coûts"
 
 msgid "Country"
-msgstr ""
+msgstr "Pays"
 
 msgid "Create"
-msgstr ""
+msgstr "Créer"
 
 msgid "Create Employee"
-msgstr ""
+msgstr "Créer un employé"
 
 msgid "Create Job Offer"
-msgstr ""
+msgstr "Créer une offre d'emploi"
 
 msgid "Create Journal Entry"
-msgstr ""
+msgstr "Créer une écriture de journal"
 
 msgid "Create Payment Entry"
-msgstr ""
+msgstr "Créer une écriture de paiement"
 
 msgid "Create a new {0}"
-msgstr ""
+msgstr "Créer un nouveau {0}"
 
 msgid "Create {0}"
-msgstr ""
+msgstr "Créer {0}"
 
 msgid "Creation Date"
-msgstr ""
+msgstr "Date de création"
 
 msgid "Criteria"
-msgstr ""
+msgstr "Critères"
 
 msgid "Currency"
-msgstr ""
+msgstr "Devise"
 
 msgid "Current"
-msgstr ""
+msgstr "Actuel"
 
 msgid "Customer"
-msgstr ""
+msgstr "Client"
 
 msgid "Cyan"
-msgstr ""
+msgstr "Cyan"
 
 msgid "Daily"
-msgstr ""
+msgstr "Quotidien"
 
 msgid "Dashboard"
-msgstr ""
+msgstr "Tableau de bord"
 
 msgid "Date"
-msgstr ""
+msgstr "Date"
 
 msgid "Date Range"
-msgstr ""
+msgstr "Plage de dates"
 
 msgid "Date of Birth"
-msgstr ""
+msgstr "Date de naissance"
 
 msgid "Date of Joining"
-msgstr ""
+msgstr "Date d'entrée"
 
 msgid "Day"
-msgstr ""
+msgstr "Jour"
 
 msgid "Default Account"
-msgstr ""
+msgstr "Compte par défaut"
 
 msgid "Default Expense Claim Payable Account"
-msgstr ""
+msgstr "Compte fournisseur par défaut des notes de frais"
 
 msgid "Deferred Expense Account"
-msgstr ""
+msgstr "Compte de charges différées"
 
 msgid "Delete"
-msgstr ""
+msgstr "Supprimer"
 
 msgid "Delivery Trip"
-msgstr ""
+msgstr "Tournée de livraison"
 
 msgid "Department"
-msgstr ""
+msgstr "Département"
 
 msgid "Description"
-msgstr ""
+msgstr "Description"
 
 msgid "Designation"
-msgstr ""
+msgstr "Intitulé de poste"
 
 msgid "Details"
-msgstr ""
+msgstr "Détails"
 
 msgid "Disable"
-msgstr ""
+msgstr "Désactiver"
 
 msgid "Disable Rounded Total"
-msgstr ""
+msgstr "Désactiver le total arrondi"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Désactivé"
 
 msgid "Dismiss"
-msgstr ""
+msgstr "Ignorer"
 
 msgid "Do you still want to proceed?"
-msgstr ""
+msgstr "Voulez-vous quand même continuer ?"
 
 msgid "Document Status"
-msgstr ""
+msgstr "Statut du document"
 
 msgid "Document has been submitted"
-msgstr ""
+msgstr "Le document a été soumis"
 
 msgid "Download PDF"
-msgstr ""
+msgstr "Télécharger le PDF"
 
 msgid "Download Template"
-msgstr ""
+msgstr "Télécharger le modèle"
 
 msgid "Draft"
-msgstr ""
+msgstr "Brouillon"
 
 msgid "Driver"
-msgstr ""
+msgstr "Chauffeur"
 
 msgid "Duplicate Entry"
-msgstr ""
+msgstr "Entrée en double"
 
 msgid "Duration"
-msgstr ""
+msgstr "Durée"
 
 msgid "Duration (Days)"
-msgstr ""
+msgstr "Durée (Jours)"
 
 msgid "Edit"
-msgstr ""
+msgstr "Modifier"
 
 msgid "Email"
-msgstr ""
+msgstr "E-mail"
 
 msgid "Email Address"
-msgstr ""
+msgstr "Adresse e-mail"
 
 msgid "Email ID"
-msgstr ""
+msgstr "Identifiant e-mail"
 
 msgid "Email Template"
-msgstr ""
+msgstr "Modèle d'e-mail"
 
 msgid "Email sent to {0}"
-msgstr ""
+msgstr "E-mail envoyé à {0}"
 
 msgid "Employee"
-msgstr ""
+msgstr "Employé"
 
 msgid "Employee Advance"
-msgstr ""
+msgstr "Avance sur salaire"
 
 msgid "Employee Advances"
-msgstr ""
+msgstr "Avances sur salaire"
 
 msgid "Employee Exit"
-msgstr ""
+msgstr "Sortie de l'employé"
 
 msgid "Employee Group"
-msgstr ""
+msgstr "Groupe d'employés"
 
 msgid "Employee Name"
-msgstr ""
+msgstr "Nom de l'employé"
 
 msgid "Employee Number"
-msgstr ""
+msgstr "Numéro d'employé"
 
 msgid "Employee Required"
-msgstr ""
+msgstr "Employé requis"
 
 msgid "Employees"
-msgstr ""
+msgstr "Employés"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Activé"
 
 msgid "Encashment Date"
-msgstr ""
+msgstr "Date d'encaissement"
 
 msgid "End"
-msgstr ""
+msgstr "Fin"
 
 msgid "End Date"
-msgstr ""
+msgstr "Date de fin"
 
 msgid "End Time"
-msgstr ""
+msgstr "Heure de fin"
 
 msgid "Enter Interview Type"
-msgstr ""
+msgstr "Saisir le type d'entretien"
 
 msgid "Error"
-msgstr ""
+msgstr "Erreur"
 
 msgid "Error Log"
-msgstr ""
+msgstr "Journal des erreurs"
 
 msgid "Error Message"
-msgstr ""
+msgstr "Message d'erreur"
 
 msgid "Exchange Gain/Loss"
-msgstr ""
+msgstr "Gain/Perte de change"
 
 msgid "Exchange Rate"
-msgstr ""
+msgstr "Taux de change"
 
 msgid "Exit Interview Scheduled:"
-msgstr ""
+msgstr "Entretien de sortie planifié :"
 
 msgid "Expand All"
-msgstr ""
+msgstr "Tout développer"
 
 msgid "Expense"
-msgstr ""
+msgstr "Dépense"
 
 msgid "Expense Account"
-msgstr ""
+msgstr "Compte de charges"
 
 msgid "Expense Claim"
-msgstr ""
+msgstr "Note de frais"
 
 msgid "Expense Claims"
-msgstr ""
+msgstr "Notes de frais"
 
 msgid "Expense Details"
-msgstr ""
+msgstr "Détails des dépenses"
 
 msgid "Expenses"
-msgstr ""
+msgstr "Dépenses"
 
 msgid "Expired"
-msgstr ""
+msgstr "Expiré"
 
 msgid "Export"
-msgstr ""
+msgstr "Exporter"
 
 msgid "Failed"
-msgstr ""
+msgstr "Échoué"
 
 msgid "Failure"
-msgstr ""
+msgstr "Échec"
 
 msgid "Feedback"
-msgstr ""
+msgstr "Retour"
 
 msgid "Field Name"
-msgstr ""
+msgstr "Nom du champ"
 
 msgid "Filter Based On"
-msgstr ""
+msgstr "Filtrer par"
 
 msgid "Filter List"
-msgstr ""
+msgstr "Liste de filtres"
 
 msgid "Filters"
-msgstr ""
+msgstr "Filtres"
 
 msgid "Fiscal Year"
-msgstr ""
+msgstr "Exercice fiscal"
 
 msgid "Fleet Manager"
 msgstr ""
