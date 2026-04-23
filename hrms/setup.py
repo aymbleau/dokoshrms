@@ -893,9 +893,26 @@ def get_salary_slip_loan_fields():
 	}
 
 
-def make_people_workspace_standard():
-	if frappe.db.exists("Workspace Sidebar", "People"):
-		frappe.db.set_value("Workspace Sidebar", "People", "standard", 1)
+# Add default permission for hr roles
+def add_default_hr_permissions():
+	role_permissions = {
+		"HR User": {
+			"Role": {"read": 1},
+			"Currency": {"read": 1},
+		},
+		"HR Manager": {
+			"Role": {"read": 1},
+			"Currency": {"read": 1},
+			"Email Account": {"read": 1},
+		},
+	}
+
+	for role, permissions in role_permissions.items():
+		for doctype, ptypes in permissions.items():
+			add_permission(doctype, role)
+
+			for ptype, value in ptypes.items():
+				update_permission_property(doctype, role, permlevel=0, ptype=ptype, value=value)
 
 
 def setup_repost_defaults():
