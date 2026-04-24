@@ -13937,304 +13937,304 @@ msgid "Fiscal Year"
 msgstr "Exercice fiscal"
 
 msgid "Fleet Manager"
-msgstr ""
+msgstr "Gestionnaire de flotte"
 
 msgid "Fortnightly"
-msgstr ""
+msgstr "Bimensuel"
 
 msgid "Frequency"
-msgstr ""
+msgstr "Fréquence"
 
 msgid "Friday"
-msgstr ""
+msgstr "Vendredi"
 
 msgid "From Date"
-msgstr ""
+msgstr "Date de début"
 
 msgid "From Date cannot be greater than To Date"
-msgstr ""
+msgstr "La date de début ne peut pas être supérieure à la date de fin"
 
 msgid "From Employee"
-msgstr ""
+msgstr "De l'employé"
 
 msgid "From Time"
-msgstr ""
+msgstr "De l'heure"
 
 msgid "From User"
-msgstr ""
+msgstr "De l'utilisateur"
 
 msgid "Full Name"
-msgstr ""
+msgstr "Nom complet"
 
 msgid "Full and Final Statement"
-msgstr ""
+msgstr "Déclaration finale et complète"
 
 msgid "Gender"
-msgstr ""
+msgstr "Genre"
 
 msgid "General Ledger"
-msgstr ""
+msgstr "Grand livre"
 
 msgid "Geolocation"
-msgstr ""
+msgstr "Géolocalisation"
 
 msgid "Goal"
-msgstr ""
+msgstr "Objectif"
 
 msgid "Goals"
-msgstr ""
+msgstr "Objectifs"
 
 msgid "Grand Total"
-msgstr ""
+msgstr "Total général"
 
 msgid "Grand Total (Company Currency)"
-msgstr ""
+msgstr "Total général (devise de la société)"
 
 msgid "Green"
-msgstr ""
+msgstr "Vert"
 
 msgid "Group"
-msgstr ""
+msgstr "Groupe"
 
 msgid "Group By"
-msgstr ""
+msgstr "Regrouper par"
 
 msgid "HR Manager"
-msgstr ""
+msgstr "Responsable RH"
 
 msgid "HR Setup"
-msgstr ""
+msgstr "Configuration RH"
 
 msgid "HR User"
-msgstr ""
+msgstr "Utilisateur RH"
 
 msgid "Half Yearly"
-msgstr ""
+msgstr "Semestriel"
 
 msgid "Half-Yearly"
-msgstr ""
+msgstr "Semestriel"
 
 msgid "Hello"
-msgstr ""
+msgstr "Bonjour"
 
 msgid "Help"
-msgstr ""
+msgstr "Aide"
 
 msgid "Hold"
-msgstr ""
+msgstr "En attente"
 
 msgid "Holiday"
-msgstr ""
+msgstr "Jour férié"
 
 msgid "Holiday List"
-msgstr ""
+msgstr "Liste des jours fériés"
 
 msgid "Holidays"
-msgstr ""
+msgstr "Jours fériés"
 
 msgid "Home"
-msgstr ""
+msgstr "Accueil"
 
 msgid "Hour Rate"
-msgstr ""
+msgstr "Taux horaire"
 
 msgid "Hours"
-msgstr ""
+msgstr "Heures"
 
 msgid "Import Log"
-msgstr ""
+msgstr "Journal d'importation"
 
 msgid "Import Successful"
-msgstr ""
+msgstr "Importation réussie"
 
 msgid "Importing {0} of {1}"
-msgstr ""
+msgstr "Importation de {0} sur {1}"
 
 msgid "In Process"
-msgstr ""
+msgstr "En cours de traitement"
 
 msgid "In Progress"
-msgstr ""
+msgstr "En cours"
 
 msgid "Inactive"
-msgstr ""
+msgstr "Inactif"
 
 msgid "Incentives"
-msgstr ""
+msgstr "Primes"
 
 msgid "Insert"
-msgstr ""
+msgstr "Insérer"
 
 msgid "Interest"
-msgstr ""
+msgstr "Intérêt"
 
 msgid "Intermediate"
-msgstr ""
+msgstr "Intermédiaire"
 
 msgid "Interview Document"
-msgstr ""
+msgstr "Document d'entretien"
 
 msgid "Interview Type Name"
-msgstr ""
+msgstr "Nom du type d'entretien"
 
 msgid "Interview Type {0} is only applicable for the Designation {1}"
-msgstr ""
+msgstr "Le type d'entretien {0} est uniquement applicable pour le poste {1}"
 
 msgid "Interview Type {0} is only for Designation {1}. Job Applicant has applied for the role {2}"
-msgstr ""
+msgstr "Le type d'entretien {0} est uniquement pour le poste {1}. Le candidat a postulé pour le rôle {2}"
 
 msgid "Introduction"
-msgstr ""
+msgstr "Introduction"
 
 msgid "Invalid"
-msgstr ""
+msgstr "Invalide"
 
 msgid "Invalid Action"
-msgstr ""
+msgstr "Action invalide"
 
 msgid "Invalid Cost Center"
-msgstr ""
+msgstr "Centre de coût invalide"
 
 msgid "Is Active"
-msgstr ""
+msgstr "Est actif"
 
 msgid "Is Default"
-msgstr ""
+msgstr "Par défaut"
 
 msgid "Is Group"
-msgstr ""
+msgstr "Est un groupe"
 
 msgid "Is Mandatory"
-msgstr ""
+msgstr "Est obligatoire"
 
 msgid "Is Paid"
-msgstr ""
+msgstr "Est payé"
 
 msgid "Job Applicants are not allowed to appear twice for the same Interview Type. Interview {0} already scheduled for Job Applicant {1}"
-msgstr ""
+msgstr "Les candidats ne sont pas autorisés à apparaître deux fois pour le même type d'entretien. L'entretien {0} est déjà planifié pour le candidat {1}"
 
 msgid "Job Portal"
-msgstr ""
+msgstr "Portail d'emploi"
 
 msgid "Job Title"
-msgstr ""
+msgstr "Intitulé du poste"
 
 msgid "Journal Entry"
-msgstr ""
+msgstr "Écriture de journal"
 
 msgid "Key Reports"
-msgstr ""
+msgstr "Rapports clés"
 
 msgid "Last Name"
-msgstr ""
+msgstr "Nom"
 
 msgid "Latitude"
-msgstr ""
+msgstr "Latitude"
 
 msgid "Leave Approver Missing"
-msgstr ""
+msgstr "Approbateur de congé manquant"
 
 msgid "Leave for optional holiday"
-msgstr ""
+msgstr "Congé pour jour férié facultatif"
 
 msgid "Left"
-msgstr ""
+msgstr "Gauche"
 
 msgid "Letter Head"
-msgstr ""
+msgstr "En-tête de lettre"
 
 msgid "Level"
-msgstr ""
+msgstr "Niveau"
 
 msgid "License Plate"
-msgstr ""
+msgstr "Plaque d'immatriculation"
 
 msgid "Limits"
-msgstr ""
+msgstr "Limites"
 
 msgid "Link"
-msgstr ""
+msgstr "Lien"
 
 msgid "Links"
-msgstr ""
+msgstr "Liens"
 
 msgid "Load more"
-msgstr ""
+msgstr "Charger plus"
 
 msgid "Loan"
-msgstr ""
+msgstr "Prêt"
 
 msgid "Location"
-msgstr ""
+msgstr "Emplacement"
 
 msgid "Location Name"
-msgstr ""
+msgstr "Nom de l'emplacement"
 
 msgid "Login"
-msgstr ""
+msgstr "Connexion"
 
 msgid "Longitude"
-msgstr ""
+msgstr "Longitude"
 
 msgid "Make"
-msgstr ""
+msgstr "Créer"
 
 msgid "Mandatory"
-msgstr ""
+msgstr "Obligatoire"
 
 msgid "Mandatory fields required in {0}"
-msgstr ""
+msgstr "Champs obligatoires requis dans {0}"
 
 msgid "Manual"
-msgstr ""
+msgstr "Manuel"
 
 msgid "Mark all as read"
-msgstr ""
+msgstr "Tout marquer comme lu"
 
 msgid "Masters"
-msgstr ""
+msgstr "Données de base"
 
 msgid "Masters &amp; Reports"
-msgstr ""
+msgstr "Données de base &amp; Rapports"
 
 msgid "Menu"
-msgstr ""
+msgstr "Menu"
 
 msgid "Message"
-msgstr ""
+msgstr "Message"
 
 msgid "Missing Field"
-msgstr ""
+msgstr "Champ manquant"
 
 msgid "Missing Fields"
-msgstr ""
+msgstr "Champs manquants"
 
 msgid "Mode Of Payment"
-msgstr ""
+msgstr "Mode de paiement"
 
 msgid "Mode of Payment"
-msgstr ""
+msgstr "Mode de paiement"
 
 msgid "Model"
-msgstr ""
+msgstr "Modèle"
 
 msgid "Monday"
-msgstr ""
+msgstr "Lundi"
 
 msgid "Month"
-msgstr ""
+msgstr "Mois"
 
 msgid "Monthly"
-msgstr ""
+msgstr "Mensuel"
 
 msgid "More"
-msgstr ""
+msgstr "Plus"
 
 msgid "More Info"
-msgstr ""
+msgstr "Plus d'informations"
 
 msgid "My Account"
-msgstr ""
+msgstr "Mon compte"
 
 msgid "Name"
 msgstr ""
