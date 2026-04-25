@@ -494,7 +494,7 @@ class TestLeaveApplication(HRMSTestSuite):
 	@assign_holiday_list("Salary Slip Test Holiday List", "_Test Company")
 	def test_optional_leave(self):
 		leave_period = get_leave_period(current=True)
-		# today = nowdate() @dokos
+		today = nowdate()
 		holiday_list = "Test Holiday List for Optional Holiday"
 		employee = get_employee()
 
@@ -603,8 +603,7 @@ class TestLeaveApplication(HRMSTestSuite):
 
 		self.assertRaises(frappe.ValidationError, leave_application.insert)
 
-		frappe.delete_doc_if_exists("Leave Type", "Test Leave Type 1", force=1)
-		leave_type_1 = frappe.get_doc(leave_type_name="Test Leave Type 1", doctype="Leave Type").insert()
+		leave_type_1 = create_leave_type(leave_type_name="Test Leave Type 1")
 
 		allocate_leaves(employee, leave_period, leave_type_1.name, 10)
 
