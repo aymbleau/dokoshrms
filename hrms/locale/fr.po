@@ -13904,7 +13904,7 @@ msgid "Expense Details"
 msgstr "Détails des dépenses"
 
 msgid "Expenses"
-msgstr "Dépenses"
+msgstr "Notes de frais"
 
 msgid "Expired"
 msgstr "Expiré"
