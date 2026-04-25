@@ -176,7 +176,12 @@ class TestAttendanceRequest(HRMSTestSuite):
 		)
 
 	def test_validate_no_attendance_to_create(self):
+		from erpnext.setup.doctype.holiday_list.holiday_list import is_holiday
+
 		today = getdate()
+		if today.weekday() >= 5 or is_holiday(self.holiday_list, today):  # @dokos
+			self.skipTest("Skipping because today is a weekend or a holiday")
+
 		yesterday = add_days(today, -1)
 		# marking absent for two days
 		for day in [yesterday, today]:
