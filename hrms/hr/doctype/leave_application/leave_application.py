@@ -910,6 +910,28 @@ def get_allocation_expiry_for_cf_leaves(
 
 
 @frappe.whitelist()
+def get_leave_metrics_and_details(
+	employee: str,
+	leave_type: str,
+	from_date: datetime.date,
+	to_date: datetime.date,
+	half_day: int | str | None = None,
+	half_day_date: datetime.date | str | None = None,
+) -> dict:
+	frappe.has_permission("Employee", "read", employee, throw=True)
+	number_of_leave_days = get_number_of_leave_days(
+		employee, leave_type, from_date, to_date, half_day, half_day_date
+	)
+
+	details = get_leave_details(employee, from_date)
+
+	return {
+		"number_of_leave_days": number_of_leave_days,
+		"leave_allocation": details["leave_allocation"],
+	}
+
+
+@frappe.whitelist()
 def get_number_of_leave_days(
 	employee: str,
 	leave_type: str,
@@ -921,7 +943,18 @@ def get_number_of_leave_days(
 ) -> float:
 	"""Returns number of leave days between 2 dates after considering half day and holidays
 	(Based on the include_holiday setting in Leave Type)"""
-	number_of_days = date_diff(to_date, from_date) + 1
+	number_of_days, has_been_calculated = get_regional_number_of_leave_days(
+		employee,
+		leave_type,
+		from_date,
+		to_date,
+		half_day,
+		half_day_date,
+		holiday_list,
+	)
+
+	if has_been_calculated:
+		return number_of_days
 
 	if cint(half_day) == 1:
 		is_valid_half_day = (
@@ -947,7 +980,7 @@ def get_regional_number_of_leave_days(
 	half_day_date: str | None = None,
 	holiday_list: str | None = None,
 ) -> float:
-	return 0, False
+	return date_diff(to_date, from_date) + 1, False
 
 
 @frappe.whitelist()
