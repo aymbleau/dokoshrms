@@ -21,6 +21,7 @@
   "half_day",
   "half_day_date",
   "total_leave_days",
+  "legacy_bookend_dates",
   "column_break1",
   "description",
   "leave_balance",
@@ -120,13 +121,15 @@
    "default": "0",
    "fieldname": "half_day",
    "fieldtype": "Check",
-   "label": "Half Day"
+   "label": "Half Day",
+   "allow_in_quick_entry": 1
   },
   {
    "depends_on": "eval:doc.half_day && doc.from_date && doc.to_date && (doc.from_date != doc.to_date)",
    "fieldname": "half_day_date",
    "fieldtype": "Date",
-   "label": "Half Day Date"
+   "label": "Half Day Date",
+   "allow_in_quick_entry": 1
   },
   {
    "fieldname": "total_leave_days",
@@ -138,6 +141,17 @@
    "read_only": 1
   },
   {
+   "default": "0",
+   "description": "Dates were entered in the legacy bookend format (last working day before / first working day after leave). Do not recalculate.",
+   "depends_on": "legacy_bookend_dates",
+   "fieldname": "legacy_bookend_dates",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Legacy Bookend Dates",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
    "fieldname": "column_break1",
    "fieldtype": "Column Break",
    "print_width": "50%",
@@ -146,7 +160,8 @@
   {
    "fieldname": "description",
    "fieldtype": "Small Text",
-   "label": "Reason"
+   "label": "Reason",
+   "allow_in_quick_entry": 1
   },
   {
    "fieldname": "section_break_7",
@@ -350,5 +365,6 @@
  "sort_order": "DESC",
  "states": [],
  "timeline_field": "employee",
- "title_field": "employee_name"
+ "title_field": "employee_name",
+ "quick_entry": 1
 }

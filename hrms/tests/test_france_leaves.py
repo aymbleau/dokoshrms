@@ -203,10 +203,10 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 		self.calculate_leaves("Congés Payés sur jours ouvrables", 2.5, 30, PERIODS[1:2])
 
 		leaves = [
-			("2019-08-02", "2019-08-12"),
-			("2019-10-30", "2019-11-04"),
-			("2019-12-31", "2020-01-06"),
-			("2020-04-03", "2020-04-13"),
+			("2019-08-05", "2019-08-09"),
+			("2019-10-31", "2019-11-01"),
+			("2020-01-02", "2020-01-03"),
+			("2020-04-06", "2020-04-10"),
 		]
 
 		total_leaves = {0: 6, 1: 2, 2: 3, 3: 6}
@@ -254,10 +254,10 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 		self.calculate_leaves("Congés Payés sur jours ouvrés", 2.08, 25, PERIODS[1:2])
 
 		leaves = [
-			("2019-08-02", "2019-08-12"),
-			("2019-10-30", "2019-11-04"),
-			("2019-12-31", "2020-01-06"),
-			("2020-04-03", "2020-04-13"),
+			("2019-08-05", "2019-08-09"),
+			("2019-10-31", "2019-11-01"),
+			("2020-01-02", "2020-01-03"),
+			("2020-04-06", "2020-04-10"),
 		]
 
 		total_leaves = {0: 5, 1: 1, 2: 2, 3: 5}
@@ -305,15 +305,15 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 
 		leaves = {
 			2018: [
-				("2018-06-08", "2018-06-18"),
-				("2018-08-03", "2018-08-20"),
-				("2018-12-31", "2019-01-07"),
+				("2018-06-11", "2018-06-15"),
+				("2018-08-06", "2018-08-17"),
+				("2019-01-02", "2019-01-04"),
 			],
 			2019: [
-				("2019-08-02", "2019-08-12"),
-				("2019-10-30", "2019-11-04"),
-				("2019-12-31", "2020-01-06"),
-				("2020-04-03", "2020-04-13"),
+				("2019-08-05", "2019-08-09"),
+				("2019-10-31", "2019-11-01"),
+				("2020-01-02", "2020-01-03"),
+				("2020-04-06", "2020-04-10"),
 			],
 			2020: [],
 		}
@@ -357,6 +357,7 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 		"HR Settings", {"allocate_leaves_from_contracts": True, "calculate_attendances": True}
 	)
 	def test_calculate_non_earned_leaves_in_business_days(self):
+		self.add_holiday_list("Jours ouvrables")
 		leave_type = "Mariage - Non cadres"
 
 		contract = frappe.get_doc(
@@ -381,8 +382,9 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 		leave_application = frappe.new_doc("Leave Application")
 		leave_application.employee = self.employee
 		leave_application.leave_type = leave_type
-		leave_application.from_date = "2026-01-05"  # TODO: Make future proof tests
-		leave_application.to_date = "2026-01-10"
+		# Mon 20/04 → Thu 23/04/2026: bookend_from=Sat 18/04, bookend_to=Fri 24/04 → 4 ouvrables
+		leave_application.from_date = "2026-04-20"
+		leave_application.to_date = "2026-04-23"
 		leave_application.insert()
 		self.assertEqual(leave_application.total_leave_days, 4)
 
@@ -415,8 +417,8 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 		leave_application = frappe.new_doc("Leave Application")
 		leave_application.employee = self.employee
 		leave_application.leave_type = leave_type
-		leave_application.from_date = "2026-01-05"  # TODO: Make future proof tests
-		leave_application.to_date = "2026-01-09"
+		leave_application.from_date = "2026-01-06"  # Tue — real first day of leave
+		leave_application.to_date = "2026-01-08"  # Thu — real last day of leave
 		leave_application.insert()
 		self.assertEqual(leave_application.total_leave_days, 3)
 

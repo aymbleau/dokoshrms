@@ -72,6 +72,7 @@ custom_fields = {
 			description="If checked the associated leave request will be calculated in business days",
 			fieldtype="Check",
 			insert_after="is_compensatory",
+			depends_on='eval:doc.is_earned_leave && doc.earned_leave_frequency === "Congés payés sur jours ouvrables"',
 		),
 	],
 }
