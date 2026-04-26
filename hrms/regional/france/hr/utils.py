@@ -498,7 +498,7 @@ def get_regional_number_of_leave_days(
 		as_dict=True,
 	)
 
-	from_date, to_date = get_bookend_dates(getdate(from_date), getdate(to_date), leave_type, employee)
+	from_date, to_date = get_bookend_dates(getdate(from_date), getdate(to_date), leave_type_doc, employee)
 
 	holidays = get_holidays_for_leave_type(leave_type, employee, from_date, to_date)
 
