@@ -7,6 +7,7 @@ from erpnext.tests.utils import ERPNextTestSuite
 
 class BootStrapTestData:
 	def __init__(self):
+		frappe.flags.country = "India"
 		self.make_presets()
 		self.make_master_data()
 
@@ -156,6 +157,7 @@ class BootStrapTestData:
 		"""Create test leave types"""
 		# Create test leave types here
 		records = [
+			{"doctype": "Leave Type", "leave_type_name": "Casual Leave", "include_holiday": 1},
 			{"doctype": "Leave Type", "leave_type_name": "_Test Leave Type", "include_holiday": 1},
 			{
 				"doctype": "Leave Type",
@@ -335,10 +337,18 @@ class BootStrapTestData:
 		self.make_records(["leave_block_list_name"], records)
 
 	def update_email_account_settings(self):
-		email_account = frappe.get_doc("Email Account", "Jobs")
-		email_account.enable_outgoing = 1
-		email_account.default_outgoing = 1
-		email_account.save()
+		if not frappe.db.exists("Email Account", "Jobs"):
+			frappe.get_doc(
+				{
+					"doctype": "Email Account",
+					"email_id": "jobs@example.com",
+					"append_to": "Job Applicant",
+					"email_account_name": "Jobs",
+				}
+			).insert(ignore_if_duplicate=True)
+
+		frappe.db.set_value("Email Account", "Jobs", "enable_outgoing", 1)
+		frappe.db.set_value("Email Account", "Jobs", "default_outgoing", 1)
 
 	def update_system_settings(self):
 		system_settings = frappe.get_doc("System Settings")

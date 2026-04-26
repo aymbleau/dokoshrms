@@ -439,15 +439,18 @@ def get_regional_number_of_leave_days(
 	"""Returns number of leave days between 2 dates after considering half day and holidays
 	(Based on the include_holiday setting in Leave Type)"""
 
-	leave_type = frappe.db.get_value(
+	leave_type_doc = frappe.db.get_value(
 		"Leave Type",
 		leave_type,
 		["include_holiday", "is_earned_leave", "earned_leave_frequency", "calculate_in_business_days"],
 		as_dict=True,
 	)
-	holidays = get_holidays_for_leave_type(leave_type, employee, from_date, to_date)
+	holidays = get_holidays_for_leave_type(leave_type_doc, employee, from_date, to_date)
 
-	next_expected_working_day = get_next_expected_working_day(holidays, from_date)
+	if is_holiday(employee, from_date, holidays):
+		next_expected_working_day = get_next_expected_working_day(holidays, from_date)
+	else:
+		next_expected_working_day = getdate(from_date)
 
 	number_of_days = 0
 	if cint(half_day) == 1:
@@ -458,16 +461,24 @@ def get_regional_number_of_leave_days(
 		):
 			number_of_days = date_diff(to_date, next_expected_working_day) + 0.5
 		else:
-			number_of_days = date_diff(to_date, next_expected_working_day)
+			number_of_days = max(date_diff(to_date, next_expected_working_day), 0)
 	else:
-		number_of_days = date_diff(to_date, next_expected_working_day)
-	if not leave_type.include_holiday:
+		number_of_days = date_diff(to_date, next_expected_working_day) + 1
+
+	if not leave_type_doc.include_holiday:
 		number_of_days = max(
-			flt(number_of_days) - flt(len([h for h in holidays if getdate(h) > next_expected_working_day])),
+			flt(number_of_days) - flt(len([h for h in holidays if getdate(h) >= next_expected_working_day])),
 			0,
 		)
 
 	return number_of_days, True
+
+
+def is_holiday(employee, date, holidays=None):
+	if holidays is None:
+		holidays = [d.holiday_date for d in get_holidays_for_employee(employee, date, date)]
+
+	return getdate(date) in holidays
 
 
 def get_holidays_for_leave_type(leave_type, employee, from_date, to_date):
