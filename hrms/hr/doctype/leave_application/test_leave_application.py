@@ -358,6 +358,8 @@ class TestLeaveApplication(HRMSTestSuite):
 		# attendance on non-holiday updated
 		self.assertEqual(frappe.db.get_value("Attendance", attendance.name, "status"), "On Leave")
 
+		leave_application.cancel()
+
 	def test_block_list(self):
 		self._clear_roles()
 
@@ -1238,10 +1240,10 @@ class TestLeaveApplication(HRMSTestSuite):
 
 		create_carry_forwarded_allocation(employee, leave_type)
 		# when existing attendance is half day
-		attendance_name = mark_attendance(
-			employee=employee.name, attendance_date=nowdate(), status="Half Day", half_day_status="Absent"
-		)
 		half_day_date = self.get_non_holiday_date(employee.name, nowdate())
+		attendance_name = mark_attendance(
+			employee=employee.name, attendance_date=half_day_date, status="Half Day", half_day_status="Absent"
+		)
 		leave_application = make_leave_application(
 			employee.name,
 			half_day_date,
@@ -1272,9 +1274,10 @@ class TestLeaveApplication(HRMSTestSuite):
 
 		create_carry_forwarded_allocation(employee, leave_type)
 		# when existing attendance is absent
-		attendance_name = mark_attendance(employee=employee.name, attendance_date=nowdate(), status="Absent")
-
 		half_day_date = self.get_non_holiday_date(employee.name, nowdate())
+		attendance_name = mark_attendance(
+			employee=employee.name, attendance_date=half_day_date, status="Absent"
+		)
 		leave_application = make_leave_application(
 			employee.name,
 			add_days(half_day_date, -3),
@@ -1317,7 +1320,7 @@ class TestLeaveApplication(HRMSTestSuite):
 		)
 		half_day_status_after_first_application = frappe.get_value(
 			"Attendance",
-			filters={"attendance_date": nowdate(), "leave_application": first_leave_application.name},
+			filters={"attendance_date": half_day_date, "leave_application": first_leave_application.name},
 			fieldname="half_day_status",
 		)
 		# default is present
@@ -1333,7 +1336,7 @@ class TestLeaveApplication(HRMSTestSuite):
 		)
 		half_day_status_after_second_application = frappe.get_value(
 			"Attendance",
-			filters={"attendance_date": nowdate(), "leave_application": second_leave_application.name},
+			filters={"attendance_date": half_day_date, "leave_application": second_leave_application.name},
 			fieldname="half_day_status",
 		)
 		# the status should remain unchanged after creating second half day leave application
