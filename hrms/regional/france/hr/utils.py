@@ -447,10 +447,7 @@ def get_regional_number_of_leave_days(
 	)
 	holidays = get_holidays_for_leave_type(leave_type_doc, employee, from_date, to_date)
 
-	if is_holiday(employee, from_date, holidays):
-		next_expected_working_day = get_next_expected_working_day(holidays, from_date)
-	else:
-		next_expected_working_day = getdate(from_date)
+	next_expected_working_day = get_next_expected_working_day(holidays, from_date)
 
 	number_of_days = 0
 	if cint(half_day) == 1:
@@ -463,11 +460,11 @@ def get_regional_number_of_leave_days(
 		else:
 			number_of_days = max(date_diff(to_date, next_expected_working_day), 0)
 	else:
-		number_of_days = date_diff(to_date, next_expected_working_day) + 1
+		number_of_days = date_diff(to_date, next_expected_working_day)
 
 	if not leave_type_doc.include_holiday:
 		number_of_days = max(
-			flt(number_of_days) - flt(len([h for h in holidays if getdate(h) >= next_expected_working_day])),
+			flt(number_of_days) - flt(len([h for h in holidays if getdate(h) > next_expected_working_day])),
 			0,
 		)
 
