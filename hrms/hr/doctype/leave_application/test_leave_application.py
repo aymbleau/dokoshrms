@@ -72,6 +72,7 @@ class TestLeaveApplication(HRMSTestSuite):
 
 	def tearDown(self):
 		frappe.set_user("Administrator")
+		super().tearDown()
 
 	def _clear_roles(self):
 		frappe.db.sql(
