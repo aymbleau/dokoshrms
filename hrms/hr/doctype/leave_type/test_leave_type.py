@@ -11,6 +11,9 @@ def create_leave_type(**args):
 	leave_type_name = args.leave_type_name or "_Test Leave Type"
 	if frappe.db.exists("Leave Type", leave_type_name):
 		frappe.delete_doc("Leave Type", leave_type_name, force=True)
+		frappe.db.delete("Leave Allocation", {"leave_type": leave_type_name})
+		frappe.db.delete("Leave Application", {"leave_type": leave_type_name})
+		frappe.db.delete("Leave Ledger Entry", {"leave_type": leave_type_name})
 
 	leave_type = frappe.get_doc(
 		{
