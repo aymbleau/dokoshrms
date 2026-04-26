@@ -14237,304 +14237,304 @@ msgid "My Account"
 msgstr "Mon compte"
 
 msgid "Name"
-msgstr ""
+msgstr "Nom"
 
 msgid "Naming Series"
-msgstr ""
+msgstr "Série de nommage"
 
 msgid "Net Amount"
-msgstr ""
+msgstr "Montant net"
 
 msgid "Net Total"
-msgstr ""
+msgstr "Total net"
 
 msgid "New"
-msgstr ""
+msgstr "Nouveau"
 
 msgid "New Company"
-msgstr ""
+msgstr "Nouvelle société"
 
 msgid "New {0}"
-msgstr ""
+msgstr "Nouveau {0}"
 
 msgid "No"
-msgstr ""
+msgstr "Non"
 
 msgid "No Data"
-msgstr ""
+msgstr "Aucune donnée"
 
 msgid "No attendance records to create due to following reasons"
-msgstr ""
+msgstr "Aucun enregistrement de présence à créer pour les raisons suivantes"
 
 msgid "No record found"
-msgstr ""
+msgstr "Aucun enregistrement trouvé"
 
 msgid "No {0} found"
-msgstr ""
+msgstr "Aucun(e) {0} trouvé(e)"
 
 msgid "Not Allowed"
-msgstr ""
+msgstr "Non autorisé"
 
 msgid "Not Permitted"
-msgstr ""
+msgstr "Non permis"
 
 msgid "Not Started"
-msgstr ""
+msgstr "Non démarré"
 
 msgid "Note"
-msgstr ""
+msgstr "Note"
 
 msgid "Note: This Training Event is mandatory"
-msgstr ""
+msgstr "Note : Cet événement de formation est obligatoire"
 
 msgid "Notes"
-msgstr ""
+msgstr "Notes"
 
 msgid "Notifications"
-msgstr ""
+msgstr "Notifications"
 
 msgid "Now"
-msgstr ""
+msgstr "Maintenant"
 
 msgid "Offer Date"
-msgstr ""
+msgstr "Date de l'offre"
 
 msgid "Old Parent"
-msgstr ""
+msgstr "Ancien parent"
 
 msgid "On Hold"
-msgstr ""
+msgstr "En attente"
 
 msgid "Onboarding"
-msgstr ""
+msgstr "Intégration"
 
 msgid "Open"
-msgstr ""
+msgstr "Ouvert"
 
 msgid "Open Full Form"
-msgstr ""
+msgstr "Ouvrir le formulaire complet"
 
 msgid "Open Resume in New Tab"
-msgstr ""
+msgstr "Ouvrir le CV dans un nouvel onglet"
 
 msgid "Opening Balance"
-msgstr ""
+msgstr "Solde d'ouverture"
 
 msgid "Opening Balances"
-msgstr ""
+msgstr "Soldes d'ouverture"
 
 msgid "Orange"
-msgstr ""
+msgstr "Orange"
 
 msgid "Other Details"
-msgstr ""
+msgstr "Autres détails"
 
 msgid "Other Reports"
-msgstr ""
+msgstr "Autres rapports"
 
 msgid "Other Settings"
-msgstr ""
+msgstr "Autres paramètres"
 
 msgid "Others"
-msgstr ""
+msgstr "Autres"
 
 msgid "Outstanding Amount"
-msgstr ""
+msgstr "Montant en suspens"
 
 msgid "Overview"
-msgstr ""
+msgstr "Vue d'ensemble"
 
 msgid "Owned"
-msgstr ""
+msgstr "Possédé"
 
 msgid "Paid"
-msgstr ""
+msgstr "Payé"
 
 msgid "Paid Amount"
-msgstr ""
+msgstr "Montant payé"
 
 msgid "Paid Amount (Company Currency)"
-msgstr ""
+msgstr "Montant payé (devise de la société)"
 
 msgid "Parameter"
-msgstr ""
+msgstr "Paramètre"
 
 msgid "Partial Success"
-msgstr ""
+msgstr "Succès partiel"
 
 msgid "Passport Number"
-msgstr ""
+msgstr "Numéro de passeport"
 
 msgid "Password"
-msgstr ""
+msgstr "Mot de passe"
 
 msgid "Pay Details"
-msgstr ""
+msgstr "Détails de paiement"
 
 msgid "Payable Account"
-msgstr ""
+msgstr "Compte fournisseur"
 
 msgid "Payables"
-msgstr ""
+msgstr "Fournisseurs"
 
 msgid "Payment"
-msgstr ""
+msgstr "Paiement"
 
 msgid "Payment Account"
-msgstr ""
+msgstr "Compte de paiement"
 
 msgid "Payment Entry"
-msgstr ""
+msgstr "Écriture de paiement"
 
 msgid "Payment Entry Reference"
-msgstr ""
+msgstr "Référence d'écriture de paiement"
 
 msgid "Payroll Entry"
-msgstr ""
+msgstr "Saisie de paie"
 
 msgid "Payroll Payable"
-msgstr ""
+msgstr "Salaires à payer"
 
 msgid "Pending"
-msgstr ""
+msgstr "En attente"
 
 msgid "Pending Amount"
-msgstr ""
+msgstr "Montant en attente"
 
 msgid "Percent"
-msgstr ""
+msgstr "Pourcentage"
 
 msgid "Percentage (%)"
-msgstr ""
+msgstr "Pourcentage (%)"
 
 msgid "Phone Number"
-msgstr ""
+msgstr "Numéro de téléphone"
 
 msgid "Pink"
-msgstr ""
+msgstr "Rose"
 
 msgid "Planning"
-msgstr ""
+msgstr "Planification"
 
 msgid "Please select a Company"
-msgstr ""
+msgstr "Veuillez sélectionner une société"
 
 msgid "Please select an Employee before continuing."
-msgstr ""
+msgstr "Veuillez sélectionner un employé avant de continuer."
 
 msgid "Please select {0}"
-msgstr ""
+msgstr "Veuillez sélectionner {0}"
 
 msgid "Please set Leave Approver for the Employee: {0}"
-msgstr ""
+msgstr "Veuillez définir un approbateur de congé pour l'employé : {0}"
 
 msgid "Posting Date"
-msgstr ""
+msgstr "Date de comptabilisation"
 
 msgid "Posting date"
-msgstr ""
+msgstr "Date de comptabilisation"
 
 msgid "Preview"
-msgstr ""
+msgstr "Aperçu"
 
 msgid "Print Heading"
-msgstr ""
+msgstr "En-tête d'impression"
 
 msgid "Printing Details"
-msgstr ""
+msgstr "Détails d'impression"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 msgid "Progress"
-msgstr ""
+msgstr "Avancement"
 
 msgid "Project"
-msgstr ""
+msgstr "Projet"
 
 msgid "Projects"
-msgstr ""
+msgstr "Projets"
 
 msgid "Property"
-msgstr ""
+msgstr "Propriété"
 
 msgid "Provide a short reason for leave."
-msgstr ""
+msgstr "Indiquez une brève raison pour le congé."
 
 msgid "Purpose"
-msgstr ""
+msgstr "Objet"
 
 msgid "Quarterly"
-msgstr ""
+msgstr "Trimestriel"
 
 msgid "Queued"
-msgstr ""
+msgstr "En file d'attente"
 
 msgid "Raised By"
-msgstr ""
+msgstr "Soulevé par"
 
 msgid "Rate"
-msgstr ""
+msgstr "Taux"
 
 msgid "Rating"
-msgstr ""
+msgstr "Évaluation"
 
 msgid "Read"
-msgstr ""
+msgstr "Lire"
 
 msgid "Reason"
-msgstr ""
+msgstr "Raison"
 
 msgid "Receipt"
-msgstr ""
+msgstr "Reçu"
 
 msgid "Receivable"
-msgstr ""
+msgstr "Client à recevoir"
 
 msgid "Receivables"
-msgstr ""
+msgstr "Créances"
 
 msgid "Red"
-msgstr ""
+msgstr "Rouge"
 
 msgid "Reference"
-msgstr ""
+msgstr "Référence"
 
 msgid "Reference Doctype"
-msgstr ""
+msgstr "Type de document de référence"
 
 msgid "Reference Document"
-msgstr ""
+msgstr "Document de référence"
 
 msgid "Reference Document Name"
-msgstr ""
+msgstr "Nom du document de référence"
 
 msgid "Reference Document Type"
-msgstr ""
+msgstr "Type de document de référence"
 
 msgid "References"
-msgstr ""
+msgstr "Références"
 
 msgid "Referrer"
-msgstr ""
+msgstr "Référent"
 
 msgid "Rejected"
-msgstr ""
+msgstr "Rejeté"
 
 msgid "Relieving Date"
-msgstr ""
+msgstr "Date de départ"
 
 msgid "Reload"
-msgstr ""
+msgstr "Actualiser"
 
 msgid "Remaining"
-msgstr ""
+msgstr "Restant"
 
 msgid "Remark"
-msgstr ""
+msgstr "Remarque"
 
 msgid "Remarks"
-msgstr ""
+msgstr "Remarques"
 
 msgid "Reminder"
 msgstr ""
