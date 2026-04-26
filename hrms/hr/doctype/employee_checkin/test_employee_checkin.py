@@ -15,6 +15,7 @@ from frappe.utils import (
 	nowdate,
 )
 
+from erpnext.setup.doctype.employee.employee import is_holiday
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
 from hrms.hr.doctype.attendance.attendance import mark_attendance
@@ -37,6 +38,12 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		frappe.db.delete("Shift Assignment")
 		frappe.db.delete("Employee Checkin")
 		frappe.db.set_single_value("HR Settings", "allow_geolocation_tracking", 0)
+
+	def get_test_date(self, employee):
+		date = getdate()
+		while is_holiday(employee, date):
+			date = add_days(date, 1)
+		return date
 
 	def test_geolocation_tracking(self):
 		employee = make_employee("test_add_log_based_on_employee_field@example.com", company="_Test Company")
@@ -662,36 +669,38 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		self.assertRaises(frappe.ValidationError, log.save)
 
 	def test_modifying_half_attendance_created_from_leave(self):
+		# @dokos
 		shift = setup_shift_type(working_hours_threshold_for_half_day=3)
 		emp = make_employee("testhalfday@example.com", company="_Test Company", default_shift=shift.name)
 		employee = frappe.get_doc("Employee", emp)
+		date = self.get_test_date(emp)
 		# create attendance from leave
 		leave_type = create_leave_type(leave_type_name="_Test Half Day", include_holidays=0)
 		create_leave_allocation(
 			employee=employee,
 			leave_type=leave_type,
-			from_date=add_days(nowdate(), -2),
-			to_date=add_days(nowdate(), 30),
+			from_date=add_days(date, -2),
+			to_date=add_days(date, 30),
 			new_leaves_allocated=15,
 		)
 		make_leave_application(
 			leave_type=leave_type.name,
 			employee=emp,
-			from_date=nowdate(),
-			to_date=nowdate(),
+			from_date=date,
+			to_date=date,
 			half_day=1,
-			half_day_date=nowdate(),
+			half_day_date=date,
 		)
 
-		in_time = datetime.combine(getdate(), get_time("08:00:00"))
-		out_time = datetime.combine(getdate(), get_time("10:00:00"))
+		in_time = datetime.combine(date, get_time("08:00:00"))
+		out_time = datetime.combine(date, get_time("10:00:00"))
 		in_log = make_checkin(emp, in_time)
 		out_log = make_checkin(emp, out_time)
 
 		shift.process_auto_attendance()
 		attendance = frappe.get_all(
 			"Attendance",
-			filters={"leave_type": leave_type.name, "employee": emp, "attendance_date": nowdate()},
+			filters={"leave_type": leave_type.name, "employee": emp, "attendance_date": date},
 			fields=[
 				"name",
 				"status",
@@ -713,32 +722,34 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		self.assertEqual(attendance[0].out_time, out_log.time)
 
 	def test_modifying_half_day_attendance_when_checkins_are_absent(self):
+		# @dokos
 		shift = setup_shift_type(working_hours_threshold_for_half_day=1)
 		emp = make_employee("testhalfday2@example.com", company="_Test Company", default_shift=shift.name)
 		employee = frappe.get_doc("Employee", emp)
+		date = self.get_test_date(emp)
 		# create attendance from leave
 		leave_type = create_leave_type(leave_type_name="_Test Half Day", include_holidays=0)
 		create_leave_allocation(
 			employee=employee,
 			leave_type=leave_type,
-			from_date=add_days(nowdate(), -2),
-			to_date=add_days(nowdate(), 30),
+			from_date=add_days(date, -2),
+			to_date=add_days(date, 30),
 			new_leaves_allocated=15,
 		)
 		make_leave_application(
 			leave_type=leave_type.name,
 			employee=emp,
-			from_date=nowdate(),
-			to_date=nowdate(),
+			from_date=date,
+			to_date=date,
 			half_day=1,
-			half_day_date=nowdate(),
+			half_day_date=date,
 		)
 
 		shift.process_auto_attendance()
 
 		attendance = frappe.get_all(
 			"Attendance",
-			filters={"leave_type": leave_type.name, "employee": emp, "attendance_date": nowdate()},
+			filters={"leave_type": leave_type.name, "employee": emp, "attendance_date": date},
 			fields=[
 				"name",
 				"status",
@@ -757,6 +768,7 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		self.assertEqual(attendance[0].modify_half_day_status, 0)
 
 	def test_half_day_attendance_when_checkins_exists_but_threshold_is_unmet(self):
+		# @dokos
 		shift = setup_shift_type(
 			shift_type="_Test Half Day",
 			start_time="08:00:00",
@@ -766,32 +778,33 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		)
 		emp = make_employee("testhalfday3@example.com", company="_Test Company", default_shift=shift.name)
 		employee = frappe.get_doc("Employee", emp)
+		date = self.get_test_date(emp)
 		# create attendance from leave
 		leave_type = create_leave_type(leave_type_name="_Test Half Day", include_holidays=0)
 		create_leave_allocation(
 			employee=employee,
 			leave_type=leave_type,
-			from_date=add_days(nowdate(), -2),
-			to_date=add_days(nowdate(), 30),
+			from_date=add_days(date, -2),
+			to_date=add_days(date, 30),
 			new_leaves_allocated=15,
 		)
 		make_leave_application(
 			leave_type=leave_type.name,
 			employee=emp,
-			from_date=nowdate(),
-			to_date=nowdate(),
+			from_date=date,
+			to_date=date,
 			half_day=1,
-			half_day_date=nowdate(),
+			half_day_date=date,
 		)
-		in_time = datetime.combine(getdate(), get_time("08:00:00"))
-		out_time = datetime.combine(getdate(), get_time("09:00:00"))
+		in_time = datetime.combine(date, get_time("08:00:00"))
+		out_time = datetime.combine(date, get_time("09:00:00"))
 		in_log = make_checkin(emp, in_time)
 		out_log = make_checkin(emp, out_time)
 		shift.process_auto_attendance()
 
 		attendance = frappe.get_all(
 			"Attendance",
-			filters={"leave_type": leave_type.name, "employee": emp, "attendance_date": nowdate()},
+			filters={"leave_type": leave_type.name, "employee": emp, "attendance_date": date},
 			fields=[
 				"name",
 				"status",
@@ -813,6 +826,7 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		self.assertEqual(attendance[0].out_time, out_log.time)
 
 	def test_half_day_attendance_when_employee_checkins_exists_and_attendance_is_full_day(self):
+		# @dokos
 		shift = setup_shift_type(
 			shift_type="_Test Half Day",
 			start_time="08:00:00",
@@ -822,32 +836,33 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		)
 		emp = make_employee("testhalfday4@example.com", company="_Test Company", default_shift=shift.name)
 		employee = frappe.get_doc("Employee", emp)
+		date = self.get_test_date(emp)
 		# create attendance from leave
 		leave_type = create_leave_type(leave_type_name="_Test Half Day", include_holidays=0)
 		create_leave_allocation(
 			employee=employee,
 			leave_type=leave_type,
-			from_date=add_days(nowdate(), -2),
-			to_date=add_days(nowdate(), 30),
+			from_date=add_days(date, -2),
+			to_date=add_days(date, 30),
 			new_leaves_allocated=15,
 		)
 		make_leave_application(
 			leave_type=leave_type.name,
 			employee=emp,
-			from_date=nowdate(),
-			to_date=nowdate(),
+			from_date=date,
+			to_date=date,
 			half_day=1,
-			half_day_date=nowdate(),
+			half_day_date=date,
 		)
-		in_time = datetime.combine(getdate(), get_time("08:00:00"))
-		out_time = datetime.combine(getdate(), get_time("15:00:00"))
+		in_time = datetime.combine(date, get_time("08:00:00"))
+		out_time = datetime.combine(date, get_time("15:00:00"))
 		in_log = make_checkin(emp, in_time)
 		out_log = make_checkin(emp, out_time)
 		shift.process_auto_attendance()
 
 		attendance = frappe.get_all(
 			"Attendance",
-			filters={"leave_type": leave_type.name, "employee": emp, "attendance_date": nowdate()},
+			filters={"leave_type": leave_type.name, "employee": emp, "attendance_date": date},
 			fields=[
 				"name",
 				"status",
