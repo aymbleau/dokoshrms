@@ -4738,10 +4738,6 @@ msgstr "Premier jour"
 msgid "First Name "
 msgstr "Prénom "
 
-#: hrms/hr/doctype/leave_application/regional/france.js:4
-msgid "First working day after leave"
-msgstr "Premier jour travaillé après les congés"
-
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1562
 msgid "Fiscal Year {0} not found"
 msgstr "Exercice Fiscal {0} introuvable"
@@ -6510,10 +6506,6 @@ msgstr "Dernière valeur du compteur kilométrique"
 #: hrms/hr/doctype/shift_type/shift_type.json
 msgid "Last Sync of Checkin"
 msgstr "Dernière synchronisation d'enregistrement"
-
-#: hrms/hr/doctype/leave_application/regional/france.js:3
-msgid "Last working day before leave"
-msgstr "Dernier jour travaillé avant les congés"
 
 #: frontend/src/components/CheckInPanel.vue:9
 msgid "Last {0} was at {1}"
