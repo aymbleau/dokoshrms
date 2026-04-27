@@ -21,7 +21,6 @@ from frappe.utils import (
 )
 
 import erpnext
-from erpnext import get_region
 from erpnext.buying.doctype.supplier_scorecard.supplier_scorecard import daterange
 from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee, is_holiday
 
@@ -111,6 +110,7 @@ class LeaveApplication(Document, PWANotificationsMixin):
 		validate_active_employee(self.employee)
 		set_employee_name(self)
 		self.validate_dates()
+		self.validate_real_leave_dates()
 		self.validate_balance_leaves()
 		self.validate_leave_overlap()
 		self.validate_max_days()
@@ -237,6 +237,47 @@ class LeaveApplication(Document, PWANotificationsMixin):
 			self.validate_dates_across_allocation()
 			self.validate_back_dated_application()
 
+	def validate_real_leave_dates(self):
+		"""
+		For French companies, warn when from_date or to_date falls on a Sunday or
+		a public holiday. The bookend conversion in get_regional_number_of_leave_days
+		will skip that day, which may surprise the employee.
+		"""
+		if (
+			frappe.flags.country != "France"
+			and not frappe.db.get_value("Company", self.company, "country") == "France"
+		):
+			return
+		if not (self.from_date and self.to_date):
+			return
+
+		from hrms.hr.utils import get_holidays_for_employee
+
+		for _field, date in (("from_date", self.from_date), ("to_date", self.to_date)):
+			d = getdate(date)
+			if d.weekday() == 6:
+				frappe.msgprint(
+					_("{0} falls on a Sunday. No leave days will be counted for that boundary.").format(
+						frappe.bold(date)
+					),
+					indicator="orange",
+					alert=True,
+				)
+				continue
+			holidays = [
+				h.holiday_date
+				for h in get_holidays_for_employee(self.employee, date, date)
+				if not h.weekly_off
+			]
+			if getdate(date) in holidays:
+				frappe.msgprint(
+					_(
+						"{0} falls on a public holiday. No leave days will be counted for that boundary."
+					).format(frappe.bold(date)),
+					indicator="orange",
+					alert=True,
+				)
+
 	def validate_dates_across_allocation(self):
 		if frappe.db.get_value("Leave Type", self.leave_type, "allow_negative"):
 			return
@@ -311,10 +352,6 @@ class LeaveApplication(Document, PWANotificationsMixin):
 
 		from_date = getdate(self.from_date)
 		to_date = getdate(self.to_date)
-
-		if get_region() == "France":
-			from_date = add_days(from_date, 1)
-			to_date = add_days(to_date, -1)
 
 		holiday_dates = []
 		if not frappe.db.get_value("Leave Type", self.leave_type, "include_holiday"):
@@ -729,30 +766,25 @@ class LeaveApplication(Document, PWANotificationsMixin):
 		if self.status != "Approved" and submit:
 			return
 
-		expiry_date = get_allocation_expiry_for_cf_leaves(
-			self.employee, self.leave_type, self.to_date, self.from_date
-		)
 		lwp = frappe.db.get_value("Leave Type", self.leave_type, "is_lwp")
+		alloc_on_from_date, alloc_on_to_date = self.get_allocation_based_on_application_dates()
 
-		if expiry_date:
-			self.create_ledger_entry_for_intermediate_allocation_expiry(expiry_date, submit, lwp)
+		if self.is_separate_ledger_entry_required(alloc_on_from_date, alloc_on_to_date):
+			# required only if negative balance is allowed for leave type
+			# else will be stopped in validation itself
+			# Cross-period check takes priority over CF expiry split @dokos
+			self.create_separate_ledger_entries(alloc_on_from_date, alloc_on_to_date, submit, lwp)
 		else:
-			alloc_on_from_date, alloc_on_to_date = self.get_allocation_based_on_application_dates()
-			if self.is_separate_ledger_entry_required(alloc_on_from_date, alloc_on_to_date):
-				# required only if negative balance is allowed for leave type
-				# else will be stopped in validation itself
-				self.create_separate_ledger_entries(alloc_on_from_date, alloc_on_to_date, submit, lwp)
+			expiry_date = get_allocation_expiry_for_cf_leaves(
+				self.employee, self.leave_type, self.to_date, self.from_date
+			)
+			if expiry_date:
+				self.create_ledger_entry_for_intermediate_allocation_expiry(expiry_date, submit, lwp)
 			else:
 				raise_exception = False if frappe.flags.in_patch else True
-				args = dict(
-					leaves=self.total_leave_days * -1,
-					from_date=self.from_date,
-					to_date=self.to_date,
-					is_lwp=lwp,
-					holiday_list=get_holiday_list_for_employee(self.employee, raise_exception=raise_exception)
-					or "",
+				create_leave_application_ledger_entry(  # @dokos
+					self, self.total_leave_days, self.from_date, self.to_date, lwp, submit, raise_exception
 				)
-				create_leave_ledger_entry(self, args, submit)
 
 	def is_separate_ledger_entry_required(
 		self, alloc_on_from_date: dict | None = None, alloc_on_to_date: dict | None = None
@@ -909,6 +941,23 @@ def get_allocation_expiry_for_cf_leaves(
 	return expiry[0][0] if expiry else ""
 
 
+@erpnext.allow_regional  # @dokos
+def create_leave_application_ledger_entry(
+	leave_application, total_leave_days, from_date, to_date, lwp, submit, raise_exception=True
+):
+	args = dict(
+		leaves=flt(total_leave_days) * -1,
+		from_date=from_date,
+		to_date=to_date,
+		is_lwp=lwp,
+		holiday_list=get_holiday_list_for_employee(
+			leave_application.employee, raise_exception=raise_exception
+		)
+		or "",
+	)
+	create_leave_ledger_entry(leave_application, args, submit)
+
+
 @frappe.whitelist()
 def get_leave_metrics_and_details(
 	employee: str,
@@ -1012,6 +1061,8 @@ def get_leave_details(employee: str, date: str | datetime.date, for_salary_slip:
 			"leaves_taken": flt(leaves_taken, precision),
 			"leaves_pending_approval": flt(leaves_pending, precision),
 			"remaining_leaves": flt(remaining_leaves, precision),
+			"carry_forward_leaves": flt(allocation.unused_leaves, precision),
+			"new_leaves": flt(allocation.new_leaves_allocated, precision),
 		}
 
 	# For leaves allocated from contracts, a leave allocation may not be present the first month
@@ -1033,6 +1084,8 @@ def get_leave_details(employee: str, date: str | datetime.date, for_salary_slip:
 					"leaves_taken": 0.0,
 					"leaves_pending_approval": 0.0,
 					"remaining_leaves": 0.0,
+					"carry_forward_leaves": 0.0,
+					"new_leaves": 0.0,
 				}
 	# @dokos
 
@@ -1079,7 +1132,10 @@ def get_leave_balance_on(
 	end_date = (
 		allocation.to_date if (allocation and cint(consider_all_leaves_in_the_allocation_period)) else date
 	)
-	cf_expiry = get_allocation_expiry_for_cf_leaves(employee, leave_type, to_date, allocation.from_date)
+	# use max(date, to_date) so we can find CF expiry for future-dated balance checks
+	cf_expiry = get_allocation_expiry_for_cf_leaves(
+		employee, leave_type, max(getdate(date), getdate(to_date)), allocation.from_date
+	)
 
 	leaves_taken = get_leaves_for_period(employee, leave_type, allocation.from_date, end_date)
 	manually_expired_leaves = get_manually_expired_leaves(
@@ -1102,10 +1158,10 @@ def get_leave_allocation_records(employee, date, leave_type=None):
 	LeaveAllocation = frappe.qb.DocType("Leave Allocation")
 	LeaveAdjustment = frappe.qb.DocType("Leave Adjustment")
 
-	cf_leave_case = frappe.qb.terms.Case().when(Ledger.is_carry_forward == "1", Ledger.leaves).else_(0)
+	cf_leave_case = frappe.qb.terms.Case().when(Ledger.is_carry_forward == 1, Ledger.leaves).else_(0)
 	sum_cf_leaves = Sum(cf_leave_case).as_("cf_leaves")
 
-	new_leaves_case = frappe.qb.terms.Case().when(Ledger.is_carry_forward == "0", Ledger.leaves).else_(0)
+	new_leaves_case = frappe.qb.terms.Case().when(Ledger.is_carry_forward == 0, Ledger.leaves).else_(0)
 	sum_new_leaves = Sum(new_leaves_case).as_("new_leaves")
 
 	query = (
@@ -1166,13 +1222,52 @@ def get_leave_allocation_records(employee, date, leave_type=None):
 					"to_date": d.to_date,
 					"total_leaves_allocated": flt(d.cf_leaves) + flt(d.new_leaves),
 					"unused_leaves": d.cf_leaves,
+					"cf_leaves": d.cf_leaves,
 					"new_leaves_allocated": d.new_leaves,
+					"new_leaves": d.new_leaves,
 					"leave_type": d.leave_type,
 					"employee": d.employee,
 				}
 			),
 		)
+
+	# @dokos: adjust cf_leaves and new_leaves to reflect net remaining balance
+	for lt, alloc in allocated_leaves.items():
+		consumed = _get_consumed_leave_balance(employee, lt, date, alloc.from_date)
+		alloc["cf_leaves"] = flt(alloc.unused_leaves) + flt(consumed.cf_consumed)
+		alloc["new_leaves"] = flt(alloc.new_leaves_allocated) + flt(consumed.new_consumed)
+
 	return allocated_leaves
+
+
+# @dokos
+def _get_consumed_leave_balance(employee: str, leave_type: str, date, alloc_from_date) -> frappe._dict:
+	"""Returns sum of CF and new leaves consumed from applications and expiry entries
+	within the active allocation period (alloc_from_date to date).
+	"""
+	Ledger = frappe.qb.DocType("Leave Ledger Entry")
+
+	cf_case = frappe.qb.terms.Case().when(Ledger.is_carry_forward == 1, Ledger.leaves).else_(0)
+	new_case = frappe.qb.terms.Case().when(Ledger.is_carry_forward == 0, Ledger.leaves).else_(0)
+
+	result = (
+		frappe.qb.from_(Ledger)
+		.select(Sum(cf_case).as_("cf_consumed"), Sum(new_case).as_("new_consumed"))
+		.where(
+			(Ledger.employee == employee)
+			& (Ledger.leave_type == leave_type)
+			& (Ledger.docstatus == 1)
+			& (Ledger.is_lwp == 0)
+			& (Ledger.from_date <= date)
+			& (Ledger.from_date >= alloc_from_date)
+			& (
+				(Ledger.transaction_type == "Leave Application")
+				| ((Ledger.transaction_type == "Leave Allocation") & (Ledger.is_expired == 1))
+			)
+		)
+	).run(as_dict=True)
+
+	return result[0] if result else frappe._dict(cf_consumed=0, new_consumed=0)
 
 
 def get_leaves_pending_approval_for_period(
@@ -1212,8 +1307,12 @@ def get_remaining_leaves(
 		# allocation contains both carry forwarded and new leaves
 		new_leaves_taken, cf_leaves_taken = get_new_and_cf_leaves_taken(allocation, cf_expiry)
 
-		if getdate(date) > getdate(cf_expiry):
-			# carry forwarded leaves have expired
+		# also treat CF as expired if the scheduler has already zeroed it in the ledger (cf_leaves <= 0)
+		net_cf_in_ledger = allocation.get("cf_leaves")
+		if getdate(date) > getdate(cf_expiry) or (  # @dokos: > (not >=) to allow CF on expiry date
+			net_cf_in_ledger is not None and flt(net_cf_in_ledger) <= 0
+		):
+			# carry forwarded leaves have expired (by date or already expired in ledger)
 			cf_leaves = remaining_cf_leaves = 0
 		else:
 			cf_leaves = flt(allocation.unused_leaves) + flt(cf_leaves_taken)

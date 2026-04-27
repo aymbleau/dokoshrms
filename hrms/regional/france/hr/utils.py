@@ -91,7 +91,9 @@ class EarnedLeaveAllocator:
 						allocate_immediately=self.allocate_immediately,
 					).calculate_allocation()
 
-			elif not leave_allocations:
+			elif not leave_allocations and not frappe.db.get_value(
+				"Leave Type", leave_type.leave_type, "is_lwp"
+			):
 				leave_allocations = self.create_leave_allocation(doc, leave_type.leave_type, self.today)
 
 	def get_employee_leave_allocations(self, date, leave_type, employee):
@@ -427,6 +429,56 @@ class EarnedLeaveCalculator:
 		self.attendance = {"dates": attendances, "weeks": len(attendances) / 7, "leaves": absence_dates}
 
 
+def get_bookend_dates(real_from, real_to, leave_type_doc, employee):
+	"""
+	Converts real leave start/end dates to bookend dates expected by
+	get_regional_number_of_leave_days():
+
+	  bookend_from = last workable day strictly BEFORE real_from
+	  bookend_to   = first Mon-Fri day strictly AFTER real_to
+
+	Saturdays are treated as workable (not skipped) for jours ouvrables because the
+	holidays list for that mode does not include Saturday weekly-offs.  For jours ouvrés,
+	Saturday IS in the holidays list so it gets skipped automatically.
+
+	bookend_to always lands on a Mon-Fri day (standard return-to-work day) regardless
+	of the leave-type frequency, keeping the Saturday of the leave week inside the
+	bookend range so it is counted by the date_diff formula.
+	"""
+	extended_from = add_days(getdate(real_from), -7)
+	extended_to = add_days(getdate(real_to), 1)
+	holidays = get_holidays_for_leave_type(leave_type_doc, employee, extended_from, extended_to)
+
+	bookend_from = _get_previous_bookend_day(holidays, real_from)
+	bookend_to = _get_next_bookend_day(real_to)
+	return bookend_from, bookend_to
+
+
+def _get_previous_bookend_day(holidays, from_date):
+	"""
+	Walk backward from from_date-1 skipping Sundays (always) and any day present in
+	the holidays list.  For jours ouvrables, Saturday is absent from holidays so it
+	becomes the natural last workable day before a Monday leave start.  For jours
+	ouvrés, Saturday is in holidays and is therefore skipped to land on Friday.
+	"""
+	day = add_days(getdate(from_date), -1)
+	while day.weekday() == 6 or day in holidays:
+		day = add_days(day, -1)
+	return day
+
+
+def _get_next_bookend_day(from_date):
+	"""
+	Walk forward from from_date+1 skipping Saturday (5) and Sunday (6).
+	Always returns a Mon-Fri day regardless of leave type, so that the last
+	Saturday of the leave week stays inside the bookend range and is counted.
+	"""
+	day = add_days(getdate(from_date), 1)
+	while day.weekday() >= 5:
+		day = add_days(day, 1)
+	return day
+
+
 def get_regional_number_of_leave_days(
 	employee: str,
 	leave_type: str,
@@ -445,6 +497,9 @@ def get_regional_number_of_leave_days(
 		["include_holiday", "is_earned_leave", "earned_leave_frequency", "calculate_in_business_days"],
 		as_dict=True,
 	)
+
+	from_date, to_date = get_bookend_dates(getdate(from_date), getdate(to_date), leave_type_doc, employee)
+
 	holidays = get_holidays_for_leave_type(leave_type_doc, employee, from_date, to_date)
 
 	next_expected_working_day = get_next_expected_working_day(holidays, from_date)
@@ -479,20 +534,39 @@ def is_holiday(employee, date, holidays=None):
 
 
 def get_holidays_for_leave_type(leave_type, employee, from_date, to_date):
-	if (
-		leave_type.is_earned_leave and leave_type.earned_leave_frequency == "Congés payés sur jours ouvrables"
-	) or leave_type.calculate_in_business_days:
-		holidays = [
-			d.holiday_date
-			for d in get_holidays_for_employee(employee, from_date, add_days(to_date, -1))
-			if not (d.weekly_off and d.holiday_date.weekday() == 5)
-		]
-	else:
-		holidays = [
-			d.holiday_date for d in get_holidays_for_employee(employee, from_date, add_days(to_date, -1))
-		]
+	from hrms.utils.holiday_list import get_holiday_lists_for_employee
 
-	return holidays
+	ouvrables = (
+		leave_type.is_earned_leave and leave_type.earned_leave_frequency == "Congés payés sur jours ouvrables"
+	) or leave_type.calculate_in_business_days
+
+	adjusted_to = add_days(to_date, -1)
+
+	holiday_lists = get_holiday_lists_for_employee(
+		employee, raise_exception=False, from_date=from_date, to_date=adjusted_to
+	)
+
+	if not holiday_lists:
+		# Fall back to the default_holiday_list field on the Company record
+		company = frappe.db.get_value("Employee", employee, "company")
+		default_list = frappe.db.get_value("Company", company, "default_holiday_list")
+		print("default_list", default_list)
+		if default_list:
+			holiday_lists = [(default_list,)]
+
+	if not holiday_lists:
+		return []
+
+	list_names = [h[0] if isinstance(h, list | tuple) else h for h in holiday_lists]
+	raw = frappe.get_all(
+		"Holiday",
+		filters={"parent": ("in", list_names), "holiday_date": ("between", [from_date, adjusted_to])},
+		fields=["holiday_date", "weekly_off"],
+	)
+
+	if ouvrables:
+		return [d.holiday_date for d in raw if not (d.weekly_off and d.holiday_date.weekday() == 5)]
+	return [d.holiday_date for d in raw]
 
 
 def get_next_expected_working_day(holidays, from_date):
@@ -577,6 +651,84 @@ def validate_leave_overlap(leave_application):
 				throw_overlap_error(leave_application, d)
 		else:
 			throw_overlap_error(leave_application, d)
+
+
+@erpnext.allow_regional
+def create_leave_application_ledger_entry(
+	leave_application, total_leave_days, from_date, to_date, lwp, submit, raise_exception=True
+):
+	"""France FIFO: consume carry-forward (N-1) leaves before current-period (N) leaves."""
+	from hrms.hr.doctype.leave_application.leave_application import (
+		get_holiday_list_for_employee,
+		get_leave_allocation_records,
+	)
+	from hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry import create_leave_ledger_entry
+
+	is_cf_leave_type = frappe.db.get_value("Leave Type", leave_application.leave_type, "is_carry_forward")
+
+	if not is_cf_leave_type or lwp:
+		args = dict(
+			leaves=flt(total_leave_days) * -1,
+			from_date=from_date,
+			to_date=to_date,
+			is_lwp=lwp,
+			holiday_list=get_holiday_list_for_employee(
+				leave_application.employee, raise_exception=raise_exception
+			)
+			or "",
+		)
+		create_leave_ledger_entry(leave_application, args, submit)
+		return
+
+	records = get_leave_allocation_records(
+		leave_application.employee, from_date, leave_application.leave_type
+	)
+	alloc = records.get(leave_application.leave_type, frappe._dict())
+	cf_available = flt(alloc.get("cf_leaves", 0))
+	holiday_list = (
+		get_holiday_list_for_employee(leave_application.employee, raise_exception=raise_exception) or ""
+	)
+
+	if cf_available <= 0:
+		args = dict(
+			leaves=flt(total_leave_days) * -1,
+			from_date=from_date,
+			to_date=to_date,
+			is_lwp=lwp,
+			is_carry_forward=0,
+			holiday_list=holiday_list,
+		)
+		create_leave_ledger_entry(leave_application, args, submit)
+	elif cf_available >= flt(total_leave_days):
+		args = dict(
+			leaves=flt(total_leave_days) * -1,
+			from_date=from_date,
+			to_date=to_date,
+			is_lwp=lwp,
+			is_carry_forward=1,
+			holiday_list=holiday_list,
+		)
+		create_leave_ledger_entry(leave_application, args, submit)
+	else:
+		args_cf = dict(
+			leaves=cf_available * -1,
+			from_date=from_date,
+			to_date=to_date,
+			is_lwp=lwp,
+			is_carry_forward=1,
+			holiday_list=holiday_list,
+		)
+		create_leave_ledger_entry(leave_application, args_cf, submit)
+		remaining = flt(total_leave_days) - cf_available
+		args_new = dict(
+			leaves=remaining * -1,
+			from_date=from_date,
+			to_date=to_date,
+			is_lwp=lwp,
+			is_carry_forward=0,
+			holiday_list=holiday_list,
+		)
+		create_leave_ledger_entry(leave_application, args_new, submit)
 
 
 @frappe.whitelist()
