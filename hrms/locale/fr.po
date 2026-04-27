@@ -14529,304 +14529,304 @@ msgid "Remarks"
 msgstr "Remarques"
 
 msgid "Reminder"
-msgstr ""
+msgstr "Rappel"
 
 msgid "Remove"
-msgstr ""
+msgstr "Supprimer"
 
 msgid "Reopen"
-msgstr ""
+msgstr "Rouvrir"
 
 msgid "Replace"
-msgstr ""
+msgstr "Remplacer"
 
 msgid "Replied"
-msgstr ""
+msgstr "Répondu"
 
 msgid "Reports"
-msgstr ""
+msgstr "Rapports"
 
 msgid "Reports &amp; Masters"
-msgstr ""
+msgstr "Rapports &amp; Données de base"
 
 msgid "Reset Password"
-msgstr ""
+msgstr "Réinitialiser le mot de passe"
 
 msgid "Resignation Letter Date"
-msgstr ""
+msgstr "Date de la lettre de démission"
 
 msgid "Resolution Date"
-msgstr ""
+msgstr "Date de résolution"
 
 msgid "Resolution Details"
-msgstr ""
+msgstr "Détails de la résolution"
 
 msgid "Resolved"
-msgstr ""
+msgstr "Résolu"
 
 msgid "Resolved By"
-msgstr ""
+msgstr "Résolu par"
 
 msgid "Restore"
-msgstr ""
+msgstr "Restaurer"
 
 msgid "Result"
-msgstr ""
+msgstr "Résultat"
 
 msgid "Resume"
-msgstr ""
+msgstr "CV"
 
 msgid "Retention Bonus for"
-msgstr ""
+msgstr "Prime de rétention pour"
 
 msgid "Return"
-msgstr ""
+msgstr "Retour"
 
 msgid "Returned"
-msgstr ""
+msgstr "Retourné"
 
 msgid "Returned Amount"
-msgstr ""
+msgstr "Montant retourné"
 
 msgid "Right"
-msgstr ""
+msgstr "Droite"
 
 msgid "Role"
-msgstr ""
+msgstr "Rôle"
 
 msgid "Rounded Total"
-msgstr ""
+msgstr "Total arrondi"
 
 msgid "Rounded Total (Company Currency)"
-msgstr ""
+msgstr "Total arrondi (devise de la société)"
 
 msgid "Route"
-msgstr ""
+msgstr "Route"
 
 msgid "Row {0}: Cost Center {1} does not belong to Company {2}"
-msgstr ""
+msgstr "Ligne {0} : Le centre de coût {1} n'appartient pas à la société {2}"
 
 msgid "Rules"
-msgstr ""
+msgstr "Règles"
 
 msgid "Salary"
-msgstr ""
+msgstr "Salaire"
 
 msgid "Salary Currency"
-msgstr ""
+msgstr "Devise du salaire"
 
 msgid "Sales Invoice"
-msgstr ""
+msgstr "Facture de vente"
 
 msgid "Same Company is entered more than once"
-msgstr ""
+msgstr "La même société est saisie plusieurs fois"
 
 msgid "Sanctioned"
-msgstr ""
+msgstr "Approuvé"
 
 msgid "Saturday"
-msgstr ""
+msgstr "Samedi"
 
 msgid "Save"
-msgstr ""
+msgstr "Enregistrer"
 
 msgid "Scheduled"
-msgstr ""
+msgstr "Planifié"
 
 msgid "Scheduler"
-msgstr ""
+msgstr "Planificateur"
 
 msgid "Score"
-msgstr ""
+msgstr "Score"
 
 msgid "Select"
-msgstr ""
+msgstr "Sélectionner"
 
 msgid "Select All"
-msgstr ""
+msgstr "Tout sélectionner"
 
 msgid "Select Company"
-msgstr ""
+msgstr "Sélectionner la société"
 
 msgid "Select Employees"
-msgstr ""
+msgstr "Sélectionner les employés"
 
 msgid "Select Interview Type First"
-msgstr ""
+msgstr "Sélectionner d'abord le type d'entretien"
 
 msgid "Select if any of the days selected for request are holidays"
-msgstr ""
+msgstr "Cocher si l'un des jours sélectionnés pour la demande est un jour férié"
 
 msgid "Select {0}"
-msgstr ""
+msgstr "Sélectionner {0}"
 
 msgid "Selected employee advance is not of employee {0}"
-msgstr ""
+msgstr "L'avance sur salaire sélectionnée n'appartient pas à l'employé {0}"
 
 msgid "Selected employee advance is not of employee {}"
-msgstr ""
+msgstr "L'avance sur salaire sélectionnée n'appartient pas à l'employé {}"
 
 msgid "Sender"
-msgstr ""
+msgstr "Expéditeur"
 
 msgid "Sender Email"
-msgstr ""
+msgstr "E-mail de l'expéditeur"
 
 msgid "Sent"
-msgstr ""
+msgstr "Envoyé"
 
 msgid "Series"
-msgstr ""
+msgstr "Série"
 
 msgid "Service"
-msgstr ""
+msgstr "Service"
 
 msgid "Service Expenses"
-msgstr ""
+msgstr "Dépenses de service"
 
 msgid "Service Item"
-msgstr ""
+msgstr "Article de service"
 
 msgid "Settings"
-msgstr ""
+msgstr "Paramètres"
 
 msgid "Settled"
-msgstr ""
+msgstr "Réglé"
 
 msgid "Setup"
-msgstr ""
+msgstr "Configuration"
 
 msgid "Shift"
-msgstr ""
+msgstr "Équipe"
 
 msgid "Shortlist"
-msgstr ""
+msgstr "Présélectionner"
 
 msgid "Shortlisted"
-msgstr ""
+msgstr "Présélectionné"
 
 msgid "Showing"
-msgstr ""
+msgstr "Affichage"
 
 msgid "Source"
-msgstr ""
+msgstr "Source"
 
 msgid "Source Name"
-msgstr ""
+msgstr "Nom de la source"
 
 msgid "Start"
-msgstr ""
+msgstr "Démarrer"
 
 msgid "Start Date"
-msgstr ""
+msgstr "Date de début"
 
 msgid "Start Time"
-msgstr ""
+msgstr "Heure de début"
 
 msgid "Status"
-msgstr ""
+msgstr "Statut"
 
 msgid "Subject"
-msgstr ""
+msgstr "Sujet"
 
 msgid "Submission Date"
-msgstr ""
+msgstr "Date de soumission"
 
 msgid "Submit"
-msgstr ""
+msgstr "Valider"
 
 msgid "Submitted"
-msgstr ""
+msgstr "Validé"
 
 msgid "Success"
-msgstr ""
+msgstr "Succès"
 
 msgid "Sunday"
-msgstr ""
+msgstr "Dimanche"
 
 msgid "Supplier"
-msgstr ""
+msgstr "Fournisseur"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Suspendu"
 
 msgid "System Manager"
-msgstr ""
+msgstr "Gestionnaire système"
 
 msgid "Task"
-msgstr ""
+msgstr "Tâche"
 
 msgid "Task Weight"
-msgstr ""
+msgstr "Poids de la tâche"
 
 msgid "Tax Amount"
-msgstr ""
+msgstr "Montant de la taxe"
 
 msgid "Tax Rate"
-msgstr ""
+msgstr "Taux de taxe"
 
 msgid "Tax Template"
-msgstr ""
+msgstr "Modèle de taxe"
 
 msgid "Template Name"
-msgstr ""
+msgstr "Nom du modèle"
 
 msgid "Template Title"
-msgstr ""
+msgstr "Titre du modèle"
 
 msgid "Terms"
-msgstr ""
+msgstr "Conditions"
 
 msgid "Terms and Conditions"
-msgstr ""
+msgstr "Conditions générales"
 
 msgid "Thank you"
-msgstr ""
+msgstr "Merci"
 
 msgid "There are multiple shifts assigned to the employee for the same period. Please mention the shift"
-msgstr ""
+msgstr "Plusieurs équipes sont assignées à l'employé pour la même période. Veuillez préciser l'équipe"
 
 msgid "Thursday"
-msgstr ""
+msgstr "Jeudi"
 
 msgid "Time"
-msgstr ""
+msgstr "Heure"
 
 msgid "Time Interval"
-msgstr ""
+msgstr "Intervalle de temps"
 
 msgid "Time Sheet"
-msgstr ""
+msgstr "Feuille de temps"
 
 msgid "Timer"
-msgstr ""
+msgstr "Minuteur"
 
 msgid "Timesheet"
-msgstr ""
+msgstr "Feuille de temps"
 
 msgid "Timesheet Detail"
-msgstr ""
+msgstr "Détail de la feuille de temps"
 
 msgid "Title"
-msgstr ""
+msgstr "Titre"
 
 msgid "To Date"
-msgstr ""
+msgstr "À la date"
 
 msgid "To Date cannot be before From Date"
-msgstr ""
+msgstr "La date de fin ne peut pas être antérieure à la date de début"
 
 msgid "To Time"
-msgstr ""
+msgstr "À l'heure"
 
 msgid "Today"
-msgstr ""
+msgstr "Aujourd'hui"
 
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 msgid "Total (Company Currency)"
-msgstr ""
+msgstr "Total (devise de la société)"
 
 msgid "Total Amount"
 msgstr ""
@@ -14985,4 +14985,79 @@ msgid "{0} is required"
 msgstr ""
 
 msgid "{0}: {1}"
+msgstr ""
+
+msgid "Dates were entered in the legacy bookend format (last working day before / first working day after leave). Do not recalculate."
+msgstr ""
+
+msgid "Dear"
+msgstr ""
+
+msgid "From"
+msgstr ""
+
+msgid "Half Day Date cannot be a holiday"
+msgstr ""
+
+msgid "Leave Balances"
+msgstr ""
+
+msgid "Leave application submitted"
+msgstr ""
+
+msgid "Legacy Bookend Dates"
+msgstr ""
+
+msgid "Loading…"
+msgstr ""
+
+msgid "N (current year)"
+msgstr ""
+
+msgid "No leaves allocated."
+msgstr ""
+
+msgid "N−1 (carry-forward)"
+msgstr ""
+
+msgid "Select an employee to see leave balances."
+msgstr ""
+
+msgid "Taken"
+msgstr ""
+
+msgid "This is an automated message. Please do not reply to this email."
+msgstr ""
+
+msgid "To"
+msgstr ""
+
+msgid "View Leave Application"
+msgstr ""
+
+msgid "We are pleased to inform you that your leave request has been approved. The details are listed below."
+msgstr ""
+
+msgid "We regret to inform you that your leave request could not be approved. Please contact your manager or HR team for further information."
+msgstr ""
+
+msgid "Your leave has been approved"
+msgstr ""
+
+msgid "Your leave has been rejected"
+msgstr ""
+
+msgid "Your leave request has been successfully submitted and is awaiting review by your leave approver."
+msgstr ""
+
+msgid "day(s)"
+msgstr ""
+
+msgid "days"
+msgstr ""
+
+msgid "{0} falls on a Sunday. No leave days will be counted for that boundary."
+msgstr ""
+
+msgid "{0} falls on a public holiday. No leave days will be counted for that boundary."
 msgstr ""
