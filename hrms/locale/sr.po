@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-04-19 09:46+0000\n"
-"PO-Revision-Date: 2026-04-21 18:14\n"
+"POT-Creation-Date: 2026-04-26 09:47+0000\n"
+"PO-Revision-Date: 2026-04-26 18:16\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Serbian (Cyrillic)\n"
 "MIME-Version: 1.0\n"
@@ -482,7 +482,7 @@ msgstr "Стварни број дана за надокнаду"
 msgid "Actual Overtime Duration"
 msgstr "Стварно трајање прековременог рада"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:484
+#: hrms/hr/doctype/leave_application/leave_application.py:476
 msgid "Actual balances aren't available because the leave application spans over different leave allocations. You can still apply for leaves which would be compensated during the next allocation."
 msgstr "Стварно стање није доступно јер захтев за одсуство обухвата период који прелази преко различитих додела одсуства. Ипак и даље можете поднети захтев за одсуство које ће бити надокнађено приликом следеће доделе."
 
@@ -947,11 +947,11 @@ msgstr "Статус пријаве"
 msgid "Application Web Form Route"
 msgstr ""
 
-#: hrms/hr/doctype/leave_application/leave_application.py:256
+#: hrms/hr/doctype/leave_application/leave_application.py:248
 msgid "Application period cannot be across two allocation records"
 msgstr "Период пријаве не може да се протеже кроз два записа о додели"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:253
+#: hrms/hr/doctype/leave_application/leave_application.py:245
 msgid "Application period cannot be outside leave allocation period"
 msgstr "Период пријаве не може бити ван периода доделе одсуства"
 
@@ -1421,7 +1421,7 @@ msgstr "Присуство за запослено лице {0} већ је ев
 msgid "Attendance for employee {0} is already marked for the date {1}: {2}"
 msgstr "Присуство за запослено лице {0} већ је евидентирано за датум {1}: {2}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:649
+#: hrms/hr/doctype/leave_application/leave_application.py:641
 msgid "Attendance for employee {0} is already marked for the following dates: {1}"
 msgstr "Присуство за запослено лице {0} већ је евидентирано за следеће датуме: {1}"
 
@@ -1842,7 +1842,7 @@ msgstr "Није могуће креирати кандидата за поса�
 msgid "Cannot create or change transactions against an Appraisal Cycle with status {0}."
 msgstr "Није могуће креирати или изменити трансакције за циклус евалуације са статусом {0}."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:666
+#: hrms/hr/doctype/leave_application/leave_application.py:658
 msgid "Cannot find active Leave Period"
 msgstr "Није пронађен активан период одсуства"
 
@@ -1894,7 +1894,7 @@ msgstr "Статус је промењен из {0} у {1}, а статус за
 msgid "Changed the status from {0} to {1} via Attendance Request"
 msgstr "Је променио статус са {0} на {1} путем захтева за евидентирање присуства"
 
-#: hrms/hr/doctype/leave_application/leave_application.js:187
+#: hrms/hr/doctype/leave_application/leave_application.js:188
 msgid "Changing '{0}' to {1}."
 msgstr "Промена '{0}' у {1}."
 
@@ -3237,6 +3237,10 @@ msgstr "Препорука запосленог лица {0} не испуњав
 msgid "Employee Referrals"
 msgstr "Препоруке запослених лица"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:487
+msgid "Employee Required"
+msgstr ""
+
 #. Label of the employee_responsible (Link) field in DocType 'Employee
 #. Grievance'
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
@@ -3414,7 +3418,7 @@ msgstr "Запослено лице {0} је већ поднело захтев 
 msgid "Employee {0} has already applied for Shift {1}: {2} that overlaps within this period"
 msgstr "Запослено лице {0} је већ поднело захтев за смену {1}: {2} која се преклапа у овом периоду"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:538
+#: hrms/hr/doctype/leave_application/leave_application.py:530
 msgid "Employee {0} has already applied for {1} between {2} and {3} : {4}"
 msgstr "Запослено лице {0} је већ поднело захтев за {1} у периоду од {2} до {3} : {4}"
 
@@ -3656,7 +3660,7 @@ msgstr "Грешка приликом преузимања PDF"
 msgid "Error in formula or condition"
 msgstr "Грешка у формули или услову"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2628
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2630
 msgid "Error in formula or condition: {0} in Income Tax Slab"
 msgstr "Грешка у формули или услову: {0} у пореском разреду пореза на доходак"
 
@@ -3668,7 +3672,7 @@ msgstr "Грешка у неким редовима"
 msgid "Error updating {0}"
 msgstr "Грешка приликом ажурирања {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2707
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2709
 msgid "Error while evaluating the {doctype} {doclink} at row {row_id}. <br><br> <b>Error:</b> {error} <br><br> <b>Hint:</b> {description}"
 msgstr "Грешка приликом обраде {doctype} {doclink} у реду {row_id}. <br><br> <b>Грешка:</b> {error} <br><br> <b>Савет:</b> {description}"
 
@@ -4747,11 +4751,15 @@ msgstr "Половина радног дана"
 msgid "Half Day Date"
 msgstr "Датум половине радног дана"
 
+#: hrms/hr/doctype/leave_application/leave_application.py:916
+msgid "Half Day Date cannot be a holiday"
+msgstr ""
+
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py:48
 msgid "Half Day Date is mandatory"
 msgstr "Датум половине радног дана је обавезан"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:240
+#: hrms/hr/doctype/leave_application/leave_application.py:919
 msgid "Half Day Date should be between From Date and To Date"
 msgstr "Датум половине радног дана треба да буде између датума почетка и датума завршетка"
 
@@ -5213,11 +5221,11 @@ msgstr "Инсталирај"
 msgid "Install Frappe HR"
 msgstr "Инсталирај Frappe HR"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:497
+#: hrms/hr/doctype/leave_application/leave_application.py:489
 msgid "Insufficient Balance"
 msgstr "Недовољан број дана одсуства"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:495
+#: hrms/hr/doctype/leave_application/leave_application.py:487
 msgid "Insufficient leave balance for Leave Type {0}"
 msgstr "Недовољан број дана одсуства за врсту одсуства {0}"
 
@@ -5415,7 +5423,7 @@ msgstr "Неважећи износ бенефиција"
 msgid "Invalid Dates"
 msgstr "Неважећи датуми"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2739
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2741
 msgid "Invalid LWP Days Reversed"
 msgstr "Неважећи број сторнираних дана одсуства без накнаде"
 
@@ -5779,7 +5787,7 @@ msgstr "Кључна област одговорности"
 msgid "Key Result Area"
 msgstr "Кључна област резултата"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2736
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2738
 msgid "LWP Days Reversed ({0}) does not match actual Payroll Corrections total ({1}) for employee {2} from {3} to {4}"
 msgstr "Број сторнираних дана одсуства без накнаде ({0}) се не поклапа са укупним износом корекције обрачуна зараде ({1}) за запослено лице {2} у периоду од {3} до {4}"
 
@@ -5895,7 +5903,7 @@ msgstr "Доделе одсуства"
 msgid "Leave Application"
 msgstr "Захтев за одсуство"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:819
+#: hrms/hr/doctype/leave_application/leave_application.py:811
 msgid "Leave Application period cannot be across two non-consecutive leave allocations {0} and {1}."
 msgstr "Период захтева за одсуство не може да обухвата два неповезана периода доделе одсуства {0} и {1}."
 
@@ -5923,6 +5931,10 @@ msgstr "Одобравалац одсуства"
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Leave Approver Mandatory In Leave Application"
 msgstr "Одобравалац одсуства је обавезан у захтеву за одсуство"
+
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:493
+msgid "Leave Approver Missing"
+msgstr ""
 
 #. Label of the leave_approver_name (Data) field in DocType 'Leave Application'
 #: hrms/hr/doctype/leave_application/leave_application.json
@@ -5984,7 +5996,7 @@ msgstr "Датуми листе блокираних одсуства"
 msgid "Leave Block List Name"
 msgstr "Назив листе блокираних одсуства"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:1423
+#: hrms/hr/doctype/leave_application/leave_application.py:1448
 msgid "Leave Blocked"
 msgstr "Одсуство је блокирано"
 
@@ -6216,7 +6228,7 @@ msgstr "Захтев за одсуство је повезан са додело
 msgid "Leave cannot be allocated before {0}, as leave balance has already been carry-forwarded in the future leave allocation record {1}"
 msgstr "Одсуство не може бити додељено пре {0}, јер је стање одсуства већ пренесено у будући запис о додели одсуства {1}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:294
+#: hrms/hr/doctype/leave_application/leave_application.py:286
 msgid "Leave cannot be applied/cancelled before {0}, as leave balance has already been carry-forwarded in the future leave allocation record {1}"
 msgstr "Одсуство не може бити примењено/отказано пре {0}, јер је стање одмора већ пренето у будући запис о додели одмора {1}"
 
@@ -6225,7 +6237,7 @@ msgstr "Одсуство не може бити примењено/отказа�
 msgid "Leave for optional holiday"
 msgstr "Одсуство за факултативни празник"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:565
+#: hrms/hr/doctype/leave_application/leave_application.py:557
 msgid "Leave of type {0} cannot be longer than {1}."
 msgstr "Врста одсуства {0} не може трајати дуже од {1}."
 
@@ -6582,7 +6594,7 @@ msgstr "Максималан број пренетих дана одсуства
 msgid "Maximum Consecutive Leaves Allowed"
 msgstr "Максималан број узастопних дана одсуства"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:575
+#: hrms/hr/doctype/leave_application/leave_application.py:567
 msgid "Maximum Consecutive Leaves Exceeded"
 msgstr "Прекорачен је максималан број узастопних дана одсуства"
 
@@ -6760,7 +6772,7 @@ msgid "My Requests"
 msgstr "Моји захтеви"
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1393
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2623
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2625
 msgid "Name error"
 msgstr "Назив грешке"
 
@@ -7294,6 +7306,10 @@ msgstr "Отворено и одобрено"
 msgid "Open Feedback"
 msgstr "Отвори повратну информацију"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:417
+msgid "Open Full Form"
+msgstr ""
+
 #: hrms/hr/doctype/leave_application/leave_application_email_template.html:30
 msgid "Open Now"
 msgstr "Отвори сада"
@@ -7308,7 +7324,7 @@ msgstr ""
 msgid "Opening closed."
 msgstr "Отворено радно место је затворено."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:672
+#: hrms/hr/doctype/leave_application/leave_application.py:664
 msgid "Optional Holiday List not set for leave period {0}"
 msgstr "Листа опционих празника није подешена за период одсуства {0}"
 
@@ -7961,6 +7977,10 @@ msgstr "Молимо Вас да изаберете датум."
 msgid "Please select an Applicant"
 msgstr "Молимо Вас да изаберете кандидата"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:488
+msgid "Please select an Employee before continuing."
+msgstr ""
+
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:287
 msgid "Please select at least one Shift Request to perform this action."
 msgstr "Молимо Вас да изаберете барем један захтев за радну смену да бисте извршили ову радњу."
@@ -8022,7 +8042,11 @@ msgstr "Молимо Вас да подесите основну и HRA комп
 msgid "Please set Earning Component for Leave type: {0}."
 msgstr "Молимо Вас да поставите компоненту прихода за врсту одсуства: {0}."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:579
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:494
+msgid "Please set Leave Approver for the Employee: {0}"
+msgstr ""
+
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:580
 msgid "Please set Payroll based on in Payroll settings"
 msgstr "Молимо Вас да подесите основу за обрачун зараде у подешавањима обрачуна зараде"
 
@@ -8039,11 +8063,11 @@ msgstr "Молимо Вас да поставите опсег датума кр
 msgid "Please set account in Salary Component {0}"
 msgstr "Молимо Вас да подесите рачун у компоненти зараде {0}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:727
+#: hrms/hr/doctype/leave_application/leave_application.py:719
 msgid "Please set default template for Leave Approval Notification in HR Settings."
 msgstr "Молимо Вас да поставите подразумевани шаблон за обавештење о одобрењу одсуства у HR подешавањима."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:702
+#: hrms/hr/doctype/leave_application/leave_application.py:694
 msgid "Please set default template for Leave Status Notification in HR Settings."
 msgstr "Молимо Вас да поставите подразумевани шаблон за обавештење о статусу одсуства у HR подешавањима."
 
@@ -8271,6 +8295,10 @@ msgstr "Датум унапређења"
 msgid "Property already added"
 msgstr "Имовина је већ додата"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:51
+msgid "Provide a short reason for leave."
+msgstr ""
+
 #. Name of a report
 #. Label of a Link in the Payroll Workspace
 #: hrms/payroll/report/provident_fund_deductions/provident_fund_deductions.json
@@ -8467,7 +8495,7 @@ msgid "Reduction is more than {0}'s available leave balance {1} for leave type {
 msgstr "Смањење је веће од расположивог салда одсуства {1} за запослено лице {0} за врсту одсуства {2}"
 
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:405
-#: hrms/hr/doctype/leave_application/leave_application.py:569
+#: hrms/hr/doctype/leave_application/leave_application.py:561
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:218
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:140
 msgid "Reference: {0}"
@@ -9155,7 +9183,7 @@ msgstr "Циклус задржавања зараде"
 msgid "Salary Withholding {0} already exists for employee {1} for the selected period"
 msgstr "Задржана зарада {0} већ постоји за запослено лице {1} за изабрани период"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:410
+#: hrms/hr/doctype/leave_application/leave_application.py:402
 msgid "Salary already processed for period between {0} and {1}, Leave application period cannot be between this date range."
 msgstr "Зарада је већ обрачуната за период {0} и {1}, период захтева за одсуство не може обухватити овај опсег датума."
 
@@ -9175,7 +9203,7 @@ msgstr "Компоненте зараде врсте пензиони фонд, 
 msgid "Salary components should be part of the Salary Structure."
 msgstr "Компонента зараде би требало да буде део структуре зараде."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2803
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2805
 msgid "Salary slip emails have been enqueued for sending. Check {0} for status."
 msgstr "Имејлови са обрачунским листићима су стављени у ред за слање. Проверите {0} за статус."
 
@@ -9282,7 +9310,7 @@ msgstr "Изаберите да ли је неки од изабраних да�
 msgid "Select the Employee for which you want to allocate leaves."
 msgstr "Изаберите запослено лице коме желите да доделите одсуство."
 
-#: hrms/hr/doctype/leave_application/leave_application.js:304
+#: hrms/hr/doctype/leave_application/leave_application.js:318
 msgid "Select the Employee."
 msgstr "Изаберите запослено лице."
 
@@ -9298,7 +9326,7 @@ msgstr "Изаберите датум након којег ће ова доде
 msgid "Select the date from which this Leave Allocation will be valid."
 msgstr "Изаберите датум након којег ће ова додела одсуства бити важећа."
 
-#: hrms/hr/doctype/leave_application/leave_application.js:321
+#: hrms/hr/doctype/leave_application/leave_application.js:335
 msgid "Select the end date for your Leave Application."
 msgstr "Изаберите датум завршетка за Ваш захтев за одсуство."
 
@@ -9308,7 +9336,7 @@ msgstr "Изаберите датум завршетка за Ваш захте�
 msgid "Select the salary components whose total will be used from the salary slip to calculate the hourly overtime rate."
 msgstr "Изаберите компоненте зараде чији ће збир из обрачунског листића бити коришћен за обрачун сатнице прековременог рада."
 
-#: hrms/hr/doctype/leave_application/leave_application.js:316
+#: hrms/hr/doctype/leave_application/leave_application.js:330
 msgid "Select the start date for your Leave Application."
 msgstr "Изаберите датум почетка за Ваш захтев за одсуство."
 
@@ -9318,11 +9346,11 @@ msgstr "Изаберите датум почетка за Ваш захтев з
 msgid "Select this if you want shift assignments to be automatically created indefinitely."
 msgstr "Изаберите ову опцију уколико желите да се додела смене аутоматски креира неограничено."
 
-#: hrms/hr/doctype/leave_application/leave_application.js:309
+#: hrms/hr/doctype/leave_application/leave_application.js:323
 msgid "Select type of leave the employee wants to apply for, like Sick Leave, Privilege Leave, Casual Leave, etc."
 msgstr "Изаберите врсту одсуства за коју запослено лице жели да аплицира, као што је боловање, плаћено одсуство, слободан дан, итд."
 
-#: hrms/hr/doctype/leave_application/leave_application.js:331
+#: hrms/hr/doctype/leave_application/leave_application.js:345
 msgid "Select your Leave Approver i.e. the person who approves or rejects your leaves."
 msgstr "Изаберите одобраваоца одсуства, тј. особу која одобрава или одбија Ваше захтеве за одсуство."
 
@@ -9362,7 +9390,7 @@ msgstr "Самостално учење"
 msgid "Self-approval for Expense Claims is not allowed"
 msgstr "Самоодобравање захтева за трошкове није дозвољено"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:910
+#: hrms/hr/doctype/leave_application/leave_application.py:902
 msgid "Self-approval for leaves is not allowed"
 msgstr "Самоодобравање одсуства није дозвољено"
 
@@ -10049,7 +10077,7 @@ msgstr "Синхронизуј {0}"
 msgid "Syntax error"
 msgstr "Грешка синтаксе"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2626
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2628
 msgid "Syntax error in condition: {0} in Income Tax Slab"
 msgstr "Грешка синтаксе у услову: {0} у пореском разреду пореза на доходак"
 
@@ -10204,7 +10232,7 @@ msgstr "Датум на који ће компонента зараде са и�
 msgid "The day of the month when leaves should be allocated"
 msgstr "Дан у месецу када се одсуства додељују"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:453
+#: hrms/hr/doctype/leave_application/leave_application.py:445
 msgid "The day(s) on which you are applying for leave are holidays. You need not apply for leave."
 msgstr "Дани за које тражите одсуство су празници. Нема потребе да тражите одсуство."
 
@@ -10335,7 +10363,7 @@ msgstr "Ово поље омогућава да поставите максим�
 msgid "This is based on the attendance of this Employee"
 msgstr "Ово се заснива на евиденцији присуства овог запосленог лица"
 
-#: hrms/www/hrms.py:19
+#: hrms/www/hrms.py:20
 msgid "This method is only meant for developer mode"
 msgstr "Ова метода је намењена само за развојни режим"
 
@@ -10398,7 +10426,7 @@ msgstr "За корисника"
 msgid "To allow this, enable {0} under {1}."
 msgstr "Да бисте дозволили ово, омогућите {0} у оквиру {1}."
 
-#: hrms/hr/doctype/leave_application/leave_application.js:326
+#: hrms/hr/doctype/leave_application/leave_application.js:340
 msgid "To apply for a Half Day check 'Half Day' and select the Half Day Date"
 msgstr "Да бисте поднели захтев за половину радног дана означите опцију 'Половина радног дана' и изаберите датум половине радног дана"
 
@@ -10958,6 +10986,10 @@ msgstr "Врста путовања"
 msgid "Type of Proof"
 msgstr "Врста доказа"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:349
+msgid "Unable to load leave allocation details right now."
+msgstr ""
+
 #: hrms/public/js/utils/index.js:208
 msgid "Unable to retrieve your location"
 msgstr "Није могуће одредити Вашу локацију"
@@ -11275,15 +11307,15 @@ msgstr "Љубичаста"
 msgid "WARNING: Loan Management module has been separated from ERPNext."
 msgstr "УПОЗОРЕЊЕ: Модул за управљање зајмовима је одвојен од ERPNext система."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:480
+#: hrms/hr/doctype/leave_application/leave_application.py:472
 msgid "Warning: Insufficient leave balance for Leave Type {0} in this allocation."
 msgstr "Упозорење: Недовољан број дана одсуства за врсту одсуства {0} у овој расподели."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:488
+#: hrms/hr/doctype/leave_application/leave_application.py:480
 msgid "Warning: Insufficient leave balance for Leave Type {0}."
 msgstr "Упозорење: Недовољан број дана одсуства за врсту одсуства {0}."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:426
+#: hrms/hr/doctype/leave_application/leave_application.py:418
 msgid "Warning: Leave application contains following block dates"
 msgstr "Упозорење: Захтев за одсуство садржи следеће блокиране датуме"
 
@@ -11469,7 +11501,7 @@ msgstr "Годишња бенефиција"
 msgid "Yes, Proceed"
 msgstr "Да, настави"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:436
+#: hrms/hr/doctype/leave_application/leave_application.py:428
 msgid "You are not authorized to approve leaves on Block Dates"
 msgstr "Немате дозволу да одобравате одсуства током блокираних датума"
 
@@ -11661,7 +11693,7 @@ msgstr "{0} и још {1}"
 msgid "{0} : {1}"
 msgstr "{0} : {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2622
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2624
 msgid "{0} <br> This error can be due to missing or deleted field."
 msgstr "{0} <br> Ова грешка може бити проузрокована недостајућим или обрисаним пољима."
 
@@ -11747,7 +11779,7 @@ msgstr "{0} није празник."
 msgid "{0} is not allowed to submit Interview Feedback for the Interview: {1}"
 msgstr "{0} нема дозволу да поднесе повратну информацију за интервју: {1}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:680
+#: hrms/hr/doctype/leave_application/leave_application.py:672
 msgid "{0} is not in Optional Holiday List"
 msgstr "{0} се не налази на листи опционих празника"
 
@@ -11804,7 +11836,7 @@ msgstr "{0} {1} {2}?"
 msgid "{0}. Check error log for more details."
 msgstr "{0}. Проверите евиденцију грешака за више детаља."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2283
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2285
 msgid "{0}: Employee email not found, hence email not sent"
 msgstr "{0}: Имејл запосленог лица није пронађен, због чега имејл није ни послат"
 
