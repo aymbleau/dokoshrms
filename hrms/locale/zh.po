@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-04-19 09:46+0000\n"
-"PO-Revision-Date: 2026-04-21 18:13\n"
+"POT-Creation-Date: 2026-04-26 09:47+0000\n"
+"PO-Revision-Date: 2026-04-26 18:15\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Chinese Simplified\n"
 "MIME-Version: 1.0\n"
@@ -482,7 +482,7 @@ msgstr "实际可兑换天数"
 msgid "Actual Overtime Duration"
 msgstr "实际加班时长"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:484
+#: hrms/hr/doctype/leave_application/leave_application.py:476
 msgid "Actual balances aren't available because the leave application spans over different leave allocations. You can still apply for leaves which would be compensated during the next allocation."
 msgstr "由于请假申请跨越不同假期分配，当前无法显示实际余额。您仍可申请假期，差额将在下次分配时补足。"
 
@@ -947,11 +947,11 @@ msgstr "申请状态"
 msgid "Application Web Form Route"
 msgstr ""
 
-#: hrms/hr/doctype/leave_application/leave_application.py:256
+#: hrms/hr/doctype/leave_application/leave_application.py:248
 msgid "Application period cannot be across two allocation records"
 msgstr "申请周期不可跨越两个分配记录"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:253
+#: hrms/hr/doctype/leave_application/leave_application.py:245
 msgid "Application period cannot be outside leave allocation period"
 msgstr "申请周期不可超出假期分配期间"
 
@@ -1421,7 +1421,7 @@ msgstr "员工{0}的考勤已记录在重叠班次{1}：{2}中"
 msgid "Attendance for employee {0} is already marked for the date {1}: {2}"
 msgstr "员工{0}在日期{1}的考勤已记录：{2}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:649
+#: hrms/hr/doctype/leave_application/leave_application.py:641
 msgid "Attendance for employee {0} is already marked for the following dates: {1}"
 msgstr "员工{0}在以下日期已有考勤记录：{1}"
 
@@ -1842,7 +1842,7 @@ msgstr "无法为已关闭的职位空缺创建申请人"
 msgid "Cannot create or change transactions against an Appraisal Cycle with status {0}."
 msgstr "无法对状态为{0}的考核周期创建或修改事务"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:666
+#: hrms/hr/doctype/leave_application/leave_application.py:658
 msgid "Cannot find active Leave Period"
 msgstr "未找到有效假期周期"
 
@@ -1894,7 +1894,7 @@ msgstr "通过考勤申请将状态从{0}更改为{1}，并将另一半状态更
 msgid "Changed the status from {0} to {1} via Attendance Request"
 msgstr "通过考勤申请将状态从{0}更改为{1}"
 
-#: hrms/hr/doctype/leave_application/leave_application.js:187
+#: hrms/hr/doctype/leave_application/leave_application.js:188
 msgid "Changing '{0}' to {1}."
 msgstr "正在将‘{0}’更改为{1}。"
 
@@ -3239,6 +3239,10 @@ msgstr "员工推荐{0}不符合推荐奖金条件"
 msgid "Employee Referrals"
 msgstr "员工推荐记录"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:487
+msgid "Employee Required"
+msgstr ""
+
 #. Label of the employee_responsible (Link) field in DocType 'Employee
 #. Grievance'
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
@@ -3412,7 +3416,7 @@ msgstr "员工{0}已提交薪资期间{2}的申请{1}"
 msgid "Employee {0} has already applied for Shift {1}: {2} that overlaps within this period"
 msgstr "员工{0}已申请与本期间重叠的班次{1}:{2}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:538
+#: hrms/hr/doctype/leave_application/leave_application.py:530
 msgid "Employee {0} has already applied for {1} between {2} and {3} : {4}"
 msgstr "员工{0}已在{2}至{3}期间申请{1}:{4}"
 
@@ -3654,7 +3658,7 @@ msgstr "下载 PDF 时出错"
 msgid "Error in formula or condition"
 msgstr "公式或条件错误"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2628
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2630
 msgid "Error in formula or condition: {0} in Income Tax Slab"
 msgstr "所得税税级公式或条件错误：{0}"
 
@@ -3666,7 +3670,7 @@ msgstr "部分行数据错误"
 msgid "Error updating {0}"
 msgstr "更新{0}时出错"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2707
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2709
 msgid "Error while evaluating the {doctype} {doclink} at row {row_id}. <br><br> <b>Error:</b> {error} <br><br> <b>Hint:</b> {description}"
 msgstr "评估{doctype}{doclink}第{row_id}行时出错。<br><br><b>错误：</b>{error}<br><br><b>提示：</b>{description}"
 
@@ -4745,11 +4749,15 @@ msgstr "半日假"
 msgid "Half Day Date"
 msgstr "半日假日期"
 
+#: hrms/hr/doctype/leave_application/leave_application.py:916
+msgid "Half Day Date cannot be a holiday"
+msgstr ""
+
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py:48
 msgid "Half Day Date is mandatory"
 msgstr "必须填写半日假日期"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:240
+#: hrms/hr/doctype/leave_application/leave_application.py:919
 msgid "Half Day Date should be between From Date and To Date"
 msgstr "半日假日期应在起止日期之间"
 
@@ -5211,11 +5219,11 @@ msgstr "安装"
 msgid "Install Frappe HR"
 msgstr "安装Frappe HR系统"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:497
+#: hrms/hr/doctype/leave_application/leave_application.py:489
 msgid "Insufficient Balance"
 msgstr "余额不足"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:495
+#: hrms/hr/doctype/leave_application/leave_application.py:487
 msgid "Insufficient leave balance for Leave Type {0}"
 msgstr "假期类型{0}余额不足"
 
@@ -5413,7 +5421,7 @@ msgstr "无效福利金额"
 msgid "Invalid Dates"
 msgstr "无效日期"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2739
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2741
 msgid "Invalid LWP Days Reversed"
 msgstr "无效LWP天数冲销"
 
@@ -5777,7 +5785,7 @@ msgstr "关键责任区"
 msgid "Key Result Area"
 msgstr "关键成果领域"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2736
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2738
 msgid "LWP Days Reversed ({0}) does not match actual Payroll Corrections total ({1}) for employee {2} from {3} to {4}"
 msgstr "员工{2}从{3}到{4}的LWP天数冲销（{0}）与实际薪资调整总额（{1}）不匹配"
 
@@ -5893,7 +5901,7 @@ msgstr "假期分配记录"
 msgid "Leave Application"
 msgstr "请假申请"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:819
+#: hrms/hr/doctype/leave_application/leave_application.py:811
 msgid "Leave Application period cannot be across two non-consecutive leave allocations {0} and {1}."
 msgstr "请假期间不可跨越不连续的假期分配记录{0}和{1}"
 
@@ -5921,6 +5929,10 @@ msgstr "请假审批人"
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Leave Approver Mandatory In Leave Application"
 msgstr "请假申请必须指定审批人"
+
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:493
+msgid "Leave Approver Missing"
+msgstr ""
 
 #. Label of the leave_approver_name (Data) field in DocType 'Leave Application'
 #: hrms/hr/doctype/leave_application/leave_application.json
@@ -5982,7 +5994,7 @@ msgstr "假期封存日期"
 msgid "Leave Block List Name"
 msgstr "假期封存列表名称"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:1423
+#: hrms/hr/doctype/leave_application/leave_application.py:1448
 msgid "Leave Blocked"
 msgstr "已封存假期"
 
@@ -6214,7 +6226,7 @@ msgstr "请假申请关联假期分配{0}，不可设为无薪假"
 msgid "Leave cannot be allocated before {0}, as leave balance has already been carry-forwarded in the future leave allocation record {1}"
 msgstr "不可在{0}前分配假期，因未来分配记录{1}已结转余额"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:294
+#: hrms/hr/doctype/leave_application/leave_application.py:286
 msgid "Leave cannot be applied/cancelled before {0}, as leave balance has already been carry-forwarded in the future leave allocation record {1}"
 msgstr "不可在{0}前申请/取消假期，因未来分配记录{1}已结转余额"
 
@@ -6223,7 +6235,7 @@ msgstr "不可在{0}前申请/取消假期，因未来分配记录{1}已结转�
 msgid "Leave for optional holiday"
 msgstr ""
 
-#: hrms/hr/doctype/leave_application/leave_application.py:565
+#: hrms/hr/doctype/leave_application/leave_application.py:557
 msgid "Leave of type {0} cannot be longer than {1}."
 msgstr "{0}类型假期不可超过{1}天"
 
@@ -6580,7 +6592,7 @@ msgstr "最多可结转的假期"
 msgid "Maximum Consecutive Leaves Allowed"
 msgstr "允许的最大连续假期天数"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:575
+#: hrms/hr/doctype/leave_application/leave_application.py:567
 msgid "Maximum Consecutive Leaves Exceeded"
 msgstr "超过最大连续假期限制"
 
@@ -6758,7 +6770,7 @@ msgid "My Requests"
 msgstr "我的申请"
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1393
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2623
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2625
 msgid "Name error"
 msgstr "名称错误"
 
@@ -7292,6 +7304,10 @@ msgstr "开放且已批准"
 msgid "Open Feedback"
 msgstr "开放反馈"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:417
+msgid "Open Full Form"
+msgstr ""
+
 #: hrms/hr/doctype/leave_application/leave_application_email_template.html:30
 msgid "Open Now"
 msgstr "立即开放"
@@ -7306,7 +7322,7 @@ msgstr ""
 msgid "Opening closed."
 msgstr "期初已关闭"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:672
+#: hrms/hr/doctype/leave_application/leave_application.py:664
 msgid "Optional Holiday List not set for leave period {0}"
 msgstr "假期周期{0}未设置可选节假日列表"
 
@@ -7959,6 +7975,10 @@ msgstr "请选择日期"
 msgid "Please select an Applicant"
 msgstr "请选择申请人"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:488
+msgid "Please select an Employee before continuing."
+msgstr ""
+
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:287
 msgid "Please select at least one Shift Request to perform this action."
 msgstr "请至少选择一个班次申请执行此操作"
@@ -8020,7 +8040,11 @@ msgstr "请在公司{0}设置基本工资和HRA组件"
 msgid "Please set Earning Component for Leave type: {0}."
 msgstr "请为假期类型{0}设置收入组件"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:579
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:494
+msgid "Please set Leave Approver for the Employee: {0}"
+msgstr ""
+
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:580
 msgid "Please set Payroll based on in Payroll settings"
 msgstr "请在薪资设置中选择薪资计算依据"
 
@@ -8037,11 +8061,11 @@ msgstr "请设置小于90天的日期范围。"
 msgid "Please set account in Salary Component {0}"
 msgstr "请在薪资组件{0}设置账户"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:727
+#: hrms/hr/doctype/leave_application/leave_application.py:719
 msgid "Please set default template for Leave Approval Notification in HR Settings."
 msgstr "请在HR设置中设置假期审批通知默认模板"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:702
+#: hrms/hr/doctype/leave_application/leave_application.py:694
 msgid "Please set default template for Leave Status Notification in HR Settings."
 msgstr "请在HR设置中设置假期状态通知默认模板"
 
@@ -8269,6 +8293,10 @@ msgstr "晋升日期"
 msgid "Property already added"
 msgstr "属性已添加"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:51
+msgid "Provide a short reason for leave."
+msgstr ""
+
 #. Name of a report
 #. Label of a Link in the Payroll Workspace
 #: hrms/payroll/report/provident_fund_deductions/provident_fund_deductions.json
@@ -8465,7 +8493,7 @@ msgid "Reduction is more than {0}'s available leave balance {1} for leave type {
 msgstr "减少天数超过{0}在假期类型{2}下的可用假期余额{1}"
 
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:405
-#: hrms/hr/doctype/leave_application/leave_application.py:569
+#: hrms/hr/doctype/leave_application/leave_application.py:561
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:218
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:140
 msgid "Reference: {0}"
@@ -9153,7 +9181,7 @@ msgstr "薪资代扣周期"
 msgid "Salary Withholding {0} already exists for employee {1} for the selected period"
 msgstr "员工{1}在选定期间已存在薪资代扣{0}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:410
+#: hrms/hr/doctype/leave_application/leave_application.py:402
 msgid "Salary already processed for period between {0} and {1}, Leave application period cannot be between this date range."
 msgstr "薪资已在{0}至{1}期间处理，请假申请期间不可在此范围内"
 
@@ -9173,7 +9201,7 @@ msgstr "未设置公积金、附加公积金或公积金贷款类型的工资组
 msgid "Salary components should be part of the Salary Structure."
 msgstr "薪资组件应属于薪资结构的一部分"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2803
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2805
 msgid "Salary slip emails have been enqueued for sending. Check {0} for status."
 msgstr "工资条邮件已加入发送队列，查看{0}了解状态"
 
@@ -9280,7 +9308,7 @@ msgstr ""
 msgid "Select the Employee for which you want to allocate leaves."
 msgstr "选择需要分配假期的员工"
 
-#: hrms/hr/doctype/leave_application/leave_application.js:304
+#: hrms/hr/doctype/leave_application/leave_application.js:318
 msgid "Select the Employee."
 msgstr "选择员工"
 
@@ -9296,7 +9324,7 @@ msgstr "选择本假期分配过期日期"
 msgid "Select the date from which this Leave Allocation will be valid."
 msgstr "选择本假期分配生效日期"
 
-#: hrms/hr/doctype/leave_application/leave_application.js:321
+#: hrms/hr/doctype/leave_application/leave_application.js:335
 msgid "Select the end date for your Leave Application."
 msgstr "选择请假申请截止日期"
 
@@ -9306,7 +9334,7 @@ msgstr "选择请假申请截止日期"
 msgid "Select the salary components whose total will be used from the salary slip to calculate the hourly overtime rate."
 msgstr "选择将从工资条中提取总额用于计算小时加班费的工资组件。"
 
-#: hrms/hr/doctype/leave_application/leave_application.js:316
+#: hrms/hr/doctype/leave_application/leave_application.js:330
 msgid "Select the start date for your Leave Application."
 msgstr "选择请假申请开始日期"
 
@@ -9316,11 +9344,11 @@ msgstr "选择请假申请开始日期"
 msgid "Select this if you want shift assignments to be automatically created indefinitely."
 msgstr "选择此项将无限期自动创建班次分配"
 
-#: hrms/hr/doctype/leave_application/leave_application.js:309
+#: hrms/hr/doctype/leave_application/leave_application.js:323
 msgid "Select type of leave the employee wants to apply for, like Sick Leave, Privilege Leave, Casual Leave, etc."
 msgstr "选择员工申请的假期类型如病假、特权假、事假等"
 
-#: hrms/hr/doctype/leave_application/leave_application.js:331
+#: hrms/hr/doctype/leave_application/leave_application.js:345
 msgid "Select your Leave Approver i.e. the person who approves or rejects your leaves."
 msgstr "选择您的假期审批人"
 
@@ -9360,7 +9388,7 @@ msgstr "自主学习"
 msgid "Self-approval for Expense Claims is not allowed"
 msgstr "不允许费用报销的自我审批"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:910
+#: hrms/hr/doctype/leave_application/leave_application.py:902
 msgid "Self-approval for leaves is not allowed"
 msgstr "禁止自我审批假期"
 
@@ -10047,7 +10075,7 @@ msgstr "同步{0}"
 msgid "Syntax error"
 msgstr "语法错误"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2626
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2628
 msgid "Syntax error in condition: {0} in Income Tax Slab"
 msgstr "所得税税级条件语法错误：{0}"
 
@@ -10202,7 +10230,7 @@ msgstr "薪资组件金额计入工资条收入/扣除项的日期"
 msgid "The day of the month when leaves should be allocated"
 msgstr "每月分配假期的日期"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:453
+#: hrms/hr/doctype/leave_application/leave_application.py:445
 msgid "The day(s) on which you are applying for leave are holidays. You need not apply for leave."
 msgstr "申请日期为节假日，无需请假"
 
@@ -10333,7 +10361,7 @@ msgstr "本字段用于在创建休假政策时设置该假期类型的年度最
 msgid "This is based on the attendance of this Employee"
 msgstr "基于该员工的考勤记录"
 
-#: hrms/www/hrms.py:19
+#: hrms/www/hrms.py:20
 msgid "This method is only meant for developer mode"
 msgstr "本方法仅适用于开发者模式"
 
@@ -10396,7 +10424,7 @@ msgstr "接收用户"
 msgid "To allow this, enable {0} under {1}."
 msgstr "要允许此操作，请在{1}下启用{0}"
 
-#: hrms/hr/doctype/leave_application/leave_application.js:326
+#: hrms/hr/doctype/leave_application/leave_application.js:340
 msgid "To apply for a Half Day check 'Half Day' and select the Half Day Date"
 msgstr "要申请半天假，请勾选'半天假'并选择半天假日期"
 
@@ -10956,6 +10984,10 @@ msgstr "差旅类型"
 msgid "Type of Proof"
 msgstr "证明类型"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:349
+msgid "Unable to load leave allocation details right now."
+msgstr ""
+
 #: hrms/public/js/utils/index.js:208
 msgid "Unable to retrieve your location"
 msgstr "无法获取您的位置"
@@ -11273,15 +11305,15 @@ msgstr "紫色"
 msgid "WARNING: Loan Management module has been separated from ERPNext."
 msgstr "警告：贷款管理模块已从ERPNext中分离"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:480
+#: hrms/hr/doctype/leave_application/leave_application.py:472
 msgid "Warning: Insufficient leave balance for Leave Type {0} in this allocation."
 msgstr "警告：本次分配中{0}假期类型的可用余额不足"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:488
+#: hrms/hr/doctype/leave_application/leave_application.py:480
 msgid "Warning: Insufficient leave balance for Leave Type {0}."
 msgstr "警告：{0}假期类型的可用余额不足"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:426
+#: hrms/hr/doctype/leave_application/leave_application.py:418
 msgid "Warning: Leave application contains following block dates"
 msgstr "警告：请假申请包含以下禁假日期"
 
@@ -11467,7 +11499,7 @@ msgstr "年度福利"
 msgid "Yes, Proceed"
 msgstr "确定继续"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:436
+#: hrms/hr/doctype/leave_application/leave_application.py:428
 msgid "You are not authorized to approve leaves on Block Dates"
 msgstr "您无权批准禁假日期内的请假"
 
@@ -11659,7 +11691,7 @@ msgstr "{0} 及另外{1}项"
 msgid "{0} : {1}"
 msgstr "{0}：{1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2622
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2624
 msgid "{0} <br> This error can be due to missing or deleted field."
 msgstr "{0} <br> 此错误可能由字段缺失或删除导致"
 
@@ -11745,7 +11777,7 @@ msgstr "{0}非节假日"
 msgid "{0} is not allowed to submit Interview Feedback for the Interview: {1}"
 msgstr "{0}无权提交面试{1}的反馈"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:680
+#: hrms/hr/doctype/leave_application/leave_application.py:672
 msgid "{0} is not in Optional Holiday List"
 msgstr "{0}不在可选假期列表中"
 
@@ -11802,7 +11834,7 @@ msgstr "{0} {1} {2}?"
 msgid "{0}. Check error log for more details."
 msgstr ""
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2283
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2285
 msgid "{0}: Employee email not found, hence email not sent"
 msgstr "{0}：未找到员工邮箱，邮件未发送"
 

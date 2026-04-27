@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-04-19 09:46+0000\n"
-"PO-Revision-Date: 2026-04-21 18:13\n"
+"POT-Creation-Date: 2026-04-26 09:47+0000\n"
+"PO-Revision-Date: 2026-04-26 18:15\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Russian\n"
 "MIME-Version: 1.0\n"
@@ -482,7 +482,7 @@ msgstr "Фактические дни"
 msgid "Actual Overtime Duration"
 msgstr "Фактическая продолжительность сверхурочной работы"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:484
+#: hrms/hr/doctype/leave_application/leave_application.py:476
 msgid "Actual balances aren't available because the leave application spans over different leave allocations. You can still apply for leaves which would be compensated during the next allocation."
 msgstr "Фактические остатки недоступны, так как заявка на отпуск охватывает разные периоды распределения отпуска. Вы все еще можете подать заявку на отпуск, который будет компенсирован в следующем периоде распределения."
 
@@ -947,11 +947,11 @@ msgstr "Статус приложения"
 msgid "Application Web Form Route"
 msgstr ""
 
-#: hrms/hr/doctype/leave_application/leave_application.py:256
+#: hrms/hr/doctype/leave_application/leave_application.py:248
 msgid "Application period cannot be across two allocation records"
 msgstr "Период подачи заявки не может охватывать две записи распределения"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:253
+#: hrms/hr/doctype/leave_application/leave_application.py:245
 msgid "Application period cannot be outside leave allocation period"
 msgstr "Период подачи заявки не может быть вне периода распределения отпуска"
 
@@ -1421,7 +1421,7 @@ msgstr "Посещаемость сотрудника {0} уже отмечен�
 msgid "Attendance for employee {0} is already marked for the date {1}: {2}"
 msgstr "Явка сотрудника {0} уже отмечена на дату {1}: {2}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:649
+#: hrms/hr/doctype/leave_application/leave_application.py:641
 msgid "Attendance for employee {0} is already marked for the following dates: {1}"
 msgstr "Посещаемость для сотрудника {0} уже отмечена на следующие даты: {1}"
 
@@ -1842,7 +1842,7 @@ msgstr "Невозможно создать соискателя на закры
 msgid "Cannot create or change transactions against an Appraisal Cycle with status {0}."
 msgstr "Невозможно создать или изменить транзакции по циклу оценки со статусом {0}."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:666
+#: hrms/hr/doctype/leave_application/leave_application.py:658
 msgid "Cannot find active Leave Period"
 msgstr "Невозможно найти активный период отпуска"
 
@@ -1894,7 +1894,7 @@ msgstr "Изменён статус с {0} на {1} и статус для вт�
 msgid "Changed the status from {0} to {1} via Attendance Request"
 msgstr "Изменен статус с {0} на {1} через запрос на присутствие"
 
-#: hrms/hr/doctype/leave_application/leave_application.js:187
+#: hrms/hr/doctype/leave_application/leave_application.js:188
 msgid "Changing '{0}' to {1}."
 msgstr "Изменение '{0}' на {1}."
 
@@ -3239,6 +3239,10 @@ msgstr "Бонус за рекомендацию сотрудника {0} не �
 msgid "Employee Referrals"
 msgstr "Рекомендации сотрудников"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:487
+msgid "Employee Required"
+msgstr ""
+
 #. Label of the employee_responsible (Link) field in DocType 'Employee
 #. Grievance'
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
@@ -3412,7 +3416,7 @@ msgstr "Сотрудник {0} уже подал заявку {1} на расч�
 msgid "Employee {0} has already applied for Shift {1}: {2} that overlaps within this period"
 msgstr "Сотрудник {0} уже подал заявку на смену {1}: {2}, которая пересекается с этим периодом"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:538
+#: hrms/hr/doctype/leave_application/leave_application.py:530
 msgid "Employee {0} has already applied for {1} between {2} and {3} : {4}"
 msgstr "Сотрудник {0} уже подал заявку на {1} в период с {2} по {3}: {4}"
 
@@ -3654,7 +3658,7 @@ msgstr "Ошибка загрузки PDF"
 msgid "Error in formula or condition"
 msgstr "Ошибка в формуле или условия"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2628
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2630
 msgid "Error in formula or condition: {0} in Income Tax Slab"
 msgstr "Ошибка в формуле или условии: {0} в налоговой категории"
 
@@ -3666,7 +3670,7 @@ msgstr "Ошибка в некоторых строках"
 msgid "Error updating {0}"
 msgstr "Ошибка обновления {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2707
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2709
 msgid "Error while evaluating the {doctype} {doclink} at row {row_id}. <br><br> <b>Error:</b> {error} <br><br> <b>Hint:</b> {description}"
 msgstr "Ошибка при оценке {doctype} {doclink} на строке {row_id}. <br><br> <b>Ошибка:</b> {error} <br><br> <b>Подсказка:</b> {description}"
 
@@ -4745,11 +4749,15 @@ msgstr "Полдня"
 msgid "Half Day Date"
 msgstr "Полдня Дата"
 
+#: hrms/hr/doctype/leave_application/leave_application.py:916
+msgid "Half Day Date cannot be a holiday"
+msgstr ""
+
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py:48
 msgid "Half Day Date is mandatory"
 msgstr "Дата половины дня обязательна"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:240
+#: hrms/hr/doctype/leave_application/leave_application.py:919
 msgid "Half Day Date should be between From Date and To Date"
 msgstr "Дата половины дня должна находиться между датами \"С\" и \"По\""
 
@@ -5211,11 +5219,11 @@ msgstr "Установить"
 msgid "Install Frappe HR"
 msgstr "Установить Frappe HR"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:497
+#: hrms/hr/doctype/leave_application/leave_application.py:489
 msgid "Insufficient Balance"
 msgstr "Недостаточно средств"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:495
+#: hrms/hr/doctype/leave_application/leave_application.py:487
 msgid "Insufficient leave balance for Leave Type {0}"
 msgstr "Недостаточный остаток для типа отпуска {0}"
 
@@ -5413,7 +5421,7 @@ msgstr "Недействительные суммы пособий"
 msgid "Invalid Dates"
 msgstr "Недопустимые даты"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2739
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2741
 msgid "Invalid LWP Days Reversed"
 msgstr "Недействительные дни LWP отменены"
 
@@ -5777,7 +5785,7 @@ msgstr "Ключевая область ответственности"
 msgid "Key Result Area"
 msgstr "Ключевая область результатов"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2736
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2738
 msgid "LWP Days Reversed ({0}) does not match actual Payroll Corrections total ({1}) for employee {2} from {3} to {4}"
 msgstr "Отмененные дни LWP ({0}) не соответствуют фактической сумме корректировок заработной платы ({1}) для сотрудника {2} с {3} по {4}"
 
@@ -5893,7 +5901,7 @@ msgstr "Распределения отпусков"
 msgid "Leave Application"
 msgstr "Заявка на отпуск"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:819
+#: hrms/hr/doctype/leave_application/leave_application.py:811
 msgid "Leave Application period cannot be across two non-consecutive leave allocations {0} and {1}."
 msgstr "Период заявки на отпуск не может приходиться на два непоследовательных отпуска {0} и {1}."
 
@@ -5921,6 +5929,10 @@ msgstr "Согласующий отпуск"
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Leave Approver Mandatory In Leave Application"
 msgstr "Согласующий отпуск обязателен в заявлении на отпуск"
+
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:493
+msgid "Leave Approver Missing"
+msgstr ""
 
 #. Label of the leave_approver_name (Data) field in DocType 'Leave Application'
 #: hrms/hr/doctype/leave_application/leave_application.json
@@ -5982,7 +5994,7 @@ msgstr "Даты списка заблокированных отпусков"
 msgid "Leave Block List Name"
 msgstr "Название списка заблокированных отпусков"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:1423
+#: hrms/hr/doctype/leave_application/leave_application.py:1448
 msgid "Leave Blocked"
 msgstr "Отпуск заблокирован"
 
@@ -6214,7 +6226,7 @@ msgstr "Заявление на отпуск связано с назначен�
 msgid "Leave cannot be allocated before {0}, as leave balance has already been carry-forwarded in the future leave allocation record {1}"
 msgstr "Отпуск не может быть выделен до {0}, так как остаток отпуска уже перенесен в будущую запись распределения отпуска {1}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:294
+#: hrms/hr/doctype/leave_application/leave_application.py:286
 msgid "Leave cannot be applied/cancelled before {0}, as leave balance has already been carry-forwarded in the future leave allocation record {1}"
 msgstr "Отпуск не может быть использован/отменен до {0}, поскольку остаток отпуска уже перенесен в будущую запись распределения отпусков {1}"
 
@@ -6223,7 +6235,7 @@ msgstr "Отпуск не может быть использован/отмен�
 msgid "Leave for optional holiday"
 msgstr ""
 
-#: hrms/hr/doctype/leave_application/leave_application.py:565
+#: hrms/hr/doctype/leave_application/leave_application.py:557
 msgid "Leave of type {0} cannot be longer than {1}."
 msgstr "Отпуск типа {0} не может быть дольше {1}."
 
@@ -6580,7 +6592,7 @@ msgstr "Максимальное количество перенесенных �
 msgid "Maximum Consecutive Leaves Allowed"
 msgstr "Максимально допустимое количество последовательных отпусков"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:575
+#: hrms/hr/doctype/leave_application/leave_application.py:567
 msgid "Maximum Consecutive Leaves Exceeded"
 msgstr "Превышено максимальное количество последовательных отпусков"
 
@@ -6758,7 +6770,7 @@ msgid "My Requests"
 msgstr "Мои запросы"
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1393
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2623
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2625
 msgid "Name error"
 msgstr "Ошибка имени"
 
@@ -7292,6 +7304,10 @@ msgstr "Открыто и одобрено"
 msgid "Open Feedback"
 msgstr "Открытая обратная связь"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:417
+msgid "Open Full Form"
+msgstr ""
+
 #: hrms/hr/doctype/leave_application/leave_application_email_template.html:30
 msgid "Open Now"
 msgstr "Открыть сейчас"
@@ -7306,7 +7322,7 @@ msgstr ""
 msgid "Opening closed."
 msgstr "Открытие закрыто."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:672
+#: hrms/hr/doctype/leave_application/leave_application.py:664
 msgid "Optional Holiday List not set for leave period {0}"
 msgstr "Дополнительный список праздников не установлен для периода отпуска {0}"
 
@@ -7959,6 +7975,10 @@ msgstr "Пожалуйста, выберите дату."
 msgid "Please select an Applicant"
 msgstr "Пожалуйста, выберите заявителя"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:488
+msgid "Please select an Employee before continuing."
+msgstr ""
+
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:287
 msgid "Please select at least one Shift Request to perform this action."
 msgstr "Для выполнения этого действия выберите хотя бы один запрос на смену."
@@ -8020,7 +8040,11 @@ msgstr "Установите базовый компонент и компоне
 msgid "Please set Earning Component for Leave type: {0}."
 msgstr "Установите компонент заработка для типа отпуска: {0}."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:579
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:494
+msgid "Please set Leave Approver for the Employee: {0}"
+msgstr ""
+
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:580
 msgid "Please set Payroll based on in Payroll settings"
 msgstr "Пожалуйста, установите расчет заработной платы на основе настроек расчета заработной платы"
 
@@ -8037,11 +8061,11 @@ msgstr "Пожалуйста, установите диапазон дат ме�
 msgid "Please set account in Salary Component {0}"
 msgstr "Пожалуйста, установите счет в компоненте зарплаты {0}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:727
+#: hrms/hr/doctype/leave_application/leave_application.py:719
 msgid "Please set default template for Leave Approval Notification in HR Settings."
 msgstr "Установите шаблон по умолчанию для уведомления об утверждении отпуска в настройках отдела кадров."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:702
+#: hrms/hr/doctype/leave_application/leave_application.py:694
 msgid "Please set default template for Leave Status Notification in HR Settings."
 msgstr "Установите шаблон по умолчанию для уведомления о статусе отпуска в настройках отдела кадров."
 
@@ -8269,6 +8293,10 @@ msgstr "Дата повышения"
 msgid "Property already added"
 msgstr "Недвижимость уже добавлена"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:51
+msgid "Provide a short reason for leave."
+msgstr ""
+
 #. Name of a report
 #. Label of a Link in the Payroll Workspace
 #: hrms/payroll/report/provident_fund_deductions/provident_fund_deductions.json
@@ -8465,7 +8493,7 @@ msgid "Reduction is more than {0}'s available leave balance {1} for leave type {
 msgstr "Сокращение составляет более чем {0}доступный остаток отпуска {1} для типа отпуска {2}"
 
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:405
-#: hrms/hr/doctype/leave_application/leave_application.py:569
+#: hrms/hr/doctype/leave_application/leave_application.py:561
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:218
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:140
 msgid "Reference: {0}"
@@ -9153,7 +9181,7 @@ msgstr "Цикл удержания заработной платы"
 msgid "Salary Withholding {0} already exists for employee {1} for the selected period"
 msgstr "Удержание из заработной платы {0} уже существует для сотрудника {1} за выбранный период"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:410
+#: hrms/hr/doctype/leave_application/leave_application.py:402
 msgid "Salary already processed for period between {0} and {1}, Leave application period cannot be between this date range."
 msgstr "Зарплата уже обработана за период между {0} и {1}. Период подачи заявления на отпуск не может находиться в этом диапазоне дат."
 
@@ -9173,7 +9201,7 @@ msgstr "Компоненты заработной платы типа «Фонд
 msgid "Salary components should be part of the Salary Structure."
 msgstr "Компоненты заработной платы должны быть частью структуры заработной платы."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2803
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2805
 msgid "Salary slip emails have been enqueued for sending. Check {0} for status."
 msgstr "Письма с зарплатными расписками поставлены в очередь на отправку. Проверьте статус {0}."
 
@@ -9280,7 +9308,7 @@ msgstr ""
 msgid "Select the Employee for which you want to allocate leaves."
 msgstr "Выберите сотрудника, которому вы хотите предоставить отпуск."
 
-#: hrms/hr/doctype/leave_application/leave_application.js:304
+#: hrms/hr/doctype/leave_application/leave_application.js:318
 msgid "Select the Employee."
 msgstr "Выберите сотрудника."
 
@@ -9296,7 +9324,7 @@ msgstr "Выберите дату, после которой истекает с
 msgid "Select the date from which this Leave Allocation will be valid."
 msgstr "Выберите дату, с которой данное распределение отпуска будет действовать."
 
-#: hrms/hr/doctype/leave_application/leave_application.js:321
+#: hrms/hr/doctype/leave_application/leave_application.js:335
 msgid "Select the end date for your Leave Application."
 msgstr "Выберите конечную дату для вашего заявления на отпуск."
 
@@ -9306,7 +9334,7 @@ msgstr "Выберите конечную дату для вашего заяв�
 msgid "Select the salary components whose total will be used from the salary slip to calculate the hourly overtime rate."
 msgstr "Выберите компоненты зарплаты, общая сумма которых будет использоваться из расчетной ведомости для расчета почасовой ставки сверхурочной работы."
 
-#: hrms/hr/doctype/leave_application/leave_application.js:316
+#: hrms/hr/doctype/leave_application/leave_application.js:330
 msgid "Select the start date for your Leave Application."
 msgstr "Выберите дату начала действия вашего заявления на отпуск."
 
@@ -9316,11 +9344,11 @@ msgstr "Выберите дату начала действия вашего з�
 msgid "Select this if you want shift assignments to be automatically created indefinitely."
 msgstr "Выберите этот параметр, если вы хотите, чтобы назначения смен создавались автоматически на неопределенный срок."
 
-#: hrms/hr/doctype/leave_application/leave_application.js:309
+#: hrms/hr/doctype/leave_application/leave_application.js:323
 msgid "Select type of leave the employee wants to apply for, like Sick Leave, Privilege Leave, Casual Leave, etc."
 msgstr "Выберите тип отпуска, на который хочет подать заявление сотрудник, например, больничный, отпуск по собственному желанию, отпуск по временной нетрудоспособности и т. д."
 
-#: hrms/hr/doctype/leave_application/leave_application.js:331
+#: hrms/hr/doctype/leave_application/leave_application.js:345
 msgid "Select your Leave Approver i.e. the person who approves or rejects your leaves."
 msgstr "Выберите утверждающего отпуск, т.е. человека, который одобряет или отклоняет ваши отпуска."
 
@@ -9360,7 +9388,7 @@ msgstr "Самостоятельное обучение"
 msgid "Self-approval for Expense Claims is not allowed"
 msgstr "Самостоятельное одобрение заявок на возмещение расходов не допускается."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:910
+#: hrms/hr/doctype/leave_application/leave_application.py:902
 msgid "Self-approval for leaves is not allowed"
 msgstr "Самостоятельное одобрение отпусков не допускается"
 
@@ -10047,7 +10075,7 @@ msgstr "Синхронизация {0}"
 msgid "Syntax error"
 msgstr "Синтаксическая ошибка"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2626
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2628
 msgid "Syntax error in condition: {0} in Income Tax Slab"
 msgstr "Синтаксическая ошибка в условии: {0} в секции подоходного налога"
 
@@ -10202,7 +10230,7 @@ msgstr "Дата, на которую компонент заработной п
 msgid "The day of the month when leaves should be allocated"
 msgstr "День месяца, когда следует предоставлять отпуска"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:453
+#: hrms/hr/doctype/leave_application/leave_application.py:445
 msgid "The day(s) on which you are applying for leave are holidays. You need not apply for leave."
 msgstr "День(ы), на которые вы подаёте заявление на отпуск, являются праздничными. Вам не нужно подавать заявление на отпуск."
 
@@ -10333,7 +10361,7 @@ msgstr "Это поле позволяет вам установить макс�
 msgid "This is based on the attendance of this Employee"
 msgstr "Это основано на посещаемости данного сотрудника"
 
-#: hrms/www/hrms.py:19
+#: hrms/www/hrms.py:20
 msgid "This method is only meant for developer mode"
 msgstr "Этот метод предназначен только для режима разработчика"
 
@@ -10396,7 +10424,7 @@ msgstr "Пользователю"
 msgid "To allow this, enable {0} under {1}."
 msgstr "Чтобы разрешить это, включите {0} в разделе {1}."
 
-#: hrms/hr/doctype/leave_application/leave_application.js:326
+#: hrms/hr/doctype/leave_application/leave_application.js:340
 msgid "To apply for a Half Day check 'Half Day' and select the Half Day Date"
 msgstr "Чтобы подать заявку на неполный рабочий день, отметьте «Неполный рабочий день» и выберите дату неполного рабочего дня"
 
@@ -10956,6 +10984,10 @@ msgstr "Тип путешествия"
 msgid "Type of Proof"
 msgstr "Тип доказательства"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:349
+msgid "Unable to load leave allocation details right now."
+msgstr ""
+
 #: hrms/public/js/utils/index.js:208
 msgid "Unable to retrieve your location"
 msgstr "Не удалось определить ваше местоположение"
@@ -11273,15 +11305,15 @@ msgstr "Фиолетовый"
 msgid "WARNING: Loan Management module has been separated from ERPNext."
 msgstr "ВНИМАНИЕ: Модуль управления кредитами отделен от ERPNext."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:480
+#: hrms/hr/doctype/leave_application/leave_application.py:472
 msgid "Warning: Insufficient leave balance for Leave Type {0} in this allocation."
 msgstr "Внимание: Недостаточный баланс отпуска для типа отпуска {0} в этом распределении."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:488
+#: hrms/hr/doctype/leave_application/leave_application.py:480
 msgid "Warning: Insufficient leave balance for Leave Type {0}."
 msgstr "Внимание: Недостаточный баланс отпуска для типа отпуска {0}."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:426
+#: hrms/hr/doctype/leave_application/leave_application.py:418
 msgid "Warning: Leave application contains following block dates"
 msgstr "Внимание: Заявка на отпуск содержит следующие даты блокировки"
 
@@ -11467,7 +11499,7 @@ msgstr "Ежегодное пособие"
 msgid "Yes, Proceed"
 msgstr "Да, продолжить"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:436
+#: hrms/hr/doctype/leave_application/leave_application.py:428
 msgid "You are not authorized to approve leaves on Block Dates"
 msgstr "Вы не уполномочены утверждать отпуска в блочные даты"
 
@@ -11659,7 +11691,7 @@ msgstr "{0} и {1} больше"
 msgid "{0} : {1}"
 msgstr "{0} : {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2622
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2624
 msgid "{0} <br> This error can be due to missing or deleted field."
 msgstr "{0} <br> Эта ошибка может быть вызвана отсутствием или удалением поля."
 
@@ -11745,7 +11777,7 @@ msgstr "{0} не является праздником."
 msgid "{0} is not allowed to submit Interview Feedback for the Interview: {1}"
 msgstr "{0} не разрешено отправлять отзыв об интервью для интервью: {1}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:680
+#: hrms/hr/doctype/leave_application/leave_application.py:672
 msgid "{0} is not in Optional Holiday List"
 msgstr "{0} не в списке дополнительных праздников"
 
@@ -11802,7 +11834,7 @@ msgstr "{0} {1} {2}?"
 msgid "{0}. Check error log for more details."
 msgstr "{0}. Проверьте журнал ошибок для получения более подробной информации."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2283
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2285
 msgid "{0}: Employee email not found, hence email not sent"
 msgstr "{0}: Email сотрудника не найден, поэтому письмо не отправлено"
 
