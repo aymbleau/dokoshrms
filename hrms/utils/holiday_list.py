@@ -155,6 +155,24 @@ def get_assigned_holiday_list(assigned_to: str, as_on=None, as_dict: bool = Fals
 	return holiday_list
 
 
+def get_assigned_holiday_lists(assigned_to: str, from_date=None, end_date=None) -> list:  # @dokos
+	from_date = frappe.utils.getdate(from_date)
+	end_date = frappe.utils.getdate(end_date)
+
+	HLA = frappe.qb.DocType("Holiday List Assignment")
+	query = (
+		frappe.qb.from_(HLA)
+		.select(HLA.holiday_list)
+		.where(HLA.assigned_to == assigned_to)
+		.where((HLA.from_date <= from_date) | (HLA.from_date >= from_date))
+		.where(HLA.docstatus == 1)
+		.orderby(HLA.from_date, order=frappe.qb.desc)
+	)
+
+	holiday_list = query.run()
+	return holiday_list
+
+
 def get_assigned_holiday_lists_to_employee_and_company(
 	assigned_to_list: list[str],
 	start_date: date | str,
