@@ -14829,160 +14829,238 @@ msgid "Total (Company Currency)"
 msgstr ""
 
 msgid "Total Amount"
-msgstr ""
+msgstr "Montant total"
 
 msgid "Total Billed Hours"
-msgstr ""
+msgstr "Total des heures facturées"
 
 msgid "Total Holidays"
-msgstr ""
+msgstr "Total des congés"
 
 msgid "Total Taxes and Charges"
-msgstr ""
+msgstr "Total des taxes et charges"
 
 msgid "Total Taxes and Charges (Company Currency)"
-msgstr ""
+msgstr "Total des taxes et charges (devise de la société)"
 
 msgid "Total Working Hours"
-msgstr ""
+msgstr "Total des heures travaillées"
 
 msgid "Total percentage against cost centers should be 100"
-msgstr ""
+msgstr "Le pourcentage total par rapport aux centres de coûts doit être de 100"
 
 msgid "Totals"
-msgstr ""
+msgstr "Totaux"
 
 msgid "Transaction Date"
-msgstr ""
+msgstr "Date de transaction"
 
 msgid "Transaction Name"
-msgstr ""
+msgstr "Nom de la transaction"
 
 msgid "Transaction Type"
-msgstr ""
+msgstr "Type de transaction"
 
 msgid "Transactions"
-msgstr ""
+msgstr "Transactions"
 
 msgid "Tuesday"
-msgstr ""
+msgstr "Mardi"
 
 msgid "Type"
-msgstr ""
+msgstr "Type"
 
 msgid "Unable to load leave allocation details right now."
-msgstr ""
+msgstr "Impossible de charger les détails d'allocation de congés pour le moment."
 
 msgid "Unpaid"
-msgstr ""
+msgstr "Non payé"
 
 msgid "Unreconciled Amount"
-msgstr ""
+msgstr "Montant non lettré"
 
 msgid "Update"
-msgstr ""
+msgstr "Mettre à jour"
 
 msgid "Upload file"
-msgstr ""
+msgstr "Téléverser un fichier"
 
 msgid "Used"
-msgstr ""
+msgstr "Utilisé"
 
 msgid "User"
-msgstr ""
+msgstr "Utilisateur"
 
 msgid "Users"
-msgstr ""
+msgstr "Utilisateurs"
 
 msgid "Utilization"
-msgstr ""
+msgstr "Utilisation"
 
 msgid "Vehicle"
-msgstr ""
+msgstr "Véhicule"
 
 msgid "Verify"
-msgstr ""
+msgstr "Vérifier"
 
 msgid "View"
-msgstr ""
+msgstr "Voir"
 
 msgid "View All"
-msgstr ""
+msgstr "Voir tout"
 
 msgid "View Exchange Gain/Loss Journals"
-msgstr ""
+msgstr "Voir les journaux de gains/pertes de change"
 
 msgid "View Job Offer"
-msgstr ""
+msgstr "Voir l'offre d'emploi"
 
 msgid "View Ledger"
-msgstr ""
+msgstr "Voir le grand livre"
 
 msgid "View List"
-msgstr ""
+msgstr "Voir la liste"
 
 msgid "Walk In"
-msgstr ""
+msgstr "Sans rendez-vous"
 
 msgid "Warning"
-msgstr ""
+msgstr "Avertissement"
 
 msgid "Wednesday"
-msgstr ""
+msgstr "Mercredi"
 
 msgid "Week"
-msgstr ""
+msgstr "Semaine"
 
 msgid "Weekly"
-msgstr ""
+msgstr "Hebdomadaire"
 
 msgid "Working Hours"
-msgstr ""
+msgstr "Heures travaillées"
 
 msgid "Year"
-msgstr ""
+msgstr "Année"
 
 msgid "Yearly"
-msgstr ""
+msgstr "Annuel"
 
 msgid "Yellow"
-msgstr ""
+msgstr "Jaune"
 
 msgid "Yes"
-msgstr ""
+msgstr "Oui"
 
 msgid "You haven't created a {0} for {1} yet."
-msgstr ""
+msgstr "Vous n'avez pas encore créé de {0} pour {1}."
 
 msgid "Your browser does not support the audio element."
-msgstr ""
+msgstr "Votre navigateur ne prend pas en charge l'élément audio."
 
 msgid "Your browser does not support the video element."
-msgstr ""
+msgstr "Votre navigateur ne prend pas en charge l'élément vidéo."
 
 msgid "action"
-msgstr ""
+msgstr "action"
 
 msgid "created"
-msgstr ""
+msgstr "créé"
 
 msgid "due on"
-msgstr ""
+msgstr "échéance le"
 
 msgid "email"
-msgstr ""
+msgstr "e-mail"
 
 msgid "reason"
-msgstr ""
+msgstr "raison"
 
 msgid "the selected company"
-msgstr ""
+msgstr "la société sélectionnée"
 
 msgid "{0} is mandatory"
-msgstr ""
+msgstr "{0} est obligatoire"
 
 msgid "{0} is required"
-msgstr ""
+msgstr "{0} est requis"
 
 msgid "{0}: {1}"
-msgstr ""
+msgstr "{0} : {1}"
+
+msgid "Dates were entered in the legacy bookend format (last working day before / first working day after leave). Do not recalculate."
+msgstr "Les dates ont été saisies dans l'ancien format de délimitation (dernier jour ouvré avant / premier jour ouvré après le congé). Ne pas recalculer."
+
+msgid "Dear"
+msgstr "Madame, Monsieur"
+
+msgid "From"
+msgstr "De"
+
+msgid "Half Day Date cannot be a holiday"
+msgstr "La date de demi-journée ne peut pas être un jour férié"
+
+msgid "Leave Balances"
+msgstr "Soldes de congés"
+
+msgid "Leave application submitted"
+msgstr "Demande de congé soumise"
+
+msgid "Legacy Bookend Dates"
+msgstr "Dates de délimitation héritées"
+
+msgid "Loading…"
+msgstr "Chargement…"
+
+msgid "N (current year)"
+msgstr "N (année en cours)"
+
+msgid "No leaves allocated."
+msgstr "Aucun congé alloué."
+
+msgid "N−1 (carry-forward)"
+msgstr "N−1 (report)"
+
+msgid "Select an employee to see leave balances."
+msgstr "Sélectionnez un employé pour afficher les soldes de congés."
+
+msgid "Taken"
+msgstr "Pris"
+
+msgid "This is an automated message. Please do not reply to this email."
+msgstr "Ceci est un message automatique. Veuillez ne pas répondre à cet e-mail."
+
+msgid "To"
+msgstr "À"
+
+msgid "View Leave Application"
+msgstr "Voir la demande de congé"
+
+msgid "We are pleased to inform you that your leave request has been approved. The details are listed below."
+msgstr "Nous avons le plaisir de vous informer que votre demande de congé a été approuvée. Les détails sont indiqués ci-dessous."
+
+msgid "We regret to inform you that your leave request could not be approved. Please contact your manager or HR team for further information."
+msgstr "Nous avons le regret de vous informer que votre demande de congé n'a pas pu être approuvée. Veuillez contacter votre responsable ou l'équipe RH pour plus d'informations."
+
+msgid "Your leave has been approved"
+msgstr "Votre congé a été approuvé"
+
+msgid "Your leave has been rejected"
+msgstr "Votre congé a été refusé"
+
+msgid "Your leave request has been successfully submitted and is awaiting review by your leave approver."
+msgstr "Votre demande de congé a été soumise avec succès et est en attente de validation par votre approbateur de congés."
+
+msgid "day(s)"
+msgstr "jour(s)"
+
+msgid "days"
+msgstr "jours"
+
+msgid "{0} falls on a Sunday. No leave days will be counted for that boundary."
+msgstr "{0} tombe un dimanche. Aucun jour de congé ne sera comptabilisé pour cette limite."
+
+msgid "{0} falls on a public holiday. No leave days will be counted for that boundary."
+msgstr "{0} tombe un jour férié. Aucun jour de congé ne sera comptabilisé pour cette limite."
+
+msgid "Not permitted"
+msgstr "Non autorisé"
