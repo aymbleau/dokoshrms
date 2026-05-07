@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-04-26 09:47+0000\n"
-"PO-Revision-Date: 2026-04-26 18:15\n"
+"POT-Creation-Date: 2026-05-03 09:54+0000\n"
+"PO-Revision-Date: 2026-05-07 06:01\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Persian\n"
 "MIME-Version: 1.0\n"
@@ -323,7 +323,7 @@ msgstr "یک {0} بین {1} و {2} وجود دارد ("
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.json
 #: hrms/hr/doctype/training_event_employee/training_event_employee.json
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:736
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:793
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Absent"
 msgstr "غایب"
@@ -578,7 +578,7 @@ msgstr "پیشرفت"
 
 #: hrms/hr/doctype/employee_advance/employee_advance.py:83
 msgid "Advance Account Required"
-msgstr ""
+msgstr "حساب پیش پرداخت مورد نیاز است"
 
 #: hrms/hr/doctype/employee_advance/employee_advance.py:87
 msgid "Advance Account is mandatory. Please set the {0} in the Company {1} and submit this document."
@@ -1585,12 +1585,12 @@ msgstr ""
 #. Label of a Workspace Sidebar Item
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Benefit Application"
-msgstr ""
+msgstr "درخواست مزایا"
 
 #. Label of a Workspace Sidebar Item
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Benefit Claim"
-msgstr ""
+msgstr "مطالبه مزایا"
 
 #. Label of the employee_benefit_details_section (Section Break) field in
 #. DocType 'Employee Benefit Ledger'
@@ -2181,7 +2181,7 @@ msgstr "ایجاد متقاضی شغل"
 
 #: hrms/hr/doctype/job_applicant/job_applicant.js:84
 msgid "Create Job Offer"
-msgstr ""
+msgstr "ایجاد پیشنهاد شغلی"
 
 #: hrms/hr/doctype/job_opening_template/job_opening_template.js:7
 #: hrms/hr/doctype/job_requisition/job_requisition.js:39
@@ -2221,7 +2221,7 @@ msgstr "ایجاد شیفت‌ها بعد از"
 
 #: hrms/public/js/templates/hierarchy_empty_state.html:25
 msgid "Create {0}"
-msgstr ""
+msgstr "ایجاد {0}"
 
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:217
 msgid "Creating Appraisals"
@@ -3213,7 +3213,7 @@ msgstr "معرفی‌نامه‌های کارمند"
 
 #: hrms/hr/doctype/leave_application/leave_application_calendar.js:487
 msgid "Employee Required"
-msgstr ""
+msgstr "کارمند الزامی است"
 
 #. Label of the employee_responsible (Link) field in DocType 'Employee
 #. Grievance'
@@ -3349,6 +3349,10 @@ msgstr "در صورت اختصاص دادن یک کارمند، یا از طری
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
 msgid "Employee name"
 msgstr "نام کارمند"
+
+#: hrms/api/__init__.py:84
+msgid "Employee not found"
+msgstr "کارمند پیدا نشد"
 
 #. Description of the 'Employee Naming By' (Select) field in DocType 'HR
 #. Settings'
@@ -3583,7 +3587,7 @@ msgstr "زمان پایان نمی‌تواند قبل از زمان شروع ب
 
 #: hrms/hr/doctype/job_applicant/job_applicant.js:123
 msgid "Enter Interview Type"
-msgstr ""
+msgstr "نوع مصاحبه را وارد کنید"
 
 #: hrms/hr/doctype/leave_adjustment/leave_adjustment.py:74
 msgid "Enter a non-zero value to adjust."
@@ -4691,7 +4695,7 @@ msgstr "تنظیمات منابع انسانی"
 #: hrms/desktop_icon/hr_setup.json hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/workspace_sidebar/hr_setup.json
 msgid "HR Setup"
-msgstr ""
+msgstr "راه‌اندازی منابع انسانی"
 
 #: hrms/config/desktop.py:5
 msgid "HRMS"
@@ -4723,7 +4727,7 @@ msgstr "تاریخ نیم روز"
 
 #: hrms/hr/doctype/leave_application/leave_application.py:916
 msgid "Half Day Date cannot be a holiday"
-msgstr ""
+msgstr "تاریخ نیم‌روز نمی‌تواند تعطیلی باشد"
 
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py:48
 msgid "Half Day Date is mandatory"
@@ -4823,7 +4827,7 @@ msgstr "لیست تعطیلات برای مرخصی اختیاری"
 #. Label of a number card in the Leaves Workspace
 #: hrms/hr/workspace/leaves/leaves.json
 msgid "Holidays in this month"
-msgstr ""
+msgstr "تعطیلات این ماه"
 
 #: hrms/controllers/employee_reminders.py:65
 msgid "Holidays this Month."
@@ -5324,7 +5328,7 @@ msgstr "نوع مصاحبه"
 #. Label of the interview_type_name (Data) field in DocType 'Interview Type'
 #: hrms/hr/doctype/interview_type/interview_type.json
 msgid "Interview Type Name"
-msgstr ""
+msgstr "نام نوع مصاحبه"
 
 #: hrms/hr/doctype/job_applicant/job_applicant.py:96
 msgid "Interview Type {0} is only applicable for the Designation {1}"
@@ -5823,7 +5827,7 @@ msgstr "عرض جغرافیایی: {0}°"
 
 #. Option for the 'Calculate Payroll Working Days Based On' (Select) field in
 #. DocType 'Payroll Settings'
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:738
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:795
 #: hrms/overrides/dashboard_overrides.py:12
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Leave"
@@ -5904,7 +5908,7 @@ msgstr "تأیید کننده مرخصی اجباری در درخواست مرخ
 
 #: hrms/hr/doctype/leave_application/leave_application_calendar.js:493
 msgid "Leave Approver Missing"
-msgstr ""
+msgstr "تأییدکننده را خالی بگذارید"
 
 #. Label of the leave_approver_name (Data) field in DocType 'Leave Application'
 #: hrms/hr/doctype/leave_application/leave_application.json
@@ -5927,7 +5931,7 @@ msgstr "باقیمانده قبل از درخواست"
 #. Label of a Workspace Sidebar Item
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Balance Summary"
-msgstr ""
+msgstr "خلاصه تراز مرخصی"
 
 #. Name of a DocType
 #. Label of a Link in the Leaves Workspace
@@ -5966,7 +5970,7 @@ msgstr "تاریخ‌های لیست انسداد مرخصی"
 msgid "Leave Block List Name"
 msgstr "نام لیست انسداد مرخصی"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:1448
+#: hrms/hr/doctype/leave_application/leave_application.py:1447
 msgid "Leave Blocked"
 msgstr "مرخصی مسدود شده"
 
@@ -6089,7 +6093,7 @@ msgstr "سیاست مرخصی: {0} قبلاً به کارمند {1} برای د�
 #. Settings'
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Leave Settings"
-msgstr ""
+msgstr "تنظیمات مرخصی"
 
 #: hrms/setup.py:447 hrms/setup.py:449 hrms/setup.py:501
 msgid "Leave Status Notification"
@@ -6205,7 +6209,7 @@ msgstr "مرخصی قبل از {0} قابل اعمال/لغو نیست، زیر�
 #. Label of the is_optional_leave (Check) field in DocType 'Leave Type'
 #: hrms/hr/doctype/leave_type/leave_type.json
 msgid "Leave for optional holiday"
-msgstr ""
+msgstr "مرخصی برای تعطیلات اختیاری"
 
 #: hrms/hr/doctype/leave_application/leave_application.py:557
 msgid "Leave of type {0} cannot be longer than {1}."
@@ -6938,11 +6942,11 @@ msgstr ""
 msgid "No attendance records found for employee {0} between {1} and {2}"
 msgstr ""
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:71
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:75
 msgid "No attendance records found for this criteria."
 msgstr "هیچ سابقه حضور و غیابی برای این معیار یافت نشد."
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:64
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:68
 msgid "No attendance records found."
 msgstr "هیچ سابقه حضور و غیابی یافت نشد."
 
@@ -7278,7 +7282,7 @@ msgstr ""
 
 #: hrms/hr/doctype/leave_application/leave_application_calendar.js:417
 msgid "Open Full Form"
-msgstr ""
+msgstr "باز کردن فرم کامل"
 
 #: hrms/hr/doctype/leave_application/leave_application_email_template.html:30
 msgid "Open Now"
@@ -7287,7 +7291,7 @@ msgstr "اکنون باز کنید"
 #. Label of the open_resume_button (Button) field in DocType 'Job Applicant'
 #: hrms/hr/doctype/job_applicant/job_applicant.json
 msgid "Open Resume in New Tab"
-msgstr ""
+msgstr "باز کردن رزومه در تب جدید"
 
 #: hrms/templates/generators/job_opening.html:38
 #: hrms/templates/generators/job_opening.html:218
@@ -7551,7 +7555,7 @@ msgstr "خط مشی گذرواژه برای فیش حقوقی تنظیم نشد�
 #: hrms/hr/doctype/job_opening/job_opening.json
 #: hrms/hr/doctype/job_opening_template/job_opening_template.json
 msgid "Pay Details"
-msgstr ""
+msgstr "جزئیات پرداخت"
 
 #. Label of the pay_rate_multipliers_section (Section Break) field in DocType
 #. 'Overtime Type'
@@ -7906,7 +7910,7 @@ msgstr "لطفاً کارمند را انتخاب کنید"
 msgid "Please select Employee first."
 msgstr "لطفا ابتدا کارمند را انتخاب کنید."
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:41
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:45
 msgid "Please select Filter Based On"
 msgstr ""
 
@@ -7949,7 +7953,7 @@ msgstr "لطفاً یک متقاضی را انتخاب کنید"
 
 #: hrms/hr/doctype/leave_application/leave_application_calendar.js:488
 msgid "Please select an Employee before continuing."
-msgstr ""
+msgstr "لطفا قبل از ادامه، یک کارمند انتخاب کنید."
 
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:287
 msgid "Please select at least one Shift Request to perform this action."
@@ -7963,7 +7967,7 @@ msgstr "لطفا حداقل یک کارمند را برای انجام این ک
 msgid "Please select at least one row to perform this action."
 msgstr "لطفا حداقل یک ردیف را برای انجام این کار انتخاب کنید."
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:55
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:59
 msgid "Please select company."
 msgstr "لطفا شرکت را انتخاب کنید."
 
@@ -7980,7 +7984,7 @@ msgstr "لطفاً کارکنانی را برای ایجاد ارزیابی ان
 msgid "Please select half day attendance status."
 msgstr ""
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:44
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:48
 msgid "Please select month and year."
 msgstr "لطفا ماه و سال را انتخاب کنید."
 
@@ -8014,7 +8018,7 @@ msgstr "لطفاً مؤلفه درآمد را برای نوع مرخصی تنظ�
 
 #: hrms/hr/doctype/leave_application/leave_application_calendar.js:494
 msgid "Please set Leave Approver for the Employee: {0}"
-msgstr ""
+msgstr "لطفا تاییدکننده مرخصی را برای کارمند تنظیم کنید: {0}"
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:580
 msgid "Please set Payroll based on in Payroll settings"
@@ -8025,7 +8029,7 @@ msgid "Please set Relieving Date for employee: {0}"
 msgstr "لطفاً تاریخ تخفیف را برای کارمند تنظیم کنید: {0}"
 
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:186
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:52
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:56
 msgid "Please set a date range less than 90 days."
 msgstr ""
 
@@ -8061,7 +8065,7 @@ msgstr "لطفاً تاریخ عضویت را برای کارمند تعیین �
 msgid "Please set the Holiday List."
 msgstr "لطفا لیست تعطیلات را تنظیم کنید."
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:48
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:52
 msgid "Please set the date range."
 msgstr "لطفا محدوده تاریخ را تعیین کنید."
 
@@ -8145,7 +8149,7 @@ msgstr "منطقه ترجیحی برای اقامت"
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.json
 #: hrms/hr/doctype/training_event_employee/training_event_employee.json
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:737
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:794
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Present"
 msgstr "حاضر"
@@ -8267,7 +8271,7 @@ msgstr "دارایی قبلاً اضافه شده است"
 
 #: hrms/hr/doctype/leave_application/leave_application_calendar.js:51
 msgid "Provide a short reason for leave."
-msgstr ""
+msgstr "دلیلی کوتاه برای مرخصی ارائه دهید."
 
 #. Name of a report
 #. Label of a Link in the Payroll Workspace
@@ -9222,7 +9226,7 @@ msgstr ""
 
 #: hrms/hr/doctype/interview/interview.js:209
 msgid "Select Interview Type First"
-msgstr ""
+msgstr "ابتدا نوع مصاحبه را انتخاب کنید"
 
 #: hrms/hr/doctype/interview_feedback/interview_feedback.js:49
 msgid "Select Interview first"
@@ -9755,7 +9759,7 @@ msgstr "شیفت‌ها"
 
 #: hrms/hr/doctype/job_applicant/job_applicant.js:56
 msgid "Shortlist"
-msgstr ""
+msgstr "فهرست کوتاه"
 
 #. Option for the 'Status' (Select) field in DocType 'Job Applicant'
 #: hrms/hr/doctype/job_applicant/job_applicant.json
@@ -9907,7 +9911,7 @@ msgstr "تاریخ شروع و پایان در یک دوره حقوق و دست�
 msgid "Start date cannot be greater than end date"
 msgstr "تاریخ شروع نمی‌تواند بزرگتر از تاریخ پایان باشد"
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:50
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:54
 msgid "Start date cannot be greater than end date."
 msgstr ""
 
@@ -10446,7 +10450,7 @@ msgstr "امروز {0} در شرکت ما! 🎉"
 msgid "Today {0} completed {1} {2} at our Company! 🎉"
 msgstr ""
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:149
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:153
 msgid "Total Absent"
 msgstr "کل غایب"
 
@@ -10536,7 +10540,7 @@ msgstr "کسر کل"
 msgid "Total Deduction (Company Currency)"
 msgstr "مجموع کسر (ارز شرکت)"
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:174
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:178
 msgid "Total Early Exits"
 msgstr "مجموع خروج های زودهنگام"
 
@@ -10608,7 +10612,7 @@ msgstr "مالیات بر درآمد کل"
 msgid "Total Interest Amount"
 msgstr ""
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:168
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:172
 msgid "Total Late Entries"
 msgstr "مجموع ورودهای دیرهنگام"
 
@@ -10617,7 +10621,7 @@ msgstr "مجموع ورودهای دیرهنگام"
 msgid "Total Leave Days"
 msgstr "مجموع روزهای مرخصی"
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:148
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:152
 msgid "Total Leaves"
 msgstr "کل مرخصی‌ها"
 
@@ -10670,7 +10674,7 @@ msgstr "کل پرداخت"
 msgid "Total Payout"
 msgstr ""
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:143
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:147
 msgid "Total Present"
 msgstr "کل حال"
 
@@ -10958,7 +10962,7 @@ msgstr "نوع اثبات"
 
 #: hrms/hr/doctype/leave_application/leave_application_calendar.js:349
 msgid "Unable to load leave allocation details right now."
-msgstr ""
+msgstr "در حال حاضر امکان بارگذاری جزئیات تخصیص مرخصی وجود ندارد."
 
 #: hrms/public/js/utils/index.js:208
 msgid "Unable to retrieve your location"
@@ -11002,7 +11006,7 @@ msgstr "حضور و غیاب نامشخص برای روزهای"
 msgid "Unmarked Check-in Logs Found"
 msgstr ""
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:157
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:161
 #: hrms/public/js/templates/employees_with_unmarked_attendance.html:19
 msgid "Unmarked Days"
 msgstr "روزهای نامشخص"
@@ -11258,7 +11262,7 @@ msgstr "مشاهده اهداف"
 
 #: hrms/hr/doctype/job_applicant/job_applicant.js:78
 msgid "View Job Offer"
-msgstr ""
+msgstr "مشاهده پیشنهاد شغلی"
 
 #: frontend/src/components/LeaveBalance.vue:14
 msgid "View Leave History"
@@ -11534,7 +11538,7 @@ msgstr "هیچ شیفت آتی ندارید"
 
 #: hrms/public/js/templates/hierarchy_empty_state.html:9
 msgid "You haven't created a {0} for {1} yet."
-msgstr ""
+msgstr "شما هنوز برای {1} یک {0} ایجاد نکرده‌اید."
 
 #: hrms/overrides/employee_master.py:83
 msgid "You may add additional details, if any, and submit the offer."
@@ -11635,7 +11639,7 @@ msgstr "ارسال شده"
 
 #: hrms/hr/page/organizational_chart/organizational_chart.js:30
 msgid "the selected company"
-msgstr ""
+msgstr "شرکت انتخاب شده"
 
 #: hrms/payroll/doctype/salary_component/salary_component.py:187
 msgid "via Salary Component sync"
