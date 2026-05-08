@@ -24,6 +24,15 @@ frappe.ui.form.on("Attendance Request", {
 		}
 	},
 
+	half_day: function (frm) {
+		// @dokos
+		if (frm.doc.half_day == 1) {
+			frm.set_df_property("half_day_date", "reqd", true);
+		} else {
+			frm.set_df_property("half_day_date", "reqd", false);
+		}
+	},
+
 	employee(frm) {
 		if (frm.doc.employee && frm.doc.from_date && !frm.doc.shift) {
 			frm.trigger("set_employee_shift");
