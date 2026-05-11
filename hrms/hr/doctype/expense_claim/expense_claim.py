@@ -215,6 +215,12 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		update_reimbursed_amount(self)
 		self.update_claimed_amount_in_employee_advance()
 		self.create_exchange_gain_loss_je()
+		self.update_unreconciled_amount()  # @dokos
+
+	def update_unreconciled_amount(self):
+		self.db_set(
+			"unreconciled_amount", self.total_sanctioned_amount if self.is_paid else 0, update_modified=False
+		)
 
 	def on_update_after_submit(self):
 		if self.check_if_fields_updated([], {"taxes": ("account_head",), "expenses": ()}):
@@ -701,6 +707,9 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 				expense.default_account = get_expense_claim_account(expense.expense_type, self.company)[
 					"account"
 				]
+
+			if not expense.tax_template or not validate:  # @dokos
+				expense.tax_template = get_tax_template(expense.expense_type, self.company)
 
 
 def update_reimbursed_amount(doc):
