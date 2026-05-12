@@ -15064,3 +15064,18 @@ msgstr "{0} tombe un jour férié. Aucun jour de congé ne sera comptabilisé po
 
 msgid "Not permitted"
 msgstr "Non autorisé"
+
+msgid "Allow Leave Application After (Calendar Days)"
+msgstr "Autoriser la demande de congé après (jours calendaires)"
+
+msgid "Minimum calendar days required since Date of Joining to apply for this leave"
+msgstr "Nombre minimum de jours calendaires requis depuis la date d'embauche pour pouvoir faire une demande de ce congé"
+
+msgid "Reference Name"
+msgstr "Nom de référence"
+
+msgid "Reference Type"
+msgstr "Type de référence"
+
+msgid "{0} applicable after {1} calendar days"
+msgstr "{0} applicable après {1} jours calendaires"
