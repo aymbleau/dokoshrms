@@ -77,7 +77,7 @@ class Expense(Document):
 
 
 @frappe.whitelist()
-def make_expense_claim(source_name, target_doc=None):
+def make_expense_claim(source_name: str, target_doc=None):
 	def update_item(obj, target, source_parent):
 		target.description = source_parent.description
 		target.project = source_parent.project
@@ -109,7 +109,7 @@ def make_expense_claim(source_name, target_doc=None):
 
 
 @frappe.whitelist()
-def get_expenses(selected_expenses):
+def get_expenses(selected_expenses: str):
 	expenses = []
 	for exp in frappe.parse_json(selected_expenses):
 		exp_doc = frappe.get_doc("Expense", exp)
@@ -122,7 +122,9 @@ def get_expenses(selected_expenses):
 
 @frappe.whitelist()
 @frappe.validate_and_sanitize_search_inputs
-def get_expenses_for_expense_claims(doctype, txt, searchfield, start, page_len, filters):
+def get_expenses_for_expense_claims(
+	doctype: str, txt: str, searchfield: str, start: int, page_len: int, filters: dict
+):
 	expense = frappe.qb.DocType("Expense")
 	expense_claim_detail = frappe.qb.DocType("Expense Claim Detail")
 
@@ -162,7 +164,7 @@ def on_file_deletion(doc, method=None):
 
 
 @frappe.whitelist()
-def get_vat_rate(expense_type, company):
+def get_vat_rate(expense_type: str, company: str):
 	ect = frappe.get_doc("Expense Claim Type", expense_type)
 	for acc in ect.accounts:
 		if acc.company == company and acc.tax_template:
