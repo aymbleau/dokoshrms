@@ -55,14 +55,37 @@ frappe.ui.form.on("Salary Structure Assignment", {
 	refresh: function (frm) {
 		frm.trigger("toggle_opening_balances_section");
 
-		if (frm.doc.docstatus === 1)
-			frm.add_custom_button(
-				__("Preview Salary Slip"),
-				function () {
-					frm.trigger("preview_salary_slip");
-				},
-				__("Actions"),
-			);
+		if (frm.doc.docstatus != 1) return;
+
+		frm.add_custom_button(
+			__("Payroll Entry"),
+			() => {
+				frappe.model.with_doctype("Payroll Entry", () => {
+					const doc = frappe.model.get_new_doc("Payroll Entry");
+					frappe.set_route("Form", "Payroll Entry", doc.name);
+				});
+			},
+			__("Create"),
+		);
+		frm.page.set_inner_btn_group_as_primary(__("Create"));
+
+		frm.add_custom_button(
+			__("See CTC Break-up"),
+			function () {
+				frappe.set_route("query-report", "Employee CTC Break-up", {
+					employee: frm.doc.employee,
+					salary_structure_assignment: frm.doc.name,
+				});
+			},
+			__("Actions"),
+		);
+		frm.add_custom_button(
+			__("Preview Salary Slip"),
+			function () {
+				frm.trigger("preview_salary_slip");
+			},
+			__("Actions"),
+		);
 	},
 
 	employee: function (frm) {
