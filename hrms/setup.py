@@ -6,6 +6,7 @@ from frappe.desk.page.setup_wizard.install_fixtures import (
 	_,  # NOTE: this is not the real translation function
 )
 from frappe.desk.page.setup_wizard.setup_wizard import make_records
+from frappe.permissions import add_permission, update_permission_property
 
 from hrms.overrides.company import delete_company_fixtures
 
@@ -21,6 +22,7 @@ def after_install():
 	setup_repost_defaults()
 	create_default_role_profiles()
 	run_post_install_patches()
+	add_default_hr_permissions()
 
 
 def before_uninstall():
@@ -913,6 +915,11 @@ def add_default_hr_permissions():
 
 			for ptype, value in ptypes.items():
 				update_permission_property(doctype, role, permlevel=0, ptype=ptype, value=value)
+
+
+def make_people_workspace_standard():
+	if frappe.db.exists("Workspace Sidebar", "People"):
+		frappe.db.set_value("Workspace Sidebar", "People", "standard", 1)
 
 
 def setup_repost_defaults():
