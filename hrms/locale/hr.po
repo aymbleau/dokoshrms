@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-05-03 09:54+0000\n"
-"PO-Revision-Date: 2026-05-11 07:39\n"
+"POT-Creation-Date: 2026-05-17 10:03+0000\n"
+"PO-Revision-Date: 2026-05-19 11:18\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Croatian\n"
 "MIME-Version: 1.0\n"
@@ -736,8 +736,8 @@ msgstr "Dozvoli Praćenje Geolokacije"
 
 #. Label of the applicable_after (Int) field in DocType 'Leave Type'
 #: hrms/hr/doctype/leave_type/leave_type.json
-msgid "Allow Leave Application After (Working Days)"
-msgstr "Dozvoli Zahtjev za Odsustvo Nakon (Radnih Dana)"
+msgid "Allow Leave Application After (Calendar Days)"
+msgstr "Dopusti Zahtjev za Odsustvo Nakon (Kalendarskih Dana)"
 
 #. Label of the allow_multiple_shift_assignments (Check) field in DocType 'HR
 #. Settings'
@@ -6682,8 +6682,8 @@ msgstr "Minimalni broj godina za Nagradu"
 #. Description of the 'Allow Leave Application After (Working Days)' (Int)
 #. field in DocType 'Leave Type'
 #: hrms/hr/doctype/leave_type/leave_type.json
-msgid "Minimum working days required since Date of Joining to apply for this leave"
-msgstr "Minimalni broj radnih dana obaveznih od datuma pridruživanja da biste mogli da zatražite ovo odsustvo"
+msgid "Minimum calendar days required since Date of Joining to apply for this leave"
+msgstr "Minimalni broj kalendarskih dana obaveznih od datuma pridruživanja da biste mogli da zatražite ovo odsustvo"
 
 #: hrms/hr/doctype/employee_advance/employee_advance.py:95
 msgid "Missing Advance Account"
@@ -11735,9 +11735,9 @@ msgstr "{0} već postoji za {1} i period {2}"
 msgid "{0} already has an active Shift Assignment {1} for some/all of these dates."
 msgstr "{0} već ima aktivnu Dodjelu Smjene {1} za neke/sve ove datume."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:201
-msgid "{0} applicable after {1} working days"
-msgstr "{0} primjenjivo nakon {1} radnih dana"
+#: hrms/hr/doctype/leave_application/leave_application.py:194
+msgid "{0} applicable after {1} calendar days"
+msgstr "{0} primjenjivo nakon {1} kalendarskih dana"
 
 #: frontend/src/components/LeaveBalance.vue:37
 msgctxt "Leave Type"
