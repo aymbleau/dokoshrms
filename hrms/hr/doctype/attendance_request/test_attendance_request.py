@@ -181,8 +181,9 @@ class TestAttendanceRequest(HRMSTestSuite):
 		)
 
 	def test_validate_no_attendance_to_create(self):
-		from erpnext.setup.doctype.holiday_list.holiday_list import is_holiday
+		from erpnext.setup.doctype.holiday_list.holiday_list import is_holiday  # @dokos
 
+		frappe.db.delete("Holiday", {"parent": self.holiday_list})
 		today = getdate()
 		if today.weekday() >= 5 or is_holiday(self.holiday_list, today):  # @dokos
 			self.skipTest("Skipping because today is a weekend or a holiday")
