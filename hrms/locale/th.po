@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-05-03 09:54+0000\n"
-"PO-Revision-Date: 2026-05-11 07:39\n"
+"POT-Creation-Date: 2026-05-24 10:09+0000\n"
+"PO-Revision-Date: 2026-05-25 11:50\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Thai\n"
 "MIME-Version: 1.0\n"
@@ -424,7 +424,7 @@ msgstr ""
 msgid "Accrual Component must be set for Flexible Benefit Salary Components with accrual payout methods."
 msgstr "ส่วนประกอบแบบสะสมต้องถูกตั้งค่าสำหรับส่วนประกอบเงินเดือนผลประโยชน์แบบยืดหยุ่นที่มีวิธีการจ่ายเงินสะสม"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:666
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:673
 msgid "Accrual Journal Entry for salaries from {0} to {1}"
 msgstr "รายการสมุดรายวันค้างจ่ายสำหรับเงินเดือนตั้งแต่ {0} ถึง {1}"
 
@@ -868,6 +868,10 @@ msgstr "การจัดสรรประจำปี"
 msgid "Annual Allocation Exceeded"
 msgstr "เกินการจัดสรรประจำปี"
 
+#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:123
+msgid "Annual CTC"
+msgstr ""
+
 #: hrms/setup.py:410
 msgid "Annual Salary"
 msgstr "เงินเดือนประจำปี"
@@ -1267,6 +1271,10 @@ msgstr "กำลังมอบหมายโครงสร้าง..."
 #: hrms/payroll/doctype/salary_structure/salary_structure.py:290
 msgid "Assigning Structures..."
 msgstr "กำลังมอบหมายโครงสร้าง..."
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:108
+msgid "Assignment Date: "
+msgstr ""
 
 #. Label of the from_date (Date) field in DocType 'Holiday List Assignment'
 #: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
@@ -1724,7 +1732,7 @@ msgstr "วันที่จ่ายโบนัส"
 msgid "Bonus Payment Date cannot be a past date"
 msgstr "วันที่จ่ายโบนัสต้องไม่เป็นวันที่ผ่านมาแล้ว"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:272
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:279
 msgid "Branch: {0}"
 msgstr "สาขา: {0}"
 
@@ -1762,6 +1770,10 @@ msgstr "โดยค่าเริ่มต้น คะแนนสุดท�
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "CTC"
 msgstr "CTC"
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:61
+msgid "CTC Missing for Employee"
+msgstr ""
 
 #. Label of the calculate_final_score_based_on_formula (Check) field in DocType
 #. 'Appraisal Cycle'
@@ -1906,7 +1918,7 @@ msgstr "การเปลี่ยน KRA ในเป้าหมายหล�
 msgid "Check <a href='/app/List/Error Log?reference_doctype={0}'>{1}</a> for more details"
 msgstr "ตรวจสอบ <a href='/app/List/Error Log?reference_doctype={0}'>{1}</a> สำหรับรายละเอียดเพิ่มเติม"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1582
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1588
 msgid "Check Error Log {0} for more details."
 msgstr "ตรวจสอบบันทึกข้อผิดพลาด {0} สำหรับรายละเอียดเพิ่มเติม"
 
@@ -2149,7 +2161,7 @@ msgstr "เบอร์โทรศัพท์"
 msgid "Copy of Invitation/Announcement"
 msgstr "สำเนาคำเชิญ/ประกาศ"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1647
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1653
 msgid "Could not submit some Salary Slips: {}"
 msgstr "ไม่สามารถส่งสลิปเงินเดือนบางรายการได้: {}"
 
@@ -2259,7 +2271,7 @@ msgstr "กำลังสร้างการประเมินผล"
 msgid "Creating Payment Entries......"
 msgstr "กำลังสร้างรายการชำระเงิน......"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1605
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1611
 msgid "Creating Salary Slips..."
 msgstr "กำลังสร้างสลิปเงินเดือน..."
 
@@ -2295,7 +2307,7 @@ msgstr "เกณฑ์ที่ใช้ในการให้คะแนน
 msgid "Currency "
 msgstr "สกุลเงิน"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:127
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:128
 msgid "Currency of selected Income Tax Slab should be {0} instead of {1}"
 msgstr "สกุลเงินของขั้นภาษีเงินได้ที่เลือกควรเป็น {0} แทนที่จะเป็น {1}"
 
@@ -2592,7 +2604,7 @@ msgstr "ตำแหน่งงานว่างตามแผนก"
 msgid "Department {0} does not belong to company: {1}"
 msgstr "แผนก {0} ไม่ได้เป็นของบริษัท: {1}"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:274
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:281
 msgid "Department: {0}"
 msgstr "แผนก: {0}"
 
@@ -2625,7 +2637,7 @@ msgstr "คำอธิบายตำแหน่งงานว่าง"
 msgid "Designation Skill"
 msgstr "ทักษะตามตำแหน่ง"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:276
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:283
 msgid "Designation: {0}"
 msgstr "ตำแหน่ง: {0}"
 
@@ -2954,6 +2966,13 @@ msgstr "วันเกิดพนักงาน"
 #: hrms/hr/doctype/employee_boarding_activity/employee_boarding_activity.json
 msgid "Employee Boarding Activity"
 msgstr "กิจกรรมการเริ่มงานของพนักงาน"
+
+#. Name of a report
+#. Label of a Workspace Sidebar Item
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.json
+#: hrms/workspace_sidebar/payroll.json
+msgid "Employee CTC Break-up"
+msgstr ""
 
 #. Name of a DocType
 #. Label of a Link in the HR Setup Workspace
@@ -3601,7 +3620,7 @@ msgstr "เข้ารหัสสลิปเงินเดือนในอ
 msgid "End Date cannot be before Start Date"
 msgstr "วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มต้น"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:280
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:287
 msgid "End date: {0}"
 msgstr "วันที่สิ้นสุด: {0}"
 
@@ -4263,7 +4282,7 @@ msgstr "วันแรก"
 msgid "First Name "
 msgstr "ชื่อ"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1565
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1571
 msgid "Fiscal Year {0} not found"
 msgstr "ไม่พบปีงบประมาณ {0}"
 
@@ -4347,6 +4366,10 @@ msgstr "สำหรับการลา 1 วัน หากคุณยั�
 msgid "Formula"
 msgstr "สูตร"
 
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:227
+msgid "Formula/Amount"
+msgstr ""
+
 #. Label of the fraction_of_applicable_earnings (Float) field in DocType
 #. 'Gratuity Rule Slab'
 #: hrms/payroll/doctype/gratuity_rule_slab/gratuity_rule_slab.json
@@ -4387,7 +4410,7 @@ msgstr "วันที่เริ่มต้นต้องมาก่อน
 msgid "From Date {0} cannot be after Payroll Period end date {1}"
 msgstr "ตั้งแต่วันที่ {0} ไม่สามารถเป็นวันที่หลังวันสิ้นสุดรอบการจ่ายเงินเดือน {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:92
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:93
 msgid "From Date {0} cannot be after employee's relieving Date {1}"
 msgstr "วันที่เริ่มต้น {0} ต้องไม่หลังวันที่พ้นสภาพของพนักงาน {1}"
 
@@ -4395,7 +4418,7 @@ msgstr "วันที่เริ่มต้น {0} ต้องไม่ห�
 msgid "From Date {0} cannot be before Payroll Period start date {1}"
 msgstr "ตั้งแต่วันที่ {0} ไม่สามารถเป็นก่อนวันที่เริ่มต้นของรอบการจ่ายเงินเดือน {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:84
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:85
 msgid "From Date {0} cannot be before employee's joining Date {1}"
 msgstr "วันที่เริ่มต้น {0} ต้องไม่ก่อนวันที่เริ่มงานของพนักงาน {1}"
 
@@ -5173,7 +5196,7 @@ msgstr "ขั้นภาษีเงินได้"
 msgid "Income Tax Slab Other Charges"
 msgstr "ค่าธรรมเนียมอื่น ๆ ของขั้นภาษีเงินได้"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:112
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:113
 msgid "Income Tax Slab is mandatory since the Salary Structure {0} has a tax component {1}"
 msgstr "ต้องระบุขั้นภาษีเงินได้เนื่องจากโครงสร้างเงินเดือน {0} มีองค์ประกอบภาษี {1}"
 
@@ -5184,6 +5207,10 @@ msgstr "ขั้นภาษีเงินได้ต้องมีผลบ
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1950
 msgid "Income Tax Slab not set in Salary Structure Assignment: {0}"
 msgstr "ไม่ได้ตั้งค่าขั้นภาษีเงินได้ในการมอบหมายโครงสร้างเงินเดือน: {0}"
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:107
+msgid "Income Tax Slab: "
+msgstr ""
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1958
 msgid "Income Tax Slab: {0} is disabled"
@@ -6685,11 +6712,11 @@ msgstr "จำนวนวันทำงานขั้นต่ำที่ต
 msgid "Missing Advance Account"
 msgstr "บัญชีล่วงหน้าสูญหาย"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:118
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:119
 msgid "Missing Mandatory Field"
 msgstr "ฟิลด์ที่จำเป็นหายไป"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:200
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:201
 msgid "Missing Opening Entries"
 msgstr "ไม่พบรายการเปิดบัญชี"
 
@@ -6704,6 +6731,10 @@ msgstr "ส่วนประกอบเงินเดือนที่ขา
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1953
 msgid "Missing Tax Slab"
 msgstr "ไม่พบขั้นภาษี"
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:307
+msgid "Missing value for filters"
+msgstr ""
 
 #. Label of the mode_of_travel (Select) field in DocType 'Travel Itinerary'
 #: hrms/hr/doctype/travel_itinerary/travel_itinerary.json
@@ -6982,11 +7013,11 @@ msgstr ""
 msgid "No changes found in timings."
 msgstr "ไม่พบการเปลี่ยนแปลงในเวลา"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:281
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:288
 msgid "No employees found"
 msgstr "ไม่พบพนักงาน"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:264
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:271
 msgid "No employees found for the mentioned criteria:<br>Company: {0}<br> Currency: {1}<br>Payroll Payable Account: {2}"
 msgstr "ไม่พบข้อมูลพนักงานสำหรับเกณฑ์ที่ระบุ:<br>บริษัท: {0}<br> สกุลเงิน: {1}<br>บัญชีเจ้าหนี้เงินเดือน: {2}"
 
@@ -7039,7 +7070,7 @@ msgstr "จำนวนตำแหน่ง"
 msgid "No replies from"
 msgstr "ไม่มีการตอบกลับจาก"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1633
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1639
 msgid "No salary slip found to submit for the above selected criteria OR salary slip already submitted"
 msgstr "ไม่พบสลิปเงินเดือนที่จะส่งสำหรับเกณฑ์ที่เลือกข้างต้น หรือสลิปเงินเดือนได้ถูกส่งแล้ว"
 
@@ -7456,11 +7487,11 @@ msgstr "ส่งแบบฟอร์มการทำงานล่วงเ
 msgid "Overtime Slip created for {0} employee(s)"
 msgstr "เอกสารการล่วงเวลา สร้างขึ้นสำหรับพนักงานของ {0}"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1290
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1296
 msgid "Overtime Slip creation is queued. It may take a few minutes"
 msgstr "การสร้างสลิปค่าล่วงเวลาถูกจัดคิวแล้ว อาจใช้เวลาสักครู่"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1314
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1320
 msgid "Overtime Slip submission is queued. It may take a few minutes"
 msgstr "การส่งเอกสารการทำงานล่วงเวลาอยู่ในคิว อาจใช้เวลาสักครู่"
 
@@ -7638,7 +7669,7 @@ msgstr "การคำนวณวันที่จ่ายเงินอ้
 msgid "Payment and Accounting"
 msgstr "การชำระเงินและการบัญชี"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1140
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1146
 msgid "Payment of {0} from {1} to {2}"
 msgstr "การชำระเงินของ {0} จาก {1} ถึง {2}"
 
@@ -7851,6 +7882,10 @@ msgstr "แบบสอบถามที่รอดำเนินการ"
 msgid "Percent Deduction"
 msgstr "การหักเป็นเปอร์เซ็นต์"
 
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:250
+msgid "Percent of CTC (%)"
+msgstr ""
+
 #. Label of a Desktop Icon
 #. Name of a Workspace
 #. Title of a Workspace Sidebar
@@ -8057,11 +8092,15 @@ msgstr "โปรดตั้งค่าวันที่พ้นสภาพ
 msgid "Please set a date range less than 90 days."
 msgstr "กรุณาตั้งช่วงวันที่ให้ไม่เกิน 90 วัน"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:396
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:403
 msgid "Please set account in Salary Component {0}"
 msgstr "โปรดตั้งค่าบัญชีในองค์ประกอบเงินเดือน {0}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:719
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:53
+msgid "Please set cost to company(CTC) for employee {0} in the {1}"
+msgstr ""
+
+#: hrms/hr/doctype/leave_application/leave_application.py:712
 msgid "Please set default template for Leave Approval Notification in HR Settings."
 msgstr "โปรดตั้งค่าแม่แบบเริ่มต้นสำหรับการแจ้งเตือนการอนุมัติการลาในการตั้งค่า HR"
 
@@ -8069,7 +8108,11 @@ msgstr "โปรดตั้งค่าแม่แบบเริ่มต้
 msgid "Please set default template for Leave Status Notification in HR Settings."
 msgstr "โปรดตั้งค่าแม่แบบเริ่มต้นสำหรับการแจ้งเตือนสถานะการลาในการตั้งค่า HR"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:79
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:78
+msgid "Please set employee's total cost to company to see CTC breakup."
+msgstr ""
+
+#: hrms/hr/doctype/employee_advance/employee_advance.py:74
 msgid "Please set the Advance Account {0} or in {1}"
 msgstr "กรุณาตั้งค่าบัญชีล่วงหน้าได้ที่ {0} หรือที่ {1}"
 
@@ -8110,6 +8153,10 @@ msgstr "โปรดตั้งค่า {0} สำหรับพนักง�
 msgid "Please set {0} for the Employee: {1}"
 msgstr "โปรดตั้งค่า {0} สำหรับพนักงาน: {1}"
 
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:306
+msgid "Please set {0} to get CTC report"
+msgstr ""
+
 #: hrms/hr/doctype/shift_type/shift_type.js:21
 #: hrms/hr/doctype/shift_type/shift_type.js:26
 msgid "Please set {0}."
@@ -8131,7 +8178,7 @@ msgstr "โปรดแบ่งปันข้อเสนอแนะของ
 msgid "Please specify the job applicant to be updated."
 msgstr "โปรดระบุผู้สมัครงานที่จะอัปเดต"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:191
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:192
 msgid "Please specify {0} and {1} (if any), for the correct tax calculation in future salary slips."
 msgstr "โปรดระบุ {0} และ {1} (ถ้ามี) เพื่อการคำนวณภาษีที่ถูกต้องในสลิปเงินเดือนในอนาคต"
 
@@ -8196,7 +8243,7 @@ msgstr "ป้องกันการอนุมัติการลาขอ
 
 #: hrms/payroll/doctype/salary_structure/salary_structure.js:155
 #: hrms/payroll/doctype/salary_structure/salary_structure.js:193
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:73
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:89
 msgid "Preview Salary Slip"
 msgstr "ดูตัวอย่างสลิปเงินเดือน"
 
@@ -9047,7 +9094,7 @@ msgstr "ไทม์ชีทในสลิปเงินเดือน"
 msgid "Salary Slip already exists for {0} for the given dates"
 msgstr "มีสลิปเงินเดือนสำหรับ {0} ในวันที่ที่ระบุแล้ว"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:329
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:336
 msgid "Salary Slip creation is queued. It may take a few minutes"
 msgstr "การสร้างสลิปเงินเดือนอยู่ในคิว อาจใช้เวลาสักครู่"
 
@@ -9063,11 +9110,11 @@ msgstr "สลิปเงินเดือนของพนักงาน {0
 msgid "Salary Slip of employee {0} already created for time sheet {1}"
 msgstr "สลิปเงินเดือนของพนักงาน {0} ได้ถูกสร้างขึ้นสำหรับไทม์ชีท {1} แล้ว"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:374
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:381
 msgid "Salary Slip submission is queued. It may take a few minutes"
 msgstr "การส่งสลิปเงินเดือนอยู่ในคิว อาจใช้เวลาสักครู่"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1570
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1576
 msgid "Salary Slip {0} failed for Payroll Entry {1}"
 msgstr "สลิปเงินเดือน {0} ล้มเหลวสำหรับรายการบัญชีเงินเดือน {1}"
 
@@ -9089,11 +9136,11 @@ msgstr "สร้างสลิปเงินเดือนแล้ว"
 msgid "Salary Slips Submitted"
 msgstr "ส่งสลิปเงินเดือนแล้ว"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1612
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1618
 msgid "Salary Slips already exist for employees {}, and will not be processed by this payroll."
 msgstr "มีสลิปเงินเดือนสำหรับพนักงาน {} อยู่แล้ว และจะไม่ถูกประมวลผลโดยบัญชีเงินเดือนนี้"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1639
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1645
 msgid "Salary Slips submitted for period from {0} to {1}"
 msgstr "สลิปเงินเดือนที่ส่งสำหรับช่วงเวลาจาก {0} ถึง {1}"
 
@@ -9122,6 +9169,7 @@ msgstr "โครงสร้างเงินเดือน"
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.js:8
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.js:34
 #: hrms/payroll/workspace/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Structure Assignment"
@@ -9131,7 +9179,7 @@ msgstr "การกำหนดโครงสร้างเงินเดื
 msgid "Salary Structure Assignment field"
 msgstr "ฟิลด์การกำหนดโครงสร้างเงินเดือน"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:79
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:80
 msgid "Salary Structure Assignment for Employee already exists"
 msgstr "มีรายการกำหนดโครงสร้างเงินเดือนสำหรับพนักงานนี้อยู่แล้ว"
 
@@ -9151,9 +9199,13 @@ msgstr "ต้องส่งโครงสร้างเงินเดือ
 msgid "Salary Structure not assigned for employee {0} for date {1}"
 msgstr "โครงสร้างเงินเดือนไม่ได้รับมอบหมายสำหรับพนักงาน {0} สำหรับวันที่ {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:103
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:104
 msgid "Salary Structure {0} does not belong to company {1}"
 msgstr "โครงสร้างเงินเดือน {0} ไม่ได้เป็นของบริษัท {1}"
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:106
+msgid "Salary Structure: "
+msgstr "โครงสร้างเงินเดือน: "
 
 #: hrms/payroll/doctype/salary_component/salary_component.js:150
 msgid "Salary Structures updated successfully"
@@ -9244,6 +9296,10 @@ msgstr "คะแนน"
 msgid "Search for Jobs"
 msgstr "ค้นหางาน"
 
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:73
+msgid "See CTC Break-up"
+msgstr ""
+
 #: hrms/hr/doctype/overtime_type/overtime_type.py:40
 msgid "Select Applicable Components for Overtime Type"
 msgstr "เลือกส่วนประกอบที่ใช้ได้สำหรับประเภทการทำงานล่วงเวลา"
@@ -9267,7 +9323,7 @@ msgstr "เลือกเดือนสำหรับการกลับร
 msgid "Select Payment Account to make Bank Entry"
 msgstr "เลือกบัญชีการชำระเงินเพื่อสร้างรายการธนาคาร"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1783
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1789
 msgid "Select Payroll Frequency."
 msgstr "เลือกความถี่ในการจ่ายเงินเดือน"
 
@@ -9939,7 +9995,7 @@ msgstr "วันที่เริ่มต้นไม่สามารถม
 msgid "Start date cannot be greater than end date."
 msgstr "วันที่เริ่มต้นไม่สามารถมากกว่าวันที่สิ้นสุดได้"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:278
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:285
 msgid "Start date: {0}"
 msgstr "วันที่เริ่มต้น: {0}"
 
@@ -10037,7 +10093,7 @@ msgstr "ส่งผ่านรายการเงินเดือน"
 msgid "Submitting Salary Slips and creating Journal Entry..."
 msgstr "กำลังส่งสลิปเงินเดือนและสร้างรายการสมุดรายวัน..."
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1694
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1700
 msgid "Submitting Salary Slips..."
 msgstr "กำลังส่งสลิปเงินเดือน..."
 
@@ -10097,7 +10153,7 @@ msgstr "ภาษีและสวัสดิการ"
 #. Label of the tax_deducted_till_date (Currency) field in DocType 'Salary
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:195
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:196
 msgid "Tax Deducted Till Date"
 msgstr "ภาษีที่หัก ณ วันที่"
 
@@ -10142,7 +10198,7 @@ msgstr "ภาษีสำหรับสวัสดิการที่ยื
 #. Label of the taxable_earnings_till_date (Currency) field in DocType 'Salary
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:194
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:195
 msgid "Taxable Earnings Till Date"
 msgstr "รายรับที่ต้องเสียภาษีจนถึงปัจจุบัน"
 
@@ -10307,7 +10363,7 @@ msgstr "ไม่มีตำแหน่งงานว่างภายใต
 
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:82
 #: hrms/payroll/doctype/employee_incentive/employee_incentive.py:39
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:240
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:241
 msgid "There is no Salary Structure assigned to {0}. First assign a Salary Structure."
 msgstr "ไม่มีโครงสร้างเงินเดือนที่กำหนดไว้สำหรับ {0}กรุณาเลือกโครงสร้างเงินเดือนก่อน"
 
@@ -10538,6 +10594,11 @@ msgstr "จำนวนเงินที่เบิกทั้งหมด"
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Total Claimed Amount (Company Currency)"
 msgstr "จำนวนเงินที่เรียกร้องทั้งหมด (สกุลเงินของบริษัท)"
+
+#. Label of the ctc (Currency) field in DocType 'Salary Structure Assignment'
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
+msgid "Total Cost To Company (CTC)"
+msgstr ""
 
 #. Label of the lwp_days (Float) field in DocType 'Payroll Correction'
 #: hrms/payroll/doctype/payroll_correction/payroll_correction.json
