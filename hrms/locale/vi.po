@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-05-03 09:54+0000\n"
-"PO-Revision-Date: 2026-05-11 07:39\n"
+"POT-Creation-Date: 2026-05-24 10:09+0000\n"
+"PO-Revision-Date: 2026-05-25 11:50\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Vietnamese\n"
 "MIME-Version: 1.0\n"
@@ -424,7 +424,7 @@ msgstr "Thành phần phát sinh chỉ có thể được đặt cho Thành ph�
 msgid "Accrual Component must be set for Flexible Benefit Salary Components with accrual payout methods."
 msgstr "Thành phần phát sinh phải được đặt cho Thành phần lương phúc lợi linh hoạt với phương thức chi trả tích lũy."
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:666
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:673
 msgid "Accrual Journal Entry for salaries from {0} to {1}"
 msgstr "Bút toán tích lũy cho lương từ {0} đến {1}"
 
@@ -868,6 +868,10 @@ msgstr "Phân bổ hàng năm"
 msgid "Annual Allocation Exceeded"
 msgstr "Phân bổ hàng năm đã vượt quá"
 
+#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:123
+msgid "Annual CTC"
+msgstr ""
+
 #: hrms/setup.py:410
 msgid "Annual Salary"
 msgstr "Lương hàng năm"
@@ -1267,6 +1271,10 @@ msgstr "Đang phân bổ cấu trúc..."
 #: hrms/payroll/doctype/salary_structure/salary_structure.py:290
 msgid "Assigning Structures..."
 msgstr "Đang Phân Bổ Cấu Trúc..."
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:108
+msgid "Assignment Date: "
+msgstr ""
 
 #. Label of the from_date (Date) field in DocType 'Holiday List Assignment'
 #: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
@@ -1724,7 +1732,7 @@ msgstr "Ngày thanh toán thưởng"
 msgid "Bonus Payment Date cannot be a past date"
 msgstr "Ngày thanh toán thưởng không thể là ngày trong quá khứ"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:272
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:279
 msgid "Branch: {0}"
 msgstr "Chi nhánh: {0}"
 
@@ -1762,6 +1770,10 @@ msgstr "Theo mặc định, Điểm cuối được tính là trung bình của 
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "CTC"
 msgstr "Chi phí cho công ty"
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:61
+msgid "CTC Missing for Employee"
+msgstr ""
 
 #. Label of the calculate_final_score_based_on_formula (Check) field in DocType
 #. 'Appraisal Cycle'
@@ -1906,7 +1918,7 @@ msgstr "Thay đổi KRA trong mục tiêu cha này sẽ căn chỉnh tất cả 
 msgid "Check <a href='/app/List/Error Log?reference_doctype={0}'>{1}</a> for more details"
 msgstr "Kiểm tra <a href='/app/List/Error Log?reference_doctype={0}'>{1}</a> để biết thêm chi tiết"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1582
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1588
 msgid "Check Error Log {0} for more details."
 msgstr "Kiểm tra Nhật ký lỗi {0} để biết thêm chi tiết."
 
@@ -2149,7 +2161,7 @@ msgstr "Số liên hệ"
 msgid "Copy of Invitation/Announcement"
 msgstr "Bản sao lời mời/Thông báo"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1647
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1653
 msgid "Could not submit some Salary Slips: {}"
 msgstr "Không thể gửi một số Phiếu lương: {}"
 
@@ -2259,7 +2271,7 @@ msgstr "Đang tạo đánh giá"
 msgid "Creating Payment Entries......"
 msgstr "Đang tạo bút toán thanh toán......"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1605
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1611
 msgid "Creating Salary Slips..."
 msgstr "Đang tạo phiếu lương..."
 
@@ -2295,7 +2307,7 @@ msgstr "Tiêu chí dựa trên đó nhân viên sẽ được đánh giá trong 
 msgid "Currency "
 msgstr "Tiền tệ "
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:127
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:128
 msgid "Currency of selected Income Tax Slab should be {0} instead of {1}"
 msgstr "Tiền tệ của Bậc thuế thu nhập đã chọn phải là {0} thay vì {1}"
 
@@ -2592,7 +2604,7 @@ msgstr "Vị trí theo phòng ban"
 msgid "Department {0} does not belong to company: {1}"
 msgstr "Phòng ban {0} không thuộc công ty: {1}"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:274
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:281
 msgid "Department: {0}"
 msgstr "Phòng ban: {0}"
 
@@ -2625,7 +2637,7 @@ msgstr "Mô tả vị trí tuyển dụng"
 msgid "Designation Skill"
 msgstr "Kỹ năng chức danh"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:276
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:283
 msgid "Designation: {0}"
 msgstr "Chức danh: {0}"
 
@@ -2954,6 +2966,13 @@ msgstr "Sinh nhật nhân viên"
 #: hrms/hr/doctype/employee_boarding_activity/employee_boarding_activity.json
 msgid "Employee Boarding Activity"
 msgstr "Hoạt động onboarding nhân viên"
+
+#. Name of a report
+#. Label of a Workspace Sidebar Item
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.json
+#: hrms/workspace_sidebar/payroll.json
+msgid "Employee CTC Break-up"
+msgstr ""
 
 #. Name of a DocType
 #. Label of a Link in the HR Setup Workspace
@@ -3605,7 +3624,7 @@ msgstr "Mã hóa phiếu lương trong email"
 msgid "End Date cannot be before Start Date"
 msgstr "Ngày kết thúc không thể trước ngày bắt đầu"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:280
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:287
 msgid "End date: {0}"
 msgstr "Ngày kết thúc: {0}"
 
@@ -4267,7 +4286,7 @@ msgstr "Ngày đầu tiên"
 msgid "First Name "
 msgstr "Tên "
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1565
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1571
 msgid "Fiscal Year {0} not found"
 msgstr "Năm tài chính {0} không tìm thấy"
 
@@ -4351,6 +4370,10 @@ msgstr "Cho một ngày nghỉ phép, nếu bạn vẫn trả (ví dụ) 50% lư
 msgid "Formula"
 msgstr "Công thức"
 
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:227
+msgid "Formula/Amount"
+msgstr ""
+
 #. Label of the fraction_of_applicable_earnings (Float) field in DocType
 #. 'Gratuity Rule Slab'
 #: hrms/payroll/doctype/gratuity_rule_slab/gratuity_rule_slab.json
@@ -4391,7 +4414,7 @@ msgstr "Từ ngày phải trước Đến ngày"
 msgid "From Date {0} cannot be after Payroll Period end date {1}"
 msgstr "Từ ngày {0} không thể sau ngày kết thúc Kỳ lương {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:92
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:93
 msgid "From Date {0} cannot be after employee's relieving Date {1}"
 msgstr "Từ ngày {0} không thể sau Ngày thôi việc của nhân viên {1}"
 
@@ -4399,7 +4422,7 @@ msgstr "Từ ngày {0} không thể sau Ngày thôi việc của nhân viên {1}
 msgid "From Date {0} cannot be before Payroll Period start date {1}"
 msgstr "Từ ngày {0} không thể trước ngày bắt đầu Kỳ lương {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:84
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:85
 msgid "From Date {0} cannot be before employee's joining Date {1}"
 msgstr "Từ ngày {0} không thể trước Ngày vào làm của nhân viên {1}"
 
@@ -5177,7 +5200,7 @@ msgstr "Bậc thuế thu nhập"
 msgid "Income Tax Slab Other Charges"
 msgstr "Phí khác bậc thuế thu nhập"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:112
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:113
 msgid "Income Tax Slab is mandatory since the Salary Structure {0} has a tax component {1}"
 msgstr "Bậc thuế thu nhập là bắt buộc vì Cấu trúc lương {0} có thành phần thuế {1}"
 
@@ -5188,6 +5211,10 @@ msgstr "Bậc thuế thu nhập phải có hiệu lực vào hoặc trước Ng�
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1950
 msgid "Income Tax Slab not set in Salary Structure Assignment: {0}"
 msgstr "Bậc thuế thu nhập chưa được đặt trong Phân bổ cấu trúc lương: {0}"
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:107
+msgid "Income Tax Slab: "
+msgstr "Bậc thuế thu nhập: "
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1958
 msgid "Income Tax Slab: {0} is disabled"
@@ -6689,11 +6716,11 @@ msgstr "Số ngày làm việc tối thiểu cần kể từ Ngày gia nhập đ
 msgid "Missing Advance Account"
 msgstr "Thiếu tài khoản tạm ứng"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:118
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:119
 msgid "Missing Mandatory Field"
 msgstr "Thiếu trường bắt buộc"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:200
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:201
 msgid "Missing Opening Entries"
 msgstr "Thiếu bản ghi mở đầu"
 
@@ -6708,6 +6735,10 @@ msgstr "Thiếu thành phần lương"
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1953
 msgid "Missing Tax Slab"
 msgstr "Thiếu bậc thuế"
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:307
+msgid "Missing value for filters"
+msgstr ""
 
 #. Label of the mode_of_travel (Select) field in DocType 'Travel Itinerary'
 #: hrms/hr/doctype/travel_itinerary/travel_itinerary.json
@@ -6986,11 +7017,11 @@ msgstr ""
 msgid "No changes found in timings."
 msgstr "Không Có Thay Đổi Về Thời Gian."
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:281
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:288
 msgid "No employees found"
 msgstr "Không Tìm Thấy Nhân Viên"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:264
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:271
 msgid "No employees found for the mentioned criteria:<br>Company: {0}<br> Currency: {1}<br>Payroll Payable Account: {2}"
 msgstr "Không Tìm Thấy Nhân Viên Theo Tiêu Chí Đã Nêu:<br>Công Ty: {0}<br> Đơn Vị Tiền Tệ: {1}<br>Tài Khoản Phải Trả Lương: {2}"
 
@@ -7043,7 +7074,7 @@ msgstr "Số Vị Trí"
 msgid "No replies from"
 msgstr "Không Có Phản Hồi Từ"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1633
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1639
 msgid "No salary slip found to submit for the above selected criteria OR salary slip already submitted"
 msgstr "Không Tìm Thấy Phiếu Lương Để Xác Nhận Theo Tiêu Chí Đã Chọn Ở Trên HOẶC Phiếu Lương Đã Được Xác Nhận"
 
@@ -7460,11 +7491,11 @@ msgstr "Phiếu Tăng Ca Đã Được Xác Nhận"
 msgid "Overtime Slip created for {0} employee(s)"
 msgstr "Đã Tạo Phiếu Tăng Ca Cho {0} Nhân Viên"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1290
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1296
 msgid "Overtime Slip creation is queued. It may take a few minutes"
 msgstr "Việc Tạo Phiếu Tăng Ca Đã Được Xếp Hàng. Có Thể Mất Vài Phút"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1314
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1320
 msgid "Overtime Slip submission is queued. It may take a few minutes"
 msgstr "Việc Xác Nhận Phiếu Tăng Ca Đã Được Xếp Hàng. Có Thể Mất Vài Phút"
 
@@ -7642,7 +7673,7 @@ msgstr "Tính Số Ngày Thanh Toán Dựa Trên Các Cài Đặt Lương Này"
 msgid "Payment and Accounting"
 msgstr "Thanh Toán Và Kế Toán"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1140
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1146
 msgid "Payment of {0} from {1} to {2}"
 msgstr "Thanh Toán {0} Từ {1} Đến {2}"
 
@@ -7855,6 +7886,10 @@ msgstr "Bảng Hỏi Đang Chờ"
 msgid "Percent Deduction"
 msgstr "Phần Trăm Khấu Trừ"
 
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:250
+msgid "Percent of CTC (%)"
+msgstr ""
+
 #. Label of a Desktop Icon
 #. Name of a Workspace
 #. Title of a Workspace Sidebar
@@ -8061,11 +8096,15 @@ msgstr "Vui Lòng Đặt Ngày Nghỉ Việc Cho Nhân Viên: {0}"
 msgid "Please set a date range less than 90 days."
 msgstr "Vui Lòng Đặt Phạm Vi Ngày Nhỏ Hơn 90 Ngày."
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:396
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:403
 msgid "Please set account in Salary Component {0}"
 msgstr "Vui Lòng Đặt Tài Khoản Trong Thành Phần Lương {0}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:719
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:53
+msgid "Please set cost to company(CTC) for employee {0} in the {1}"
+msgstr ""
+
+#: hrms/hr/doctype/leave_application/leave_application.py:712
 msgid "Please set default template for Leave Approval Notification in HR Settings."
 msgstr "Vui Lòng Đặt Mẫu Mặc Định Cho Thông Báo Duyệt Nghỉ Phép Trong Cài Đặt HR."
 
@@ -8073,7 +8112,11 @@ msgstr "Vui Lòng Đặt Mẫu Mặc Định Cho Thông Báo Duyệt Nghỉ Phé
 msgid "Please set default template for Leave Status Notification in HR Settings."
 msgstr "Vui Lòng Đặt Mẫu Mặc Định Cho Thông Báo Trạng Thái Nghỉ Phép Trong Cài Đặt HR."
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:79
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:78
+msgid "Please set employee's total cost to company to see CTC breakup."
+msgstr ""
+
+#: hrms/hr/doctype/employee_advance/employee_advance.py:74
 msgid "Please set the Advance Account {0} or in {1}"
 msgstr "Vui Lòng Đặt Tài Khoản Tạm Ứng {0} Hoặc Trong {1}"
 
@@ -8114,6 +8157,10 @@ msgstr "Vui Lòng Đặt {0} Cho Nhân Viên {1}"
 msgid "Please set {0} for the Employee: {1}"
 msgstr "Vui Lòng Đặt {0} Cho Nhân Viên: {1}"
 
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:306
+msgid "Please set {0} to get CTC report"
+msgstr ""
+
 #: hrms/hr/doctype/shift_type/shift_type.js:21
 #: hrms/hr/doctype/shift_type/shift_type.js:26
 msgid "Please set {0}."
@@ -8135,7 +8182,7 @@ msgstr "Vui Lòng Chia Sẻ Phản Hồi Của Bạn Về Đào Tạo Bằng Cá
 msgid "Please specify the job applicant to be updated."
 msgstr "Vui Lòng Chỉ Định Ứng Viên Cần Cập Nhật."
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:191
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:192
 msgid "Please specify {0} and {1} (if any), for the correct tax calculation in future salary slips."
 msgstr "Vui Lòng Chỉ Định {0} Và {1} (Nếu Có), Để Tính Thuế Chính Xác Trong Các Phiếu Lương Tương Lai."
 
@@ -8200,7 +8247,7 @@ msgstr "Ngăn Chặn Phê Duyệt Nghỉ Phép Của Chính Mình Ngay Cả Khi 
 
 #: hrms/payroll/doctype/salary_structure/salary_structure.js:155
 #: hrms/payroll/doctype/salary_structure/salary_structure.js:193
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:73
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:89
 msgid "Preview Salary Slip"
 msgstr "Xem Trước Phiếu Lương"
 
@@ -9051,7 +9098,7 @@ msgstr "Bảng chấm công phiếu lương"
 msgid "Salary Slip already exists for {0} for the given dates"
 msgstr "Phiếu lương đã tồn tại cho {0} cho các ngày đã chỉ định"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:329
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:336
 msgid "Salary Slip creation is queued. It may take a few minutes"
 msgstr "Việc tạo phiếu lương đang được xếp hàng. Có thể mất vài phút"
 
@@ -9067,11 +9114,11 @@ msgstr "Phiếu lương của nhân viên {0} đã được tạo cho kỳ này"
 msgid "Salary Slip of employee {0} already created for time sheet {1}"
 msgstr "Phiếu lương của nhân viên {0} đã được tạo cho bảng chấm công {1}"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:374
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:381
 msgid "Salary Slip submission is queued. It may take a few minutes"
 msgstr "Việc nộp phiếu lương đang được xếp hàng. Có thể mất vài phút"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1570
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1576
 msgid "Salary Slip {0} failed for Payroll Entry {1}"
 msgstr "Phiếu lương {0} thất bại cho mục nhập lương {1}"
 
@@ -9093,11 +9140,11 @@ msgstr "Phiếu lương đã tạo"
 msgid "Salary Slips Submitted"
 msgstr "Phiếu lương đã nộp"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1612
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1618
 msgid "Salary Slips already exist for employees {}, and will not be processed by this payroll."
 msgstr "Phiếu lương đã tồn tại cho các nhân viên {}, và sẽ không được xử lý bởi bảng lương này."
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1639
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1645
 msgid "Salary Slips submitted for period from {0} to {1}"
 msgstr "Phiếu lương đã nộp cho kỳ từ {0} đến {1}"
 
@@ -9126,6 +9173,7 @@ msgstr "Cấu trúc lương"
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.js:8
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.js:34
 #: hrms/payroll/workspace/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Structure Assignment"
@@ -9135,7 +9183,7 @@ msgstr "Phân bổ cấu trúc lương"
 msgid "Salary Structure Assignment field"
 msgstr "Trường phân bổ cấu trúc lương"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:79
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:80
 msgid "Salary Structure Assignment for Employee already exists"
 msgstr "Phân bổ cấu trúc lương cho nhân viên đã tồn tại"
 
@@ -9155,9 +9203,13 @@ msgstr "Cấu trúc lương phải được nộp trước khi nộp {0}"
 msgid "Salary Structure not assigned for employee {0} for date {1}"
 msgstr "Cấu trúc lương chưa được phân bổ cho nhân viên {0} cho ngày {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:103
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:104
 msgid "Salary Structure {0} does not belong to company {1}"
 msgstr "Cấu trúc lương {0} không thuộc về công ty {1}"
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:106
+msgid "Salary Structure: "
+msgstr "Cấu trúc lương: "
 
 #: hrms/payroll/doctype/salary_component/salary_component.js:150
 msgid "Salary Structures updated successfully"
@@ -9248,6 +9300,10 @@ msgstr "Điểm số"
 msgid "Search for Jobs"
 msgstr "Tìm việc làm"
 
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:73
+msgid "See CTC Break-up"
+msgstr ""
+
 #: hrms/hr/doctype/overtime_type/overtime_type.py:40
 msgid "Select Applicable Components for Overtime Type"
 msgstr "Chọn các thành phần áp dụng cho loại tăng ca"
@@ -9271,7 +9327,7 @@ msgstr "Chọn tháng để đảo ngược LWP"
 msgid "Select Payment Account to make Bank Entry"
 msgstr "Chọn tài khoản thanh toán để tạo bút toán ngân hàng"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1783
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1789
 msgid "Select Payroll Frequency."
 msgstr "Chọn tần suất trả lương."
 
@@ -9943,7 +9999,7 @@ msgstr "Ngày bắt đầu không được lớn hơn ngày kết thúc"
 msgid "Start date cannot be greater than end date."
 msgstr "Ngày bắt đầu không được lớn hơn ngày kết thúc."
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:278
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:285
 msgid "Start date: {0}"
 msgstr "Ngày bắt đầu: {0}"
 
@@ -10041,7 +10097,7 @@ msgstr "Đã nộp qua mục nhập lương"
 msgid "Submitting Salary Slips and creating Journal Entry..."
 msgstr "Đang nộp phiếu lương và tạo bút toán..."
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1694
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1700
 msgid "Submitting Salary Slips..."
 msgstr "Đang nộp phiếu lương..."
 
@@ -10101,7 +10157,7 @@ msgstr "Thuế & Phúc lợi"
 #. Label of the tax_deducted_till_date (Currency) field in DocType 'Salary
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:195
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:196
 msgid "Tax Deducted Till Date"
 msgstr "Thuế đã khấu trừ đến ngày"
 
@@ -10146,7 +10202,7 @@ msgstr "Thuế trên phúc lợi linh hoạt"
 #. Label of the taxable_earnings_till_date (Currency) field in DocType 'Salary
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:194
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:195
 msgid "Taxable Earnings Till Date"
 msgstr "Thu nhập chịu thuế đến ngày"
 
@@ -10311,7 +10367,7 @@ msgstr "Không có vị trí trống trong kế hoạch nhân sự {0}"
 
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:82
 #: hrms/payroll/doctype/employee_incentive/employee_incentive.py:39
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:240
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:241
 msgid "There is no Salary Structure assigned to {0}. First assign a Salary Structure."
 msgstr "Không có Cấu trúc lương được phân bổ cho {0}. Trước tiên hãy phân bổ Cấu trúc lương."
 
@@ -10542,6 +10598,11 @@ msgstr "Tổng số tiền đã claim"
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Total Claimed Amount (Company Currency)"
 msgstr "Tổng số tiền đã claim (Tiền tệ công ty)"
+
+#. Label of the ctc (Currency) field in DocType 'Salary Structure Assignment'
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
+msgid "Total Cost To Company (CTC)"
+msgstr ""
 
 #. Label of the lwp_days (Float) field in DocType 'Payroll Correction'
 #: hrms/payroll/doctype/payroll_correction/payroll_correction.json
