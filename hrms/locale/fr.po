@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-05-26 01:37+0000\n"
+"POT-Creation-Date: 2026-05-28 01:37+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -328,9 +328,10 @@ msgstr "<p>Veuillez partager ce que vous avez fait aujourd'hui. Si vous réponde
 msgid "<table class='table table-bordered'><tr><th>{0}</th><th>{1}</th></tr>"
 msgstr "<table class='table table-bordered'><tr><th>{0}</th><th>{1}</th></tr>"
 
-#: hrms/hr/doctype/job_requisition/job_requisition.py:57
-msgid "A Job Requisition for {0} requested by {1} already exists: {2}"
-msgstr "Une demande d'ouverture de poste demandée par {1} existe déja pour le poste {0}: {2}"
+#: hrms/hr/doctype/job_requisition/job_requisition.js:101
+#, python-brace-format
+msgid "A Job Requisition already exists for {0} requested by {1} for the same department.<br> Do you want to continue?"
+msgstr "Une demande d'emploi existe déjà pour {0} demandée par {1} pour le même département.<br> Voulez-vous continuer ?"
 
 #: hrms/controllers/employee_reminders.py:123
 #: hrms/controllers/employee_reminders.py:216
@@ -679,7 +680,8 @@ msgstr "Filtres avancés"
 msgid "All Consecutive Shifts"
 msgstr "Tous les shifts consécutifs"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:508
+#: hrms/hr/doctype/expense_claim/expense_claim.py:503
+#, python-brace-format
 msgid "All Exchange Gain/Loss amount of {0} has been booked through {1}"
 msgstr "Tout le montant de gain/perte de change de {0} a été comptabilisé via {1}"
 
@@ -1232,7 +1234,7 @@ msgstr "Approbation"
 msgid "Approval Status"
 msgstr "Statut d'approbation"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:215
+#: hrms/hr/doctype/expense_claim/expense_claim.py:214
 msgid "Approval Status must be 'Approved' or 'Rejected'"
 msgstr "Le Statut d'Approbation doit être 'Approuvé' ou 'Rejeté'"
 
@@ -2364,6 +2366,35 @@ msgstr "Contrats"
 msgid "Copy of Invitation/Announcement"
 msgstr "Copie de l'invitation / annonce"
 
+#. Label of the cost (Currency) field in DocType 'Full and Final Asset'
+#: hrms/hr/doctype/full_and_final_asset/full_and_final_asset.json
+#: hrms/hr/report/project_profitability/project_profitability.py:176
+msgid "Cost"
+msgstr "Coût"
+
+#. Label of the cost_center (Link) field in DocType 'Expense'
+#. Label of the cost_center (Link) field in DocType 'Expense Claim'
+#. Label of the cost_center (Link) field in DocType 'Expense Claim Detail'
+#. Label of the cost_center (Link) field in DocType 'Expense Taxes and Charges'
+#. Label of the cost_center (Link) field in DocType 'Leave Encashment'
+#. Label of the cost_center (Link) field in DocType 'Travel Request'
+#. Label of the cost_center (Link) field in DocType 'Employee Cost Center'
+#. Label of the cost_center (Link) field in DocType 'Gratuity'
+#. Label of the cost_center (Link) field in DocType 'Payroll Entry'
+#: hrms/hr/doctype/expense/expense.json
+#: hrms/hr/doctype/expense_claim/expense_claim.js:153
+#: hrms/hr/doctype/expense_claim/expense_claim.json
+#: hrms/hr/doctype/expense_claim/expense_claim.py:514
+#: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
+#: hrms/hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
+#: hrms/hr/doctype/leave_encashment/leave_encashment.json
+#: hrms/hr/doctype/travel_request/travel_request.json
+#: hrms/payroll/doctype/employee_cost_center/employee_cost_center.json
+#: hrms/payroll/doctype/gratuity/gratuity.json
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.json
+msgid "Cost Center"
+msgstr "Centre de coût"
+
 # | msgid "Appraisal {0} does not belong to Employee {1}"
 #: hrms/hr/doctype/expense/expense.py:61
 msgid "Cost Center {1} does not belong to company {2}"
@@ -2859,7 +2890,8 @@ msgstr "Notes de frais par département"
 msgid "Department wise Timesheet Hours"
 msgstr "Heures de feuilles de temps par département"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:163
+#: hrms/hr/doctype/expense_claim/expense_claim.py:162
+#, python-brace-format
 msgid "Department {0} does not belong to company: {1}"
 msgstr "Le département {0} n'appartient pas à la société : {1}"
 
@@ -2887,6 +2919,73 @@ msgstr "Dépend du nombre de jours de paiement"
 #: hrms/payroll/doctype/salary_detail/salary_detail.json
 msgid "Depends on Payment Days"
 msgstr "Dépend des jours de paiement"
+
+#. Label of the description (Long Text) field in DocType 'Appointment Letter
+#. content'
+#. Label of the section_break_4 (Section Break) field in DocType 'Appraisal
+#. Cycle'
+#. Label of the section_break_5 (Section Break) field in DocType 'Appraisal
+#. Template'
+#. Label of the description (Text Editor) field in DocType 'Employee Boarding
+#. Activity'
+#. Label of the description (Text) field in DocType 'Employee Grievance'
+#. Label of the description (Small Text) field in DocType 'Expected Skill Set'
+#. Label of the description (Text Editor) field in DocType 'Expense'
+#. Label of the description (Text Editor) field in DocType 'Expense Claim
+#. Detail'
+#. Label of the description (Small Text) field in DocType 'Expense Claim Type'
+#. Label of the description (Small Text) field in DocType 'Expense Taxes and
+#. Charges'
+#. Label of the description (Small Text) field in DocType 'Full and Final
+#. Asset'
+#. Label of the section_break_12 (Section Break) field in DocType 'Goal'
+#. Label of the description (Text Editor) field in DocType 'Goal'
+#. Label of the description (Text) field in DocType 'Grievance Type'
+#. Label of the description (Text) field in DocType 'Interview Type'
+#. Label of the description (Text Editor) field in DocType 'Job Opening'
+#. Label of the description (Text Editor) field in DocType 'Job Opening
+#. Template'
+#. Label of the description (Small Text) field in DocType 'KRA'
+#. Label of the description (Small Text) field in DocType 'Leave Allocation'
+#. Label of the description (Text) field in DocType 'Skill'
+#. Label of the description (Text Editor) field in DocType 'Training Program'
+#. Label of the section_break_4 (Section Break) field in DocType 'Travel
+#. Request'
+#. Label of the description (Small Text) field in DocType 'Employee Tax
+#. Exemption Category'
+#. Label of the description (Small Text) field in DocType 'Employee Tax
+#. Exemption Sub Category'
+#. Label of the description (Data) field in DocType 'Income Tax Slab Other
+#. Charges'
+#. Label of the description (Small Text) field in DocType 'Salary Component'
+#: hrms/hr/doctype/appointment_letter_content/appointment_letter_content.json
+#: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
+#: hrms/hr/doctype/appraisal_template/appraisal_template.json
+#: hrms/hr/doctype/employee_boarding_activity/employee_boarding_activity.json
+#: hrms/hr/doctype/employee_grievance/employee_grievance.json
+#: hrms/hr/doctype/expected_skill_set/expected_skill_set.json
+#: hrms/hr/doctype/expense/expense.json
+#: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
+#: hrms/hr/doctype/expense_claim_type/expense_claim_type.json
+#: hrms/hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
+#: hrms/hr/doctype/full_and_final_asset/full_and_final_asset.json
+#: hrms/hr/doctype/goal/goal.json
+#: hrms/hr/doctype/goal/goal_tree.js:154
+#: hrms/hr/doctype/grievance_type/grievance_type.json
+#: hrms/hr/doctype/interview_type/interview_type.json
+#: hrms/hr/doctype/job_opening/job_opening.json
+#: hrms/hr/doctype/job_opening_template/job_opening_template.json
+#: hrms/hr/doctype/kra/kra.json
+#: hrms/hr/doctype/leave_allocation/leave_allocation.json
+#: hrms/hr/doctype/skill/skill.json
+#: hrms/hr/doctype/training_program/training_program.json
+#: hrms/hr/doctype/travel_request/travel_request.json
+#: hrms/payroll/doctype/employee_tax_exemption_category/employee_tax_exemption_category.json
+#: hrms/payroll/doctype/employee_tax_exemption_sub_category/employee_tax_exemption_sub_category.json
+#: hrms/payroll/doctype/income_tax_slab_other_charges/income_tax_slab_other_charges.json
+#: hrms/payroll/doctype/salary_component/salary_component.json
+msgid "Description"
+msgstr "Description"
 
 #. Description of a DocType
 #: hrms/hr/doctype/job_opening/job_opening.json
@@ -3009,9 +3108,10 @@ msgstr "Présence en double"
 msgid "Duplicate Claim Detected"
 msgstr "Demande en double détectée"
 
-#: hrms/hr/doctype/job_requisition/job_requisition.py:62
-msgid "Duplicate Job Requisition"
-msgstr "Demande d'ouverture de poste en double"
+#: hrms/hr/doctype/appraisal/appraisal.py:99
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:146
+msgid "Duplicate Entry"
+msgstr "Entrée en double"
 
 #: hrms/hr/doctype/leave_adjustment/leave_adjustment.py:66
 msgid "Duplicate Leave Adjustment"
@@ -4447,8 +4547,8 @@ msgstr "Récapitulatif des notes de frais"
 #. Label of the expense_type (Data) field in DocType 'Expense Claim Type'
 #. Label of a Link in the Expenses Workspace
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/doctype/expense_claim/expense_claim.py:876
-#: hrms/hr/doctype/expense_claim/expense_claim.py:899
+#: hrms/hr/doctype/expense_claim/expense_claim.py:801
+#: hrms/hr/doctype/expense_claim/expense_claim.py:824
 #: hrms/hr/doctype/expense_claim/expense_claim_list.js:5
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/expense_claim_type/expense_claim_type.json
@@ -4589,7 +4689,7 @@ msgstr "Echec de la configuration des valeurs par défaut pour le pays {0}"
 msgid "Failed to submit some leave policy assignments:"
 msgstr "Echec lors de la validation de certaines attribution de politiques de congés:"
 
-#: hrms/hr/doctype/interview/interview.py:237
+#: hrms/hr/doctype/interview/interview.py:239
 msgid "Failed to update the Job Applicant status"
 msgstr "Echec lors de la mise à jour du statut du candidat"
 
@@ -5265,8 +5365,10 @@ msgstr "Notes de frais"
 #. Name of a DocType
 #. Label of a Link in the People Workspace
 #: hrms/hr/doctype/hr_settings/hr_settings.json
-#: hrms/hr/doctype/leave_application/leave_application.py:220
-#: hrms/hr/workspace/people/people.json
+#: hrms/hr/doctype/leave_application/leave_application.py:213
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:37
+#: hrms/hr/report/project_profitability/project_profitability.py:103
+#: hrms/hr/workspace/hr_setup/hr_setup.json
 msgid "HR Settings"
 msgstr "Paramètres RH"
 
@@ -5920,7 +6022,8 @@ msgid "Interview Feedback Reminder"
 msgstr "Rappel de retour d'entretien"
 
 # | msgid "Feedback {0} added successfully"
-#: hrms/hr/doctype/interview/interview.py:372
+#: hrms/hr/doctype/interview/interview.py:374
+#, python-brace-format
 msgid "Interview Feedback {0} submitted successfully"
 msgstr "Retour d'entretien {0} ajouté avec succès"
 
@@ -6091,7 +6194,7 @@ msgstr "Heures de poste invalides"
 msgid "Invalid employee filter: {0}"
 msgstr "Filtre employé invalide : {0}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:1041
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1044
 msgid "Invalid parameters provided. Please pass the required arguments."
 msgstr "Paramètres invalides fournis. Veuillez transmettre les arguments requis."
 
@@ -6391,7 +6494,7 @@ msgstr "Offres d'emploi (ce mois)"
 msgid "Job Opening"
 msgstr "Offre d'emploi"
 
-#: hrms/hr/doctype/job_requisition/job_requisition.py:78
+#: hrms/hr/doctype/job_requisition/job_requisition.py:68
 msgid "Job Opening Associated"
 msgstr "Demande d'ouverture de poste associée"
 
@@ -6424,7 +6527,8 @@ msgstr "Les offres d'emploi pour le poste {0} sont déjà ouvertes et le recrute
 msgid "Job Requisition"
 msgstr "Demande d'ouverture de poste"
 
-#: hrms/hr/doctype/job_requisition/job_requisition.py:75
+#: hrms/hr/doctype/job_requisition/job_requisition.py:65
+#, python-brace-format
 msgid "Job Requisition {0} has been associated with Job Opening {1}"
 msgstr "La demande d'ouverture de poste {0} a été associée avec l'offre d'emploi {1}"
 
@@ -7391,7 +7495,8 @@ msgstr "Avantages max (annuel)"
 msgid "Max Exemption Amount"
 msgstr "Montant maximum des exemptions"
 
-#: hrms/payroll/doctype/employee_tax_exemption_sub_category/employee_tax_exemption_sub_category.py:31
+#: hrms/payroll/doctype/employee_tax_exemption_sub_category/employee_tax_exemption_sub_category.py:33
+#, python-brace-format
 msgid "Max Exemption Amount cannot be greater than maximum exemption amount {0} of Tax Exemption Category {1}"
 msgstr "Le montant d'exemption maximum ne peut pas être supérieur au montant d'exemption maximum {0} de la catégorie d'exemption de taxes {1}"
 
@@ -7578,7 +7683,7 @@ msgstr "Tranche d'impôt sur le revenu manquante"
 msgid "Mode of Travel"
 msgstr "Mode de déplacement"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:525
+#: hrms/hr/doctype/expense_claim/expense_claim.py:520
 msgid "Mode of payment is required to make a payment"
 msgstr "Mode de paiement est requis pour effectuer un paiement"
 
@@ -8240,7 +8345,7 @@ msgstr "Seuls les documents complétés peuvent être validés"
 msgid "Only Employee Grievance with status {0} or {1} can be submitted"
 msgstr "Seules les Demandes de Congés avec le statut '{0}' ou '{0}' peuvent être soumises"
 
-#: hrms/hr/doctype/interview/interview.py:354
+#: hrms/hr/doctype/interview/interview.py:356
 msgid "Only Interviewer Are allowed to submit Interview Feedback"
 msgstr "Seuls les interviewers sont autorisés à valider les retours d'entretien"
 
@@ -8571,7 +8676,7 @@ msgid "Pay via Salary Slip"
 msgstr "Payer via une fiche de paie"
 
 # | msgid "Payment Account is mandatory"
-#: hrms/hr/doctype/expense_claim/expense_claim.py:194
+#: hrms/hr/doctype/expense_claim/expense_claim.py:193
 msgid "Payable Account is mandatory to submit an Expense Claim"
 msgstr "Un compte créditeur est obligatoire pour valider une note de frais"
 
@@ -9170,11 +9275,7 @@ msgstr "Veuillez définir un système de nommage des employés via Ressources Hu
 msgid "Please setup numbering series for Attendance via Setup > Numbering Series"
 msgstr "Veuillez définir un masque de numérotation pour les présences via Paramètres > Masque de numérotation"
 
-#: hrms/hr/notification/training_feedback/training_feedback.html:6
-msgid "Please share your feedback to the training by clicking on 'Training Feedback' and then 'New'"
-msgstr "Partagez vos commentaires sur la formation en cliquant sur 'Retour d'Expérience de la formation', puis 'Nouveau'"
-
-#: hrms/hr/doctype/interview/interview.py:223
+#: hrms/hr/doctype/interview/interview.py:225
 msgid "Please specify the job applicant to be updated."
 msgstr "Veuillez choisir le candidat à mettre à jour."
 
@@ -9967,11 +10068,13 @@ msgstr "Ligne #{0}: La composante {1} a les options {2} et {3} activées."
 msgid "Row #{0}: Timesheet amount will overwrite the Earning component amount for the Salary Component {1}"
 msgstr "Ligne #{0}: Le montant de la feuille de temps écrasera le montant de la composante de revenus pour la composante de salaire {1}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:1121
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1013
+#, python-brace-format
 msgid "Row No {0}: Amount cannot be greater than the Outstanding Amount against Expense Claim {1}. Outstanding Amount is {2}"
 msgstr "Ligne #{0}: Le montant ne peut pas être supérieur au montant restant dû pour la note de frais {1}. Le montant restant dû est {2}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:681
+#: hrms/hr/doctype/expense_claim/expense_claim.py:680
+#, python-brace-format
 msgid "Row {0}# Allocated amount {1} cannot be greater than unclaimed amount {2}"
 msgstr "La ligne {0} # Montant alloué {1} ne peut pas être supérieure au montant non réclamé {2}"
 
@@ -10008,7 +10111,8 @@ msgstr "Ligne {0}: Le montant payé {1} est supérieur au au montant accumulé r
 msgid "Row {0}: {1}"
 msgstr "Ligne {0}: {1}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:518
+#: hrms/hr/doctype/expense_claim/expense_claim.py:513
+#, python-brace-format
 msgid "Row {0}: {1} is required in the expenses table to book an expense claim."
 msgstr "Ligne {0}: {1} est obligatoire dans la table des dépenses pour comptabiliser une note de frais"
 
@@ -10391,7 +10495,8 @@ msgstr "Montant approuvé"
 msgid "Sanctioned Amount (Company Currency)"
 msgstr "Montant sanctionné (Devise de la société)"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:705
+#: hrms/hr/doctype/expense_claim/expense_claim.py:704
+#, python-brace-format
 msgid "Sanctioned Amount cannot be greater than Claim Amount in Row {0}."
 msgstr "Le Montant Approuvé ne peut pas être supérieur au Montant Réclamé à la ligne {0}."
 
@@ -10546,6 +10651,23 @@ msgstr "Sélectionnez le type de congés que l'employé veut demander, comme un 
 msgid "Select your Leave Approver i.e. the person who approves or rejects your leaves."
 msgstr "Sélectionnez l'approbateur de congé, c'est à dire a personne qui approuve our rejette votre demande de congés."
 
+#: frontend/src/components/FormField.vue:19
+#: frontend/src/components/FormField.vue:126
+#: frontend/src/components/Link.vue:5
+#, python-brace-format
+msgid "Select {0}"
+msgstr "Sélectionner {0}"
+
+#: hrms/hr/doctype/expense_claim/expense_claim.js:712
+#, python-brace-format
+msgid "Selected employee advance is not of employee {0}"
+msgstr "L'avance sur salaire sélectionnée n'appartient pas à l'employé {0}"
+
+#: hrms/hr/doctype/expense_claim/expense_claim.py:673
+#, python-brace-format
+msgid "Selected employee advance is not of employee {}"
+msgstr "L'avance sur salaire sélectionnée n'appartient pas à l'employé {}"
+
 #. Label of the self_appraisal_tab (Tab Break) field in DocType 'Appraisal'
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.py:61
@@ -10572,7 +10694,7 @@ msgstr "Auto-évaluations"
 msgid "Self-Study"
 msgstr "Auto-formation"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:177
+#: hrms/hr/doctype/expense_claim/expense_claim.py:176
 msgid "Self-approval for Expense Claims is not allowed"
 msgstr "L'auto-approbation des notes de frais n'est pas autorisée"
 
@@ -10693,7 +10815,8 @@ msgid "Set Relieving Date for Employee: {0}"
 msgstr "Définir la date de départ de l'employé : {0}"
 
 # | msgid "Set the default account for the {0} {1}"
-#: hrms/hr/doctype/expense_claim/expense_claim.py:898
+#: hrms/hr/doctype/expense_claim/expense_claim.py:823
+#, python-brace-format
 msgid "Set a default tax template for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
 
@@ -10722,7 +10845,8 @@ msgstr "Définissez des filtres optionnels pour récupérer la liste des employ�
 msgid "Set taxes manually"
 msgstr "Ajouter les taxes manuellement"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:875
+#: hrms/hr/doctype/expense_claim/expense_claim.py:800
+#, python-brace-format
 msgid "Set the default account for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
 
@@ -12192,7 +12316,25 @@ msgstr "Score total lié aux auto-évaluations"
 msgid "Total Taxes"
 msgstr "Total des taxes"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:699
+#. Label of the total_taxes_and_charges (Currency) field in DocType 'Expense
+#. Claim'
+#: hrms/hr/doctype/expense_claim/expense_claim.json
+msgid "Total Taxes and Charges"
+msgstr "Total des taxes et charges"
+
+#. Label of the base_total_taxes_and_charges (Currency) field in DocType
+#. 'Expense Claim'
+#: hrms/hr/doctype/expense_claim/expense_claim.json
+msgid "Total Taxes and Charges (Company Currency)"
+msgstr "Total des taxes et charges (devise de la société)"
+
+#. Label of the total_working_hours (Float) field in DocType 'Salary Slip'
+#: hrms/hr/report/shift_attendance/shift_attendance.py:82
+#: hrms/payroll/doctype/salary_slip/salary_slip.json
+msgid "Total Working Hours"
+msgstr "Total des heures travaillées"
+
+#: hrms/hr/doctype/expense_claim/expense_claim.py:698
 msgid "Total advance amount cannot be greater than total sanctioned amount"
 msgstr "Le montant total de l'avance ne peut être supérieur au montant total approuvé"
 
@@ -12661,7 +12803,8 @@ msgid "Updated status from {0} to {1} for date {2} in the attendance record {3}"
 msgstr "Le statut a été mis à jour de {0} à {1} à la date du {2} dans la présence {3}"
 
 # | msgid "Accepted Job Applicants"
-#: hrms/hr/doctype/interview/interview.py:230
+#: hrms/hr/doctype/interview/interview.py:232
+#, python-brace-format
 msgid "Updated the Job Applicant status to {0}"
 msgstr "Le statut de la candidature a été mise à jour à {0}"
 
