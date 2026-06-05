@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-05-28 01:37+0000\n"
+"POT-Creation-Date: 2026-06-05 01:36+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -2117,8 +2117,8 @@ msgstr "Paramètres des présences"
 msgid "Attendance To Date"
 msgstr "Date de fin des présences"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:187
-#: hrms/hr/doctype/attendance_request/attendance_request.py:206
+#: hrms/hr/doctype/attendance_request/attendance_request.py:189
+#: hrms/hr/doctype/attendance_request/attendance_request.py:208
 msgid "Attendance Updated"
 msgstr "Présence mise à jour"
 
@@ -2175,12 +2175,12 @@ msgstr "Présence enregistrée avec succès"
 msgid "Attendance marked successfully."
 msgstr "Présence marquée avec succès."
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:225
+#: hrms/hr/doctype/attendance_request/attendance_request.py:227
 #, python-brace-format
 msgid "Attendance not submitted for {0} as it is a Holiday."
 msgstr "Présence de {0} non soumise car il s'agit d'un jour férié."
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:234
+#: hrms/hr/doctype/attendance_request/attendance_request.py:236
 #, python-brace-format
 msgid "Attendance not submitted for {0} as {1} is on leave."
 msgstr "La présence n'a pas été validée pour le {0} car {1} est en congés."
@@ -2286,11 +2286,11 @@ msgstr "Note moyenne des compétences reconnues"
 msgid "Avg Feedback Score"
 msgstr "Score moyen lié aux commentaires"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:218
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:220
 msgid "Avg Utilization"
 msgstr "Usage moyen"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:224
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:226
 msgid "Avg Utilization (Billed Only)"
 msgstr "Usage moyen (Facturé uniquement)"
 
@@ -2299,6 +2299,10 @@ msgstr "Usage moyen (Facturé uniquement)"
 #: hrms/hr/doctype/job_offer/job_offer.json
 msgid "Awaiting Response"
 msgstr "En attente d'une réponse"
+
+#: frontend/src/views/Login.vue:17
+msgid "Back to Login"
+msgstr "Retour à la connexion"
 
 #: hrms/hr/doctype/leave_application/leave_application.py:211
 #, python-brace-format
@@ -2424,7 +2428,7 @@ msgstr "Le montant de l'avantage du composant {0} dépasse {1}"
 msgid "Benefit amount of component {0} should be greater than 0"
 msgstr "Le montant de l'avantage du composant {0} doit être supérieur à 0"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.py:488
+#: hrms/payroll/doctype/salary_structure/salary_structure.py:486
 #, python-brace-format
 msgid "Benefit amount {0} for Salary Component {1} should not be greater than maximum benefit amount {2} set in {3}"
 msgstr "Le montant de l'avantage {0} pour le composant de salaire {1} ne doit pas être supérieur au montant maximum de l'avantage {2} défini dans {3}"
@@ -2444,7 +2448,7 @@ msgstr "Avantages"
 msgid "Bill Amount"
 msgstr "Montant facturé"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:249
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:251
 msgid "Billed Hours"
 msgstr "Heures facturées"
 
@@ -2834,17 +2838,22 @@ msgstr "Motif des griefs"
 msgid "Change"
 msgstr "Modifier"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:193
+#: frontend/src/views/AppSettings.vue:36
+#: frontend/src/views/ChangePassword.vue:16
+msgid "Change Password"
+msgstr "Changer le mot de passe"
+
+#: hrms/hr/doctype/attendance_request/attendance_request.py:195
 #, python-brace-format
 msgid "Changed the Status for Other Half from {0} to {1} via Attendance Request as the status is Half Day"
 msgstr "Statut de l'autre demi-journée modifié de {0} à {1} via une demande de présence car le statut est Demi-journée"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:172
+#: hrms/hr/doctype/attendance_request/attendance_request.py:174
 #, python-brace-format
 msgid "Changed the status from {0} to {1} and Status for Other Half to {2} via Attendance Request"
 msgstr "Changement du statut de {0} à {1} et du statut pour l'autre moitié à {2} via la demande de présence"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:175
+#: hrms/hr/doctype/attendance_request/attendance_request.py:177
 #, python-brace-format
 msgid "Changed the status from {0} to {1} via Attendance Request"
 msgstr "Changement du statut de {0} à {1} via la demande de présence"
@@ -3272,7 +3281,7 @@ msgstr "Société"
 msgid "Company Details"
 msgstr "Détails de la société"
 
-#: frontend/src/views/Profile.vue:177
+#: frontend/src/views/Profile.vue:178
 msgid "Company Information"
 msgstr "Information sur la société"
 
@@ -3398,6 +3407,10 @@ msgstr "Conférence"
 msgid "Confirm"
 msgstr "Confirmer"
 
+#: frontend/src/views/ChangePassword.vue:36
+msgid "Confirm New Password"
+msgstr "Confirmer le nouveau mot de passe"
+
 #: frontend/src/components/CheckInPanel.vue:77
 #, python-brace-format
 msgid "Confirm {0}"
@@ -3449,7 +3462,7 @@ msgstr "Consolider les types de congés"
 msgid "Contact Email"
 msgstr "Email de contact"
 
-#: frontend/src/views/Profile.vue:190
+#: frontend/src/views/Profile.vue:191
 msgid "Contact Information"
 msgstr "Informations de contact"
 
@@ -3881,6 +3894,10 @@ msgstr "Valeur actuelle de l'odomètre "
 #: hrms/hr/doctype/staffing_plan_detail/staffing_plan_detail.json
 msgid "Current Openings"
 msgstr "Ouvertures de postes actuelles"
+
+#: frontend/src/views/ChangePassword.vue:22
+msgid "Current Password"
+msgstr "Mot de passe actuel"
 
 #. Label of the current_payroll_period (Link) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
@@ -4758,7 +4775,7 @@ msgstr "Désactivez {0} ou {1} pour continuer."
 msgid "Disabled"
 msgstr "Désactivé"
 
-#: frontend/src/views/AppSettings.vue:40
+#: frontend/src/views/AppSettings.vue:65
 msgid "Disabling Push Notifications..."
 msgstr "Désactivation des notifications Push..."
 
@@ -4811,7 +4828,7 @@ msgstr "L'{0} du document a échouée"
 
 #. Label of a Desktop Icon
 #: frontend/src/components/BaseLayout.vue:9
-#: frontend/src/views/Login.vue:10
+#: frontend/src/views/Login.vue:40
 #: hrms/desktop_icon/dokos_hr.json
 msgid "Dokos HR"
 msgstr "Dokos RH"
@@ -5075,7 +5092,8 @@ msgstr "Effectif à partir du"
 #. Label of the email (Data) field in DocType 'Employee Referral'
 #. Label of the email_section (Section Break) field in DocType 'Payroll
 #. Settings'
-#: frontend/src/views/Login.vue:21
+#: frontend/src/views/ForgotPassword.vue:25
+#: frontend/src/views/Login.vue:51
 #: hrms/hr/doctype/employee_referral/employee_referral.json
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Email"
@@ -5490,7 +5508,7 @@ msgstr "Centre de coût de l'employé"
 #. Other Income'
 #. Label of the section_break_24 (Section Break) field in DocType 'Payroll
 #. Entry'
-#: frontend/src/views/Profile.vue:165
+#: frontend/src/views/Profile.vue:166
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json
 #: hrms/hr/doctype/exit_interview/exit_interview.json
@@ -6066,7 +6084,7 @@ msgstr "L'employé a été marqué absent parce qu'il n'a pas atteint le seuil d
 msgid "Employee was marked Absent for other half due to missing Employee Checkins."
 msgstr "L'employé a été marqué absent pour l'autre moitié en raison de pointages manquants."
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:482
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:481
 #, python-brace-format
 msgid "Employee {0} : {1}"
 msgstr "Employé {0} : {1}"
@@ -6074,7 +6092,7 @@ msgstr "Employé {0} : {1}"
 # | msgid ""
 # | "Employee {0} already has an active Shift {1}: {2} that overlaps within "
 # | "this period."
-#: hrms/hr/doctype/attendance_request/attendance_request.py:133
+#: hrms/hr/doctype/attendance_request/attendance_request.py:135
 #, python-brace-format
 msgid "Employee {0} already has an Attendance Request {1} that overlaps with this period"
 msgstr "L'employé {0} a déjà une demande de présence {1} qui chevauche cette période"
@@ -6308,7 +6326,7 @@ msgstr "Autoriser l'enregistrement des départs anticipés"
 msgid "Enable Late Entry Marking"
 msgstr "Autoriser un délai supplémentaire pour les enregistrement d'entrées"
 
-#: frontend/src/views/AppSettings.vue:25
+#: frontend/src/views/AppSettings.vue:50
 msgid "Enable Push Notifications"
 msgstr "Activer les notification Push"
 
@@ -6338,7 +6356,7 @@ msgstr "Activé"
 msgid "Enabled only for Employee Benefit components from Salary Structure Assignment"
 msgstr "Activé uniquement pour les composants d'avantages employé de l'affectation de structure salariale"
 
-#: frontend/src/views/AppSettings.vue:40
+#: frontend/src/views/AppSettings.vue:65
 msgid "Enabling Push Notifications..."
 msgstr "Activation des notifications Push..."
 
@@ -6476,6 +6494,10 @@ msgstr "Entrez le nombre de jours de congés que vous souhaitez allouer à la p�
 msgid "Enter yearly benefit amounts"
 msgstr "Entrez les montants d'avantages annuels"
 
+#: frontend/src/views/ForgotPassword.vue:22
+msgid "Enter your email address and we'll send you a link to reset your password."
+msgstr "Saisissez votre adresse e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe."
+
 #: frontend/src/components/FormField.vue:40
 #: frontend/src/components/FormField.vue:52
 #, python-brace-format
@@ -6488,9 +6510,9 @@ msgstr "Entrez un·e {0}"
 #: frontend/src/components/FormView.vue:590
 #: frontend/src/components/RequestActionSheet.vue:326
 #: frontend/src/utils/commonUtils.js:45
-#: frontend/src/views/AppSettings.vue:104
-#: frontend/src/views/AppSettings.vue:127
-#: frontend/src/views/AppSettings.vue:138
+#: frontend/src/views/AppSettings.vue:129
+#: frontend/src/views/AppSettings.vue:151
+#: frontend/src/views/AppSettings.vue:162
 #: hrms/hr/doctype/goal/goal_list.js:100
 #: hrms/hr/doctype/goal/goal_list.js:108
 #: hrms/overrides/company.py:38
@@ -7125,10 +7147,14 @@ msgstr "Echec de la création/validation de {0} pour les employés:"
 msgid "Failed to delete defaults for country {0}."
 msgstr "Echec de la suppression des valeurs par défaut pour le pays {0}/"
 
-#: hrms/api/__init__.py:860
+#: hrms/api/__init__.py:872
 #, python-brace-format
 msgid "Failed to download PDF: {0}"
 msgstr "Échec du téléchargement du PDF : {0}"
+
+#: frontend/src/views/ForgotPassword.vue:83
+msgid "Failed to send reset link"
+msgstr "Échec de l'envoi du lien de réinitialisation"
 
 #: hrms/hr/doctype/interview/interview.py:147
 msgid "Failed to send the Interview Reschedule notification. Please configure your email account."
@@ -7142,6 +7168,10 @@ msgstr "Echec de la configuration des valeurs par défaut pour le pays {0}"
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:488
 msgid "Failed to submit some leave policy assignments:"
 msgstr "Echec lors de la validation de certaines attribution de politiques de congés:"
+
+#: frontend/src/views/ChangePassword.vue:94
+msgid "Failed to update password"
+msgstr "Échec de la mise à jour du mot de passe"
 
 #: hrms/hr/doctype/interview/interview.py:239
 msgid "Failed to update the Job Applicant status"
@@ -7460,6 +7490,10 @@ msgstr "Employé"
 #, python-format
 msgid "For a day of leave taken, if you still pay (say) 50% of the daily salary, then enter 0.50 in this field."
 msgstr "Pour chaque congé pris, si vous payez, par exemple, 50% du salaire quotidien, entrez 0.50 dans ce champ."
+
+#: frontend/src/views/Login.vue:77
+msgid "Forgot Password?"
+msgstr "Mot de passe oublié ?"
 
 # | msgid "Formula"
 #. Label of the formula (Code) field in DocType 'Salary Component'
@@ -7832,7 +7866,7 @@ msgstr "Sans gluten"
 msgid "Go to Login"
 msgstr "Se connecter"
 
-#: frontend/src/views/Login.vue:78
+#: frontend/src/views/Login.vue:29
 msgid "Go to Reset Password page"
 msgstr "Page de réinitialisation de mot de passe"
 
@@ -8545,16 +8579,16 @@ msgstr "Taux horaire"
 msgid "Hours"
 msgstr "Heures"
 
-#: hrms/regional/india/utils.py:186
+#: hrms/regional/india/utils.py:185
 #, python-brace-format
 msgid "House rent paid days overlapping with {0}"
 msgstr "Dates de paiement du loyer en conflit avec {0}"
 
-#: hrms/regional/india/utils.py:164
+#: hrms/regional/india/utils.py:163
 msgid "House rented dates required for exemption calculation"
 msgstr "Les dates de location du logement sont requises pour le calcul de l'exemption"
 
-#: hrms/regional/india/utils.py:167
+#: hrms/regional/india/utils.py:166
 msgid "House rented dates should be atleast 15 days apart"
 msgstr "Les dates de location du logement doivent être au moins à 15 jours d'intervalle"
 
@@ -9256,7 +9290,7 @@ msgstr "Salaire additionnel invalide"
 msgid "Invalid Arrear Component"
 msgstr "Composant d'arriérés invalide"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.py:503
+#: hrms/payroll/doctype/salary_structure/salary_structure.py:501
 msgid "Invalid Benefit Amounts"
 msgstr "Montants d'avantages invalides"
 
@@ -10579,7 +10613,7 @@ msgstr "Nom de l'emplacement"
 msgid "Lodging Required"
 msgstr "Hébergement requis"
 
-#: frontend/src/views/Profile.vue:107
+#: frontend/src/views/Profile.vue:106
 #: roster/src/components/NavBar.vue:19
 msgid "Log Out"
 msgstr "Se déconnecter"
@@ -10595,8 +10629,8 @@ msgstr "Type d'enregistrement"
 msgid "Log Type is required for check-ins falling in the shift: {0}."
 msgstr "Le type de journal est obligatoire pour les enregistrements entrants du quart: {0}"
 
-#: frontend/src/views/Login.vue:14
-#: frontend/src/views/Login.vue:40
+#: frontend/src/views/Login.vue:44
+#: frontend/src/views/Login.vue:70
 msgid "Login"
 msgstr "Connexion"
 
@@ -11055,7 +11089,7 @@ msgstr "Composants de salaire manquants"
 msgid "Missing Tax Slab"
 msgstr "Tranche d'impôt sur le revenu manquante"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:307
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:311
 msgid "Missing value for filters"
 msgstr "Valeur manquante pour les filtres"
 
@@ -11371,6 +11405,10 @@ msgstr "Nouveaux congés alloués"
 msgid "New Leaves Allocated (In Days)"
 msgstr "Nouveaux congés alloués (en jours)"
 
+#: frontend/src/views/ChangePassword.vue:29
+msgid "New Password"
+msgstr "Nouveau mot de passe"
+
 #: roster/src/components/ShiftAssignmentDialog.vue:236
 msgid "New Shift Assignment"
 msgstr "Nouvelle attribution de shift"
@@ -11380,6 +11418,10 @@ msgstr "Nouvelle attribution de shift"
 msgctxt "HRMS Scan"
 msgid "New Timesheet"
 msgstr "Nouvelle feuille de temps"
+
+#: frontend/src/views/ChangePassword.vue:112
+msgid "New passwords do not match"
+msgstr "Les nouveaux mots de passe ne correspondent pas"
 
 #: frontend/src/components/CameraQR.vue:20
 msgctxt "HRMS Scan"
@@ -11618,7 +11660,7 @@ msgstr "Aucun congé alloué."
 msgid "No leaves have been allocated."
 msgstr "Aucun congé n'a été alloué"
 
-#: frontend/src/views/Login.vue:59
+#: frontend/src/views/Login.vue:97
 msgid "No login methods are available. Please contact your administrator."
 msgstr "Aucune méthode de connexion n'est disponible. Veuillez contacter votre administrateur."
 
@@ -11696,7 +11738,7 @@ msgstr "Sans produits laitiers"
 msgid "Non Taxable Earnings"
 msgstr "Revenus non taxables"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:250
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:252
 msgid "Non-Billed Hours"
 msgstr "Heures non facturées"
 
@@ -11873,11 +11915,11 @@ msgstr "N−1 (report)"
 msgid "OK"
 msgstr "OK"
 
-#: frontend/src/views/Login.vue:94
+#: frontend/src/views/Login.vue:111
 msgid "OTP Code"
 msgstr "Code OTP"
 
-#: frontend/src/views/Login.vue:85
+#: frontend/src/views/Login.vue:102
 msgid "OTP Verification"
 msgstr "Vérification OTP"
 
@@ -12180,7 +12222,7 @@ msgstr "Sur-allocation"
 msgid "Overall Average Rating"
 msgstr "Note moyenne globale"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:138
+#: hrms/hr/doctype/attendance_request/attendance_request.py:140
 msgid "Overlapping Attendance Request"
 msgstr "Les demandes de présence se chevauchent"
 
@@ -12247,12 +12289,12 @@ msgstr "Composant de salaire des heures supplémentaires"
 msgid "Overtime Slip"
 msgstr "Bulletin d'heures supplémentaires"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:483
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:482
 #, python-brace-format
 msgid "Overtime Slip Creation Error for {0}"
 msgstr "Erreur de création de bulletin d'heures supplémentaires pour {0}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:494
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:493
 msgid "Overtime Slip Creation Failed"
 msgstr "Échec de la création de bulletin d'heures supplémentaires"
 
@@ -12261,20 +12303,20 @@ msgstr "Échec de la création de bulletin d'heures supplémentaires"
 msgid "Overtime Slip Step"
 msgstr "Étape de bulletin d'heures supplémentaires"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:517
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:516
 #, python-brace-format
 msgid "Overtime Slip Submission Error for {0}"
 msgstr "Erreur de soumission de bulletin d'heures supplémentaires pour {0}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:528
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:527
 msgid "Overtime Slip Submission Failed"
 msgstr "Échec de la soumission de bulletin d'heures supplémentaires"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:523
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:522
 msgid "Overtime Slip Submitted"
 msgstr "Bulletin d'heures supplémentaires soumis"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:487
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:486
 #, python-brace-format
 msgid "Overtime Slip created for {0} employee(s)"
 msgstr "Bulletin d'heures supplémentaires créé pour {0} employé(s)"
@@ -12292,11 +12334,11 @@ msgstr "La soumission de bulletin d'heures supplémentaires est en file d'attent
 msgid "Overtime Slip:{0} has been created between {1} and {2}"
 msgstr "Bulletin d'heures supplémentaires:{0} a été créé entre {1} et {2}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:489
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:488
 msgid "Overtime Slips Created"
 msgstr "Bulletins d'heures supplémentaires créés"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:521
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:520
 #, python-brace-format
 msgid "Overtime Slips submitted for {0} employee(s)"
 msgstr "Bulletins d'heures supplémentaires soumis pour {0} employé(s)"
@@ -12451,7 +12493,7 @@ msgstr "Partiellement réclamé et remboursé"
 msgid "Passport Number"
 msgstr "Numéro de passeport"
 
-#: frontend/src/views/Login.vue:28
+#: frontend/src/views/Login.vue:58
 msgid "Password"
 msgstr "Mot de passe"
 
@@ -12467,6 +12509,10 @@ msgstr "La politique de mots de passe ne peut contenir à la fois des espaces et
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.py:50
 msgid "Password policy for Salary Slips is not set"
 msgstr "La politique de mot de passe pour les fiches de salaire n'est pas définie"
+
+#: frontend/src/views/ForgotPassword.vue:74
+msgid "Password reset link has been sent to your email."
+msgstr "Un lien de réinitialisation du mot de passe a été envoyé à votre adresse e-mail."
 
 #. Label of the pay_details_tab (Tab Break) field in DocType 'Job Opening'
 #. Label of the pay_details_section (Section Break) field in DocType 'Job
@@ -12988,9 +13034,21 @@ msgstr "Veuillez supprimer l'employé {0} pour annuler ce document"
 msgid "Please enable default incoming account before creating Daily Work Summary Group"
 msgstr "Veuillez activer un compte entrant par défaut avant de créer un groupe de récapitulatif quotidien"
 
+#: frontend/src/views/ForgotPassword.vue:109
+msgid "Please enter a valid email address"
+msgstr "Veuillez saisir une adresse e-mail valide"
+
 #: hrms/hr/doctype/staffing_plan/staffing_plan.js:98
 msgid "Please enter the designation"
 msgstr "Veuillez sélectionner un poste"
+
+#: frontend/src/views/ForgotPassword.vue:104
+msgid "Please enter your email address"
+msgstr "Veuillez saisir votre adresse e-mail"
+
+#: frontend/src/views/ChangePassword.vue:107
+msgid "Please fill all fields"
+msgstr "Veuillez remplir tous les champs"
 
 #: hrms/hr/doctype/overtime_slip/overtime_slip.js:11
 msgid "Please fill in Employee, Posting Date, and Company before fetching overtime details."
@@ -13238,7 +13296,7 @@ msgstr "Veuillez définir {0} pour l'employé {1}"
 msgid "Please set {0} for the Employee: {1}"
 msgstr "Veuillez définir {0} pour l'employé: {1}"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:306
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:310
 #, python-brace-format
 msgid "Please set {0} to get CTC report"
 msgstr "Veuillez définir {0} pour obtenir le rapport CTC"
@@ -13608,15 +13666,15 @@ msgstr "Objet & Montant"
 msgid "Purpose of Travel"
 msgstr "Raison du déplacement"
 
-#: frontend/src/views/AppSettings.vue:128
+#: frontend/src/views/AppSettings.vue:152
 msgid "Push Notification permission denied"
 msgstr "L'autorisation pour les notification Push a été refusée"
 
-#: frontend/src/views/AppSettings.vue:96
+#: frontend/src/views/AppSettings.vue:121
 msgid "Push notifications disabled"
 msgstr "Notification Push désactivées"
 
-#: frontend/src/views/AppSettings.vue:80
+#: frontend/src/views/AppSettings.vue:106
 msgid "Push notifications have been disabled on your site"
 msgstr "Les notifications Push ont été désactivées sur votre site"
 
@@ -14253,7 +14311,8 @@ msgstr "Obligatoire pour la création d'un employé"
 msgid "Reschedule Interview"
 msgstr "Re-planifier l'entretien"
 
-#: frontend/src/views/Login.vue:65
+#: frontend/src/views/ForgotPassword.vue:16
+#: frontend/src/views/Login.vue:10
 msgid "Reset Password"
 msgstr "Réinitialiser le mot de passe"
 
@@ -14660,7 +14719,7 @@ msgstr "Type de composante salariale"
 msgid "Salary Component for timesheet based payroll."
 msgstr "Composante de paie pour la rémunération basée sur la feuille de temps"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.py:476
+#: hrms/payroll/doctype/salary_structure/salary_structure.py:474
 #, python-brace-format
 msgid "Salary Component {0} cannot be selected more than once in Employee Benefits"
 msgstr "Le composant de salaire {0} ne peut pas être sélectionné plus d'une fois dans les avantages employés"
@@ -14699,7 +14758,7 @@ msgstr "Détails du salaire"
 msgid "Salary Expectation"
 msgstr "Attentes salariales"
 
-#: frontend/src/views/Profile.vue:200
+#: frontend/src/views/Profile.vue:201
 msgid "Salary Information"
 msgstr "Informations de salaire"
 
@@ -15340,6 +15399,10 @@ msgstr "Envoyer le rappel d'entretien"
 msgid "Send Leave Notification"
 msgstr "Envoyer une notification de congés"
 
+#: frontend/src/views/ForgotPassword.vue:45
+msgid "Send Reset Link"
+msgstr "Envoyer le lien de réinitialisation"
+
 #. Label of the sender (Link) field in DocType 'HR Settings'
 #. Label of the hiring_sender (Link) field in DocType 'HR Settings'
 #. Label of the sender (Link) field in DocType 'Payroll Settings'
@@ -15535,7 +15598,7 @@ msgstr "Définir {0} pour les employés sélectionnés"
 #. Label of a Workspace Sidebar Item
 #: frontend/src/views/AppSettings.vue:17
 #: frontend/src/views/Notifications.vue:38
-#: frontend/src/views/Profile.vue:87
+#: frontend/src/views/Profile.vue:86
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
 #: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/workspace_sidebar/expenses.json
@@ -16350,7 +16413,9 @@ msgstr "Les filiales ont déjà prévu {1} postes vacants pour un budget de {2}.
 #: frontend/src/components/FormView.vue:581
 #: frontend/src/components/RequestActionSheet.vue:317
 #: frontend/src/components/TimeSheetSubmitDialog.vue:146
-#: frontend/src/views/AppSettings.vue:95
+#: frontend/src/views/AppSettings.vue:120
+#: frontend/src/views/ChangePassword.vue:84
+#: frontend/src/views/ForgotPassword.vue:73
 #: hrms/hr/doctype/employee_referral/employee_referral.py:104
 #: hrms/hr/utils.py:964
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1648
@@ -16849,7 +16914,7 @@ msgstr "Aucun poste ouvert dans le plan de dotation {0}"
 msgid "There is no Salary Structure assigned to {0}. First assign a Salary Structure."
 msgstr "Aucune structure salariale n'est affectée à {0}. Affectez d'abord une structure salariale."
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.py:427
+#: hrms/payroll/doctype/salary_structure/salary_structure.py:425
 #, python-brace-format
 msgid "There's no Employee with Salary Structure: {0}. Assign {1} to an Employee to preview Salary Slip"
 msgstr "Aucun employé n'a la struture salariale: {0}. Assignez {1} à un employé pour prévisualiser une fiche de paie"
@@ -17292,7 +17357,7 @@ msgstr "Total des candidats (ce mois)"
 msgid "Total Asset Recovery Cost"
 msgstr "Coût total de recouvrement des actifs"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:227
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:229
 #: hrms/hr/report/project_profitability/project_profitability.py:197
 msgid "Total Billed Hours"
 msgstr "Total des heures facturées"
@@ -17468,7 +17533,7 @@ msgstr "Remboursement total du prêt"
 msgid "Total Net Pay"
 msgstr "Salaire net total"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:228
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:230
 msgid "Total Non-Billed Hours"
 msgstr "Total des heures non facturées"
 
@@ -17607,7 +17672,7 @@ msgstr "Le total des congés alloués ne peut pas dépasser l'allocation annuell
 msgid "Total leaves allocated is mandatory for Leave Type {0}"
 msgstr "Le nombre total de congés alloués est obligatoire pour le type de congé {0}"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.py:500
+#: hrms/payroll/doctype/salary_structure/salary_structure.py:498
 #, python-brace-format
 msgid "Total of all employee benefits cannot be greater that Max Benefits Amount {0}"
 msgstr "Le total de tous les avantages employé ne peut pas être supérieur au montant maximum des avantages {0}"
@@ -18074,7 +18139,7 @@ msgstr "Transaction non réglées"
 msgid "Unsubmitted Appraisals"
 msgstr "Evaluation non validées"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:251
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:253
 msgid "Untracked Hours"
 msgstr "Heures non suivies"
 
@@ -18116,6 +18181,10 @@ msgstr "Mettre à jour la dépense"
 msgid "Update Job Applicant"
 msgstr "Mettre à jour une candidature"
 
+#: frontend/src/views/ChangePassword.vue:55
+msgid "Update Password"
+msgstr "Mettre à jour le mot de passe"
+
 #: hrms/hr/doctype/goal/goal_tree.js:232
 #: hrms/hr/doctype/goal/goal_tree.js:238
 msgid "Update Progress"
@@ -18142,12 +18211,12 @@ msgstr "Mettre à jour les taxes"
 msgid "Update leaves"
 msgstr "Mettre à jour les congés"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:199
+#: hrms/hr/doctype/attendance_request/attendance_request.py:201
 #, python-brace-format
 msgid "Updated Status for Other Half from {0} to {1} for date {2} in the attendance record {3}"
 msgstr "Statut de l'autre demi-journée mis à jour de {0} à {1} pour la date {2} dans l'enregistrement de présence {3}"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:181
+#: hrms/hr/doctype/attendance_request/attendance_request.py:183
 #, python-brace-format
 msgid "Updated status from {0} to {1} for date {2} in the attendance record {3}"
 msgstr "Le statut a été mis à jour de {0} à {1} à la date du {2} dans la présence {3}"
@@ -18339,7 +18408,7 @@ msgstr "Entretien du Véhicule"
 msgid "Vehicle Service Item"
 msgstr "Service associé à un véhicule"
 
-#: frontend/src/views/Login.vue:106
+#: frontend/src/views/Login.vue:123
 msgid "Verify"
 msgstr "Vérifier"
 
@@ -18765,7 +18834,7 @@ msgstr "Vous ne pouvez planifier que jusqu'à {0} postes ouverts et un budget de
 msgid "You can only submit Leave Encashment for a valid encashment amount"
 msgstr "Vous pouvez uniquement valider un encaissement de congé pour un montant d'encaissement valide"
 
-#: hrms/api/__init__.py:817
+#: hrms/api/__init__.py:827
 msgid "You can only upload JPG, PNG, PDF, TXT or Microsoft documents."
 msgstr "Vous ne pouvez télécharger que des documents JPG, PNG, PDF, TXT ou des documents Microsoft."
 
@@ -18847,7 +18916,11 @@ msgstr "Votre congé a été refusé"
 msgid "Your leave request has been successfully submitted and is awaiting review by your leave approver."
 msgstr "Votre demande de congé a été soumise avec succès et est en attente de validation par votre approbateur de congés."
 
-#: frontend/src/views/Login.vue:69
+#: frontend/src/views/ChangePassword.vue:85
+msgid "Your password has been updated."
+msgstr "Votre mot de passe a été mis à jour."
+
+#: frontend/src/views/Login.vue:22
 msgid "Your password has expired. Please reset your password to continue"
 msgstr "Votre mot de passe a expiré. Veuillez réinitialiser votre mot de passe pour continuer"
 
@@ -18915,7 +18988,7 @@ msgstr "pour plus d'informations"
 msgid "here"
 msgstr "ici"
 
-#: frontend/src/views/Login.vue:22
+#: frontend/src/views/Login.vue:52
 msgid "johndoe@mail.com"
 msgstr "johndoe@mail.com"
 
@@ -18994,7 +19067,7 @@ msgstr "{0} & {1}"
 msgid "{0} & {1} more"
 msgstr "{0} & {1} de plus"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:515
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:514
 #, python-brace-format
 msgid "{0} : {1}"
 msgstr "{0} : {1}"
