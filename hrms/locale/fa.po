@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
 "POT-Creation-Date: 2026-05-31 10:16+0000\n"
-"PO-Revision-Date: 2026-06-01 14:00\n"
+"PO-Revision-Date: 2026-06-07 15:12\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Persian\n"
 "MIME-Version: 1.0\n"
@@ -297,7 +297,7 @@ msgstr "<table class='table table-bordered'><tr><th>{0}</th><th>{1}</th></tr>"
 
 #: hrms/hr/doctype/job_requisition/job_requisition.js:101
 msgid "A Job Requisition already exists for {0} requested by {1} for the same department.<br> Do you want to continue?"
-msgstr ""
+msgstr "یک درخواست شغل برای {0} که توسط {1} برای همان بخش درخواست شده است، از قبل وجود دارد.<br> آیا می‌خواهید ادامه دهید؟"
 
 #: hrms/controllers/employee_reminders.py:123
 #: hrms/controllers/employee_reminders.py:216
@@ -5446,7 +5446,7 @@ msgstr "زمان‌های شیفت نامعتبر است"
 
 #: hrms/api/roster.py:31
 msgid "Invalid employee filter: {0}"
-msgstr ""
+msgstr "فیلتر کارمند نامعتبر: {0}"
 
 #: hrms/hr/doctype/expense_claim/expense_claim.py:879
 msgid "Invalid parameters provided. Please pass the required arguments."
@@ -5454,7 +5454,7 @@ msgstr "پارامترهای نامعتبر ارائه شده است. لطفا �
 
 #: hrms/api/roster.py:40
 msgid "Invalid shift filter: {0}"
-msgstr ""
+msgstr "فیلتر شیفت نامعتبر: {0}"
 
 #. Option for the 'Status' (Select) field in DocType 'Employee Grievance'
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
