@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-05-31 10:16+0000\n"
-"PO-Revision-Date: 2026-06-01 14:00\n"
+"POT-Creation-Date: 2026-06-07 10:18+0000\n"
+"PO-Revision-Date: 2026-06-08 15:41\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Thai\n"
 "MIME-Version: 1.0\n"
@@ -1405,8 +1405,8 @@ msgstr "การตั้งค่าการเข้างาน"
 msgid "Attendance To Date"
 msgstr "วันที่เข้างานสิ้นสุด"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:187
-#: hrms/hr/doctype/attendance_request/attendance_request.py:206
+#: hrms/hr/doctype/attendance_request/attendance_request.py:189
+#: hrms/hr/doctype/attendance_request/attendance_request.py:208
 msgid "Attendance Updated"
 msgstr "อัปเดตการเข้างานแล้ว"
 
@@ -1458,11 +1458,11 @@ msgstr "บันทึกการเข้างานสำเร็จ"
 msgid "Attendance marked successfully."
 msgstr "บันทึกการเข้างานสำเร็จ."
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:225
+#: hrms/hr/doctype/attendance_request/attendance_request.py:227
 msgid "Attendance not submitted for {0} as it is a Holiday."
 msgstr "ไม่สามารถส่งการเข้างานสำหรับ {0} เนื่องจากเป็นวันหยุด"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:234
+#: hrms/hr/doctype/attendance_request/attendance_request.py:236
 msgid "Attendance not submitted for {0} as {1} is on leave."
 msgstr "ไม่สามารถส่งการเข้างานสำหรับ {0} เนื่องจาก {1} ลา"
 
@@ -1557,11 +1557,11 @@ msgstr "คะแนนเฉลี่ยของทักษะที่แส
 msgid "Avg Feedback Score"
 msgstr "คะแนนข้อเสนอแนะเฉลี่ย"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:218
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:220
 msgid "Avg Utilization"
 msgstr "การใช้งานเฉลี่ย"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:224
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:226
 msgid "Avg Utilization (Billed Only)"
 msgstr "การใช้งานเฉลี่ย (เฉพาะที่เรียกเก็บเงิน)"
 
@@ -1659,7 +1659,7 @@ msgstr "สวัสดิการ"
 msgid "Bill Amount"
 msgstr "จำนวนเงินในบิล"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:249
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:251
 msgid "Billed Hours"
 msgstr "ชั่วโมงที่เรียกเก็บเงิน"
 
@@ -1772,7 +1772,7 @@ msgstr "โดยค่าเริ่มต้น คะแนนสุดท�
 msgid "CTC"
 msgstr "CTC"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:61
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:62
 msgid "CTC Missing for Employee"
 msgstr ""
 
@@ -1899,15 +1899,15 @@ msgstr "ลากิจ"
 msgid "Cause of Grievance"
 msgstr "สาเหตุของความคับข้องใจ"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:192
+#: hrms/hr/doctype/attendance_request/attendance_request.py:194
 msgid "Changed the Status for Other Half from {0} to {1} via Attendance Request as the status is Half Day"
 msgstr ""
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:171
+#: hrms/hr/doctype/attendance_request/attendance_request.py:173
 msgid "Changed the status from {0} to {1} and Status for Other Half to {2} via Attendance Request"
 msgstr "เปลี่ยนสถานะจาก {0} เป็น {1} และสถานะสำหรับคู่สมรสเป็น {2} ผ่านการร้องขอการเข้าร่วม"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:175
+#: hrms/hr/doctype/attendance_request/attendance_request.py:177
 msgid "Changed the status from {0} to {1} via Attendance Request"
 msgstr "เปลี่ยนสถานะจาก {0} เป็น {1} ผ่านคำขอการเข้างาน"
 
@@ -2065,7 +2065,7 @@ msgstr "ปิดในวันที่:"
 msgid "Closing Notes"
 msgstr "หมายเหตุการปิด"
 
-#: frontend/src/views/Profile.vue:177
+#: frontend/src/views/Profile.vue:178
 msgid "Company Information"
 msgstr "ข้อมูลบริษัท"
 
@@ -2355,6 +2355,10 @@ msgstr "ค่ามาตรวัดระยะทางปัจจุบั
 #: hrms/hr/doctype/staffing_plan_detail/staffing_plan_detail.json
 msgid "Current Openings"
 msgstr "ตำแหน่งงานว่างปัจจุบัน"
+
+#: frontend/src/views/ChangePassword.vue:22
+msgid "Current Password"
+msgstr ""
 
 #. Label of the current_payroll_period (Link) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
@@ -2665,7 +2669,7 @@ msgstr "ปิดใช้งาน {0} สำหรับองค์ประ�
 msgid "Disable {0} or {1} to proceed."
 msgstr "ปิดใช้งาน {0} หรือ {1} เพื่อดำเนินการต่อ"
 
-#: frontend/src/views/AppSettings.vue:40
+#: frontend/src/views/AppSettings.vue:65
 msgid "Disabling Push Notifications..."
 msgstr "กำลังปิดใช้งานการแจ้งเตือนแบบพุช..."
 
@@ -3019,7 +3023,7 @@ msgstr "ศูนย์ต้นทุนของพนักงาน"
 #. Other Income'
 #. Label of the section_break_24 (Section Break) field in DocType 'Payroll
 #. Entry'
-#: frontend/src/views/Profile.vue:165
+#: frontend/src/views/Profile.vue:166
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json
 #: hrms/hr/doctype/exit_interview/exit_interview.json
@@ -3416,11 +3420,11 @@ msgstr "พนักงานถูกบันทึกว่าขาดงา
 msgid "Employee was marked Absent for other half due to missing Employee Checkins."
 msgstr "พนักงานถูกบันทึกว่าขาดงานอีกครึ่งวันเนื่องจากไม่มีการบันทึกเวลาเข้างาน"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:480
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:479
 msgid "Employee {0} : {1}"
 msgstr "พนักงาน {0} : {1}"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:133
+#: hrms/hr/doctype/attendance_request/attendance_request.py:135
 msgid "Employee {0} already has an Attendance Request {1} that overlaps with this period"
 msgstr "พนักงาน {0} มีคำขอการเข้างาน {1} ที่ทับซ้อนกับช่วงเวลานี้อยู่แล้ว"
 
@@ -3561,7 +3565,7 @@ msgstr "เปิดใช้งานการบันทึกการออ
 msgid "Enable Late Entry Marking"
 msgstr "เปิดใช้งานการบันทึกการเข้างานสาย"
 
-#: frontend/src/views/AppSettings.vue:25
+#: frontend/src/views/AppSettings.vue:50
 msgid "Enable Push Notifications"
 msgstr "เปิดใช้งานการแจ้งเตือนแบบพุช"
 
@@ -3583,7 +3587,7 @@ msgstr "เปิดใช้งานเพื่อใช้ตัวคูณ
 msgid "Enabled only for Employee Benefit components from Salary Structure Assignment"
 msgstr "เปิดใช้งานเฉพาะสำหรับส่วนประกอบสวัสดิการพนักงานจากการกำหนดโครงสร้างเงินเดือนเท่านั้น"
 
-#: frontend/src/views/AppSettings.vue:40
+#: frontend/src/views/AppSettings.vue:65
 msgid "Enabling Push Notifications..."
 msgstr "กำลังเปิดใช้งานการแจ้งเตือนแบบพุช..."
 
@@ -3656,6 +3660,10 @@ msgstr "ป้อนจำนวนวันลาที่คุณต้อง
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
 msgid "Enter yearly benefit amounts"
 msgstr "ป้อนจำนวนผลประโยชน์รายปี"
+
+#: frontend/src/views/ForgotPassword.vue:22
+msgid "Enter your email address and we'll send you a link to reset your password."
+msgstr ""
 
 #: frontend/src/components/FormField.vue:40
 #: frontend/src/components/FormField.vue:52
@@ -4097,9 +4105,13 @@ msgstr "ไม่สามารถสร้าง/ส่ง {0} สำหรั
 msgid "Failed to delete defaults for country {0}."
 msgstr "ไม่สามารถลบค่าเริ่มต้นสำหรับประเทศ {0} ได้"
 
-#: hrms/api/__init__.py:784
+#: hrms/api/__init__.py:796
 msgid "Failed to download PDF: {0}"
 msgstr "ไม่สามารถดาวน์โหลด PDF: {0}"
+
+#: frontend/src/views/ForgotPassword.vue:83
+msgid "Failed to send reset link"
+msgstr ""
 
 #: hrms/hr/doctype/interview/interview.py:146
 msgid "Failed to send the Interview Reschedule notification. Please configure your email account."
@@ -4112,6 +4124,10 @@ msgstr "ไม่สามารถตั้งค่าเริ่มต้น
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:485
 msgid "Failed to submit some leave policy assignments:"
 msgstr "ไม่สามารถส่งการมอบหมายนโยบายการลาบางรายการได้:"
+
+#: frontend/src/views/ChangePassword.vue:94
+msgid "Failed to update password"
+msgstr "ไม่สามารถอัปเดตรหัสผ่านได้"
 
 #: hrms/hr/doctype/interview/interview.py:239
 msgid "Failed to update the Job Applicant status"
@@ -4367,7 +4383,7 @@ msgstr "สำหรับการลา 1 วัน หากคุณยั�
 msgid "Formula"
 msgstr "สูตร"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:227
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:229
 msgid "Formula/Amount"
 msgstr ""
 
@@ -4565,7 +4581,7 @@ msgstr "ปราศจากกลูเตน"
 msgid "Go to Login"
 msgstr "ไปที่หน้าเข้าสู่ระบบ"
 
-#: frontend/src/views/Login.vue:72
+#: frontend/src/views/Login.vue:29
 msgid "Go to Reset Password page"
 msgstr "ไปที่หน้ารีเซ็ตรหัสผ่าน"
 
@@ -4903,15 +4919,15 @@ msgstr "อัตราต่อชั่วโมง (สกุลเงิน�
 msgid "Hourly Rate"
 msgstr "อัตราค่าจ้างรายชั่วโมง"
 
-#: hrms/regional/india/utils.py:184
+#: hrms/regional/india/utils.py:183
 msgid "House rent paid days overlapping with {0}"
 msgstr "วันที่จ่ายค่าเช่าบ้านทับซ้อนกับ {0}"
 
-#: hrms/regional/india/utils.py:162
+#: hrms/regional/india/utils.py:161
 msgid "House rented dates required for exemption calculation"
 msgstr "ต้องระบุวันที่เช่าบ้านเพื่อคำนวณการยกเว้น"
 
-#: hrms/regional/india/utils.py:165
+#: hrms/regional/india/utils.py:164
 msgid "House rented dates should be atleast 15 days apart"
 msgstr "วันที่เช่าบ้านควรห่างกันอย่างน้อย 15 วัน"
 
@@ -6420,7 +6436,7 @@ msgstr "ที่ตั้ง / รหัสอุปกรณ์"
 msgid "Lodging Required"
 msgstr "ต้องการที่พัก"
 
-#: frontend/src/views/Profile.vue:107
+#: frontend/src/views/Profile.vue:106
 msgid "Log Out"
 msgstr "ออกจากระบบ"
 
@@ -6438,7 +6454,7 @@ msgstr "ประเภทบันทึกเป็นสิ่งจำเป
 msgid "Login Failed"
 msgstr "เข้าสู่ระบบล้มเหลว"
 
-#: frontend/src/views/Login.vue:8
+#: frontend/src/views/Login.vue:38
 msgid "Login to Frappe HR"
 msgstr "เข้าสู่ระบบ Frappe HR"
 
@@ -6474,6 +6490,10 @@ msgstr "แบบคำขอสิทธิประโยชน์ตามข
 #: hrms/public/js/utils/index.js:37
 msgid "Mandatory fields required for this action:"
 msgstr "ฟิลด์ที่จำเป็นสำหรับการดำเนินการนี้:"
+
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.js:213
+msgid "Mandatory fields required in {0}"
+msgstr "ฟิลด์ที่จำเป็นใน {0}"
 
 #. Option for the 'KRA Evaluation Method' (Select) field in DocType 'Appraisal
 #. Cycle'
@@ -6743,7 +6763,7 @@ msgstr "ส่วนประกอบเงินเดือนที่ขา
 msgid "Missing Tax Slab"
 msgstr "ไม่พบขั้นภาษี"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:311
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:313
 msgid "Missing value for filters"
 msgstr ""
 
@@ -6888,6 +6908,10 @@ msgstr "วันลาใหม่ที่จัดสรร"
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 msgid "New Leaves Allocated (In Days)"
 msgstr "วันลาใหม่ที่จัดสรร (เป็นวัน)"
+
+#: frontend/src/views/ChangePassword.vue:112
+msgid "New passwords do not match"
+msgstr ""
 
 #. Description of the 'Create Shifts After' (Date) field in DocType 'Shift
 #. Schedule Assignment'
@@ -7064,7 +7088,7 @@ msgstr "ไม่พบบันทึกการลาสำหรับพน
 msgid "No leaves have been allocated."
 msgstr "ยังไม่มีการจัดสรรวันลา"
 
-#: frontend/src/views/Login.vue:53
+#: frontend/src/views/Login.vue:91
 msgid "No login methods are available. Please contact your administrator."
 msgstr "ไม่มีวิธีการเข้าสู่ระบบให้บริการ กรุณาติดต่อผู้ดูแลระบบของคุณ"
 
@@ -7120,7 +7144,7 @@ msgstr "ไม่ใช่บันทึกประจำวัน"
 msgid "Non Taxable Earnings"
 msgstr "รายรับที่ไม่ต้องเสียภาษี"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:250
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:252
 msgid "Non-Billed Hours"
 msgstr "ชั่วโมงที่ไม่ได้เรียกเก็บเงิน"
 
@@ -7207,11 +7231,11 @@ msgstr "จำนวนรอบการระงับ"
 msgid "Number of leaves eligible for encashment based on leave type settings"
 msgstr "จำนวนวันลาที่มีสิทธิ์แลกเป็นเงินสดตามการตั้งค่าประเภทการลา"
 
-#: frontend/src/views/Login.vue:88
+#: frontend/src/views/Login.vue:105
 msgid "OTP Code"
 msgstr "รหัส OTP"
 
-#: frontend/src/views/Login.vue:79
+#: frontend/src/views/Login.vue:96
 msgid "OTP Verification"
 msgstr "การยืนยัน OTP"
 
@@ -7403,7 +7427,7 @@ msgstr "การจัดสรรเกิน"
 msgid "Overall Average Rating"
 msgstr "คะแนนเฉลี่ยโดยรวม"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:138
+#: hrms/hr/doctype/attendance_request/attendance_request.py:140
 msgid "Overlapping Attendance Request"
 msgstr "คำขอการเข้างานทับซ้อน"
 
@@ -7469,11 +7493,11 @@ msgstr "ส่วนประกอบเงินเดือนค่าล่
 msgid "Overtime Slip"
 msgstr "การล่วงเวลาตกหล่น"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:481
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:480
 msgid "Overtime Slip Creation Error for {0}"
 msgstr "ข้อผิดพลาดในการสร้างสลิปค่าล่วงเวลาสำหรับ {0}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:492
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:491
 msgid "Overtime Slip Creation Failed"
 msgstr "การสร้างสลิปค่าล่วงเวลาล้มเหลว"
 
@@ -7482,19 +7506,19 @@ msgstr "การสร้างสลิปค่าล่วงเวลาล
 msgid "Overtime Slip Step"
 msgstr "การลื่นไถลเกินเวลา"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:515
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:514
 msgid "Overtime Slip Submission Error for {0}"
 msgstr "ข้อผิดพลาดในการส่งข้อมูลการทำงานล่วงเวลาสำหรับ {0}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:526
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:525
 msgid "Overtime Slip Submission Failed"
 msgstr "การส่งแบบฟอร์มการทำงานล่วงเวลาล้มเหลว"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:521
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:520
 msgid "Overtime Slip Submitted"
 msgstr "ส่งแบบฟอร์มการทำงานล่วงเวลา"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:485
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:484
 msgid "Overtime Slip created for {0} employee(s)"
 msgstr "เอกสารการล่วงเวลา สร้างขึ้นสำหรับพนักงานของ {0}"
 
@@ -7510,11 +7534,11 @@ msgstr "การส่งเอกสารการทำงานล่วง
 msgid "Overtime Slip:{0} has been created between {1} and {2}"
 msgstr "การล่วงเวลา:{0} ได้ถูกสร้างขึ้นระหว่าง {1} และ {2}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:487
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:486
 msgid "Overtime Slips Created"
 msgstr "สร้างสลิปค่าล่วงเวลา"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:519
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:518
 msgid "Overtime Slips submitted for {0} employee(s)"
 msgstr "ใบแจ้งการทำงานล่วงเวลาที่ส่งสำหรับพนักงานที่ {0}"
 
@@ -7614,6 +7638,10 @@ msgstr "นโยบายรหัสผ่านต้องไม่มีช
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.py:50
 msgid "Password policy for Salary Slips is not set"
 msgstr "ไม่ได้ตั้งค่านโยบายรหัสผ่านสำหรับสลิปเงินเดือน"
+
+#: frontend/src/views/ForgotPassword.vue:74
+msgid "Password reset link has been sent to your email."
+msgstr ""
 
 #. Label of the pay_details_tab (Tab Break) field in DocType 'Job Opening'
 #. Label of the pay_details_section (Section Break) field in DocType 'Job
@@ -7893,7 +7921,7 @@ msgstr "แบบสอบถามที่รอดำเนินการ"
 msgid "Percent Deduction"
 msgstr "การหักเป็นเปอร์เซ็นต์"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:250
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:252
 msgid "Percent of CTC (%)"
 msgstr ""
 
@@ -7951,9 +7979,21 @@ msgstr "โปรดลบพนักงาน {0} เพื่อยกเล�
 msgid "Please enable default incoming account before creating Daily Work Summary Group"
 msgstr "โปรดเปิดใช้งานบัญชีขาเข้าเริ่มต้นก่อนสร้างกลุ่มสรุปงานรายวัน"
 
+#: frontend/src/views/ForgotPassword.vue:109
+msgid "Please enter a valid email address"
+msgstr ""
+
 #: hrms/hr/doctype/staffing_plan/staffing_plan.js:97
 msgid "Please enter the designation"
 msgstr "โปรดป้อนตำแหน่ง"
+
+#: frontend/src/views/ForgotPassword.vue:104
+msgid "Please enter your email address"
+msgstr ""
+
+#: frontend/src/views/ChangePassword.vue:107
+msgid "Please fill all fields"
+msgstr ""
 
 #: hrms/hr/doctype/overtime_slip/overtime_slip.js:11
 msgid "Please fill in Employee, Posting Date, and Company before fetching overtime details."
@@ -8107,7 +8147,7 @@ msgstr "กรุณาตั้งช่วงวันที่ให้ไม
 msgid "Please set account in Salary Component {0}"
 msgstr "โปรดตั้งค่าบัญชีในองค์ประกอบเงินเดือน {0}"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:53
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:54
 msgid "Please set cost to company(CTC) for employee {0} in the {1}"
 msgstr ""
 
@@ -8164,7 +8204,7 @@ msgstr "โปรดตั้งค่า {0} สำหรับพนักง�
 msgid "Please set {0} for the Employee: {1}"
 msgstr "โปรดตั้งค่า {0} สำหรับพนักงาน: {1}"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:310
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:312
 msgid "Please set {0} to get CTC report"
 msgstr ""
 
@@ -8405,15 +8445,15 @@ msgstr "วัตถุประสงค์และจำนวนเงิน
 msgid "Purpose of Travel"
 msgstr "วัตถุประสงค์การเดินทาง"
 
-#: frontend/src/views/AppSettings.vue:128
+#: frontend/src/views/AppSettings.vue:152
 msgid "Push Notification permission denied"
 msgstr "การอนุญาตการแจ้งเตือนแบบพุชถูกปฏิเสธ"
 
-#: frontend/src/views/AppSettings.vue:96
+#: frontend/src/views/AppSettings.vue:121
 msgid "Push notifications disabled"
 msgstr "การแจ้งเตือนแบบพุชถูกปิดใช้งาน"
 
-#: frontend/src/views/AppSettings.vue:80
+#: frontend/src/views/AppSettings.vue:106
 msgid "Push notifications have been disabled on your site"
 msgstr "การแจ้งเตือนแบบพุชถูกปิดใช้งานบนไซต์ของคุณ"
 
@@ -9011,7 +9051,7 @@ msgstr "รายละเอียดเงินเดือน"
 msgid "Salary Expectation"
 msgstr "เงินเดือนที่คาดหวัง"
 
-#: frontend/src/views/Profile.vue:200
+#: frontend/src/views/Profile.vue:201
 msgid "Salary Information"
 msgstr "ข้อมูลเงินเดือน"
 
@@ -9185,7 +9225,7 @@ msgstr "โครงสร้างเงินเดือน"
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.js:8
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.js:34
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.js:51
 #: hrms/payroll/workspace/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Structure Assignment"
@@ -9498,6 +9538,10 @@ msgstr "ส่งการแจ้งเตือนการสัมภาษ
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Send Leave Notification"
 msgstr "ส่งการแจ้งเตือนการลา"
+
+#: frontend/src/views/ForgotPassword.vue:45
+msgid "Send Reset Link"
+msgstr ""
 
 #. Label of the sender_copy (Link) field in DocType 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
@@ -10750,7 +10794,7 @@ msgstr "การชำระคืนเงินกู้ทั้งหมด
 msgid "Total Net Pay"
 msgstr "รายรับสุทธิทั้งหมด"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:228
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:230
 msgid "Total Non-Billed Hours"
 msgstr "ชั่วโมงที่ไม่ได้เรียกเก็บเงินทั้งหมด"
 
@@ -11156,7 +11200,7 @@ msgstr "ธุรกรรมที่ยังไม่ได้ชำระ"
 msgid "Unsubmitted Appraisals"
 msgstr "การประเมินที่ยังไม่ได้ส่ง"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:251
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:253
 msgid "Untracked Hours"
 msgstr "ชั่วโมงที่ไม่ได้ติดตาม"
 
@@ -11209,11 +11253,11 @@ msgstr "อัปเดตสถานะ"
 msgid "Update Tax"
 msgstr "อัปเดตภาษี"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:198
+#: hrms/hr/doctype/attendance_request/attendance_request.py:200
 msgid "Updated Status for Other Half from {0} to {1} for date {2} in the attendance record {3}"
 msgstr ""
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:181
+#: hrms/hr/doctype/attendance_request/attendance_request.py:183
 msgid "Updated status from {0} to {1} for date {2} in the attendance record {3}"
 msgstr "อัปเดตสถานะจาก {0} เป็น {1} สำหรับวันที่ {2} ในบันทึกการเข้างาน {3}"
 
@@ -11604,7 +11648,7 @@ msgstr "คุณสามารถวางแผนได้สูงสุด
 msgid "You can only submit Leave Encashment for a valid encashment amount"
 msgstr "คุณสามารถส่งการแลกวันลาเป็นเงินสดได้เฉพาะสำหรับจำนวนเงินที่ถูกต้องเท่านั้น"
 
-#: hrms/api/__init__.py:741
+#: hrms/api/__init__.py:751
 msgid "You can only upload JPG, PNG, PDF, TXT or Microsoft documents."
 msgstr "คุณสามารถอัปโหลดได้เฉพาะเอกสาร JPG, PNG, PDF, TXT หรือ Microsoft เท่านั้น"
 
@@ -11661,7 +11705,11 @@ msgstr "คุณมาทำงานเพียงครึ่งวันใ
 msgid "Your Interview session is rescheduled from {0} {1} - {2} to {3} {4} - {5}"
 msgstr "การสัมภาษณ์ของคุณถูกเลื่อนจาก {0} เวลา {1} - {2} เป็น {3} เวลา {4} - {5}"
 
-#: frontend/src/views/Login.vue:63
+#: frontend/src/views/ChangePassword.vue:85
+msgid "Your password has been updated."
+msgstr ""
+
+#: frontend/src/views/Login.vue:22
 msgid "Your password has expired. Please reset your password to continue"
 msgstr "รหัสผ่านของคุณหมดอายุแล้ว โปรดรีเซ็ตรหัสผ่านเพื่อดำเนินการต่อ"
 
@@ -11697,7 +11745,7 @@ msgstr "สร้างแล้ว"
 msgid "here"
 msgstr "ที่นี่"
 
-#: frontend/src/views/Login.vue:16
+#: frontend/src/views/Login.vue:46
 msgid "johndoe@mail.com"
 msgstr "johndoe@mail.com"
 
@@ -11760,7 +11808,7 @@ msgstr "{0} และ {1}"
 msgid "{0} & {1} more"
 msgstr "{0} และอีก {1}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:513
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:512
 msgid "{0} : {1}"
 msgstr "{0} : {1}"
 
