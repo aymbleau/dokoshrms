@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-05-31 10:16+0000\n"
-"PO-Revision-Date: 2026-06-01 14:01\n"
+"POT-Creation-Date: 2026-06-07 10:18+0000\n"
+"PO-Revision-Date: 2026-06-08 15:41\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Vietnamese\n"
 "MIME-Version: 1.0\n"
@@ -1405,8 +1405,8 @@ msgstr "Cài đặt chấm công"
 msgid "Attendance To Date"
 msgstr "Đến ngày chấm công"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:187
-#: hrms/hr/doctype/attendance_request/attendance_request.py:206
+#: hrms/hr/doctype/attendance_request/attendance_request.py:189
+#: hrms/hr/doctype/attendance_request/attendance_request.py:208
 msgid "Attendance Updated"
 msgstr "Chấm công đã cập nhật"
 
@@ -1458,11 +1458,11 @@ msgstr "Đánh dấu chấm công thành công"
 msgid "Attendance marked successfully."
 msgstr "Điểm danh được đánh dấu thành công."
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:225
+#: hrms/hr/doctype/attendance_request/attendance_request.py:227
 msgid "Attendance not submitted for {0} as it is a Holiday."
 msgstr "Chấm công không được gửi cho {0} vì là ngày lễ."
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:234
+#: hrms/hr/doctype/attendance_request/attendance_request.py:236
 msgid "Attendance not submitted for {0} as {1} is on leave."
 msgstr "Chấm công không được gửi cho {0} vì {1} đang nghỉ phép."
 
@@ -1557,11 +1557,11 @@ msgstr "Đánh giá trung bình của các kỹ năng được thể hiện"
 msgid "Avg Feedback Score"
 msgstr "Điểm phản hồi TB"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:218
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:220
 msgid "Avg Utilization"
 msgstr "Sử dụng TB"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:224
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:226
 msgid "Avg Utilization (Billed Only)"
 msgstr "Sử dụng TB (Chỉ đã lập hóa đơn)"
 
@@ -1659,7 +1659,7 @@ msgstr "Phúc lợi"
 msgid "Bill Amount"
 msgstr "Số tiền thanh toán"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:249
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:251
 msgid "Billed Hours"
 msgstr "Giờ đã lập hóa đơn"
 
@@ -1772,7 +1772,7 @@ msgstr "Theo mặc định, Điểm cuối được tính là trung bình của 
 msgid "CTC"
 msgstr "Chi phí cho công ty"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:61
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:62
 msgid "CTC Missing for Employee"
 msgstr ""
 
@@ -1899,15 +1899,15 @@ msgstr "Nghỉ phép ngẫu nhiên"
 msgid "Cause of Grievance"
 msgstr "Nguyên nhân khiếu nại"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:192
+#: hrms/hr/doctype/attendance_request/attendance_request.py:194
 msgid "Changed the Status for Other Half from {0} to {1} via Attendance Request as the status is Half Day"
 msgstr ""
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:171
+#: hrms/hr/doctype/attendance_request/attendance_request.py:173
 msgid "Changed the status from {0} to {1} and Status for Other Half to {2} via Attendance Request"
 msgstr "Đã thay đổi trạng thái từ {0} thành {1} và Trạng thái cho Nửa còn lại thành {2} qua Yêu cầu chấm công"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:175
+#: hrms/hr/doctype/attendance_request/attendance_request.py:177
 msgid "Changed the status from {0} to {1} via Attendance Request"
 msgstr "Đã thay đổi trạng thái từ {0} thành {1} qua Yêu cầu chấm công"
 
@@ -2065,7 +2065,7 @@ msgstr "Đóng vào:"
 msgid "Closing Notes"
 msgstr "Ghi chú đóng"
 
-#: frontend/src/views/Profile.vue:177
+#: frontend/src/views/Profile.vue:178
 msgid "Company Information"
 msgstr "Thông tin công ty"
 
@@ -2355,6 +2355,10 @@ msgstr "Giá trị đồng hồ đo đường hiện tại "
 #: hrms/hr/doctype/staffing_plan_detail/staffing_plan_detail.json
 msgid "Current Openings"
 msgstr "Vị trí hiện tại"
+
+#: frontend/src/views/ChangePassword.vue:22
+msgid "Current Password"
+msgstr ""
 
 #. Label of the current_payroll_period (Link) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
@@ -2665,7 +2669,7 @@ msgstr "Vô hiệu hóa {0} cho thành phần {1}, để ngăn số tiền bị 
 msgid "Disable {0} or {1} to proceed."
 msgstr "Vô hiệu hóa {0} hoặc {1} để tiếp tục."
 
-#: frontend/src/views/AppSettings.vue:40
+#: frontend/src/views/AppSettings.vue:65
 msgid "Disabling Push Notifications..."
 msgstr "Đang tắt thông báo đẩy..."
 
@@ -3019,7 +3023,7 @@ msgstr "Trung tâm chi phí nhân viên"
 #. Other Income'
 #. Label of the section_break_24 (Section Break) field in DocType 'Payroll
 #. Entry'
-#: frontend/src/views/Profile.vue:165
+#: frontend/src/views/Profile.vue:166
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json
 #: hrms/hr/doctype/exit_interview/exit_interview.json
@@ -3420,11 +3424,11 @@ msgstr "Nhân viên được đánh dấu Vắng mặt do không đạt ngưỡn
 msgid "Employee was marked Absent for other half due to missing Employee Checkins."
 msgstr "Nhân viên được đánh dấu Vắng mặt nửa ca còn lại do thiếu Checkin nhân viên."
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:480
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:479
 msgid "Employee {0} : {1}"
 msgstr "Nhân viên {0} : {1}"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:133
+#: hrms/hr/doctype/attendance_request/attendance_request.py:135
 msgid "Employee {0} already has an Attendance Request {1} that overlaps with this period"
 msgstr "Nhân viên {0} đã có Yêu cầu chấm công {1} trùng lập với kỳ này"
 
@@ -3565,7 +3569,7 @@ msgstr "Bật đánh dấu về sớm"
 msgid "Enable Late Entry Marking"
 msgstr "Bật đánh dấu đi muộn"
 
-#: frontend/src/views/AppSettings.vue:25
+#: frontend/src/views/AppSettings.vue:50
 msgid "Enable Push Notifications"
 msgstr "Bật thông báo đẩy"
 
@@ -3587,7 +3591,7 @@ msgstr "Bật tùy chọn này để sử dụng hệ số cụ thể cho ngày 
 msgid "Enabled only for Employee Benefit components from Salary Structure Assignment"
 msgstr "Chỉ được bật cho các thành phần phúc lợi nhân viên từ Phân bổ cấu trúc lương"
 
-#: frontend/src/views/AppSettings.vue:40
+#: frontend/src/views/AppSettings.vue:65
 msgid "Enabling Push Notifications..."
 msgstr "Đang bật thông báo đẩy..."
 
@@ -3660,6 +3664,10 @@ msgstr "Nhập số ngày phép bạn muốn phân bổ cho kỳ này."
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
 msgid "Enter yearly benefit amounts"
 msgstr "Nhập số tiền phúc lợi hàng năm"
+
+#: frontend/src/views/ForgotPassword.vue:22
+msgid "Enter your email address and we'll send you a link to reset your password."
+msgstr ""
 
 #: frontend/src/components/FormField.vue:40
 #: frontend/src/components/FormField.vue:52
@@ -4101,9 +4109,13 @@ msgstr "Không thể tạo/gửi {0} cho nhân viên:"
 msgid "Failed to delete defaults for country {0}."
 msgstr "Không thể xóa mặc định cho quốc gia {0}."
 
-#: hrms/api/__init__.py:784
+#: hrms/api/__init__.py:796
 msgid "Failed to download PDF: {0}"
 msgstr "Không thể tải PDF: {0}"
+
+#: frontend/src/views/ForgotPassword.vue:83
+msgid "Failed to send reset link"
+msgstr ""
 
 #: hrms/hr/doctype/interview/interview.py:146
 msgid "Failed to send the Interview Reschedule notification. Please configure your email account."
@@ -4116,6 +4128,10 @@ msgstr "Không thể thiết lập mặc định cho quốc gia {0}."
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:485
 msgid "Failed to submit some leave policy assignments:"
 msgstr "Không thể gửi một số phân bổ chính sách nghỉ phép:"
+
+#: frontend/src/views/ChangePassword.vue:94
+msgid "Failed to update password"
+msgstr "Không cập nhật được mật khẩu"
 
 #: hrms/hr/doctype/interview/interview.py:239
 msgid "Failed to update the Job Applicant status"
@@ -4371,7 +4387,7 @@ msgstr "Cho một ngày nghỉ phép, nếu bạn vẫn trả (ví dụ) 50% lư
 msgid "Formula"
 msgstr "Công thức"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:227
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:229
 msgid "Formula/Amount"
 msgstr ""
 
@@ -4569,7 +4585,7 @@ msgstr "Không gluten"
 msgid "Go to Login"
 msgstr "Đến trang đăng nhập"
 
-#: frontend/src/views/Login.vue:72
+#: frontend/src/views/Login.vue:29
 msgid "Go to Reset Password page"
 msgstr "Đến trang đặt lại mật khẩu"
 
@@ -4907,15 +4923,15 @@ msgstr "Lương theo giờ (Tiền tệ công ty)"
 msgid "Hourly Rate"
 msgstr "Lương theo giờ"
 
-#: hrms/regional/india/utils.py:184
+#: hrms/regional/india/utils.py:183
 msgid "House rent paid days overlapping with {0}"
 msgstr "Ngày trả tiền thuê nhà trùng lặp với {0}"
 
-#: hrms/regional/india/utils.py:162
+#: hrms/regional/india/utils.py:161
 msgid "House rented dates required for exemption calculation"
 msgstr "Ngày thuê nhà bắt buộc để tính miễn thuế"
 
-#: hrms/regional/india/utils.py:165
+#: hrms/regional/india/utils.py:164
 msgid "House rented dates should be atleast 15 days apart"
 msgstr "Ngày thuê nhà phải cách nhau ít nhất 15 ngày"
 
@@ -6424,7 +6440,7 @@ msgstr "Vị trí / Mã thiết bị"
 msgid "Lodging Required"
 msgstr "Yêu cầu lưu trú"
 
-#: frontend/src/views/Profile.vue:107
+#: frontend/src/views/Profile.vue:106
 msgid "Log Out"
 msgstr "Đăng xuất"
 
@@ -6442,7 +6458,7 @@ msgstr "Loại log là bắt buộc cho check-ins thuộc ca: {0}."
 msgid "Login Failed"
 msgstr "Đăng nhập thất bại"
 
-#: frontend/src/views/Login.vue:8
+#: frontend/src/views/Login.vue:38
 msgid "Login to Frappe HR"
 msgstr "Đăng nhập vào Frappe HR"
 
@@ -6478,6 +6494,10 @@ msgstr "Đơn xin phúc lợi bắt buộc"
 #: hrms/public/js/utils/index.js:37
 msgid "Mandatory fields required for this action:"
 msgstr "Các trường bắt buộc cho hành động này:"
+
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.js:213
+msgid "Mandatory fields required in {0}"
+msgstr "Các trường bắt buộc phải có trong {0}"
 
 #. Option for the 'KRA Evaluation Method' (Select) field in DocType 'Appraisal
 #. Cycle'
@@ -6747,7 +6767,7 @@ msgstr "Thiếu thành phần lương"
 msgid "Missing Tax Slab"
 msgstr "Thiếu bậc thuế"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:311
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:313
 msgid "Missing value for filters"
 msgstr ""
 
@@ -6892,6 +6912,10 @@ msgstr "Số Ngày Nghỉ Mới Được Phân Bổ"
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 msgid "New Leaves Allocated (In Days)"
 msgstr "Số Ngày Nghỉ Mới Được Phân Bổ"
+
+#: frontend/src/views/ChangePassword.vue:112
+msgid "New passwords do not match"
+msgstr ""
 
 #. Description of the 'Create Shifts After' (Date) field in DocType 'Shift
 #. Schedule Assignment'
@@ -7068,7 +7092,7 @@ msgstr "Không Tìm Thấy Bản Ghi Nghỉ Cho Nhân Viên {0} Vào {1}"
 msgid "No leaves have been allocated."
 msgstr "Chưa Có Ngày Nghỉ Nào Được Phân Bổ."
 
-#: frontend/src/views/Login.vue:53
+#: frontend/src/views/Login.vue:91
 msgid "No login methods are available. Please contact your administrator."
 msgstr "Không Có Phương Thức Đăng Nhập Nào Khả Dụng. Vui Lòng Liên Hệ Quản Trị Viên Của Bạn."
 
@@ -7124,7 +7148,7 @@ msgstr "Không Phải Sổ Tay"
 msgid "Non Taxable Earnings"
 msgstr "Thu Nhập Không Chịu Thuế"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:250
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:252
 msgid "Non-Billed Hours"
 msgstr "Giờ Không Được Thanh Toán"
 
@@ -7211,11 +7235,11 @@ msgstr "Số Chu Kỳ Khấu Trừ"
 msgid "Number of leaves eligible for encashment based on leave type settings"
 msgstr "Số ngày nghỉ đủ điều kiện để quy đổi tiền dựa trên cài đặt loại nghỉ"
 
-#: frontend/src/views/Login.vue:88
+#: frontend/src/views/Login.vue:105
 msgid "OTP Code"
 msgstr "Mã OTP"
 
-#: frontend/src/views/Login.vue:79
+#: frontend/src/views/Login.vue:96
 msgid "OTP Verification"
 msgstr "Xác Minh OTP"
 
@@ -7407,7 +7431,7 @@ msgstr "Phân Bổ Quá Hạn"
 msgid "Overall Average Rating"
 msgstr "Điểm Trung Bình Tổng Thể"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:138
+#: hrms/hr/doctype/attendance_request/attendance_request.py:140
 msgid "Overlapping Attendance Request"
 msgstr "Yêu Cầu Chấm Công Trùng Lặp"
 
@@ -7473,11 +7497,11 @@ msgstr "Thành Phần Lương Tăng Ca"
 msgid "Overtime Slip"
 msgstr "Phiếu Tăng Ca"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:481
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:480
 msgid "Overtime Slip Creation Error for {0}"
 msgstr "Lỗi Tạo Phiếu Tăng Ca Cho {0}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:492
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:491
 msgid "Overtime Slip Creation Failed"
 msgstr "Tạo Phiếu Tăng Ca Thất Bại"
 
@@ -7486,19 +7510,19 @@ msgstr "Tạo Phiếu Tăng Ca Thất Bại"
 msgid "Overtime Slip Step"
 msgstr "Bước Phiếu Tăng Ca"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:515
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:514
 msgid "Overtime Slip Submission Error for {0}"
 msgstr "Lỗi Xác Nhận Phiếu Tăng Ca Cho {0}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:526
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:525
 msgid "Overtime Slip Submission Failed"
 msgstr "Xác Nhận Phiếu Tăng Ca Thất Bại"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:521
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:520
 msgid "Overtime Slip Submitted"
 msgstr "Phiếu Tăng Ca Đã Được Xác Nhận"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:485
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:484
 msgid "Overtime Slip created for {0} employee(s)"
 msgstr "Đã Tạo Phiếu Tăng Ca Cho {0} Nhân Viên"
 
@@ -7514,11 +7538,11 @@ msgstr "Việc Xác Nhận Phiếu Tăng Ca Đã Được Xếp Hàng. Có Thể
 msgid "Overtime Slip:{0} has been created between {1} and {2}"
 msgstr "Phiếu Tăng Ca:{0} Đã Được Tạo Từ {1} Đến {2}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:487
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:486
 msgid "Overtime Slips Created"
 msgstr "Đã Tạo Các Phiếu Tăng Ca"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:519
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:518
 msgid "Overtime Slips submitted for {0} employee(s)"
 msgstr "Đã Xác Nhận Các Phiếu Tăng Ca Cho {0} Nhân Viên"
 
@@ -7618,6 +7642,10 @@ msgstr "Chính sách mật khẩu không được chứa dấu cách hoặc dấ
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.py:50
 msgid "Password policy for Salary Slips is not set"
 msgstr "Chính sách mật khẩu cho Phiếu Lương chưa được đặt"
+
+#: frontend/src/views/ForgotPassword.vue:74
+msgid "Password reset link has been sent to your email."
+msgstr ""
 
 #. Label of the pay_details_tab (Tab Break) field in DocType 'Job Opening'
 #. Label of the pay_details_section (Section Break) field in DocType 'Job
@@ -7897,7 +7925,7 @@ msgstr "Bảng Hỏi Đang Chờ"
 msgid "Percent Deduction"
 msgstr "Phần Trăm Khấu Trừ"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:250
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:252
 msgid "Percent of CTC (%)"
 msgstr ""
 
@@ -7955,9 +7983,21 @@ msgstr "Vui Lòng Xóa Nhân Viên {0} Để Hủy Tài Liệu Này"
 msgid "Please enable default incoming account before creating Daily Work Summary Group"
 msgstr "Vui Lòng Bật Tài Khoản Thu Mặc Định Trước Khi Tạo Nhóm Tổng Kết Công Việc Hàng Ngày"
 
+#: frontend/src/views/ForgotPassword.vue:109
+msgid "Please enter a valid email address"
+msgstr "Vui lòng nhập một địa chỉ email hợp lệ"
+
 #: hrms/hr/doctype/staffing_plan/staffing_plan.js:97
 msgid "Please enter the designation"
 msgstr "Vui Lòng Nhập Chức Danh"
+
+#: frontend/src/views/ForgotPassword.vue:104
+msgid "Please enter your email address"
+msgstr ""
+
+#: frontend/src/views/ChangePassword.vue:107
+msgid "Please fill all fields"
+msgstr ""
 
 #: hrms/hr/doctype/overtime_slip/overtime_slip.js:11
 msgid "Please fill in Employee, Posting Date, and Company before fetching overtime details."
@@ -8111,7 +8151,7 @@ msgstr "Vui Lòng Đặt Phạm Vi Ngày Nhỏ Hơn 90 Ngày."
 msgid "Please set account in Salary Component {0}"
 msgstr "Vui Lòng Đặt Tài Khoản Trong Thành Phần Lương {0}"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:53
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:54
 msgid "Please set cost to company(CTC) for employee {0} in the {1}"
 msgstr ""
 
@@ -8168,7 +8208,7 @@ msgstr "Vui Lòng Đặt {0} Cho Nhân Viên {1}"
 msgid "Please set {0} for the Employee: {1}"
 msgstr "Vui Lòng Đặt {0} Cho Nhân Viên: {1}"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:310
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:312
 msgid "Please set {0} to get CTC report"
 msgstr ""
 
@@ -8409,15 +8449,15 @@ msgstr "Mục đích & Số tiền"
 msgid "Purpose of Travel"
 msgstr "Mục đích chuyến đi"
 
-#: frontend/src/views/AppSettings.vue:128
+#: frontend/src/views/AppSettings.vue:152
 msgid "Push Notification permission denied"
 msgstr "Quyền thông báo đẩy bị từ chối"
 
-#: frontend/src/views/AppSettings.vue:96
+#: frontend/src/views/AppSettings.vue:121
 msgid "Push notifications disabled"
 msgstr "Thông báo đẩy bị tắt"
 
-#: frontend/src/views/AppSettings.vue:80
+#: frontend/src/views/AppSettings.vue:106
 msgid "Push notifications have been disabled on your site"
 msgstr "Thông báo đẩy đã bị tắt trên trang web của bạn"
 
@@ -9015,7 +9055,7 @@ msgstr "Chi tiết lương"
 msgid "Salary Expectation"
 msgstr "Mức lương mong đợi"
 
-#: frontend/src/views/Profile.vue:200
+#: frontend/src/views/Profile.vue:201
 msgid "Salary Information"
 msgstr "Thông tin lương"
 
@@ -9189,7 +9229,7 @@ msgstr "Cấu trúc lương"
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.js:8
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.js:34
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.js:51
 #: hrms/payroll/workspace/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Structure Assignment"
@@ -9502,6 +9542,10 @@ msgstr "Gửi nhắc phỏng vấn"
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Send Leave Notification"
 msgstr "Gửi thông báo nghỉ phép"
+
+#: frontend/src/views/ForgotPassword.vue:45
+msgid "Send Reset Link"
+msgstr ""
 
 #. Label of the sender_copy (Link) field in DocType 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
@@ -10754,7 +10798,7 @@ msgstr "Tổng số tiền trả góp"
 msgid "Total Net Pay"
 msgstr "Tổng lương net"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:228
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:230
 msgid "Total Non-Billed Hours"
 msgstr "Tổng giờ không tính tiền"
 
@@ -11160,7 +11204,7 @@ msgstr "Giao dịch chưa thanh toán"
 msgid "Unsubmitted Appraisals"
 msgstr "Đánh giá chưa nộp"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:251
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:253
 msgid "Untracked Hours"
 msgstr "Giờ chưa theo dõi"
 
@@ -11213,11 +11257,11 @@ msgstr "Cập nhật trạng thái"
 msgid "Update Tax"
 msgstr "Cập nhật thuế"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:198
+#: hrms/hr/doctype/attendance_request/attendance_request.py:200
 msgid "Updated Status for Other Half from {0} to {1} for date {2} in the attendance record {3}"
 msgstr ""
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:181
+#: hrms/hr/doctype/attendance_request/attendance_request.py:183
 msgid "Updated status from {0} to {1} for date {2} in the attendance record {3}"
 msgstr "Đã cập nhật trạng thái từ {0} thành {1} cho ngày {2} trong hồ sơ chấm công {3}"
 
@@ -11608,7 +11652,7 @@ msgstr "Bạn chỉ có thể lên kế hoạch cho tối đa {0} vị trí và 
 msgid "You can only submit Leave Encashment for a valid encashment amount"
 msgstr "Bạn chỉ có thể nộp thanh toán nghỉ phép cho số tiền hợp lệ"
 
-#: hrms/api/__init__.py:741
+#: hrms/api/__init__.py:751
 msgid "You can only upload JPG, PNG, PDF, TXT or Microsoft documents."
 msgstr "Bạn chỉ có thể tải lên tài liệu JPG, PNG, PDF, TXT hoặc Microsoft."
 
@@ -11665,7 +11709,11 @@ msgstr "Bạn chỉ có mặt nửa ngày vào {}. Không thể đăng ký ngh�
 msgid "Your Interview session is rescheduled from {0} {1} - {2} to {3} {4} - {5}"
 msgstr "Phiên phỏng vấn của bạn đã được đổi lịch từ {0} {1} - {2} sang {3} {4} - {5}"
 
-#: frontend/src/views/Login.vue:63
+#: frontend/src/views/ChangePassword.vue:85
+msgid "Your password has been updated."
+msgstr ""
+
+#: frontend/src/views/Login.vue:22
 msgid "Your password has expired. Please reset your password to continue"
 msgstr "Mật khẩu của bạn đã hết hạn. Vui lòng đặt lại mật khẩu để tiếp tục"
 
@@ -11701,7 +11749,7 @@ msgstr "đã tạo"
 msgid "here"
 msgstr "tại đây"
 
-#: frontend/src/views/Login.vue:16
+#: frontend/src/views/Login.vue:46
 msgid "johndoe@mail.com"
 msgstr "nguyenvan@mail.com"
 
@@ -11764,7 +11812,7 @@ msgstr "{0} & {1}"
 msgid "{0} & {1} more"
 msgstr "{0} & {1} khác"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:513
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:512
 msgid "{0} : {1}"
 msgstr "{0} : {1}"
 

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-05-31 10:16+0000\n"
-"PO-Revision-Date: 2026-06-01 14:01\n"
+"POT-Creation-Date: 2026-06-07 10:18+0000\n"
+"PO-Revision-Date: 2026-06-08 15:41\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Serbian (Latin)\n"
 "MIME-Version: 1.0\n"
@@ -1405,8 +1405,8 @@ msgstr "Podešavanje prisustva"
 msgid "Attendance To Date"
 msgstr "Datum završetka prisustva"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:187
-#: hrms/hr/doctype/attendance_request/attendance_request.py:206
+#: hrms/hr/doctype/attendance_request/attendance_request.py:189
+#: hrms/hr/doctype/attendance_request/attendance_request.py:208
 msgid "Attendance Updated"
 msgstr "Prisustvo je ažurirano"
 
@@ -1458,11 +1458,11 @@ msgstr "Prisustvo je uspešno evidentirano"
 msgid "Attendance marked successfully."
 msgstr "Prisustvo je uspešno evidentirano."
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:225
+#: hrms/hr/doctype/attendance_request/attendance_request.py:227
 msgid "Attendance not submitted for {0} as it is a Holiday."
 msgstr "Prisustvo nije podneto za {0} jer je u pitanju praznik."
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:234
+#: hrms/hr/doctype/attendance_request/attendance_request.py:236
 msgid "Attendance not submitted for {0} as {1} is on leave."
 msgstr "Prisustvo nije podneto za {0} jer je {1} na odsustvu."
 
@@ -1557,11 +1557,11 @@ msgstr "Prosečna ocena prikazanih veština"
 msgid "Avg Feedback Score"
 msgstr "Prosečna ocena povratnih informacija"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:218
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:220
 msgid "Avg Utilization"
 msgstr "Prosečna iskorišćenost"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:224
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:226
 msgid "Avg Utilization (Billed Only)"
 msgstr "Prosečna iskorišćenost (samo fakturisano)"
 
@@ -1659,7 +1659,7 @@ msgstr "Pogodnosti"
 msgid "Bill Amount"
 msgstr "Iznos fakture"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:249
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:251
 msgid "Billed Hours"
 msgstr "Fakturisani časovi"
 
@@ -1772,7 +1772,7 @@ msgstr "Podrazumevano, konačna ocena se izračunava kao prosek ocene cilja, oce
 msgid "CTC"
 msgstr "Ukupni trošak po zaposlenom licu"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:61
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:62
 msgid "CTC Missing for Employee"
 msgstr ""
 
@@ -1899,15 +1899,15 @@ msgstr "Slobodan dan"
 msgid "Cause of Grievance"
 msgstr "Uzrok pritužbe"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:192
+#: hrms/hr/doctype/attendance_request/attendance_request.py:194
 msgid "Changed the Status for Other Half from {0} to {1} via Attendance Request as the status is Half Day"
 msgstr ""
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:171
+#: hrms/hr/doctype/attendance_request/attendance_request.py:173
 msgid "Changed the status from {0} to {1} and Status for Other Half to {2} via Attendance Request"
 msgstr "Status je promenjen iz {0} u {1}, a status za drugu polovinu u {2}, putem zahteva za evidenciju prisustva"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:175
+#: hrms/hr/doctype/attendance_request/attendance_request.py:177
 msgid "Changed the status from {0} to {1} via Attendance Request"
 msgstr "Je promenio status sa {0} na {1} putem zahteva za evidentiranJe prisustva"
 
@@ -2063,7 +2063,7 @@ msgstr "Zatvara se:"
 msgid "Closing Notes"
 msgstr "Završne napomene"
 
-#: frontend/src/views/Profile.vue:177
+#: frontend/src/views/Profile.vue:178
 msgid "Company Information"
 msgstr "Informacije o kompaniji"
 
@@ -2353,6 +2353,10 @@ msgstr "Trenutna vrednost odometra "
 #: hrms/hr/doctype/staffing_plan_detail/staffing_plan_detail.json
 msgid "Current Openings"
 msgstr "Trenutno otvorena radna mesta"
+
+#: frontend/src/views/ChangePassword.vue:22
+msgid "Current Password"
+msgstr "Trenutna lozinka"
 
 #. Label of the current_payroll_period (Link) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
@@ -2663,7 +2667,7 @@ msgstr "Onemogući {0} za komponentu {1} kako bi se sprečilo dvostruko odbijanj
 msgid "Disable {0} or {1} to proceed."
 msgstr "Onemogućite {0} ili {1} da biste nastavili."
 
-#: frontend/src/views/AppSettings.vue:40
+#: frontend/src/views/AppSettings.vue:65
 msgid "Disabling Push Notifications..."
 msgstr "Onemogućavanje obaveštenja..."
 
@@ -3017,7 +3021,7 @@ msgstr "Troškovni centar zaposlenog lica"
 #. Other Income'
 #. Label of the section_break_24 (Section Break) field in DocType 'Payroll
 #. Entry'
-#: frontend/src/views/Profile.vue:165
+#: frontend/src/views/Profile.vue:166
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json
 #: hrms/hr/doctype/exit_interview/exit_interview.json
@@ -3418,11 +3422,11 @@ msgstr "Zaposlenom licu je označen izostanak zbog neispunjavanja minimalnog bro
 msgid "Employee was marked Absent for other half due to missing Employee Checkins."
 msgstr "Zaposlenom licu je označen izostanak za drugi deo radnog vremena zbog nedostajućih zapisa o prisustvu."
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:480
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:479
 msgid "Employee {0} : {1}"
 msgstr "Zaposleno lice {0} : {1}"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:133
+#: hrms/hr/doctype/attendance_request/attendance_request.py:135
 msgid "Employee {0} already has an Attendance Request {1} that overlaps with this period"
 msgstr "Zaposleno lice {0} već ima zahtev za evidentiranje prisustva {1} koji se preklapa sa ovim periodom"
 
@@ -3563,7 +3567,7 @@ msgstr "Omogući označavanje ranog odlaska"
 msgid "Enable Late Entry Marking"
 msgstr "Omogući označavanje kasnog dolaska"
 
-#: frontend/src/views/AppSettings.vue:25
+#: frontend/src/views/AppSettings.vue:50
 msgid "Enable Push Notifications"
 msgstr "Omogući obaveštenja"
 
@@ -3585,7 +3589,7 @@ msgstr "Omogućite ovo kako bi koristili poseban koeficijent za vikende. Ukoliko
 msgid "Enabled only for Employee Benefit components from Salary Structure Assignment"
 msgstr "Omogućeno samo za beneficije zaposlenih lica iz dodele strukture zarade"
 
-#: frontend/src/views/AppSettings.vue:40
+#: frontend/src/views/AppSettings.vue:65
 msgid "Enabling Push Notifications..."
 msgstr "Omogućavanje obaveštenja..."
 
@@ -3658,6 +3662,10 @@ msgstr "Unesite broj dana odsustva koji želite da dodelite za ovaj period."
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
 msgid "Enter yearly benefit amounts"
 msgstr "Unesite godišnje iznose beneficija"
+
+#: frontend/src/views/ForgotPassword.vue:22
+msgid "Enter your email address and we'll send you a link to reset your password."
+msgstr ""
 
 #: frontend/src/components/FormField.vue:40
 #: frontend/src/components/FormField.vue:52
@@ -4099,9 +4107,13 @@ msgstr "Neuspešno kreiranje/podnošenje {0} za zaposlena lica:"
 msgid "Failed to delete defaults for country {0}."
 msgstr "Neuspešno brisanje podrazumevanih vrednosti za državu {0}."
 
-#: hrms/api/__init__.py:784
+#: hrms/api/__init__.py:796
 msgid "Failed to download PDF: {0}"
 msgstr "Neuspešno preuzimanje PDF: {0}"
+
+#: frontend/src/views/ForgotPassword.vue:83
+msgid "Failed to send reset link"
+msgstr ""
 
 #: hrms/hr/doctype/interview/interview.py:146
 msgid "Failed to send the Interview Reschedule notification. Please configure your email account."
@@ -4114,6 +4126,10 @@ msgstr "Neuspešne postavke podrazumevanih vrednosti za državu {0}."
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:485
 msgid "Failed to submit some leave policy assignments:"
 msgstr "Neke dodele politike odsustva nije bilo moguće podneti:"
+
+#: frontend/src/views/ChangePassword.vue:94
+msgid "Failed to update password"
+msgstr "Neuspešno ažuriranje lozinke"
 
 #: hrms/hr/doctype/interview/interview.py:239
 msgid "Failed to update the Job Applicant status"
@@ -4369,7 +4385,7 @@ msgstr "Za jedan dan odsustva, ukoliko se ipak isplaćuje (na primer) 50% dnevne
 msgid "Formula"
 msgstr "Formula"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:227
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:229
 msgid "Formula/Amount"
 msgstr ""
 
@@ -4567,7 +4583,7 @@ msgstr "Bez glutena"
 msgid "Go to Login"
 msgstr "Idi na prijavu"
 
-#: frontend/src/views/Login.vue:72
+#: frontend/src/views/Login.vue:29
 msgid "Go to Reset Password page"
 msgstr "Idi na stranicu za resetovanje lozinke"
 
@@ -4905,15 +4921,15 @@ msgstr "Zarada po času (valuta kompanije)"
 msgid "Hourly Rate"
 msgstr "Satnica"
 
-#: hrms/regional/india/utils.py:184
+#: hrms/regional/india/utils.py:183
 msgid "House rent paid days overlapping with {0}"
 msgstr "Dani plaćenog zakupa preklapaju se sa {0}"
 
-#: hrms/regional/india/utils.py:162
+#: hrms/regional/india/utils.py:161
 msgid "House rented dates required for exemption calculation"
 msgstr "Datumi zakupa su obavezni za obračun poreskog oslobođenja"
 
-#: hrms/regional/india/utils.py:165
+#: hrms/regional/india/utils.py:164
 msgid "House rented dates should be atleast 15 days apart"
 msgstr "Datumi zakupa moraju biti u razmaku od najmanje 15 dana"
 
@@ -6422,7 +6438,7 @@ msgstr "Lokacija / ID uređaja"
 msgid "Lodging Required"
 msgstr "Neophodna noćenja"
 
-#: frontend/src/views/Profile.vue:107
+#: frontend/src/views/Profile.vue:106
 msgid "Log Out"
 msgstr "Odjavi se"
 
@@ -6440,7 +6456,7 @@ msgstr "Vrsta evidencije je neophodna za prijave koje padaju u smenu: {0}."
 msgid "Login Failed"
 msgstr "Neuspešna prijava"
 
-#: frontend/src/views/Login.vue:8
+#: frontend/src/views/Login.vue:38
 msgid "Login to Frappe HR"
 msgstr "Prijavljivanje na Frappe HR"
 
@@ -6476,6 +6492,10 @@ msgstr "Obavezan zahtev za beneficiju"
 #: hrms/public/js/utils/index.js:37
 msgid "Mandatory fields required for this action:"
 msgstr "Obavezna polja su neophodna za ovu radnju:"
+
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.js:213
+msgid "Mandatory fields required in {0}"
+msgstr "Obavezna polja su neophodna u {0}"
 
 #. Option for the 'KRA Evaluation Method' (Select) field in DocType 'Appraisal
 #. Cycle'
@@ -6745,7 +6765,7 @@ msgstr "Nedostaje komponenta zarade"
 msgid "Missing Tax Slab"
 msgstr "Nedostaje poreski razred"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:311
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:313
 msgid "Missing value for filters"
 msgstr ""
 
@@ -6890,6 +6910,10 @@ msgstr "Nova dodeljena odsustva"
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 msgid "New Leaves Allocated (In Days)"
 msgstr "Nova dodeljena odsustva (u danima)"
+
+#: frontend/src/views/ChangePassword.vue:112
+msgid "New passwords do not match"
+msgstr ""
 
 #. Description of the 'Create Shifts After' (Date) field in DocType 'Shift
 #. Schedule Assignment'
@@ -7066,7 +7090,7 @@ msgstr "Nema evidencije odsustva za zaposleno lice {0} na {1}"
 msgid "No leaves have been allocated."
 msgstr "Dani odsustva nisu dodeljeni."
 
-#: frontend/src/views/Login.vue:53
+#: frontend/src/views/Login.vue:91
 msgid "No login methods are available. Please contact your administrator."
 msgstr "Nema dostupnih metoda prijavljivanja. Molimo Vas da se obratite administratoru."
 
@@ -7122,7 +7146,7 @@ msgstr "Bez mlečnih proizvoda"
 msgid "Non Taxable Earnings"
 msgstr "Prihodi koji nisu predmet oporezivanja"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:250
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:252
 msgid "Non-Billed Hours"
 msgstr "Nefakturisani časovi"
 
@@ -7209,11 +7233,11 @@ msgstr "Broj ciklusa zadržavanja zarade"
 msgid "Number of leaves eligible for encashment based on leave type settings"
 msgstr "Broj dana odsustva koji se mogu isplatiti, u skladu sa podešavanjima vrste odsustva"
 
-#: frontend/src/views/Login.vue:88
+#: frontend/src/views/Login.vue:105
 msgid "OTP Code"
 msgstr "Jednokratna lozinka"
 
-#: frontend/src/views/Login.vue:79
+#: frontend/src/views/Login.vue:96
 msgid "OTP Verification"
 msgstr "Verifikacija jednokratnom lozinkom"
 
@@ -7405,7 +7429,7 @@ msgstr "Prekoračena dodela"
 msgid "Overall Average Rating"
 msgstr "Ukupna prosečna ocena"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:138
+#: hrms/hr/doctype/attendance_request/attendance_request.py:140
 msgid "Overlapping Attendance Request"
 msgstr "Preklapajući zahtev za evidentiranje prisustva"
 
@@ -7471,11 +7495,11 @@ msgstr "Komponenta zarade za prekovremeni rad"
 msgid "Overtime Slip"
 msgstr "Obračun prekovremenog rada"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:481
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:480
 msgid "Overtime Slip Creation Error for {0}"
 msgstr "Greška pri kreiranju obračuna prekovremenog rada za {0}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:492
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:491
 msgid "Overtime Slip Creation Failed"
 msgstr "Kreiranje obračuna prekovremenog rada je neuspešno"
 
@@ -7484,19 +7508,19 @@ msgstr "Kreiranje obračuna prekovremenog rada je neuspešno"
 msgid "Overtime Slip Step"
 msgstr "Korak obračuna prekovremenog rada"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:515
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:514
 msgid "Overtime Slip Submission Error for {0}"
 msgstr "Greška pri podnošenju obračuna prekovremenog rada za {0}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:526
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:525
 msgid "Overtime Slip Submission Failed"
 msgstr "Kreiranje obračuna prekovremenog rada je neuspešno"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:521
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:520
 msgid "Overtime Slip Submitted"
 msgstr "Obračun prekovremenog rada je podnet"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:485
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:484
 msgid "Overtime Slip created for {0} employee(s)"
 msgstr "Obračun prekovremenog rada je kreiran za {0} zaposlena lica"
 
@@ -7512,11 +7536,11 @@ msgstr "Podnošenje obračuna prekovremenog rada je u redu čekanja. Može potra
 msgid "Overtime Slip:{0} has been created between {1} and {2}"
 msgstr "Obračun prekovremenog rada: {0} je kreiran između {1} i {2}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:487
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:486
 msgid "Overtime Slips Created"
 msgstr "Kreirani obračuni prekovremenog rada"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:519
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:518
 msgid "Overtime Slips submitted for {0} employee(s)"
 msgstr "Podneti obračuni prekovremenog rada za {0} zaposlenih lica"
 
@@ -7616,6 +7640,10 @@ msgstr "Politika lozinki ne sme sadržati razmake ili uzastopne crtice. Format �
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.py:50
 msgid "Password policy for Salary Slips is not set"
 msgstr "Politika lozinki za obračunski listić nije postavljena"
+
+#: frontend/src/views/ForgotPassword.vue:74
+msgid "Password reset link has been sent to your email."
+msgstr ""
 
 #. Label of the pay_details_tab (Tab Break) field in DocType 'Job Opening'
 #. Label of the pay_details_section (Section Break) field in DocType 'Job
@@ -7895,7 +7923,7 @@ msgstr "Upitnici na čekanju"
 msgid "Percent Deduction"
 msgstr "Odbitak u procentima"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:250
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:252
 msgid "Percent of CTC (%)"
 msgstr ""
 
@@ -7953,9 +7981,21 @@ msgstr "Molimo Vas da obrišete zaposleno lice {0} da biste otkazali ovaj dokume
 msgid "Please enable default incoming account before creating Daily Work Summary Group"
 msgstr "Molimo Vas da omogućite podrazumevani dolazni račun pre kreiranja grupe za dnevni izveštaj o radu"
 
+#: frontend/src/views/ForgotPassword.vue:109
+msgid "Please enter a valid email address"
+msgstr "Molimo Vas da unesete važeću imejl adresu"
+
 #: hrms/hr/doctype/staffing_plan/staffing_plan.js:97
 msgid "Please enter the designation"
 msgstr "Molimo Vas da unesete poziciju"
+
+#: frontend/src/views/ForgotPassword.vue:104
+msgid "Please enter your email address"
+msgstr ""
+
+#: frontend/src/views/ChangePassword.vue:107
+msgid "Please fill all fields"
+msgstr ""
 
 #: hrms/hr/doctype/overtime_slip/overtime_slip.js:11
 msgid "Please fill in Employee, Posting Date, and Company before fetching overtime details."
@@ -8109,7 +8149,7 @@ msgstr "Molimo Vas da postavite opseg datuma kraći od 90 dana."
 msgid "Please set account in Salary Component {0}"
 msgstr "Molimo Vas da podesite račun u komponenti zarade {0}"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:53
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:54
 msgid "Please set cost to company(CTC) for employee {0} in the {1}"
 msgstr ""
 
@@ -8166,7 +8206,7 @@ msgstr "Molimo Vas da postavite {0} za zaposleno lice {1}"
 msgid "Please set {0} for the Employee: {1}"
 msgstr "Molimo Vas da postavite {0} za zaposleno lice: {1}"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:310
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:312
 msgid "Please set {0} to get CTC report"
 msgstr ""
 
@@ -8407,15 +8447,15 @@ msgstr "Svrha i iznos"
 msgid "Purpose of Travel"
 msgstr "Svrha putovanja"
 
-#: frontend/src/views/AppSettings.vue:128
+#: frontend/src/views/AppSettings.vue:152
 msgid "Push Notification permission denied"
 msgstr "Dozvola za obaveštenja je odbijena"
 
-#: frontend/src/views/AppSettings.vue:96
+#: frontend/src/views/AppSettings.vue:121
 msgid "Push notifications disabled"
 msgstr "Obaveštenja su onemogućena"
 
-#: frontend/src/views/AppSettings.vue:80
+#: frontend/src/views/AppSettings.vue:106
 msgid "Push notifications have been disabled on your site"
 msgstr "Obaveštenja su onemogućena na Vašem veb-sajtu"
 
@@ -9013,7 +9053,7 @@ msgstr "Detalji zarade"
 msgid "Salary Expectation"
 msgstr "Očekivana zarada"
 
-#: frontend/src/views/Profile.vue:200
+#: frontend/src/views/Profile.vue:201
 msgid "Salary Information"
 msgstr "Informacije o zaradi"
 
@@ -9187,7 +9227,7 @@ msgstr "Struktura zarade"
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.js:8
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.js:34
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.js:51
 #: hrms/payroll/workspace/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Structure Assignment"
@@ -9500,6 +9540,10 @@ msgstr "Pošalji podsetnik za intervju"
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Send Leave Notification"
 msgstr "Pošalji obaveštenje o odsustvu"
+
+#: frontend/src/views/ForgotPassword.vue:45
+msgid "Send Reset Link"
+msgstr ""
 
 #. Label of the sender_copy (Link) field in DocType 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
@@ -10752,7 +10796,7 @@ msgstr "Ukupna otplata zajma"
 msgid "Total Net Pay"
 msgstr "Ukupna neto zarada"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:228
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:230
 msgid "Total Non-Billed Hours"
 msgstr "Ukupan broj nefakturisanih časova"
 
@@ -11158,7 +11202,7 @@ msgstr "Transakcije koje nisu poravnate"
 msgid "Unsubmitted Appraisals"
 msgstr "Evaluacije koje nisu podnete"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:251
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:253
 msgid "Untracked Hours"
 msgstr "Časovi koji nisu praćeni"
 
@@ -11211,11 +11255,11 @@ msgstr "Ažuriraj status"
 msgid "Update Tax"
 msgstr "Ažuriraj porez"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:198
+#: hrms/hr/doctype/attendance_request/attendance_request.py:200
 msgid "Updated Status for Other Half from {0} to {1} for date {2} in the attendance record {3}"
 msgstr ""
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:181
+#: hrms/hr/doctype/attendance_request/attendance_request.py:183
 msgid "Updated status from {0} to {1} for date {2} in the attendance record {3}"
 msgstr "Status je ažuriran sa {0} na {1} za datum {2} u evidenciji prisustva {3}"
 
@@ -11606,7 +11650,7 @@ msgstr "Možete planirati najviše do {0} nepopunjenih radnih mesta i budžet {1
 msgid "You can only submit Leave Encashment for a valid encashment amount"
 msgstr "Možete podneti naknadu za neiskorišćeno odsustvo samo uz važeći iznos uplate"
 
-#: hrms/api/__init__.py:741
+#: hrms/api/__init__.py:751
 msgid "You can only upload JPG, PNG, PDF, TXT or Microsoft documents."
 msgstr "Možete otpremiti isključivo JPG, PNG, PDF, TXT ili Majkrosoft dokumenta."
 
@@ -11663,7 +11707,11 @@ msgstr "Bili ste prisutni samo polovinu radnog dana {}. Nije moguće podneti zah
 msgid "Your Interview session is rescheduled from {0} {1} - {2} to {3} {4} - {5}"
 msgstr "Vaš intervju je pomeren sa {0} {1} - {2} na {3} {4} - {5}"
 
-#: frontend/src/views/Login.vue:63
+#: frontend/src/views/ChangePassword.vue:85
+msgid "Your password has been updated."
+msgstr ""
+
+#: frontend/src/views/Login.vue:22
 msgid "Your password has expired. Please reset your password to continue"
 msgstr "Vaša lozinka je istekla. Molimo Vas da je resetujete kako biste nastavili"
 
@@ -11699,7 +11747,7 @@ msgstr "kreirano"
 msgid "here"
 msgstr "ovde"
 
-#: frontend/src/views/Login.vue:16
+#: frontend/src/views/Login.vue:46
 msgid "johndoe@mail.com"
 msgstr "petarpetrovic@mail.com"
 
@@ -11762,7 +11810,7 @@ msgstr "{0} i {1}"
 msgid "{0} & {1} more"
 msgstr "{0} i još {1}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:513
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:512
 msgid "{0} : {1}"
 msgstr "{0} : {1}"
 

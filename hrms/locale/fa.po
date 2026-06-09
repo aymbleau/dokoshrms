@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-05-31 10:16+0000\n"
-"PO-Revision-Date: 2026-06-07 15:12\n"
+"POT-Creation-Date: 2026-06-07 10:18+0000\n"
+"PO-Revision-Date: 2026-06-08 15:41\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Persian\n"
 "MIME-Version: 1.0\n"
@@ -1380,8 +1380,8 @@ msgstr "تنظیمات حضور و غیاب"
 msgid "Attendance To Date"
 msgstr "حضور و غیاب تا تاریخ"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:187
-#: hrms/hr/doctype/attendance_request/attendance_request.py:206
+#: hrms/hr/doctype/attendance_request/attendance_request.py:189
+#: hrms/hr/doctype/attendance_request/attendance_request.py:208
 msgid "Attendance Updated"
 msgstr "حضور و غیاب به روز شد"
 
@@ -1433,11 +1433,11 @@ msgstr "حضور و غیاب با موفقیت مشخص شد"
 msgid "Attendance marked successfully."
 msgstr "حضور و غیاب با موفقیت مشخص شد."
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:225
+#: hrms/hr/doctype/attendance_request/attendance_request.py:227
 msgid "Attendance not submitted for {0} as it is a Holiday."
 msgstr "حضور برای {0} ارسال نشده است زیرا تعطیلات است."
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:234
+#: hrms/hr/doctype/attendance_request/attendance_request.py:236
 msgid "Attendance not submitted for {0} as {1} is on leave."
 msgstr "حضور برای {0} ارسال نشد زیرا {1} در مرخصی است."
 
@@ -1532,11 +1532,11 @@ msgstr "میانگین امتیاز مهارت‌های نشان داده شده
 msgid "Avg Feedback Score"
 msgstr "میانگین امتیاز بازخورد"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:218
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:220
 msgid "Avg Utilization"
 msgstr "میانگین استفاده"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:224
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:226
 msgid "Avg Utilization (Billed Only)"
 msgstr "میانگین استفاده (فقط صورتحساب)"
 
@@ -1634,7 +1634,7 @@ msgstr "مزایا"
 msgid "Bill Amount"
 msgstr "مبلغ صورتحساب"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:249
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:251
 msgid "Billed Hours"
 msgstr "ساعت صورتحساب"
 
@@ -1747,7 +1747,7 @@ msgstr "به طور پیش‌فرض، امتیاز نهایی به صورت می
 msgid "CTC"
 msgstr "CTC"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:61
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:62
 msgid "CTC Missing for Employee"
 msgstr ""
 
@@ -1874,15 +1874,15 @@ msgstr "مرخصی اضطراری"
 msgid "Cause of Grievance"
 msgstr "علت شکایت"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:192
+#: hrms/hr/doctype/attendance_request/attendance_request.py:194
 msgid "Changed the Status for Other Half from {0} to {1} via Attendance Request as the status is Half Day"
 msgstr ""
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:171
+#: hrms/hr/doctype/attendance_request/attendance_request.py:173
 msgid "Changed the status from {0} to {1} and Status for Other Half to {2} via Attendance Request"
 msgstr ""
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:175
+#: hrms/hr/doctype/attendance_request/attendance_request.py:177
 msgid "Changed the status from {0} to {1} via Attendance Request"
 msgstr "از طریق درخواست حضور و غیاب، وضعیت را از {0} به {1} تغییر داد"
 
@@ -2037,7 +2037,7 @@ msgstr "بسته می‌شود:"
 msgid "Closing Notes"
 msgstr "یادداشت های پایانی"
 
-#: frontend/src/views/Profile.vue:177
+#: frontend/src/views/Profile.vue:178
 msgid "Company Information"
 msgstr "اطلاعات شرکت"
 
@@ -2327,6 +2327,10 @@ msgstr " مقدار کیلومتر شمار فعلی"
 #: hrms/hr/doctype/staffing_plan_detail/staffing_plan_detail.json
 msgid "Current Openings"
 msgstr "افتتاحیه های فعلی"
+
+#: frontend/src/views/ChangePassword.vue:22
+msgid "Current Password"
+msgstr ""
 
 #. Label of the current_payroll_period (Link) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
@@ -2637,7 +2641,7 @@ msgstr "برای جلوگیری از کسر دوبار مبلغ، {0} را بر�
 msgid "Disable {0} or {1} to proceed."
 msgstr "برای ادامه، {0} یا {1} را غیرفعال کنید."
 
-#: frontend/src/views/AppSettings.vue:40
+#: frontend/src/views/AppSettings.vue:65
 msgid "Disabling Push Notifications..."
 msgstr "غیرفعال کردن اعلان‌های فوری..."
 
@@ -2991,7 +2995,7 @@ msgstr "مرکز هزینه کارکنان"
 #. Other Income'
 #. Label of the section_break_24 (Section Break) field in DocType 'Payroll
 #. Entry'
-#: frontend/src/views/Profile.vue:165
+#: frontend/src/views/Profile.vue:166
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json
 #: hrms/hr/doctype/exit_interview/exit_interview.json
@@ -3392,11 +3396,11 @@ msgstr "کارمند به دلیل عدم رعایت آستانه ساعات ک�
 msgid "Employee was marked Absent for other half due to missing Employee Checkins."
 msgstr ""
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:480
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:479
 msgid "Employee {0} : {1}"
 msgstr "کارمند {0} : {1}"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:133
+#: hrms/hr/doctype/attendance_request/attendance_request.py:135
 msgid "Employee {0} already has an Attendance Request {1} that overlaps with this period"
 msgstr "کارمند {0} قبلاً یک درخواست حضور {1} دارد که با این دوره همپوشانی دارد"
 
@@ -3537,7 +3541,7 @@ msgstr "فعال کردن علامت گذاری خروج زود هنگام"
 msgid "Enable Late Entry Marking"
 msgstr "فعال کردن علامت گذاری ورود دیرهنگام"
 
-#: frontend/src/views/AppSettings.vue:25
+#: frontend/src/views/AppSettings.vue:50
 msgid "Enable Push Notifications"
 msgstr "فعال کردن اعلان‌های فوری"
 
@@ -3559,7 +3563,7 @@ msgstr ""
 msgid "Enabled only for Employee Benefit components from Salary Structure Assignment"
 msgstr ""
 
-#: frontend/src/views/AppSettings.vue:40
+#: frontend/src/views/AppSettings.vue:65
 msgid "Enabling Push Notifications..."
 msgstr "فعال کردن اعلان‌های فوری..."
 
@@ -3632,6 +3636,10 @@ msgstr "تعداد مرخصی‌هایی را که می‌خواهید برای 
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
 msgid "Enter yearly benefit amounts"
 msgstr "مبالغ مزایای سالانه را وارد کنید"
+
+#: frontend/src/views/ForgotPassword.vue:22
+msgid "Enter your email address and we'll send you a link to reset your password."
+msgstr ""
 
 #: frontend/src/components/FormField.vue:40
 #: frontend/src/components/FormField.vue:52
@@ -4073,8 +4081,12 @@ msgstr "ایجاد/ارائه {0} برای کارمندان انجام نشد:"
 msgid "Failed to delete defaults for country {0}."
 msgstr "حذف پیش‌فرض‌ها برای کشور {0} ناموفق بود."
 
-#: hrms/api/__init__.py:784
+#: hrms/api/__init__.py:796
 msgid "Failed to download PDF: {0}"
+msgstr ""
+
+#: frontend/src/views/ForgotPassword.vue:83
+msgid "Failed to send reset link"
 msgstr ""
 
 #: hrms/hr/doctype/interview/interview.py:146
@@ -4088,6 +4100,10 @@ msgstr "تنظیم پیش‌فرض‌ها برای کشور {0} ناموفق ب�
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:485
 msgid "Failed to submit some leave policy assignments:"
 msgstr "ناموفق در ارسال برخی از تخصیص‌های سیاست مرخصی:"
+
+#: frontend/src/views/ChangePassword.vue:94
+msgid "Failed to update password"
+msgstr ""
 
 #: hrms/hr/doctype/interview/interview.py:239
 msgid "Failed to update the Job Applicant status"
@@ -4343,7 +4359,7 @@ msgstr "برای یک روز مرخصی گرفته شده، اگر باز هم (
 msgid "Formula"
 msgstr "فرمول"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:227
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:229
 msgid "Formula/Amount"
 msgstr ""
 
@@ -4541,7 +4557,7 @@ msgstr "بدون گلوتن"
 msgid "Go to Login"
 msgstr ""
 
-#: frontend/src/views/Login.vue:72
+#: frontend/src/views/Login.vue:29
 msgid "Go to Reset Password page"
 msgstr "رفتن به صفحه بازنشانی گذرواژه"
 
@@ -4879,15 +4895,15 @@ msgstr "نرخ ساعت (ارز شرکت)"
 msgid "Hourly Rate"
 msgstr ""
 
-#: hrms/regional/india/utils.py:184
+#: hrms/regional/india/utils.py:183
 msgid "House rent paid days overlapping with {0}"
 msgstr "روزهای پرداختی اجاره خانه با {0} تداخل دارند"
 
-#: hrms/regional/india/utils.py:162
+#: hrms/regional/india/utils.py:161
 msgid "House rented dates required for exemption calculation"
 msgstr "تاریخ اجاره خانه برای محاسبه معافیت الزامی است"
 
-#: hrms/regional/india/utils.py:165
+#: hrms/regional/india/utils.py:164
 msgid "House rented dates should be atleast 15 days apart"
 msgstr "تاریخ اجاره خانه باید حداقل 15 روز فاصله داشته باشد"
 
@@ -6396,7 +6412,7 @@ msgstr "مکان / شناسه دستگاه"
 msgid "Lodging Required"
 msgstr "اسکان مورد نیاز"
 
-#: frontend/src/views/Profile.vue:107
+#: frontend/src/views/Profile.vue:106
 msgid "Log Out"
 msgstr ""
 
@@ -6414,7 +6430,7 @@ msgstr "نوع لاگ برای اعلام حضور در شیفت: {0} مورد �
 msgid "Login Failed"
 msgstr ""
 
-#: frontend/src/views/Login.vue:8
+#: frontend/src/views/Login.vue:38
 msgid "Login to Frappe HR"
 msgstr ""
 
@@ -6450,6 +6466,10 @@ msgstr ""
 #: hrms/public/js/utils/index.js:37
 msgid "Mandatory fields required for this action:"
 msgstr "فیلدهای اجباری مورد نیاز برای این اقدام:"
+
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.js:213
+msgid "Mandatory fields required in {0}"
+msgstr "فیلدهای اجباری مورد نیاز در {0}"
 
 #. Option for the 'KRA Evaluation Method' (Select) field in DocType 'Appraisal
 #. Cycle'
@@ -6719,7 +6739,7 @@ msgstr ""
 msgid "Missing Tax Slab"
 msgstr "طبقه مالیاتی گم شده"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:311
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:313
 msgid "Missing value for filters"
 msgstr ""
 
@@ -6864,6 +6884,10 @@ msgstr "مرخصی‌های جدید تخصیص داده شده"
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 msgid "New Leaves Allocated (In Days)"
 msgstr "مرخصی‌های جدید اختصاص داده شده (بر حسب روز)"
+
+#: frontend/src/views/ChangePassword.vue:112
+msgid "New passwords do not match"
+msgstr ""
 
 #. Description of the 'Create Shifts After' (Date) field in DocType 'Shift
 #. Schedule Assignment'
@@ -7040,7 +7064,7 @@ msgstr "هیچ سابقه مرخصی برای کارمند {0} در {1} یافت
 msgid "No leaves have been allocated."
 msgstr "هیچ مرخصی‌ اختصاص داده نشده است."
 
-#: frontend/src/views/Login.vue:53
+#: frontend/src/views/Login.vue:91
 msgid "No login methods are available. Please contact your administrator."
 msgstr ""
 
@@ -7096,7 +7120,7 @@ msgstr "غیر دفتر خاطرات"
 msgid "Non Taxable Earnings"
 msgstr "درآمدهای غیر مشمول مالیات"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:250
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:252
 msgid "Non-Billed Hours"
 msgstr "ساعات غیر صورتحساب"
 
@@ -7183,11 +7207,11 @@ msgstr "تعداد چرخه‌های نگه‌داشت"
 msgid "Number of leaves eligible for encashment based on leave type settings"
 msgstr "تعداد مرخصی‌های واجد شرایط برای بازخرید بر اساس تنظیمات نوع مرخصی"
 
-#: frontend/src/views/Login.vue:88
+#: frontend/src/views/Login.vue:105
 msgid "OTP Code"
 msgstr "کد یکبار مصرف"
 
-#: frontend/src/views/Login.vue:79
+#: frontend/src/views/Login.vue:96
 msgid "OTP Verification"
 msgstr ""
 
@@ -7379,7 +7403,7 @@ msgstr "بیش از تخصیص"
 msgid "Overall Average Rating"
 msgstr ""
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:138
+#: hrms/hr/doctype/attendance_request/attendance_request.py:140
 msgid "Overlapping Attendance Request"
 msgstr "درخواست حضور و غیاب همپوشانی"
 
@@ -7445,11 +7469,11 @@ msgstr ""
 msgid "Overtime Slip"
 msgstr "فیش اضافه کاری"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:481
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:480
 msgid "Overtime Slip Creation Error for {0}"
 msgstr ""
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:492
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:491
 msgid "Overtime Slip Creation Failed"
 msgstr ""
 
@@ -7458,19 +7482,19 @@ msgstr ""
 msgid "Overtime Slip Step"
 msgstr ""
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:515
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:514
 msgid "Overtime Slip Submission Error for {0}"
 msgstr ""
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:526
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:525
 msgid "Overtime Slip Submission Failed"
 msgstr ""
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:521
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:520
 msgid "Overtime Slip Submitted"
 msgstr ""
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:485
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:484
 msgid "Overtime Slip created for {0} employee(s)"
 msgstr ""
 
@@ -7486,11 +7510,11 @@ msgstr ""
 msgid "Overtime Slip:{0} has been created between {1} and {2}"
 msgstr ""
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:487
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:486
 msgid "Overtime Slips Created"
 msgstr ""
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:519
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:518
 msgid "Overtime Slips submitted for {0} employee(s)"
 msgstr ""
 
@@ -7590,6 +7614,10 @@ msgstr "خط مشی گذرواژه نمی‌تواند حاوی فاصله یا 
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.py:50
 msgid "Password policy for Salary Slips is not set"
 msgstr "خط مشی گذرواژه برای فیش حقوقی تنظیم نشده است"
+
+#: frontend/src/views/ForgotPassword.vue:74
+msgid "Password reset link has been sent to your email."
+msgstr ""
 
 #. Label of the pay_details_tab (Tab Break) field in DocType 'Job Opening'
 #. Label of the pay_details_section (Section Break) field in DocType 'Job
@@ -7869,7 +7897,7 @@ msgstr "پرسشنامه های در انتظار"
 msgid "Percent Deduction"
 msgstr "درصد کسر"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:250
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:252
 msgid "Percent of CTC (%)"
 msgstr ""
 
@@ -7927,9 +7955,21 @@ msgstr "لطفاً برای لغو این سند، کارمند {0} را حذف 
 msgid "Please enable default incoming account before creating Daily Work Summary Group"
 msgstr "لطفاً قبل از ایجاد گروه خلاصه کار روزانه، حساب ورودی پیش‌فرض را فعال کنید"
 
+#: frontend/src/views/ForgotPassword.vue:109
+msgid "Please enter a valid email address"
+msgstr "لطفا یک آدرس ایمیل معتبر وارد کنید"
+
 #: hrms/hr/doctype/staffing_plan/staffing_plan.js:97
 msgid "Please enter the designation"
 msgstr "لطفا نقش سازمانی را وارد کنید"
+
+#: frontend/src/views/ForgotPassword.vue:104
+msgid "Please enter your email address"
+msgstr ""
+
+#: frontend/src/views/ChangePassword.vue:107
+msgid "Please fill all fields"
+msgstr ""
 
 #: hrms/hr/doctype/overtime_slip/overtime_slip.js:11
 msgid "Please fill in Employee, Posting Date, and Company before fetching overtime details."
@@ -8083,7 +8123,7 @@ msgstr ""
 msgid "Please set account in Salary Component {0}"
 msgstr "لطفاً حساب را در مؤلفه حقوق و دستمزد {0} تنظیم کنید"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:53
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:54
 msgid "Please set cost to company(CTC) for employee {0} in the {1}"
 msgstr ""
 
@@ -8140,7 +8180,7 @@ msgstr "لطفاً {0} را برای کارمند {1} تنظیم کنید"
 msgid "Please set {0} for the Employee: {1}"
 msgstr "لطفاً {0} را برای کارمند تنظیم کنید: {1}"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:310
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:312
 msgid "Please set {0} to get CTC report"
 msgstr ""
 
@@ -8381,15 +8421,15 @@ msgstr "هدف و مبلغ"
 msgid "Purpose of Travel"
 msgstr "هدف از سفر"
 
-#: frontend/src/views/AppSettings.vue:128
+#: frontend/src/views/AppSettings.vue:152
 msgid "Push Notification permission denied"
 msgstr ""
 
-#: frontend/src/views/AppSettings.vue:96
+#: frontend/src/views/AppSettings.vue:121
 msgid "Push notifications disabled"
 msgstr "اعلان‌های فوری غیرفعال شدند"
 
-#: frontend/src/views/AppSettings.vue:80
+#: frontend/src/views/AppSettings.vue:106
 msgid "Push notifications have been disabled on your site"
 msgstr "اعلان‌های فوری در سایت شما غیرفعال شده‌اند"
 
@@ -8987,7 +9027,7 @@ msgstr "جزئیات حقوق و دستمزد"
 msgid "Salary Expectation"
 msgstr "انتظار حقوق"
 
-#: frontend/src/views/Profile.vue:200
+#: frontend/src/views/Profile.vue:201
 msgid "Salary Information"
 msgstr "اطلاعات حقوق"
 
@@ -9161,7 +9201,7 @@ msgstr "ساختار حقوق و دستمزد"
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.js:8
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.js:34
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.js:51
 #: hrms/payroll/workspace/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Structure Assignment"
@@ -9474,6 +9514,10 @@ msgstr "ارسال یادآوری مصاحبه"
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Send Leave Notification"
 msgstr "ارسال اعلان مرخصی"
+
+#: frontend/src/views/ForgotPassword.vue:45
+msgid "Send Reset Link"
+msgstr ""
 
 #. Label of the sender_copy (Link) field in DocType 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
@@ -10726,7 +10770,7 @@ msgstr "کل بازپرداخت وام"
 msgid "Total Net Pay"
 msgstr "کل پرداخت خالص"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:228
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:230
 msgid "Total Non-Billed Hours"
 msgstr "مجموع ساعات غیر صورتحساب"
 
@@ -11132,7 +11176,7 @@ msgstr ""
 msgid "Unsubmitted Appraisals"
 msgstr "ارزیابی های ارسال نشده"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:251
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:253
 msgid "Untracked Hours"
 msgstr "ساعت های پیگیری نشده"
 
@@ -11185,11 +11229,11 @@ msgstr "وضعیت به‌روزرسانی"
 msgid "Update Tax"
 msgstr "به‌روزرسانی مالیات"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:198
+#: hrms/hr/doctype/attendance_request/attendance_request.py:200
 msgid "Updated Status for Other Half from {0} to {1} for date {2} in the attendance record {3}"
 msgstr ""
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:181
+#: hrms/hr/doctype/attendance_request/attendance_request.py:183
 msgid "Updated status from {0} to {1} for date {2} in the attendance record {3}"
 msgstr "وضعیت به روز شده از {0} به {1} برای تاریخ {2} در سابقه حضور و غیاب {3}"
 
@@ -11580,7 +11624,7 @@ msgstr "شما فقط می‌توانید برای حداکثر {0} موقعیت
 msgid "You can only submit Leave Encashment for a valid encashment amount"
 msgstr "شما فقط می‌توانید بازخرید مرخصی را برای مبلغ بازخرید معتبر ارسال کنید"
 
-#: hrms/api/__init__.py:741
+#: hrms/api/__init__.py:751
 msgid "You can only upload JPG, PNG, PDF, TXT or Microsoft documents."
 msgstr "شما فقط می‌توانید اسناد JPG، PNG، PDF، TXT یا Microsoft را آپلود کنید."
 
@@ -11637,7 +11681,11 @@ msgstr "شما فقط برای نیم روز در {} حضور داشتید. نم
 msgid "Your Interview session is rescheduled from {0} {1} - {2} to {3} {4} - {5}"
 msgstr "جلسه مصاحبه شما از {0} {1} - {2} به {3} {4} - {5} تغییر زمان داد"
 
-#: frontend/src/views/Login.vue:63
+#: frontend/src/views/ChangePassword.vue:85
+msgid "Your password has been updated."
+msgstr ""
+
+#: frontend/src/views/Login.vue:22
 msgid "Your password has expired. Please reset your password to continue"
 msgstr "گذرواژه شما منقضی شده است. لطفا برای ادامه، گذرواژه خود را بازنشانی کنید"
 
@@ -11673,7 +11721,7 @@ msgstr "ایجاد شده"
 msgid "here"
 msgstr "اینجا"
 
-#: frontend/src/views/Login.vue:16
+#: frontend/src/views/Login.vue:46
 msgid "johndoe@mail.com"
 msgstr "johndoe@mail.com"
 
@@ -11736,7 +11784,7 @@ msgstr "{0} و {1}"
 msgid "{0} & {1} more"
 msgstr ""
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:513
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:512
 msgid "{0} : {1}"
 msgstr "{0} : {1}"
 
