@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-06-05 01:36+0000\n"
+"POT-Creation-Date: 2026-06-09 01:41+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -1445,7 +1445,7 @@ msgstr "Un document d'arriérés existe déjà pour l'employé {0} avec la struc
 msgid "An attendance record is linked to this checkin. Please cancel the attendance before modifying time."
 msgstr "Un enregistrement de présence est lié à ce pointage. Veuillez annuler la présence avant de modifier l'heure."
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:242
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:244
 msgid "Annual"
 msgstr "Annuel"
 
@@ -2428,7 +2428,7 @@ msgstr "Le montant de l'avantage du composant {0} dépasse {1}"
 msgid "Benefit amount of component {0} should be greater than 0"
 msgstr "Le montant de l'avantage du composant {0} doit être supérieur à 0"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.py:486
+#: hrms/payroll/doctype/salary_structure/salary_structure.py:488
 #, python-brace-format
 msgid "Benefit amount {0} for Salary Component {1} should not be greater than maximum benefit amount {2} set in {3}"
 msgstr "Le montant de l'avantage {0} pour le composant de salaire {1} ne doit pas être supérieur au montant maximum de l'avantage {2} défini dans {3}"
@@ -2617,7 +2617,7 @@ msgstr "Par défaut, le score final est calculé comme étant la moyenne du scor
 msgid "CTC"
 msgstr "Coût total pour l'employeur"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:61
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:62
 msgid "CTC Missing for Employee"
 msgstr "CTC manquant pour l'employé"
 
@@ -3344,7 +3344,7 @@ msgstr "Finalisation de l'onboarding"
 #. Label of the salary_component (Link) field in DocType 'Salary Detail'
 #: hrms/hr/doctype/full_and_final_outstanding_statement/full_and_final_outstanding_statement.json
 #: hrms/payroll/doctype/salary_detail/salary_detail.json
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:213
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:215
 msgid "Component"
 msgstr "Composante"
 
@@ -3826,7 +3826,7 @@ msgstr "Critère sur la base duquel noter l'employé dans les évaluations de pe
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
 #: hrms/payroll/report/bank_remittance/bank_remittance.py:51
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:258
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:260
 #: hrms/payroll/report/salary_register/salary_register.js:26
 #: hrms/payroll/report/salary_register/salary_register.py:258
 #: hrms/payroll/workspace/payroll/payroll.json
@@ -6110,7 +6110,7 @@ msgstr "L'employé {0} a déjà une équipe active {1} : {2} qui se chevauche da
 msgid "Employee {0} already submitted an application {1} for the payroll period {2}"
 msgstr "L'employé {0} a déjà envoyé une demande {1} pour la période de calcul de paie {2}"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:149
+#: hrms/hr/doctype/shift_request/shift_request.py:150
 #, python-brace-format
 msgid "Employee {0} has already applied for Shift {1}: {2} that overlaps within this period"
 msgstr "L'employé {0} a déjà postulé pour le poste {1} : {2} qui se chevauchent dans cette période"
@@ -6565,7 +6565,7 @@ msgstr "Erreurs dans certaines lignes"
 msgid "Error updating {0}"
 msgstr "Erreur lors de la mise à jour de {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2641
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2642
 #, python-brace-format
 msgid "Error while evaluating the {doctype} {doclink} at row {row_id}. <br><br> <b>Error:</b> {error} <br><br> <b>Hint:</b> {description}"
 msgstr "Erreur pendant l'évaluation du {doctype} {doclink} à la ligne {row_id}. <br><br> <b>Erreur:</b> {error} <br><br> <b>Description:</b> {description}"
@@ -7503,7 +7503,7 @@ msgstr "Mot de passe oublié ?"
 msgid "Formula"
 msgstr "Formule"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:227
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:229
 msgid "Formula/Amount"
 msgstr "Formule/Montant"
 
@@ -9290,7 +9290,7 @@ msgstr "Salaire additionnel invalide"
 msgid "Invalid Arrear Component"
 msgstr "Composant d'arriérés invalide"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.py:501
+#: hrms/payroll/doctype/salary_structure/salary_structure.py:503
 msgid "Invalid Benefit Amounts"
 msgstr "Montants d'avantages invalides"
 
@@ -9302,7 +9302,7 @@ msgstr "Centre de coût invalide"
 msgid "Invalid Dates"
 msgstr "Dates invalides"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2672
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2673
 msgid "Invalid LWP Days Reversed"
 msgstr "Jours CSS inversés invalides"
 
@@ -9815,7 +9815,7 @@ msgstr "Domaine de responsabilités principal"
 msgid "Key Result Area"
 msgstr "Indicateur de performance"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2670
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2671
 #, python-brace-format
 msgid "LWP Days Reversed ({0}) does not match actual Payroll Corrections total ({1}) for employee {2} from {3} to {4}"
 msgstr "Jours CSS inversés ({0}) ne correspond pas au total réel des corrections de paie ({1}) pour l'employé {2} du {3} au {4}"
@@ -11089,7 +11089,7 @@ msgstr "Composants de salaire manquants"
 msgid "Missing Tax Slab"
 msgstr "Tranche d'impôt sur le revenu manquante"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:311
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:313
 msgid "Missing value for filters"
 msgstr "Valeur manquante pour les filtres"
 
@@ -12031,7 +12031,7 @@ msgstr "L'onboarding commence le"
 msgid "Onboardings (This Month)"
 msgstr "Intégrations (ce mois)"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:115
+#: hrms/hr/doctype/shift_request/shift_request.py:116
 msgid "Only Approvers can Approve this Request."
 msgstr "Seuls les approbateurs peuvent approuver cette demande."
 
@@ -12062,7 +12062,7 @@ msgstr "Seuls les entretiens avec un statut \"Approuvé\" ou \"Rejeté\" peuvent
 msgid "Only Leave Applications with status 'Approved' and 'Rejected' can be submitted"
 msgstr "Seules les Demandes de Congés avec le statut 'Appouvée' ou 'Rejetée' peuvent être soumises"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:66
+#: hrms/hr/doctype/shift_request/shift_request.py:67
 msgid "Only Shift Request with status 'Approved' and 'Rejected' can be submitted"
 msgstr "Seules les demandes de quart avec les statuts 'Approuvé' et 'Rejeté' peuvent être soumises"
 
@@ -12230,7 +12230,7 @@ msgstr "Les demandes de présence se chevauchent"
 msgid "Overlapping Shift Attendance"
 msgstr "Présence des équipes chevauchantes"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:156
+#: hrms/hr/doctype/shift_request/shift_request.py:157
 msgid "Overlapping Shift Requests"
 msgstr "Demandes de chevauchement d'horaires"
 
@@ -12911,7 +12911,7 @@ msgstr "Pourcentage"
 msgid "Percent Deduction"
 msgstr "Pourcentage de déduction"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:250
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:252
 msgid "Percent of CTC (%)"
 msgstr "Pourcentage du CTC (%)"
 
@@ -13231,7 +13231,7 @@ msgstr "Veuillez définir une plage de dates inférieure à 90 jours."
 msgid "Please set account in Salary Component {0}"
 msgstr "Veuillez ajouter un compte dans la composante de paie {0}"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:53
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:54
 #, python-brace-format
 msgid "Please set cost to company(CTC) for employee {0} in the {1}"
 msgstr "Veuillez définir le coût pour l'entreprise (CTC) pour l'employé {0} dans le {1}"
@@ -13296,7 +13296,7 @@ msgstr "Veuillez définir {0} pour l'employé {1}"
 msgid "Please set {0} for the Employee: {1}"
 msgstr "Veuillez définir {0} pour l'employé: {1}"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:310
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:312
 #, python-brace-format
 msgid "Please set {0} to get CTC report"
 msgstr "Veuillez définir {0} pour obtenir le rapport CTC"
@@ -14719,7 +14719,7 @@ msgstr "Type de composante salariale"
 msgid "Salary Component for timesheet based payroll."
 msgstr "Composante de paie pour la rémunération basée sur la feuille de temps"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.py:474
+#: hrms/payroll/doctype/salary_structure/salary_structure.py:476
 #, python-brace-format
 msgid "Salary Component {0} cannot be selected more than once in Employee Benefits"
 msgstr "Le composant de salaire {0} ne peut pas être sélectionné plus d'une fois dans les avantages employés"
@@ -14947,7 +14947,7 @@ msgstr "Structure salariale"
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.js:8
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.js:34
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.js:51
 #: hrms/payroll/workspace/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Structure Assignment"
@@ -15046,7 +15046,7 @@ msgstr "Les composants de salaire de type Caisse de prévoyance, Caisse de prév
 msgid "Salary components should be part of the Salary Structure."
 msgstr "Les composantes de salaire doivent faire partie de la structure salariale."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2736
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2737
 #, python-brace-format
 msgid "Salary slip emails have been enqueued for sending. Check {0} for status."
 msgstr "Les emails contenant les fiches de paie ont été mis en attente avant envoi. Consultez {0} pour connaître leur statut."
@@ -15736,7 +15736,7 @@ msgstr "Outil d'affectation de quart"
 msgid "Shift Assignment updated successfully!"
 msgstr "Affectation de poste mise à jour avec succès !"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:81
+#: hrms/hr/doctype/shift_request/shift_request.py:82
 #, python-brace-format
 msgid "Shift Assignment: {0} created for Employee: {1}"
 msgstr "Affectation de quart: {0} créé pour l'employé: {1}"
@@ -16914,7 +16914,7 @@ msgstr "Aucun poste ouvert dans le plan de dotation {0}"
 msgid "There is no Salary Structure assigned to {0}. First assign a Salary Structure."
 msgstr "Aucune structure salariale n'est affectée à {0}. Affectez d'abord une structure salariale."
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.py:425
+#: hrms/payroll/doctype/salary_structure/salary_structure.py:427
 #, python-brace-format
 msgid "There's no Employee with Salary Structure: {0}. Assign {1} to an Employee to preview Salary Slip"
 msgstr "Aucun employé n'a la struture salariale: {0}. Assignez {1} à un employé pour prévisualiser une fiche de paie"
@@ -17672,7 +17672,7 @@ msgstr "Le total des congés alloués ne peut pas dépasser l'allocation annuell
 msgid "Total leaves allocated is mandatory for Leave Type {0}"
 msgstr "Le nombre total de congés alloués est obligatoire pour le type de congé {0}"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.py:498
+#: hrms/payroll/doctype/salary_structure/salary_structure.py:500
 #, python-brace-format
 msgid "Total of all employee benefits cannot be greater that Max Benefits Amount {0}"
 msgstr "Le total de tous les avantages employé ne peut pas être supérieur au montant maximum des avantages {0}"
@@ -17998,7 +17998,7 @@ msgstr "Mardi"
 #: hrms/hr/doctype/training_event/training_event.json
 #: hrms/hr/doctype/vehicle_service/vehicle_service.json
 #: hrms/payroll/doctype/salary_component/salary_component.json
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:220
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:222
 #: hrms/payroll/report/salary_payments_via_ecs/salary_payments_via_ecs.js:12
 msgid "Type"
 msgstr "Type"
@@ -18820,7 +18820,7 @@ msgstr "Vous n'êtes pas présent·e tous les jours entre vos dates de demande d
 msgid "You can not define multiple slabs if you have a slab with no lower and upper limits."
 msgstr "Vous ne pouvez pas définir plusieurs tranches si vous avez une tranche sans limite basse ou haute."
 
-#: hrms/hr/doctype/shift_request/shift_request.py:102
+#: hrms/hr/doctype/shift_request/shift_request.py:103
 #, python-brace-format
 msgid "You can not request for your Default Shift: {0}"
 msgstr "Vous ne pouvez pas faire de demande pour votre quart par défaut : {0}"
@@ -18842,6 +18842,10 @@ msgstr "Vous ne pouvez télécharger que des documents JPG, PNG, PDF, TXT ou des
 #, python-brace-format
 msgid "You cannot reverse more than the total LWP days {0}. You have already reversed {1} days for this employee."
 msgstr "Vous ne pouvez pas inverser plus que le total de jours CSS {0}. Vous avez déjà inversé {1} jours pour cet employé."
+
+#: hrms/hr/doctype/shift_request/shift_request.py:165
+msgid "You do not have permission to change the Status of a Shift Request."
+msgstr "Vous n'avez pas la permission de modifier le statut d'une demande de shift."
 
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:463
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:626
@@ -19241,7 +19245,7 @@ msgstr "{0} congés ont été alloués manuellement par {1} le {2}"
 msgid "{0} must be submitted"
 msgstr "{0} doit être soumis"
 
-#: hrms/hr/doctype/goal/goal.py:221
+#: hrms/hr/doctype/goal/goal.py:223
 #, python-brace-format
 msgid "{0} of {1} Completed"
 msgstr "{0} sur {1} terminés"
