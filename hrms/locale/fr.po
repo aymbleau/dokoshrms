@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-06-09 01:41+0000\n"
+"POT-Creation-Date: 2026-06-12 06:04+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -694,7 +694,7 @@ msgstr "Action à la validation"
 #: hrms/hr/doctype/job_requisition/job_requisition.js:81
 #: hrms/hr/doctype/leave_allocation/leave_allocation.js:48
 #: hrms/hr/doctype/leave_allocation/leave_allocation.js:101
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:159
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:165
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:86
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:93
 msgid "Actions"
@@ -839,7 +839,7 @@ msgstr "Ajouter les congés inutilisés de la précédente période d'allocation
 msgid "Added On"
 msgstr "Ajouté le"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1687
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1676
 msgid "Added tax components from the Salary Component master as the salary structure didn't have any tax component."
 msgstr "Des composantes de taxes ont été ajoutées depuis les données de base des composantes de salaire car la structure de salaire n'avait pas de composante de taxe."
 
@@ -1463,6 +1463,12 @@ msgstr "Allocation annuelle dépassée"
 #: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:123
 msgid "Annual CTC"
 msgstr "CTC annuel"
+
+#. Label of the annual_gross_earning (Currency) field in DocType 'Salary
+#. Structure Assignment'
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
+msgid "Annual Gross Earning"
+msgstr "Salaire brut annuel"
 
 #: hrms/setup.py:440
 msgid "Annual Salary"
@@ -2578,7 +2584,7 @@ msgstr "Succursale"
 msgid "Branch: {0}"
 msgstr "Branche: {0}"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:131
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:137
 msgid "Bulk Assignments"
 msgstr "Affectations en masse"
 
@@ -2762,11 +2768,11 @@ msgstr "Impossible d'annuler l'Affectation de Quart {0} car elle est liée à la
 msgid "Cannot cancel Shift Assignment: {0} as it is linked to Employee Checkin: {1}"
 msgstr "Impossible d'annuler l'Affectation de Quart {0} car elle est liée à la Enregistrement d'employé {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:390
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:380
 msgid "Cannot create Salary Slip for Employee joining after Payroll Period"
 msgstr "Impossible de créer des fiches de paie pour un employé ayant rejoint l'entreprise après la période de paie"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:393
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:383
 msgid "Cannot create Salary Slip for Employee who has left before Payroll Period"
 msgstr "Impossible de créer des fiches de paie pour un employé qui a quitté l'entreprise avant la période de paie"
 
@@ -3620,10 +3626,10 @@ msgstr "Lettre de motivation"
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.js:18
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 #: hrms/payroll/doctype/salary_component/salary_component.js:35
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:127
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:138
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:149
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:152
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:133
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:144
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:155
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:158
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:68
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:70
 #: hrms/public/js/erpnext/delivery_trip.js:15
@@ -3840,7 +3846,7 @@ msgstr "Devise"
 msgid "Currency "
 msgstr "Devise "
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:128
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:163
 #, python-brace-format
 msgid "Currency of selected Income Tax Slab should be {0} instead of {1}"
 msgstr "La devise de la tranche d'impôts sur le revenu sélectionnés devrait être {0} au lieu de {1}"
@@ -5319,7 +5325,7 @@ msgstr "Envoi des fiches de paie à l'employé par email en fonction de l'email 
 #: hrms/payroll/doctype/retention_bonus/retention_bonus.json
 #: hrms/payroll/doctype/salary_component/salary_component.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:196
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:202
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
 #: hrms/payroll/doctype/salary_withholding/salary_withholding.json
 #: hrms/payroll/report/accrued_earnings_report/accrued_earnings_report.js:16
@@ -6145,7 +6151,7 @@ msgstr "Employé {0} introuvable dans les participants à la formation."
 msgid "Employee {0} on Half day on {1}"
 msgstr "Employé {0} sur une demi-journée sur {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:732
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:738
 #, python-brace-format
 msgid "Employee {0} relieved on {1} must be set as 'Left'"
 msgstr "L'employé {0} parti le {1} doit être considéré comme 'Parti'"
@@ -6261,6 +6267,17 @@ msgstr "Employés sans objectifs: {0}"
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Employees working on a holiday"
 msgstr "Employés travaillant un jour férié"
+
+#. Option for the 'Type' (Select) field in DocType 'Salary Component'
+#: hrms/payroll/doctype/salary_component/salary_component.json
+msgid "Employer Contribution"
+msgstr "Cotisation patronale"
+
+#. Label of the employer_contributions (Table) field in DocType 'Salary
+#. Structure'
+#: hrms/payroll/doctype/salary_structure/salary_structure.json
+msgid "Employer Contributions"
+msgstr "Cotisations patronales"
 
 # | msgid "Employment Contract Leaves"
 #. Name of a DocType
@@ -6546,7 +6563,8 @@ msgstr "Erreur lors de la suppression de {0}"
 msgid "Error downloading PDF"
 msgstr "Erreur de téléchargement du PDF"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1408
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1397
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:400
 msgid "Error in formula or condition"
 msgstr "Erreur dans la formule ou la condition"
 
@@ -6565,7 +6583,7 @@ msgstr "Erreurs dans certaines lignes"
 msgid "Error updating {0}"
 msgstr "Erreur lors de la mise à jour de {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2642
+#: hrms/payroll/utils.py:135
 #, python-brace-format
 msgid "Error while evaluating the {doctype} {doclink} at row {row_id}. <br><br> <b>Error:</b> {error} <br><br> <b>Hint:</b> {description}"
 msgstr "Erreur pendant l'évaluation du {doctype} {doclink} à la ligne {row_id}. <br><br> <b>Erreur:</b> {error} <br><br> <b>Description:</b> {description}"
@@ -7628,7 +7646,7 @@ msgid "From Date"
 msgstr "Date de début"
 
 #: hrms/hr/doctype/staffing_plan/staffing_plan.py:49
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:258
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:264
 msgid "From Date cannot be greater than To Date"
 msgstr "La date de début ne peut pas être supérieure à la date de fin"
 
@@ -7642,7 +7660,7 @@ msgstr "La date de début doit être avant la date de fin"
 msgid "From Date {0} cannot be after Payroll Period end date {1}"
 msgstr "La date de début {0} ne peut pas être après la date de fin de la période de paie {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:93
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:128
 #, python-brace-format
 msgid "From Date {0} cannot be after employee's relieving Date {1}"
 msgstr "La date de début {0} ne peut pas être après la date de départ de l'employé {1}"
@@ -7652,7 +7670,7 @@ msgstr "La date de début {0} ne peut pas être après la date de départ de l'e
 msgid "From Date {0} cannot be before Payroll Period start date {1}"
 msgstr "La date de début {0} ne peut pas être avant la date de début de la période de paie {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:85
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:120
 #, python-brace-format
 msgid "From Date {0} cannot be before employee's joining Date {1}"
 msgstr "La date de départ {0} ne peut pas être antérieure à la date d'arrivée de l'employé {1}"
@@ -8962,7 +8980,7 @@ msgstr "Déductions de l'impôt sur le revenu"
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.json
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:142
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:148
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
 #: hrms/payroll/report/income_tax_computation/income_tax_computation.py:623
 #: hrms/payroll/workspace/payroll/payroll.json
@@ -8976,17 +8994,17 @@ msgstr "Tranche d'impôt sur le revenu"
 msgid "Income Tax Slab Other Charges"
 msgstr "Autres frais par tranche d'impôt sur le revenu"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:114
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:149
 #, python-brace-format
 msgid "Income Tax Slab is mandatory since the Salary Structure {0} has a tax component {1}"
 msgstr "La tranche de taux d'imposition est obligatoire, car la structure salariale {0} comporte une composante fiscale {1}."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1963
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1952
 #, python-brace-format
 msgid "Income Tax Slab must be effective on or before Payroll Period Start Date: {0}"
 msgstr "La tranche de taux d'imposition doit être effective avant ou à la date de début de la période d'imposition: {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1951
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1940
 #, python-brace-format
 msgid "Income Tax Slab not set in Salary Structure Assignment: {0}"
 msgstr "Tranche de taux d'imposition non définie dans l'attribution de grille de salaire: {0}"
@@ -8995,7 +9013,7 @@ msgstr "Tranche de taux d'imposition non définie dans l'attribution de grille d
 msgid "Income Tax Slab: "
 msgstr "Tranche d'impôt sur le revenu : "
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1959
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1948
 #, python-brace-format
 msgid "Income Tax Slab: {0} is disabled"
 msgstr "Tranche de taux d'imposition: {0} est désactivé"
@@ -9294,7 +9312,7 @@ msgstr "Composant d'arriérés invalide"
 msgid "Invalid Benefit Amounts"
 msgstr "Montants d'avantages invalides"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:178
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:213
 msgid "Invalid Cost Center"
 msgstr "Centre de coût invalide"
 
@@ -9302,7 +9320,7 @@ msgstr "Centre de coût invalide"
 msgid "Invalid Dates"
 msgstr "Dates invalides"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2673
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2642
 msgid "Invalid LWP Days Reversed"
 msgstr "Jours CSS inversés invalides"
 
@@ -9815,7 +9833,7 @@ msgstr "Domaine de responsabilités principal"
 msgid "Key Result Area"
 msgstr "Indicateur de performance"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2671
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2640
 #, python-brace-format
 msgid "LWP Days Reversed ({0}) does not match actual Payroll Corrections total ({1}) for employee {2} from {3} to {4}"
 msgstr "Jours CSS inversés ({0}) ne correspond pas au total réel des corrections de paie ({1}) pour l'employé {2} du {3} au {4}"
@@ -10323,7 +10341,7 @@ msgstr "Types de congés"
 msgid "Leave Without Pay"
 msgstr "Congés sans solde"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:597
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:603
 #, python-brace-format
 msgid "Leave Without Pay does not match with approved {} records"
 msgstr "Les congés sans solde ne correspondent pas aux écritures de {} approuvées"
@@ -11069,11 +11087,11 @@ msgid "Missing Fields"
 msgstr "Champs manquants"
 
 # | msgid "Submission Failed"
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:119
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:154
 msgid "Missing Mandatory Field"
 msgstr "Un champ obligatoire est manquant"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:201
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:236
 msgid "Missing Opening Entries"
 msgstr "Écritures d'ouverture manquantes"
 
@@ -11085,7 +11103,7 @@ msgstr "Date de départ manquante"
 msgid "Missing Salary Components"
 msgstr "Composants de salaire manquants"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1954
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1943
 msgid "Missing Tax Slab"
 msgstr "Tranche d'impôt sur le revenu manquante"
 
@@ -11279,7 +11297,8 @@ msgstr "Nom"
 
 # | msgid "Syntax error"
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.py:123
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1394
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1383
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:386
 msgid "Name error"
 msgstr "Erreur de nom"
 
@@ -11328,7 +11347,7 @@ msgstr "Paie totale (Devise société)"
 msgid "Net Pay Info"
 msgstr "Informations sur la paie nette"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:293
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:283
 msgid "Net Pay cannot be less than 0"
 msgstr "Salaire Net ne peut pas être inférieur à 0"
 
@@ -11543,7 +11562,7 @@ msgstr "Aucune affectation de structure salariale active trouvée pour l'employ�
 msgid "No active employee found associated with the email ID {0}. Try logging in with your employee email ID or contact your HR manager for access."
 msgstr "Aucun employé actif associé avec l'adresse email {0} n'a pu être trouvé. Veuillez vous connecter avec votre identifiant d'email employé ou contactez votre responsable RH pour avoir accès."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:523
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:516
 #, python-brace-format
 msgid "No active or default Salary Structure found for employee {0} for the given dates"
 msgstr "Aucune Structure de Salaire active ou par défaut trouvée pour employé {0} pour les dates données"
@@ -11803,7 +11822,7 @@ msgstr "Note : Cet événement de formation est obligatoire"
 msgid "Note: Total allocated leaves {0} shouldn't be less than already approved leaves {1} for the period"
 msgstr "Note: Le nombre total de congés alloués {0} ne devrait pas être inférieur au nombre de congés déjà approuvés {1} pour la période"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2264
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2253
 #, python-brace-format
 msgid "Note: Your salary slip is password protected, the password to unlock the PDF is of the format {0}."
 msgstr "Note: Votre fiche de paie est protégé par un mot de passe, le mot de passe pour ouvrir le PDF est au format {0}."
@@ -12761,7 +12780,7 @@ msgstr "Numéro de fiche de paie"
 
 #: hrms/overrides/company.py:154
 #: hrms/patches/post_install/updates_for_multi_currency_payroll.py:62
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:142
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:177
 msgid "Payroll Payable"
 msgstr "Salaires à payer"
 
@@ -13011,7 +13030,7 @@ msgstr "Veuillez autoriser les allocations de congés depuis les contrats dans l
 msgid "Please assign Holiday List for Employee {0} or their company {1}"
 msgstr "Veuillez attribuer une liste de jours fériés à l'employé {0} ou à sa société {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:921
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:908
 #, python-brace-format
 msgid "Please assign a Salary Structure for Employee {0} applicable from or before {1} first"
 msgstr "Veuillez d'abord assigner une structure de salaire applicable avant ou à partir du {1} pour l'employé {0}"
@@ -13064,7 +13083,7 @@ msgid "Please reduce {0} to avoid shift time overlapping with itself"
 msgstr "Veuillez réduire {0} pour éviter le chevauchement du temps de poste avec lui-même"
 
 # | msgid "Resume Attachment"
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2252
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2241
 msgid "Please see attachment"
 msgstr "Veuillez consulter les pièces jointes"
 
@@ -13211,7 +13230,7 @@ msgstr "Veuillez définir une composante de salaire pour le type de congés: {0}
 msgid "Please set Leave Approver for the Employee: {0}"
 msgstr "Veuillez définir un approbateur de congé pour l'employé : {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:581
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:587
 msgid "Please set Payroll based on in Payroll settings"
 msgstr "Veuillez définir la base de calcul de la paie dans les paramètres de paie."
 
@@ -13262,7 +13281,7 @@ msgstr "Veuillez définir un modèle d'évaluation pour tous les {0} ou sélecti
 msgid "Please set the Company"
 msgstr "Veuillez définir la Société"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:386
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:376
 #, python-brace-format
 msgid "Please set the Date Of Joining for employee {0}"
 msgstr "Veuillez définir la Date d'Embauche pour l'employé {0}"
@@ -13319,7 +13338,7 @@ msgstr "Veuillez définir un masque de numérotation pour les présences via Par
 msgid "Please specify the job applicant to be updated."
 msgstr "Veuillez choisir le candidat à mettre à jour."
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:193
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:228
 #, python-brace-format
 msgid "Please specify {0} and {1} (if any), for the correct tax calculation in future salary slips."
 msgstr "Veuillez spécifier {0} et {1} (le cas échéant), pour le calcul correct de la taxe dans les futurs bulletins de salaire."
@@ -13426,8 +13445,8 @@ msgstr "Empêcher l'auto-approbation des congés même si l'utilisateur a les pe
 msgid "Preview"
 msgstr "Aperçu"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:155
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:193
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:161
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:199
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:89
 msgid "Preview Salary Slip"
 msgstr "Aperçu de la fiche de paie"
@@ -14611,7 +14630,7 @@ msgstr "Ligne #{0}: Le montant payé ne peut pas être supérieur au montant tot
 msgid "Row {0}# Paid Amount cannot be greater than requested advance amount"
 msgstr "La ligne {0} # Montant payé ne peut pas être supérieure au montant de l'avance demandée"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:175
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:210
 #, python-brace-format
 msgid "Row {0}: Cost Center {1} does not belong to Company {2}"
 msgstr "Ligne {0} : Le centre de coût {1} n'appartient pas à la société {2}"
@@ -14873,12 +14892,12 @@ msgstr "La création de la fiche de paie est en file d'attente. Cela peut prendr
 msgid "Salary Slip not found."
 msgstr "Bulletin de salaire introuvable."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:420
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:410
 #, python-brace-format
 msgid "Salary Slip of employee {0} already created for this period"
 msgstr "Fiche de Paie de l'employé {0} déjà créée pour cette période"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:426
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:416
 #, python-brace-format
 msgid "Salary Slip of employee {0} already created for time sheet {1}"
 msgstr "Fiche de Paie de l'employé {0} déjà créée pour la feuille de temps {1}"
@@ -14958,7 +14977,7 @@ msgstr "Attribution de la grile de salaire"
 msgid "Salary Structure Assignment field"
 msgstr "Champ d'attribution de la grille de salaire"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:80
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:115
 msgid "Salary Structure Assignment for Employee already exists"
 msgstr "Une attribution de grille de salaire existe déjà pour cet employé"
 
@@ -14967,7 +14986,7 @@ msgstr "Une attribution de grille de salaire existe déjà pour cet employé"
 msgid "Salary Structure Assignment not found for employee {0} on date {1}"
 msgstr "Affectation de structure salariale introuvable pour l'employé {0} à la date {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:526
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:519
 msgid "Salary Structure Missing"
 msgstr "La structure salariale est manquante"
 
@@ -14982,7 +15001,7 @@ msgid "Salary Structure not assigned for employee {0} for date {1}"
 msgstr "Structure salariale non affectée pour l'employé {0} à la date {1}"
 
 # | msgid "Appraisal {0} does not belong to Employee {1}"
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:104
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:139
 #, python-brace-format
 msgid "Salary Structure {0} does not belong to company {1}"
 msgstr "La grille de salaires {0} n'appartient pas à la société: {1}"
@@ -15046,7 +15065,7 @@ msgstr "Les composants de salaire de type Caisse de prévoyance, Caisse de prév
 msgid "Salary components should be part of the Salary Structure."
 msgstr "Les composantes de salaire doivent faire partie de la structure salariale."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2737
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2662
 #, python-brace-format
 msgid "Salary slip emails have been enqueued for sending. Check {0} for status."
 msgstr "Les emails contenant les fiches de paie ont été mis en attente avant envoi. Consultez {0} pour connaître leur statut."
@@ -15962,7 +15981,7 @@ msgstr "Afficher le solde de congés dans la fiche de paie"
 msgid "Show Leaves Of All Department Members In Calendar"
 msgstr "Afficher les congés de tous les membres du département dans le calendrier"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:204
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:210
 msgid "Show Salary Slip"
 msgstr "Afficher la Fiche de Salaire"
 
@@ -15975,7 +15994,7 @@ msgstr "Affichage"
 msgid "Sick Leave"
 msgstr "Congés maladie"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:120
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:126
 msgid "Single Assignment"
 msgstr "Affectation unique"
 
@@ -16155,7 +16174,7 @@ msgstr "Date de début"
 msgid "Start Time"
 msgstr "Heure de début"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1890
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1879
 #, python-brace-format
 msgid "Start and end dates not in a valid Payroll Period, cannot calculate {0}."
 msgstr "Les dates de début et de fin ne figurant pas dans une période de paie valide, le système ne peut pas calculer {0}."
@@ -16483,7 +16502,8 @@ msgstr "Basculer vers Bureau"
 msgid "Sync {0}"
 msgstr "Synchroniser la {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1401
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1390
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:393
 msgid "Syntax error"
 msgstr "Erreur de syntaxe"
 
@@ -16611,7 +16631,7 @@ msgstr "Montant de la taxe"
 #. Label of the tax_deducted_till_date (Currency) field in DocType 'Salary
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:196
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:231
 msgid "Tax Deducted Till Date"
 msgstr "Taxes déduites à date"
 
@@ -16678,7 +16698,7 @@ msgstr "Taxes sur les avantages sociaux variables"
 #. Label of the taxable_earnings_till_date (Currency) field in DocType 'Salary
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:195
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:230
 msgid "Taxable Earnings Till Date"
 msgstr "Revenus imposables à date"
 
@@ -16890,7 +16910,7 @@ msgstr "La durée avant le début du quart pendant laquelle l'enregistrement de 
 msgid "Theory"
 msgstr "Théorie"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:578
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:584
 msgid "There are more holidays than working days this month."
 msgstr "Il y a plus de jours fériés que de jours travaillés ce mois-ci."
 
@@ -16909,7 +16929,7 @@ msgstr "Aucun poste ouvert dans le plan de dotation {0}"
 
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:82
 #: hrms/payroll/doctype/employee_incentive/employee_incentive.py:39
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:241
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:457
 #, python-brace-format
 msgid "There is no Salary Structure assigned to {0}. First assign a Salary Structure."
 msgstr "Aucune structure salariale n'est affectée à {0}. Affectez d'abord une structure salariale."
@@ -16944,16 +16964,19 @@ msgid "This employee already has a log with the same timestamp.{0}"
 msgstr "Cet employé a déjà un journal avec le même horodatage. {0}"
 
 # | msgid "This error can be due to invalid syntax."
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1409
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1398
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:401
 msgid "This error can be due to invalid formula or condition."
 msgstr "Cette erreur peut être dûe à une formule ou une condition invalide."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1402
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1391
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:394
 msgid "This error can be due to invalid syntax."
 msgstr "Cette erreur peut être dûe à une syntaxe invalide."
 
 # | msgid "This error can be due to invalid syntax."
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1395
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1384
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:387
 msgid "This error can be due to missing or deleted field."
 msgstr "Cette erreur est probablement due à un champ manquant ou supprimé."
 
@@ -17677,7 +17700,7 @@ msgstr "Le nombre total de congés alloués est obligatoire pour le type de cong
 msgid "Total of all employee benefits cannot be greater that Max Benefits Amount {0}"
 msgstr "Le total de tous les avantages employé ne peut pas être supérieur au montant maximum des avantages {0}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:184
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:219
 msgid "Total percentage against cost centers should be 100"
 msgstr "Le pourcentage total par rapport aux centres de coûts doit être de 100"
 
@@ -17721,7 +17744,7 @@ msgstr "La pondération totale pour tous les {0} doit être égale à 100. Actue
 msgid "Total working Days Per Year"
 msgstr "Nombre total de jours travaillés par an"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:263
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:253
 #, python-brace-format
 msgid "Total working hours should not be greater than max working hours {0}"
 msgstr "Le nombre total d'heures travaillées ne doit pas être supérieur à la durée maximale du travail {0}"
@@ -18480,7 +18503,7 @@ msgstr "Sans rendez-vous"
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:234
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:253
 #: hrms/payroll/doctype/salary_component/salary_component.py:104
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:321
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:327
 #: hrms/payroll/doctype/salary_structure/salary_structure.py:86
 #: hrms/payroll/doctype/salary_structure/salary_structure.py:166
 msgid "Warning"
@@ -19102,7 +19125,7 @@ msgstr "{0} manquant"
 msgid "{0} Row #{1}: Formula is set but {2} is disabled for the Salary Component {3}."
 msgstr "{0} Ligne #{1}: La formule est définie mais {2} est désactivé pour la composante de salaire {3}."
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:319
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:325
 #, python-brace-format
 msgid "{0} Row #{1}: {2} needs to be enabled for the formula to be considered."
 msgstr "{0} Ligne #{1}: {2} doit être activé pour que la formule soit prise en considération."
@@ -19290,7 +19313,7 @@ msgstr "{0} {1} {2}?"
 msgid "{0}. Check error log for more details."
 msgstr "{0}. Consultez le journal des erreurs pour plus de détails."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2286
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2275
 #, python-brace-format
 msgid "{0}: Employee email not found, hence email not sent"
 msgstr "{0} : Adresse email de l'employé introuvable : l'email n'a pas été envoyé"
