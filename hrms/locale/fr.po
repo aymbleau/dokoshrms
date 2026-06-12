@@ -2164,6 +2164,10 @@ msgstr ""
 "\n"
 "(Somme des montants des composantes sélectionnées) ÷ (Jours de paiement) ÷ (Heures journalières standard)</li></ol>"
 
+#: frontend/src/components/ExpenseDetailsCamera.vue:103
+msgid "Choose a file"
+msgstr "Choisir un fichier"
+
 #. Description of the 'Payroll Date' (Date) field in DocType 'Payroll
 #. Correction'
 #: hrms/payroll/doctype/payroll_correction/payroll_correction.json
@@ -10333,6 +10337,19 @@ msgstr "Déduire le montant non réclamé du salaire"
 #: roster/src/components/ShiftAssignmentDialog.vue:68
 msgid "Repeat On Days"
 msgstr "Jours de répétition"
+
+#: frontend/src/components/ExpenseDetailsCamera.vue:82
+msgid "Replace"
+msgstr "Remplacer"
+
+#: frontend/src/components/ExpenseDetailsCamera.vue:90
+msgid "Replace with a file"
+msgstr "Remplacer par un fichier"
+
+#. Option for the 'Status' (Select) field in DocType 'Job Applicant'
+#: hrms/hr/doctype/job_applicant/job_applicant.json
+msgid "Replied"
+msgstr "Répondu"
 
 #: hrms/hr/report/daily_work_summary_replies/daily_work_summary_replies.py:22
 msgid "Replies"
