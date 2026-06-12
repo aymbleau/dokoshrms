@@ -120,7 +120,7 @@
   },
   {
    "fieldname": "receipt",
-   "fieldtype": "Attach Image",
+   "fieldtype": "Attach",
    "hidden": 1,
    "label": "Receipt"
   },
@@ -230,7 +230,7 @@
    "table_fieldname": "expenses"
   }
  ],
- "modified": "2024-04-30 13:56:37.436149",
+ "modified": "2026-06-12 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Expense",
