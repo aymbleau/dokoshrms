@@ -131,7 +131,7 @@
 
 <script setup>
 import { IonPage, IonContent } from "@ionic/vue"
-import { inject, reactive, ref } from "vue"
+import { inject, onMounted, reactive, ref } from "vue"
 import { Input, Button, ErrorMessage, Dialog, createResource } from "frappe-ui"
 
 import FrappeHRLogo from "@/components/icons/FrappeHRLogo.vue"
