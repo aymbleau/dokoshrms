@@ -95,6 +95,7 @@ async function withdraw(doctype, name) {
 
 		<AppEmptyState
 			v-if="!hasEmployee"
+			icon="user"
 			:title="__('No employee profile')"
 			:description="__('Your user is not linked to an employee record yet.')"
 		/>
@@ -107,6 +108,7 @@ async function withdraw(doctype, name) {
 				</h3>
 				<AppEmptyState
 					v-if="!summary.length && !attendanceCalendar.loading"
+					icon="clock"
 					:title="__('No attendance yet')"
 					:description="__('Marked attendance for this month will appear here.')"
 				/>
@@ -156,6 +158,7 @@ async function withdraw(doctype, name) {
 					</h3>
 					<AppEmptyState
 						v-if="!attendanceRequests.length"
+						icon="clock"
 						:title="__('No requests')"
 						:description="__('Work-from-home / on-duty requests appear here.')"
 					/>
@@ -191,6 +194,7 @@ async function withdraw(doctype, name) {
 					</h3>
 					<AppEmptyState
 						v-if="!shiftRequests.length"
+						icon="clock"
 						:title="__('No shift requests')"
 						:description="__('Your shift change requests appear here.')"
 					/>
