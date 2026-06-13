@@ -1,0 +1,654 @@
+# Copyright (c) 2026, Dokos SAS and contributors
+# For license information, please see license.txt
+
+"""Aggregation endpoints for the Dokos RH (/dokosrh) web frontend.
+
+This module hosts only the screen-shaped endpoints that have no clean single
+source today (translations, dashboard, approvals inbox). Everything else reuses
+the per-domain endpoints already in ``hrms.api`` (built for the mobile PWA) or
+generic Frappe document/list resources.
+"""
+
+import frappe
+from frappe.utils import cint, getdate, now_datetime, today
+
+from hrms.api import (
+	get_attendance_requests,
+	get_expense_claims,
+	get_leave_applications,
+	get_leave_balance_map,
+	get_shift_requests,
+	get_shifts,
+)
+
+
+@frappe.whitelist()
+def get_translations() -> dict:
+	"""Return translated UI messages for the Dokos RH SPA."""
+	return frappe.translate.get_translations_from_apps(frappe.local.lang, ["frappe", "erpnext", "hrms"])
+
+
+def _session_employee() -> str | None:
+	"""Active Employee linked to the session user, or None."""
+	return frappe.db.get_value("Employee", {"user_id": frappe.session.user, "status": "Active"}, "name")
+
+
+def _require_employee() -> str:
+	employee = _session_employee()
+	if not employee:
+		frappe.throw(
+			frappe._("No Employee is linked to your user account. Ask an administrator to set one up."),
+			title=frappe._("Action unavailable"),
+		)
+	return employee
+
+
+# ---------------------------------------------------------------------------
+# Employee visibility
+#
+# Administrator and HR roles see every employee. Anyone else sees their own
+# Employee plus the whole reports_to subtree below them (the people they manage,
+# recursively). The dokosrh employee endpoints own this access control: they
+# compute the visible set here, then query with ignore_permissions=True.
+# ---------------------------------------------------------------------------
+
+# Roles that see every employee, regardless of hierarchy. Mirrors the SPA's
+# session.isHR (HR_ROLES in dokosrh/src/data/session.js).
+_FULL_ACCESS_ROLES = ("HR Manager", "HR User")
+
+
+def _sees_all_employees() -> bool:
+	if frappe.session.user == "Administrator":
+		return True
+	return any(role in _FULL_ACCESS_ROLES for role in frappe.get_roles())
+
+
+def _visible_employee_names() -> list[str] | None:
+	"""Employees the session user may see in dokosrh.
+
+	Returns ``None`` to mean "no restriction" (Administrator / HR). Otherwise the
+	session employee plus its whole ``reports_to`` subtree (NestedSet
+	descendants). A user without an Employee record (and not HR) sees nobody.
+	"""
+	if _sees_all_employees():
+		return None
+	employee = _session_employee()
+	if not employee:
+		return []
+	from frappe.utils.nestedset import get_descendants_of
+
+	return [employee, *get_descendants_of("Employee", employee)]
+
+
+def _assert_can_view_employee(employee: str) -> None:
+	visible = _visible_employee_names()
+	if visible is not None and employee not in visible:
+		frappe.throw(
+			frappe._("You are not permitted to view this employee."),
+			frappe.PermissionError,
+		)
+
+
+# ---------------------------------------------------------------------------
+# Request lifecycle
+#
+# In HRMS (without a custom workflow) a request is created as a DRAFT
+# (docstatus 0) and the approver SUBMITS it after setting the decision status.
+# That is exactly what hrms.api.get_filters(for_approval=True) matches, so the
+# create / approve / reject helpers below stay consistent with the inbox query.
+# ---------------------------------------------------------------------------
+
+# doctype -> (status field, approved value, rejected value). Doctypes absent
+# from this map (e.g. Attendance Request) have no decision field: approving just
+# submits them.
+_APPROVAL_FIELDS = {
+	"Leave Application": ("status", "Approved", "Rejected"),
+	"Expense Claim": ("approval_status", "Approved", "Rejected"),
+	"Shift Request": ("status", "Approved", "Rejected"),
+}
+
+# doctype -> field holding the assigned approver's User. Used to authorise the
+# caller before they can act on a request.
+_APPROVER_FIELDS = {
+	"Leave Application": "leave_approver",
+	"Expense Claim": "expense_approver",
+	"Shift Request": "approver",
+}
+
+_OWN_REQUEST_DOCTYPES = (
+	"Leave Application",
+	"Expense Claim",
+	"Shift Request",
+	"Attendance Request",
+	"Employee Advance",
+)
+
+
+@frappe.whitelist()
+def apply_leave(
+	leave_type: str,
+	from_date: str,
+	to_date: str,
+	half_day: int = 0,
+	half_day_date: str | None = None,
+	description: str | None = None,
+	leave_approver: str | None = None,
+) -> str:
+	"""Create a draft Leave Application for the current employee (pending approval)."""
+	employee = _require_employee()
+	company = frappe.db.get_value("Employee", employee, "company")
+	half_day = cint(half_day)
+	doc = frappe.get_doc(
+		{
+			"doctype": "Leave Application",
+			"employee": employee,
+			"leave_type": leave_type,
+			"from_date": from_date,
+			"to_date": to_date,
+			"half_day": half_day,
+			"half_day_date": half_day_date or (from_date if half_day else None),
+			"description": description,
+			"leave_approver": leave_approver,
+			"company": company,
+			"status": "Open",
+			"posting_date": today(),
+		}
+	)
+	doc.insert()
+	return doc.name
+
+
+@frappe.whitelist()
+def create_expense_claim(
+	expenses: list | str,
+	expense_approver: str | None = None,
+	cost_center: str | None = None,
+	payable_account: str | None = None,
+) -> str:
+	"""Create a draft Expense Claim for the current employee (pending approval).
+
+	`expenses` is a list of {expense_date, expense_type, description, amount}.
+	"""
+	employee = _require_employee()
+	company = frappe.db.get_value("Employee", employee, "company")
+	if isinstance(expenses, str):
+		expenses = frappe.parse_json(expenses)
+
+	doc = frappe.get_doc(
+		{
+			"doctype": "Expense Claim",
+			"employee": employee,
+			"company": company,
+			"posting_date": today(),
+			"expense_approver": expense_approver,
+			"cost_center": cost_center,
+			"payable_account": payable_account,
+			"approval_status": "Draft",
+			"expenses": [
+				{
+					"expense_date": e.get("expense_date") or today(),
+					"expense_type": e.get("expense_type"),
+					"description": e.get("description"),
+					"amount": e.get("amount"),
+					"sanctioned_amount": e.get("amount"),
+				}
+				for e in (expenses or [])
+			],
+		}
+	)
+	doc.insert()
+	return doc.name
+
+
+@frappe.whitelist()
+def withdraw_request(doctype: str, name: str) -> None:
+	"""Withdraw the current employee's own pending request.
+
+	Deletes a draft; cancels a submitted document.
+	"""
+	if doctype not in _OWN_REQUEST_DOCTYPES:
+		frappe.throw(frappe._("Cannot withdraw {0}.").format(doctype))
+
+	employee = _require_employee()
+	doc = frappe.get_doc(doctype, name)
+	if doc.get("employee") != employee:
+		frappe.throw(frappe._("You can only withdraw your own requests."), frappe.PermissionError)
+
+	if doc.docstatus == 1:
+		doc.cancel()
+	else:
+		doc.delete()
+
+
+@frappe.whitelist()
+def approve_request(doctype: str, name: str) -> str:
+	"""Approve a pending request (sets the decision status and submits it)."""
+	return _decide_request(doctype, name, approve=True)
+
+
+@frappe.whitelist()
+def reject_request(doctype: str, name: str) -> str:
+	"""Reject a pending request (sets the decision status and submits it)."""
+	return _decide_request(doctype, name, approve=False)
+
+
+@frappe.whitelist()
+def get_checkin_status() -> dict:
+	"""Whether web check-in is enabled and what the next punch should be."""
+	allowed = bool(frappe.db.get_single_value("HR Settings", "allow_employee_checkin_from_mobile_app"))
+	employee = _session_employee()
+	last = None
+	next_log_type = "IN"
+	if employee:
+		last = frappe.db.get_value(
+			"Employee Checkin",
+			{"employee": employee},
+			["name", "log_type", "time"],
+			order_by="time desc",
+			as_dict=True,
+		)
+		if last and last.log_type == "IN":
+			next_log_type = "OUT"
+
+	return {"allowed": allowed, "employee": employee, "last": last, "next_log_type": next_log_type}
+
+
+@frappe.whitelist()
+def employee_checkin(log_type: str, latitude: float | None = None, longitude: float | None = None) -> dict:
+	"""Record an Employee Checkin (IN/OUT) for the current employee."""
+	if not frappe.db.get_single_value("HR Settings", "allow_employee_checkin_from_mobile_app"):
+		frappe.throw(frappe._("Check-in is not enabled."))
+	if log_type not in ("IN", "OUT"):
+		frappe.throw(frappe._("Invalid check-in type."))
+
+	employee = _require_employee()
+	doc = frappe.get_doc(
+		{
+			"doctype": "Employee Checkin",
+			"employee": employee,
+			"log_type": log_type,
+			"time": now_datetime(),
+			"latitude": latitude,
+			"longitude": longitude,
+		}
+	)
+	doc.insert()
+	return {"name": doc.name, "log_type": doc.log_type, "time": doc.time}
+
+
+@frappe.whitelist()
+def create_attendance_request(
+	from_date: str,
+	to_date: str,
+	reason: str,
+	explanation: str | None = None,
+	half_day: int = 0,
+	half_day_date: str | None = None,
+	shift: str | None = None,
+) -> str:
+	"""Create a draft Attendance Request (Work From Home / On Duty) for the employee."""
+	employee = _require_employee()
+	company = frappe.db.get_value("Employee", employee, "company")
+	half_day = cint(half_day)
+	doc = frappe.get_doc(
+		{
+			"doctype": "Attendance Request",
+			"employee": employee,
+			"company": company,
+			"from_date": from_date,
+			"to_date": to_date,
+			"reason": reason,
+			"explanation": explanation,
+			"half_day": half_day,
+			"half_day_date": half_day_date or (from_date if half_day else None),
+			"shift": shift,
+		}
+	)
+	doc.insert()
+	return doc.name
+
+
+def _assert_can_approve(doc) -> None:
+	"""Authorise the caller to decide this request.
+
+	Allowed if they are the request's assigned approver, or hold the HR Manager
+	role (HR can act on behalf). This must not rely on the approvals-inbox query
+	(client-side / filtered) — the endpoint is callable directly with any name.
+	"""
+	user = frappe.session.user
+	approver_field = _APPROVER_FIELDS.get(doc.doctype)
+	if approver_field and doc.get(approver_field) == user:
+		return
+	if "HR Manager" in frappe.get_roles(user):
+		return
+	frappe.throw(
+		frappe._("Only the assigned approver may decide this request."),
+		frappe.PermissionError,
+	)
+
+
+# Doctypes the approvals inbox can act on (decision-field doctypes + the
+# approver-submits-only Attendance Request).
+_APPROVABLE_DOCTYPES = (*_APPROVAL_FIELDS.keys(), "Attendance Request")
+
+
+def _decide_request(doctype: str, name: str, approve: bool) -> str:
+	if doctype not in _APPROVABLE_DOCTYPES:
+		frappe.throw(frappe._("Cannot action {0}.").format(doctype))
+
+	doc = frappe.get_doc(doctype, name)
+	_assert_can_approve(doc)
+
+	if doctype in _APPROVAL_FIELDS:
+		field, approved_value, rejected_value = _APPROVAL_FIELDS[doctype]
+		doc.set(field, approved_value if approve else rejected_value)
+		if doc.docstatus == 0:
+			doc.submit()
+		else:
+			doc.save()
+		return doc.get(field)
+
+	# No decision field (e.g. Attendance Request): approve = submit, reject = cancel/delete.
+	if approve:
+		if doc.docstatus == 0:
+			doc.submit()
+		return "Approved"
+
+	if doc.docstatus == 1:
+		doc.cancel()
+	else:
+		doc.delete()
+	return "Rejected"
+
+
+@frappe.whitelist()
+def get_dashboard() -> dict:
+	"""One payload for the /dokosrh home screen.
+
+	Assembled from the existing per-domain endpoints; every section is guarded so
+	a user without an Employee, allocations or shifts still gets a usable page.
+	"""
+	employee = _session_employee()
+
+	leave_balances = {}
+	todays_shift = None
+	recent_leaves = []
+	recent_expenses = []
+
+	if employee:
+		try:
+			leave_balances = get_leave_balance_map() or {}
+		except Exception:
+			# No allocation / leave period yet — leave the section empty.
+			leave_balances = {}
+
+		todays_shift = _todays_shift()
+
+		try:
+			recent_leaves = get_leave_applications(employee, limit=5) or []
+		except Exception:
+			recent_leaves = []
+
+		try:
+			recent_expenses = get_expense_claims(employee, limit=5) or []
+		except Exception:
+			recent_expenses = []
+
+	approvals = get_approvals_inbox()
+
+	return {
+		"employee": employee,
+		"leave_balances": leave_balances,
+		"todays_shift": todays_shift,
+		"recent_leaves": recent_leaves,
+		"recent_expenses": recent_expenses,
+		"pending_approvals_count": len(approvals),
+	}
+
+
+def _todays_shift() -> dict | None:
+	"""The employee's active shift covering today, if any."""
+	t = getdate(today())
+	for shift in get_shifts() or []:
+		start = shift.get("start_date")
+		end = shift.get("end_date")
+		if start and getdate(start) <= t and (not end or getdate(end) >= t):
+			return shift
+	return None
+
+
+@frappe.whitelist()
+def get_approvals_inbox() -> list[dict]:
+	"""Unified list of items pending the current user's approval.
+
+	Spans Leave Application, Expense Claim, Shift Request and Attendance Request,
+	reusing each domain's ``for_approval`` query (which already resolves the
+	approver/workflow state). Returns a normalised, route-able shape.
+	"""
+	user = frappe.session.user
+	# Exclude the approver's own requests; "" is a harmless sentinel when the
+	# approver has no Employee record of their own.
+	employee = _session_employee() or ""
+	items: list[dict] = []
+
+	def add(rows, doctype, title_field, route_slug):
+		for row in rows or []:
+			items.append(
+				{
+					"doctype": doctype,
+					"name": row.get("name"),
+					"employee": row.get("employee"),
+					"employee_name": row.get("employee_name"),
+					"title": row.get(title_field),
+					"from_date": row.get("from_date"),
+					"to_date": row.get("to_date"),
+					"status": row.get("status") or row.get("approval_status"),
+					"creation": row.get("creation"),
+					"route": f"/app/{route_slug}/{row.get('name')}",
+				}
+			)
+
+	try:
+		add(
+			get_leave_applications(employee, approver_id=user, for_approval=True),
+			"Leave Application",
+			"leave_type",
+			"leave-application",
+		)
+	except Exception:
+		pass
+
+	try:
+		add(
+			get_expense_claims(employee, approver_id=user, for_approval=True),
+			"Expense Claim",
+			"employee_name",
+			"expense-claim",
+		)
+	except Exception:
+		pass
+
+	try:
+		add(
+			get_shift_requests(employee, approver_id=user, for_approval=True),
+			"Shift Request",
+			"shift_type",
+			"shift-request",
+		)
+	except Exception:
+		pass
+
+	try:
+		add(
+			get_attendance_requests(employee, for_approval=True),
+			"Attendance Request",
+			"reason",
+			"attendance-request",
+		)
+	except Exception:
+		pass
+
+	items.sort(key=lambda d: d.get("creation") or "", reverse=True)
+	return items
+
+
+# ---------------------------------------------------------------------------
+# Directory, org chart and subordinate drill-down
+# ---------------------------------------------------------------------------
+
+_DIRECTORY_FIELDS = (
+	"name",
+	"employee_name",
+	"designation",
+	"department",
+	"company",
+	"reports_to",
+	"user_id",
+	"image",
+	"status",
+)
+
+
+@frappe.whitelist()
+def get_employees() -> list[dict]:
+	"""Employees visible to the session user (self + managed subtree; all for HR/Admin)."""
+	visible = _visible_employee_names()
+	filters = {} if visible is None else {"name": ["in", visible]}
+	return frappe.get_list(
+		"Employee",
+		fields=list(_DIRECTORY_FIELDS),
+		filters=filters,
+		limit=999999,
+		ignore_permissions=True,  # access control is the visibility filter above
+		order_by="employee_name asc",
+	)
+
+
+_ORG_NODE_FIELDS = (
+	"name as id",
+	"employee_name as name",
+	"designation as title",
+	"image",
+	"reports_to",
+	"lft",
+	"rgt",
+)
+
+
+@frappe.whitelist()
+def get_org_children(parent: str | None = None) -> list[dict]:
+	"""Org-chart nodes for the Directory, scoped to who the caller may see.
+
+	With no ``parent`` we return the root level: for HR/Admin the org roots
+	(employees with no ``reports_to``); for a manager, just themselves (the top
+	of their own subtree). With a ``parent`` we return that employee's direct
+	reports, restricted to the visible set.
+	"""
+	from hrms.hr.page.organizational_chart.organizational_chart import get_connections
+
+	visible = _visible_employee_names()  # None == all
+
+	if not parent:
+		if visible is None:
+			filters = [["status", "=", "Active"], ["reports_to", "in", ["", None]]]
+		else:
+			if not visible:
+				return []
+			filters = [["status", "=", "Active"], ["name", "=", _session_employee()]]
+	else:
+		_assert_can_view_employee(parent)
+		filters = [["status", "=", "Active"], ["reports_to", "=", parent]]
+		if visible is not None:
+			filters.append(["name", "in", visible])
+
+	nodes = frappe.get_all(
+		"Employee",
+		fields=list(_ORG_NODE_FIELDS),
+		filters=filters,
+		order_by="employee_name",
+		ignore_permissions=True,
+	)
+	for node in nodes:
+		node["connections"] = get_connections(node["id"], node["lft"], node["rgt"])
+		node["expandable"] = bool(node["connections"])
+	return nodes
+
+
+# Read-only display fields for the subordinate drill-down lists.
+_LEAVE_FIELDS = (
+	"name",
+	"posting_date",
+	"leave_type",
+	"status",
+	"from_date",
+	"to_date",
+	"total_leave_days",
+)
+_EXPENSE_FIELDS = (
+	"name",
+	"posting_date",
+	"approval_status",
+	"status",
+	"total_claimed_amount",
+	"currency",
+)
+_ATTENDANCE_REQUEST_FIELDS = (
+	"name",
+	"reason",
+	"from_date",
+	"to_date",
+	"docstatus",
+	"creation",
+)
+
+
+def _list_for_employee(doctype: str, employee: str, fields: tuple, order_by: str) -> list[dict]:
+	"""Recent (non-cancelled) documents of ``doctype`` for one employee."""
+	return frappe.get_list(
+		doctype,
+		filters={"employee": employee, "docstatus": ["!=", 2]},
+		fields=list(fields),
+		order_by=order_by,
+		limit=20,
+		ignore_permissions=True,
+	)
+
+
+@frappe.whitelist()
+def get_employee_profile(employee: str) -> dict:
+	"""Read-only profile + recent activity for an employee the caller may view."""
+	_assert_can_view_employee(employee)
+
+	info = frappe.db.get_value("Employee", employee, list(_DIRECTORY_FIELDS), as_dict=True)
+
+	leave_balances = {}
+	leaves: list[dict] = []
+	expenses: list[dict] = []
+	attendance_requests: list[dict] = []
+
+	try:
+		leave_balances = get_leave_balance_map(employee) or {}
+	except Exception:
+		leave_balances = {}
+	try:
+		leaves = _list_for_employee("Leave Application", employee, _LEAVE_FIELDS, "posting_date desc")
+	except Exception:
+		leaves = []
+	try:
+		expenses = _list_for_employee("Expense Claim", employee, _EXPENSE_FIELDS, "posting_date desc")
+	except Exception:
+		expenses = []
+	try:
+		attendance_requests = _list_for_employee(
+			"Attendance Request", employee, _ATTENDANCE_REQUEST_FIELDS, "creation desc"
+		)
+	except Exception:
+		attendance_requests = []
+
+	return {
+		"employee": info,
+		"leave_balances": leave_balances,
+		"leaves": leaves,
+		"expenses": expenses,
+		"attendance_requests": attendance_requests,
+	}
