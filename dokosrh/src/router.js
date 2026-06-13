@@ -1,0 +1,95 @@
+import { createRouter, createWebHistory } from "vue-router";
+import { session, userResource } from "@/data/session";
+
+const routes = [
+	{
+		path: "/",
+		name: "Home",
+		component: () => import("@/pages/Home.vue"),
+	},
+	{
+		path: "/leave",
+		name: "MyLeave",
+		component: () => import("@/pages/Leave.vue"),
+		meta: { title: "Leave" },
+	},
+	{
+		path: "/attendance",
+		name: "MyAttendance",
+		component: () => import("@/pages/Attendance.vue"),
+		meta: { title: "Attendance" },
+	},
+	{
+		path: "/expenses",
+		name: "MyExpenses",
+		component: () => import("@/pages/Expense.vue"),
+		meta: { title: "Expenses" },
+	},
+	{
+		path: "/directory",
+		name: "Directory",
+		component: () => import("@/pages/Directory.vue"),
+		meta: { title: "Directory" },
+	},
+	{
+		// Manager/HR drill-down into a visible employee. Authorisation is enforced
+		// server-side by get_employee_profile, so no requiresHR meta here.
+		path: "/directory/:employee",
+		name: "EmployeeDetail",
+		component: () => import("@/pages/EmployeeDetail.vue"),
+		meta: { title: "Employee" },
+	},
+	{
+		path: "/profile",
+		name: "MyProfile",
+		component: () => import("@/pages/Profile.vue"),
+		meta: { title: "My Profile" },
+	},
+	// HR / manager surfaces
+	{
+		path: "/approvals",
+		name: "Approvals",
+		component: () => import("@/pages/Approvals.vue"),
+		meta: { title: "Approvals", requiresHR: true },
+	},
+	{
+		path: "/roster",
+		name: "Roster",
+		component: () => import("@/pages/Roster.vue"),
+		meta: { title: "Roster", requiresHR: true },
+	},
+];
+
+const router = createRouter({
+	history: createWebHistory("/dokosrh"),
+	routes,
+});
+
+// Auth guard: bounce guests to the Frappe login, preserving the target path.
+router.beforeEach((to, from, next) => {
+	const cookies = new URLSearchParams(document.cookie.split("; ").join("&"));
+	const user = cookies.get("user_id");
+	if (!user || user === "Guest") {
+		window.location.href = `/login?redirect-to=${encodeURIComponent(
+			"/dokosrh" + to.fullPath,
+		)}`;
+		return;
+	}
+	next();
+});
+
+// Role guard: keep non-HR users out of admin/approval routes.
+router.beforeEach(async (to) => {
+	if (!to.meta?.requiresHR) return true;
+	// On a hard refresh straight onto an HR route, roles may not be loaded yet.
+	if (!userResource.fetched) {
+		try {
+			await userResource.promise;
+		} catch {
+			// fall through to the redirect below
+		}
+	}
+	return session.isHR ? true : { name: "Home" };
+});
+
+export default router;

@@ -396,7 +396,7 @@ def get_leave_applications(
 
 
 @frappe.whitelist()
-def get_leave_balance_map() -> dict[str, dict[str, float]]:
+def get_leave_balance_map(employee: str | None = None) -> dict[str, dict[str, float]]:
 	"""
 	Returns a map of leave type and balance details like:
 	{
@@ -406,7 +406,14 @@ def get_leave_balance_map() -> dict[str, dict[str, float]]:
 	"""
 	from hrms.hr.doctype.leave_application.leave_application import get_leave_details
 
-	employee = get_current_employee()
+	if employee:
+		# An explicit employee may be another person's record: authorise the
+		# caller against their visibility (self + managed subtree; all for HR/Admin).
+		from hrms.api.dokosrh import _assert_can_view_employee
+
+		_assert_can_view_employee(employee)
+	else:
+		employee = get_current_employee()
 
 	date = getdate()
 	leave_map = {}
