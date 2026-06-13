@@ -21,6 +21,7 @@ from hrms.api.dokosrh import (
 	get_employee_profile,
 	get_employees,
 	get_org_children,
+	set_reports_to,
 )
 
 PREFIX = "dokosrh-test-"
@@ -173,3 +174,31 @@ class TestDokosRHVisibility(FrappeTestCase):
 		frappe.set_user(self.mgr_user)
 		with self.assertRaises(frappe.PermissionError):
 			get_leave_balance_map(self.other)
+
+	# -- set_reports_to (org-chart drag-and-drop) ---------------------------
+
+	def test_set_reports_to_by_hr(self):
+		frappe.set_user(self.hr_user)
+		set_reports_to(self.rep2, self.mgr)
+		self.assertEqual(frappe.db.get_value("Employee", self.rep2, "reports_to"), self.mgr)
+
+	def test_set_reports_to_clear_promotes_to_top(self):
+		frappe.set_user(self.hr_user)
+		set_reports_to(self.rep1, None)
+		self.assertFalse(frappe.db.get_value("Employee", self.rep1, "reports_to"))
+
+	def test_set_reports_to_blocked_for_non_hr(self):
+		frappe.set_user(self.mgr_user)
+		with self.assertRaises(frappe.PermissionError):
+			set_reports_to(self.rep1, self.other)
+
+	def test_set_reports_to_rejects_self(self):
+		frappe.set_user(self.hr_user)
+		with self.assertRaises(frappe.ValidationError):
+			set_reports_to(self.mgr, self.mgr)
+
+	def test_set_reports_to_rejects_cycle(self):
+		frappe.set_user(self.hr_user)
+		# rep2 is a descendant of mgr; making mgr report to it would be cyclic.
+		with self.assertRaises(frappe.ValidationError):
+			set_reports_to(self.mgr, self.rep2)

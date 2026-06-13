@@ -37,6 +37,7 @@ async function decide(item, approve) {
 		</div>
 		<AppEmptyState
 			v-else-if="!items.length"
+			icon="inbox"
 			:title="__('All caught up')"
 			:description="__('Nothing is waiting for your approval.')"
 		/>

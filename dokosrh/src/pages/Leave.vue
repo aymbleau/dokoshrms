@@ -60,6 +60,7 @@ async function withdraw(leave) {
 
 		<AppEmptyState
 			v-if="!hasEmployee"
+			icon="user"
 			:title="__('No employee profile')"
 			:description="__('Your user is not linked to an employee record yet.')"
 		/>
@@ -72,6 +73,7 @@ async function withdraw(leave) {
 				</h3>
 				<AppEmptyState
 					v-if="!balances.length && !leaveBalance.loading"
+					icon="calendar"
 					:title="__('No leave balance')"
 					:description="__('Your leave allocations will appear here.')"
 				/>
@@ -107,6 +109,7 @@ async function withdraw(leave) {
 				</div>
 				<AppEmptyState
 					v-else-if="!leaves.length"
+					icon="calendar"
 					:title="__('No leave requests')"
 					:description="__('Request leave to see it here.')"
 				/>

@@ -72,6 +72,16 @@
 	height: 20px;
 }
 
+/* Drag-and-drop (HR/Admin editing) feedback. */
+.org-card--dragging {
+	opacity: 0.4;
+}
+
+.org-card--drop {
+	border-color: #6b7280; /* gray-500 */
+	box-shadow: 0 0 0 2px #6b7280;
+}
+
 /* Root level is a forest: no connectors above the top nodes. */
 .org-tree > li {
 	padding-top: 0;

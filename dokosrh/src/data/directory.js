@@ -21,3 +21,7 @@ export const orgRoots = createResource({
 export function makeOrgChildren() {
 	return createResource({ url: "hrms.api.dokosrh.get_org_children" });
 }
+
+// Reassign an employee's manager (reports_to) — used by the org-chart
+// drag-and-drop. HR/Admin only; access control is enforced server-side.
+export const setReportsTo = createResource({ url: "hrms.api.dokosrh.set_reports_to" });

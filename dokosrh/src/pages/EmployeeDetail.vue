@@ -56,11 +56,13 @@ watch(
 		</div>
 		<AppEmptyState
 			v-else-if="forbidden"
+			icon="lock"
 			:title="__('Not permitted')"
 			:description="__('You are not allowed to view this employee.')"
 		/>
 		<AppEmptyState
 			v-else-if="!emp"
+			icon="user-x"
 			:title="__('Employee not found')"
 			:description="__('This employee could not be loaded.')"
 		/>
@@ -98,6 +100,7 @@ watch(
 				</h3>
 				<AppEmptyState
 					v-if="!balances.length"
+					icon="calendar"
 					:title="__('No leave balance')"
 					:description="__('No leave allocations for this employee.')"
 				/>
@@ -127,6 +130,7 @@ watch(
 				</h3>
 				<AppEmptyState
 					v-if="!leaves.length"
+					icon="calendar"
 					:title="__('No leave requests')"
 					:description="__('This employee has no leave requests.')"
 				/>
@@ -160,6 +164,7 @@ watch(
 				</h3>
 				<AppEmptyState
 					v-if="!expenses.length"
+					icon="credit-card"
 					:title="__('No expense claims')"
 					:description="__('This employee has no expense claims.')"
 				/>
@@ -189,6 +194,7 @@ watch(
 				</h3>
 				<AppEmptyState
 					v-if="!attendanceRequests.length"
+					icon="clock"
 					:title="__('No attendance requests')"
 					:description="__('This employee has no attendance requests.')"
 				/>

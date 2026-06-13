@@ -574,6 +574,45 @@ def get_org_children(parent: str | None = None) -> list[dict]:
 	return nodes
 
 
+@frappe.whitelist()
+def set_reports_to(employee: str, reports_to: str | None = None) -> dict:
+	"""Reassign an employee's manager (``reports_to``) from the org chart.
+
+	HR/Admin only — this is the write side of the dokosrh org-chart drag-and-drop.
+	``reports_to`` may be empty to promote the employee to a top-level node. Cyclic
+	moves (making the employee report to one of its own descendants) are rejected.
+	Saving the Employee rebuilds the NestedSet ``lft``/``rgt`` so the tree stays
+	consistent.
+	"""
+	if not _sees_all_employees():
+		frappe.throw(
+			frappe._("You are not permitted to change reporting relationships."),
+			frappe.PermissionError,
+		)
+
+	reports_to = reports_to or None
+	if reports_to == employee:
+		frappe.throw(frappe._("An employee cannot report to themselves."))
+
+	doc = frappe.get_doc("Employee", employee)
+	if (doc.reports_to or None) == reports_to:
+		return {"employee": employee, "reports_to": reports_to}
+
+	if reports_to:
+		if not frappe.db.exists("Employee", reports_to):
+			frappe.throw(frappe._("Manager {0} does not exist.").format(reports_to))
+		from frappe.utils.nestedset import get_descendants_of
+
+		if reports_to in get_descendants_of("Employee", employee):
+			frappe.throw(
+				frappe._("Cannot make {0} report to one of its own reports.").format(doc.employee_name)
+			)
+
+	doc.reports_to = reports_to
+	doc.save(ignore_permissions=True)  # access control is the HR/Admin gate above
+	return {"employee": employee, "reports_to": reports_to}
+
+
 # Read-only display fields for the subordinate drill-down lists.
 _LEAVE_FIELDS = (
 	"name",
