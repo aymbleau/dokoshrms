@@ -88,6 +88,16 @@ website_generators = ["Job Opening"]
 website_route_rules = [
 	{"from_route": "/hrms/<path:app_path>", "to_route": "hrms"},
 	{"from_route": "/hr/<path:app_path>", "to_route": "roster"},
+	{"from_route": "/dokosrh", "to_route": "dokosrh"},
+	{"from_route": "/dokosrh/<path:app_path>", "to_route": "dokosrh"},
+]
+
+# Send the legacy standalone roster URL to the roster view now hosted inside the
+# /dokosrh frontend. The old roster SPA (www/roster.*, public/roster) is kept in
+# place; only the entry URL is redirected.
+website_redirects = [
+	{"source": "/hr/roster", "target": "/dokosrh/roster"},
+	{"source": r"/hr/roster/(.*)", "target": "/dokosrh/roster"},
 ]
 # Jinja
 # ----------
