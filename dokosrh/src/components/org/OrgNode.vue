@@ -1,8 +1,12 @@
 <script setup>
 // One employee in the org chart. Recursive: expanding lazy-loads the node's
-// direct reports and renders them as child OrgNodes. Read-only; clicking the
-// card opens the employee's detail page.
-import { ref, computed } from "vue";
+// direct reports and renders them as child OrgNodes. Clicking the card opens the
+// employee's detail page.
+//
+// When the chart is editable (HR/Admin, provided via the "orgChart" context) the
+// card is draggable and acts as a drop target: dropping another card here makes
+// that employee report to this one.
+import { ref, computed, inject } from "vue";
 import { useRouter } from "vue-router";
 import { BAvatar } from "dokos-ui";
 import { ChevronDown, ChevronRight } from "lucide-vue-next";
@@ -17,6 +21,12 @@ const expanded = ref(false);
 const childrenResource = makeOrgChildren();
 const children = computed(() => childrenResource.data || []);
 
+// Drag-and-drop context provided by OrgChart (absent when not editable).
+const org = inject("orgChart", null);
+const editable = computed(() => !!org?.editable?.value);
+const isDragging = computed(() => org?.draggingId?.value === props.node.id);
+const isDropTarget = ref(false);
+
 function openEmployee() {
 	router.push({ name: "EmployeeDetail", params: { employee: props.node.id } });
 }
@@ -28,6 +38,36 @@ function toggle() {
 		childrenResource.fetch({ parent: props.node.id });
 	}
 }
+
+// A drag can drop here only when editing and the card isn't the one being moved.
+function canDrop() {
+	return editable.value && org?.draggingId?.value && org.draggingId.value !== props.node.id;
+}
+
+function onDragStart(e) {
+	if (!editable.value) return;
+	org.draggingId.value = props.node.id;
+	e.dataTransfer.effectAllowed = "move";
+	e.dataTransfer.setData("text/plain", props.node.id);
+}
+
+function onDragEnd() {
+	if (org) org.draggingId.value = null;
+	isDropTarget.value = false;
+}
+
+function onDragOver(e) {
+	if (canDrop()) {
+		e.preventDefault();
+		e.dataTransfer.dropEffect = "move";
+	}
+}
+
+function onDrop() {
+	const dragged = org?.draggingId?.value;
+	isDropTarget.value = false;
+	if (canDrop()) org.move(dragged, props.node.id);
+}
 </script>
 
 <template>
@@ -37,9 +77,21 @@ function toggle() {
 				role="button"
 				tabindex="0"
 				class="org-card flex w-48 cursor-pointer items-center gap-3 rounded-lg border border-gray-200 bg-white p-3 text-left transition hover:border-gray-300 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
+				:class="{
+					'org-card--dragging': isDragging,
+					'org-card--drop': isDropTarget,
+					'cursor-grab': editable,
+				}"
+				:draggable="editable"
 				@click="openEmployee"
 				@keydown.enter.prevent="openEmployee"
 				@keydown.space.prevent="openEmployee"
+				@dragstart="onDragStart"
+				@dragend="onDragEnd"
+				@dragover="onDragOver"
+				@dragenter="canDrop() && (isDropTarget = true)"
+				@dragleave="isDropTarget = false"
+				@drop.prevent.stop="onDrop"
 			>
 				<BAvatar :label="node.name" :image="node.image" size="lg" />
 				<div class="min-w-0">

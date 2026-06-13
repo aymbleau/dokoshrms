@@ -27,6 +27,7 @@ const rows = computed(() => {
 
 		<AppEmptyState
 			v-if="!emp"
+			icon="user"
 			:title="__('No employee profile')"
 			:description="__('Your user is not linked to an employee record yet.')"
 		/>

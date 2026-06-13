@@ -57,6 +57,7 @@ async function withdraw(claim) {
 
 		<AppEmptyState
 			v-if="!hasEmployee"
+			icon="user"
 			:title="__('No employee profile')"
 			:description="__('Your user is not linked to an employee record yet.')"
 		/>
@@ -97,6 +98,7 @@ async function withdraw(claim) {
 				</div>
 				<AppEmptyState
 					v-else-if="!claims.length"
+					icon="credit-card"
 					:title="__('No expense claims')"
 					:description="__('Create a claim to see it here.')"
 				/>

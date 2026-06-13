@@ -94,6 +94,7 @@ const quickActions = computed(() => {
 			</div>
 			<AppEmptyState
 				v-else-if="!leaveBalances.length"
+				icon="calendar"
 				:title="__('No leave balance')"
 				:description="__('Your leave allocations will appear here.')"
 			/>
@@ -145,6 +146,7 @@ const quickActions = computed(() => {
 				</div>
 				<AppEmptyState
 					v-if="!recentLeaves.length"
+					icon="calendar"
 					:title="__('No leave yet')"
 					:description="__('Your leave requests will appear here.')"
 				/>
@@ -181,6 +183,7 @@ const quickActions = computed(() => {
 				</div>
 				<AppEmptyState
 					v-if="!recentExpenses.length"
+					icon="credit-card"
 					:title="__('No expenses yet')"
 					:description="__('Your expense claims will appear here.')"
 				/>

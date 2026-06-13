@@ -12,6 +12,10 @@ const title = computed(() => route.meta?.title || String(route.name || ""));
 <template>
 	<BPage>
 		<BHeader :title="__(title)" />
-		<AppEmptyState :title="__('Coming soon')" :description="__('This area is being built.')" />
+		<AppEmptyState
+			icon="tool"
+			:title="__('Coming soon')"
+			:description="__('This area is being built.')"
+		/>
 	</BPage>
 </template>
