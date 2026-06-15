@@ -1,0 +1,2 @@
+import{d as a}from"./dayjs-C_rOCVhH.js";function r(t){if(!t)return"";const n=a(t);return n.isValid()?n.format("DD MMM YYYY"):String(t)}function u(t,n){return t&&n&&t!==n?`${r(t)} → ${r(n)}`:r(t||n)}function m(t,n=2){return Number(t||0).toLocaleString(void 0,{minimumFractionDigits:n,maximumFractionDigits:n})}function e(t,n){const i=m(t);return n?`${i} ${n}`:i}export{m as a,e as b,r as c,u as f};
+//# sourceMappingURL=format-BNzpPze9.js.map
