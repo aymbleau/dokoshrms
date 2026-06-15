@@ -18,6 +18,7 @@ from hrms.api.dokosrh import (
 	_assert_can_view_employee,
 	_sees_all_employees,
 	_visible_employee_names,
+	get_dashboard,
 	get_employee_profile,
 	get_employees,
 	get_org_children,
@@ -174,6 +175,28 @@ class TestDokosRHVisibility(FrappeTestCase):
 		frappe.set_user(self.mgr_user)
 		with self.assertRaises(frappe.PermissionError):
 			get_leave_balance_map(self.other)
+
+	# -- dashboard team overview --------------------------------------------
+
+	def test_dashboard_team_for_admin(self):
+		frappe.set_user("Administrator")
+		team = get_dashboard()["team"]
+		self.assertIsNotNone(team)
+		self.assertTrue(team["is_manager_view"])
+		self.assertGreaterEqual(team["headcount"], 5)
+		self.assertIn("on_leave_today", team)
+
+	def test_dashboard_team_for_manager(self):
+		frappe.set_user(self.mgr_user)
+		team = get_dashboard()["team"]
+		self.assertIsNotNone(team)
+		self.assertTrue(team["is_manager_view"])
+		# Manager sees their own subtree: mgr + rep1 + rep2.
+		self.assertEqual(team["headcount"], 3)
+
+	def test_dashboard_no_team_for_leaf(self):
+		frappe.set_user(self.rep2_user)
+		self.assertIsNone(get_dashboard()["team"])
 
 	# -- set_reports_to (org-chart drag-and-drop) ---------------------------
 
