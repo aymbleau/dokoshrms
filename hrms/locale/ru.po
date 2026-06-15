@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-06-07 10:18+0000\n"
-"PO-Revision-Date: 2026-06-09 15:37\n"
+"POT-Creation-Date: 2026-06-14 10:34+0000\n"
+"PO-Revision-Date: 2026-06-15 18:54\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Russian\n"
 "MIME-Version: 1.0\n"
@@ -525,7 +525,7 @@ msgstr "Добавить неиспользованные дни отпуска 
 msgid "Add unused leaves from previous leave period's allocation to this allocation"
 msgstr "Добавьте неиспользованные отпуска из предыдущего отпускного периода к этому распределению"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1686
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1675
 msgid "Added tax components from the Salary Component master as the salary structure didn't have any tax component."
 msgstr "Добавлены налоговые компоненты из мастера «Компоненты зарплаты», поскольку структура зарплаты не имела налоговых компонентов."
 
@@ -870,6 +870,12 @@ msgstr "Годовой лимит превышен"
 
 #: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:123
 msgid "Annual CTC"
+msgstr ""
+
+#. Label of the annual_gross_earning (Currency) field in DocType 'Salary
+#. Structure Assignment'
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
+msgid "Annual Gross Earning"
 msgstr ""
 
 #: hrms/setup.py:410
@@ -1737,7 +1743,7 @@ msgstr "Дата выплаты бонуса не может быть проше
 msgid "Branch: {0}"
 msgstr "Ветка: {0}"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:131
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:137
 msgid "Bulk Assignments"
 msgstr "Массовые задания"
 
@@ -1839,11 +1845,11 @@ msgstr "Невозможно отменить назначение смены: {
 msgid "Cannot cancel Shift Assignment: {0} as it is linked to Employee Checkin: {1}"
 msgstr "Невозможно отменить назначение смены: {0}, так как оно связано с проверкой сотрудника: {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:390
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:380
 msgid "Cannot create Salary Slip for Employee joining after Payroll Period"
 msgstr "Невозможно создать расчетный листок для сотрудника, пришедшего на работу после расчетного периода"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:393
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:383
 msgid "Cannot create Salary Slip for Employee who has left before Payroll Period"
 msgstr "Невозможно создать расчетный листок для сотрудника, который уволился до расчетного периода"
 
@@ -2312,7 +2318,7 @@ msgstr "Критерии, на основе которых сотрудник д
 msgid "Currency "
 msgstr "Валюта "
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:128
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:163
 msgid "Currency of selected Income Tax Slab should be {0} instead of {1}"
 msgstr "Валюта выбранного подоходного налога должна быть {0} вместо {1}"
 
@@ -3436,7 +3442,7 @@ msgstr "У сотрудника {0} уже есть активная смена 
 msgid "Employee {0} already submitted an application {1} for the payroll period {2}"
 msgstr "Сотрудник {0} уже подал заявку {1} на расчетный период {2}"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:148
+#: hrms/hr/doctype/shift_request/shift_request.py:149
 msgid "Employee {0} has already applied for Shift {1}: {2} that overlaps within this period"
 msgstr "Сотрудник {0} уже подал заявку на смену {1}: {2}, которая пересекается с этим периодом"
 
@@ -3464,7 +3470,7 @@ msgstr "Сотрудник {0} не найден среди участников
 msgid "Employee {0} on Half day on {1}"
 msgstr "Сотрудник {0} на половине дня {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:732
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:738
 msgid "Employee {0} relieved on {1} must be set as 'Left'"
 msgstr "Сотрудник {0}, освобожденный {1}, должен быть установлен как \"Уволен\""
 
@@ -3528,6 +3534,17 @@ msgstr "Сотрудники без целей: {0}"
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Employees working on a holiday"
 msgstr "Сотрудники, работающие в праздничный день"
+
+#. Option for the 'Type' (Select) field in DocType 'Salary Component'
+#: hrms/payroll/doctype/salary_component/salary_component.json
+msgid "Employer Contribution"
+msgstr ""
+
+#. Label of the employer_contributions (Table) field in DocType 'Salary
+#. Structure'
+#: hrms/payroll/doctype/salary_structure/salary_structure.json
+msgid "Employer Contributions"
+msgstr ""
 
 #. Label of the employment_type (Link) field in DocType 'Employee Attendance
 #. Tool'
@@ -3682,7 +3699,8 @@ msgstr "Ошибка удаления {0}"
 msgid "Error downloading PDF"
 msgstr "Ошибка загрузки PDF"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1408
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1397
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:400
 msgid "Error in formula or condition"
 msgstr "Ошибка в формуле или условия"
 
@@ -3698,7 +3716,7 @@ msgstr "Ошибка в некоторых строках"
 msgid "Error updating {0}"
 msgstr "Ошибка обновления {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2640
+#: hrms/payroll/utils.py:134
 msgid "Error while evaluating the {doctype} {doclink} at row {row_id}. <br><br> <b>Error:</b> {error} <br><br> <b>Hint:</b> {description}"
 msgstr "Ошибка при оценке {doctype} {doclink} на строке {row_id}. <br><br> <b>Ошибка:</b> {error} <br><br> <b>Подсказка:</b> {description}"
 
@@ -4427,7 +4445,7 @@ msgstr "Дата \"С\" должна быть раньше даты \"По\""
 msgid "From Date {0} cannot be after Payroll Period end date {1}"
 msgstr "Дата {0} не может быть позже даты окончания расчетного периода {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:93
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:128
 msgid "From Date {0} cannot be after employee's relieving Date {1}"
 msgstr "Дата \"С\" {0} не может быть позже даты увольнения сотрудника {1}"
 
@@ -4435,7 +4453,7 @@ msgstr "Дата \"С\" {0} не может быть позже даты уво�
 msgid "From Date {0} cannot be before Payroll Period start date {1}"
 msgstr "Дата {0} не может быть раньше даты начала расчетного периода {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:85
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:120
 msgid "From Date {0} cannot be before employee's joining Date {1}"
 msgstr "Дата \"С\" {0} не может быть раньше даты присоединения сотрудника {1}"
 
@@ -5201,7 +5219,7 @@ msgstr "Удержания подоходного налога"
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.json
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:142
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:148
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
 #: hrms/payroll/report/income_tax_computation/income_tax_computation.py:623
 #: hrms/payroll/workspace/payroll/payroll.json
@@ -5215,15 +5233,15 @@ msgstr "Налоговая категория"
 msgid "Income Tax Slab Other Charges"
 msgstr "Прочие сборы налоговой категории"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:113
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:148
 msgid "Income Tax Slab is mandatory since the Salary Structure {0} has a tax component {1}"
 msgstr "Налоговая категория обязательна, так как структура зарплаты {0} имеет налоговый компонент {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1963
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1952
 msgid "Income Tax Slab must be effective on or before Payroll Period Start Date: {0}"
 msgstr "Налоговая категория должна вступать в силу не позднее даты начала расчетного периода зарплаты: {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1951
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1940
 msgid "Income Tax Slab not set in Salary Structure Assignment: {0}"
 msgstr "Налоговая категория не установлена в назначении структуры зарплаты: {0}"
 
@@ -5231,7 +5249,7 @@ msgstr "Налоговая категория не установлена в н�
 msgid "Income Tax Slab: "
 msgstr "Налоговая категория: "
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1959
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1948
 msgid "Income Tax Slab: {0} is disabled"
 msgstr "Налоговая категория: {0} отключена"
 
@@ -5467,7 +5485,7 @@ msgstr "Недействительные суммы пособий"
 msgid "Invalid Dates"
 msgstr "Недопустимые даты"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2672
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2642
 msgid "Invalid LWP Days Reversed"
 msgstr "Недействительные дни LWP отменены"
 
@@ -5839,7 +5857,7 @@ msgstr "Ключевая область ответственности"
 msgid "Key Result Area"
 msgstr "Ключевая область результатов"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2669
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2639
 msgid "LWP Days Reversed ({0}) does not match actual Payroll Corrections total ({1}) for employee {2} from {3} to {4}"
 msgstr "Отмененные дни LWP ({0}) не соответствуют фактической сумме корректировок заработной платы ({1}) для сотрудника {2} с {3} по {4}"
 
@@ -6256,7 +6274,7 @@ msgstr "Тип отпуска {0} не подлежит денежной ком�
 msgid "Leave Without Pay"
 msgstr "Отпуск без сохранения заработной платы"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:597
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:603
 msgid "Leave Without Pay does not match with approved {} records"
 msgstr "Отпуск без сохранения заработной платы не соответствует утвержденным записям {}"
 
@@ -6743,11 +6761,11 @@ msgstr "Минимальное количество рабочих дней, н�
 msgid "Missing Advance Account"
 msgstr "Отсутствует авансовый счет"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:119
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:154
 msgid "Missing Mandatory Field"
 msgstr "Отсутствует обязательное поле"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:201
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:236
 msgid "Missing Opening Entries"
 msgstr "Отсутствующие вступительные записи"
 
@@ -6759,7 +6777,7 @@ msgstr "Отсутствует дата смены"
 msgid "Missing Salary Components"
 msgstr "Отсутствующие компоненты заработной платы"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1954
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1943
 msgid "Missing Tax Slab"
 msgstr "Отсутствует налоговая плита"
 
@@ -6832,7 +6850,8 @@ msgid "My Requests"
 msgstr "Мои запросы"
 
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.py:123
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1394
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1383
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:386
 msgid "Name error"
 msgstr "Ошибка имени"
 
@@ -6860,7 +6879,7 @@ msgstr "Чистая заработная плата (валюта компан�
 msgid "Net Pay Info"
 msgstr "Информация о чистой оплате"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:293
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:283
 msgid "Net Pay cannot be less than 0"
 msgstr "Чистая заработная плата не может быть меньше 0"
 
@@ -6991,7 +7010,7 @@ msgstr "Не найдено активного назначения структ
 msgid "No active employee found associated with the email ID {0}. Try logging in with your employee email ID or contact your HR manager for access."
 msgstr "Не найдено ни одного активного сотрудника, связанного с идентификатором электронной почты {0}. Попробуйте войти, используя идентификатор электронной почты сотрудника, или обратитесь к менеджеру по персоналу для получения доступа."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:523
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:516
 msgid "No active or default Salary Structure found for employee {0} for the given dates"
 msgstr "Для сотрудника {0} на указанные даты не найдено активной или стандартной структуры заработной платы"
 
@@ -7172,7 +7191,7 @@ msgstr "Примечание: смена не будет перезаписан�
 msgid "Note: Total allocated leaves {0} shouldn't be less than already approved leaves {1} for the period"
 msgstr "Примечание: общее количество выделенных отпусков {0} не должно быть меньше уже утвержденных отпусков {1} за этот период"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2263
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2252
 msgid "Note: Your salary slip is password protected, the password to unlock the PDF is of the format {0}."
 msgstr "Примечание: Ваша зарплатная квитанция защищена паролем, пароль для разблокировки PDF-файла имеет формат {0}."
 
@@ -7317,7 +7336,7 @@ msgstr "Вводные мероприятия"
 msgid "Onboarding Begins On"
 msgstr "Начало адаптации"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:115
+#: hrms/hr/doctype/shift_request/shift_request.py:116
 msgid "Only Approvers can Approve this Request."
 msgstr "Одобрить этот запрос могут только утверждающие."
 
@@ -7341,7 +7360,7 @@ msgstr "К участию допускаются только собеседов
 msgid "Only Leave Applications with status 'Approved' and 'Rejected' can be submitted"
 msgstr "Подавать можно только заявления на отпуск со статусом «Одобрено» и «Отклонено»"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:66
+#: hrms/hr/doctype/shift_request/shift_request.py:67
 msgid "Only Shift Request with status 'Approved' and 'Rejected' can be submitted"
 msgstr "Можно подать только запрос на смену со статусом 'Одобрено' или 'Отклонено'"
 
@@ -7435,7 +7454,7 @@ msgstr "Запрос на перекрывающееся присутствие"
 msgid "Overlapping Shift Attendance"
 msgstr "Посещаемость перекрывающихся смен"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:156
+#: hrms/hr/doctype/shift_request/shift_request.py:157
 msgid "Overlapping Shift Requests"
 msgstr "Запросы на перекрывающиеся смены"
 
@@ -7959,7 +7978,7 @@ msgstr "Сначала включите функцию «Автопосещен�
 msgid "Please Select Company First"
 msgstr "Пожалуйста, сначала выберите компанию"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:920
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:907
 msgid "Please assign a Salary Structure for Employee {0} applicable from or before {1} first"
 msgstr "Пожалуйста, сначала назначьте структуру заработной платы для сотрудника {0}, применимую с или до {1}"
 
@@ -8003,7 +8022,7 @@ msgstr "Прежде чем получать данные о сверхуроч�
 msgid "Please reduce {0} to avoid shift time overlapping with itself"
 msgstr "Пожалуйста, уменьшите {0}, чтобы избежать наложения времени сдвига на себя."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2252
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2241
 msgid "Please see attachment"
 msgstr "Пожалуйста, смотрите приложение."
 
@@ -8130,7 +8149,7 @@ msgstr "Установите компонент заработка для тип
 msgid "Please set Leave Approver for the Employee: {0}"
 msgstr ""
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:581
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:587
 msgid "Please set Payroll based on in Payroll settings"
 msgstr "Пожалуйста, установите расчет заработной платы на основе настроек расчета заработной платы"
 
@@ -8175,7 +8194,7 @@ msgstr "Пожалуйста, установите Шаблон оценки д�
 msgid "Please set the Company"
 msgstr "Пожалуйста, укажите компанию"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:386
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:376
 msgid "Please set the Date Of Joining for employee {0}"
 msgstr "Пожалуйста, установите дату вступления в должность для сотрудника {0}"
 
@@ -8229,7 +8248,7 @@ msgstr "Пожалуйста, оставьте свой отзыв об обуч
 msgid "Please specify the job applicant to be updated."
 msgstr "Пожалуйста, укажите соискателя, данные о котором необходимо обновить."
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:192
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:227
 msgid "Please specify {0} and {1} (if any), for the correct tax calculation in future salary slips."
 msgstr "Пожалуйста, укажите {0} и {1} (если есть) для правильного расчета налога в будущих зарплатных ведомостях."
 
@@ -8292,8 +8311,8 @@ msgstr "Запретить самостоятельное одобрение з�
 msgid "Prevent self approval for leaves even if user has permissions"
 msgstr "Запретить самостоятельное одобрение отпусков, даже если у пользователя есть разрешения"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:155
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:193
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:161
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:199
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:89
 msgid "Preview Salary Slip"
 msgstr "Предварительный просмотр расчетного листка"
@@ -9158,11 +9177,11 @@ msgstr "Создание зарплатной расписки поставле�
 msgid "Salary Slip not found."
 msgstr "Расчетный листок не найден."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:420
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:410
 msgid "Salary Slip of employee {0} already created for this period"
 msgstr "Расчетный листок сотрудника {0} уже создан за этот период"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:426
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:416
 msgid "Salary Slip of employee {0} already created for time sheet {1}"
 msgstr "Расчетный лист сотрудника {0} уже создан для табеля учета рабочего времени {1}"
 
@@ -9235,7 +9254,7 @@ msgstr "Назначение структуры заработной платы"
 msgid "Salary Structure Assignment field"
 msgstr "Поле назначения структуры заработной платы"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:80
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:115
 msgid "Salary Structure Assignment for Employee already exists"
 msgstr "Назначение структуры заработной платы для сотрудника уже существует"
 
@@ -9243,7 +9262,7 @@ msgstr "Назначение структуры заработной платы 
 msgid "Salary Structure Assignment not found for employee {0} on date {1}"
 msgstr "Назначение структуры заработной платы не найдено для сотрудника {0} на дату {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:526
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:519
 msgid "Salary Structure Missing"
 msgstr "Структура заработной платы отсутствует"
 
@@ -9255,7 +9274,7 @@ msgstr "Структура заработной платы должна быть
 msgid "Salary Structure not assigned for employee {0} for date {1}"
 msgstr "Структура заработной платы не назначена сотруднику {0} на дату {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:104
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:139
 msgid "Salary Structure {0} does not belong to company {1}"
 msgstr "Структура заработной платы {0} не принадлежит компании {1}"
 
@@ -9309,7 +9328,7 @@ msgstr "Компоненты заработной платы типа «Фонд
 msgid "Salary components should be part of the Salary Structure."
 msgstr "Компоненты заработной платы должны быть частью структуры заработной платы."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2736
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2662
 msgid "Salary slip emails have been enqueued for sending. Check {0} for status."
 msgstr "Письма с зарплатными расписками поставлены в очередь на отправку. Проверьте статус {0}."
 
@@ -9714,7 +9733,7 @@ msgstr "История назначений смен"
 msgid "Shift Assignment Tool"
 msgstr "Инструмент назначения смен"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:81
+#: hrms/hr/doctype/shift_request/shift_request.py:82
 msgid "Shift Assignment: {0} created for Employee: {1}"
 msgstr "Назначение смены: {0} создано для сотрудника: {1}"
 
@@ -9922,7 +9941,7 @@ msgstr "Показывать остатки отпусков в расчетно
 msgid "Show Leaves Of All Department Members In Calendar"
 msgstr "Показывать отпуска всех сотрудников отдела в календаре"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:204
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:210
 msgid "Show Salary Slip"
 msgstr "Показать расчетный лист"
 
@@ -9934,7 +9953,7 @@ msgstr "Показ"
 msgid "Sick Leave"
 msgstr "Больничный"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:120
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:126
 msgid "Single Assignment"
 msgstr "Одиночное задание"
 
@@ -10043,7 +10062,7 @@ msgstr "Стандартная сумма налогового вычета"
 msgid "Standard Working Hours"
 msgstr "Стандартные рабочие часы"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1890
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1879
 msgid "Start and end dates not in a valid Payroll Period, cannot calculate {0}."
 msgstr "Даты начала и окончания не попадают в допустимый расчетный период, невозможно рассчитать {0}."
 
@@ -10187,7 +10206,8 @@ msgstr "Обобщенный вид"
 msgid "Sync {0}"
 msgstr "Синхронизация {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1401
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1390
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:393
 msgid "Syntax error"
 msgstr "Синтаксическая ошибка"
 
@@ -10213,7 +10233,7 @@ msgstr "Налоги и льготы"
 #. Label of the tax_deducted_till_date (Currency) field in DocType 'Salary
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:196
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:231
 msgid "Tax Deducted Till Date"
 msgstr "Налог вычтен до даты"
 
@@ -10258,7 +10278,7 @@ msgstr "Налог на гибкие льготы"
 #. Label of the taxable_earnings_till_date (Currency) field in DocType 'Salary
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:195
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:230
 msgid "Taxable Earnings Till Date"
 msgstr "Налогооблагаемый доход на дату"
 
@@ -10405,7 +10425,7 @@ msgstr "Время до начала смены, в течение которо�
 msgid "Theory"
 msgstr "Теория"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:578
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:584
 msgid "There are more holidays than working days this month."
 msgstr "В этом месяце праздников больше, чем рабочих дней."
 
@@ -10423,7 +10443,7 @@ msgstr "В штатном расписании вакансий нет {0}"
 
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:82
 #: hrms/payroll/doctype/employee_incentive/employee_incentive.py:39
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:241
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:457
 msgid "There is no Salary Structure assigned to {0}. First assign a Salary Structure."
 msgstr "Для {0} не назначена структура заработной платы. Сначала назначьте структуру заработной платы."
 
@@ -10453,15 +10473,18 @@ msgstr "Этот компенсационный отпуск будет прим
 msgid "This employee already has a log with the same timestamp.{0}"
 msgstr "У этого сотрудника уже есть журнал с такой же временной меткой.{0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1409
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1398
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:401
 msgid "This error can be due to invalid formula or condition."
 msgstr "Эта ошибка может быть вызвана неверной формулой или условием."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1402
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1391
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:394
 msgid "This error can be due to invalid syntax."
 msgstr "Эта ошибка может быть вызвана неверным синтаксисом."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1395
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1384
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:387
 msgid "This error can be due to missing or deleted field."
 msgstr "Эта ошибка может быть вызвана отсутствием или удалением поля."
 
@@ -10920,7 +10943,7 @@ msgstr "Суммарный вес всех {0} должен составлять
 msgid "Total working Days Per Year"
 msgstr "Всего рабочих дней в году"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:263
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:253
 msgid "Total working hours should not be greater than max working hours {0}"
 msgstr "Общее количество рабочих часов не должно превышать максимальное количество рабочих часов {0}"
 
@@ -11636,7 +11659,7 @@ msgstr "Вы не присутствуете на работе в течение
 msgid "You can not define multiple slabs if you have a slab with no lower and upper limits."
 msgstr "Вы не сможете определить несколько плит, если у вас есть плита без нижних и верхних пределов."
 
-#: hrms/hr/doctype/shift_request/shift_request.py:102
+#: hrms/hr/doctype/shift_request/shift_request.py:103
 msgid "You can not request for your Default Shift: {0}"
 msgstr "Вы не можете запросить смену по умолчанию: {0}"
 
@@ -11656,8 +11679,12 @@ msgstr "Вы можете загружать только документы в 
 msgid "You cannot reverse more than the total LWP days {0}. You have already reversed {1} days for this employee."
 msgstr "Вы не можете отменить более {0}дней отпуска. Вы уже отменили {1} дней отпуска для этого сотрудника."
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:457
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:620
+#: hrms/hr/doctype/shift_request/shift_request.py:165
+msgid "You do not have permission to change the Status of a Shift Request."
+msgstr ""
+
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:458
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:621
 msgid "You do not have permission to complete this action"
 msgstr "У вас нет разрешения на выполнение этого действия."
 
@@ -11832,7 +11859,7 @@ msgstr "{0} Отсутствует"
 msgid "{0} Row #{1}: Formula is set but {2} is disabled for the Salary Component {3}."
 msgstr "{0} Строка #{1}: Формула задана, но {2} отключена для компонента зарплаты {3}."
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:319
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:325
 msgid "{0} Row #{1}: {2} needs to be enabled for the formula to be considered."
 msgstr "{0} Строка #{1}: {2} должна быть включена для рассмотрения формулы."
 
@@ -11919,7 +11946,7 @@ msgstr "{0} отпусков было вручную назначено поль
 msgid "{0} must be submitted"
 msgstr "{0} должно быть отправлено"
 
-#: hrms/hr/doctype/goal/goal.py:221
+#: hrms/hr/doctype/goal/goal.py:223
 msgid "{0} of {1} Completed"
 msgstr "{0} из {1} завершено"
 
@@ -11955,7 +11982,7 @@ msgstr "{0} {1} {2}?"
 msgid "{0}. Check error log for more details."
 msgstr "{0}. Проверьте журнал ошибок для получения более подробной информации."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2286
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2275
 msgid "{0}: Employee email not found, hence email not sent"
 msgstr "{0}: Email сотрудника не найден, поэтому письмо не отправлено"
 
