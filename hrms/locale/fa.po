@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-06-07 10:18+0000\n"
-"PO-Revision-Date: 2026-06-08 15:41\n"
+"POT-Creation-Date: 2026-06-14 10:34+0000\n"
+"PO-Revision-Date: 2026-06-15 18:55\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Persian\n"
 "MIME-Version: 1.0\n"
@@ -500,7 +500,7 @@ msgstr "افزودن مرخصی‌های استفاده نشده از تخصیص
 msgid "Add unused leaves from previous leave period's allocation to this allocation"
 msgstr "مرخصی‌های استفاده نشده از تخصیص دوره مرخصی قبلی را به این تخصیص اضافه کنید"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1686
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1675
 msgid "Added tax components from the Salary Component master as the salary structure didn't have any tax component."
 msgstr "مؤلفه‌های مالیاتی از Master Component حقوق اضافه شده است زیرا ساختار حقوق و دستمزد هیچ مؤلفه مالیاتی ندارد."
 
@@ -845,6 +845,12 @@ msgstr ""
 
 #: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:123
 msgid "Annual CTC"
+msgstr ""
+
+#. Label of the annual_gross_earning (Currency) field in DocType 'Salary
+#. Structure Assignment'
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
+msgid "Annual Gross Earning"
 msgstr ""
 
 #: hrms/setup.py:410
@@ -1712,7 +1718,7 @@ msgstr "تاریخ پرداخت پاداش نمی‌تواند تاریخ گذش
 msgid "Branch: {0}"
 msgstr "شعبه: {0}"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:131
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:137
 msgid "Bulk Assignments"
 msgstr "اختصاص انبوه"
 
@@ -1814,11 +1820,11 @@ msgstr "نمی‌توان شیفت تخصیص داده شده را لغو کرد
 msgid "Cannot cancel Shift Assignment: {0} as it is linked to Employee Checkin: {1}"
 msgstr "نمی‌توان تخصیص شیفت را لغو کرد: {0} زیرا به ثبت ورود کارمند مرتبط است: {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:390
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:380
 msgid "Cannot create Salary Slip for Employee joining after Payroll Period"
 msgstr "نمی‌توان فیش حقوقی برای پیوستن کارمندان پس از دوره حقوق و دستمزد ایجاد کرد"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:393
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:383
 msgid "Cannot create Salary Slip for Employee who has left before Payroll Period"
 msgstr "نمی‌توان فیش حقوقی را برای کارمندی که قبل از دوره حقوق و دستمزد ترک کرده است ایجاد کرد"
 
@@ -2284,7 +2290,7 @@ msgstr "معیارهایی که بر اساس آن کارمند باید در ب
 msgid "Currency "
 msgstr " واحد پول"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:128
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:163
 msgid "Currency of selected Income Tax Slab should be {0} instead of {1}"
 msgstr "واحد پول منتخب مالیات بر درآمد باید به جای {1} {0} باشد."
 
@@ -3412,7 +3418,7 @@ msgstr "کارمند {0} از قبل شیفت فعال {1}: {2} دارد که د
 msgid "Employee {0} already submitted an application {1} for the payroll period {2}"
 msgstr "کارمند {0} قبلاً یک درخواست {1} برای دوره حقوق و دستمزد {2} ارسال کرده است"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:148
+#: hrms/hr/doctype/shift_request/shift_request.py:149
 msgid "Employee {0} has already applied for Shift {1}: {2} that overlaps within this period"
 msgstr "کارمند {0} قبلاً برای Shift {1}: {2} درخواست داده است که در این دوره همپوشانی دارد"
 
@@ -3440,7 +3446,7 @@ msgstr "کارمند {0} در شرکت کنندگان رویداد آموزشی 
 msgid "Employee {0} on Half day on {1}"
 msgstr "کارمند {0} در نیم روز در {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:732
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:738
 msgid "Employee {0} relieved on {1} must be set as 'Left'"
 msgstr ""
 
@@ -3504,6 +3510,17 @@ msgstr "کارمندان بدون هدف: {0}"
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Employees working on a holiday"
 msgstr "کارمندانی که در تعطیلات کار می‌کنند"
+
+#. Option for the 'Type' (Select) field in DocType 'Salary Component'
+#: hrms/payroll/doctype/salary_component/salary_component.json
+msgid "Employer Contribution"
+msgstr ""
+
+#. Label of the employer_contributions (Table) field in DocType 'Salary
+#. Structure'
+#: hrms/payroll/doctype/salary_structure/salary_structure.json
+msgid "Employer Contributions"
+msgstr ""
 
 #. Label of the employment_type (Link) field in DocType 'Employee Attendance
 #. Tool'
@@ -3658,7 +3675,8 @@ msgstr "خطا در حذف {0}"
 msgid "Error downloading PDF"
 msgstr "خطا در دانلود فایل PDF"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1408
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1397
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:400
 msgid "Error in formula or condition"
 msgstr "خطا در فرمول یا شرایط"
 
@@ -3674,7 +3692,7 @@ msgstr "خطا در برخی ردیف ها"
 msgid "Error updating {0}"
 msgstr "خطا در به‌روزرسانی {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2640
+#: hrms/payroll/utils.py:134
 msgid "Error while evaluating the {doctype} {doclink} at row {row_id}. <br><br> <b>Error:</b> {error} <br><br> <b>Hint:</b> {description}"
 msgstr "خطا هنگام ارزیابی {doctype} {doclink} در ردیف {row_id}. <br><br> <b>خطا:</b> {خطا} <br><br> <b>نکته:</b> {description}"
 
@@ -4403,7 +4421,7 @@ msgstr "از تاریخ باید قبل از تا تاریخ باشد"
 msgid "From Date {0} cannot be after Payroll Period end date {1}"
 msgstr ""
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:93
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:128
 msgid "From Date {0} cannot be after employee's relieving Date {1}"
 msgstr "از تاریخ {0} نمی‌تواند بعد از تاریخ معافیت کارمند {1} باشد"
 
@@ -4411,7 +4429,7 @@ msgstr "از تاریخ {0} نمی‌تواند بعد از تاریخ معاف�
 msgid "From Date {0} cannot be before Payroll Period start date {1}"
 msgstr ""
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:85
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:120
 msgid "From Date {0} cannot be before employee's joining Date {1}"
 msgstr "از تاریخ {0} نمی‌تواند قبل از تاریخ پیوستن کارمند {1} باشد"
 
@@ -5177,7 +5195,7 @@ msgstr "کسر مالیات بر درآمد"
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.json
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:142
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:148
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
 #: hrms/payroll/report/income_tax_computation/income_tax_computation.py:623
 #: hrms/payroll/workspace/payroll/payroll.json
@@ -5191,15 +5209,15 @@ msgstr "طبقه مالیات بر درآمد"
 msgid "Income Tax Slab Other Charges"
 msgstr "سایر هزینه های طبقه مالیات بر درآمد"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:113
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:148
 msgid "Income Tax Slab is mandatory since the Salary Structure {0} has a tax component {1}"
 msgstr ""
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1963
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1952
 msgid "Income Tax Slab must be effective on or before Payroll Period Start Date: {0}"
 msgstr "طبقه مالیات بر درآمد باید در تاریخ شروع دوره حقوق و دستمزد یا قبل از آن مؤثر باشد: {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1951
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1940
 msgid "Income Tax Slab not set in Salary Structure Assignment: {0}"
 msgstr "صفحه مالیات بر درآمد در تخصیص ساختار حقوق تنظیم نشده است: {0}"
 
@@ -5207,7 +5225,7 @@ msgstr "صفحه مالیات بر درآمد در تخصیص ساختار حق�
 msgid "Income Tax Slab: "
 msgstr "طبقه مالیات بر درآمد: "
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1959
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1948
 msgid "Income Tax Slab: {0} is disabled"
 msgstr "طبقه مالیات بر درآمد: {0} غیرفعال است"
 
@@ -5443,7 +5461,7 @@ msgstr ""
 msgid "Invalid Dates"
 msgstr "تاریخ‌های نامعتبر"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2672
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2642
 msgid "Invalid LWP Days Reversed"
 msgstr ""
 
@@ -5815,7 +5833,7 @@ msgstr "حوزه مسئولیت کلیدی"
 msgid "Key Result Area"
 msgstr "حوزه نتایج کلیدی"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2669
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2639
 msgid "LWP Days Reversed ({0}) does not match actual Payroll Corrections total ({1}) for employee {2} from {3} to {4}"
 msgstr ""
 
@@ -6232,7 +6250,7 @@ msgstr "نوع مرخصی {0} قابل بازخرید نیست"
 msgid "Leave Without Pay"
 msgstr "مرخصی بدون حقوق"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:597
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:603
 msgid "Leave Without Pay does not match with approved {} records"
 msgstr "مرخصی بدون حقوق با رکوردهای تأیید شده {} مطابقت ندارد"
 
@@ -6719,11 +6737,11 @@ msgstr "حداقل روزهای کاری مورد نیاز از تاریخ پی�
 msgid "Missing Advance Account"
 msgstr ""
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:119
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:154
 msgid "Missing Mandatory Field"
 msgstr ""
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:201
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:236
 msgid "Missing Opening Entries"
 msgstr ""
 
@@ -6735,7 +6753,7 @@ msgstr "از دست رفته تاریخ برکناری"
 msgid "Missing Salary Components"
 msgstr ""
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1954
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1943
 msgid "Missing Tax Slab"
 msgstr "طبقه مالیاتی گم شده"
 
@@ -6808,7 +6826,8 @@ msgid "My Requests"
 msgstr "درخواست‌های من"
 
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.py:123
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1394
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1383
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:386
 msgid "Name error"
 msgstr "خطای نام"
 
@@ -6836,7 +6855,7 @@ msgstr "پرداخت خالص (ارز شرکت)"
 msgid "Net Pay Info"
 msgstr "اطلاعات پرداخت خالص"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:293
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:283
 msgid "Net Pay cannot be less than 0"
 msgstr "پرداخت خالص نمی‌تواند کمتر از 0 باشد"
 
@@ -6967,7 +6986,7 @@ msgstr ""
 msgid "No active employee found associated with the email ID {0}. Try logging in with your employee email ID or contact your HR manager for access."
 msgstr ""
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:523
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:516
 msgid "No active or default Salary Structure found for employee {0} for the given dates"
 msgstr "هیچ ساختار حقوق و دستمزد فعال یا پیش‌فرض برای کارمند {0} برای تاریخ‌های داده شده یافت نشد"
 
@@ -7148,7 +7167,7 @@ msgstr "توجه: شیفت در رکوردهای حضور و غیاب موجود
 msgid "Note: Total allocated leaves {0} shouldn't be less than already approved leaves {1} for the period"
 msgstr "توجه: مجموع مرخصی‌های تخصیص‌یافته {0} نباید کمتر از مرخصی‌های تأیید شده قبلی {1} برای دوره باشد"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2263
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2252
 msgid "Note: Your salary slip is password protected, the password to unlock the PDF is of the format {0}."
 msgstr ""
 
@@ -7293,7 +7312,7 @@ msgstr "فعالیت‌های آشناسازی"
 msgid "Onboarding Begins On"
 msgstr "آشناسازی شروع می‌شود"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:115
+#: hrms/hr/doctype/shift_request/shift_request.py:116
 msgid "Only Approvers can Approve this Request."
 msgstr "فقط تأیید کنندگان می‌توانند این درخواست را تأیید کنند."
 
@@ -7317,7 +7336,7 @@ msgstr "فقط مصاحبه هایی با وضعیت پاک شده یا رد ش�
 msgid "Only Leave Applications with status 'Approved' and 'Rejected' can be submitted"
 msgstr "فقط برنامه‌های کاربردی با وضعیت \"تأیید شده\" و \"رد شده\" قابل ارسال هستند"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:66
+#: hrms/hr/doctype/shift_request/shift_request.py:67
 msgid "Only Shift Request with status 'Approved' and 'Rejected' can be submitted"
 msgstr "فقط درخواست Shift با وضعیت \"تأیید\" و \"رد شده\" قابل ارسال است"
 
@@ -7411,7 +7430,7 @@ msgstr "درخواست حضور و غیاب همپوشانی"
 msgid "Overlapping Shift Attendance"
 msgstr "حضور و غیاب شیفت همپوشانی"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:156
+#: hrms/hr/doctype/shift_request/shift_request.py:157
 msgid "Overlapping Shift Requests"
 msgstr "درخواست‌های شیفت همپوشانی"
 
@@ -7935,7 +7954,7 @@ msgstr "لطفاً حضور و غیاب خودکار را فعال کنید و �
 msgid "Please Select Company First"
 msgstr "لطفا ابتدا شرکت را انتخاب کنید"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:920
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:907
 msgid "Please assign a Salary Structure for Employee {0} applicable from or before {1} first"
 msgstr "لطفاً ابتدا یک ساختار حقوق و دستمزد برای کارمند {0} اختصاص دهید که از {1} یا قبل از آن اعمال می‌شود."
 
@@ -7979,7 +7998,7 @@ msgstr ""
 msgid "Please reduce {0} to avoid shift time overlapping with itself"
 msgstr ""
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2252
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2241
 msgid "Please see attachment"
 msgstr "لطفا پیوست را ببینید"
 
@@ -8106,7 +8125,7 @@ msgstr "لطفاً مؤلفه درآمد را برای نوع مرخصی تنظ�
 msgid "Please set Leave Approver for the Employee: {0}"
 msgstr "لطفا تاییدکننده مرخصی را برای کارمند تنظیم کنید: {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:581
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:587
 msgid "Please set Payroll based on in Payroll settings"
 msgstr "لطفاً حقوق و دستمزد را بر اساس تنظیمات حقوق و دستمزد تنظیم کنید"
 
@@ -8151,7 +8170,7 @@ msgstr "لطفاً الگوی ارزیابی را برای همه {0} تنظیم
 msgid "Please set the Company"
 msgstr "لطفا شرکت را تنظیم کنید"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:386
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:376
 msgid "Please set the Date Of Joining for employee {0}"
 msgstr "لطفاً تاریخ عضویت را برای کارمند تعیین کنید {0}"
 
@@ -8205,7 +8224,7 @@ msgstr "لطفاً با کلیک بر روی \"بازخورد آموزشی\" و 
 msgid "Please specify the job applicant to be updated."
 msgstr "لطفا متقاضی کار را مشخص کنید تا به روز شود."
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:192
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:227
 msgid "Please specify {0} and {1} (if any), for the correct tax calculation in future salary slips."
 msgstr "لطفاً {0} و {1} (در صورت وجود) را برای محاسبه صحیح مالیات در فیش های حقوقی آینده مشخص کنید."
 
@@ -8268,8 +8287,8 @@ msgstr ""
 msgid "Prevent self approval for leaves even if user has permissions"
 msgstr "جلوگیری از خود تأییدی درخواست‌های مرخصی حتی اگر کاربر مجوز داشته باشد"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:155
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:193
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:161
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:199
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:89
 msgid "Preview Salary Slip"
 msgstr "پیش‌نمایش فیش حقوقی"
@@ -9134,11 +9153,11 @@ msgstr "ایجاد فیش حقوقی در صف است. ممکن است چند د
 msgid "Salary Slip not found."
 msgstr "فیش حقوقی پیدا نشد."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:420
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:410
 msgid "Salary Slip of employee {0} already created for this period"
 msgstr "فیش حقوق کارمند {0} قبلاً برای این دوره ایجاد شده است"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:426
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:416
 msgid "Salary Slip of employee {0} already created for time sheet {1}"
 msgstr "فیش حقوق کارمند {0} قبلاً برای برگه زمانی {1} ایجاد شده است"
 
@@ -9211,7 +9230,7 @@ msgstr "تخصیص ساختار حقوق و دستمزد"
 msgid "Salary Structure Assignment field"
 msgstr "فیلد تخصیص ساختار حقوق و دستمزد"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:80
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:115
 msgid "Salary Structure Assignment for Employee already exists"
 msgstr "تخصیص ساختار حقوق و دستمزد برای کارمند از قبل وجود دارد"
 
@@ -9219,7 +9238,7 @@ msgstr "تخصیص ساختار حقوق و دستمزد برای کارمند �
 msgid "Salary Structure Assignment not found for employee {0} on date {1}"
 msgstr ""
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:526
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:519
 msgid "Salary Structure Missing"
 msgstr "ساختار حقوق و دستمزد وجود ندارد"
 
@@ -9231,7 +9250,7 @@ msgstr "ساختار حقوق باید قبل از ارسال {0} ارسال ش�
 msgid "Salary Structure not assigned for employee {0} for date {1}"
 msgstr ""
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:104
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:139
 msgid "Salary Structure {0} does not belong to company {1}"
 msgstr "ساختار حقوق و دستمزد {0} متعلق به شرکت {1} نیست"
 
@@ -9285,7 +9304,7 @@ msgstr ""
 msgid "Salary components should be part of the Salary Structure."
 msgstr "مؤلفه‌های حقوق باید بخشی از ساختار حقوق و دستمزد باشد."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2736
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2662
 msgid "Salary slip emails have been enqueued for sending. Check {0} for status."
 msgstr "ایمیل های فیش حقوقی برای ارسال در نوبت قرار گرفته اند. وضعیت {0} را بررسی کنید."
 
@@ -9690,7 +9709,7 @@ msgstr "تاریخچه تخصیص شیفت"
 msgid "Shift Assignment Tool"
 msgstr "ابزار تخصیص شیفت"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:81
+#: hrms/hr/doctype/shift_request/shift_request.py:82
 msgid "Shift Assignment: {0} created for Employee: {1}"
 msgstr "تخصیص شیفت: {0} برای کارمند ایجاد شد: {1}"
 
@@ -9898,7 +9917,7 @@ msgstr "نمایش تراز مرخصی در فیش حقوقی"
 msgid "Show Leaves Of All Department Members In Calendar"
 msgstr "نمایش مرخصی‌های همه اعضای بخش در تقویم"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:204
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:210
 msgid "Show Salary Slip"
 msgstr "نمایش فیش حقوقی"
 
@@ -9910,7 +9929,7 @@ msgstr "در حال نمایش"
 msgid "Sick Leave"
 msgstr "مرخصی استعلاجی"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:120
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:126
 msgid "Single Assignment"
 msgstr "اختصاص تکی"
 
@@ -10019,7 +10038,7 @@ msgstr "مبلغ استاندارد معافیت مالیاتی"
 msgid "Standard Working Hours"
 msgstr "ساعت کاری استاندارد"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1890
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1879
 msgid "Start and end dates not in a valid Payroll Period, cannot calculate {0}."
 msgstr "تاریخ شروع و پایان در یک دوره حقوق و دستمزد معتبر نیست، نمی‌تواند {0} را محاسبه کند."
 
@@ -10163,7 +10182,8 @@ msgstr "نمای خلاصه شده"
 msgid "Sync {0}"
 msgstr "همگام سازی {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1401
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1390
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:393
 msgid "Syntax error"
 msgstr "اشتباه نوشتاری"
 
@@ -10189,7 +10209,7 @@ msgstr "مالیات و مزایا"
 #. Label of the tax_deducted_till_date (Currency) field in DocType 'Salary
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:196
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:231
 msgid "Tax Deducted Till Date"
 msgstr "مالیات کسر شده تا تاریخ"
 
@@ -10234,7 +10254,7 @@ msgstr "مالیات بر مزایای انعطاف‌پذیر"
 #. Label of the taxable_earnings_till_date (Currency) field in DocType 'Salary
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:195
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:230
 msgid "Taxable Earnings Till Date"
 msgstr "درآمد مشمول مالیات تا تاریخ"
 
@@ -10381,7 +10401,7 @@ msgstr "زمان قبل از زمان شروع شیفت که طی آن ورود 
 msgid "Theory"
 msgstr "تئوری"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:578
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:584
 msgid "There are more holidays than working days this month."
 msgstr "تعداد روزهای تعطیل در این ماه بیشتر از روزهای کاری است."
 
@@ -10399,7 +10419,7 @@ msgstr "هیچ جای خالی در طرح کارگزینی وجود ندارد 
 
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:82
 #: hrms/payroll/doctype/employee_incentive/employee_incentive.py:39
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:241
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:457
 msgid "There is no Salary Structure assigned to {0}. First assign a Salary Structure."
 msgstr ""
 
@@ -10429,15 +10449,18 @@ msgstr "این مرخصی جبرانی از {0} قابل اجرا خواهد ب�
 msgid "This employee already has a log with the same timestamp.{0}"
 msgstr "این کارمند قبلاً یک لاگ با همان مهر زمانی دارد.{0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1409
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1398
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:401
 msgid "This error can be due to invalid formula or condition."
 msgstr "این خطا می‌تواند به دلیل فرمول یا شرایط نامعتبر باشد."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1402
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1391
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:394
 msgid "This error can be due to invalid syntax."
 msgstr "این خطا می‌تواند به دلیل نحو نامعتبر باشد."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1395
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1384
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:387
 msgid "This error can be due to missing or deleted field."
 msgstr "این خطا می‌تواند به دلیل گم شدن یا حذف شدن فیلد باشد."
 
@@ -10896,7 +10919,7 @@ msgstr "مجموع وزن‌ها برای همه {0} باید به ۱۰۰ برس
 msgid "Total working Days Per Year"
 msgstr "مجموع روزهای کاری در سال"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:263
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:253
 msgid "Total working hours should not be greater than max working hours {0}"
 msgstr "مجموع ساعات کاری نباید از حداکثر ساعات کاری بیشتر باشد {0}"
 
@@ -11612,7 +11635,7 @@ msgstr "شما در تمام روز(های) بین روزهای درخواست �
 msgid "You can not define multiple slabs if you have a slab with no lower and upper limits."
 msgstr "اگر طبقه بدون محدودیت‌های پایین و بالایی داشته باشید، نمی‌توانید چند طبقه را تعریف کنید."
 
-#: hrms/hr/doctype/shift_request/shift_request.py:102
+#: hrms/hr/doctype/shift_request/shift_request.py:103
 msgid "You can not request for your Default Shift: {0}"
 msgstr "شما نمی‌توانید برای شیفت پیش‌فرض خود درخواست دهید: {0}"
 
@@ -11632,8 +11655,12 @@ msgstr "شما فقط می‌توانید اسناد JPG، PNG، PDF، TXT یا 
 msgid "You cannot reverse more than the total LWP days {0}. You have already reversed {1} days for this employee."
 msgstr ""
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:457
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:620
+#: hrms/hr/doctype/shift_request/shift_request.py:165
+msgid "You do not have permission to change the Status of a Shift Request."
+msgstr ""
+
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:458
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:621
 msgid "You do not have permission to complete this action"
 msgstr "شما مجوز تکمیل این عمل را ندارید"
 
@@ -11808,7 +11835,7 @@ msgstr "{0} وجود ندارد"
 msgid "{0} Row #{1}: Formula is set but {2} is disabled for the Salary Component {3}."
 msgstr "{0} ردیف #{1}: فرمول تنظیم شده است اما {2} برای مؤلفه حقوق و دستمزد {3} غیرفعال است."
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:319
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:325
 msgid "{0} Row #{1}: {2} needs to be enabled for the formula to be considered."
 msgstr "{0} ردیف #{1}: برای در نظر گرفتن فرمول باید {2} فعال شود."
 
@@ -11895,7 +11922,7 @@ msgstr "{0} مرخصی به‌صورت دستی توسط {1} در {2} تخصیص
 msgid "{0} must be submitted"
 msgstr "{0} باید ارسال شود"
 
-#: hrms/hr/doctype/goal/goal.py:221
+#: hrms/hr/doctype/goal/goal.py:223
 msgid "{0} of {1} Completed"
 msgstr "{0} از {1} تکمیل شد"
 
@@ -11931,7 +11958,7 @@ msgstr "{0} {1} {2}؟"
 msgid "{0}. Check error log for more details."
 msgstr "{0}. برای جزئیات بیشتر، لاگ خطا را بررسی کنید."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2286
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2275
 msgid "{0}: Employee email not found, hence email not sent"
 msgstr "{0}: ایمیل کارمند یافت نشد، بنابراین ایمیل ارسال نشد"
 
