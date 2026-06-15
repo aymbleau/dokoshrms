@@ -1,0 +1,17 @@
+import{a as k,r as v}from"./requests-XTnPwfGd.js";import{c as A,r as f,o as a,a as x,w as n,b as s,g as r,e as c,t as o,F as R,f as $,d,K as j,i as h,j as b,k as q,x as M}from"./index-CxftHrtp.js";import{f as N,c as V}from"./format-BNzpPze9.js";import{_ as L}from"./AppEmptyState-CbwzAG4e.js";import{c as g}from"./createLucideIcon-DKruXeFa.js";import{t as w}from"./toast-BA2e5Ro4.js";import"./dayjs-C_rOCVhH.js";/**
+ * @license lucide-vue-next v0.542.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const D=g("check",[["path",{d:"M20 6 9 17l-5-5",key:"1gmf2c"}]]);/**
+ * @license lucide-vue-next v0.542.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const H=g("external-link",[["path",{d:"M15 3h6v6",key:"1q9fwt"}],["path",{d:"M10 14 21 3",key:"gplh6r"}],["path",{d:"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6",key:"a6xqqp"}]]);/**
+ * @license lucide-vue-next v0.542.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const E=g("x",[["path",{d:"M18 6 6 18",key:"1bl5f8"}],["path",{d:"m6 6 12 12",key:"d8bk6v"}]]),m=A({url:"hrms.api.dokosrh.get_approvals_inbox",cache:"dokosrh-approvals",auto:!0}),F={key:0,class:"py-8 text-center text-gray-500"},I={key:2,class:"space-y-2"},P={class:"min-w-0 flex-1"},K={class:"flex items-center gap-2"},S={class:"truncate text-sm font-medium text-gray-900"},T={class:"mt-0.5 text-xs text-gray-500"},X={key:0},z={key:1},G={key:2},J={class:"flex items-center gap-1.5"},ae={__name:"Approvals",setup(O){const p=q(()=>m.data||[]),i=M("");async function y(t,_){i.value=t.name;try{await(_?k:v).submit({doctype:t.doctype,name:t.name}),w.success(_?__("Approved"):__("Rejected")),m.reload()}catch{const l=(_?k:v).error;w.error(l?.messages?.[0]||__("Action failed"))}finally{i.value=""}}return(t,_)=>{const u=f("BHeader"),l=f("Button"),B=f("BPage");return a(),x(B,null,{default:n(()=>[s(u,{title:t.__("Approvals")},null,8,["title"]),r(m).loading&&!p.value.length?(a(),c("div",F,o(t.__("Loading…")),1)):p.value.length?(a(),c("ul",I,[(a(!0),c(R,null,$(p.value,e=>(a(),c("li",{key:`${e.doctype}:${e.name}`,class:"flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5"},[d("div",P,[d("div",K,[s(r(j),{theme:"gray",variant:"subtle"},{default:n(()=>[h(o(t.__(e.doctype)),1)]),_:2},1024),d("span",S,o(e.employee_name||e.employee),1)]),d("div",T,[e.title?(a(),c("span",X,o(t.__(e.title))+" · ",1)):b("",!0),e.from_date?(a(),c("span",z,o(r(N)(e.from_date,e.to_date)),1)):e.creation?(a(),c("span",G,o(r(V)(e.creation)),1)):b("",!0)])]),d("div",J,[s(l,{theme:"green",variant:"subtle",loading:i.value===e.name,onClick:C=>y(e,!0)},{prefix:n(()=>[s(r(D),{class:"h-4 w-4"})]),default:n(()=>[h(" "+o(t.__("Approve")),1)]),_:1},8,["loading","onClick"]),s(l,{theme:"red",variant:"subtle",loading:i.value===e.name,onClick:C=>y(e,!1)},{prefix:n(()=>[s(r(E),{class:"h-4 w-4"})]),default:n(()=>[h(" "+o(t.__("Reject")),1)]),_:1},8,["loading","onClick"]),s(l,{as:"a",href:e.route,target:"_blank",variant:"ghost"},{default:n(()=>[s(r(H),{class:"h-4 w-4 text-gray-400"})]),_:1},8,["href"])])]))),128))])):(a(),x(L,{key:1,icon:"inbox",title:t.__("All caught up"),description:t.__("Nothing is waiting for your approval.")},null,8,["title","description"]))]),_:1})}}};export{ae as default};
+//# sourceMappingURL=Approvals-CnD026w3.js.map
