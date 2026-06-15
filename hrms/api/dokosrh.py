@@ -403,6 +403,46 @@ def get_dashboard() -> dict:
 		"recent_leaves": recent_leaves,
 		"recent_expenses": recent_expenses,
 		"pending_approvals_count": len(approvals),
+		"team": _team_overview(),
+	}
+
+
+def _team_overview() -> dict | None:
+	"""Team-wide snapshot for the Home screen, scoped to who the caller may see.
+
+	Shown to HR/Admin (who see every employee) and to any manager with at least one
+	report. Returns ``None`` for a regular employee with no subtree, so they get no
+	team block. Access is enforced by ``_visible_employee_names`` — the queries run
+	with ``ignore_permissions`` because the visible set IS the access boundary.
+	"""
+	visible = _visible_employee_names()  # None == all (HR/Admin)
+	if visible is not None and len(visible) <= 1:
+		return None
+
+	emp_filters = {"status": "Active"}
+	leave_filters = {
+		"status": "Approved",
+		"from_date": ["<=", getdate(today())],
+		"to_date": [">=", getdate(today())],
+	}
+	if visible is not None:
+		emp_filters["name"] = ["in", visible]
+		leave_filters["employee"] = ["in", visible]
+
+	headcount = frappe.db.count("Employee", filters=emp_filters)
+	on_leave_today = frappe.get_all(
+		"Leave Application",
+		fields=["employee", "employee_name", "leave_type", "from_date", "to_date"],
+		filters=leave_filters,
+		order_by="employee_name",
+		limit=50,
+		ignore_permissions=True,
+	)
+
+	return {
+		"is_manager_view": True,
+		"headcount": headcount,
+		"on_leave_today": on_leave_today,
 	}
 
 
