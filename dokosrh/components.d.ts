@@ -25,6 +25,7 @@ declare module 'vue' {
     RosterLink: typeof import('./src/components/roster/RosterLink.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    SectionCard: typeof import('./src/components/SectionCard.vue')['default']
     ShiftAssignmentDialog: typeof import('./src/components/roster/ShiftAssignmentDialog.vue')['default']
     StatusBadge: typeof import('./src/components/StatusBadge.vue')['default']
   }

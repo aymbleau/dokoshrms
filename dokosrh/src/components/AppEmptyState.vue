@@ -1,8 +1,9 @@
 <script setup>
-// Shared empty-state wrapper: dokos-ui BEmptyList with a black title.
-// BEmptyList renders its title in `text-primary`; overriding the colour on a
-// child <span> keeps every empty state on a clean black title.
-import { BEmptyList } from "dokos-ui";
+// Compact inline empty-state placeholder. Replaces dokos-ui BEmptyList (whose
+// 128px triple icon + 2rem title dwarfed our section headings) with a small,
+// contained figure that reads cleanly inside a section card. Same props as before
+// so every caller across the app keeps working.
+import { BIcon } from "dokos-ui";
 
 defineProps({
 	title: { type: String, default: "" },
@@ -12,10 +13,10 @@ defineProps({
 </script>
 
 <template>
-	<BEmptyList :description="description" :icon="icon">
-		<template #title>
-			<span class="text-gray-900">{{ title }}</span>
-		</template>
+	<div class="flex flex-col items-center justify-center gap-2 py-8 text-center">
+		<BIcon v-if="icon" :name="icon" class="h-8 w-8 text-gray-400" />
+		<p v-if="title" class="text-sm font-medium text-gray-900">{{ title }}</p>
+		<p v-if="description" class="text-xs text-gray-500">{{ description }}</p>
 		<slot />
-	</BEmptyList>
+	</div>
 </template>
