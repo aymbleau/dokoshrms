@@ -206,7 +206,7 @@ class TestEmployeeAdvance(HRMSTestSuite):
 
 		pe = make_payment_entry(advance, 700)
 		advance.reload()
-		self.assertEqual(advance.status, "Unpaid")
+		self.assertEqual(advance.status, "Partially Paid")
 		self.assertEqual(advance.paid_amount, 700)
 
 		pe = make_payment_entry(advance, 300)
@@ -216,7 +216,7 @@ class TestEmployeeAdvance(HRMSTestSuite):
 
 		pe.cancel()
 		advance.reload()
-		self.assertEqual(advance.status, "Unpaid")
+		self.assertEqual(advance.status, "Partially Paid")
 		self.assertEqual(advance.paid_amount, 700)
 
 	def test_expense_claim_against_partially_paid_advance(self):
