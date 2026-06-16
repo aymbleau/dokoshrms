@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
 "POT-Creation-Date: 2026-06-14 10:34+0000\n"
-"PO-Revision-Date: 2026-06-15 18:55\n"
+"PO-Revision-Date: 2026-06-16 19:12\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Persian\n"
 "MIME-Version: 1.0\n"
@@ -851,7 +851,7 @@ msgstr ""
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
 msgid "Annual Gross Earning"
-msgstr ""
+msgstr "درآمد ناخالص سالانه"
 
 #: hrms/setup.py:410
 msgid "Annual Salary"
@@ -3514,13 +3514,13 @@ msgstr "کارمندانی که در تعطیلات کار می‌کنند"
 #. Option for the 'Type' (Select) field in DocType 'Salary Component'
 #: hrms/payroll/doctype/salary_component/salary_component.json
 msgid "Employer Contribution"
-msgstr ""
+msgstr "مشارکت کارفرما"
 
 #. Label of the employer_contributions (Table) field in DocType 'Salary
 #. Structure'
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
 msgid "Employer Contributions"
-msgstr ""
+msgstr "مشارکت‌های کارفرما"
 
 #. Label of the employment_type (Link) field in DocType 'Employee Attendance
 #. Tool'
@@ -3656,7 +3656,7 @@ msgstr "مبالغ مزایای سالانه را وارد کنید"
 
 #: frontend/src/views/ForgotPassword.vue:22
 msgid "Enter your email address and we'll send you a link to reset your password."
-msgstr ""
+msgstr "آدرس ایمیل خود را وارد کنید، ما لینکی برای بازنشانی گذرواژه برای شما ارسال خواهیم کرد."
 
 #: frontend/src/components/FormField.vue:40
 #: frontend/src/components/FormField.vue:52
@@ -4105,7 +4105,7 @@ msgstr ""
 
 #: frontend/src/views/ForgotPassword.vue:83
 msgid "Failed to send reset link"
-msgstr ""
+msgstr "ارسال لینک بازنشانی ناموفق بود"
 
 #: hrms/hr/doctype/interview/interview.py:146
 msgid "Failed to send the Interview Reschedule notification. Please configure your email account."
@@ -6906,7 +6906,7 @@ msgstr "مرخصی‌های جدید اختصاص داده شده (بر حسب �
 
 #: frontend/src/views/ChangePassword.vue:112
 msgid "New passwords do not match"
-msgstr ""
+msgstr "گذرواژه‌های جدید مطابقت ندارند"
 
 #. Description of the 'Create Shifts After' (Date) field in DocType 'Shift
 #. Schedule Assignment'
@@ -7636,7 +7636,7 @@ msgstr "خط مشی گذرواژه برای فیش حقوقی تنظیم نشد�
 
 #: frontend/src/views/ForgotPassword.vue:74
 msgid "Password reset link has been sent to your email."
-msgstr ""
+msgstr "لینک بازنشانی گذرواژه به ایمیل شما ارسال شد."
 
 #. Label of the pay_details_tab (Tab Break) field in DocType 'Job Opening'
 #. Label of the pay_details_section (Section Break) field in DocType 'Job
@@ -7984,11 +7984,11 @@ msgstr "لطفا نقش سازمانی را وارد کنید"
 
 #: frontend/src/views/ForgotPassword.vue:104
 msgid "Please enter your email address"
-msgstr ""
+msgstr "لطفا آدرس ایمیل خود را وارد کنید"
 
 #: frontend/src/views/ChangePassword.vue:107
 msgid "Please fill all fields"
-msgstr ""
+msgstr "لطفا همه فیلدها را پر کنید"
 
 #: hrms/hr/doctype/overtime_slip/overtime_slip.js:11
 msgid "Please fill in Employee, Posting Date, and Company before fetching overtime details."
@@ -9536,7 +9536,7 @@ msgstr "ارسال اعلان مرخصی"
 
 #: frontend/src/views/ForgotPassword.vue:45
 msgid "Send Reset Link"
-msgstr ""
+msgstr "ارسال لینک بازنشانی"
 
 #. Label of the sender_copy (Link) field in DocType 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
@@ -11657,7 +11657,7 @@ msgstr ""
 
 #: hrms/hr/doctype/shift_request/shift_request.py:165
 msgid "You do not have permission to change the Status of a Shift Request."
-msgstr ""
+msgstr "شما اجازه تغییر وضعیت درخواست شیفت را ندارید."
 
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:458
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:621
@@ -11710,7 +11710,7 @@ msgstr "جلسه مصاحبه شما از {0} {1} - {2} به {3} {4} - {5} تغ�
 
 #: frontend/src/views/ChangePassword.vue:85
 msgid "Your password has been updated."
-msgstr ""
+msgstr "گذرواژه شما به‌روزرسانی شد."
 
 #: frontend/src/views/Login.vue:22
 msgid "Your password has expired. Please reset your password to continue"
