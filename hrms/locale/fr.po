@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-06-12 06:04+0000\n"
+"POT-Creation-Date: 2026-06-17 02:08+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -479,7 +479,7 @@ msgstr "En-tête de compte"
 msgid "Account No"
 msgstr "N° de compte"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:383
+#: hrms/hr/doctype/employee_advance/employee_advance.py:401
 msgid "Account Not Found"
 msgstr "Compte introuvable"
 
@@ -931,23 +931,23 @@ msgstr "Avance"
 msgid "Advance Account"
 msgstr "Compte d'avance"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:78
+#: hrms/hr/doctype/employee_advance/employee_advance.py:85
 msgid "Advance Account Required"
 msgstr "Compte d'avance requis"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:83
+#: hrms/hr/doctype/employee_advance/employee_advance.py:90
 #, python-brace-format
 msgid "Advance Account is mandatory. Please set the {0} in the Company {1} and submit this document."
 msgstr "Le compte d'avance est obligatoire. Veuillez définir {0} dans la société {1} et soumettre ce document."
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:126
+#: hrms/hr/doctype/employee_advance/employee_advance.py:133
 #, python-brace-format
 msgid "Advance Account {} currency should be same as Salary Currency of Employee {}. Please select same currency Advance Account"
 msgstr "La devise du compte d'avance {} doit être identique à la devise de salaire de l'employé {}. Veuillez sélectionner un compte d'avance avec la même devise"
 
 #. Label of the advance_amount (Currency) field in DocType 'Employee Advance'
 #. Label of the advance_amount (Data) field in DocType 'Travel Itinerary'
-#: frontend/src/views/employee_advance/List.vue:66
+#: frontend/src/views/employee_advance/List.vue:67
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/travel_itinerary/travel_itinerary.json
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:66
@@ -2709,7 +2709,7 @@ msgstr "Annulation mise en file d'attente"
 #. Option for the 'Status' (Select) field in DocType 'Payroll Entry'
 #. Option for the 'Status' (Select) field in DocType 'Salary Slip'
 #. Option for the 'Status' (Select) field in DocType 'Salary Withholding'
-#: frontend/src/views/employee_advance/List.vue:42
+#: frontend/src/views/employee_advance/List.vue:43
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
 #: hrms/hr/doctype/employee_referral/employee_referral.json
@@ -2953,6 +2953,10 @@ msgstr "Rayon de pointage"
 msgid "Child nodes can only be created under 'Group' type nodes"
 msgstr "Les noeuds enfants ne peuvent être créés que sous les noeuds de type \"Groupe\""
 
+#: frontend/src/components/ExpenseDetailsCamera.vue:103
+msgid "Choose a file"
+msgstr "Choisir un fichier"
+
 #. Description of the 'Overtime Amount Calculation' (Select) field in DocType
 #. 'Overtime Type'
 #: hrms/hr/doctype/overtime_type/overtime_type.json
@@ -2968,10 +2972,6 @@ msgstr ""
 "<li>Basé sur une composante de salaire :\n"
 "\n"
 "(Somme des montants des composantes sélectionnées) ÷ (Jours de paiement) ÷ (Heures journalières standard)</li></ol>"
-
-#: frontend/src/components/ExpenseDetailsCamera.vue:103
-msgid "Choose a file"
-msgstr "Choisir un fichier"
 
 #. Description of the 'Payroll Date' (Date) field in DocType 'Payroll
 #. Correction'
@@ -2994,7 +2994,7 @@ msgstr "Enregistrer une dépense"
 # | msgid "Claims"
 #. Option for the 'Status' (Select) field in DocType 'Employee Advance'
 #. Option for the 'Status' (Select) field in DocType 'Expense'
-#: frontend/src/views/employee_advance/List.vue:42
+#: frontend/src/views/employee_advance/List.vue:43
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/expense/expense.json
 msgid "Claimed"
@@ -3617,9 +3617,9 @@ msgstr "Lettre de motivation"
 #. Entry'
 #: hrms/hr/doctype/attendance/attendance.js:26
 #: hrms/hr/doctype/employee_advance/employee_advance.js:42
-#: hrms/hr/doctype/employee_advance/employee_advance.js:54
-#: hrms/hr/doctype/employee_advance/employee_advance.js:72
-#: hrms/hr/doctype/employee_advance/employee_advance.js:83
+#: hrms/hr/doctype/employee_advance/employee_advance.js:56
+#: hrms/hr/doctype/employee_advance/employee_advance.js:74
+#: hrms/hr/doctype/employee_advance/employee_advance.js:85
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.js:59
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.js:61
 #: hrms/hr/doctype/expense_claim/expense_claim.js:121
@@ -4209,7 +4209,7 @@ msgstr "Arriérés de déduction"
 msgid "Deduction Reports"
 msgstr "Rapports de déduction"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.js:79
+#: hrms/hr/doctype/employee_advance/employee_advance.js:81
 msgid "Deduction from Salary"
 msgstr "Déduction du salaire"
 
@@ -4381,7 +4381,7 @@ msgstr "Tournée de livraison"
 #. Assignment'
 #. Label of a Workspace Sidebar Item
 #: frontend/src/views/attendance/ShiftRequestList.vue:54
-#: frontend/src/views/employee_advance/List.vue:59
+#: frontend/src/views/employee_advance/List.vue:60
 #: frontend/src/views/leave/List.vue:53
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
@@ -4876,7 +4876,7 @@ msgstr "Télécharger le modèle"
 #. Option for the 'Status' (Select) field in DocType 'Salary Slip'
 #. Option for the 'Status' (Select) field in DocType 'Salary Withholding'
 #. Default value of the status (Select) field in DocType 'Salary Withholding'
-#: frontend/src/views/employee_advance/List.vue:42
+#: frontend/src/views/employee_advance/List.vue:43
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/expense/expense.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
@@ -5221,7 +5221,7 @@ msgstr "Envoi des fiches de paie à l'employé par email en fonction de l'email 
 #. Label of the employee (Link) field in DocType 'Salary Withholding'
 #. Label of a Workspace Sidebar Item
 #: frontend/src/views/attendance/ShiftRequestList.vue:48
-#: frontend/src/views/employee_advance/List.vue:53
+#: frontend/src/views/employee_advance/List.vue:54
 #: frontend/src/views/leave/List.vue:47
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
@@ -6056,8 +6056,8 @@ msgstr "Détails de transfert des employés"
 msgid "Employee Transfer cannot be submitted before Transfer Date"
 msgstr "Le transfert d'un employé ne peut être soumis avant la date de transfert"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:115
-#: hrms/hr/doctype/employee_advance/employee_advance.py:185
+#: hrms/hr/doctype/employee_advance/employee_advance.py:122
+#: hrms/hr/doctype/employee_advance/employee_advance.py:197
 #, python-brace-format
 msgid "Employee advance account {0} should be of type {1}."
 msgstr "Le compte d'avance employé {0} doit être de type {1}."
@@ -6958,7 +6958,7 @@ msgstr "Approbateur obligatoire pour les notes de frais"
 #. Label of a Card Break in the HR Setup Workspace
 #. Label of a Link in the HR Setup Workspace
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/doctype/employee_advance/employee_advance.js:50
+#: hrms/hr/doctype/employee_advance/employee_advance.js:52
 #: hrms/hr/doctype/expense/expense.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 #: hrms/hr/doctype/vehicle_log/vehicle_log.js:17
@@ -11076,7 +11076,7 @@ msgstr "Nombre d'années minimum pour les gratifications"
 msgid "Minimum calendar days required since Date of Joining to apply for this leave"
 msgstr "Nombre minimum de jours calendaires requis depuis la date d'embauche pour pouvoir faire une demande de ce congé"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:90
+#: hrms/hr/doctype/employee_advance/employee_advance.py:97
 msgid "Missing Advance Account"
 msgstr "Compte d'avance manquant"
 
@@ -11471,7 +11471,7 @@ msgstr "Nouveau {0}"
 msgid "No"
 msgstr "Non"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:380
+#: hrms/hr/doctype/employee_advance/employee_advance.py:398
 #, python-brace-format
 msgid "No Bank/Cash Account found for currency {0}. Please create one under company {1}."
 msgstr "Aucun compte bancaire/caisse trouvé pour la devise {0}. Veuillez en créer un sous la société {1}."
@@ -12449,7 +12449,7 @@ msgstr "Notification PWA"
 #. Option for the 'Status' (Select) field in DocType 'Full and Final Statement'
 #. Option for the 'Status' (Select) field in DocType 'Leave Encashment'
 #. Option for the 'Status' (Select) field in DocType 'Gratuity'
-#: frontend/src/views/employee_advance/List.vue:42
+#: frontend/src/views/employee_advance/List.vue:43
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/employee_referral/employee_referral.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
@@ -12462,7 +12462,7 @@ msgstr "Payé"
 #. Label of the paid_amount (Currency) field in DocType 'Employee Advance'
 #. Label of the paid_amount (Currency) field in DocType 'Leave Encashment'
 #. Label of the paid_amount (Currency) field in DocType 'Gratuity'
-#: frontend/src/views/employee_advance/List.vue:68
+#: frontend/src/views/employee_advance/List.vue:69
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:73
@@ -12500,13 +12500,19 @@ msgstr "Temps-Partiel"
 msgid "Partial Success"
 msgstr "Succès partiel"
 
+#. Option for the 'Status' (Select) field in DocType 'Employee Advance'
+#: frontend/src/views/employee_advance/List.vue:43
+#: hrms/hr/doctype/employee_advance/employee_advance.json
+msgid "Partially Paid"
+msgstr "Partiellement payé"
+
 #. Option for the 'Travel Funding' (Select) field in DocType 'Travel Request'
 #: hrms/hr/doctype/travel_request/travel_request.json
 msgid "Partially Sponsored, Require Partial Funding"
 msgstr "Partiellement sponsorisé, nécessite un financement partiel"
 
 #. Option for the 'Status' (Select) field in DocType 'Employee Advance'
-#: frontend/src/views/employee_advance/List.vue:42
+#: frontend/src/views/employee_advance/List.vue:43
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 msgid "Partly Claimed and Returned"
 msgstr "Partiellement réclamé et remboursé"
@@ -13271,7 +13277,7 @@ msgstr "Veuillez définir un modèle par défaut pour la notification de statut 
 msgid "Please set employee's total cost to company to see CTC breakup."
 msgstr "Veuillez définir le coût total de l'employé pour l'entreprise afin de voir le détail du CTC."
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:74
+#: hrms/hr/doctype/employee_advance/employee_advance.py:81
 #, python-brace-format
 msgid "Please set the Advance Account {0} or in {1}"
 msgstr "Veuillez définir le compte d'avance {0} ou dans {1}"
@@ -13373,7 +13379,7 @@ msgstr "Posté le"
 #. Label of the posting_date (Date) field in DocType 'Payroll Entry'
 #. Label of the posting_date (Date) field in DocType 'Salary Slip'
 #. Label of the posting_date (Date) field in DocType 'Salary Withholding'
-#: frontend/src/views/employee_advance/List.vue:62
+#: frontend/src/views/employee_advance/List.vue:63
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 #: hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json
@@ -13844,16 +13850,16 @@ msgstr "Raison pour le prélèvement sur salaire"
 msgid "Reason for skipping auto attendance:"
 msgstr "Raison de l'omission de la présence automatique :"
 
-#. Label of the receipt (Attach Image) field in DocType 'Expense'
+#. Label of the receipt (Attach) field in DocType 'Expense'
 #. Label of the receipt_tab (Tab Break) field in DocType 'Expense'
-#: frontend/src/components/ExpenseDetailsCamera.vue:44
-#: frontend/src/components/ExpenseDetailsCamera.vue:53
+#: frontend/src/components/ExpenseDetailsCamera.vue:71
+#: frontend/src/components/ExpenseDetailsCamera.vue:99
 #: hrms/hr/doctype/expense/expense.json
 msgid "Receipt"
 msgstr "Reçu"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:116
-#: hrms/hr/doctype/employee_advance/employee_advance.py:187
+#: hrms/hr/doctype/employee_advance/employee_advance.py:123
+#: hrms/hr/doctype/employee_advance/employee_advance.py:199
 msgid "Receivable"
 msgstr "Client à recevoir"
 
@@ -14468,7 +14474,7 @@ msgstr "Nouvelle tentative d'allocations"
 
 #. Option for the 'Action' (Select) field in DocType 'Full and Final Asset'
 #. Default value of the action (Select) field in DocType 'Full and Final Asset'
-#: hrms/hr/doctype/employee_advance/employee_advance.js:68
+#: hrms/hr/doctype/employee_advance/employee_advance.js:70
 #: hrms/hr/doctype/full_and_final_asset/full_and_final_asset.json
 msgid "Return"
 msgstr "Retour"
@@ -14476,13 +14482,13 @@ msgstr "Retour"
 # | msgid ""
 # | "Row {0}# Allocated amount {1} cannot be greater than unclaimed amount
 # {2}"
-#: hrms/hr/doctype/employee_advance/employee_advance.py:231
+#: hrms/hr/doctype/employee_advance/employee_advance.py:243
 msgid "Return amount cannot be greater than unclaimed amount"
 msgstr "Le montant remboursé ne peut pas être supérieur au montant non réclamé."
 
 #. Option for the 'Status' (Select) field in DocType 'Employee Advance'
 #. Option for the 'Status' (Select) field in DocType 'Full and Final Asset'
-#: frontend/src/views/employee_advance/List.vue:42
+#: frontend/src/views/employee_advance/List.vue:43
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/full_and_final_asset/full_and_final_asset.json
 msgid "Returned"
@@ -14633,7 +14639,7 @@ msgstr "Ligne {0}# Le montant payé ne peut pas être supérieur au montant d'en
 msgid "Row {0}# Paid Amount cannot be greater than Total amount"
 msgstr "Ligne #{0}: Le montant payé ne peut pas être supérieur au montant total"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:223
+#: hrms/hr/doctype/employee_advance/employee_advance.py:235
 #, python-brace-format
 msgid "Row {0}# Paid Amount cannot be greater than requested advance amount"
 msgstr "La ligne {0} # Montant payé ne peut pas être supérieure au montant de l'avance demandée"
@@ -16251,7 +16257,7 @@ msgstr "Composante statistique"
 #. Label of the status (Select) field in DocType 'Salary Slip'
 #. Label of the status (Select) field in DocType 'Salary Withholding'
 #: frontend/src/views/attendance/ShiftRequestList.vue:36
-#: frontend/src/views/employee_advance/List.vue:47
+#: frontend/src/views/employee_advance/List.vue:48
 #: frontend/src/views/leave/List.vue:35
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
 #: hrms/hr/doctype/attendance/attendance.json
@@ -18125,7 +18131,7 @@ msgstr "Jours non cochés"
 #. Statement'
 #. Option for the 'Status' (Select) field in DocType 'Leave Encashment'
 #. Option for the 'Status' (Select) field in DocType 'Gratuity'
-#: frontend/src/views/employee_advance/List.vue:42
+#: frontend/src/views/employee_advance/List.vue:43
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/employee_referral/employee_referral.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
@@ -19019,7 +19025,7 @@ msgstr "e-mail"
 msgid "for details."
 msgstr "pour plus d'informations"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:75
+#: hrms/hr/doctype/employee_advance/employee_advance.py:82
 msgid "here"
 msgstr "ici"
 
