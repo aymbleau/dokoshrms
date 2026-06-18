@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-06-07 10:18+0000\n"
-"PO-Revision-Date: 2026-06-08 15:41\n"
+"POT-Creation-Date: 2026-06-14 10:34+0000\n"
+"PO-Revision-Date: 2026-06-15 18:55\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Vietnamese\n"
 "MIME-Version: 1.0\n"
@@ -525,7 +525,7 @@ msgstr "Cộng ngày nghỉ chưa sử dụng từ kỳ trước"
 msgid "Add unused leaves from previous leave period's allocation to this allocation"
 msgstr "Cộng ngày nghỉ chưa sử dụng từ kỳ phân bổ nghỉ phép trước vào kỳ phân bổ này"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1686
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1675
 msgid "Added tax components from the Salary Component master as the salary structure didn't have any tax component."
 msgstr "Đã thêm thành phần thuế từ danh mục Thành phần lương vì cấu trúc lương không có thành phần thuế nào."
 
@@ -870,6 +870,12 @@ msgstr "Phân bổ hàng năm đã vượt quá"
 
 #: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:123
 msgid "Annual CTC"
+msgstr ""
+
+#. Label of the annual_gross_earning (Currency) field in DocType 'Salary
+#. Structure Assignment'
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
+msgid "Annual Gross Earning"
 msgstr ""
 
 #: hrms/setup.py:410
@@ -1737,7 +1743,7 @@ msgstr "Ngày thanh toán thưởng không thể là ngày trong quá khứ"
 msgid "Branch: {0}"
 msgstr "Chi nhánh: {0}"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:131
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:137
 msgid "Bulk Assignments"
 msgstr "Phân bổ hàng loạt"
 
@@ -1839,11 +1845,11 @@ msgstr "Không thể hủy Phân ca: {0} vì nó được liên kết với Ch�
 msgid "Cannot cancel Shift Assignment: {0} as it is linked to Employee Checkin: {1}"
 msgstr "Không thể hủy Phân ca: {0} vì nó được liên kết với Checkin nhân viên: {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:390
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:380
 msgid "Cannot create Salary Slip for Employee joining after Payroll Period"
 msgstr "Không thể tạo Phiếu lương cho Nhân viên vào sau Kỳ lương"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:393
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:383
 msgid "Cannot create Salary Slip for Employee who has left before Payroll Period"
 msgstr "Không thể tạo Phiếu lương cho Nhân viên đã nghỉ trước Kỳ lương"
 
@@ -2312,7 +2318,7 @@ msgstr "Tiêu chí dựa trên đó nhân viên sẽ được đánh giá trong 
 msgid "Currency "
 msgstr "Tiền tệ "
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:128
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:163
 msgid "Currency of selected Income Tax Slab should be {0} instead of {1}"
 msgstr "Tiền tệ của Bậc thuế thu nhập đã chọn phải là {0} thay vì {1}"
 
@@ -3440,7 +3446,7 @@ msgstr "Nhân viên {0} đã có Ca đang hoạt động {1}: {2} trùng lập t
 msgid "Employee {0} already submitted an application {1} for the payroll period {2}"
 msgstr "Nhân viên {0} đã gửi đơn {1} cho kỳ lương {2}"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:148
+#: hrms/hr/doctype/shift_request/shift_request.py:149
 msgid "Employee {0} has already applied for Shift {1}: {2} that overlaps within this period"
 msgstr "Nhân viên {0} đã nộp đơn xin Ca {1}: {2} trùng lập trong kỳ này"
 
@@ -3468,7 +3474,7 @@ msgstr "Không tìm thấy nhân viên {0} trong Người tham dự sự kiện 
 msgid "Employee {0} on Half day on {1}"
 msgstr "Nhân viên {0} nghỉ nửa ngày vào {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:732
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:738
 msgid "Employee {0} relieved on {1} must be set as 'Left'"
 msgstr "Nhân viên {0} đã thôi việc vào {1} phải được đặt là 'Đã nghỉ'"
 
@@ -3532,6 +3538,17 @@ msgstr "Nhân viên chưa có mục tiêu: {0}"
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Employees working on a holiday"
 msgstr "Nhân viên làm việc vào ngày lễ"
+
+#. Option for the 'Type' (Select) field in DocType 'Salary Component'
+#: hrms/payroll/doctype/salary_component/salary_component.json
+msgid "Employer Contribution"
+msgstr ""
+
+#. Label of the employer_contributions (Table) field in DocType 'Salary
+#. Structure'
+#: hrms/payroll/doctype/salary_structure/salary_structure.json
+msgid "Employer Contributions"
+msgstr ""
 
 #. Label of the employment_type (Link) field in DocType 'Employee Attendance
 #. Tool'
@@ -3686,7 +3703,8 @@ msgstr "Lỗi khi xóa {0}"
 msgid "Error downloading PDF"
 msgstr "Lỗi khi tải PDF"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1408
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1397
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:400
 msgid "Error in formula or condition"
 msgstr "Lỗi trong công thức hoặc điều kiện"
 
@@ -3702,7 +3720,7 @@ msgstr "Lỗi trong một số hàng"
 msgid "Error updating {0}"
 msgstr "Lỗi khi cập nhật {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2640
+#: hrms/payroll/utils.py:134
 msgid "Error while evaluating the {doctype} {doclink} at row {row_id}. <br><br> <b>Error:</b> {error} <br><br> <b>Hint:</b> {description}"
 msgstr "Lỗi khi đánh giá {doctype} {doclink} tại hàng {row_id}. <br><br> <b>Lỗi:</b> {error} <br><br> <b>Gợi ý:</b> {description}"
 
@@ -4431,7 +4449,7 @@ msgstr "Từ ngày phải trước Đến ngày"
 msgid "From Date {0} cannot be after Payroll Period end date {1}"
 msgstr "Từ ngày {0} không thể sau ngày kết thúc Kỳ lương {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:93
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:128
 msgid "From Date {0} cannot be after employee's relieving Date {1}"
 msgstr "Từ ngày {0} không thể sau Ngày thôi việc của nhân viên {1}"
 
@@ -4439,7 +4457,7 @@ msgstr "Từ ngày {0} không thể sau Ngày thôi việc của nhân viên {1}
 msgid "From Date {0} cannot be before Payroll Period start date {1}"
 msgstr "Từ ngày {0} không thể trước ngày bắt đầu Kỳ lương {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:85
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:120
 msgid "From Date {0} cannot be before employee's joining Date {1}"
 msgstr "Từ ngày {0} không thể trước Ngày vào làm của nhân viên {1}"
 
@@ -5205,7 +5223,7 @@ msgstr "Khấu trừ thuế thu nhập"
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.json
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:142
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:148
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
 #: hrms/payroll/report/income_tax_computation/income_tax_computation.py:623
 #: hrms/payroll/workspace/payroll/payroll.json
@@ -5219,15 +5237,15 @@ msgstr "Bậc thuế thu nhập"
 msgid "Income Tax Slab Other Charges"
 msgstr "Phí khác bậc thuế thu nhập"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:113
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:148
 msgid "Income Tax Slab is mandatory since the Salary Structure {0} has a tax component {1}"
 msgstr "Bậc thuế thu nhập là bắt buộc vì Cấu trúc lương {0} có thành phần thuế {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1963
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1952
 msgid "Income Tax Slab must be effective on or before Payroll Period Start Date: {0}"
 msgstr "Bậc thuế thu nhập phải có hiệu lực vào hoặc trước Ngày bắt đầu Kỳ lương: {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1951
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1940
 msgid "Income Tax Slab not set in Salary Structure Assignment: {0}"
 msgstr "Bậc thuế thu nhập chưa được đặt trong Phân bổ cấu trúc lương: {0}"
 
@@ -5235,7 +5253,7 @@ msgstr "Bậc thuế thu nhập chưa được đặt trong Phân bổ cấu tr�
 msgid "Income Tax Slab: "
 msgstr "Bậc thuế thu nhập: "
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1959
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1948
 msgid "Income Tax Slab: {0} is disabled"
 msgstr "Bậc thuế thu nhập: {0} bị vô hiệu hóa"
 
@@ -5471,7 +5489,7 @@ msgstr "Số tiền phúc lợi không hợp lệ"
 msgid "Invalid Dates"
 msgstr "Ngày không hợp lệ"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2672
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2642
 msgid "Invalid LWP Days Reversed"
 msgstr "Ngày LWP được đảo ngược không hợp lệ"
 
@@ -5843,7 +5861,7 @@ msgstr "Lĩnh vực trách nhiệm chính"
 msgid "Key Result Area"
 msgstr "Lĩnh vực kết quả chính"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2669
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2639
 msgid "LWP Days Reversed ({0}) does not match actual Payroll Corrections total ({1}) for employee {2} from {3} to {4}"
 msgstr "Ngày LWP đảo ngược ({0}) không khớp với tổng Điều chỉnh lương thực tế ({1}) cho nhân viên {2} từ {3} đến {4}"
 
@@ -6260,7 +6278,7 @@ msgstr "Loại nghỉ phép {0} không thể thanh toán"
 msgid "Leave Without Pay"
 msgstr "Nghỉ phép không lương"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:597
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:603
 msgid "Leave Without Pay does not match with approved {} records"
 msgstr "Nghỉ phép không lương không khớp với bản ghi đã phê duyệt {}"
 
@@ -6747,11 +6765,11 @@ msgstr "Số ngày làm việc tối thiểu cần kể từ Ngày gia nhập đ
 msgid "Missing Advance Account"
 msgstr "Thiếu tài khoản tạm ứng"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:119
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:154
 msgid "Missing Mandatory Field"
 msgstr "Thiếu trường bắt buộc"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:201
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:236
 msgid "Missing Opening Entries"
 msgstr "Thiếu bản ghi mở đầu"
 
@@ -6763,7 +6781,7 @@ msgstr "Thiếu ngày thôi việc"
 msgid "Missing Salary Components"
 msgstr "Thiếu thành phần lương"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1954
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1943
 msgid "Missing Tax Slab"
 msgstr "Thiếu bậc thuế"
 
@@ -6836,7 +6854,8 @@ msgid "My Requests"
 msgstr "Yêu cầu của tôi"
 
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.py:123
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1394
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1383
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:386
 msgid "Name error"
 msgstr "Lỗi tên"
 
@@ -6864,7 +6883,7 @@ msgstr "Lương Ròng (Tiền Tệ Công Ty)"
 msgid "Net Pay Info"
 msgstr "Thông Tin Lương Ròng"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:293
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:283
 msgid "Net Pay cannot be less than 0"
 msgstr "Lương Ròng Không Thể Nhỏ Hơn 0"
 
@@ -6995,7 +7014,7 @@ msgstr "Không Tìm Thấy Phân Bổ Cấu Trúc Lương Đang Hoạt Động C
 msgid "No active employee found associated with the email ID {0}. Try logging in with your employee email ID or contact your HR manager for access."
 msgstr "Không Tìm Thấy Nhân Viên Đang Hoạt Động Liên Kết Với ID Email {0}. Hãy Thử Đăng Nhập Bằng Email Nhân Viên Của Bạn Hoặc Liên Hệ Quản Lý HR Để Được Truy Cập."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:523
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:516
 msgid "No active or default Salary Structure found for employee {0} for the given dates"
 msgstr "Không Tìm Thấy Cấu Trúc Lương Đang Hoạt Động Hoặc Mặc Định Cho Nhân Viên {0} Trong Các Ngày Đã Chỉ Định"
 
@@ -7176,7 +7195,7 @@ msgstr "Lưu Ý: Ca Sẽ Không Bị Ghi Đè Trong Các Bản Ghi Chấm Công 
 msgid "Note: Total allocated leaves {0} shouldn't be less than already approved leaves {1} for the period"
 msgstr "Lưu Ý: Tổng Số Ngày Nghỉ Được Phân Bổ {0} Không Nên Ít Hơn Số Ngày Nghỉ Đã Duyệt {1} Trong Kỳ"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2263
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2252
 msgid "Note: Your salary slip is password protected, the password to unlock the PDF is of the format {0}."
 msgstr "Lưu Ý: Phiếu Lương Của Bạn Được Bảo Vệ Bằng Mật Khẩu, Mật Khẩu Để Mở File PDF Có Định Dạng {0}."
 
@@ -7321,7 +7340,7 @@ msgstr "Hoạt Động Đào Tạo Nhân Viên Mới"
 msgid "Onboarding Begins On"
 msgstr "Đào Tạo Bắt Đầu Từ Ngày"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:115
+#: hrms/hr/doctype/shift_request/shift_request.py:116
 msgid "Only Approvers can Approve this Request."
 msgstr "Chỉ Người Phê Duyệt Mới Có Thể Phê Duyệt Yêu Cầu Này."
 
@@ -7345,7 +7364,7 @@ msgstr "Chỉ Các Phỏng Vấn Có Trạng Thái Đạt Hoặc Từ Chối M�
 msgid "Only Leave Applications with status 'Approved' and 'Rejected' can be submitted"
 msgstr "Chỉ Đơn Xin Nghỉ Phép Có Trạng Thái 'Đã Duyệt' Và 'Từ Chối' Mới Có Thể Được Xác Nhận"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:66
+#: hrms/hr/doctype/shift_request/shift_request.py:67
 msgid "Only Shift Request with status 'Approved' and 'Rejected' can be submitted"
 msgstr "Chỉ Yêu Cầu Ca Với Trạng Thái 'Đã Duyệt' Và 'Từ Chối' Mới Có Thể Được Xác Nhận"
 
@@ -7439,7 +7458,7 @@ msgstr "Yêu Cầu Chấm Công Trùng Lặp"
 msgid "Overlapping Shift Attendance"
 msgstr "Chấm Công Ca Trùng Lặp"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:156
+#: hrms/hr/doctype/shift_request/shift_request.py:157
 msgid "Overlapping Shift Requests"
 msgstr "Yêu Cầu Ca Trùng Lặp"
 
@@ -7963,7 +7982,7 @@ msgstr "Vui Lòng Bật Chấm Công Tự Động Và Hoàn Thành Cài Đặt T
 msgid "Please Select Company First"
 msgstr "Vui Lòng Chọn Công Ty Trước"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:920
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:907
 msgid "Please assign a Salary Structure for Employee {0} applicable from or before {1} first"
 msgstr "Vui Lòng Gán Cấu Trúc Lương Cho Nhân Viên {0} Có Hiệu Lực Từ Hoặc Trước {1} Trước"
 
@@ -8007,7 +8026,7 @@ msgstr "Vui Lòng Điền Nhân Viên, Ngày Đăng, Và Công Ty Trước Khi L
 msgid "Please reduce {0} to avoid shift time overlapping with itself"
 msgstr "Vui Lòng Giảm {0} Để Tránh Thời Gian Ca Trùng Lặp Với Chính Nó"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2252
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2241
 msgid "Please see attachment"
 msgstr "Vui Lòng Xem Tệp Đính Kèm"
 
@@ -8134,7 +8153,7 @@ msgstr "Vui Lòng Đặt Thành Phần Thu Nhập Cho Loại Nghỉ: {0}."
 msgid "Please set Leave Approver for the Employee: {0}"
 msgstr ""
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:581
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:587
 msgid "Please set Payroll based on in Payroll settings"
 msgstr "Vui Lòng Đặt Lương Dựa Trên Trong Cài Đặt Lương"
 
@@ -8179,7 +8198,7 @@ msgstr "Vui Lòng Đặt Mẫu Đánh Giá Cho Tất Cả {0} Hoặc Chọn Mẫ
 msgid "Please set the Company"
 msgstr "Vui Lòng Đặt Công Ty"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:386
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:376
 msgid "Please set the Date Of Joining for employee {0}"
 msgstr "Vui Lòng Đặt Ngày Vào Làm Cho Nhân Viên {0}"
 
@@ -8233,7 +8252,7 @@ msgstr "Vui Lòng Chia Sẻ Phản Hồi Của Bạn Về Đào Tạo Bằng Cá
 msgid "Please specify the job applicant to be updated."
 msgstr "Vui Lòng Chỉ Định Ứng Viên Cần Cập Nhật."
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:192
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:227
 msgid "Please specify {0} and {1} (if any), for the correct tax calculation in future salary slips."
 msgstr "Vui Lòng Chỉ Định {0} Và {1} (Nếu Có), Để Tính Thuế Chính Xác Trong Các Phiếu Lương Tương Lai."
 
@@ -8296,8 +8315,8 @@ msgstr "Ngăn Chặn Phê Duyệt Chi Phí Của Chính Mình Ngay Cả Khi Ngư
 msgid "Prevent self approval for leaves even if user has permissions"
 msgstr "Ngăn Chặn Phê Duyệt Nghỉ Phép Của Chính Mình Ngay Cả Khi Người Dùng Có Quyền"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:155
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:193
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:161
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:199
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:89
 msgid "Preview Salary Slip"
 msgstr "Xem Trước Phiếu Lương"
@@ -9162,11 +9181,11 @@ msgstr "Việc tạo phiếu lương đang được xếp hàng. Có thể mất
 msgid "Salary Slip not found."
 msgstr "Không tìm thấy phiếu lương."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:420
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:410
 msgid "Salary Slip of employee {0} already created for this period"
 msgstr "Phiếu lương của nhân viên {0} đã được tạo cho kỳ này"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:426
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:416
 msgid "Salary Slip of employee {0} already created for time sheet {1}"
 msgstr "Phiếu lương của nhân viên {0} đã được tạo cho bảng chấm công {1}"
 
@@ -9239,7 +9258,7 @@ msgstr "Phân bổ cấu trúc lương"
 msgid "Salary Structure Assignment field"
 msgstr "Trường phân bổ cấu trúc lương"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:80
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:115
 msgid "Salary Structure Assignment for Employee already exists"
 msgstr "Phân bổ cấu trúc lương cho nhân viên đã tồn tại"
 
@@ -9247,7 +9266,7 @@ msgstr "Phân bổ cấu trúc lương cho nhân viên đã tồn tại"
 msgid "Salary Structure Assignment not found for employee {0} on date {1}"
 msgstr "Không tìm thấy phân bổ cấu trúc lương cho nhân viên {0} vào ngày {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:526
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:519
 msgid "Salary Structure Missing"
 msgstr "Thiếu cấu trúc lương"
 
@@ -9259,7 +9278,7 @@ msgstr "Cấu trúc lương phải được nộp trước khi nộp {0}"
 msgid "Salary Structure not assigned for employee {0} for date {1}"
 msgstr "Cấu trúc lương chưa được phân bổ cho nhân viên {0} cho ngày {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:104
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:139
 msgid "Salary Structure {0} does not belong to company {1}"
 msgstr "Cấu trúc lương {0} không thuộc về công ty {1}"
 
@@ -9313,7 +9332,7 @@ msgstr "Các thành phần lương loại Quỹ Tổ Quốc, Quỹ Tổ Quốc B
 msgid "Salary components should be part of the Salary Structure."
 msgstr "Các thành phần lương phải là một phần của Cấu trúc lương."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2736
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2662
 msgid "Salary slip emails have been enqueued for sending. Check {0} for status."
 msgstr "Email phiếu lương đã được xếp hàng để gửi. Kiểm tra {0} để biết trạng thái."
 
@@ -9718,7 +9737,7 @@ msgstr "Lịch sử phân ca"
 msgid "Shift Assignment Tool"
 msgstr "Công cụ phân ca"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:81
+#: hrms/hr/doctype/shift_request/shift_request.py:82
 msgid "Shift Assignment: {0} created for Employee: {1}"
 msgstr "Phân ca: {0} đã được tạo cho nhân viên: {1}"
 
@@ -9926,7 +9945,7 @@ msgstr "Hiển thị số dư nghỉ phép trong phiếu lương"
 msgid "Show Leaves Of All Department Members In Calendar"
 msgstr "Hiển thị nghỉ phép của tất cả thành viên phòng ban trong lịch"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:204
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:210
 msgid "Show Salary Slip"
 msgstr "Hiển thị phiếu lương"
 
@@ -9938,7 +9957,7 @@ msgstr "Hiển thị"
 msgid "Sick Leave"
 msgstr "Nghỉ ốm"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:120
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:126
 msgid "Single Assignment"
 msgstr "Phân bổ đơn"
 
@@ -10047,7 +10066,7 @@ msgstr "Số tiền miễn thuế tiêu chuẩn"
 msgid "Standard Working Hours"
 msgstr "Giờ làm việc tiêu chuẩn"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1890
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1879
 msgid "Start and end dates not in a valid Payroll Period, cannot calculate {0}."
 msgstr "Ngày bắt đầu và kết thúc không nằm trong kỳ lương hợp lệ, không thể tính {0}."
 
@@ -10191,7 +10210,8 @@ msgstr "Xem tóm tắt"
 msgid "Sync {0}"
 msgstr "Đồng bộ {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1401
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1390
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:393
 msgid "Syntax error"
 msgstr "Lỗi cú pháp"
 
@@ -10217,7 +10237,7 @@ msgstr "Thuế & Phúc lợi"
 #. Label of the tax_deducted_till_date (Currency) field in DocType 'Salary
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:196
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:231
 msgid "Tax Deducted Till Date"
 msgstr "Thuế đã khấu trừ đến ngày"
 
@@ -10262,7 +10282,7 @@ msgstr "Thuế trên phúc lợi linh hoạt"
 #. Label of the taxable_earnings_till_date (Currency) field in DocType 'Salary
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:195
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:230
 msgid "Taxable Earnings Till Date"
 msgstr "Thu nhập chịu thuế đến ngày"
 
@@ -10409,7 +10429,7 @@ msgstr "Thời gian trước giờ bắt đầu ca mà Employee Check-in đượ
 msgid "Theory"
 msgstr "Lý thuyết"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:578
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:584
 msgid "There are more holidays than working days this month."
 msgstr "Có nhiều ngày lễ hơn ngày làm việc trong tháng này."
 
@@ -10427,7 +10447,7 @@ msgstr "Không có vị trí trống trong kế hoạch nhân sự {0}"
 
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:82
 #: hrms/payroll/doctype/employee_incentive/employee_incentive.py:39
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:241
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:457
 msgid "There is no Salary Structure assigned to {0}. First assign a Salary Structure."
 msgstr "Không có Cấu trúc lương được phân bổ cho {0}. Trước tiên hãy phân bổ Cấu trúc lương."
 
@@ -10457,15 +10477,18 @@ msgstr "Ngày nghỉ bù này sẽ có hiệu lực từ {0}."
 msgid "This employee already has a log with the same timestamp.{0}"
 msgstr "Nhân viên này đã có log với cùng thời gian.{0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1409
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1398
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:401
 msgid "This error can be due to invalid formula or condition."
 msgstr "Lỗi này có thể do công thức hoặc điều kiện không hợp lệ."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1402
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1391
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:394
 msgid "This error can be due to invalid syntax."
 msgstr "Lỗi này có thể do cú pháp không hợp lệ."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1395
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1384
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:387
 msgid "This error can be due to missing or deleted field."
 msgstr "Lỗi này có thể do trường bị thiếu hoặc đã xóa."
 
@@ -10924,7 +10947,7 @@ msgstr "Tổng trọng số cho tất cả {0} phải bằng 100. Hiện tại l
 msgid "Total working Days Per Year"
 msgstr "Tổng số ngày làm việc mỗi năm"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:263
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:253
 msgid "Total working hours should not be greater than max working hours {0}"
 msgstr "Tổng số giờ làm việc không nên lớn hơn số giờ làm việc tối đa {0}"
 
@@ -11640,7 +11663,7 @@ msgstr "Bạn không có mặt đủ ngày giữa các ngày yêu cầu nghỉ b
 msgid "You can not define multiple slabs if you have a slab with no lower and upper limits."
 msgstr "Bạn không thể định nghĩa nhiều bậc nếu bạn có bậc không có giới hạn trên và dưới."
 
-#: hrms/hr/doctype/shift_request/shift_request.py:102
+#: hrms/hr/doctype/shift_request/shift_request.py:103
 msgid "You can not request for your Default Shift: {0}"
 msgstr "Bạn không thể yêu cầu ca mặc định của bạn: {0}"
 
@@ -11660,8 +11683,12 @@ msgstr "Bạn chỉ có thể tải lên tài liệu JPG, PNG, PDF, TXT hoặc M
 msgid "You cannot reverse more than the total LWP days {0}. You have already reversed {1} days for this employee."
 msgstr "Bạn không thể đảo ngược nhiều hơn tổng số ngày LWP {0}. Bạn đã đảo ngược {1} ngày cho nhân viên này."
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:457
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:620
+#: hrms/hr/doctype/shift_request/shift_request.py:165
+msgid "You do not have permission to change the Status of a Shift Request."
+msgstr ""
+
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:458
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:621
 msgid "You do not have permission to complete this action"
 msgstr "Bạn không có quyền thực hiện hành động này"
 
@@ -11836,7 +11863,7 @@ msgstr "Thiếu {0}"
 msgid "{0} Row #{1}: Formula is set but {2} is disabled for the Salary Component {3}."
 msgstr "{0} Dòng #{1}: Công Thức Đã Được Đặt Nhưng {2} Bị Vô Hiệu Hóa Cho Thành Phần Lương {3}."
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:319
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:325
 msgid "{0} Row #{1}: {2} needs to be enabled for the formula to be considered."
 msgstr "{0} Dòng #{1}: {2} Cần Được Bật Để Công Thức Được Xem Xét."
 
@@ -11923,7 +11950,7 @@ msgstr "{0} Ngày Nghỉ Đã Được Phân Bổ Thủ Công Bởi {1} Vào {2}
 msgid "{0} must be submitted"
 msgstr "{0} Phải Được Xác Nhận"
 
-#: hrms/hr/doctype/goal/goal.py:221
+#: hrms/hr/doctype/goal/goal.py:223
 msgid "{0} of {1} Completed"
 msgstr "{0} Của {1} Đã Hoàn Thành"
 
@@ -11959,7 +11986,7 @@ msgstr "{0} {1} {2}?"
 msgid "{0}. Check error log for more details."
 msgstr "{0}. Kiểm Tra Nhật Ký Lỗi Để Biết Thêm Chi Tiết."
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2286
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2275
 msgid "{0}: Employee email not found, hence email not sent"
 msgstr "{0}: Không Tìm Thấy Email Nhân Viên, Do Đó Email Không Được Gửi"
 

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: frappe\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-06-07 10:18+0000\n"
-"PO-Revision-Date: 2026-06-08 15:41\n"
+"POT-Creation-Date: 2026-06-14 10:34+0000\n"
+"PO-Revision-Date: 2026-06-15 18:55\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: Thai\n"
 "MIME-Version: 1.0\n"
@@ -525,7 +525,7 @@ msgstr "เพิ่มวันลาที่ไม่ได้ใช้จา
 msgid "Add unused leaves from previous leave period's allocation to this allocation"
 msgstr "เพิ่มวันลาที่ไม่ได้ใช้จากการจัดสรรรอบการลาก่อนหน้ามายังการจัดสรรนี้"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1686
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1675
 msgid "Added tax components from the Salary Component master as the salary structure didn't have any tax component."
 msgstr "เพิ่มองค์ประกอบภาษีจากข้อมูลหลักขององค์ประกอบเงินเดือน เนื่องจากโครงสร้างเงินเดือนไม่มีองค์ประกอบภาษี"
 
@@ -870,6 +870,12 @@ msgstr "เกินการจัดสรรประจำปี"
 
 #: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:123
 msgid "Annual CTC"
+msgstr ""
+
+#. Label of the annual_gross_earning (Currency) field in DocType 'Salary
+#. Structure Assignment'
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
+msgid "Annual Gross Earning"
 msgstr ""
 
 #: hrms/setup.py:410
@@ -1737,7 +1743,7 @@ msgstr "วันที่จ่ายโบนัสต้องไม่เป
 msgid "Branch: {0}"
 msgstr "สาขา: {0}"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:131
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:137
 msgid "Bulk Assignments"
 msgstr "การมอบหมายจำนวนมาก"
 
@@ -1839,11 +1845,11 @@ msgstr "ไม่สามารถยกเลิกการมอบหมา
 msgid "Cannot cancel Shift Assignment: {0} as it is linked to Employee Checkin: {1}"
 msgstr "ไม่สามารถยกเลิกการมอบหมายกะ: {0} เนื่องจากเชื่อมโยงกับการบันทึกเวลาเข้างานของพนักงาน: {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:390
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:380
 msgid "Cannot create Salary Slip for Employee joining after Payroll Period"
 msgstr "ไม่สามารถสร้างสลิปเงินเดือนสำหรับพนักงานที่เริ่มงานหลังรอบการจ่ายเงินเดือนได้"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:393
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:383
 msgid "Cannot create Salary Slip for Employee who has left before Payroll Period"
 msgstr "ไม่สามารถสร้างสลิปเงินเดือนสำหรับพนักงานที่ลาออกก่อนรอบการจ่ายเงินเดือนได้"
 
@@ -2312,7 +2318,7 @@ msgstr "เกณฑ์ที่ใช้ในการให้คะแนน
 msgid "Currency "
 msgstr "สกุลเงิน"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:128
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:163
 msgid "Currency of selected Income Tax Slab should be {0} instead of {1}"
 msgstr "สกุลเงินของขั้นภาษีเงินได้ที่เลือกควรเป็น {0} แทนที่จะเป็น {1}"
 
@@ -3436,7 +3442,7 @@ msgstr "พนักงาน {0} มีกะที่ใช้งานอย�
 msgid "Employee {0} already submitted an application {1} for the payroll period {2}"
 msgstr "พนักงาน {0} ได้ยื่นใบสมัคร {1} สำหรับรอบการจ่ายเงินเดือน {2} แล้ว"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:148
+#: hrms/hr/doctype/shift_request/shift_request.py:149
 msgid "Employee {0} has already applied for Shift {1}: {2} that overlaps within this period"
 msgstr "พนักงาน {0} ได้สมัครกะ {1}: {2} ที่ทับซ้อนภายในช่วงเวลานี้แล้ว"
 
@@ -3464,7 +3470,7 @@ msgstr "ไม่พบพนักงาน {0} ในผู้เข้าร�
 msgid "Employee {0} on Half day on {1}"
 msgstr "พนักงาน {0} ทำงานครึ่งวันในวันที่ {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:732
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:738
 msgid "Employee {0} relieved on {1} must be set as 'Left'"
 msgstr "พนักงาน {0} ที่พ้นสภาพในวันที่ {1} ต้องตั้งค่าเป็น 'ลาออกแล้ว'"
 
@@ -3528,6 +3534,17 @@ msgstr "พนักงานที่ไม่มีเป้าหมาย: {
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Employees working on a holiday"
 msgstr "พนักงานที่ทำงานในวันหยุด"
+
+#. Option for the 'Type' (Select) field in DocType 'Salary Component'
+#: hrms/payroll/doctype/salary_component/salary_component.json
+msgid "Employer Contribution"
+msgstr ""
+
+#. Label of the employer_contributions (Table) field in DocType 'Salary
+#. Structure'
+#: hrms/payroll/doctype/salary_structure/salary_structure.json
+msgid "Employer Contributions"
+msgstr ""
 
 #. Label of the employment_type (Link) field in DocType 'Employee Attendance
 #. Tool'
@@ -3682,7 +3699,8 @@ msgstr "เกิดข้อผิดพลาดในการลบ {0}"
 msgid "Error downloading PDF"
 msgstr "เกิดข้อผิดพลาดในการดาวน์โหลด PDF"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1408
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1397
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:400
 msgid "Error in formula or condition"
 msgstr "เกิดข้อผิดพลาดในสูตรหรือเงื่อนไข"
 
@@ -3698,7 +3716,7 @@ msgstr "เกิดข้อผิดพลาดในบางแถว"
 msgid "Error updating {0}"
 msgstr "เกิดข้อผิดพลาดในการอัปเดต {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2640
+#: hrms/payroll/utils.py:134
 msgid "Error while evaluating the {doctype} {doclink} at row {row_id}. <br><br> <b>Error:</b> {error} <br><br> <b>Hint:</b> {description}"
 msgstr "เกิดข้อผิดพลาดขณะประมวลผล {doctype} {doclink} ที่แถว {row_id} <br><br> <b>ข้อผิดพลาด:</b> {error} <br><br> <b>คำแนะนำ:</b> {description}"
 
@@ -4427,7 +4445,7 @@ msgstr "วันที่เริ่มต้นต้องมาก่อน
 msgid "From Date {0} cannot be after Payroll Period end date {1}"
 msgstr "ตั้งแต่วันที่ {0} ไม่สามารถเป็นวันที่หลังวันสิ้นสุดรอบการจ่ายเงินเดือน {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:93
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:128
 msgid "From Date {0} cannot be after employee's relieving Date {1}"
 msgstr "วันที่เริ่มต้น {0} ต้องไม่หลังวันที่พ้นสภาพของพนักงาน {1}"
 
@@ -4435,7 +4453,7 @@ msgstr "วันที่เริ่มต้น {0} ต้องไม่ห�
 msgid "From Date {0} cannot be before Payroll Period start date {1}"
 msgstr "ตั้งแต่วันที่ {0} ไม่สามารถเป็นก่อนวันที่เริ่มต้นของรอบการจ่ายเงินเดือน {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:85
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:120
 msgid "From Date {0} cannot be before employee's joining Date {1}"
 msgstr "วันที่เริ่มต้น {0} ต้องไม่ก่อนวันที่เริ่มงานของพนักงาน {1}"
 
@@ -5201,7 +5219,7 @@ msgstr "รายการหักลดหย่อนภาษีเงิน
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.json
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:142
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:148
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
 #: hrms/payroll/report/income_tax_computation/income_tax_computation.py:623
 #: hrms/payroll/workspace/payroll/payroll.json
@@ -5215,15 +5233,15 @@ msgstr "ขั้นภาษีเงินได้"
 msgid "Income Tax Slab Other Charges"
 msgstr "ค่าธรรมเนียมอื่น ๆ ของขั้นภาษีเงินได้"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:113
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:148
 msgid "Income Tax Slab is mandatory since the Salary Structure {0} has a tax component {1}"
 msgstr "ต้องระบุขั้นภาษีเงินได้เนื่องจากโครงสร้างเงินเดือน {0} มีองค์ประกอบภาษี {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1963
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1952
 msgid "Income Tax Slab must be effective on or before Payroll Period Start Date: {0}"
 msgstr "ขั้นภาษีเงินได้ต้องมีผลบังคับใช้ในหรือก่อนวันที่เริ่มต้นรอบการจ่ายเงินเดือน: {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1951
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1940
 msgid "Income Tax Slab not set in Salary Structure Assignment: {0}"
 msgstr "ไม่ได้ตั้งค่าขั้นภาษีเงินได้ในการมอบหมายโครงสร้างเงินเดือน: {0}"
 
@@ -5231,7 +5249,7 @@ msgstr "ไม่ได้ตั้งค่าขั้นภาษีเงิ
 msgid "Income Tax Slab: "
 msgstr ""
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1959
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1948
 msgid "Income Tax Slab: {0} is disabled"
 msgstr "ขั้นภาษีเงินได้: {0} ถูกปิดใช้งาน"
 
@@ -5467,7 +5485,7 @@ msgstr "จำนวนผลประโยชน์ที่ไม่ถูก
 msgid "Invalid Dates"
 msgstr "วันที่ไม่ถูกต้อง"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2672
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2642
 msgid "Invalid LWP Days Reversed"
 msgstr "วัน LWP ที่ไม่ถูกต้องถูกยกเลิก"
 
@@ -5839,7 +5857,7 @@ msgstr "พื้นที่ความรับผิดชอบหลัก
 msgid "Key Result Area"
 msgstr "ตัวชี้วัดผลงานหลัก"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2669
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2639
 msgid "LWP Days Reversed ({0}) does not match actual Payroll Corrections total ({1}) for employee {2} from {3} to {4}"
 msgstr "LWP Days Reversed ({0}) ไม่ตรงกับยอดรวมการแก้ไขเงินเดือนจริง ({1}) สำหรับพนักงาน {2} จาก {3} ถึง {4}"
 
@@ -6256,7 +6274,7 @@ msgstr "ประเภทการลา {0} ไม่สามารถแล�
 msgid "Leave Without Pay"
 msgstr "การลาโดยไม่ได้รับค่าจ้าง"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:597
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:603
 msgid "Leave Without Pay does not match with approved {} records"
 msgstr "การลาโดยไม่ได้รับค่าจ้างไม่ตรงกับบันทึกที่อนุมัติแล้ว {}"
 
@@ -6743,11 +6761,11 @@ msgstr "จำนวนวันทำงานขั้นต่ำที่ต
 msgid "Missing Advance Account"
 msgstr "บัญชีล่วงหน้าสูญหาย"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:119
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:154
 msgid "Missing Mandatory Field"
 msgstr "ฟิลด์ที่จำเป็นหายไป"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:201
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:236
 msgid "Missing Opening Entries"
 msgstr "ไม่พบรายการเปิดบัญชี"
 
@@ -6759,7 +6777,7 @@ msgstr "ไม่พบวันที่พ้นสภาพ"
 msgid "Missing Salary Components"
 msgstr "ส่วนประกอบเงินเดือนที่ขาดหาย"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1954
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1943
 msgid "Missing Tax Slab"
 msgstr "ไม่พบขั้นภาษี"
 
@@ -6832,7 +6850,8 @@ msgid "My Requests"
 msgstr "คำขอของฉัน"
 
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.py:123
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1394
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1383
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:386
 msgid "Name error"
 msgstr "ชื่อผิดพลาด"
 
@@ -6860,7 +6879,7 @@ msgstr "รายรับสุทธิ (สกุลเงินบริษ�
 msgid "Net Pay Info"
 msgstr "ข้อมูลรายรับสุทธิ"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:293
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:283
 msgid "Net Pay cannot be less than 0"
 msgstr "รายรับสุทธิไม่สามารถน้อยกว่า 0"
 
@@ -6991,7 +7010,7 @@ msgstr "ไม่พบการกำหนดโครงสร้างเง
 msgid "No active employee found associated with the email ID {0}. Try logging in with your employee email ID or contact your HR manager for access."
 msgstr "ไม่พบพนักงานที่ใช้งานอยู่ที่เชื่อมโยงกับรหัสอีเมล {0} โปรดลองเข้าสู่ระบบด้วยรหัสอีเมลพนักงานของคุณหรือติดต่อผู้จัดการฝ่ายบุคคลเพื่อขอสิทธิ์การเข้าถึง"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:523
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:516
 msgid "No active or default Salary Structure found for employee {0} for the given dates"
 msgstr "ไม่พบโครงสร้างเงินเดือนที่ใช้งานอยู่หรือเป็นค่าเริ่มต้นสำหรับพนักงาน {0} ในวันที่ที่ระบุ"
 
@@ -7172,7 +7191,7 @@ msgstr "หมายเหตุ: กะจะไม่ถูกเขียน�
 msgid "Note: Total allocated leaves {0} shouldn't be less than already approved leaves {1} for the period"
 msgstr "หมายเหตุ: จำนวนวันลาที่จัดสรรทั้งหมด {0} ไม่ควรน้อยกว่าจำนวนวันลาที่อนุมัติแล้ว {1} สำหรับรอบเวลานั้น"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2263
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2252
 msgid "Note: Your salary slip is password protected, the password to unlock the PDF is of the format {0}."
 msgstr "หมายเหตุ: สลิปเงินเดือนของคุณมีการป้องกันด้วยรหัสผ่าน รหัสผ่านเพื่อปลดล็อก PDF อยู่ในรูปแบบ {0}"
 
@@ -7317,7 +7336,7 @@ msgstr "กิจกรรมการเริ่มงานของพนั
 msgid "Onboarding Begins On"
 msgstr "การเริ่มงานของพนักงานใหม่เริ่มในวันที่"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:115
+#: hrms/hr/doctype/shift_request/shift_request.py:116
 msgid "Only Approvers can Approve this Request."
 msgstr "เฉพาะผู้อนุมัติเท่านั้นที่สามารถอนุมัติคำขอนี้ได้"
 
@@ -7341,7 +7360,7 @@ msgstr "สามารถส่งได้เฉพาะการสัมภ
 msgid "Only Leave Applications with status 'Approved' and 'Rejected' can be submitted"
 msgstr "สามารถส่งได้เฉพาะใบลาที่มีสถานะ 'อนุมัติแล้ว' และ 'ถูกปฏิเสธ' เท่านั้น"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:66
+#: hrms/hr/doctype/shift_request/shift_request.py:67
 msgid "Only Shift Request with status 'Approved' and 'Rejected' can be submitted"
 msgstr "สามารถส่งได้เฉพาะคำขอกะที่มีสถานะ 'อนุมัติแล้ว' และ 'ถูกปฏิเสธ' เท่านั้น"
 
@@ -7435,7 +7454,7 @@ msgstr "คำขอการเข้างานทับซ้อน"
 msgid "Overlapping Shift Attendance"
 msgstr "การเข้างานกะทับซ้อน"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:156
+#: hrms/hr/doctype/shift_request/shift_request.py:157
 msgid "Overlapping Shift Requests"
 msgstr "คำขอกะทับซ้อน"
 
@@ -7959,7 +7978,7 @@ msgstr "โปรดเปิดใช้งานการเข้างาน
 msgid "Please Select Company First"
 msgstr "โปรดเลือกบริษัทก่อน"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:920
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:907
 msgid "Please assign a Salary Structure for Employee {0} applicable from or before {1} first"
 msgstr "โปรดกำหนดโครงสร้างเงินเดือนสำหรับพนักงาน {0} ที่มีผลบังคับใช้ตั้งแต่วันที่ {1} หรือก่อนหน้านั้นก่อน"
 
@@ -8003,7 +8022,7 @@ msgstr "กรุณากรอกข้อมูลพนักงาน ว�
 msgid "Please reduce {0} to avoid shift time overlapping with itself"
 msgstr "โปรดลด {0} เพื่อหลีกเลี่ยงเวลาทับซ้อนของกะ"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2252
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2241
 msgid "Please see attachment"
 msgstr "โปรดดูไฟล์แนบ"
 
@@ -8130,7 +8149,7 @@ msgstr "โปรดตั้งค่าองค์ประกอบราย
 msgid "Please set Leave Approver for the Employee: {0}"
 msgstr ""
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:581
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:587
 msgid "Please set Payroll based on in Payroll settings"
 msgstr "โปรดตั้งค่าบัญชีเงินเดือนตามในการตั้งค่าบัญชีเงินเดือน"
 
@@ -8175,7 +8194,7 @@ msgstr "โปรดตั้งค่าแม่แบบการประเ
 msgid "Please set the Company"
 msgstr "โปรดตั้งค่าบริษัท"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:386
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:376
 msgid "Please set the Date Of Joining for employee {0}"
 msgstr "โปรดตั้งค่าวันที่เริ่มงานสำหรับพนักงาน {0}"
 
@@ -8229,7 +8248,7 @@ msgstr "โปรดแบ่งปันข้อเสนอแนะของ
 msgid "Please specify the job applicant to be updated."
 msgstr "โปรดระบุผู้สมัครงานที่จะอัปเดต"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:192
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:227
 msgid "Please specify {0} and {1} (if any), for the correct tax calculation in future salary slips."
 msgstr "โปรดระบุ {0} และ {1} (ถ้ามี) เพื่อการคำนวณภาษีที่ถูกต้องในสลิปเงินเดือนในอนาคต"
 
@@ -8292,8 +8311,8 @@ msgstr "ป้องกันไม่ให้ผู้ใช้อนุมั
 msgid "Prevent self approval for leaves even if user has permissions"
 msgstr "ป้องกันการอนุมัติการลาของตนเองแม้ว่าผู้ใช้จะมีสิทธิ์ก็ตาม"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:155
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:193
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:161
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:199
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:89
 msgid "Preview Salary Slip"
 msgstr "ดูตัวอย่างสลิปเงินเดือน"
@@ -9158,11 +9177,11 @@ msgstr "การสร้างสลิปเงินเดือนอยู
 msgid "Salary Slip not found."
 msgstr "ไม่พบสลิปเงินเดือน"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:420
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:410
 msgid "Salary Slip of employee {0} already created for this period"
 msgstr "สลิปเงินเดือนของพนักงาน {0} ได้ถูกสร้างขึ้นสำหรับรอบเวลานี้แล้ว"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:426
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:416
 msgid "Salary Slip of employee {0} already created for time sheet {1}"
 msgstr "สลิปเงินเดือนของพนักงาน {0} ได้ถูกสร้างขึ้นสำหรับไทม์ชีท {1} แล้ว"
 
@@ -9235,7 +9254,7 @@ msgstr "การกำหนดโครงสร้างเงินเดื
 msgid "Salary Structure Assignment field"
 msgstr "ฟิลด์การกำหนดโครงสร้างเงินเดือน"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:80
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:115
 msgid "Salary Structure Assignment for Employee already exists"
 msgstr "มีรายการกำหนดโครงสร้างเงินเดือนสำหรับพนักงานนี้อยู่แล้ว"
 
@@ -9243,7 +9262,7 @@ msgstr "มีรายการกำหนดโครงสร้างเง
 msgid "Salary Structure Assignment not found for employee {0} on date {1}"
 msgstr "ไม่พบงานมอบหมายโครงสร้างเงินเดือนสำหรับพนักงาน {0} ในวันที่ {1}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:526
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:519
 msgid "Salary Structure Missing"
 msgstr "ไม่มีโครงสร้างเงินเดือน"
 
@@ -9255,7 +9274,7 @@ msgstr "ต้องส่งโครงสร้างเงินเดือ
 msgid "Salary Structure not assigned for employee {0} for date {1}"
 msgstr "โครงสร้างเงินเดือนไม่ได้รับมอบหมายสำหรับพนักงาน {0} สำหรับวันที่ {1}"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:104
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:139
 msgid "Salary Structure {0} does not belong to company {1}"
 msgstr "โครงสร้างเงินเดือน {0} ไม่ได้เป็นของบริษัท {1}"
 
@@ -9309,7 +9328,7 @@ msgstr "ส่วนประกอบเงินเดือนประเภ
 msgid "Salary components should be part of the Salary Structure."
 msgstr "องค์ประกอบเงินเดือนควรเป็นส่วนหนึ่งของโครงสร้างเงินเดือน"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2736
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2662
 msgid "Salary slip emails have been enqueued for sending. Check {0} for status."
 msgstr "อีเมลสลิปเงินเดือนได้เข้าคิวเพื่อรอส่งแล้ว ตรวจสอบสถานะที่ {0}"
 
@@ -9714,7 +9733,7 @@ msgstr "ประวัติการมอบหมายกะ"
 msgid "Shift Assignment Tool"
 msgstr "เครื่องมือมอบหมายกะ"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:81
+#: hrms/hr/doctype/shift_request/shift_request.py:82
 msgid "Shift Assignment: {0} created for Employee: {1}"
 msgstr "การมอบหมายกะ: {0} ถูกสร้างขึ้นสำหรับพนักงาน: {1}"
 
@@ -9922,7 +9941,7 @@ msgstr "แสดงยอดวันลาคงเหลือในสลิ
 msgid "Show Leaves Of All Department Members In Calendar"
 msgstr "แสดงการลาของสมาชิกทุกคนในแผนกในปฏิทิน"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:204
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:210
 msgid "Show Salary Slip"
 msgstr "แสดงสลิปเงินเดือน"
 
@@ -9934,7 +9953,7 @@ msgstr "กำลังแสดง"
 msgid "Sick Leave"
 msgstr "ลาป่วย"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:120
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:126
 msgid "Single Assignment"
 msgstr "การมอบหมายเดี่ยว"
 
@@ -10043,7 +10062,7 @@ msgstr "จำนวนเงินยกเว้นภาษีมาตรฐ
 msgid "Standard Working Hours"
 msgstr "ชั่วโมงทำงานมาตรฐาน"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1890
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1879
 msgid "Start and end dates not in a valid Payroll Period, cannot calculate {0}."
 msgstr "วันที่เริ่มต้นและสิ้นสุดไม่อยู่ในรอบการจ่ายเงินเดือนที่ถูกต้อง ไม่สามารถคำนวณ {0} ได้"
 
@@ -10187,7 +10206,8 @@ msgstr "มุมมองสรุป"
 msgid "Sync {0}"
 msgstr "ซิงค์ {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1401
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1390
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:393
 msgid "Syntax error"
 msgstr "ข้อผิดพลาดทางไวยากรณ์"
 
@@ -10213,7 +10233,7 @@ msgstr "ภาษีและสวัสดิการ"
 #. Label of the tax_deducted_till_date (Currency) field in DocType 'Salary
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:196
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:231
 msgid "Tax Deducted Till Date"
 msgstr "ภาษีที่หัก ณ วันที่"
 
@@ -10258,7 +10278,7 @@ msgstr "ภาษีสำหรับสวัสดิการที่ยื
 #. Label of the taxable_earnings_till_date (Currency) field in DocType 'Salary
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:195
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:230
 msgid "Taxable Earnings Till Date"
 msgstr "รายรับที่ต้องเสียภาษีจนถึงปัจจุบัน"
 
@@ -10405,7 +10425,7 @@ msgstr "เวลาก่อนเวลาเริ่มต้นกะซึ
 msgid "Theory"
 msgstr "ทฤษฎี"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:578
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:584
 msgid "There are more holidays than working days this month."
 msgstr "เดือนนี้มีวันหยุดมากกว่าวันทำงาน"
 
@@ -10423,7 +10443,7 @@ msgstr "ไม่มีตำแหน่งงานว่างภายใต
 
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:82
 #: hrms/payroll/doctype/employee_incentive/employee_incentive.py:39
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:241
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:457
 msgid "There is no Salary Structure assigned to {0}. First assign a Salary Structure."
 msgstr "ไม่มีโครงสร้างเงินเดือนที่กำหนดไว้สำหรับ {0}กรุณาเลือกโครงสร้างเงินเดือนก่อน"
 
@@ -10453,15 +10473,18 @@ msgstr "การลาชดเชยนี้จะมีผลบังคั
 msgid "This employee already has a log with the same timestamp.{0}"
 msgstr "พนักงานนี้มีบันทึกที่มีการประทับเวลาเดียวกันอยู่แล้ว {0}"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1409
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1398
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:401
 msgid "This error can be due to invalid formula or condition."
 msgstr "ข้อผิดพลาดนี้อาจเกิดจากสูตรหรือเงื่อนไขที่ไม่ถูกต้อง"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1402
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1391
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:394
 msgid "This error can be due to invalid syntax."
 msgstr "ข้อผิดพลาดนี้อาจเกิดจากไวยากรณ์ที่ไม่ถูกต้อง"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:1395
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:1384
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:387
 msgid "This error can be due to missing or deleted field."
 msgstr "ข้อผิดพลาดนี้อาจเกิดจากฟิลด์ที่หายไปหรือถูกลบ"
 
@@ -10920,7 +10943,7 @@ msgstr "น้ำหนักรวมทั้งหมดสำหรับ {0
 msgid "Total working Days Per Year"
 msgstr "จำนวนวันทำงานทั้งหมดต่อปี"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:263
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:253
 msgid "Total working hours should not be greater than max working hours {0}"
 msgstr "ชั่วโมงทำงานทั้งหมดไม่ควรมากกว่าชั่วโมงทำงานสูงสุดที่ {0}"
 
@@ -11636,7 +11659,7 @@ msgstr "คุณไม่ได้มาทำงานตลอดทั้ง
 msgid "You can not define multiple slabs if you have a slab with no lower and upper limits."
 msgstr "คุณไม่สามารถกำหนดหลายขั้นได้หากคุณมีขั้นที่ไม่มีขีดจำกัดล่างและบน"
 
-#: hrms/hr/doctype/shift_request/shift_request.py:102
+#: hrms/hr/doctype/shift_request/shift_request.py:103
 msgid "You can not request for your Default Shift: {0}"
 msgstr "คุณไม่สามารถขอกะเริ่มต้นของคุณได้: {0}"
 
@@ -11656,8 +11679,12 @@ msgstr "คุณสามารถอัปโหลดได้เฉพาะ
 msgid "You cannot reverse more than the total LWP days {0}. You have already reversed {1} days for this employee."
 msgstr "คุณไม่สามารถย้อนกลับได้มากกว่าจำนวนวัน LWP ทั้งหมด {0}คุณได้ย้อนกลับไปแล้ว {1} วันสำหรับพนักงานคนนี้"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:457
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:620
+#: hrms/hr/doctype/shift_request/shift_request.py:165
+msgid "You do not have permission to change the Status of a Shift Request."
+msgstr ""
+
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:458
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:621
 msgid "You do not have permission to complete this action"
 msgstr "คุณไม่มีสิทธิ์ในการดำเนินการนี้ให้เสร็จสิ้น"
 
@@ -11832,7 +11859,7 @@ msgstr "ไม่มี {0}"
 msgid "{0} Row #{1}: Formula is set but {2} is disabled for the Salary Component {3}."
 msgstr "{0} แถวที่ #{1}: มีการตั้งค่าสูตรแต่ {2} ถูกปิดใช้งานสำหรับองค์ประกอบเงินเดือน {3}"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.js:319
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:325
 msgid "{0} Row #{1}: {2} needs to be enabled for the formula to be considered."
 msgstr "{0} แถวที่ #{1}: ต้องเปิดใช้งาน {2} เพื่อให้พิจารณาสูตร"
 
@@ -11919,7 +11946,7 @@ msgstr "{0} วันลาถูกจัดสรรด้วยตนเอ�
 msgid "{0} must be submitted"
 msgstr "ต้องส่ง {0}"
 
-#: hrms/hr/doctype/goal/goal.py:221
+#: hrms/hr/doctype/goal/goal.py:223
 msgid "{0} of {1} Completed"
 msgstr "{0} จาก {1} เสร็จสมบูรณ์"
 
@@ -11955,7 +11982,7 @@ msgstr "{0} {1} {2}?"
 msgid "{0}. Check error log for more details."
 msgstr "{0}ตรวจสอบบันทึกข้อผิดพลาดเพื่อดูรายละเอียดเพิ่มเติม"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.py:2286
+#: hrms/payroll/doctype/salary_slip/salary_slip.py:2275
 msgid "{0}: Employee email not found, hence email not sent"
 msgstr "{0}: ไม่พบอีเมลพนักงาน ดังนั้นจึงยังไม่ได้ส่งอีเมล"
 
