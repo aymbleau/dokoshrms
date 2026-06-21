@@ -2376,7 +2376,7 @@ msgstr "Base, Variable & Rachat de congés"
 #. Type'
 #: hrms/hr/doctype/overtime_type/overtime_type.json
 msgid "Basic"
-msgstr "De base"
+msgstr "Basique"
 
 #. Label of the begin_on (Int) field in DocType 'Employee Boarding Activity'
 #: hrms/hr/doctype/employee_boarding_activity/employee_boarding_activity.json
