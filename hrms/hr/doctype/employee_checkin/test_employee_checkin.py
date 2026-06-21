@@ -674,6 +674,8 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		emp = make_employee("testhalfday@example.com", company="_Test Company", default_shift=shift.name)
 		employee = frappe.get_doc("Employee", emp)
 		date = self.get_test_date(emp)
+		# ensure checkins on the (possibly holiday-shifted) test date fall within the sync window
+		shift.db_set("last_sync_of_checkin", datetime.combine(add_days(date, 1), get_time("00:00:00")))
 		# create attendance from leave
 		leave_type = create_leave_type(leave_type_name="_Test Half Day", include_holidays=0)
 		create_leave_allocation(
@@ -779,6 +781,8 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		emp = make_employee("testhalfday3@example.com", company="_Test Company", default_shift=shift.name)
 		employee = frappe.get_doc("Employee", emp)
 		date = self.get_test_date(emp)
+		# ensure checkins on the (possibly holiday-shifted) test date fall within the sync window
+		shift.db_set("last_sync_of_checkin", datetime.combine(add_days(date, 1), get_time("00:00:00")))
 		# create attendance from leave
 		leave_type = create_leave_type(leave_type_name="_Test Half Day", include_holidays=0)
 		create_leave_allocation(
@@ -837,6 +841,8 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		emp = make_employee("testhalfday4@example.com", company="_Test Company", default_shift=shift.name)
 		employee = frappe.get_doc("Employee", emp)
 		date = self.get_test_date(emp)
+		# ensure checkins on the (possibly holiday-shifted) test date fall within the sync window
+		shift.db_set("last_sync_of_checkin", datetime.combine(add_days(date, 1), get_time("00:00:00")))
 		# create attendance from leave
 		leave_type = create_leave_type(leave_type_name="_Test Half Day", include_holidays=0)
 		create_leave_allocation(
