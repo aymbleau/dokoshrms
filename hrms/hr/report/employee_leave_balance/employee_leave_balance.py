@@ -116,14 +116,9 @@ def get_data(filters: Filters) -> list:
 			new_allocation, expired_leaves, carry_forwarded_leaves = get_allocated_and_expired_leaves(
 				filters.from_date, filters.to_date, employee.name, leave_type
 			)
-			on_allocation_boundary = is_opening_balance_on_allocation_boundary(
-				employee.name, leave_type, filters
-			)
-			opening = get_opening_balance(
-				employee.name, leave_type, filters, carry_forwarded_leaves, on_allocation_boundary
-			)
+			opening = get_opening_balance(employee.name, leave_type, filters, carry_forwarded_leaves)
 			allocated_leaves = new_allocation + carry_forwarded_leaves
-			if on_allocation_boundary:
+			if is_opening_balance_on_allocation_boundary(employee.name, leave_type, filters):
 				allocated_leaves -= carry_forwarded_leaves
 
 			row.leaves_allocated = flt(allocated_leaves, precision)
@@ -177,7 +172,7 @@ def get_opening_balance(
 	# opening balance is the closing leave balance 1 day before the filter start date
 	opening_balance_date = add_days(filters.from_date, -1)
 
-	if on_allocation_boundary:
+	if is_opening_balance_on_allocation_boundary(employee, leave_type, filters):
 		# if opening balance date is same as the previous allocation's expiry
 		# then opening balance should only consider carry forwarded leaves
 		opening_balance = carry_forwarded_leaves
