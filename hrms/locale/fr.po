@@ -1731,6 +1731,17 @@ msgstr "Base"
 msgid "Base, Variable & Leave Encashment"
 msgstr "Base, Variable & Rachat de congés"
 
+#. Label of the section_break_pai1 (Section Break) field in DocType 'Overtime
+#. Type'
+#: hrms/hr/doctype/overtime_type/overtime_type.json
+msgid "Basic"
+msgstr "Basique"
+
+#. Label of the begin_on (Int) field in DocType 'Employee Boarding Activity'
+#: hrms/hr/doctype/employee_boarding_activity/employee_boarding_activity.json
+msgid "Begin On (Days)"
+msgstr "Commencer à (jours)"
+
 # | msgid "Begin check-in before shift start time (in minutes)"
 #. Label of the begin_check_in_before_shift_start_time (Int) field in DocType
 #. 'Shift Type'
