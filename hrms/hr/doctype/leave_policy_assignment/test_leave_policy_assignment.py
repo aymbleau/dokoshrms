@@ -320,3 +320,37 @@ class TestLeavePolicyAssignment(HRMSTestSuite):
 		self.assertEqual(allocations[compoff.name]["new_leaves_allocated"], 3)
 		self.assertEqual(allocations[annual.name]["new_leaves_allocated"], 3)
 		self.assertNotIn(casual.name, allocations)
+
+	def test_half_yearly_period_relative_to_effective_from(self):
+		# Regression guard: the Half-Yearly + effective_from branch of
+		# is_earned_leave_applicable_for_current_period imported a helper by the
+		# wrong name (get_period_relative_half_year), which never existed and
+		# raised ImportError on every half-yearly earned-leave assignment.
+		# The helper is get_half_year_periods.
+		from hrms.hr.doctype.leave_policy_assignment.leave_policy_assignment import (
+			is_earned_leave_applicable_for_current_period,
+		)
+		from hrms.hr.utils import get_half_year_periods
+
+		# periods are computed relative to effective_from, not the calendar year
+		self.assertEqual(
+			get_half_year_periods(getdate("2026-04-01"), getdate("2026-04-01")),
+			(getdate("2026-04-01"), getdate("2026-09-30")),
+		)
+		self.assertEqual(
+			get_half_year_periods(getdate("2026-10-01"), getdate("2026-04-01")),
+			(getdate("2026-10-01"), getdate("2027-03-31")),
+		)
+
+		# the entry point must resolve the helper (no ImportError) and return a bool
+		frappe.flags.current_date = getdate("2026-04-01")
+		try:
+			result = is_earned_leave_applicable_for_current_period(
+				getdate("2026-01-15"),
+				"First Day",
+				"Half-Yearly",
+				effective_from=getdate("2026-04-01"),
+			)
+		finally:
+			frappe.flags.current_date = None
+		self.assertTrue(result)
