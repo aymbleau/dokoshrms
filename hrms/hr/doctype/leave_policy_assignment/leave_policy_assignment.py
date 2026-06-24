@@ -408,12 +408,12 @@ def is_earned_leave_applicable_for_current_period(
 ):
 	date = getdate(frappe.flags.current_date) or getdate()
 
-	# For Half-Yearly, compute preiod relative to effective_from
+	# For Half-Yearly, compute period relative to effective_from
 	# instead of calendar year
 	if earned_leave_frequency == "Half-Yearly" and effective_from:
-		from hrms.hr.utils import get_period_relative_half_year
+		from hrms.hr.utils import get_half_year_periods
 
-		period_start, period_end = get_period_relative_half_year(date, effective_from)
+		period_start, period_end = get_half_year_periods(date, effective_from)
 		half_yearly_condition = (allocate_on_day == "First Day" and date >= period_start) or (
 			allocate_on_day == "Last Day" and date == period_end
 		)
