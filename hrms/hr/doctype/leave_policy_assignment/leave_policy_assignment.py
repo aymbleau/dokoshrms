@@ -409,8 +409,12 @@ def is_earned_leave_applicable_for_current_period(
 ):
 	date = getdate(frappe.flags.current_date) or getdate()
 
-	# For Half-Yearly, compute period relative to effective_from
-	# instead of calendar year
+	# If the date of assignment creation is >= the leave type's "Allocate On" date,
+	# then the current month should be considered
+	# because the employee is already entitled for the leave of that month
+
+	# For Half-Yearly, compute the period relative to effective_from
+	# instead of the calendar year
 	if earned_leave_frequency == "Half-Yearly" and effective_from:
 		from hrms.hr.utils import get_half_year_periods
 
