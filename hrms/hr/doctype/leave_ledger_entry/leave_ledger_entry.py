@@ -261,15 +261,20 @@ def expire_carried_forward_allocation(allocation):
 	"""Expires remaining leaves in the on carried forward allocation"""
 	from hrms.hr.doctype.leave_application.leave_application import get_leaves_for_period
 
-	# Use the full Leave Allocation period end date so that leaves consumed later
-	# in the period (e.g. via FIFO when expire_carry_forwarded_leaves_after_days=1)
-	# are counted when deciding whether remaining CF truly needs an expiry entry.
-	alloc_period_end = frappe.db.get_value("Leave Allocation", allocation.name, "to_date")
+	# @dokos: count CF consumption only within the CF validity window
+	# [allocation.from_date, allocation.to_date]. allocation.to_date is the CF expiry
+	# date (see Leave Allocation.create_leave_ledger_entry), so only leaves taken while
+	# the CF leaves were still valid reduce the amount that expires. get_leaves_for_period
+	# clamps applications that overlap the window, so a long leave starting inside a short
+	# window (e.g. expire_carry_forwarded_leaves_after_days=1) still has its in-window
+	# portion counted as CF consumption — this was the original "FIFO consumption" concern.
+	# Using the full allocation period here would wrongly attribute leaves taken *after*
+	# the CF leaves expired back to the CF bucket, cancelling expiries that should occur.
 	leaves_taken = get_leaves_for_period(
 		allocation.employee,
 		allocation.leave_type,
 		allocation.from_date,
-		alloc_period_end or allocation.to_date,
+		allocation.to_date,
 		skip_expired_leaves=False,
 	)
 	leaves = flt(allocation.leaves) + flt(leaves_taken)
