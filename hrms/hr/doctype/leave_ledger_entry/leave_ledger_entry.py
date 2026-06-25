@@ -261,15 +261,33 @@ def expire_carried_forward_allocation(allocation):
 	"""Expires remaining leaves in the on carried forward allocation"""
 	from hrms.hr.doctype.leave_application.leave_application import get_leaves_for_period
 
-	# Use the full Leave Allocation period end date so that leaves consumed later
-	# in the period (e.g. via FIFO when expire_carry_forwarded_leaves_after_days=1)
-	# are counted when deciding whether remaining CF truly needs an expiry entry.
-	alloc_period_end = frappe.db.get_value("Leave Allocation", allocation.name, "to_date")
+	# @dokos: the window over which carry-forward consumption is counted depends on the model:
+	#
+	# - French "Congés payés" earned leaves consume the carry-forward bucket FIFO across the
+	#   WHOLE allocation period. Their CF validity window is a technical one-day marker
+	#   (expire_carry_forwarded_leaves_after_days=1) while leaves are actually taken later in
+	#   the year, so consumption must be counted up to the allocation period end — otherwise the
+	#   full CF wrongly expires on day one.
+	# - For other CF types the CF is only valid within [from_date, to_date] (the expiry date,
+	#   see Leave Allocation.create_leave_ledger_entry). Counting consumption past it would wrongly
+	#   attribute leaves taken *after* the CF expired (drawn from the new allocation) back to the
+	#   CF bucket, cancelling expiries that should occur. get_leaves_for_period clamps applications
+	#   that overlap the window, so a long leave starting inside a short window still has its
+	#   in-window portion counted as CF consumption.
+	consumption_end_date = allocation.to_date
+	if frappe.db.get_value("Leave Type", allocation.leave_type, "earned_leave_frequency") in (
+		"Congés payés sur jours ouvrables",
+		"Congés payés sur jours ouvrés",
+	):
+		consumption_end_date = (
+			frappe.db.get_value("Leave Allocation", allocation.name, "to_date") or allocation.to_date
+		)
+
 	leaves_taken = get_leaves_for_period(
 		allocation.employee,
 		allocation.leave_type,
 		allocation.from_date,
-		alloc_period_end or allocation.to_date,
+		consumption_end_date,
 		skip_expired_leaves=False,
 	)
 	leaves = flt(allocation.leaves) + flt(leaves_taken)
