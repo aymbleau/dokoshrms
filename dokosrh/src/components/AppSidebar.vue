@@ -60,6 +60,25 @@ import AppSidebarGroup from "@/components/AppSidebarGroup.vue";
 					{{ __("Job Offers") }}
 				</BSidebarLink>
 			</AppSidebarGroup>
+			<AppSidebarGroup
+				:label="__('Leaves')"
+				icon="calendar"
+				storage-key="leaves"
+				route-prefix="/leaves"
+			>
+				<BSidebarLink :to="{ name: 'Leaves', params: { tab: 'applications' } }">
+					{{ __("Applications") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Leaves', params: { tab: 'allocations' } }">
+					{{ __("Allocations") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Leaves', params: { tab: 'encashments' } }">
+					{{ __("Encashments") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Leaves', params: { tab: 'holidays' } }">
+					{{ __("Holiday Lists") }}
+				</BSidebarLink>
+			</AppSidebarGroup>
 		</div>
 	</template>
 
