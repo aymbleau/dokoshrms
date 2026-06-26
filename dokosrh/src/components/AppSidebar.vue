@@ -4,6 +4,8 @@
 // the admin/approval surfaces.
 import { BSidebarLink } from "dokos-ui";
 import { session } from "@/data/session";
+import { openProfileSettings } from "@/data/profileSettings";
+import AppSidebarGroup from "@/components/AppSidebarGroup.vue";
 </script>
 
 <template>
@@ -34,14 +36,36 @@ import { session } from "@/data/session";
 		<BSidebarLink :to="{ name: 'Roster' }" icon="grid">
 			<span class="max-md:sr-only">{{ __("Roster") }}</span>
 		</BSidebarLink>
+
+		<!-- HR workspace areas (collapsible). Desktop-only: deep admin lives on the
+		full layout, not the mobile bottom tab bar. -->
+		<div class="max-md:hidden">
+			<hr />
+			<AppSidebarGroup
+				:label="__('Recruitment')"
+				icon="users"
+				storage-key="recruitment"
+				route-prefix="/recruitment"
+			>
+				<BSidebarLink :to="{ name: 'Recruitment', params: { tab: 'openings' } }">
+					{{ __("Job Openings") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Recruitment', params: { tab: 'applicants' } }">
+					{{ __("Applicants") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Recruitment', params: { tab: 'interviews' } }">
+					{{ __("Interviews") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Recruitment', params: { tab: 'offers' } }">
+					{{ __("Job Offers") }}
+				</BSidebarLink>
+			</AppSidebarGroup>
+		</div>
 	</template>
 
 	<div class="max-md:hidden flex-1 grow" />
 	<hr class="max-md:hidden" />
-	<BSidebarLink :to="{ name: 'MyProfile' }" icon="user">
+	<BSidebarLink as="button" icon="user" @click="openProfileSettings()">
 		<span class="max-md:sr-only">{{ __("My Profile") }}</span>
-	</BSidebarLink>
-	<BSidebarLink as="a" href="/app/home" target="" icon="external-link">
-		<span class="max-md:sr-only">{{ __("Open Desk") }}</span>
 	</BSidebarLink>
 </template>
