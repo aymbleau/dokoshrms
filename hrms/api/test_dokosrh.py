@@ -25,6 +25,7 @@ from hrms.api.dokosrh import (
 	get_employees,
 	get_leaves_summary,
 	get_org_children,
+	get_people_summary,
 	get_profile_settings,
 	get_recruitment_summary,
 	get_single_settings,
@@ -390,5 +391,12 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 		frappe.set_user("Administrator")
 		summary = get_attendance_summary()
 		for key in ("present_today", "absent_today", "pending_requests", "checkins_today"):
+			self.assertIn(key, summary)
+			self.assertIsInstance(summary[key], int)
+
+	def test_people_summary_shape(self):
+		frappe.set_user("Administrator")
+		summary = get_people_summary()
+		for key in ("total_employees", "departments", "designations", "new_this_year"):
 			self.assertIn(key, summary)
 			self.assertIsInstance(summary[key], int)
