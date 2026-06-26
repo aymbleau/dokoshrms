@@ -42,6 +42,22 @@ import AppSidebarGroup from "@/components/AppSidebarGroup.vue";
 		<div class="max-md:hidden">
 			<hr />
 			<AppSidebarGroup
+				:label="__('People')"
+				icon="users"
+				storage-key="people"
+				route-prefix="/people"
+			>
+				<BSidebarLink :to="{ name: 'People', params: { tab: 'employees' } }">
+					{{ __("Employees") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'People', params: { tab: 'departments' } }">
+					{{ __("Departments") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'People', params: { tab: 'designations' } }">
+					{{ __("Designations") }}
+				</BSidebarLink>
+			</AppSidebarGroup>
+			<AppSidebarGroup
 				:label="__('Recruitment')"
 				icon="users"
 				storage-key="recruitment"
