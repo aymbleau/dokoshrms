@@ -20,9 +20,13 @@ const props = defineProps({
 
 const router = useRouter();
 
+// Always fetch docstatus so submitted records can open read-only (set_value fails
+// on them); de-duplicate if the config already requested it.
+const listFields = (config) => [...new Set([...(config.fields || ["name"]), "docstatus"])];
+
 const list = createListResource({
 	doctype: props.config.doctype,
-	fields: props.config.fields || ["name"],
+	fields: listFields(props.config),
 	filters: props.config.filters || {},
 	orderBy: props.config.orderBy || "modified desc",
 	pageLength: 100,
@@ -34,7 +38,7 @@ watch(
 	() => props.config.doctype,
 	() => {
 		list.doctype = props.config.doctype;
-		list.fields = props.config.fields || ["name"];
+		list.fields = listFields(props.config);
 		list.filters = props.config.filters || {};
 		list.orderBy = props.config.orderBy || "modified desc";
 		list.reload();
@@ -47,9 +51,11 @@ const dialogComponent = computed(() => props.config.dialog || ResourceFormDialog
 
 const showDialog = ref(false);
 const editName = ref(null);
+const editReadonly = ref(false);
 
 function openNew() {
 	editName.value = null;
+	editReadonly.value = false;
 	showDialog.value = true;
 }
 
@@ -59,6 +65,8 @@ function openRow(row) {
 		return;
 	}
 	editName.value = row.name;
+	// Submitted documents can't be edited via set_value/save — open them read-only.
+	editReadonly.value = row.docstatus === 1;
 	showDialog.value = true;
 }
 
@@ -147,6 +155,7 @@ function cellValue(row, col) {
 			v-model="showDialog"
 			:doctype="config.doctype"
 			:name="editName"
+			:readonly="editReadonly"
 			@submitted="onSubmitted"
 		/>
 	</div>

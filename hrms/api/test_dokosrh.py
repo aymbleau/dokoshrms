@@ -32,6 +32,7 @@ from hrms.api.dokosrh import (
 	get_profile_settings,
 	get_recruitment_summary,
 	get_single_settings,
+	save_area_doc,
 	save_profile_settings,
 	save_single_settings,
 	set_reports_to,
@@ -438,3 +439,66 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 		for fn in (get_recruitment_summary, get_leaves_summary, get_people_summary):
 			with self.assertRaises(frappe.PermissionError):
 				fn()
+
+	# -- save_area_doc (generic create/edit incl. child tables) -------------
+
+	def test_form_fields_includes_child_tables(self):
+		frappe.set_user("Administrator")
+		result = get_doctype_form_fields("Leave Policy")
+		tables = {t["fieldname"]: t for t in result["child_tables"]}
+		self.assertIn("leave_policy_details", tables)
+		cols = {c["fieldname"] for c in tables["leave_policy_details"]["columns"]}
+		self.assertIn("leave_type", cols)
+		self.assertIn("annual_allocation", cols)
+
+	def _a_leave_type(self) -> str:
+		existing = frappe.get_all("Leave Type", limit=1, pluck="name")
+		if existing:
+			return existing[0]
+		return (
+			frappe.get_doc({"doctype": "Leave Type", "leave_type_name": f"{PREFIX}LT"})
+			.insert(ignore_permissions=True)
+			.name
+		)
+
+	def test_save_area_doc_creates_with_children(self):
+		frappe.set_user("Administrator")
+		leave_type = self._a_leave_type()
+		result = save_area_doc(
+			"Leave Policy",
+			values={"title": f"{PREFIX}policy"},
+			children={"leave_policy_details": [{"leave_type": leave_type, "annual_allocation": 12}]},
+		)
+		name = result["name"]
+		self.assertTrue(frappe.db.exists("Leave Policy", name))
+		details = frappe.get_all(
+			"Leave Policy Detail", filters={"parent": name}, fields=["leave_type", "annual_allocation"]
+		)
+		self.assertEqual(len(details), 1)
+		self.assertEqual(details[0]["leave_type"], leave_type)
+
+	def test_save_area_doc_edit_replaces_children(self):
+		frappe.set_user("Administrator")
+		leave_type = self._a_leave_type()
+		created = save_area_doc(
+			"Leave Policy",
+			values={"title": f"{PREFIX}policy2"},
+			children={"leave_policy_details": [{"leave_type": leave_type, "annual_allocation": 5}]},
+		)
+		name = created["name"]
+		# Re-save with an updated allocation: the row set is replaced wholesale.
+		save_area_doc(
+			"Leave Policy",
+			name=name,
+			values={"title": f"{PREFIX}policy2"},
+			children={"leave_policy_details": [{"leave_type": leave_type, "annual_allocation": 9}]},
+		)
+		alloc = frappe.db.get_value(
+			"Leave Policy Detail", {"parent": name, "leave_type": leave_type}, "annual_allocation"
+		)
+		self.assertEqual(alloc, 9)
+
+	def test_save_area_doc_rejects_outside_allowlist(self):
+		frappe.set_user("Administrator")
+		with self.assertRaises(frappe.PermissionError):
+			save_area_doc("User", values={"first_name": "Nope"})
