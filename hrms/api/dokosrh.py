@@ -965,6 +965,15 @@ _AREA_FORM_DOCTYPES = frozenset(
 		"Branch",
 		"Employment Type",
 		"Identification Document Type",
+		# Expenses
+		"Expense Claim",
+		"Employee Advance",
+		"Travel Request",
+		"Vehicle Log",
+		# Expenses config masters (Setup dialog)
+		"Expense Claim Type",
+		"Purpose of Travel",
+		"Vehicle Service Item",
 	}
 )
 
@@ -1142,4 +1151,24 @@ def get_people_summary() -> dict:
 		"departments": departments,
 		"designations": designations,
 		"new_this_year": new_this_year,
+	}
+
+
+@frappe.whitelist()
+def get_expenses_summary() -> dict:
+	"""Number-card figures for the Expenses area header."""
+	month_start = getdate(today()).replace(day=1)
+
+	pending_claims = frappe.db.count("Expense Claim", {"approval_status": "Draft", "docstatus": 0})
+	approved_this_month = frappe.db.count(
+		"Expense Claim", {"approval_status": "Approved", "posting_date": [">=", month_start]}
+	)
+	advances_this_month = frappe.db.count("Employee Advance", {"creation": [">=", month_start]})
+	travel_pending = frappe.db.count("Travel Request", {"docstatus": 0})
+
+	return {
+		"pending_claims": pending_claims,
+		"approved_this_month": approved_this_month,
+		"advances_this_month": advances_this_month,
+		"travel_pending": travel_pending,
 	}
