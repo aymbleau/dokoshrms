@@ -11,9 +11,10 @@
 //     tabs: [{ name, label, config?, component?, props? }],
 //     setup?: { title, sections },
 //     summary?: { resource, widgets: [{ key, label }] } }
-import { ref, computed, onMounted } from "vue";
+import { ref, reactive, computed, onMounted } from "vue";
 import { useRoute } from "vue-router";
-import { Settings } from "lucide-vue-next";
+import { Dropdown } from "frappe-ui";
+import { Settings, Wrench } from "lucide-vue-next";
 import AreaSummaryRow from "@/components/area/AreaSummaryRow.vue";
 import ResourceListTab from "@/components/area/ResourceListTab.vue";
 import SetupDialog from "@/components/area/SetupDialog.vue";
@@ -29,6 +30,21 @@ const activeTab = computed(
 );
 
 const showSetup = ref(false);
+
+// Optional area "Tools": each is either a bespoke dialog component or a desk
+// hand-off (href). Dialog tools toggle an open flag keyed by tool.key.
+const tools = computed(() => props.area.tools || []);
+const toolOpen = reactive({});
+function runTool(tool) {
+	if (tool.href) {
+		window.open(tool.href, "_blank", "noopener");
+		return;
+	}
+	if (tool.dialog) toolOpen[tool.key] = true;
+}
+const toolOptions = computed(() =>
+	tools.value.map((t) => ({ label: t.label, onClick: () => runTool(t) })),
+);
 
 const summaryItems = computed(() => {
 	const summary = props.area.summary;
@@ -50,6 +66,12 @@ onMounted(() => {
 	<BPage>
 		<BHeader :title="area.label">
 			<template #actions>
+				<Dropdown v-if="tools.length" :options="toolOptions">
+					<Button variant="subtle">
+						<template #prefix><Wrench class="h-4 w-4" /></template>
+						{{ __("Tools") }}
+					</Button>
+				</Dropdown>
 				<Button v-if="area.setup" variant="subtle" @click="showSetup = true">
 					<template #prefix><Settings class="h-4 w-4" /></template>
 					{{ __("Setup") }}
@@ -95,5 +117,15 @@ onMounted(() => {
 		</div>
 
 		<SetupDialog v-if="area.setup" v-model="showSetup" :setup="area.setup" />
+
+		<!-- Bespoke tool dialogs (desk-handoff tools open via href, no mount). -->
+		<template v-for="tool in tools" :key="tool.key">
+			<component
+				:is="tool.dialog"
+				v-if="tool.dialog"
+				v-model="toolOpen[tool.key]"
+				@submitted="area.summary?.resource?.reload?.()"
+			/>
+		</template>
 	</BPage>
 </template>
