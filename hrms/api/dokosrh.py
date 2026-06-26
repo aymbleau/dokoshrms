@@ -1031,7 +1031,7 @@ def _assert_hr_area() -> None:
 
 
 def _form_field_descriptors(meta, doc=None) -> list[dict]:
-	"""Editable, non-hidden form fields for a create/edit dialog, in layout order.
+	"""Editable, non-hidden scalar form fields for a create/edit dialog, in order.
 
 	Reuses ``_field_descriptor``. ``doc`` (optional) seeds current values for edit;
 	for a blank create form the values are None. Layout breaks, tables and other
@@ -1047,6 +1047,46 @@ def _form_field_descriptors(meta, doc=None) -> list[dict]:
 		value = doc.get(df.fieldname) if doc else None
 		fields.append(_field_descriptor(df, value, df.fieldname in writable))
 	return fields
+
+
+def _child_table_descriptors(meta, doc=None) -> list[dict]:
+	"""Editable child-table (grid) specs for the form dialog.
+
+	One entry per non-hidden Table field: its column descriptors (the child
+	doctype's editable scalar fields) and, for edit, the current rows. Lets the
+	generic dialog handle config/transactions that require child rows (Leave
+	Policy details, Appraisal Template goals, …).
+	"""
+	# Table fields are NOT returned by get_permitted_fieldnames, so a child table's
+	# writability is judged by its own read_only/permlevel (the caller's doctype-level
+	# write permission is already checked by the endpoint).
+	tables = []
+	for df in meta.fields:
+		if df.fieldtype != "Table" or df.hidden or not df.options:
+			continue
+		child_meta = frappe.get_meta(df.options)
+		columns = [
+			_field_descriptor(cdf, None, True)
+			for cdf in child_meta.fields
+			if cdf.fieldtype in _EDITABLE_FIELD_TYPES and not cdf.hidden
+		]
+		colnames = [c["fieldname"] for c in columns]
+		rows = []
+		if doc:
+			for child in doc.get(df.fieldname) or []:
+				rows.append({fn: child.get(fn) for fn in colnames})
+		tables.append(
+			{
+				"fieldname": df.fieldname,
+				"label": frappe._(df.label) if df.label else df.fieldname,
+				"child_doctype": df.options,
+				"reqd": cint(df.reqd),
+				"read_only": bool(cint(df.read_only) or df.permlevel),
+				"columns": columns,
+				"rows": rows,
+			}
+		)
+	return tables
 
 
 @frappe.whitelist()
@@ -1067,8 +1107,62 @@ def get_doctype_form_fields(doctype: str, name: str | None = None) -> dict:
 		"name": name,
 		"title_field": meta.title_field or "name",
 		"is_submittable": bool(meta.is_submittable),
+		"docstatus": doc.docstatus if doc else 0,
 		"fields": _form_field_descriptors(meta, doc),
+		"child_tables": _child_table_descriptors(meta, doc),
 	}
+
+
+@frappe.whitelist()
+def save_area_doc(
+	doctype: str,
+	name: str | None = None,
+	values: dict | str | None = None,
+	children: dict | str | None = None,
+) -> dict:
+	"""Create or update an allow-listed area document, including its child tables.
+
+	Loads the existing record on edit (so fields the dialog doesn't expose are
+	preserved — a partial ``frappe.client.save`` would blank them) and clamps every
+	scalar/child value to the caller's writable, editable-type fields. Permission is
+	checked (write, against the record on edit); the normal insert/save then enforces
+	Frappe's rules — no ignore_permissions.
+	"""
+	_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, "write", doc=name)
+	values = frappe.parse_json(values) if values else {}
+	children = frappe.parse_json(children) if children else {}
+
+	meta = frappe.get_meta(doctype)
+	writable = set(meta.get_permitted_fieldnames(permission_type="write"))
+	doc = frappe.get_doc(doctype, name) if name else frappe.new_doc(doctype)
+
+	for fieldname, value in values.items():
+		df = meta.get_field(fieldname)
+		if df and fieldname in writable and df.fieldtype in _EDITABLE_FIELD_TYPES:
+			doc.set(fieldname, value)
+
+	for table_fieldname, rows in children.items():
+		df = meta.get_field(table_fieldname)
+		# Tables aren't in `writable`; gate on the table field's own read_only/permlevel.
+		if not df or df.fieldtype != "Table" or cint(df.read_only) or df.permlevel:
+			continue
+		child_meta = frappe.get_meta(df.options)
+		cleaned = []
+		for row in rows or []:
+			crow = {
+				cfn: cval
+				for cfn, cval in row.items()
+				if child_meta.get_field(cfn) and child_meta.get_field(cfn).fieldtype in _EDITABLE_FIELD_TYPES
+			}
+			if crow:
+				cleaned.append(crow)
+		doc.set(table_fieldname, cleaned)
+
+	if name:
+		doc.save()
+	else:
+		doc.insert()
+	return {"name": doc.name}
 
 
 @frappe.whitelist()
