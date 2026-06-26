@@ -930,6 +930,18 @@ _AREA_FORM_DOCTYPES = frozenset(
 		"Job Applicant Source",
 		"Appointment Letter Template",
 		"Job Offer Term Template",
+		# Leaves
+		"Leave Application",
+		"Leave Allocation",
+		"Leave Policy Assignment",
+		"Compensatory Leave Request",
+		"Leave Encashment",
+		"Holiday List",
+		# Leaves config masters (Setup dialog)
+		"Leave Type",
+		"Leave Period",
+		"Leave Policy",
+		"Leave Block List",
 	}
 )
 
@@ -1049,4 +1061,26 @@ def get_recruitment_summary() -> dict:
 		"applicants_this_month": applicants_this_month,
 		"open_interviews": open_interviews,
 		"offers_this_month": offers_this_month,
+	}
+
+
+@frappe.whitelist()
+def get_leaves_summary() -> dict:
+	"""Number-card figures for the Leaves area header."""
+	t = getdate(today())
+	month_start = t.replace(day=1)
+
+	on_leave_today = frappe.db.count(
+		"Leave Application",
+		{"status": "Approved", "from_date": ["<=", t], "to_date": [">=", t], "docstatus": 1},
+	)
+	pending_applications = frappe.db.count("Leave Application", {"status": "Open", "docstatus": 0})
+	allocations_this_month = frappe.db.count("Leave Allocation", {"creation": [">=", month_start]})
+	encashments_this_month = frappe.db.count("Leave Encashment", {"creation": [">=", month_start]})
+
+	return {
+		"on_leave_today": on_leave_today,
+		"pending_applications": pending_applications,
+		"allocations_this_month": allocations_this_month,
+		"encashments_this_month": encashments_this_month,
 	}
