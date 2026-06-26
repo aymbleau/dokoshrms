@@ -974,6 +974,29 @@ _AREA_FORM_DOCTYPES = frozenset(
 		"Expense Claim Type",
 		"Purpose of Travel",
 		"Vehicle Service Item",
+		# Lifecycle (Tenure)
+		"Employee Onboarding",
+		"Employee Transfer",
+		"Employee Promotion",
+		"Employee Separation",
+		"Exit Interview",
+		"Employee Grievance",
+		"Training Event",
+		# Lifecycle config masters (Setup dialog)
+		"Employee Onboarding Template",
+		"Employee Separation Template",
+		"Grievance Type",
+		"Employment Contract Type",
+		"Training Program",
+		# Performance
+		"Appraisal",
+		"Goal",
+		"Employee Performance Feedback",
+		# Performance config masters (Setup dialog)
+		"Appraisal Cycle",
+		"Appraisal Template",
+		"KRA",
+		"Employee Feedback Criteria",
 	}
 )
 
@@ -1171,4 +1194,43 @@ def get_expenses_summary() -> dict:
 		"approved_this_month": approved_this_month,
 		"advances_this_month": advances_this_month,
 		"travel_pending": travel_pending,
+	}
+
+
+@frappe.whitelist()
+def get_lifecycle_summary() -> dict:
+	"""Number-card figures for the Lifecycle (Tenure) area header."""
+	t = getdate(today())
+	year_start = t.replace(month=1, day=1)
+	month_start = t.replace(day=1)
+
+	new_hires_this_year = frappe.db.count("Employee", {"date_of_joining": [">=", year_start]})
+	separations_this_year = frappe.db.count("Employee Separation", {"creation": [">=", year_start]})
+	grievances_open = frappe.db.count("Employee Grievance", {"status": "Open"})
+	trainings_this_month = frappe.db.count("Training Event", {"creation": [">=", month_start]})
+
+	return {
+		"new_hires_this_year": new_hires_this_year,
+		"separations_this_year": separations_this_year,
+		"grievances_open": grievances_open,
+		"trainings_this_month": trainings_this_month,
+	}
+
+
+@frappe.whitelist()
+def get_performance_summary() -> dict:
+	"""Number-card figures for the Performance area header."""
+	t = getdate(today())
+	month_start = t.replace(day=1)
+
+	active_appraisals = frappe.db.count("Appraisal", {"docstatus": 0})
+	goals_in_progress = frappe.db.count("Goal", {"status": "In Progress"})
+	feedback_this_month = frappe.db.count("Employee Performance Feedback", {"creation": [">=", month_start]})
+	appraisal_cycles = frappe.db.count("Appraisal Cycle")
+
+	return {
+		"active_appraisals": active_appraisals,
+		"goals_in_progress": goals_in_progress,
+		"feedback_this_month": feedback_this_month,
+		"appraisal_cycles": appraisal_cycles,
 	}
