@@ -135,6 +135,41 @@ import AppSidebarGroup from "@/components/AppSidebarGroup.vue";
 					{{ __("Vehicle Logs") }}
 				</BSidebarLink>
 			</AppSidebarGroup>
+			<AppSidebarGroup
+				:label="__('Lifecycle')"
+				icon="user-check"
+				storage-key="lifecycle"
+				route-prefix="/lifecycle"
+			>
+				<BSidebarLink :to="{ name: 'Lifecycle', params: { tab: 'onboarding' } }">
+					{{ __("Onboarding") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Lifecycle', params: { tab: 'separations' } }">
+					{{ __("Separations") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Lifecycle', params: { tab: 'grievances' } }">
+					{{ __("Grievances") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Lifecycle', params: { tab: 'training-events' } }">
+					{{ __("Training Events") }}
+				</BSidebarLink>
+			</AppSidebarGroup>
+			<AppSidebarGroup
+				:label="__('Performance')"
+				icon="star"
+				storage-key="performance"
+				route-prefix="/performance"
+			>
+				<BSidebarLink :to="{ name: 'Performance', params: { tab: 'appraisals' } }">
+					{{ __("Appraisals") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Performance', params: { tab: 'goals' } }">
+					{{ __("Goals") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Performance', params: { tab: 'feedback' } }">
+					{{ __("Feedback") }}
+				</BSidebarLink>
+			</AppSidebarGroup>
 		</div>
 	</template>
 

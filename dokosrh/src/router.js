@@ -71,6 +71,18 @@ const routes = [
 		component: () => import("@/pages/ExpensesAdmin.vue"),
 		meta: { title: "Expenses", requiresHR: true },
 	},
+	{
+		path: "/lifecycle/:tab?",
+		name: "Lifecycle",
+		component: () => import("@/pages/Lifecycle.vue"),
+		meta: { title: "Lifecycle", requiresHR: true },
+	},
+	{
+		path: "/performance/:tab?",
+		name: "Performance",
+		component: () => import("@/pages/Performance.vue"),
+		meta: { title: "Performance", requiresHR: true },
+	},
 	// HR / manager surfaces
 	{
 		path: "/approvals",
