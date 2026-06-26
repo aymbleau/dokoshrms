@@ -46,10 +46,11 @@ const contentId = `sidebar-group-${props.storageKey}`;
 			:aria-controls="contentId"
 			@click="open = !open"
 		>
-			<BIcon v-if="icon" :name="icon" class="size-4 shrink-0" />
+			<BIcon v-if="icon" :name="icon" class="size-4 shrink-0" aria-hidden="true" />
 			<span class="flex-1 text-left">{{ label }}</span>
 			<ChevronRight
-				class="size-4 shrink-0 text-ink-gray-5 transition-transform"
+				aria-hidden="true"
+				class="size-4 shrink-0 text-ink-gray-5 transition-transform motion-reduce:transition-none"
 				:class="{ 'rotate-90': open }"
 			/>
 		</button>

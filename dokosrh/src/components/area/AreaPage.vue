@@ -73,7 +73,8 @@ onMounted(() => {
 					v-for="tab in tabs"
 					:key="tab.name"
 					:to="{ name: area.routeName, params: { tab: tab.name } }"
-					class="whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors"
+					:aria-current="activeTab && activeTab.name === tab.name ? 'page' : undefined"
+					class="whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 					:class="
 						activeTab && activeTab.name === tab.name
 							? 'border-gray-900 text-gray-900'

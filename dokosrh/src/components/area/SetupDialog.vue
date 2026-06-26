@@ -101,6 +101,7 @@ watch(open, (isOpen) => {
 					<Button
 						icon="lucide-x"
 						variant="subtle"
+						:aria-label="__('Close')"
 						class="absolute right-5 top-5"
 						@click="close"
 					/>
