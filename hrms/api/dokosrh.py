@@ -1008,14 +1008,25 @@ _AREA_SINGLE_DOCTYPES = frozenset(
 )
 
 
-def _assert_area_doctype(doctype: str, allowed: frozenset, perm: str) -> None:
-	"""Gate a doctype-parameterised area endpoint: allow-list + Frappe permission."""
+def _assert_area_doctype(doctype: str, allowed: frozenset, perm: str, doc: str | None = None) -> None:
+	"""Gate a doctype-parameterised area endpoint: allow-list + Frappe permission.
+
+	When ``doc`` is given the permission is checked against that specific record so
+	User-Permission restrictions are honoured (guards the IDOR surface of reading an
+	individual document's field values).
+	"""
 	if doctype not in allowed:
 		frappe.throw(
 			frappe._("{0} is not available here.").format(doctype),
 			frappe.PermissionError,
 		)
-	if not frappe.has_permission(doctype, ptype=perm):
+	if not frappe.has_permission(doctype, ptype=perm, doc=doc):
+		raise frappe.PermissionError
+
+
+def _assert_hr_area() -> None:
+	"""Gate the HR-only area summary endpoints (mirrors the SPA's requiresHR routes)."""
+	if not _sees_all_employees():
 		raise frappe.PermissionError
 
 
@@ -1046,7 +1057,9 @@ def get_doctype_form_fields(doctype: str, name: str | None = None) -> dict:
 	caller's read permission. Used by the generic ResourceFormDialog for the long
 	tail of simple masters; rich transactions use bespoke dialogs instead.
 	"""
-	_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, "read")
+	# For edit (name given) the permission is checked against that record, so a
+	# User-Permission-restricted caller cannot read another record's values.
+	_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, "read", doc=name)
 	meta = frappe.get_meta(doctype)
 	doc = frappe.get_doc(doctype, name) if name else None
 	return {
@@ -1104,6 +1117,7 @@ def get_recruitment_summary() -> dict:
 	read on each doctype; HR roles do). Returns a flat dict the SPA renders as
 	SummaryWidget cards.
 	"""
+	_assert_hr_area()
 	month_start = getdate(today()).replace(day=1)
 
 	open_openings = frappe.db.count("Job Opening", {"status": "Open"})
@@ -1122,6 +1136,7 @@ def get_recruitment_summary() -> dict:
 @frappe.whitelist()
 def get_leaves_summary() -> dict:
 	"""Number-card figures for the Leaves area header."""
+	_assert_hr_area()
 	t = getdate(today())
 	month_start = t.replace(day=1)
 
@@ -1144,6 +1159,7 @@ def get_leaves_summary() -> dict:
 @frappe.whitelist()
 def get_attendance_summary() -> dict:
 	"""Number-card figures for the Shift & Attendance area header."""
+	_assert_hr_area()
 	t = getdate(today())
 	present_today = frappe.db.count("Attendance", {"attendance_date": t, "status": "Present", "docstatus": 1})
 	absent_today = frappe.db.count("Attendance", {"attendance_date": t, "status": "Absent", "docstatus": 1})
@@ -1161,6 +1177,7 @@ def get_attendance_summary() -> dict:
 @frappe.whitelist()
 def get_people_summary() -> dict:
 	"""Number-card figures for the People (HR Setup) area header."""
+	_assert_hr_area()
 	t = getdate(today())
 	year_start = t.replace(month=1, day=1)
 
@@ -1180,6 +1197,7 @@ def get_people_summary() -> dict:
 @frappe.whitelist()
 def get_expenses_summary() -> dict:
 	"""Number-card figures for the Expenses area header."""
+	_assert_hr_area()
 	month_start = getdate(today()).replace(day=1)
 
 	pending_claims = frappe.db.count("Expense Claim", {"approval_status": "Draft", "docstatus": 0})
@@ -1200,6 +1218,7 @@ def get_expenses_summary() -> dict:
 @frappe.whitelist()
 def get_lifecycle_summary() -> dict:
 	"""Number-card figures for the Lifecycle (Tenure) area header."""
+	_assert_hr_area()
 	t = getdate(today())
 	year_start = t.replace(month=1, day=1)
 	month_start = t.replace(day=1)
@@ -1220,6 +1239,7 @@ def get_lifecycle_summary() -> dict:
 @frappe.whitelist()
 def get_performance_summary() -> dict:
 	"""Number-card figures for the Performance area header."""
+	_assert_hr_area()
 	t = getdate(today())
 	month_start = t.replace(day=1)
 

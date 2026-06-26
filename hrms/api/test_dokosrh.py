@@ -429,3 +429,12 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 		for key in ("active_appraisals", "goals_in_progress", "feedback_this_month", "appraisal_cycles"):
 			self.assertIn(key, summary)
 			self.assertIsInstance(summary[key], int)
+
+	def test_summary_blocked_for_non_hr(self):
+		# Area summaries are HR-only (mirrors the requiresHR routes): a plain
+		# employee must not be able to read global aggregate counts.
+		user = _make_user(f"{PREFIX}plain@example.com", ["Employee"])
+		frappe.set_user(user)
+		for fn in (get_recruitment_summary, get_leaves_summary, get_people_summary):
+			with self.assertRaises(frappe.PermissionError):
+				fn()
