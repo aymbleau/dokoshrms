@@ -116,6 +116,25 @@ import AppSidebarGroup from "@/components/AppSidebarGroup.vue";
 					{{ __("Overtime") }}
 				</BSidebarLink>
 			</AppSidebarGroup>
+			<AppSidebarGroup
+				:label="__('Expenses')"
+				icon="credit-card"
+				storage-key="expenses-admin"
+				route-prefix="/expenses-admin"
+			>
+				<BSidebarLink :to="{ name: 'ExpensesAdmin', params: { tab: 'claims' } }">
+					{{ __("Expense Claims") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'ExpensesAdmin', params: { tab: 'advances' } }">
+					{{ __("Advances") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'ExpensesAdmin', params: { tab: 'travel' } }">
+					{{ __("Travel Requests") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'ExpensesAdmin', params: { tab: 'vehicle-logs' } }">
+					{{ __("Vehicle Logs") }}
+				</BSidebarLink>
+			</AppSidebarGroup>
 		</div>
 	</template>
 
