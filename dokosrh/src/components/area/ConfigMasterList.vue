@@ -77,12 +77,17 @@ function label(row) {
 			>
 				<span class="truncate text-sm text-gray-800">{{ label(row) }}</span>
 				<div class="flex items-center gap-1">
-					<Button variant="ghost" @click="openEdit(row)">
+					<Button
+						variant="ghost"
+						:aria-label="`${__('Edit')} ${label(row)}`"
+						@click="openEdit(row)"
+					>
 						<Pencil class="h-4 w-4 text-gray-400" />
 					</Button>
 					<Button
 						variant="ghost"
 						theme="red"
+						:aria-label="`${__('Delete')} ${label(row)}`"
 						:loading="busy === row.name"
 						@click="remove(row)"
 					>
