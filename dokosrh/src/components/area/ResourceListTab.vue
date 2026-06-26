@@ -1,0 +1,143 @@
+<script setup>
+// A transaction/master list tab inside an AreaPage. Owns a createListResource for
+// its doctype and renders a clean table (matching the app's row styling). The
+// "New" button and row-click open the tab's dialog — a bespoke component when the
+// flow is rich, otherwise the generic ResourceFormDialog. Config shape:
+//   { doctype, fields, columns:[{key,label,type?,format?}], statusField,
+//     filters, orderBy, dialog?, newLabel?, getRowRoute? }
+import { ref, computed, watch } from "vue";
+import { useRouter } from "vue-router";
+import { createListResource } from "frappe-ui";
+import { Plus } from "lucide-vue-next";
+import StatusBadge from "@/components/StatusBadge.vue";
+import AppEmptyState from "@/components/AppEmptyState.vue";
+import ResourceFormDialog from "@/components/area/ResourceFormDialog.vue";
+import { formatDate, formatAmount, formatNumber } from "@/utils/format";
+
+const props = defineProps({
+	config: { type: Object, required: true },
+});
+
+const router = useRouter();
+
+const list = createListResource({
+	doctype: props.config.doctype,
+	fields: props.config.fields || ["name"],
+	filters: props.config.filters || {},
+	orderBy: props.config.orderBy || "modified desc",
+	pageLength: 100,
+	auto: true,
+});
+
+// Reload when switching between tabs that reuse this component instance.
+watch(
+	() => props.config.doctype,
+	() => {
+		list.doctype = props.config.doctype;
+		list.fields = props.config.fields || ["name"];
+		list.filters = props.config.filters || {};
+		list.orderBy = props.config.orderBy || "modified desc";
+		list.reload();
+	},
+);
+
+const rows = computed(() => list.data || []);
+const columns = computed(() => props.config.columns || [{ key: "name", label: __("Name") }]);
+const dialogComponent = computed(() => props.config.dialog || ResourceFormDialog);
+
+const showDialog = ref(false);
+const editName = ref(null);
+
+function openNew() {
+	editName.value = null;
+	showDialog.value = true;
+}
+
+function openRow(row) {
+	if (props.config.getRowRoute) {
+		router.push(props.config.getRowRoute(row));
+		return;
+	}
+	editName.value = row.name;
+	showDialog.value = true;
+}
+
+function onSubmitted() {
+	list.reload();
+}
+
+function cellValue(row, col) {
+	const raw = row[col.key];
+	if (col.format) return col.format(raw, row);
+	switch (col.type) {
+		case "date":
+		case "datetime":
+			return raw ? formatDate(raw) : "";
+		case "currency":
+			return raw != null ? formatAmount(raw, row.currency) : "";
+		case "number":
+			return raw != null ? formatNumber(raw) : "";
+		default:
+			return raw ?? "";
+	}
+}
+</script>
+
+<template>
+	<div class="space-y-3">
+		<div class="flex items-center justify-end">
+			<Button variant="solid" @click="openNew">
+				<template #prefix><Plus class="h-4 w-4" /></template>
+				{{ config.newLabel || __("New") }}
+			</Button>
+		</div>
+
+		<div v-if="list.loading && !rows.length" class="py-8 text-center text-gray-500">
+			{{ __("Loading…") }}
+		</div>
+		<AppEmptyState
+			v-else-if="!rows.length"
+			icon="inbox"
+			:title="__('Nothing here yet')"
+			:description="config.newLabel || __('Create the first record to get started.')"
+		/>
+
+		<div v-else class="overflow-hidden rounded-lg border border-gray-200 bg-white">
+			<table class="w-full text-sm">
+				<thead>
+					<tr
+						class="border-b border-gray-200 bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500"
+					>
+						<th v-for="col in columns" :key="col.key" class="px-3 py-2 font-medium">
+							{{ col.label }}
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr
+						v-for="row in rows"
+						:key="row.name"
+						class="cursor-pointer border-b border-gray-100 last:border-0 hover:bg-gray-50"
+						@click="openRow(row)"
+					>
+						<td v-for="col in columns" :key="col.key" class="px-3 py-2 text-gray-800">
+							<StatusBadge
+								v-if="config.statusField && col.key === config.statusField"
+								:status="row[col.key]"
+							/>
+							<span v-else>{{ cellValue(row, col) }}</span>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<component
+			:is="dialogComponent"
+			v-model="showDialog"
+			:doctype="config.doctype"
+			:name="editName"
+			@submitted="onSubmitted"
+		/>
+	</div>
+</template>

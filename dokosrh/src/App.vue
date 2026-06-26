@@ -7,6 +7,8 @@ import { provideNavContents, provideTopBarContents } from "dokos-ui";
 import { ToastProvider } from "frappe-ui";
 import AppSidebar from "@/components/AppSidebar.vue";
 import AppTopBar from "@/components/AppTopBar.vue";
+import ProfileSettingsDialog from "@/components/profile/ProfileSettingsDialog.vue";
+import { showProfileSettings } from "@/data/profileSettings";
 
 provideNavContents(AppSidebar);
 provideTopBarContents(AppTopBar);
@@ -14,5 +16,6 @@ provideTopBarContents(AppTopBar);
 
 <template>
 	<router-view />
+	<ProfileSettingsDialog v-model="showProfileSettings" />
 	<ToastProvider />
 </template>
