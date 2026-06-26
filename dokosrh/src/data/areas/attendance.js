@@ -1,0 +1,198 @@
+// Shift & Attendance area configuration (HR admin — distinct from self-service
+// /attendance). Transactions are tabs; shift/activity/overtime configuration lives
+// behind the Setup gear. Summary cards from hrms.api.dokosrh.get_attendance_summary.
+import { createResource } from "frappe-ui";
+
+const attendanceSummary = createResource({ url: "hrms.api.dokosrh.get_attendance_summary" });
+
+export const attendanceArea = {
+	key: "attendance-admin",
+	label: __("Shift & Attendance"),
+	icon: "clock",
+	routeName: "ShiftAttendance",
+	basePath: "/attendance-admin",
+
+	summary: {
+		resource: attendanceSummary,
+		widgets: [
+			{ key: "present_today", label: __("Present today") },
+			{ key: "absent_today", label: __("Absent today") },
+			{ key: "pending_requests", label: __("Pending requests") },
+			{ key: "checkins_today", label: __("Check-ins today") },
+		],
+	},
+
+	tabs: [
+		{
+			name: "attendance",
+			label: __("Attendance"),
+			config: {
+				doctype: "Attendance",
+				fields: ["name", "employee_name", "attendance_date", "shift", "status"],
+				orderBy: "attendance_date desc",
+				statusField: "status",
+				newLabel: __("Mark attendance"),
+				columns: [
+					{ key: "employee_name", label: __("Employee") },
+					{ key: "attendance_date", label: __("Date"), type: "date" },
+					{ key: "shift", label: __("Shift") },
+					{ key: "status", label: __("Status") },
+				],
+			},
+		},
+		{
+			name: "requests",
+			label: __("Requests"),
+			config: {
+				doctype: "Attendance Request",
+				fields: ["name", "employee_name", "from_date", "to_date", "reason"],
+				orderBy: "creation desc",
+				newLabel: __("New request"),
+				columns: [
+					{ key: "employee_name", label: __("Employee") },
+					{ key: "from_date", label: __("From"), type: "date" },
+					{ key: "to_date", label: __("To"), type: "date" },
+					{ key: "reason", label: __("Reason") },
+				],
+			},
+		},
+		{
+			name: "checkins",
+			label: __("Check-ins"),
+			config: {
+				doctype: "Employee Checkin",
+				fields: ["name", "employee_name", "time", "log_type", "shift"],
+				orderBy: "time desc",
+				newLabel: __("New check-in"),
+				columns: [
+					{ key: "employee_name", label: __("Employee") },
+					{ key: "time", label: __("Time"), type: "datetime" },
+					{ key: "log_type", label: __("Type") },
+					{ key: "shift", label: __("Shift") },
+				],
+			},
+		},
+		{
+			name: "shift-assignments",
+			label: __("Shift Assignments"),
+			config: {
+				doctype: "Shift Assignment",
+				fields: [
+					"name",
+					"employee_name",
+					"shift_type",
+					"start_date",
+					"end_date",
+					"status",
+				],
+				orderBy: "start_date desc",
+				statusField: "status",
+				newLabel: __("Assign shift"),
+				columns: [
+					{ key: "employee_name", label: __("Employee") },
+					{ key: "shift_type", label: __("Shift") },
+					{ key: "start_date", label: __("From"), type: "date" },
+					{ key: "end_date", label: __("To"), type: "date" },
+					{ key: "status", label: __("Status") },
+				],
+			},
+		},
+		{
+			name: "shift-requests",
+			label: __("Shift Requests"),
+			config: {
+				doctype: "Shift Request",
+				fields: ["name", "employee_name", "shift_type", "from_date", "to_date", "status"],
+				orderBy: "creation desc",
+				statusField: "status",
+				newLabel: __("New shift request"),
+				columns: [
+					{ key: "employee_name", label: __("Employee") },
+					{ key: "shift_type", label: __("Shift") },
+					{ key: "from_date", label: __("From"), type: "date" },
+					{ key: "to_date", label: __("To"), type: "date" },
+					{ key: "status", label: __("Status") },
+				],
+			},
+		},
+		{
+			name: "timesheets",
+			label: __("Timesheets"),
+			config: {
+				doctype: "Timesheet",
+				fields: [
+					"name",
+					"employee_name",
+					"start_date",
+					"end_date",
+					"total_hours",
+					"status",
+				],
+				orderBy: "start_date desc",
+				statusField: "status",
+				newLabel: __("New timesheet"),
+				columns: [
+					{ key: "employee_name", label: __("Employee") },
+					{ key: "start_date", label: __("From"), type: "date" },
+					{ key: "end_date", label: __("To"), type: "date" },
+					{ key: "total_hours", label: __("Hours"), type: "number" },
+					{ key: "status", label: __("Status") },
+				],
+			},
+		},
+		{
+			name: "overtime",
+			label: __("Overtime"),
+			config: {
+				doctype: "Overtime Slip",
+				fields: [
+					"name",
+					"employee_name",
+					"posting_date",
+					"start_date",
+					"end_date",
+					"total_overtime_duration",
+				],
+				orderBy: "posting_date desc",
+				newLabel: __("New overtime slip"),
+				columns: [
+					{ key: "employee_name", label: __("Employee") },
+					{ key: "posting_date", label: __("Posted"), type: "date" },
+					{ key: "start_date", label: __("From"), type: "date" },
+					{ key: "end_date", label: __("To"), type: "date" },
+					{ key: "total_overtime_duration", label: __("Hours"), type: "number" },
+				],
+			},
+		},
+	],
+
+	setup: {
+		title: __("Shift & attendance setup"),
+		sections: [
+			{
+				key: "shift-type",
+				label: __("Shift Types"),
+				kind: "config-master",
+				doctype: "Shift Type",
+			},
+			{
+				key: "shift-location",
+				label: __("Shift Locations"),
+				kind: "config-master",
+				doctype: "Shift Location",
+			},
+			{
+				key: "activity-type",
+				label: __("Activity Types"),
+				kind: "config-master",
+				doctype: "Activity Type",
+			},
+			{
+				key: "overtime-type",
+				label: __("Overtime Types"),
+				kind: "config-master",
+				doctype: "Overtime Type",
+			},
+		],
+	},
+};

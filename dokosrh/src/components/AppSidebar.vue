@@ -79,6 +79,27 @@ import AppSidebarGroup from "@/components/AppSidebarGroup.vue";
 					{{ __("Holiday Lists") }}
 				</BSidebarLink>
 			</AppSidebarGroup>
+			<AppSidebarGroup
+				:label="__('Shift & Attendance')"
+				icon="clock"
+				storage-key="attendance-admin"
+				route-prefix="/attendance-admin"
+			>
+				<BSidebarLink :to="{ name: 'ShiftAttendance', params: { tab: 'attendance' } }">
+					{{ __("Attendance") }}
+				</BSidebarLink>
+				<BSidebarLink
+					:to="{ name: 'ShiftAttendance', params: { tab: 'shift-assignments' } }"
+				>
+					{{ __("Shift Assignments") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'ShiftAttendance', params: { tab: 'timesheets' } }">
+					{{ __("Timesheets") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'ShiftAttendance', params: { tab: 'overtime' } }">
+					{{ __("Overtime") }}
+				</BSidebarLink>
+			</AppSidebarGroup>
 		</div>
 	</template>
 
