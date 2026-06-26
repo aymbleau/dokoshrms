@@ -942,6 +942,19 @@ _AREA_FORM_DOCTYPES = frozenset(
 		"Leave Period",
 		"Leave Policy",
 		"Leave Block List",
+		# Shift & Attendance
+		"Attendance",
+		"Attendance Request",
+		"Employee Checkin",
+		"Shift Assignment",
+		"Shift Request",
+		"Timesheet",
+		"Overtime Slip",
+		# Shift & Attendance config masters (Setup dialog)
+		"Shift Type",
+		"Shift Location",
+		"Activity Type",
+		"Overtime Type",
 	}
 )
 
@@ -1083,4 +1096,21 @@ def get_leaves_summary() -> dict:
 		"pending_applications": pending_applications,
 		"allocations_this_month": allocations_this_month,
 		"encashments_this_month": encashments_this_month,
+	}
+
+
+@frappe.whitelist()
+def get_attendance_summary() -> dict:
+	"""Number-card figures for the Shift & Attendance area header."""
+	t = getdate(today())
+	present_today = frappe.db.count("Attendance", {"attendance_date": t, "status": "Present", "docstatus": 1})
+	absent_today = frappe.db.count("Attendance", {"attendance_date": t, "status": "Absent", "docstatus": 1})
+	pending_requests = frappe.db.count("Attendance Request", {"docstatus": 0})
+	checkins_today = frappe.db.count("Employee Checkin", {"time": [">=", t]})
+
+	return {
+		"present_today": present_today,
+		"absent_today": absent_today,
+		"pending_requests": pending_requests,
+		"checkins_today": checkins_today,
 	}
