@@ -25,8 +25,10 @@ from hrms.api.dokosrh import (
 	get_employees,
 	get_expenses_summary,
 	get_leaves_summary,
+	get_lifecycle_summary,
 	get_org_children,
 	get_people_summary,
+	get_performance_summary,
 	get_profile_settings,
 	get_recruitment_summary,
 	get_single_settings,
@@ -406,5 +408,24 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 		frappe.set_user("Administrator")
 		summary = get_expenses_summary()
 		for key in ("pending_claims", "approved_this_month", "advances_this_month", "travel_pending"):
+			self.assertIn(key, summary)
+			self.assertIsInstance(summary[key], int)
+
+	def test_lifecycle_summary_shape(self):
+		frappe.set_user("Administrator")
+		summary = get_lifecycle_summary()
+		for key in (
+			"new_hires_this_year",
+			"separations_this_year",
+			"grievances_open",
+			"trainings_this_month",
+		):
+			self.assertIn(key, summary)
+			self.assertIsInstance(summary[key], int)
+
+	def test_performance_summary_shape(self):
+		frappe.set_user("Administrator")
+		summary = get_performance_summary()
+		for key in ("active_appraisals", "goals_in_progress", "feedback_this_month", "appraisal_cycles"):
 			self.assertIn(key, summary)
 			self.assertIsInstance(summary[key], int)
