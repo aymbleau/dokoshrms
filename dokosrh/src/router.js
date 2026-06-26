@@ -53,6 +53,12 @@ const routes = [
 		component: () => import("@/pages/Leaves.vue"),
 		meta: { title: "Leaves", requiresHR: true },
 	},
+	{
+		path: "/attendance-admin/:tab?",
+		name: "ShiftAttendance",
+		component: () => import("@/pages/ShiftAttendance.vue"),
+		meta: { title: "Shift & Attendance", requiresHR: true },
+	},
 	// HR / manager surfaces
 	{
 		path: "/approvals",

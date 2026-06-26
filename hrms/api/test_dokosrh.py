@@ -18,6 +18,7 @@ from hrms.api.dokosrh import (
 	_assert_can_view_employee,
 	_sees_all_employees,
 	_visible_employee_names,
+	get_attendance_summary,
 	get_dashboard,
 	get_doctype_form_fields,
 	get_employee_profile,
@@ -382,5 +383,12 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 			"allocations_this_month",
 			"encashments_this_month",
 		):
+			self.assertIn(key, summary)
+			self.assertIsInstance(summary[key], int)
+
+	def test_attendance_summary_shape(self):
+		frappe.set_user("Administrator")
+		summary = get_attendance_summary()
+		for key in ("present_today", "absent_today", "pending_requests", "checkins_today"):
 			self.assertIn(key, summary)
 			self.assertIsInstance(summary[key], int)
