@@ -955,6 +955,16 @@ _AREA_FORM_DOCTYPES = frozenset(
 		"Shift Location",
 		"Activity Type",
 		"Overtime Type",
+		# People (HR Setup)
+		"Employee",
+		"Department",
+		"Designation",
+		# People config masters (Setup dialog)
+		"Employee Group",
+		"Employee Grade",
+		"Branch",
+		"Employment Type",
+		"Identification Document Type",
 	}
 )
 
@@ -1113,4 +1123,23 @@ def get_attendance_summary() -> dict:
 		"absent_today": absent_today,
 		"pending_requests": pending_requests,
 		"checkins_today": checkins_today,
+	}
+
+
+@frappe.whitelist()
+def get_people_summary() -> dict:
+	"""Number-card figures for the People (HR Setup) area header."""
+	t = getdate(today())
+	year_start = t.replace(month=1, day=1)
+
+	total_employees = frappe.db.count("Employee", {"status": "Active"})
+	departments = frappe.db.count("Department")
+	designations = frappe.db.count("Designation")
+	new_this_year = frappe.db.count("Employee", {"date_of_joining": [">=", year_start]})
+
+	return {
+		"total_employees": total_employees,
+		"departments": departments,
+		"designations": designations,
+		"new_this_year": new_this_year,
 	}
