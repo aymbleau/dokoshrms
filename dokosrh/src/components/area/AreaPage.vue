@@ -1,0 +1,98 @@
+<script setup>
+// The shell for an HR functional area (Recruitment, Leaves, …). Driven entirely by
+// a per-area config object: a header with summary number-cards and a Setup gear, a
+// router-driven tab bar, and the active tab's content. Tabs show transactions and
+// core masters (ResourceListTab by default, or a bespoke component); all
+// configuration lives behind the Setup gear (SetupDialog).
+//
+// Active tab comes from the `:tab` route param so tabs are deep-linkable.
+// Area config shape:
+//   { key, label, icon, routeName, basePath,
+//     tabs: [{ name, label, config?, component?, props? }],
+//     setup?: { title, sections },
+//     summary?: { resource, widgets: [{ key, label }] } }
+import { ref, computed, onMounted } from "vue";
+import { useRoute } from "vue-router";
+import { Settings } from "lucide-vue-next";
+import AreaSummaryRow from "@/components/area/AreaSummaryRow.vue";
+import ResourceListTab from "@/components/area/ResourceListTab.vue";
+import SetupDialog from "@/components/area/SetupDialog.vue";
+
+const props = defineProps({
+	area: { type: Object, required: true },
+});
+
+const route = useRoute();
+const tabs = computed(() => props.area.tabs || []);
+const activeTab = computed(
+	() => tabs.value.find((t) => t.name === route.params.tab) || tabs.value[0],
+);
+
+const showSetup = ref(false);
+
+const summaryItems = computed(() => {
+	const summary = props.area.summary;
+	if (!summary) return [];
+	const data = summary.resource?.data || {};
+	return (summary.widgets || []).map((w) => ({
+		key: w.key,
+		label: w.label,
+		value: data[w.key],
+	}));
+});
+
+onMounted(() => {
+	props.area.summary?.resource?.fetch?.();
+});
+</script>
+
+<template>
+	<BPage>
+		<BHeader :title="area.label">
+			<template #actions>
+				<Button v-if="area.setup" variant="subtle" @click="showSetup = true">
+					<template #prefix><Settings class="h-4 w-4" /></template>
+					{{ __("Setup") }}
+				</Button>
+			</template>
+		</BHeader>
+
+		<div class="space-y-4">
+			<AreaSummaryRow
+				v-if="area.summary"
+				:items="summaryItems"
+				:loading="!!area.summary.resource?.loading"
+			/>
+
+			<!-- Tab bar (router-driven, deep-linkable) -->
+			<nav
+				class="flex gap-1 overflow-x-auto border-b border-gray-200"
+				:aria-label="area.label"
+			>
+				<router-link
+					v-for="tab in tabs"
+					:key="tab.name"
+					:to="{ name: area.routeName, params: { tab: tab.name } }"
+					class="whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors"
+					:class="
+						activeTab && activeTab.name === tab.name
+							? 'border-gray-900 text-gray-900'
+							: 'border-transparent text-gray-500 hover:text-gray-800'
+					"
+				>
+					{{ tab.label }}
+				</router-link>
+			</nav>
+
+			<!-- Active tab content -->
+			<component
+				:is="activeTab?.component || ResourceListTab"
+				v-if="activeTab"
+				:config="activeTab.config"
+				v-bind="activeTab.props || {}"
+			/>
+		</div>
+
+		<SetupDialog v-if="area.setup" v-model="showSetup" :setup="area.setup" />
+	</BPage>
+</template>

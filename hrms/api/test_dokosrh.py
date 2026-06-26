@@ -19,9 +19,15 @@ from hrms.api.dokosrh import (
 	_sees_all_employees,
 	_visible_employee_names,
 	get_dashboard,
+	get_doctype_form_fields,
 	get_employee_profile,
 	get_employees,
 	get_org_children,
+	get_profile_settings,
+	get_recruitment_summary,
+	get_single_settings,
+	save_profile_settings,
+	save_single_settings,
 	set_reports_to,
 )
 
@@ -225,3 +231,143 @@ class TestDokosRHVisibility(FrappeTestCase):
 		# rep2 is a descendant of mgr; making mgr report to it would be cyclic.
 		with self.assertRaises(frappe.ValidationError):
 			set_reports_to(self.mgr, self.rep2)
+
+	# -- My Profile settings dialog ------------------------------------------
+
+	def test_get_profile_settings_shape(self):
+		frappe.set_user(self.mgr_user)
+		result = get_profile_settings()
+
+		# User tab: curated fields present, with the computed/login fields locked.
+		user_fields = {f["fieldname"]: f for f in result["user"]["fields"]}
+		self.assertIn("first_name", user_fields)
+		self.assertIn("bio", user_fields)
+		self.assertTrue(user_fields["full_name"]["read_only"])
+		self.assertTrue(user_fields["email"]["read_only"])
+
+		# Employee tabs: one per Tab Break, each a {label, fields} dict with fields.
+		self.assertEqual(result["employee_name"], self.mgr)
+		self.assertIsInstance(result["employee_tabs"], list)
+		self.assertTrue(result["employee_tabs"])
+		first = result["employee_tabs"][0]
+		self.assertIn("label", first)
+		self.assertTrue(first["fields"])
+
+	def test_get_profile_settings_no_employee(self):
+		# A user with no linked Employee still gets the User tab, no employee tabs.
+		user = _make_user(f"{PREFIX}noemp@example.com", ["Employee"])
+		frappe.set_user(user)
+		result = get_profile_settings()
+		self.assertIsNone(result["employee_name"])
+		self.assertEqual(result["employee_tabs"], [])
+		self.assertTrue(result["user"]["fields"])
+
+	def test_save_profile_settings_user(self):
+		frappe.set_user(self.mgr_user)
+		save_profile_settings(user_values={"bio": "On parental leave", "location": "Paris"})
+		self.assertEqual(frappe.db.get_value("User", self.mgr_user, "bio"), "On parental leave")
+		self.assertEqual(frappe.db.get_value("User", self.mgr_user, "location"), "Paris")
+
+	def test_save_profile_settings_ignores_readonly_user(self):
+		frappe.set_user(self.mgr_user)
+		before = frappe.db.get_value("User", self.mgr_user, "email")
+		save_profile_settings(user_values={"email": "hacked@example.com", "full_name": "HACKED"})
+		self.assertEqual(frappe.db.get_value("User", self.mgr_user, "email"), before)
+		self.assertNotEqual(frappe.db.get_value("User", self.mgr_user, "full_name"), "HACKED")
+
+	def test_save_profile_settings_employee_writable(self):
+		# HR User may write level-0 Employee fields on their own record.
+		frappe.set_user(self.hr_user)
+		save_profile_settings(employee_values={"cell_number": "0102030405"})
+		self.assertEqual(frappe.db.get_value("Employee", self.hr, "cell_number"), "0102030405")
+
+	def test_save_profile_settings_ignores_non_writable_employee(self):
+		# A regular employee cannot write a restricted field like ctc via the dialog.
+		frappe.set_user(self.mgr_user)
+		before = frappe.db.get_value("Employee", self.mgr, "ctc")
+		save_profile_settings(employee_values={"ctc": 999999})
+		self.assertEqual(frappe.db.get_value("Employee", self.mgr, "ctc"), before)
+
+	def test_save_profile_settings_targets_only_self(self):
+		# The endpoint accepts no record id — it always operates on the session user.
+		import inspect
+
+		params = set(inspect.signature(save_profile_settings).parameters)
+		self.assertEqual(params, {"user_values", "employee_values"})
+
+
+class TestDokosRHAreaEndpoints(FrappeTestCase):
+	"""Generic area-page endpoints: form schema, Single settings, summaries.
+
+	These are doctype-parameterised, so the key guarantee is the allow-list +
+	permission gate: an arbitrary (non-HR) doctype can never be introspected or
+	written, even by a caller (Administrator) who otherwise has permission on it.
+	"""
+
+	def tearDown(self):
+		frappe.set_user("Administrator")
+
+	# -- get_doctype_form_fields --------------------------------------------
+
+	def test_form_fields_for_allowed_doctype(self):
+		frappe.set_user("Administrator")
+		result = get_doctype_form_fields("Job Opening")
+		self.assertEqual(result["doctype"], "Job Opening")
+		names = {f["fieldname"] for f in result["fields"]}
+		# Editable fields present; layout/table fields excluded.
+		self.assertIn("job_title", names)
+		self.assertIn("status", names)
+		self.assertNotIn("description", names)  # Text Editor is not an editable type
+
+	def test_form_fields_seeds_values_for_edit(self):
+		frappe.set_user("Administrator")
+		opening = frappe.get_doc(
+			{
+				"doctype": "Job Opening",
+				"job_title": f"{PREFIX}opening",
+				"designation": frappe.get_all("Designation", limit=1, pluck="name")[0],
+				"company": erpnext.get_default_company() or frappe.get_all("Company", pluck="name")[0],
+				"status": "Open",
+			}
+		).insert(ignore_permissions=True)
+		result = get_doctype_form_fields("Job Opening", opening.name)
+		values = {f["fieldname"]: f["value"] for f in result["fields"]}
+		self.assertEqual(values["job_title"], f"{PREFIX}opening")
+
+	def test_form_fields_rejects_doctype_outside_allowlist(self):
+		# Administrator HAS read permission on User, so only the allow-list can block it.
+		frappe.set_user("Administrator")
+		with self.assertRaises(frappe.PermissionError):
+			get_doctype_form_fields("User")
+
+	# -- Single settings -----------------------------------------------------
+
+	def test_single_settings_for_allowed_doctype(self):
+		frappe.set_user("Administrator")
+		result = get_single_settings("HR Settings")
+		self.assertEqual(result["doctype"], "HR Settings")
+		self.assertTrue(result["fields"])
+
+	def test_single_settings_rejects_doctype_outside_allowlist(self):
+		frappe.set_user("Administrator")
+		with self.assertRaises(frappe.PermissionError):
+			get_single_settings("System Settings")
+
+	def test_save_single_settings_writes_allowed_field(self):
+		frappe.set_user("Administrator")
+		save_single_settings("HR Settings", values={"standard_working_hours": 7})
+		self.assertEqual(frappe.db.get_single_value("HR Settings", "standard_working_hours"), 7)
+
+	def test_save_single_settings_rejects_doctype_outside_allowlist(self):
+		frappe.set_user("Administrator")
+		with self.assertRaises(frappe.PermissionError):
+			save_single_settings("System Settings", values={"time_zone": "UTC"})
+
+	# -- Recruitment summary -------------------------------------------------
+
+	def test_recruitment_summary_shape(self):
+		frappe.set_user("Administrator")
+		summary = get_recruitment_summary()
+		for key in ("open_openings", "applicants_this_month", "open_interviews", "offers_this_month"):
+			self.assertIn(key, summary)
+			self.assertIsInstance(summary[key], int)

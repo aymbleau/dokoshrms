@@ -731,3 +731,322 @@ def get_employee_profile(employee: str) -> dict:
 		"expenses": expenses,
 		"attendance_requests": attendance_requests,
 	}
+
+
+# ---------------------------------------------------------------------------
+# My Profile settings dialog
+#
+# The /dokosrh "My Profile" entry opens a tabbed settings dialog (Frappe CRM /
+# Builder style): a curated "User" tab, then one tab per Employee Tab Break with
+# every field the caller may read. Writable fields are editable, the rest are
+# shown disabled. Both read and save operate ONLY on the session user's own User
+# and Employee records (names are derived from frappe.session.user, never taken
+# from the client) so there is no IDOR surface. Saves are clamped to the User
+# allow-list and the permission-derived Employee writable set.
+# ---------------------------------------------------------------------------
+
+# Curated, self-editable User fields for the dialog's first tab (display order).
+_USER_TAB_FIELDS = (
+	"first_name",
+	"last_name",
+	"full_name",
+	"email",
+	"username",
+	"language",
+	"time_zone",
+	"phone",
+	"mobile_no",
+	"gender",
+	"birth_date",
+	"location",
+	"bio",
+	"user_image",
+)
+
+# Rendered disabled: full_name is computed from first/last; email is the login.
+_USER_READONLY = frozenset({"full_name", "email"})
+
+# Fieldtypes the dialog can render/edit. Everything else (Table, Section/Column/
+# Tab Break, HTML, Button, Geolocation, Signature, Code, Attach Image, …) is
+# skipped — Attach Image (user_image) shows as the avatar, not as an editor.
+_EDITABLE_FIELD_TYPES = frozenset(
+	{
+		"Data",
+		"Phone",
+		"Select",
+		"Link",
+		"Small Text",
+		"Text",
+		"Long Text",
+		"Check",
+		"Int",
+		"Float",
+		"Currency",
+		"Date",
+		"Datetime",
+		"Time",
+	}
+)
+
+
+def _field_descriptor(df, value, writable: bool) -> dict:
+	"""A single form field for the settings dialog (metadata + current value)."""
+	return {
+		"fieldname": df.fieldname,
+		"label": frappe._(df.label) if df.label else df.fieldname,
+		"fieldtype": df.fieldtype,
+		"options": df.options,
+		"reqd": cint(df.reqd),
+		"read_only": bool(cint(df.read_only) or not writable),
+		"value": value,
+	}
+
+
+def _employee_tabs(employee: str) -> list[dict]:
+	"""Employee fields grouped by Tab Break, filtered to the caller's readable set."""
+	meta = frappe.get_meta("Employee")
+	doc = frappe.get_doc("Employee", employee)
+	readable = set(meta.get_permitted_fieldnames(permission_type="read"))
+	writable = set(meta.get_permitted_fieldnames(permission_type="write"))
+
+	tabs: list[dict] = []
+	current: dict | None = None
+	for df in meta.fields:
+		if df.fieldtype == "Tab Break":
+			current = {"label": frappe._(df.label) if df.label else df.fieldname, "fields": []}
+			tabs.append(current)
+			continue
+		if df.fieldtype not in _EDITABLE_FIELD_TYPES:  # skips Section/Column Break, Table, …
+			continue
+		if df.hidden or df.fieldname not in readable:
+			continue
+		if current is None:  # fields appearing before the first Tab Break
+			current = {"label": frappe._("Details"), "fields": []}
+			tabs.append(current)
+		current["fields"].append(_field_descriptor(df, doc.get(df.fieldname), df.fieldname in writable))
+
+	return [tab for tab in tabs if tab["fields"]]  # drop empty tabs
+
+
+@frappe.whitelist()
+def get_profile_settings() -> dict:
+	"""Field schema + current values for the My Profile settings dialog.
+
+	Always the SESSION user's own User and Employee — no id is accepted from the
+	client. ``employee_name`` is None (and ``employee_tabs`` empty) when the user
+	is not linked to an Employee.
+	"""
+	user_name = frappe.session.user
+	user_meta = frappe.get_meta("User")
+	user_doc = frappe.get_doc("User", user_name)
+	user_fields = []
+	for fieldname in _USER_TAB_FIELDS:
+		df = user_meta.get_field(fieldname)
+		if not df:
+			continue
+		user_fields.append(_field_descriptor(df, user_doc.get(fieldname), fieldname not in _USER_READONLY))
+
+	employee = _session_employee()
+	return {
+		"user": {"name": user_name, "label": frappe._("User"), "fields": user_fields},
+		"employee_name": employee,
+		"employee_tabs": _employee_tabs(employee) if employee else [],
+	}
+
+
+@frappe.whitelist()
+def save_profile_settings(user_values: dict | None = None, employee_values: dict | None = None) -> dict:
+	"""Persist edits to the session user's own User + Employee.
+
+	Only fields the caller may write are applied; anything else in the payload is
+	silently ignored. The endpoint owns access control, so it saves with
+	ignore_permissions=True after clamping the payload.
+	"""
+	user_values = frappe.parse_json(user_values) if user_values else {}
+	employee_values = frappe.parse_json(employee_values) if employee_values else {}
+
+	# User: restrict to the curated, self-editable allow-list.
+	allowed_user = set(_USER_TAB_FIELDS) - set(_USER_READONLY)
+	user_doc = frappe.get_doc("User", frappe.session.user)
+	changed = False
+	for fieldname, value in user_values.items():
+		if fieldname in allowed_user:
+			user_doc.set(fieldname, value)
+			changed = True
+	if changed:
+		user_doc.save(ignore_permissions=True)
+
+	# Employee: restrict to the permission-derived writable set of the OWN record.
+	employee = _session_employee()
+	if employee and employee_values:
+		emp_meta = frappe.get_meta("Employee")
+		writable = set(emp_meta.get_permitted_fieldnames(permission_type="write"))
+		emp_doc = frappe.get_doc("Employee", employee)
+		emp_changed = False
+		for fieldname, value in employee_values.items():
+			df = emp_meta.get_field(fieldname)
+			if df and fieldname in writable and df.fieldtype in _EDITABLE_FIELD_TYPES:
+				emp_doc.set(fieldname, value)
+				emp_changed = True
+		if emp_changed:
+			emp_doc.save(ignore_permissions=True)
+
+	return {"ok": True}
+
+
+# ---------------------------------------------------------------------------
+# Area pages: generic form schema + config-master / Single settings
+#
+# The /dokosrh area pages (Recruitment, Leaves, …) show transactions and core
+# masters as TABS (listed/created/edited directly through generic Frappe
+# document/list resources, which Frappe permission-checks). The "Setup" gear on
+# each area edits Type/Category/Template config masters and Single settings via
+# the dialogs below.
+#
+# The two generic, doctype-parameterised endpoints (``get_doctype_form_fields``
+# and the Single-settings pair) are guarded two ways: the ``doctype`` argument
+# must be in an explicit HRMS allow-list (no arbitrary-doctype introspection),
+# AND the caller must hold the matching Frappe permission. They never use
+# ignore_permissions.
+# ---------------------------------------------------------------------------
+
+# DocTypes whose create/edit form schema the area pages may request. Explicit on
+# purpose: a curated HR/Recruitment set, never a wildcard. New areas extend this.
+_AREA_FORM_DOCTYPES = frozenset(
+	{
+		# Recruitment
+		"Staffing Plan",
+		"Job Requisition",
+		"Job Opening",
+		"Job Applicant",
+		"Job Offer",
+		"Interview",
+		"Interview Feedback",
+		"Employee Referral",
+		"Appointment Letter",
+		# Recruitment config masters (Setup dialog)
+		"Interview Type",
+		"Interview Round",
+		"Job Applicant Source",
+		"Appointment Letter Template",
+		"Job Offer Term Template",
+	}
+)
+
+# Single (issingle) settings doctypes editable from an area Setup gear.
+_AREA_SINGLE_DOCTYPES = frozenset(
+	{
+		"HR Settings",
+	}
+)
+
+
+def _assert_area_doctype(doctype: str, allowed: frozenset, perm: str) -> None:
+	"""Gate a doctype-parameterised area endpoint: allow-list + Frappe permission."""
+	if doctype not in allowed:
+		frappe.throw(
+			frappe._("{0} is not available here.").format(doctype),
+			frappe.PermissionError,
+		)
+	if not frappe.has_permission(doctype, ptype=perm):
+		raise frappe.PermissionError
+
+
+def _form_field_descriptors(meta, doc=None) -> list[dict]:
+	"""Editable, non-hidden form fields for a create/edit dialog, in layout order.
+
+	Reuses ``_field_descriptor``. ``doc`` (optional) seeds current values for edit;
+	for a blank create form the values are None. Layout breaks, tables and other
+	non-editable fieldtypes are skipped, mirroring the My Profile dialog.
+	"""
+	writable = set(meta.get_permitted_fieldnames(permission_type="write"))
+	fields = []
+	for df in meta.fields:
+		if df.fieldtype not in _EDITABLE_FIELD_TYPES:
+			continue
+		if df.hidden:
+			continue
+		value = doc.get(df.fieldname) if doc else None
+		fields.append(_field_descriptor(df, value, df.fieldname in writable))
+	return fields
+
+
+@frappe.whitelist()
+def get_doctype_form_fields(doctype: str, name: str | None = None) -> dict:
+	"""Field schema (and, for ``name``, current values) for an area create/edit dialog.
+
+	Restricted to the HR/Recruitment ``_AREA_FORM_DOCTYPES`` allow-list and the
+	caller's read permission. Used by the generic ResourceFormDialog for the long
+	tail of simple masters; rich transactions use bespoke dialogs instead.
+	"""
+	_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, "read")
+	meta = frappe.get_meta(doctype)
+	doc = frappe.get_doc(doctype, name) if name else None
+	return {
+		"doctype": doctype,
+		"name": name,
+		"title_field": meta.title_field or "name",
+		"is_submittable": bool(meta.is_submittable),
+		"fields": _form_field_descriptors(meta, doc),
+	}
+
+
+@frappe.whitelist()
+def get_single_settings(doctype: str) -> dict:
+	"""Field schema + current values for an allow-listed Single settings doctype."""
+	_assert_area_doctype(doctype, _AREA_SINGLE_DOCTYPES, "read")
+	meta = frappe.get_meta(doctype)
+	doc = frappe.get_single(doctype)
+	return {"doctype": doctype, "fields": _form_field_descriptors(meta, doc)}
+
+
+@frappe.whitelist()
+def save_single_settings(doctype: str, values: dict | str | None = None) -> dict:
+	"""Persist edits to an allow-listed Single settings doctype.
+
+	Clamps the payload to the caller's writable, editable-type fields; anything
+	else is ignored. Requires write permission on the Single.
+	"""
+	_assert_area_doctype(doctype, _AREA_SINGLE_DOCTYPES, "write")
+	values = frappe.parse_json(values) if values else {}
+
+	meta = frappe.get_meta(doctype)
+	writable = set(meta.get_permitted_fieldnames(permission_type="write"))
+	doc = frappe.get_single(doctype)
+	changed = False
+	for fieldname, value in values.items():
+		df = meta.get_field(fieldname)
+		if df and fieldname in writable and df.fieldtype in _EDITABLE_FIELD_TYPES:
+			doc.set(fieldname, value)
+			changed = True
+	if changed:
+		doc.save()
+	return {"ok": True}
+
+
+# ---------------------------------------------------------------------------
+# Recruitment area summary widgets
+# ---------------------------------------------------------------------------
+
+
+@frappe.whitelist()
+def get_recruitment_summary() -> dict:
+	"""Number-card figures for the Recruitment area header.
+
+	Read-only counts via permission-checked ``frappe.db.count`` (the caller needs
+	read on each doctype; HR roles do). Returns a flat dict the SPA renders as
+	SummaryWidget cards.
+	"""
+	month_start = getdate(today()).replace(day=1)
+
+	open_openings = frappe.db.count("Job Opening", {"status": "Open"})
+	applicants_this_month = frappe.db.count("Job Applicant", {"creation": [">=", month_start]})
+	open_interviews = frappe.db.count("Interview", {"status": "Pending"})
+	offers_this_month = frappe.db.count("Job Offer", {"creation": [">=", month_start]})
+
+	return {
+		"open_openings": open_openings,
+		"applicants_this_month": applicants_this_month,
+		"open_interviews": open_interviews,
+		"offers_this_month": offers_this_month,
+	}
