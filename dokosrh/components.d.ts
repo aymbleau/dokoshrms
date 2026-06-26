@@ -18,6 +18,7 @@ declare module 'vue' {
     AreaPage: typeof import('./src/components/area/AreaPage.vue')['default']
     AreaSummaryRow: typeof import('./src/components/area/AreaSummaryRow.vue')['default']
     AttendanceRequestDialog: typeof import('./src/components/attendance/AttendanceRequestDialog.vue')['default']
+    AttendanceToolDialog: typeof import('./src/components/attendance/AttendanceToolDialog.vue')['default']
     ConfigMasterList: typeof import('./src/components/area/ConfigMasterList.vue')['default']
     EmployeeDialog: typeof import('./src/components/people/EmployeeDialog.vue')['default']
     ExpenseClaimDialog: typeof import('./src/components/expense/ExpenseClaimDialog.vue')['default']

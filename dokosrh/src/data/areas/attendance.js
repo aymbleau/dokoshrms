@@ -2,6 +2,7 @@
 // /attendance). Transactions are tabs; shift/activity/overtime configuration lives
 // behind the Setup gear. Summary cards from hrms.api.dokosrh.get_attendance_summary.
 import { createResource } from "frappe-ui";
+import AttendanceToolDialog from "@/components/attendance/AttendanceToolDialog.vue";
 
 const attendanceSummary = createResource({ url: "hrms.api.dokosrh.get_attendance_summary" });
 
@@ -21,6 +22,22 @@ export const attendanceArea = {
 			{ key: "checkins_today", label: __("Check-ins today") },
 		],
 	},
+
+	// Bulk tools: Mark attendance is a native in-app dialog; the CSV/grid-heavy
+	// desk tools are surfaced as hand-offs until they get bespoke ports.
+	tools: [
+		{ key: "mark-attendance", label: __("Mark attendance"), dialog: AttendanceToolDialog },
+		{
+			key: "upload-attendance",
+			label: __("Upload attendance (desk)"),
+			href: "/app/upload-attendance",
+		},
+		{
+			key: "shift-assignment-tool",
+			label: __("Shift assignment tool (desk)"),
+			href: "/app/shift-assignment-tool",
+		},
+	],
 
 	tabs: [
 		{
