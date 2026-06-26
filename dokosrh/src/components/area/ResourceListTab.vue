@@ -108,7 +108,12 @@ function cellValue(row, col) {
 					<tr
 						class="border-b border-gray-200 bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500"
 					>
-						<th v-for="col in columns" :key="col.key" class="px-3 py-2 font-medium">
+						<th
+							v-for="col in columns"
+							:key="col.key"
+							scope="col"
+							class="px-3 py-2 font-medium"
+						>
 							{{ col.label }}
 						</th>
 					</tr>
@@ -117,8 +122,13 @@ function cellValue(row, col) {
 					<tr
 						v-for="row in rows"
 						:key="row.name"
-						class="cursor-pointer border-b border-gray-100 last:border-0 hover:bg-gray-50"
+						role="button"
+						tabindex="0"
+						:aria-label="`${__('Open')} ${row[columns[0].key] || row.name}`"
+						class="cursor-pointer border-b border-gray-100 last:border-0 hover:bg-gray-50 focus:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 						@click="openRow(row)"
+						@keydown.enter.prevent="openRow(row)"
+						@keydown.space.prevent="openRow(row)"
 					>
 						<td v-for="col in columns" :key="col.key" class="px-3 py-2 text-gray-800">
 							<StatusBadge
