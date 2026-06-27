@@ -22,8 +22,15 @@ export const session = reactive({
 	user: computed(() => userResource.data),
 	employee: computed(() => employeeResource.data),
 	roles: computed(() => userResource.data?.roles || []),
-	// Anyone with an HR role gets the admin/approval surfaces.
-	isHR: computed(() => (userResource.data?.roles || []).some((r) => HR_ROLES.includes(r))),
+	// Anyone with an HR role — and Administrator — gets the admin/approval surfaces.
+	// Mirrors the backend _sees_all_employees(), which special-cases Administrator;
+	// without this an admin without an explicit HR role sees none of the HR areas.
+	isHR: computed(() => {
+		const data = userResource.data;
+		if (!data) return false;
+		if (data.name === "Administrator") return true;
+		return (data.roles || []).some((r) => HR_ROLES.includes(r));
+	}),
 });
 
 export function hasRole(role) {
