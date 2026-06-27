@@ -47,6 +47,9 @@ export default defineConfig({
 		dedupe: ["frappe-ui", "vue", "vue-router"],
 	},
 	optimizeDeps: {
-		include: ["feather-icons", "tailwind.config.js"],
+		include: ["feather-icons", "tailwind.config.js", "frappe-ui", "socket.io-client", "debug"],
+		esbuildOptions: {
+			external: ["~icons/*"],
+		},
 	},
 });
