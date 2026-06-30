@@ -1,12 +1,10 @@
 <script setup>
-// My Attendance — month summary, check-in/out, shifts, and requests.
+// My Attendance — calendar, check-in/out, shifts, and requests.
 import { ref, computed, onMounted, watch } from "vue";
 import { toast } from "frappe-ui";
 import { LogIn, LogOut, Plus } from "lucide-vue-next";
-import dayjs from "@/utils/dayjs";
 import { session } from "@/data/session";
 import {
-	attendanceCalendar,
 	myShifts,
 	myShiftRequests,
 	myAttendanceRequests,
@@ -18,20 +16,11 @@ import {
 import { formatDate, formatDateRange } from "@/utils/format";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
+import AttendanceCalendar from "@/components/attendance/AttendanceCalendar.vue";
 import AttendanceRequestDialog from "@/components/attendance/AttendanceRequestDialog.vue";
 
 const showDialog = ref(false);
 const hasEmployee = computed(() => !!session.employee?.name);
-const monthLabel = computed(() => dayjs().format("MMMM YYYY"));
-
-// Roll the date->status map into status counts for the month summary.
-const summary = computed(() => {
-	const counts = {};
-	for (const status of Object.values(attendanceCalendar.data || {})) {
-		counts[status] = (counts[status] || 0) + 1;
-	}
-	return Object.entries(counts);
-});
 
 const shifts = computed(() => myShifts.data || []);
 const shiftRequests = computed(() => myShiftRequests.data || []);
@@ -101,28 +90,8 @@ async function withdraw(doctype, name) {
 		/>
 
 		<template v-else>
-			<!-- Month summary -->
-			<section>
-				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-700">
-					{{ __("This month") }} · {{ monthLabel }}
-				</h3>
-				<AppEmptyState
-					v-if="!summary.length && !attendanceCalendar.loading"
-					icon="clock"
-					:title="__('No attendance yet')"
-					:description="__('Marked attendance for this month will appear here.')"
-				/>
-				<div v-else class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-					<div
-						v-for="[status, count] in summary"
-						:key="status"
-						class="rounded-lg border border-gray-200 bg-white p-4"
-					>
-						<div class="text-2xl font-semibold text-gray-900">{{ count }}</div>
-						<div class="mt-1 text-xs font-medium text-gray-500">{{ __(status) }}</div>
-					</div>
-				</div>
-			</section>
+			<!-- Calendar -->
+			<AttendanceCalendar />
 
 			<!-- Shifts -->
 			<section v-if="shifts.length">
