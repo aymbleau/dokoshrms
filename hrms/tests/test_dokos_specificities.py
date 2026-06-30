@@ -11,10 +11,18 @@ or "inline // @dokos in <path>" for JS/Vue/HTML behaviour that has no Python tes
 
 Employee Advance
 - repay_unclaimed_amount_from_salary -> "Paid" status (not "Partially Paid")  -> HERE (TestEmployeeAdvanceDokos)
+
+Leave Application
+- get_number_of_leave_days routes through the regional hook (FR jours ouvrables/ouvrés
+  bookend counting) instead of a naive date_diff  -> HERE (TestLeaveDaysRegionalHookDokos)
 """
+
+from unittest.mock import patch
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
+
+import hrms.hr.doctype.leave_application.leave_application as leave_application
 
 
 class TestEmployeeAdvanceDokos(FrappeTestCase):
@@ -50,3 +58,32 @@ class TestEmployeeAdvanceDokos(FrappeTestCase):
 		advance.set_status(update=False)
 
 		self.assertEqual(advance.status, "Partially Paid")
+
+
+class TestLeaveDaysRegionalHookDokos(FrappeTestCase):
+	"""@dokos: get_number_of_leave_days must delegate to the regional hook
+	get_regional_number_of_leave_days(), which France overrides to count leave in
+	jours ouvrables / jours ouvrés using bookend dates (hrms/regional/france/hr/utils.py,
+	wired in hooks.py). A port that mirrors upstream (e.g. the permission-check PR #4768)
+	inlines `number_of_days = date_diff(to_date, from_date) + 1` and silently bypasses the
+	regional calculation, breaking FR leave-day counts."""
+
+	def test_get_number_of_leave_days_routes_through_regional_hook(self):
+		regional_result = 3.5  # value the regional bookend logic would return, != date_diff
+		with (
+			patch.object(leave_application, "validate_leave_access", return_value=None),
+			patch.object(
+				leave_application,
+				"get_regional_number_of_leave_days",
+				return_value=(regional_result, True),
+			) as mock_regional,
+		):
+			result = leave_application.get_number_of_leave_days(
+				"EMP-TEST", "Casual Leave", "2026-01-01", "2026-01-05"
+			)
+
+		# The regional hook must be consulted...
+		mock_regional.assert_called_once()
+		# ...and when it reports has_been_calculated=True its result is returned verbatim.
+		# The broken (inlined) version never calls the hook and returns date_diff+1 == 5.
+		self.assertEqual(result, regional_result)
