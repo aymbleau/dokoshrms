@@ -116,17 +116,23 @@ router.beforeEach((to, from, next) => {
 	next();
 });
 
-// Role guard: keep non-HR users out of admin/approval routes.
+// Role and session guard: protect all routes from expired/Guest sessions, and restrict HR routes.
 router.beforeEach(async (to) => {
-	if (!to.meta?.requiresHR) return true;
-	// On a hard refresh straight onto an HR route, roles may not be loaded yet.
+	// Ensure current user info is fetched before resolving any route.
 	if (!userResource.fetched) {
 		try {
 			await userResource.promise;
 		} catch {
-			// fall through to the redirect below
+			// fall through to the Guest check below
 		}
 	}
+	if (userResource.data?.name === "Guest") {
+		window.location.href = `/login?redirect-to=${encodeURIComponent(
+			"/dokosrh" + to.fullPath,
+		)}`;
+		return false;
+	}
+	if (!to.meta?.requiresHR) return true;
 	return session.isHR ? true : { name: "Home" };
 });
 

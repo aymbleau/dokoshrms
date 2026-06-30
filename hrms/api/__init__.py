@@ -62,6 +62,11 @@ def get_current_employee_info() -> dict:
 		],
 		as_dict=True,
 	)
+	# No active employee linked to this user — return an empty payload rather than
+	# raising, so callers can cleanly distinguish "no employee" from a server error.
+	if not employee:
+		return {}
+
 	employee["country"] = frappe.db.get_value("Company", employee.company, "country")
 	return employee
 

@@ -6,8 +6,10 @@ import { Plus } from "lucide-vue-next";
 import { session } from "@/data/session";
 import { leaveBalance, myLeaves, withdrawRequest, fetchLeaveData } from "@/data/leave";
 import { formatNumber, formatDateRange, formatDate } from "@/utils/format";
+import dayjs from "@/utils/dayjs";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
+import LeaveCalendar from "@/components/leave/LeaveCalendar.vue";
 import LeaveRequestDialog from "@/components/leave/LeaveRequestDialog.vue";
 
 const showDialog = ref(false);
@@ -15,6 +17,15 @@ const showDialog = ref(false);
 const balances = computed(() => Object.entries(leaveBalance.data || {}));
 const leaves = computed(() => myLeaves.data || []);
 const hasEmployee = computed(() => !!session.employee?.name);
+
+// Leaves whose end is today or later, soonest first — a quick "what's coming up".
+const upcomingLeaves = computed(() => {
+	const today = dayjs().startOf("day");
+	return (myLeaves.data || [])
+		.filter((l) => dayjs(l.to_date).isSameOrAfter(today, "day"))
+		.sort((a, b) => dayjs(a.from_date).valueOf() - dayjs(b.from_date).valueOf())
+		.slice(0, 5);
+});
 
 function loadAll() {
 	if (!hasEmployee.value) return;
@@ -94,6 +105,33 @@ async function withdraw(leave) {
 						</div>
 					</div>
 				</div>
+			</section>
+
+			<!-- Calendar -->
+			<LeaveCalendar />
+
+			<!-- Upcoming -->
+			<section v-if="upcomingLeaves.length">
+				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-700">
+					{{ __("Upcoming leaves") }}
+				</h3>
+				<ul class="space-y-2">
+					<li
+						v-for="leave in upcomingLeaves"
+						:key="leave.name"
+						class="flex items-center justify-between gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5"
+					>
+						<div class="min-w-0">
+							<div class="truncate text-sm font-medium text-gray-900">
+								{{ __(leave.leave_type) }}
+							</div>
+							<div class="text-xs text-gray-500">
+								{{ formatDateRange(leave.from_date, leave.to_date) }}
+							</div>
+						</div>
+						<StatusBadge :status="leave.status" />
+					</li>
+				</ul>
 			</section>
 
 			<!-- History -->

@@ -1,14 +1,26 @@
 <script setup>
 // Attendance request dialog (Work From Home / On Duty).
-import { reactive, computed } from "vue";
+import { reactive, computed, watch } from "vue";
 import { Dialog, FormControl, ErrorMessage, toast } from "frappe-ui";
 import { createAttendanceRequest } from "@/data/attendance";
 
 const open = defineModel({ type: Boolean, default: false });
+const props = defineProps({
+	// Optional { from_date, to_date } to pre-seed the form (e.g. from a calendar day).
+	defaults: { type: Object, default: null },
+});
 const emit = defineEmits(["submitted"]);
 
 const blank = () => ({ from_date: "", to_date: "", reason: "Work From Home", explanation: "" });
 const form = reactive(blank());
+
+// Seed the date fields from `defaults` each time the dialog opens.
+watch(open, (isOpen) => {
+	if (isOpen && props.defaults) {
+		if (props.defaults.from_date) form.from_date = props.defaults.from_date;
+		if (props.defaults.to_date) form.to_date = props.defaults.to_date;
+	}
+});
 const error = computed(
 	() => createAttendanceRequest.error?.messages?.[0] || createAttendanceRequest.error?.message,
 );

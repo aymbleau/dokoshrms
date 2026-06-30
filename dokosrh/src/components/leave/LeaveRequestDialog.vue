@@ -6,6 +6,10 @@ import { Dialog, FormControl, ErrorMessage, toast } from "frappe-ui";
 import { leaveTypes, leaveApprovalDetails, applyLeave } from "@/data/leave";
 
 const open = defineModel({ type: Boolean, default: false });
+const props = defineProps({
+	// Optional { from_date, to_date } to pre-seed the form (e.g. from a calendar day).
+	defaults: { type: Object, default: null },
+});
 const emit = defineEmits(["submitted"]);
 
 const blank = () => ({
@@ -18,6 +22,14 @@ const blank = () => ({
 	leave_approver: "",
 });
 const form = reactive(blank());
+
+// Seed the date fields from `defaults` each time the dialog opens.
+watch(open, (isOpen) => {
+	if (isOpen && props.defaults) {
+		if (props.defaults.from_date) form.from_date = props.defaults.from_date;
+		if (props.defaults.to_date) form.to_date = props.defaults.to_date;
+	}
+});
 const error = computed(() => applyLeave.error?.messages?.[0] || applyLeave.error?.message);
 
 const leaveTypeOptions = computed(() =>
