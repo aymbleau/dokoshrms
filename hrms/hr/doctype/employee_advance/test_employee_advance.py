@@ -206,10 +206,7 @@ class TestEmployeeAdvance(HRMSTestSuite):
 
 	def test_advance_return_on_payroll_submission(self):
 		company_doc = frappe.get_doc("Company", "_Test Company")
-		frappe.db.set_value("Account", company_doc.default_payroll_payable_account, "account_type", "Payable")
 		employee = make_employee("test_repay_unclaimed_amount@payroll.com", company=company_doc.name)
-
-		setup_salary_structure(employee, company_doc)
 
 		advance = make_employee_advance(
 			employee,
@@ -218,42 +215,11 @@ class TestEmployeeAdvance(HRMSTestSuite):
 		make_payment_entry(advance)
 		advance.reload()
 
-		# Advance deduction component
-		component = create_salary_component(
-			"Advance Salary",
-			**{"type": "Deduction"},
-		)
-		component.append(
-			"accounts",
-			{
-				"company": company_doc.name,
-				"account": "Employee Advances - _TC",
-			},
-		)
-		component.save()
-
-		# Create Additional Salary for repayment
-		additional_salary = create_return_through_additional_salary(advance)
-		additional_salary.salary_component = component.name
-		additional_salary.payroll_date = nowdate()
-		additional_salary.amount = advance.paid_amount
-		additional_salary.submit()
-
-		# Process payroll
-		dates = get_start_end_dates("Monthly", nowdate())
-		payroll_entry = make_payroll_entry(
-			start_date=dates.start_date,
-			end_date=dates.end_date,
-			payable_account=company_doc.default_payroll_payable_account,
-			currency=company_doc.default_currency,
-			company=company_doc.name,
-			cost_center="Main - _TC",
-		)
-
+		payroll_details = create_payroll_for_advance_return(employee, company_doc, advance)
 		salary_slip_name = frappe.db.get_value(
 			"Salary Slip",
 			{
-				"payroll_entry": payroll_entry.name,
+				"payroll_entry": payroll_details.payroll_entry,
 				"employee": employee,
 			},
 			"name",
@@ -263,14 +229,19 @@ class TestEmployeeAdvance(HRMSTestSuite):
 
 		# Verify advance deduction in salary slip
 		deduction_row = next(
-			(row for row in salary_slip.deductions if row.salary_component == component.name), None
+			(
+				row
+				for row in salary_slip.deductions
+				if row.salary_component == payroll_details.advance_component
+			),
+			None,
 		)
 		self.assertIsNotNone(
 			deduction_row,
 			"Salary advance deduction not found",
 		)
 		self.assertEqual(flt(deduction_row.amount), flt(advance.paid_amount))
-		self.assertEqual(deduction_row.additional_salary, additional_salary.name)
+		self.assertEqual(deduction_row.additional_salary, payroll_details.additional_salary)
 		advance.reload()
 		self.assertEqual(advance.status, "Returned")
 

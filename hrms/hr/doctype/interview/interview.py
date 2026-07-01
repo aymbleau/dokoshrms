@@ -341,7 +341,7 @@ def send_daily_feedback_reminder():
 
 
 @frappe.whitelist()
-def get_expected_skill_set(interview_type: str):
+def get_expected_skill_set(interview_type: str) -> list[dict]:
 	frappe.has_permission("Interview Type", "read", interview_type, throw=True)
 	return frappe.get_all(
 		"Expected Skill Set", filters={"parent": interview_type}, fields=["skill"], order_by="idx"
