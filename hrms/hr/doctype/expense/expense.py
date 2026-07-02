@@ -77,7 +77,7 @@ class Expense(Document):
 
 
 @frappe.whitelist()
-def make_expense_claim(source_name: str, target_doc=None):
+def make_expense_claim(source_name: str, target_doc: str | Document | None = None) -> Document:
 	def update_item(obj, target, source_parent):
 		target.description = source_parent.description
 		target.project = source_parent.project
