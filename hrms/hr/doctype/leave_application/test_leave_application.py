@@ -499,11 +499,11 @@ class TestLeaveApplication(HRMSTestSuite):
 
 		from frappe.utils.user import add_role
 
-		add_role("test@example.com", "Employee")
-		frappe.set_user("test@example.com")
-
 		# allocate leave covering today so the applications aren't rejected for
-		# being outside the allocation period
+		# being outside the allocation period. Create it as Administrator (before
+		# switching to the employee), like every other allocation setup in this
+		# file: make_allocation_record submits the Leave Allocation, which the
+		# plain Employee user isn't allowed to do.
 		date = getdate()
 		make_allocation_record(
 			employee=get_employee().name,
@@ -511,6 +511,9 @@ class TestLeaveApplication(HRMSTestSuite):
 			from_date=get_year_start(date),
 			to_date=get_year_ending(date),
 		)
+
+		add_role("test@example.com", "Employee")
+		frappe.set_user("test@example.com")
 
 		# full day leave on today (half_day_date stays NULL)
 		application = self.get_application(self.leave_application)
