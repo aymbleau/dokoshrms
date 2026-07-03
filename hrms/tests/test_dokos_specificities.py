@@ -15,6 +15,10 @@ Employee Advance
 Leave Application
 - get_number_of_leave_days routes through the regional hook (FR jours ouvrables/ouvrés
   bookend counting) instead of a naive date_diff  -> HERE (TestLeaveDaysRegionalHookDokos)
+
+hooks.py identity
+- required_apps=["erpnext"] (dokos fork, not "frappe/erpnext"), Dokos source_link / logo,
+  app title "HR", app_home "/desk/people"  -> HERE (TestHrmsHooksIdentityDokos)
 """
 
 from unittest.mock import patch
@@ -87,3 +91,27 @@ class TestLeaveDaysRegionalHookDokos(FrappeTestCase):
 		# ...and when it reports has_been_calculated=True its result is returned verbatim.
 		# The broken (inlined) version never calls the hook and returns date_diff+1 == 5.
 		self.assertEqual(result, regional_result)
+
+
+class TestHrmsHooksIdentityDokos(FrappeTestCase):
+	"""@dokos: hrms/hooks.py carries the Dokos identity — required_apps = ["erpnext"]
+	(dokos's erpnext fork, not upstream's "frappe/erpnext"), the Dokos source_link and
+	logo, the app title "HR" and app_home "/desk/people". The workspace re-export port
+	(upstream PR #4818) clobbered the hooks header with upstream Frappe values; guard the
+	identity so a future re-export/port cannot silently drop it again."""
+
+	def test_hooks_keep_dokos_identity(self):
+		from hrms import hooks
+
+		self.assertEqual(
+			hooks.required_apps,
+			["erpnext"],
+			'@dokos: hrms must require the dokos "erpnext" fork, not upstream "frappe/erpnext".',
+		)
+		self.assertIn("gitlab.com/dokos/hrms", hooks.source_link)
+		self.assertEqual(hooks.app_logo_url, "/assets/hrms/images/dokos-hr-logo.svg")
+		self.assertEqual(hooks.app_home, "/desk/people")
+
+		apps_entry = next(a for a in hooks.add_to_apps_screen if a["name"] == "hrms")
+		self.assertEqual(apps_entry["title"], "HR")
+		self.assertEqual(apps_entry["logo"], "/assets/hrms/images/dokos-hr-logo.svg")
