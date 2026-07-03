@@ -528,6 +528,9 @@ class LeaveApplication(Document, PWANotificationsMixin):
 			)
 
 	def validate_leave_overlap(self):
+		# @dokos/@lne: delegate to the module-level, @allow_regional validate_leave_overlap so
+		# the France regional override (regional_overrides["France"], hooks.py) still applies.
+		# The fix (require d.half_day and use inclusive date bounds) lives in that function.
 		validate_leave_overlap(self)
 
 	def get_total_leaves_on_half_day(self):
@@ -1672,10 +1675,10 @@ def validate_leave_overlap(leave_application):
 	for d in frappe.db.sql(
 		"""
 		select
-			name, leave_type, posting_date, from_date, to_date, total_leave_days, half_day_date
+			name, leave_type, posting_date, from_date, to_date, total_leave_days, half_day, half_day_date
 		from `tabLeave Application`
 		where employee = %(employee)s and docstatus < 2 and status in ('Open', 'Approved')
-		and to_date > %(from_date)s and from_date < %(to_date)s
+		and to_date >= %(from_date)s and from_date <= %(to_date)s
 		and name != %(name)s""",
 		{
 			"employee": leave_application.employee,
@@ -1687,6 +1690,7 @@ def validate_leave_overlap(leave_application):
 	):
 		if (
 			cint(leave_application.half_day) == 1
+			and cint(d.half_day) == 1
 			and getdate(leave_application.half_day_date) == getdate(d.half_day_date)
 			and (
 				flt(leave_application.total_leave_days) == 0.5
