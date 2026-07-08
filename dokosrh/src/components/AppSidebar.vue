@@ -2,13 +2,27 @@
 // Dokos RH sidebar navigation (dokos-ui BLayout side slot).
 // Role-aware: every employee sees self-service links; HR roles additionally see
 // the admin/approval surfaces.
-import { BSidebarLink } from "dokos-ui";
+import { BSidebarLink, BSidebarBrand } from "dokos-ui";
 import { session } from "@/data/session";
-import { openProfileSettings } from "@/data/profileSettings";
+import { useUserMenu } from "@/data/userMenu";
 import AppSidebarGroup from "@/components/AppSidebarGroup.vue";
+
+// Served by Frappe at runtime from hrms/public/images; kept as a runtime string
+// so Vite doesn't try to resolve it as a bundled asset at build time.
+const logoUrl = "/assets/hrms/images/dokos-hr-logo.svg";
+
+const { options } = useUserMenu();
 </script>
 
 <template>
+	<!-- Brand: logo + current user, opening the user menu (desktop only; the
+	mobile sidebar collapses to a bottom tab bar, where the menu lives on the
+	topbar avatar instead). -->
+	<BSidebarBrand :title="session.user?.full_name" :options="options">
+		<template #logo><img :src="logoUrl" alt="" class="h-7" /></template>
+		{{ session.user?.full_name }}
+	</BSidebarBrand>
+
 	<!-- Labels collapse to icons-only on mobile (the bottom tab bar); kept in the
 	a11y tree via sr-only so screen readers still announce each destination. -->
 	<BSidebarLink :to="{ name: 'Home' }" icon="home">
@@ -172,10 +186,4 @@ import AppSidebarGroup from "@/components/AppSidebarGroup.vue";
 			</AppSidebarGroup>
 		</div>
 	</template>
-
-	<div class="max-md:hidden flex-1 grow" />
-	<hr class="max-md:hidden" />
-	<BSidebarLink as="button" icon="user" @click="openProfileSettings()">
-		<span class="max-md:sr-only">{{ __("My Profile") }}</span>
-	</BSidebarLink>
 </template>
