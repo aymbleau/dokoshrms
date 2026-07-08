@@ -18,6 +18,7 @@ import {
 	setConfig,
 } from "frappe-ui";
 import { registerDokosUi } from "./dokos-ui";
+import { initTheme } from "./data/theme";
 
 import "./index.css";
 
@@ -47,5 +48,8 @@ registerDokosUi(app);
 for (const key in globalComponents) {
 	app.component(key, globalComponents[key]);
 }
+
+// Apply the stored/system theme before mount to avoid a flash of the wrong theme.
+initTheme();
 
 app.mount("#app");

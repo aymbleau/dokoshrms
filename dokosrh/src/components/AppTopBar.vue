@@ -1,32 +1,30 @@
 <script setup>
-// Dokos RH topbar (dokos-ui BLayout top slot): logo + current user.
-import { RouterLink } from "vue-router";
+// Dokos RH topbar (dokos-ui BLayout top slot). The logo and user menu live in
+// the sidebar brand on desktop; on mobile the sidebar collapses to a bottom bar
+// and hides the brand, so the topbar carries the user menu via the avatar.
+import { Dropdown } from "frappe-ui";
 import { BAvatar } from "dokos-ui";
 import { session } from "@/data/session";
+import { useUserMenu } from "@/data/userMenu";
 
-// Served by Frappe at runtime from hrms/public/images; kept as a runtime string
-// so Vite doesn't try to resolve it as a bundled asset at build time.
-const logoUrl = "/assets/hrms/images/dokos-hr-logo.svg";
+const { options } = useUserMenu();
 </script>
 
 <template>
-	<RouterLink
-		to="/"
-		class="flex items-center gap-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500"
-	>
-		<img :src="logoUrl" alt="" class="h-7" />
-		<span class="sr-only">{{ __("Dokos RH") }}</span>
-	</RouterLink>
-
-	<div class="ml-auto flex items-center gap-3">
-		<span v-if="session.user" class="max-sm:sr-only text-sm text-gray-700">
-			{{ session.user.full_name }}
-		</span>
-		<BAvatar
-			v-if="session.user"
-			:label="session.user.full_name"
-			:image="session.user.user_image"
-			size="sm"
-		/>
+	<!-- Mobile only: on desktop the identity + menu live in the sidebar brand. -->
+	<div v-if="session.user" class="ml-auto md:hidden">
+		<Dropdown :options="options">
+			<button
+				type="button"
+				:aria-label="session.user.full_name"
+				class="flex items-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500"
+			>
+				<BAvatar
+					:label="session.user.full_name"
+					:image="session.user.user_image"
+					size="sm"
+				/>
+			</button>
+		</Dropdown>
 	</div>
 </template>

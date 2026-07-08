@@ -40,3 +40,15 @@ export const session = reactive({
 export function hasRole(role) {
 	return (userResource.data?.roles || []).includes(role);
 }
+
+// Ends the Frappe session, then sends the user to the login page.
+const logoutResource = createResource({
+	url: "logout",
+	onSuccess: () => {
+		window.location.href = "/login";
+	},
+});
+
+export function logout() {
+	logoutResource.submit();
+}
