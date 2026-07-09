@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
-import { session, userResource } from "@/data/session";
+import { redirectToLogin, session, userResource } from "@/data/session";
 
 const routes = [
 	{
@@ -108,9 +108,7 @@ router.beforeEach((to, from, next) => {
 	const cookies = new URLSearchParams(document.cookie.split("; ").join("&"));
 	const user = cookies.get("user_id");
 	if (!user || user === "Guest") {
-		window.location.href = `/login?redirect-to=${encodeURIComponent(
-			"/dokosrh" + to.fullPath,
-		)}`;
+		redirectToLogin("/dokosrh" + to.fullPath);
 		return;
 	}
 	next();
@@ -126,10 +124,11 @@ router.beforeEach(async (to) => {
 			// fall through to the Guest check below
 		}
 	}
-	if (userResource.data?.name === "Guest") {
-		window.location.href = `/login?redirect-to=${encodeURIComponent(
-			"/dokosrh" + to.fullPath,
-		)}`;
+	// `session.user` unwraps userResource's `{ message: … }` envelope. Reading `.name`
+	// straight off `.data` always yielded undefined, so this guard never fired; a
+	// rejected fetch (dead session) also leaves `.data` null, hence the `!user` case.
+	if (!session.user || session.user.name === "Guest") {
+		redirectToLogin("/dokosrh" + to.fullPath);
 		return false;
 	}
 	if (!to.meta?.requiresHR) return true;

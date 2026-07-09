@@ -8,6 +8,7 @@ import { BAvatar } from "dokos-ui";
 import { employeeProfile, fetchEmployeeProfile } from "@/data/employeeProfile";
 import { formatNumber, formatAmount, formatDate, formatDateRange } from "@/utils/format";
 import AppEmptyState from "@/components/AppEmptyState.vue";
+import AppErrorState from "@/components/AppErrorState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 
 const route = useRoute();
@@ -18,7 +19,6 @@ const balances = computed(() => Object.entries(data.value.leave_balances || {}))
 const leaves = computed(() => data.value.leaves || []);
 const expenses = computed(() => data.value.expenses || []);
 const attendanceRequests = computed(() => data.value.attendance_requests || []);
-const forbidden = computed(() => employeeProfile.error?.exc_type === "PermissionError");
 
 const rows = computed(() => {
 	if (!emp.value) return [];
@@ -54,15 +54,10 @@ watch(
 		<div v-if="employeeProfile.loading && !emp" class="py-8 text-center text-gray-500">
 			{{ __("Loading…") }}
 		</div>
-		<AppEmptyState
-			v-else-if="forbidden"
-			icon="lock"
-			:title="__('Not permitted')"
-			:description="__('You are not allowed to view this employee.')"
-		/>
+		<AppErrorState v-else-if="employeeProfile.error" :error="employeeProfile.error" />
 		<AppEmptyState
 			v-else-if="!emp"
-			icon="user-x"
+			icon="lucide-user-x"
 			:title="__('Employee not found')"
 			:description="__('This employee could not be loaded.')"
 		/>
