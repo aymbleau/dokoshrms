@@ -19,6 +19,8 @@ import {
 } from "frappe-ui";
 import { registerDokosUi } from "./dokos-ui";
 import { initTheme } from "./data/theme";
+import { redirectToLogin } from "./data/session";
+import { isAuthError } from "./utils/errors";
 
 import "./index.css";
 
@@ -35,7 +37,20 @@ const globalComponents = {
 
 const app = createApp(App);
 
-setConfig("resourceFetcher", frappeRequest);
+// A session that dies mid-flight (expired cookie, rejected Authorization header)
+// otherwise surfaces as nothing at all: the router guards only run before routing,
+// and each resource keeps its own error. Catch it once here, for every resource
+// created after this point. The two in data/session.js auto-fetch at import time,
+// before this runs, so they carry their own onError.
+//
+// Rethrow: pages and dialogs still read `resource.error` to toast or to render an
+// <ErrorMessage>, so this must add behaviour, never swallow it.
+setConfig("resourceFetcher", (options) =>
+	frappeRequest(options).catch((error) => {
+		if (isAuthError(error)) redirectToLogin();
+		throw error;
+	}),
+);
 
 app.use(router);
 app.use(resourcesPlugin);

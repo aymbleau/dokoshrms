@@ -12,6 +12,7 @@ export {};
 declare module 'vue' {
   export interface GlobalComponents {
     AppEmptyState: typeof import('./src/components/AppEmptyState.vue')['default']
+    AppErrorState: typeof import('./src/components/AppErrorState.vue')['default']
     AppSidebar: typeof import('./src/components/AppSidebar.vue')['default']
     AppSidebarGroup: typeof import('./src/components/AppSidebarGroup.vue')['default']
     AppTopBar: typeof import('./src/components/AppTopBar.vue')['default']
