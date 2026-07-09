@@ -14,7 +14,12 @@ def get_context(context):
 	return context
 
 
-@frappe.whitelist(methods=["POST"], allow_guest=True)
+# Guest access is required by the Vite dev server, which fetches the boot payload
+# before a session cookie exists. developer_mode is never on in production, and the
+# payload carries no user or site data beyond the route and translations.
+@frappe.whitelist(  # nosemgrep: frappe-semgrep-rules.rules.security.guest-whitelisted-method
+	methods=["POST"], allow_guest=True
+)
 def get_context_for_dev():
 	if not frappe.conf.developer_mode:
 		frappe.throw(frappe._("This method is only meant for developer mode"))
