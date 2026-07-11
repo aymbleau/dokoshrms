@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-07-02 01:41+0000\n"
+"POT-Creation-Date: 2026-07-11 01:37+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -1010,7 +1010,7 @@ msgstr "Tous"
 msgid "All Consecutive Shifts"
 msgstr "Tous les shifts consécutifs"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:503
+#: hrms/hr/doctype/expense_claim/expense_claim.py:511
 #, python-brace-format
 msgid "All Exchange Gain/Loss amount of {0} has been booked through {1}"
 msgstr "Tout le montant de gain/perte de change de {0} a été comptabilisé via {1}"
@@ -1019,7 +1019,7 @@ msgstr "Tout le montant de gain/perte de change de {0} a été comptabilisé via
 msgid "All Goals"
 msgstr "Tous les objectifs"
 
-#: hrms/hr/doctype/job_opening/job_opening.py:137
+#: hrms/hr/doctype/job_opening/job_opening.py:162
 msgid "All Jobs"
 msgstr "Tous les postes"
 
@@ -3107,6 +3107,11 @@ msgstr "Solde de clôture"
 msgid "Closing Notes"
 msgstr "Conclusions"
 
+#: hrms/hr/doctype/job_opening/job_opening.py:102
+#, python-brace-format
+msgid "Closing this Job Opening for {1} may not be according to the Staffing Plan {0}.<br><br>Do you want to close this Job Opening?"
+msgstr "La fermeture de cette Offre d'Emploi pour {1} risque de ne pas être conforme au Plan de Recrutement {0}.<br><br>Voulez-vous fermer cette Offre d'Emploi ?"
+
 #: hrms/public/js/hierarchy_chart/hierarchy_chart_desktop.js:124
 #: hrms/public/js/hierarchy_chart/hierarchy_chart_desktop.js:129
 msgid "Collapse All"
@@ -3545,7 +3550,7 @@ msgstr "Coût"
 #: hrms/hr/doctype/expense/expense.json
 #: hrms/hr/doctype/expense_claim/expense_claim.js:154
 #: hrms/hr/doctype/expense_claim/expense_claim.json
-#: hrms/hr/doctype/expense_claim/expense_claim.py:514
+#: hrms/hr/doctype/expense_claim/expense_claim.py:522
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
@@ -3636,7 +3641,7 @@ msgstr "Lettre de motivation"
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.js:59
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.js:61
 #: hrms/hr/doctype/expense_claim/expense_claim.js:122
-#: hrms/hr/doctype/leave_encashment/leave_encashment.js:63
+#: hrms/hr/doctype/leave_encashment/leave_encashment.js:73
 #: hrms/hr/doctype/vehicle_log/vehicle_log.js:21
 #: hrms/hr/doctype/vehicle_log/vehicle_log.js:23
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.js:16
@@ -6085,7 +6090,7 @@ msgstr "L'employé peut être nommé par l'ID de l'employé si vous en attribuez
 msgid "Employee name"
 msgstr "Nom de l'employé"
 
-#: hrms/api/__init__.py:91
+#: hrms/api/__init__.py:102
 msgid "Employee not found"
 msgstr "Employé introuvable"
 
@@ -7009,8 +7014,8 @@ msgstr "Récapitulatif des notes de frais"
 #. Label of the expense_type (Data) field in DocType 'Expense Claim Type'
 #. Label of a Link in the Expenses Workspace
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/doctype/expense_claim/expense_claim.py:801
-#: hrms/hr/doctype/expense_claim/expense_claim.py:824
+#: hrms/hr/doctype/expense_claim/expense_claim.py:809
+#: hrms/hr/doctype/expense_claim/expense_claim.py:832
 #: hrms/hr/doctype/expense_claim/expense_claim_list.js:5
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/expense_claim_type/expense_claim_type.json
@@ -7183,7 +7188,7 @@ msgstr "Echec de la création/validation de {0} pour les employés:"
 msgid "Failed to delete defaults for country {0}."
 msgstr "Echec de la suppression des valeurs par défaut pour le pays {0}/"
 
-#: hrms/api/__init__.py:878
+#: hrms/api/__init__.py:889
 #, python-brace-format
 msgid "Failed to download PDF: {0}"
 msgstr "Échec du téléchargement du PDF : {0}"
@@ -7355,7 +7360,7 @@ msgid "File Preview"
 msgstr "Prévisualisation du fichier"
 
 #: hrms/hr/doctype/leave_application/leave_application.js:99
-#: hrms/hr/doctype/leave_encashment/leave_encashment.js:50
+#: hrms/hr/doctype/leave_encashment/leave_encashment.js:60
 msgid "Fill the form and save it"
 msgstr "Remplissez et enregistrez le formulaire"
 
@@ -9363,7 +9368,7 @@ msgstr "Heures de poste invalides"
 msgid "Invalid employee filter: {0}"
 msgstr "Filtre employé invalide : {0}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:1052
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1060
 msgid "Invalid parameters provided. Please pass the required arguments."
 msgstr "Paramètres invalides fournis. Veuillez transmettre les arguments requis."
 
@@ -9710,7 +9715,7 @@ msgstr "Modèle d'offre d'emploi"
 msgid "Job Openings"
 msgstr "Offres d'emploi"
 
-#: hrms/hr/doctype/job_opening/job_opening.py:119
+#: hrms/hr/doctype/job_opening/job_opening.py:138
 #, python-brace-format
 msgid "Job Openings for the designation {0} are already open or the hiring is complete as per the Staffing Plan {1}"
 msgstr "Les offres d'emploi pour le poste {0} sont déjà ouvertes et le recrutement est complet d'après le plan de dotation {1}"
@@ -11157,7 +11162,7 @@ msgstr "Mode de paiement"
 msgid "Mode of Travel"
 msgstr "Mode de déplacement"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:520
+#: hrms/hr/doctype/expense_claim/expense_claim.py:528
 msgid "Mode of payment is required to make a payment"
 msgstr "Mode de paiement est requis pour effectuer un paiement"
 
@@ -11825,6 +11830,7 @@ msgstr "Non défini"
 msgid "Not Started"
 msgstr "Non démarré"
 
+#: hrms/api/__init__.py:94
 #: hrms/hr/doctype/leave_application/leave_application.py:1738
 msgid "Not permitted"
 msgstr "Non autorisé"
@@ -12610,10 +12616,12 @@ msgstr "Un compte créditeur est obligatoire pour valider une note de frais"
 msgid "Payables"
 msgstr "Fournisseurs"
 
+#. Group in Leave Encashment's connections
 #: hrms/hr/doctype/employee_advance/employee_advance.js:38
 #: hrms/hr/doctype/expense_claim/expense_claim.js:118
 #: hrms/hr/doctype/expense_claim/expense_claim_dashboard.py:9
-#: hrms/hr/doctype/leave_encashment/leave_encashment.js:59
+#: hrms/hr/doctype/leave_encashment/leave_encashment.js:69
+#: hrms/hr/doctype/leave_encashment/leave_encashment.json
 #: hrms/payroll/doctype/gratuity/gratuity_dashboard.py:10
 msgid "Payment"
 msgstr "Paiement"
@@ -14640,12 +14648,12 @@ msgstr "Ligne #{0}: La composante {1} a les options {2} et {3} activées."
 msgid "Row #{0}: Timesheet amount will overwrite the Earning component amount for the Salary Component {1}"
 msgstr "Ligne #{0}: Le montant de la feuille de temps écrasera le montant de la composante de revenus pour la composante de salaire {1}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:1021
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1029
 #, python-brace-format
 msgid "Row No {0}: Amount cannot be greater than the Outstanding Amount against Expense Claim {1}. Outstanding Amount is {2}"
 msgstr "Ligne #{0}: Le montant ne peut pas être supérieur au montant restant dû pour la note de frais {1}. Le montant restant dû est {2}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:680
+#: hrms/hr/doctype/expense_claim/expense_claim.py:688
 #, python-brace-format
 msgid "Row {0}# Allocated amount {1} cannot be greater than unclaimed amount {2}"
 msgstr "La ligne {0} # Montant alloué {1} ne peut pas être supérieure au montant non réclamé {2}"
@@ -14695,7 +14703,7 @@ msgstr "Ligne {0}: Le montant payé {1} est supérieur au au montant accumulé r
 msgid "Row {0}: {1}"
 msgstr "Ligne {0}: {1}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:513
+#: hrms/hr/doctype/expense_claim/expense_claim.py:521
 #, python-brace-format
 msgid "Row {0}: {1} is required in the expenses table to book an expense claim."
 msgstr "Ligne {0}: {1} est obligatoire dans la table des dépenses pour comptabiliser une note de frais"
@@ -15129,7 +15137,7 @@ msgstr "Montant approuvé"
 msgid "Sanctioned Amount (Company Currency)"
 msgstr "Montant sanctionné (Devise de la société)"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:704
+#: hrms/hr/doctype/expense_claim/expense_claim.py:712
 #, python-brace-format
 msgid "Sanctioned Amount cannot be greater than Claim Amount in Row {0}."
 msgstr "Le Montant Approuvé ne peut pas être supérieur au Montant Réclamé à la ligne {0}."
@@ -15372,7 +15380,7 @@ msgstr "Sélectionner {0}"
 msgid "Selected employee advance is not of employee {0}"
 msgstr "L'avance sur salaire sélectionnée n'appartient pas à l'employé {0}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:673
+#: hrms/hr/doctype/expense_claim/expense_claim.py:681
 #, python-brace-format
 msgid "Selected employee advance is not of employee {}"
 msgstr "L'avance sur salaire sélectionnée n'appartient pas à l'employé {}"
@@ -15592,7 +15600,7 @@ msgid "Set Relieving Date for Employee: {0}"
 msgstr "Définir la date de départ de l'employé : {0}"
 
 # | msgid "Set the default account for the {0} {1}"
-#: hrms/hr/doctype/expense_claim/expense_claim.py:823
+#: hrms/hr/doctype/expense_claim/expense_claim.py:831
 #, python-brace-format
 msgid "Set a default tax template for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
@@ -15622,7 +15630,7 @@ msgstr "Définissez des filtres optionnels pour récupérer la liste des employ�
 msgid "Set taxes manually"
 msgstr "Ajouter les taxes manuellement"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:800
+#: hrms/hr/doctype/expense_claim/expense_claim.py:808
 #, python-brace-format
 msgid "Set the default account for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
@@ -17699,7 +17707,7 @@ msgstr "Total des taxes et charges (devise de la société)"
 msgid "Total Working Hours"
 msgstr "Total des heures travaillées"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:698
+#: hrms/hr/doctype/expense_claim/expense_claim.py:706
 msgid "Total advance amount cannot be greater than total sanctioned amount"
 msgstr "Le montant total de l'avance ne peut être supérieur au montant total approuvé"
 
@@ -18380,7 +18388,7 @@ msgstr "Postes vacants"
 msgid "Vacancies cannot be lower than the current openings"
 msgstr "Les postes ouverts ne peuvent pas être moins nombreux que les offres actuelles"
 
-#: hrms/hr/doctype/job_opening/job_opening.py:123
+#: hrms/hr/doctype/job_opening/job_opening.py:142
 msgid "Vacancies fulfilled"
 msgstr "Postes vacants pourvus"
 
@@ -18899,7 +18907,7 @@ msgstr "Vous ne pouvez planifier que jusqu'à {0} postes ouverts et un budget de
 msgid "You can only submit Leave Encashment for a valid encashment amount"
 msgstr "Vous pouvez uniquement valider un encaissement de congé pour un montant d'encaissement valide"
 
-#: hrms/api/__init__.py:828
+#: hrms/api/__init__.py:839
 msgid "You can only upload JPG, PNG, PDF, TXT or Microsoft documents."
 msgstr "Vous ne pouvez télécharger que des documents JPG, PNG, PDF, TXT ou des documents Microsoft."
 
