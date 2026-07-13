@@ -37,8 +37,31 @@ from hrms.api.dokosrh import (
 	save_single_settings,
 	set_reports_to,
 )
+from hrms.tests.test_utils import create_company
 
 PREFIX = "dokosrh-test-"
+
+
+def _company() -> str:
+	"""A company to hang test employees off, created if the site has none.
+
+	A freshly reinstalled site has no Company, so reading one out of the table
+	is not safe here.
+	"""
+	return erpnext.get_default_company() or create_company().name
+
+
+def _designation() -> str:
+	"""Ditto for Designation, which a bare site does not ship either."""
+	existing = frappe.get_all("Designation", limit=1, pluck="name")
+	if existing:
+		return existing[0]
+
+	return (
+		frappe.get_doc({"doctype": "Designation", "designation_name": f"{PREFIX}designation"})
+		.insert(ignore_permissions=True)
+		.name
+	)
 
 
 def _make_user(email: str, roles: list[str]) -> str:
@@ -79,7 +102,7 @@ class TestDokosRHVisibility(FrappeTestCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
-		company = erpnext.get_default_company() or frappe.get_all("Company", pluck="name")[0]
+		company = _company()
 
 		# A non-HR management chain: mgr -> rep1 -> rep2, plus an unrelated leaf.
 		cls.mgr_user = _make_user(f"{PREFIX}mgr@example.com", ["Employee"])
@@ -332,8 +355,8 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 			{
 				"doctype": "Job Opening",
 				"job_title": f"{PREFIX}opening",
-				"designation": frappe.get_all("Designation", limit=1, pluck="name")[0],
-				"company": erpnext.get_default_company() or frappe.get_all("Company", pluck="name")[0],
+				"designation": _designation(),
+				"company": _company(),
 				"status": "Open",
 			}
 		).insert(ignore_permissions=True)
