@@ -105,7 +105,7 @@ frappe.ui.form.on("Leave Control Panel", {
 				allocate_based_on_leave_policy: 1,
 				leave_type: null,
 				no_of_days: 0,
-				leave_policy: null,
+				leave_policy: leave_policy || null,
 				company: frm.doc.company,
 			});
 		});
