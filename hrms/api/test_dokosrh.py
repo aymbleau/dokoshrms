@@ -45,10 +45,23 @@ PREFIX = "dokosrh-test-"
 def _company() -> str:
 	"""A company to hang test employees off, created if the site has none.
 
-	A freshly reinstalled site has no Company, so reading one out of the table
-	is not safe here.
+	CI runs the suite with --lightmode, which skips the before_tests hook, so no
+	setup wizard runs and the site has no Company at all. This module sorts ahead
+	of the rest of the suite and is the first to need one, so it cannot assume a
+	previous test file left one behind.
 	"""
-	return erpnext.get_default_company() or create_company().name
+	if default := erpnext.get_default_company():
+		return default
+
+	if existing := frappe.get_all("Company", limit=1, pluck="name"):
+		return existing[0]
+
+	# Company defaults default_advance_received_uom to UOM "Unit", which only the
+	# setup wizard creates -- so without it the insert fails its link check.
+	if not frappe.db.exists("UOM", "Unit"):
+		frappe.get_doc({"doctype": "UOM", "uom_name": "Unit"}).insert(ignore_permissions=True)
+
+	return create_company().name
 
 
 def _designation() -> str:
