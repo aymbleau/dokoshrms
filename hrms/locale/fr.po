@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-07-10 01:37+0000\n"
+"POT-Creation-Date: 2026-07-14 01:37+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -693,7 +693,7 @@ msgid "Action on Submission"
 msgstr "Action à la validation"
 
 #: frontend/src/components/WorkflowActionSheet.vue:19
-#: hrms/hr/doctype/interview/interview.js:36
+#: hrms/hr/doctype/interview/interview.js:37
 #: hrms/hr/doctype/job_requisition/job_requisition.js:46
 #: hrms/hr/doctype/job_requisition/job_requisition.js:78
 #: hrms/hr/doctype/job_requisition/job_requisition.js:81
@@ -1044,7 +1044,7 @@ msgstr "Allouer"
 msgid "Allocate Based On Leave Policy"
 msgstr "Allouer sur la base de la politique de congés"
 
-#: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:177
+#: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:180
 msgid "Allocate Leave"
 msgstr "Allouer les congés"
 
@@ -1052,7 +1052,7 @@ msgstr "Allouer les congés"
 msgid "Allocate Leaves from Contracts"
 msgstr "Allouer les congés depuis les contrats de travail"
 
-#: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:193
+#: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:196
 #, python-brace-format
 msgid "Allocate leaves to {0} employee(s)?"
 msgstr "Allouer des congés à {0} employés ?"
@@ -1091,7 +1091,7 @@ msgstr "Congés alloués"
 msgid "Allocated Via"
 msgstr "Alloué via"
 
-#: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:206
+#: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:209
 msgid "Allocating Leave"
 msgstr "Allocation des congés..."
 
@@ -2597,6 +2597,10 @@ msgstr "Succursale"
 msgid "Branch: {0}"
 msgstr "Branche: {0}"
 
+#: hrms/hr/doctype/leave_policy/leave_policy.js:19
+msgid "Bulk Assignment"
+msgstr "Assignation en masse"
+
 #: hrms/payroll/doctype/salary_structure/salary_structure.js:137
 msgid "Bulk Assignments"
 msgstr "Affectations en masse"
@@ -3241,7 +3245,7 @@ msgstr "Commission"
 #: hrms/hr/doctype/leave_allocation/leave_allocation.json
 #: hrms/hr/doctype/leave_application/leave_application.json
 #: hrms/hr/doctype/leave_block_list/leave_block_list.json
-#: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:142
+#: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:145
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
 #: hrms/hr/doctype/leave_ledger_entry/leave_ledger_entry.json
@@ -3650,6 +3654,9 @@ msgstr "Lettre de motivation"
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.js:61
 #: hrms/hr/doctype/expense_claim/expense_claim.js:122
 #: hrms/hr/doctype/leave_encashment/leave_encashment.js:73
+#: hrms/hr/doctype/leave_policy/leave_policy.js:15
+#: hrms/hr/doctype/leave_policy/leave_policy.js:27
+#: hrms/hr/doctype/leave_policy/leave_policy.js:30
 #: hrms/hr/doctype/vehicle_log/vehicle_log.js:21
 #: hrms/hr/doctype/vehicle_log/vehicle_log.js:23
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.js:16
@@ -3682,7 +3689,7 @@ msgstr "Créer un employé"
 
 #: hrms/hr/doctype/interview_type/interview_type.js:7
 #: hrms/hr/doctype/job_applicant/job_applicant.js:71
-#: hrms/hr/doctype/job_applicant/job_applicant.js:140
+#: hrms/hr/doctype/job_applicant/job_applicant.js:142
 msgid "Create Interview"
 msgstr "Créer un entretien"
 
@@ -4433,7 +4440,7 @@ msgstr "Tournée de livraison"
 #: hrms/hr/doctype/job_requisition/job_requisition.json
 #: hrms/hr/doctype/leave_allocation/leave_allocation.json
 #: hrms/hr/doctype/leave_application/leave_application.json
-#: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:147
+#: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:150
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
 #: hrms/hr/doctype/overtime_slip/overtime_slip.json
@@ -5289,7 +5296,7 @@ msgstr "Envoi des fiches de paie à l'employé par email en fonction de l'email 
 #: hrms/hr/doctype/leave_adjustment/leave_adjustment.json
 #: hrms/hr/doctype/leave_allocation/leave_allocation.json
 #: hrms/hr/doctype/leave_application/leave_application.json
-#: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:132
+#: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:135
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
 #: hrms/hr/doctype/leave_ledger_entry/leave_ledger_entry.json
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
@@ -6520,7 +6527,7 @@ msgstr "Date de fin: {0}"
 msgid "End time cannot be before start time"
 msgstr "L'heure de fin ne peut pas être avant l'heure de début"
 
-#: hrms/hr/doctype/job_applicant/job_applicant.js:126
+#: hrms/hr/doctype/job_applicant/job_applicant.js:128
 msgid "Enter Interview Type"
 msgstr "Saisir le type d'entretien"
 
@@ -7265,7 +7272,7 @@ msgstr "Février"
 #. Label of the feedback (Text) field in DocType 'Training Feedback'
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json
-#: hrms/hr/doctype/interview/interview.js:155
+#: hrms/hr/doctype/interview/interview.js:156
 #: hrms/hr/doctype/interview/interview.json
 #: hrms/hr/doctype/interview_feedback/interview_feedback.json
 #: hrms/hr/doctype/training_feedback/training_feedback.json
@@ -9230,7 +9237,7 @@ msgstr "Statut des entretiens"
 #. Label of the section_break_13 (Section Break) field in DocType 'Interview'
 #: hrms/hr/doctype/exit_interview/exit_interview.json
 #: hrms/hr/doctype/interview/interview.json
-#: hrms/hr/doctype/job_applicant/job_applicant.js:120
+#: hrms/hr/doctype/job_applicant/job_applicant.js:122
 msgid "Interview Summary"
 msgstr "Récapitulatif d'entretien"
 
@@ -11323,7 +11330,7 @@ msgid "N (current year)"
 msgstr "N (année en cours)"
 
 #. Label of the salary_component (Data) field in DocType 'Salary Component'
-#: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:137
+#: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:140
 #: hrms/hr/report/employee_analytics/employee_analytics.py:31
 #: hrms/hr/report/employee_birthday/employee_birthday.py:27
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:166
@@ -12128,7 +12135,7 @@ msgstr "Seules les demandes de quart avec les statuts 'Approuvé' et 'Rejeté' p
 msgid "Only expired allocation can be cancelled"
 msgstr "Seules les allocations expirées peuvent être annulées"
 
-#: hrms/hr/doctype/interview/interview.js:66
+#: hrms/hr/doctype/interview/interview.js:67
 msgid "Only interviewers can submit feedback"
 msgstr "Seuls les interviewers peuvent valider des retours"
 
@@ -14378,7 +14385,7 @@ msgid "Required for Employee Creation"
 msgstr "Obligatoire pour la création d'un employé"
 
 # | msgid "Create Interview"
-#: hrms/hr/doctype/interview/interview.js:31
+#: hrms/hr/doctype/interview/interview.js:32
 msgid "Reschedule Interview"
 msgstr "Re-planifier l'entretien"
 
@@ -14436,7 +14443,7 @@ msgid "Restrict Backdated Leave Application"
 msgstr "Restreindre les demandes de congés antidatées"
 
 #. Label of the result (Select) field in DocType 'Interview Feedback'
-#: hrms/hr/doctype/interview/interview.js:149
+#: hrms/hr/doctype/interview/interview.js:150
 #: hrms/hr/doctype/interview_feedback/interview_feedback.json
 msgid "Result"
 msgstr "Résultat"
@@ -15257,7 +15264,7 @@ msgstr "Sélectionner la société"
 msgid "Select Employees"
 msgstr "Sélectionner les employés"
 
-#: hrms/hr/doctype/interview/interview.js:209
+#: hrms/hr/doctype/interview/interview.js:210
 msgid "Select Interview Type First"
 msgstr "Sélectionner d'abord le type d'entretien"
 
@@ -16041,6 +16048,7 @@ msgstr "Affichage"
 msgid "Sick Leave"
 msgstr "Congés maladie"
 
+#: hrms/hr/doctype/leave_policy/leave_policy.js:9
 #: hrms/payroll/doctype/salary_structure/salary_structure.js:126
 msgid "Single Assignment"
 msgstr "Affectation unique"
@@ -16061,7 +16069,7 @@ msgstr "Compétence"
 #. Label of the section_break_4 (Section Break) field in DocType 'Interview
 #. Feedback'
 #. Name of a DocType
-#: hrms/hr/doctype/interview/interview.js:138
+#: hrms/hr/doctype/interview/interview.js:139
 #: hrms/hr/doctype/interview_feedback/interview_feedback.json
 #: hrms/hr/doctype/skill_assessment/skill_assessment.json
 msgid "Skill Assessment"
@@ -16406,9 +16414,9 @@ msgid "Submit"
 msgstr "Valider"
 
 # | msgid "Add Feedback"
-#: hrms/hr/doctype/interview/interview.js:57
-#: hrms/hr/doctype/interview/interview.js:61
-#: hrms/hr/doctype/interview/interview.js:133
+#: hrms/hr/doctype/interview/interview.js:58
+#: hrms/hr/doctype/interview/interview.js:62
+#: hrms/hr/doctype/interview/interview.js:134
 msgid "Submit Feedback"
 msgstr "Ajouter une évaluation"
 
