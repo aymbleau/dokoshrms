@@ -17,6 +17,7 @@ add_to_apps_screen = [
 		"title": "HR",
 		"route": "/desk/people",
 		"has_permission": "hrms.hr.utils.check_app_permission",
+		"sequence_id": 2,
 	}
 ]
 
