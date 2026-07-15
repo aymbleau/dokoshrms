@@ -15,14 +15,21 @@ Employee Advance
 Leave Application
 - get_number_of_leave_days routes through the regional hook (FR jours ouvrables/ouvrés
   bookend counting) instead of a naive date_diff  -> HERE (TestLeaveDaysRegionalHookDokos)
+
+Leave Ledger Entry
+- process_expired_allocation expiry SQL: (1) `to_date <= %s` boundary, (2) excludes plain
+  allocation entries for carry-forward leave types, (3) cutoff honours
+  frappe.flags.current_date  -> HERE (TestProcessExpiredAllocationDokos)
 """
 
 from unittest.mock import patch
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
+from frappe.utils import getdate
 
 import hrms.hr.doctype.leave_application.leave_application as leave_application
+import hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry as leave_ledger_entry
 
 
 class TestEmployeeAdvanceDokos(FrappeTestCase):
@@ -87,3 +94,51 @@ class TestLeaveDaysRegionalHookDokos(FrappeTestCase):
 		# ...and when it reports has_been_calculated=True its result is returned verbatim.
 		# The broken (inlined) version never calls the hook and returns date_diff+1 == 5.
 		self.assertEqual(result, regional_result)
+
+
+class TestProcessExpiredAllocationDokos(FrappeTestCase):
+	"""@dokos: process_expired_allocation's expiry SQL carries three fork specificities that a
+	query-builder refactor (branch ft-pr-4891) silently reverted to upstream:
+	  1. `to_date <= %s` (not `<`) so carry-forward entries expire on the first day of the
+	     new period.
+	  2. a `NOT (is_carry_forward = 0 AND leave_type IN <carry-forward types>)` clause that
+	     excludes plain allocation entries for CF leave types — their remainder is carried
+	     forward to the next allocation, not expired.
+	  3. the cutoff date is `getdate(frappe.flags.current_date or today())`, honouring the
+	     test flag, not a bare `today()`.
+	The refactor did not convert this function to the query builder, so the guard inspects
+	the raw SQL it issues."""
+
+	def test_expiry_sql_keeps_dokos_specificities(self):
+		calls = []
+
+		def fake_sql(query, values=None, *args, **kwargs):
+			calls.append((query, values))
+			return []
+
+		# A cutoff far from today() so a bare today() would produce a different param.
+		flag_date = "2020-06-15"
+		previous = frappe.flags.current_date
+		try:
+			frappe.flags.current_date = flag_date
+			with patch.object(leave_ledger_entry.frappe.db, "sql", side_effect=fake_sql):
+				leave_ledger_entry.process_expired_allocation()
+		finally:
+			frappe.flags.current_date = previous
+
+		# Isolate the expiry query among any other sql calls the function triggered.
+		expiry = [(q, v) for q, v in calls if "NOT EXISTS" in q and "Leave Allocation" in q]
+		self.assertTrue(expiry, "process_expired_allocation did not issue its expiry SQL")
+		query, values = expiry[0]
+		normalized = " ".join(query.split())
+
+		# (1) inclusive boundary — the reverted version used `to_date` < %s
+		self.assertIn("`to_date` <= %s", normalized)
+		self.assertNotIn("`to_date` < %s", normalized)
+
+		# (2) plain allocations of carry-forward leave types are excluded
+		self.assertIn("is_carry_forward = 0", normalized)
+		self.assertIn("is_carry_forward = 1", normalized)  # subquery on Leave Type
+
+		# (3) cutoff honours frappe.flags.current_date, not a bare today()
+		self.assertIn(getdate(flag_date), list(values))
