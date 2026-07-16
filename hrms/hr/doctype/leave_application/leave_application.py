@@ -30,6 +30,7 @@ from hrms.api import get_current_employee_info
 from hrms.hr.doctype.leave_block_list.leave_block_list import get_applicable_block_dates
 from hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry import create_leave_ledger_entry
 from hrms.hr.utils import (
+	allocate_leaves_from_contracts_enabled,
 	get_holiday_dates_for_employee,
 	get_leave_period,
 	set_employee_name,
@@ -1108,9 +1109,7 @@ def get_leave_details(employee: str, date: str | datetime.date, for_salary_slip:
 	# For leaves allocated from contracts, a leave allocation may not be present the first month
 	# @dokos
 	EC = frappe.qb.DocType("Employment Contract")
-	if not leave_allocation and cint(
-		frappe.db.get_single_value("HR Settings", "allocate_leaves_from_contracts")
-	):
+	if not leave_allocation and allocate_leaves_from_contracts_enabled():
 		leave_types = frappe.get_all(
 			"Employment Contract",
 			filters={IfNull(EC.relieving_date, "3999-12-31"): (">=", date), "employee": employee},

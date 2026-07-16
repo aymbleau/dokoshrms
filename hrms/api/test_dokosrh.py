@@ -126,28 +126,10 @@ def _make_employee(email: str, company: str, reports_to: str | None = None) -> s
 	return doc.name
 
 
-def _ensure_hr_settings_custom_fields() -> None:
-	"""Seed the France HR Settings custom fields the @dokos leave code reads.
-
-	get_leave_details() checks HR Settings.allocate_leaves_from_contracts whenever
-	an employee has no leave allocation. That field is a France regional custom
-	field; on a bare --lightmode site the regional setup has not run, so create it
-	(and its siblings) from the same source of truth. It defaults to unchecked, so
-	seeding it changes no behaviour -- it only stops get_single_value from raising.
-	"""
-	if frappe.get_meta("HR Settings").has_field("allocate_leaves_from_contracts"):
-		return
-
-	from hrms.regional.france.setup import make_custom_fields
-
-	make_custom_fields()
-
-
 class TestDokosRHVisibility(FrappeTestCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
-		_ensure_hr_settings_custom_fields()
 		company = _company()
 
 		# A non-HR management chain: mgr -> rep1 -> rep2, plus an unrelated leaf.
