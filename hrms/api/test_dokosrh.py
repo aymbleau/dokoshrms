@@ -61,7 +61,16 @@ def _company() -> str:
 	if not frappe.db.exists("UOM", "Unit"):
 		frappe.get_doc({"doctype": "UOM", "uom_name": "Unit"}).insert(ignore_permissions=True)
 
-	return create_company().name
+	# Company.on_update creates a "Goods In Transit" warehouse of type "Transit",
+	# another Warehouse Type the setup wizard seeds -- absent here, so seed it too.
+	if not frappe.db.exists("Warehouse Type", "Transit"):
+		frappe.get_doc({"doctype": "Warehouse Type", "name": "Transit"}).insert(ignore_permissions=True)
+
+	# Use a dedicated name, NOT the default "_Test Company": setUpClass commits the
+	# company, and erpnext.tests.utils' module-level bootstrap (imported later in the
+	# same bucket) skips creating "_Test Company" if it already exists -- leaving its
+	# Standard chart of accounts unbuilt and blowing up make_test_account down the line.
+	return create_company("Dokos RH Test").name
 
 
 def _designation() -> str:
@@ -95,6 +104,12 @@ def _make_employee(email: str, company: str, reports_to: str | None = None) -> s
 	existing = frappe.db.get_value("Employee", {"user_id": email})
 	if existing:
 		return existing
+
+	# Gender is a mandatory link on Employee; "Other" is one more setup-wizard
+	# fixture absent on a bare --lightmode site, so seed it before inserting.
+	if not frappe.db.exists("Gender", "Other"):
+		frappe.get_doc({"doctype": "Gender", "gender": "Other"}).insert(ignore_permissions=True)
+
 	doc = frappe.get_doc(
 		{
 			"doctype": "Employee",
@@ -111,10 +126,28 @@ def _make_employee(email: str, company: str, reports_to: str | None = None) -> s
 	return doc.name
 
 
+def _ensure_hr_settings_custom_fields() -> None:
+	"""Seed the France HR Settings custom fields the @dokos leave code reads.
+
+	get_leave_details() checks HR Settings.allocate_leaves_from_contracts whenever
+	an employee has no leave allocation. That field is a France regional custom
+	field; on a bare --lightmode site the regional setup has not run, so create it
+	(and its siblings) from the same source of truth. It defaults to unchecked, so
+	seeding it changes no behaviour -- it only stops get_single_value from raising.
+	"""
+	if frappe.get_meta("HR Settings").has_field("allocate_leaves_from_contracts"):
+		return
+
+	from hrms.regional.france.setup import make_custom_fields
+
+	make_custom_fields()
+
+
 class TestDokosRHVisibility(FrappeTestCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
+		_ensure_hr_settings_custom_fields()
 		company = _company()
 
 		# A non-HR management chain: mgr -> rep1 -> rep2, plus an unrelated leaf.
