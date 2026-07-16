@@ -225,7 +225,15 @@ doc_events = {
 		"after_delete": "hrms.overrides.employee_master.publish_update",
 	},
 	"Project": {"validate": "hrms.controllers.employee_boarding_controller.update_employee_boarding_status"},
-	"Task": {"on_update": "hrms.controllers.employee_boarding_controller.update_task"},
+	"Task": {
+		"on_update": "hrms.controllers.employee_boarding_controller.update_task",
+		# @dokos: also refresh employee boarding status when a boarding task is deleted
+		"after_delete": "hrms.controllers.employee_boarding_controller.update_task",
+	},
+	"File": {
+		# @dokos: clear receipt/amount/expense_type on Expense when its receipt file is deleted
+		"on_trash": "hrms.hr.doctype.expense.expense.on_file_deletion",
+	},
 	# ---- Usage telemetry: recurring feature usage (see hrms/telemetry.py) ----
 	"Leave Application": {"on_submit": "hrms.telemetry.on_leave_application_submit"},
 	"Expense Claim": {"on_submit": "hrms.telemetry.on_expense_claim_submit"},

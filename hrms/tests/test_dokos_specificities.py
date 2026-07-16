@@ -20,6 +20,12 @@ Leave Ledger Entry
 - process_expired_allocation expiry SQL: (1) `to_date <= %s` boundary, (2) excludes plain
   allocation entries for carry-forward leave types, (3) cutoff honours
   frappe.flags.current_date  -> HERE (TestProcessExpiredAllocationDokos)
+
+hooks.py doc_events
+- Task.after_delete -> employee_boarding_controller.update_task (boarding status refresh
+  on task deletion) and File.on_trash -> expense.on_file_deletion (Expense receipt cleanup,
+  dokos-only Expense doctype). Both clobbered by the telemetry port ft-pr-4928 rewriting
+  the doc_events dict  -> HERE (TestDocEventsHooksDokos)
 """
 
 from unittest.mock import patch
@@ -142,3 +148,36 @@ class TestProcessExpiredAllocationDokos(FrappeTestCase):
 
 		# (3) cutoff honours frappe.flags.current_date, not a bare today()
 		self.assertIn(getdate(flag_date), list(values))
+
+
+class TestDocEventsHooksDokos(FrappeTestCase):
+	"""@dokos: two fork-only doc_events wirings that upstream ports rewriting the
+	doc_events dict (e.g. the telemetry port of PR #4928) tend to clobber, because
+	upstream's dict has neither entry:
+	  1. Task.after_delete -> update_task, so deleting an onboarding/separation task
+	     refreshes the employee boarding status (commit 88151bc4d).
+	  2. File.on_trash -> expense.on_file_deletion, so deleting the receipt File of a
+	     (dokos-only) Expense clears its receipt/amount/expense_type (commit 162931b37).
+	Hooks are string-wired, so a drop is silent: nothing crashes, the behaviour just
+	stops happening. Guard the wiring itself."""
+
+	@staticmethod
+	def _handlers(doc_events, doctype, event):
+		handlers = doc_events.get(doctype, {}).get(event, [])
+		return [handlers] if isinstance(handlers, str) else list(handlers)
+
+	def test_task_after_delete_updates_boarding_status(self):
+		from hrms import hooks
+
+		self.assertIn(
+			"hrms.controllers.employee_boarding_controller.update_task",
+			self._handlers(hooks.doc_events, "Task", "after_delete"),
+		)
+
+	def test_file_on_trash_cleans_expense_receipt(self):
+		from hrms import hooks
+
+		self.assertIn(
+			"hrms.hr.doctype.expense.expense.on_file_deletion",
+			self._handlers(hooks.doc_events, "File", "on_trash"),
+		)
