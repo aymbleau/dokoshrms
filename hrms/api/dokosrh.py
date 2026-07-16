@@ -376,11 +376,7 @@ def get_dashboard() -> dict:
 	recent_expenses = []
 
 	if employee:
-		try:
-			leave_balances = get_leave_balance_map() or {}
-		except Exception:
-			# No allocation / leave period yet — leave the section empty.
-			leave_balances = {}
+		leave_balances = get_leave_balance_map() or {}
 
 		todays_shift = _todays_shift()
 
@@ -700,15 +696,11 @@ def get_employee_profile(employee: str) -> dict:
 
 	info = frappe.db.get_value("Employee", employee, list(_DIRECTORY_FIELDS), as_dict=True)
 
-	leave_balances = {}
 	leaves: list[dict] = []
 	expenses: list[dict] = []
 	attendance_requests: list[dict] = []
 
-	try:
-		leave_balances = get_leave_balance_map(employee) or {}
-	except Exception:
-		leave_balances = {}
+	leave_balances = get_leave_balance_map(employee) or {}
 	try:
 		leaves = _list_for_employee("Leave Application", employee, _LEAVE_FIELDS, "posting_date desc")
 	except Exception:
