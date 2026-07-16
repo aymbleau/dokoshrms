@@ -12,6 +12,8 @@ from hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry import create_leave_l
 
 
 class LeaveAdjustment(Document):
+<<<<<<< HEAD
+=======
 	# begin: auto-generated types
 	# This code is auto-generated. Do not modify anything in this block.
 
@@ -23,6 +25,7 @@ class LeaveAdjustment(Document):
 		adjustment_type: DF.Literal["", "Allocate", "Reduce"]
 		allocated_leaves: DF.Float
 		amended_from: DF.Link | None
+		company: DF.Link | None
 		employee: DF.Link
 		employee_name: DF.Data | None
 		from_date: DF.Date | None
@@ -36,6 +39,7 @@ class LeaveAdjustment(Document):
 		to_date: DF.Date | None
 	# end: auto-generated types
 
+>>>>>>> 27c7252 (fix: More cleanups)
 	def before_validate(self):
 		system_precision = cint(frappe.db.get_single_value("System Settings", "float_precision")) or 3
 		precision = self.precision("leaves_to_adjust") or system_precision
