@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-07-14 01:37+0000\n"
+"POT-Creation-Date: 2026-07-17 01:37+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -286,8 +286,8 @@ msgstr "Le montant de <b>base</b> n'a pas été défini pour les employés suiva
 msgid "<b>Example:</b> SAL-{first_name}-{date_of_birth.year} <br>This will generate a password like SAL-Jane-1972"
 msgstr "<b>Exemple:</b> SAL-{first_name}-{date_of_birth.year} <br>Ceci générera un mot de passe de la forme SAL-Jane-1972"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:321
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:329
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:323
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:331
 msgid "<b>Total Leaves Allocated</b> are more than the number of days in the allocation period"
 msgstr "<b>Le nombre total de congés alloué</b> est supérieur au nombre de jours disponibles dans la période d'allocation"
 
@@ -910,7 +910,7 @@ msgstr "Adresse de l'organisateur"
 msgid "Adjust Allocation"
 msgstr "Ajuster l'allocation"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:459
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:461
 msgid "Adjustment Created Successfully"
 msgstr "Ajustement créé avec succès"
 
@@ -1010,7 +1010,7 @@ msgstr "Tous"
 msgid "All Consecutive Shifts"
 msgstr "Tous les shifts consécutifs"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:511
+#: hrms/hr/doctype/expense_claim/expense_claim.py:508
 #, python-brace-format
 msgid "All Exchange Gain/Loss amount of {0} has been booked through {1}"
 msgstr "Tout le montant de gain/perte de change de {0} a été comptabilisé via {1}"
@@ -1128,11 +1128,11 @@ msgstr "L'allocation est supérieure au maximum autorisé {0} pour le type de co
 msgid "Allocation to Adjust"
 msgstr "Allocation à ajuster"
 
-#: hrms/hr/utils.py:439
+#: hrms/hr/utils.py:441
 msgid "Allocation was skipped due to exceeding annual allocation set in leave policy"
 msgstr "L'allocation a été ignorée car elle dépasse l'allocation annuelle définie dans la politique de congés"
 
-#: hrms/hr/utils.py:448
+#: hrms/hr/utils.py:450
 msgid "Allocation was skipped due to maximum leave allocation limit set in leave type. Please increase the limit and retry failed allocation."
 msgstr "L'allocation a été ignorée en raison de la limite maximale d'allocation de congés définie dans le type de congé. Veuillez augmenter la limite et réessayer l'allocation échouée."
 
@@ -1162,7 +1162,7 @@ msgstr "Autoriser la demande de congé après (jours calendaires)"
 #. Label of the allow_multiple_shift_assignments (Check) field in DocType 'HR
 #. Settings'
 #: hrms/hr/doctype/hr_settings/hr_settings.json
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:128
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:129
 msgid "Allow Multiple Shift Assignments for Same Date"
 msgstr "Autoriser l'attribution de plusieurs quarts à la même date"
 
@@ -1467,7 +1467,7 @@ msgstr "Annuel"
 msgid "Annual Allocation"
 msgstr "Allocation annuelle"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:413
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:415
 msgid "Annual Allocation Exceeded"
 msgstr "Allocation annuelle dépassée"
 
@@ -1797,7 +1797,7 @@ msgstr "Approbation"
 msgid "Approval Status"
 msgstr "Statut d'approbation"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:214
+#: hrms/hr/doctype/expense_claim/expense_claim.py:211
 msgid "Approval Status must be 'Approved' or 'Rejected'"
 msgstr "Le Statut d'Approbation doit être 'Approuvé' ou 'Rejeté'"
 
@@ -2256,7 +2256,7 @@ msgstr "Paiement automatique des congés"
 msgid "Automated Based on Goal Progress"
 msgstr "Automatisé sur la base des progrès associés aux objectifs"
 
-#: hrms/hr/utils.py:501
+#: hrms/hr/utils.py:503
 #, python-brace-format
 msgid "Automatic Leave Allocation has failed for the following Earned Leaves: {0}. Please check {1} for more details."
 msgstr "L'allocation automatique de congés a échoué pour les congés acquis suivants : {0}. Veuillez consulter {1} pour plus de détails."
@@ -2303,11 +2303,11 @@ msgstr "Note moyenne des compétences reconnues"
 msgid "Avg Feedback Score"
 msgstr "Score moyen lié aux commentaires"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:220
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:218
 msgid "Avg Utilization"
 msgstr "Usage moyen"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:226
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:224
 msgid "Avg Utilization (Billed Only)"
 msgstr "Usage moyen (Facturé uniquement)"
 
@@ -2410,7 +2410,7 @@ msgstr "Débutant"
 msgid "Below is the list of upcoming holidays for you:"
 msgstr "Liste des congés à venir pour vous:"
 
-#: hrms/overrides/dashboard_overrides.py:35
+#: hrms/overrides/dashboard_overrides.py:40
 msgid "Benefit"
 msgstr "Avantages"
 
@@ -2465,7 +2465,7 @@ msgstr "Avantages"
 msgid "Bill Amount"
 msgstr "Montant facturé"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:251
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:249
 msgid "Billed Hours"
 msgstr "Heures facturées"
 
@@ -2762,35 +2762,35 @@ msgstr "L'annulation du journal de véhicule {0} mettra à jour le justificatif 
 msgid "Cannot Modify Time"
 msgstr "Impossible de modifier l'heure"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:364
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:366
 #, python-brace-format
 msgid "Cannot allocate leaves outside the allocation period {0} - {1}"
 msgstr "Impossible d'allouer des congés en dehors de la période d'allocation {0} - {1}"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:494
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:496
 #, python-brace-format
 msgid "Cannot allocate more leaves due to maximum leave allocation limit of {0} in leave policy assignment"
 msgstr "Impossible d'allouer plus de congés en raison de la limite maximale d'allocation de congés de {0} dans l'affectation de politique de congés"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:486
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:488
 #, python-brace-format
 msgid "Cannot allocate more leaves due to maximum leaves allowed limit of {0} in {1} leave type."
 msgstr "Impossible d'allouer plus de congés en raison de la limite maximale de congés autorisés de {0} dans le type de congé {1}."
 
-#: hrms/api/roster.py:188
+#: hrms/api/roster.py:202
 msgid "Cannot break shift after end date"
 msgstr "Impossible d'interrompre le quart après la date de fin"
 
-#: hrms/api/roster.py:190
+#: hrms/api/roster.py:204
 msgid "Cannot break shift before start date"
 msgstr "Impossible d'interrompre le quart avant la date de début"
 
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:93
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:94
 #, python-brace-format
 msgid "Cannot cancel Shift Assignment: {0} as it is linked to Attendance: {1}"
 msgstr "Impossible d'annuler l'Affectation de Quart {0} car elle est liée à la Présence {1}"
 
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:76
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:77
 #, python-brace-format
 msgid "Cannot cancel Shift Assignment: {0} as it is linked to Employee Checkin: {1}"
 msgstr "Impossible d'annuler l'Affectation de Quart {0} car elle est liée à la Enregistrement d'employé {1}"
@@ -2946,8 +2946,8 @@ msgstr "Cochez cette option si vous souhaitez que les jours fériés pendant les
 msgid "Check this option to allow encashment for this type of leaves."
 msgstr "Cochez cette case pour permettre l'encaissement de ce type de congés."
 
-#: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:519
-#: hrms/hr/utils.py:975
+#: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:542
+#: hrms/hr/utils.py:977
 #, python-brace-format
 msgid "Check {0} for more details"
 msgstr "Consultez {0} pour plus d'information"
@@ -3046,7 +3046,7 @@ msgstr "Le montant réclamé de l'employé {0} dépasse le montant maximum élig
 msgid "Claimed amount of employee {0} should be greater than 0"
 msgstr "Le montant réclamé de l'employé {0} doit être supérieur à 0"
 
-#: hrms/overrides/dashboard_overrides.py:88
+#: hrms/overrides/dashboard_overrides.py:103
 msgid "Claims"
 msgstr "Demandes"
 
@@ -3534,7 +3534,7 @@ msgstr "Contrat"
 msgid "Contract Type"
 msgstr "Type de contrat"
 
-#: hrms/overrides/dashboard_overrides.py:56
+#: hrms/overrides/dashboard_overrides.py:61
 msgid "Contracts"
 msgstr "Contrats"
 
@@ -3562,7 +3562,7 @@ msgstr "Coût"
 #: hrms/hr/doctype/expense/expense.json
 #: hrms/hr/doctype/expense_claim/expense_claim.js:154
 #: hrms/hr/doctype/expense_claim/expense_claim.json
-#: hrms/hr/doctype/expense_claim/expense_claim.py:522
+#: hrms/hr/doctype/expense_claim/expense_claim.py:519
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
@@ -3688,8 +3688,6 @@ msgid "Create Employee"
 msgstr "Créer un employé"
 
 #: hrms/hr/doctype/interview_type/interview_type.js:7
-#: hrms/hr/doctype/job_applicant/job_applicant.js:71
-#: hrms/hr/doctype/job_applicant/job_applicant.js:142
 msgid "Create Interview"
 msgstr "Créer un entretien"
 
@@ -3786,7 +3784,7 @@ msgstr "Création de {0}..."
 msgid "Creation Date"
 msgstr "Date de création"
 
-#: hrms/hr/utils.py:984
+#: hrms/hr/utils.py:986
 #: hrms/public/js/utils/index.js:149
 msgid "Creation Failed"
 msgstr "La création a échoué"
@@ -5584,7 +5582,7 @@ msgstr "Détails des employés"
 msgid "Employee Emails"
 msgstr "Emails de l'employé"
 
-#: hrms/overrides/dashboard_overrides.py:25
+#: hrms/overrides/dashboard_overrides.py:30
 msgid "Employee Exit"
 msgstr "Sortie de l'employé"
 
@@ -6134,7 +6132,7 @@ msgstr "L'employé a été marqué absent parce qu'il n'a pas atteint le seuil d
 msgid "Employee was marked Absent for other half due to missing Employee Checkins."
 msgstr "L'employé a été marqué absent pour l'autre moitié en raison de pointages manquants."
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:481
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:487
 #, python-brace-format
 msgid "Employee {0} : {1}"
 msgstr "Employé {0} : {1}"
@@ -6147,7 +6145,7 @@ msgstr "Employé {0} : {1}"
 msgid "Employee {0} already has an Attendance Request {1} that overlaps with this period"
 msgstr "L'employé {0} a déjà une demande de présence {1} qui chevauche cette période"
 
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:164
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:165
 #, python-brace-format
 msgid "Employee {0} already has an active Shift {1}: {2} that overlaps within this period."
 msgstr "L'employé {0} a déjà une équipe active {1} : {2} qui se chevauche dans cette période."
@@ -6165,7 +6163,7 @@ msgstr "L'employé {0} a déjà envoyé une demande {1} pour la période de calc
 msgid "Employee {0} has already applied for Shift {1}: {2} that overlaps within this period"
 msgstr "L'employé {0} a déjà postulé pour le poste {1} : {2} qui se chevauchent dans cette période"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:1710
+#: hrms/hr/doctype/leave_application/leave_application.py:1720
 #, python-brace-format
 msgid "Employee {0} has already applied for {1} between {2} and {3} : {4}"
 msgstr "L'employé {0} a déjà fait une demande de {1} entre le {2} et le {3} : {4}"
@@ -6527,10 +6525,6 @@ msgstr "Date de fin: {0}"
 msgid "End time cannot be before start time"
 msgstr "L'heure de fin ne peut pas être avant l'heure de début"
 
-#: hrms/hr/doctype/job_applicant/job_applicant.js:128
-msgid "Enter Interview Type"
-msgstr "Saisir le type d'entretien"
-
 #: hrms/hr/doctype/leave_adjustment/leave_adjustment.py:74
 msgid "Enter a non-zero value to adjust."
 msgstr "Entrez une valeur non nulle pour ajuster."
@@ -6583,8 +6577,8 @@ msgstr "Entrez un·e {0}"
 msgid "Error"
 msgstr "Erreur"
 
-#: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:521
-#: hrms/hr/utils.py:977
+#: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:544
+#: hrms/hr/utils.py:979
 msgid "Error Log"
 msgstr "Journal des erreurs"
 
@@ -6608,7 +6602,7 @@ msgid "Error downloading PDF"
 msgstr "Erreur de téléchargement du PDF"
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1408
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:401
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:402
 msgid "Error in formula or condition"
 msgstr "Erreur dans la formule ou la condition"
 
@@ -6627,7 +6621,7 @@ msgstr "Erreurs dans certaines lignes"
 msgid "Error updating {0}"
 msgstr "Erreur lors de la mise à jour de {0}"
 
-#: hrms/payroll/utils.py:135
+#: hrms/payroll/utils.py:161
 #, python-brace-format
 msgid "Error while evaluating the {doctype} {doclink} at row {row_id}. <br><br> <b>Error:</b> {error} <br><br> <b>Hint:</b> {description}"
 msgstr "Erreur pendant l'évaluation du {doctype} {doclink} à la ligne {row_id}. <br><br> <b>Erreur:</b> {error} <br><br> <b>Description:</b> {description}"
@@ -6639,7 +6633,7 @@ msgstr "Erreur pendant l'évaluation du {doctype} {doclink} à la ligne {row_id}
 msgid "Estimated Cost Per Position"
 msgstr "Coût estimé par poste"
 
-#: hrms/overrides/dashboard_overrides.py:55
+#: hrms/overrides/dashboard_overrides.py:60
 msgid "Evaluation"
 msgstr "Évaluation"
 
@@ -6962,7 +6956,7 @@ msgstr "Compétences attendues"
 #: hrms/hr/doctype/expense/expense.json
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/vehicle_service/vehicle_service.json
-#: hrms/overrides/dashboard_overrides.py:34
+#: hrms/overrides/dashboard_overrides.py:39
 msgid "Expense"
 msgstr "Dépense"
 
@@ -7030,8 +7024,8 @@ msgstr "Récapitulatif des notes de frais"
 #. Name of a DocType
 #. Label of the expense_type (Data) field in DocType 'Expense Claim Type'
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/doctype/expense_claim/expense_claim.py:809
-#: hrms/hr/doctype/expense_claim/expense_claim.py:832
+#: hrms/hr/doctype/expense_claim/expense_claim.py:806
+#: hrms/hr/doctype/expense_claim/expense_claim.py:829
 #: hrms/hr/doctype/expense_claim/expense_claim_list.js:5
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/expense_claim_type/expense_claim_type.json
@@ -7154,7 +7148,7 @@ msgstr "Faire expirer l'allocation"
 msgid "Expire Carry Forwarded Leaves (Days)"
 msgstr "Expiration des congés reportés (Jours)"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:615
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:617
 msgid "Expire Leaves"
 msgstr "Expirer les congés"
 
@@ -7192,7 +7186,7 @@ msgstr "Export..."
 msgid "Failed"
 msgstr "Échoué"
 
-#: hrms/hr/utils.py:972
+#: hrms/hr/utils.py:974
 #: hrms/public/js/utils/index.js:143
 #, python-brace-format
 msgid "Failed to create/submit {0} for employees:"
@@ -7221,7 +7215,7 @@ msgstr "La notification de re-planification d'entretien n'a pas pu être envoyé
 msgid "Failed to setup defaults for country {0}."
 msgstr "Echec de la configuration des valeurs par défaut pour le pays {0}"
 
-#: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:516
+#: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:539
 msgid "Failed to submit some leave policy assignments:"
 msgstr "Echec lors de la validation de certaines attribution de politiques de congés:"
 
@@ -7250,7 +7244,7 @@ msgstr "Détails de l'échec"
 msgid "Failure Reason"
 msgstr "Raison de l'échec"
 
-#: hrms/hr/utils.py:499
+#: hrms/hr/utils.py:501
 msgid "Failure of Automatic Allocation of Earned Leaves"
 msgstr "Échec de l'allocation automatique des congés acquis"
 
@@ -7720,6 +7714,7 @@ msgstr "De l'employé"
 
 #. Label of the from_time (Time) field in DocType 'Interview'
 #: hrms/hr/doctype/interview/interview.json
+#: hrms/hr/doctype/job_applicant/job_applicant.js:161
 msgid "From Time"
 msgstr "De l'heure"
 
@@ -8515,7 +8510,7 @@ msgstr "En attente"
 
 #: hrms/hr/doctype/attendance/attendance.py:360
 #: hrms/hr/doctype/attendance/attendance.py:361
-#: hrms/hr/doctype/leave_application/leave_application.py:1588
+#: hrms/hr/doctype/leave_application/leave_application.py:1598
 #: hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.py:46
 msgid "Holiday"
 msgstr "Jour férié"
@@ -9250,6 +9245,7 @@ msgstr "Récapitulatif d'entretien"
 #: hrms/hr/doctype/interview/interview.json
 #: hrms/hr/doctype/interview_feedback/interview_feedback.json
 #: hrms/hr/doctype/interview_type/interview_type.json
+#: hrms/hr/doctype/job_applicant/job_applicant.js:135
 #: hrms/hr/doctype/job_applicant/job_applicant_dashboard.html:7
 #: hrms/hr/workspace/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
@@ -9261,6 +9257,11 @@ msgstr "Type d'entretien"
 msgid "Interview Type Name"
 msgstr "Nom du type d'entretien"
 
+#: hrms/hr/doctype/job_applicant/job_applicant.py:162
+#, python-brace-format
+msgid "Interview Type {0} is only applicable for Designation {1}"
+msgstr "Le type d'entretien {0} n'est applicable que pour le poste {1}"
+
 #: hrms/hr/doctype/job_applicant/job_applicant.py:126
 #, python-brace-format
 msgid "Interview Type {0} is only applicable for the Designation {1}"
@@ -9270,6 +9271,10 @@ msgstr "Le type d'entretien {0} est uniquement applicable pour le poste {1}"
 #, python-brace-format
 msgid "Interview Type {0} is only for Designation {1}. Job Applicant has applied for the role {2}"
 msgstr "Le type d'entretien {0} est uniquement pour le poste {1}. Le candidat a postulé pour le rôle {2}"
+
+#: hrms/hr/doctype/job_applicant/job_applicant.js:205
+msgid "Interview scheduled successfully"
+msgstr "L'entretien a été planifié avec succès"
 
 # | msgid "No Interview has been scheduled."
 #: hrms/hr/doctype/interview/interview.py:132
@@ -9299,6 +9304,7 @@ msgstr "Intervieweur"
 #: hrms/hr/doctype/exit_interview/exit_interview.json
 #: hrms/hr/doctype/interview/interview.json
 #: hrms/hr/doctype/interview_type/interview_type.json
+#: hrms/hr/doctype/job_applicant/job_applicant.js:182
 #: hrms/hr/notification/exit_interview_scheduled/exit_interview_scheduled.html:24
 msgid "Interviewers"
 msgstr "Intervieweurs"
@@ -9355,7 +9361,7 @@ msgstr "Montants d'avantages invalides"
 msgid "Invalid Cost Center"
 msgstr "Centre de coût invalide"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:367
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:369
 msgid "Invalid Dates"
 msgstr "Dates invalides"
 
@@ -9377,16 +9383,16 @@ msgstr "Compte de paie invalide. La devise du compte doit être {0} ou {1}"
 msgid "Invalid Shift Times"
 msgstr "Heures de poste invalides"
 
-#: hrms/api/roster.py:31
+#: hrms/api/roster.py:32
 #, python-brace-format
 msgid "Invalid employee filter: {0}"
 msgstr "Filtre employé invalide : {0}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:1060
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1057
 msgid "Invalid parameters provided. Please pass the required arguments."
 msgstr "Paramètres invalides fournis. Veuillez transmettre les arguments requis."
 
-#: hrms/api/roster.py:40
+#: hrms/api/roster.py:41
 #, python-brace-format
 msgid "Invalid shift filter: {0}"
 msgstr "Filtre de shift invalide : {0}"
@@ -10129,7 +10135,7 @@ msgstr "Dates de la liste de blocage des congés"
 msgid "Leave Block List Name"
 msgstr "Nom de la liste de blocage des congés"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:1564
+#: hrms/hr/doctype/leave_application/leave_application.py:1574
 msgid "Leave Blocked"
 msgstr "Laisser Verrouillé"
 
@@ -10351,7 +10357,7 @@ msgstr "Le type de congés est obligatoire"
 msgid "Leave Type {0} cannot be allocated since it is leave without pay"
 msgstr "Le Type de congé {0} ne peut pas être alloué, car c'est un congé sans solde"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:604
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:606
 #, python-brace-format
 msgid "Leave Type {0} cannot be carry-forwarded"
 msgstr "Le Type de congé {0} ne peut pas être reporté"
@@ -10394,7 +10400,7 @@ msgstr "Allocation de congés en cours"
 msgid "Leave allocation is skipped for {0}, because number of leaves to be allocated is 0."
 msgstr "L'allocation de congés est ignorée pour {0}, car le nombre de congés à allouer est 0."
 
-#: hrms/hr/doctype/leave_ledger_entry/leave_ledger_entry.py:79
+#: hrms/hr/doctype/leave_ledger_entry/leave_ledger_entry.py:78
 #, python-brace-format
 msgid "Leave allocation {0} is linked with the Leave Application {1}"
 msgstr "L'allocation de congés {0} est liée à la demande de congés {1}"
@@ -10416,7 +10422,7 @@ msgstr "La demande congé est liée à la demande de congés {0}. Cette demande 
 msgid "Leave application submitted"
 msgstr "Demande de congé soumise"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:265
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:267
 #, python-brace-format
 msgid "Leave cannot be allocated before {0}, as leave balance has already been carry-forwarded in the future leave allocation record {1}"
 msgstr "Les congés ne peuvent être alloués avant le {0}, car le solde de congés est déjà un report dans la fiche d'allocation de congés {1}"
@@ -10496,7 +10502,7 @@ msgstr "Congés après ajustement"
 msgid "Leaves Allocated"
 msgstr "Congés alloués"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:609
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:611
 msgid "Leaves Expired"
 msgstr "Congés expirés"
 
@@ -10561,7 +10567,7 @@ msgstr "Niveau"
 msgid "License Plate"
 msgstr "Plaque d'immatriculation"
 
-#: hrms/overrides/dashboard_overrides.py:16
+#: hrms/overrides/dashboard_overrides.py:21
 msgid "Lifecycle"
 msgstr "Cycle de vie"
 
@@ -10634,7 +10640,7 @@ msgstr "Remboursement de prêt"
 msgid "Loan Repayment Entry"
 msgstr "Écriture de remboursement de prêt"
 
-#: hrms/hr/utils.py:859
+#: hrms/hr/utils.py:861
 #, python-brace-format
 msgid "Loan cannot be repayed from salary for Employee {0} because salary is processed in currency {1}"
 msgstr "Le prêt ne peut pas être remboursés sur salaire pour l'employé {0} car son salaire est généré en devise {1}"
@@ -11119,7 +11125,7 @@ msgstr "Nombre minimum de jours calendaires requis depuis la date d'embauche pou
 msgid "Missing Advance Account"
 msgstr "Compte d'avance manquant"
 
-#: hrms/hr/utils.py:956
+#: hrms/hr/utils.py:958
 msgid "Missing Field"
 msgstr "Champ manquant"
 
@@ -11176,7 +11182,7 @@ msgstr "Mode de paiement"
 msgid "Mode of Travel"
 msgstr "Mode de déplacement"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:528
+#: hrms/hr/doctype/expense_claim/expense_claim.py:525
 msgid "Mode of payment is required to make a payment"
 msgstr "Mode de paiement est requis pour effectuer un paiement"
 
@@ -11290,7 +11296,7 @@ msgstr "Vous ne pouvez pas avoir plus d'une sélection pour {0}"
 msgid "Multiple Additional Salaries with overwrite property exist for Salary Component {0} between {1} and {2}."
 msgstr "Plusieurs salaires additionnels avec une propriété d'écrasement existent pour la composante de salaire {0} entre {1} et {2}."
 
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:133
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:134
 msgid "Multiple Shift Assignments"
 msgstr "Affectations de quart multiples"
 
@@ -11341,7 +11347,7 @@ msgstr "Nom"
 # | msgid "Syntax error"
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.py:123
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1394
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:387
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:388
 msgid "Name error"
 msgstr "Erreur de nom"
 
@@ -11529,7 +11535,7 @@ msgstr "Aucun employé trouvé pour les valeurs de champs suivantes. '{}' : {}"
 
 #: frontend/src/components/EmployeeName.vue:14
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:137
-#: hrms/hr/utils.py:962
+#: hrms/hr/utils.py:964
 msgid "No Employees Selected"
 msgstr "Aucun employé n'a été sélectionné"
 
@@ -11797,7 +11803,7 @@ msgstr "Sans produits laitiers"
 msgid "Non Taxable Earnings"
 msgstr "Revenus non taxables"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:252
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:250
 msgid "Non-Billed Hours"
 msgstr "Heures non facturées"
 
@@ -11846,7 +11852,7 @@ msgid "Not Started"
 msgstr "Non démarré"
 
 #: hrms/api/__init__.py:94
-#: hrms/hr/doctype/leave_application/leave_application.py:1742
+#: hrms/hr/doctype/leave_application/leave_application.py:1752
 msgid "Not permitted"
 msgstr "Non autorisé"
 
@@ -12280,7 +12286,7 @@ msgid "Outstanding Amount"
 msgstr "Montant en suspens"
 
 # | msgid "Leave Allocation"
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:332
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:334
 msgid "Over Allocation"
 msgstr "Sur-allocation"
 
@@ -12300,7 +12306,7 @@ msgstr "Présence des équipes chevauchantes"
 msgid "Overlapping Shift Requests"
 msgstr "Demandes de chevauchement d'horaires"
 
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:170
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:171
 msgid "Overlapping Shifts"
 msgstr "Chevauchement d'horaires"
 
@@ -12355,12 +12361,12 @@ msgstr "Composant de salaire des heures supplémentaires"
 msgid "Overtime Slip"
 msgstr "Bulletin d'heures supplémentaires"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:482
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:488
 #, python-brace-format
 msgid "Overtime Slip Creation Error for {0}"
 msgstr "Erreur de création de bulletin d'heures supplémentaires pour {0}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:493
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:499
 msgid "Overtime Slip Creation Failed"
 msgstr "Échec de la création de bulletin d'heures supplémentaires"
 
@@ -12369,20 +12375,20 @@ msgstr "Échec de la création de bulletin d'heures supplémentaires"
 msgid "Overtime Slip Step"
 msgstr "Étape de bulletin d'heures supplémentaires"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:516
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:522
 #, python-brace-format
 msgid "Overtime Slip Submission Error for {0}"
 msgstr "Erreur de soumission de bulletin d'heures supplémentaires pour {0}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:527
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:533
 msgid "Overtime Slip Submission Failed"
 msgstr "Échec de la soumission de bulletin d'heures supplémentaires"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:522
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:528
 msgid "Overtime Slip Submitted"
 msgstr "Bulletin d'heures supplémentaires soumis"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:486
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:492
 #, python-brace-format
 msgid "Overtime Slip created for {0} employee(s)"
 msgstr "Bulletin d'heures supplémentaires créé pour {0} employé(s)"
@@ -12400,11 +12406,11 @@ msgstr "La soumission de bulletin d'heures supplémentaires est en file d'attent
 msgid "Overtime Slip:{0} has been created between {1} and {2}"
 msgstr "Bulletin d'heures supplémentaires:{0} a été créé entre {1} et {2}"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:488
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:494
 msgid "Overtime Slips Created"
 msgstr "Bulletins d'heures supplémentaires créés"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:520
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:526
 #, python-brace-format
 msgid "Overtime Slips submitted for {0} employee(s)"
 msgstr "Bulletins d'heures supplémentaires soumis pour {0} employé(s)"
@@ -12538,7 +12544,7 @@ msgstr "Objectif parent"
 msgid "Part-time"
 msgstr "Temps-Partiel"
 
-#: hrms/hr/utils.py:981
+#: hrms/hr/utils.py:983
 #: hrms/public/js/utils/index.js:154
 msgid "Partial Success"
 msgstr "Succès partiel"
@@ -12619,11 +12625,6 @@ msgstr "Payer via une fiche de paie"
 #: hrms/payroll/doctype/gratuity/gratuity.json
 msgid "Payable Account"
 msgstr "Compte fournisseur"
-
-# | msgid "Payment Account is mandatory"
-#: hrms/hr/doctype/expense_claim/expense_claim.py:193
-msgid "Payable Account is mandatory to submit an Expense Claim"
-msgstr "Un compte créditeur est obligatoire pour valider une note de frais"
 
 #. Label of the section_break_8 (Section Break) field in DocType 'Full and
 #. Final Statement'
@@ -12736,8 +12737,8 @@ msgstr "Payer le montant non réclamé dans le cycle de paie final"
 #. Title of a Workspace Sidebar
 #: hrms/desktop_icon/payroll.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
-#: hrms/overrides/dashboard_overrides.py:37
-#: hrms/overrides/dashboard_overrides.py:81
+#: hrms/overrides/dashboard_overrides.py:42
+#: hrms/overrides/dashboard_overrides.py:96
 #: hrms/payroll/workspace/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Payroll"
@@ -13175,7 +13176,7 @@ msgstr "Veuillez sélectionner le planning de poste et la ou les date(s) d'affec
 msgid "Please select Shift Type and assignment date(s)."
 msgstr "Veuillez sélectionner les types de quart et les dates d'affectation."
 
-#: hrms/hr/utils.py:852
+#: hrms/hr/utils.py:854
 msgid "Please select a Company"
 msgstr "Veuillez sélectionner une société"
 
@@ -13200,7 +13201,7 @@ msgstr "Veuillez sélectionner un fichier csv"
 msgid "Please select a date."
 msgstr "Veuillez sélectionner une date."
 
-#: hrms/hr/utils.py:849
+#: hrms/hr/utils.py:851
 msgid "Please select an Applicant"
 msgstr "Veuillez sélectionner un candidat"
 
@@ -13216,7 +13217,7 @@ msgstr "Veuillez sélectionner un type d'activité."
 msgid "Please select at least one Shift Request to perform this action."
 msgstr "Veuillez sélectionner au moins une demande de quart pour effectuer cette action."
 
-#: hrms/hr/utils.py:961
+#: hrms/hr/utils.py:963
 msgid "Please select at least one employee to perform this action."
 msgstr "Veuillez sélectionner au moins un employé pour effectuer cette action."
 
@@ -13989,7 +13990,7 @@ msgstr "La réduction est supérieure au solde de congés disponible de {0} {1} 
 #. Label of the reference (Link) field in DocType 'Full and Final Asset'
 #: hrms/hr/doctype/expense_claim/expense_claim_dashboard.py:10
 #: hrms/hr/doctype/full_and_final_asset/full_and_final_asset.json
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:248
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:250
 msgid "Reference"
 msgstr "Référence"
 
@@ -14046,7 +14047,7 @@ msgstr "Nom de référence"
 msgid "Reference Type"
 msgstr "Type de référence"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:412
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:414
 #: hrms/hr/doctype/leave_application/leave_application.py:562
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:219
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:141
@@ -14260,7 +14261,7 @@ msgstr "Rouvrir"
 msgid "Repay From Salary"
 msgstr "Rembourser depuis le salaire"
 
-#: hrms/hr/utils.py:864
+#: hrms/hr/utils.py:866
 msgid "Repay From Salary can be selected only for term loans"
 msgstr "Le remboursement sur le salaire peut être sélectionné uniquement pour les prêts à terme"
 
@@ -14498,8 +14499,8 @@ msgstr "Prime de rétention pour"
 msgid "Retirement Age (In Years)"
 msgstr "Age de la retraite (en Années)"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:488
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:496
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:490
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:498
 msgid "Retry Failed"
 msgstr "Échec de la nouvelle tentative"
 
@@ -14662,12 +14663,12 @@ msgstr "Ligne #{0}: La composante {1} a les options {2} et {3} activées."
 msgid "Row #{0}: Timesheet amount will overwrite the Earning component amount for the Salary Component {1}"
 msgstr "Ligne #{0}: Le montant de la feuille de temps écrasera le montant de la composante de revenus pour la composante de salaire {1}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:1029
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1026
 #, python-brace-format
 msgid "Row No {0}: Amount cannot be greater than the Outstanding Amount against Expense Claim {1}. Outstanding Amount is {2}"
 msgstr "Ligne #{0}: Le montant ne peut pas être supérieur au montant restant dû pour la note de frais {1}. Le montant restant dû est {2}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:688
+#: hrms/hr/doctype/expense_claim/expense_claim.py:685
 #, python-brace-format
 msgid "Row {0}# Allocated amount {1} cannot be greater than unclaimed amount {2}"
 msgstr "La ligne {0} # Montant alloué {1} ne peut pas être supérieure au montant non réclamé {2}"
@@ -14717,7 +14718,7 @@ msgstr "Ligne {0}: Le montant payé {1} est supérieur au au montant accumulé r
 msgid "Row {0}: {1}"
 msgstr "Ligne {0}: {1}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:521
+#: hrms/hr/doctype/expense_claim/expense_claim.py:518
 #, python-brace-format
 msgid "Row {0}: {1} is required in the expenses table to book an expense claim."
 msgstr "Ligne {0}: {1} est obligatoire dans la table des dépenses pour comptabiliser une note de frais"
@@ -15151,7 +15152,7 @@ msgstr "Montant approuvé"
 msgid "Sanctioned Amount (Company Currency)"
 msgstr "Montant sanctionné (Devise de la société)"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:712
+#: hrms/hr/doctype/expense_claim/expense_claim.py:709
 #, python-brace-format
 msgid "Sanctioned Amount cannot be greater than Claim Amount in Row {0}."
 msgstr "Le Montant Approuvé ne peut pas être supérieur au Montant Réclamé à la ligne {0}."
@@ -15172,6 +15173,15 @@ msgstr "Samedi"
 msgid "Save"
 msgstr "Enregistrer"
 
+#: hrms/hr/doctype/job_applicant/job_applicant.js:190
+msgid "Schedule"
+msgstr "Planifier"
+
+#: hrms/hr/doctype/job_applicant/job_applicant.js:71
+#: hrms/hr/doctype/job_applicant/job_applicant.js:132
+msgid "Schedule Interview"
+msgstr "Planifier un entretien"
+
 #: roster/src/components/ShiftAssignmentDialog.vue:65
 msgid "Schedule Settings"
 msgstr "Paramètres de planning"
@@ -15188,6 +15198,7 @@ msgstr "Planifié"
 
 #. Label of the scheduled_on (Date) field in DocType 'Interview'
 #: hrms/hr/doctype/interview/interview.json
+#: hrms/hr/doctype/job_applicant/job_applicant.js:168
 msgid "Scheduled On"
 msgstr "Planifié le"
 
@@ -15394,7 +15405,7 @@ msgstr "Sélectionner {0}"
 msgid "Selected employee advance is not of employee {0}"
 msgstr "L'avance sur salaire sélectionnée n'appartient pas à l'employé {0}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:681
+#: hrms/hr/doctype/expense_claim/expense_claim.py:678
 #, python-brace-format
 msgid "Selected employee advance is not of employee {}"
 msgstr "L'avance sur salaire sélectionnée n'appartient pas à l'employé {}"
@@ -15614,7 +15625,7 @@ msgid "Set Relieving Date for Employee: {0}"
 msgstr "Définir la date de départ de l'employé : {0}"
 
 # | msgid "Set the default account for the {0} {1}"
-#: hrms/hr/doctype/expense_claim/expense_claim.py:831
+#: hrms/hr/doctype/expense_claim/expense_claim.py:828
 #, python-brace-format
 msgid "Set a default tax template for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
@@ -15644,7 +15655,7 @@ msgstr "Définissez des filtres optionnels pour récupérer la liste des employ�
 msgid "Set taxes manually"
 msgstr "Ajouter les taxes manuellement"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:808
+#: hrms/hr/doctype/expense_claim/expense_claim.py:805
 #, python-brace-format
 msgid "Set the default account for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
@@ -15719,7 +15730,7 @@ msgstr "Réglé"
 msgid "Setup"
 msgstr "Configuration"
 
-#: hrms/hr/utils.py:812
+#: hrms/hr/utils.py:814
 #, python-brace-format
 msgid "Shared document with the user {0} with 'Submit' permission"
 msgstr "Document partagé avec l'utilisateur {0} avec la permission 'Soumettre'"
@@ -15739,7 +15750,7 @@ msgstr "Document partagé avec l'utilisateur {0} avec la permission 'Soumettre'"
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:186
 #: hrms/hr/report/shift_attendance/shift_attendance.py:39
 #: hrms/hr/report/shift_attendance/shift_attendance.py:209
-#: hrms/overrides/dashboard_overrides.py:33
+#: hrms/overrides/dashboard_overrides.py:38
 msgid "Shift"
 msgstr "Équipe"
 
@@ -16115,7 +16126,7 @@ msgstr "Source"
 msgid "Source Name"
 msgstr "Nom de la source"
 
-#: hrms/api/roster.py:138
+#: hrms/api/roster.py:149
 msgid "Source and target shifts cannot be the same"
 msgstr "Les quarts source et cible ne peuvent pas être les mêmes"
 
@@ -16392,7 +16403,7 @@ msgstr "Sujet"
 msgid "Submission Date"
 msgstr "Date de soumission"
 
-#: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:527
+#: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:550
 msgid "Submission Failed"
 msgstr "La validation a échoué"
 
@@ -16491,13 +16502,13 @@ msgstr "Les filiales ont déjà prévu {1} postes vacants pour un budget de {2}.
 #: frontend/src/views/ChangePassword.vue:84
 #: frontend/src/views/ForgotPassword.vue:73
 #: hrms/hr/doctype/employee_referral/employee_referral.py:104
-#: hrms/hr/utils.py:986
+#: hrms/hr/utils.py:988
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1652
 #: hrms/public/js/utils/index.js:139
 msgid "Success"
 msgstr "Succès"
 
-#: hrms/hr/utils.py:989
+#: hrms/hr/utils.py:991
 #: hrms/public/js/utils/index.js:160
 #, python-brace-format
 msgid "Successfully created {0} for employees:"
@@ -16558,7 +16569,7 @@ msgid "Sync {0}"
 msgstr "Synchroniser la {0}"
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1401
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:394
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:395
 msgid "Syntax error"
 msgstr "Erreur de syntaxe"
 
@@ -16989,7 +17000,7 @@ msgstr "Aucun poste ouvert dans le plan de dotation {0}"
 
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:83
 #: hrms/payroll/doctype/employee_incentive/employee_incentive.py:39
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:459
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:460
 #, python-brace-format
 msgid "There is no Salary Structure assigned to {0}. First assign a Salary Structure."
 msgstr "Aucune structure salariale n'est affectée à {0}. Affectez d'abord une structure salariale."
@@ -17025,18 +17036,18 @@ msgstr "Cet employé a déjà un journal avec le même horodatage. {0}"
 
 # | msgid "This error can be due to invalid syntax."
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1409
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:402
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:403
 msgid "This error can be due to invalid formula or condition."
 msgstr "Cette erreur peut être dûe à une formule ou une condition invalide."
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1402
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:395
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:396
 msgid "This error can be due to invalid syntax."
 msgstr "Cette erreur peut être dûe à une syntaxe invalide."
 
 # | msgid "This error can be due to invalid syntax."
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1395
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:388
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:389
 msgid "This error can be due to missing or deleted field."
 msgstr "Cette erreur est probablement due à un champ manquant ou supprimé."
 
@@ -17052,7 +17063,7 @@ msgstr "Ce champ vous permet de définir un nombre maximum de congés alloué an
 msgid "This is an automated message. Please do not reply to this email."
 msgstr "Ceci est un message automatique. Veuillez ne pas répondre à cet e-mail."
 
-#: hrms/overrides/dashboard_overrides.py:64
+#: hrms/overrides/dashboard_overrides.py:79
 msgid "This is based on the attendance of this Employee"
 msgstr "Basé sur la présence de cet Employé"
 
@@ -17277,6 +17288,7 @@ msgstr "La date de fin doit être supérieure à la date de début"
 
 #. Label of the to_time (Time) field in DocType 'Interview'
 #: hrms/hr/doctype/interview/interview.json
+#: hrms/hr/doctype/job_applicant/job_applicant.js:175
 msgid "To Time"
 msgstr "À l'heure"
 
@@ -17286,7 +17298,7 @@ msgstr "À l'heure"
 msgid "To User"
 msgstr "A l'utilisateur"
 
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:127
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:128
 #, python-brace-format
 msgid "To allow this, enable {0} under {1}."
 msgstr "Pour autoriser ce fonctionnement, activez {0} dans les {1}"
@@ -17441,7 +17453,7 @@ msgstr "Total des candidats (ce mois)"
 msgid "Total Asset Recovery Cost"
 msgstr "Coût total de recouvrement des actifs"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:229
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:227
 #: hrms/hr/report/project_profitability/project_profitability.py:197
 msgid "Total Billed Hours"
 msgstr "Total des heures facturées"
@@ -17617,7 +17629,7 @@ msgstr "Remboursement total du prêt"
 msgid "Total Net Pay"
 msgstr "Salaire net total"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:230
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:228
 msgid "Total Non-Billed Hours"
 msgstr "Total des heures non facturées"
 
@@ -17722,7 +17734,7 @@ msgstr "Total des taxes et charges (devise de la société)"
 msgid "Total Working Hours"
 msgstr "Total des heures travaillées"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:706
+#: hrms/hr/doctype/expense_claim/expense_claim.py:703
 msgid "Total advance amount cannot be greater than total sanctioned amount"
 msgstr "Le montant total de l'avance ne peut être supérieur au montant total approuvé"
 
@@ -17746,12 +17758,12 @@ msgstr "Total en toutes lettres"
 msgid "Total in words (Company Currency)"
 msgstr "Total en toutes lettres (Devise société)"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:408
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:410
 #, python-brace-format
 msgid "Total leaves allocated cannot exceed annual allocation of {0}."
 msgstr "Le total des congés alloués ne peut pas dépasser l'allocation annuelle de {0}."
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:293
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:295
 #, python-brace-format
 msgid "Total leaves allocated is mandatory for Leave Type {0}"
 msgstr "Le nombre total de congés alloués est obligatoire pour le type de congé {0}"
@@ -17852,7 +17864,7 @@ msgstr "Nom du formateur"
 #. Label of a Card Break in the Tenure Workspace
 #: hrms/hr/doctype/employee_training/employee_training.json
 #: hrms/hr/workspace/tenure/tenure.json
-#: hrms/overrides/dashboard_overrides.py:52
+#: hrms/overrides/dashboard_overrides.py:57
 msgid "Training"
 msgstr "Formation"
 
@@ -17986,7 +17998,7 @@ msgid "Transactions &amp; Reports"
 msgstr "Transactions &amp; Rapports"
 
 # | msgid "Sanctioned Amount cannot be greater than Claim Amount in Row {0}."
-#: hrms/hr/utils.py:835
+#: hrms/hr/utils.py:837
 #, python-brace-format
 msgid "Transactions cannot be created for an Inactive Employee {0}."
 msgstr "Aucune transaction ne peut être créée pour l'employé inactif {0}."
@@ -18223,7 +18235,7 @@ msgstr "Transaction non réglées"
 msgid "Unsubmitted Appraisals"
 msgstr "Evaluation non validées"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:253
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:251
 msgid "Untracked Hours"
 msgstr "Heures non suivies"
 
@@ -18586,7 +18598,7 @@ msgstr "Attention: Le solde de congés est insuffisant pour le type de congés {
 msgid "Warning: Leave application contains following block dates"
 msgstr "Attention : la demande de congé contient les dates bloquées suivantes"
 
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:115
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:116
 #, python-brace-format
 msgid "Warning: {0} already has an active Shift Assignment {1} for some/all of these dates."
 msgstr "Attention: {0} a déjà une attribution de quart active {1} pour certaines/toutes ces dates."
@@ -18938,8 +18950,8 @@ msgstr "Vous ne pouvez pas inverser plus que le total de jours CSS {0}. Vous ave
 msgid "You do not have permission to change the Status of a Shift Request."
 msgstr "Vous n'avez pas la permission de modifier le statut d'une demande de shift."
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:464
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:627
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:466
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:629
 msgid "You do not have permission to complete this action"
 msgstr "Vous n'avez pas la permission de compléter cette action"
 
@@ -19162,7 +19174,7 @@ msgstr "{0} & {1}"
 msgid "{0} & {1} more"
 msgstr "{0} & {1} de plus"
 
-#: hrms/hr/doctype/overtime_slip/overtime_slip.py:514
+#: hrms/hr/doctype/overtime_slip/overtime_slip.py:520
 #, python-brace-format
 msgid "{0} : {1}"
 msgstr "{0} : {1}"
@@ -19209,7 +19221,7 @@ msgstr "{0} non lu(s)"
 msgid "{0} View"
 msgstr "Vue {0}"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:242
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:244
 #, python-brace-format
 msgid "{0} already allocated for Employee {1} for period {2} to {3}"
 msgstr "{0} déjà alloué pour l'Employé {1} pour la période {2} à {3}"
@@ -19222,7 +19234,7 @@ msgstr "{0} existe déjà pour l'employé {1} et la période {2}"
 # | msgid ""
 # | "Employee {0} already has an active Shift {1}: {2} that overlaps within "
 # | "this period."
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:122
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:123
 #, python-brace-format
 msgid "{0} already has an active Shift Assignment {1} for some/all of these dates."
 msgstr "L'employé {0} a déjà une demande de présence {1} pour quelques-unes ou toutes ces dates"
@@ -19310,22 +19322,22 @@ msgstr "{0} n'est pas autorisé à valider le retour d'entretien pour l'entretie
 msgid "{0} is not in Optional Holiday List"
 msgstr "{0} n'est pas dans la liste des jours fériés facultatifs"
 
-#: hrms/hr/utils.py:956
+#: hrms/hr/utils.py:958
 #, python-brace-format
 msgid "{0} is required"
 msgstr "{0} est requis"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:402
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:404
 #, python-brace-format
 msgid "{0} leaves allocated successfully"
 msgstr "{0} congés alloués avec succès"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:611
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:613
 #, python-brace-format
 msgid "{0} leaves from allocation for {1} leave type have expired and will be processed during the next scheduled job. It is recommended to expire them now before creating new leave policy assignments."
 msgstr "{0} congés de l'allocation pour le type de congé {1} ont expiré et seront traités lors de la prochaine tâche planifiée. Il est recommandé de les expirer maintenant avant de créer de nouvelles affectations de politique de congés."
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.py:397
+#: hrms/hr/doctype/leave_allocation/leave_allocation.py:399
 #, python-brace-format
 msgid "{0} leaves were manually allocated by {1} on {2}"
 msgstr "{0} congés ont été alloués manuellement par {1} le {2}"
@@ -19376,7 +19388,7 @@ msgstr "{0} sera mis à jour pour les structures salariales suivantes: {1}."
 msgid "{0} {1} {2}?"
 msgstr "{0} {1} {2}?"
 
-#: hrms/hr/utils.py:472
+#: hrms/hr/utils.py:474
 #, python-brace-format
 msgid "{0}. Check error log for more details."
 msgstr "{0}. Consultez le journal des erreurs pour plus de détails."
