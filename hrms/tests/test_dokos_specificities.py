@@ -26,14 +26,23 @@ hooks.py doc_events
   on task deletion) and File.on_trash -> expense.on_file_deletion (Expense receipt cleanup,
   dokos-only Expense doctype). Both clobbered by the telemetry port ft-pr-4928 rewriting
   the doc_events dict  -> HERE (TestDocEventsHooksDokos)
+
+patches.txt
+- The trailing `#@dokos` block registers fork-only migrations (hide payroll for France,
+  expense-structure migration, employee self-service removal, redundant desktop-icon
+  cleanup, ...). A port that appends a new upstream patch by rewriting the file tail can
+  drop the whole block (ft-pr-4948 deprecating Upload Attendance did exactly this), so a
+  fresh dokos install would never run them  -> HERE (TestPatchesTxtDokosBlock)
 """
 
+import os
 from unittest.mock import patch
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import getdate
 
+import hrms
 import hrms.hr.doctype.leave_application.leave_application as leave_application
 import hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry as leave_ledger_entry
 
@@ -181,3 +190,33 @@ class TestDocEventsHooksDokos(FrappeTestCase):
 			"hrms.hr.doctype.expense.expense.on_file_deletion",
 			self._handlers(hooks.doc_events, "File", "on_trash"),
 		)
+
+
+class TestPatchesTxtDokosBlock(FrappeTestCase):
+	"""@dokos: patches.txt carries a trailing ``#@dokos`` block of fork-only migrations.
+	When a port appends a new upstream patch by rewriting the file tail (ft-pr-4948, which
+	deprecated the Upload Attendance doctype, deleted the whole block while adding
+	delete_upload_attendance_doctype), the fork patches silently vanish from the registry
+	and never run on a fresh dokos install. Guard that every dokos patch is still listed."""
+
+	# The fork-only patches that must remain registered in patches.txt.
+	DOKOS_PATCHES = (
+		"hrms.patches.v1_0.hide_payroll_module_for_france",
+		"hrms.patches.v2_0.migrate_expense_structure",
+		"hrms.patches.v2_0.set_cancelled_expenses_status",
+		"hrms.patches.v2_0.migrate_leave_application_bookend_to_real_dates",
+		"hrms.patches.v15_0.remove_employee_self_service",
+		"hrms.patches.v16_0.cleanup_redundant_hr_desktop_icons",
+	)
+
+	def test_dokos_patch_block_present(self):
+		path = os.path.join(os.path.dirname(hrms.__file__), "patches.txt")
+		with open(path, encoding="utf-8") as f:
+			entries = {line.split("#")[0].strip() for line in f}
+
+		for patch_name in self.DOKOS_PATCHES:
+			self.assertIn(
+				patch_name,
+				entries,
+				f"Dokos patch {patch_name} dropped from patches.txt — the #@dokos block was lost.",
+			)
