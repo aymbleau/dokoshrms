@@ -241,6 +241,7 @@ class TestOvertimeSlip(HRMSTestSuite):
 			"end_date must be capped at relieving_date when dates are passed as strings",
 		)
 
+
 def create_overtime_slip(employee):
 	date = getdate()
 	month_start_date = get_first_day(date)

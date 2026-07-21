@@ -353,6 +353,7 @@ class LeavePolicyAssignment(Document):
 					"attempted": 1,
 				}
 			)
+			allocations_added += 1
 			last_allocated_date = get_sub_period_start_and_end(
 				today,
 				leave_details.earned_leave_frequency,
@@ -436,8 +437,7 @@ def is_earned_leave_applicable_for_current_period(
 ):
 	date = getdate(frappe.flags.current_date) or getdate()
 
-	# For Half-Yearly, compute preiod relative to effective_from
-	# instead of calendar year
+	# For Half-Yearly, compute period relative to effective_from instead of calendar year
 	if earned_leave_frequency == "Half-Yearly" and effective_from:
 		from hrms.hr.utils import get_half_year_periods
 

@@ -186,17 +186,8 @@ def process_expired_allocation():
 						OR (is_carry_forward = 0 AND leave_type not in %s)
 			)))
 			AND transaction_type = 'Leave Allocation'
-			AND `to_date` <= %s
-			AND NOT (
-				l.is_carry_forward = 0
-				AND l.leave_type IN (SELECT name FROM `tabLeave Type` WHERE is_carry_forward = 1)
-			)""",  # @dokos: changed < to <= to expire CF entries on the first day of new period
-		# @dokos: exclude plain allocation entries for carry-forward leave types — remaining
-		# leaves are carried forward to the next allocation, not expired
-		(
-			leave_type,
-			getdate(frappe.flags.current_date or today()),
-		),  # @dokos: respect frappe.flags.current_date for testing
+			AND `to_date` < %s""",
+		(leave_type, today()),
 		as_dict=1,
 	)
 
@@ -235,6 +226,9 @@ def expire_allocation(allocation: str | Document | frappe._dict, expiry_date: da
 	if isinstance(allocation, str):
 		allocation = json.loads(allocation)
 		allocation = frappe.get_doc("Leave Allocation", allocation["name"])
+
+	if getattr(allocation, "docstatus", 0) == 2:
+		return
 
 	frappe.has_permission("Leave Allocation", "write", allocation.name, throw=True)
 
