@@ -2,6 +2,8 @@
 # For license information, please see license.txt
 import datetime
 
+from pypika.terms import ExistsCriterion
+
 import frappe
 from frappe import _
 from frappe.model.document import Document
@@ -113,14 +115,12 @@ def delete_ledger_entry(ledger):
 		validate_leave_allocation_against_leave_application(ledger)
 
 	expired_entry = get_previous_expiry_ledger_entry(ledger)
-	frappe.db.sql(
-		"""DELETE
-		FROM `tabLeave Ledger Entry`
-		WHERE
-			`transaction_name`=%s
-			OR `name`=%s""",
-		(ledger.transaction_name, expired_entry),
-	)
+	Ledger = frappe.qb.DocType("Leave Ledger Entry")
+	(
+		frappe.qb.from_(Ledger)
+		.delete()
+		.where((Ledger.transaction_name == ledger.transaction_name) | (Ledger.name == expired_entry))
+	).run()
 
 
 def get_previous_expiry_ledger_entry(ledger):
@@ -167,38 +167,52 @@ def process_expired_allocation():
 	leave_type = [record[0] for record in leave_type_records] or [""]
 
 	# fetch non expired leave ledger entry of transaction_type allocation
-	expire_allocation = frappe.db.sql(
-		"""
-		SELECT
-			leaves, `to_date`, `from_date`, employee, leave_type,
-			is_carry_forward, transaction_name as name, transaction_type
-		FROM `tabLeave Ledger Entry` l
-		WHERE (NOT EXISTS
-			(SELECT name
-				FROM `tabLeave Ledger Entry`
-				WHERE
-					transaction_name = l.transaction_name
-					AND transaction_type = 'Leave Allocation'
-					AND name<>l.name
-					AND docstatus = 1
-					AND (
-						is_carry_forward=l.is_carry_forward
-						OR (is_carry_forward = 0 AND leave_type not in %s)
-			)))
-			AND transaction_type = 'Leave Allocation'
-			AND `to_date` <= %s
-			AND NOT (
-				l.is_carry_forward = 0
-				AND l.leave_type IN (SELECT name FROM `tabLeave Type` WHERE is_carry_forward = 1)
-			)""",  # @dokos: changed < to <= to expire CF entries on the first day of new period
-		# @dokos: exclude plain allocation entries for carry-forward leave types — remaining
-		# leaves are carried forward to the next allocation, not expired
-		(
-			leave_type,
-			getdate(frappe.flags.current_date or today()),
-		),  # @dokos: respect frappe.flags.current_date for testing
-		as_dict=1,
+	Ledger = frappe.qb.DocType("Leave Ledger Entry").as_("l")
+	InnerLedger = frappe.qb.DocType("Leave Ledger Entry")
+
+	inner_query = (
+		frappe.qb.from_(InnerLedger)
+		.select(InnerLedger.name)
+		.where(
+			(InnerLedger.transaction_name == Ledger.transaction_name)
+			& (InnerLedger.transaction_type == "Leave Allocation")
+			& (InnerLedger.name != Ledger.name)
+			& (InnerLedger.docstatus == 1)
+			& (
+				(InnerLedger.is_carry_forward == Ledger.is_carry_forward)
+				| ((InnerLedger.is_carry_forward == 0) & (InnerLedger.leave_type.notin(leave_type)))
+			)
+		)
 	)
+
+	LeaveType = frappe.qb.DocType("Leave Type")
+	carry_forward_leave_types = (
+		frappe.qb.from_(LeaveType).select(LeaveType.name).where(LeaveType.is_carry_forward == 1)
+	)
+
+	expire_allocation = (
+		frappe.qb.from_(Ledger)
+		.select(
+			Ledger.leaves,
+			Ledger.to_date,
+			Ledger.from_date,
+			Ledger.employee,
+			Ledger.leave_type,
+			Ledger.is_carry_forward,
+			Ledger.transaction_name.as_("name"),
+			Ledger.transaction_type,
+		)
+		.where(
+			ExistsCriterion(inner_query).negate()
+			& (Ledger.transaction_type == "Leave Allocation")
+			# @dokos: <= (not <) so entries expire on the first day of the new period,
+			# and the cutoff honours frappe.flags.current_date for testing
+			& (Ledger.to_date <= getdate(frappe.flags.current_date or today()))
+			# @dokos: exclude plain allocation entries for carry-forward leave types —
+			# remaining leaves are carried forward to the next allocation, not expired
+			& ~((Ledger.is_carry_forward == 0) & (Ledger.leave_type.isin(carry_forward_leave_types)))
+		)
+	).run(as_dict=1)
 
 	if expire_allocation:
 		create_expiry_ledger_entry(expire_allocation)
