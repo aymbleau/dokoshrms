@@ -98,14 +98,16 @@ def get_approvers(doctype: str, txt: str, searchfield: str, start: int, page_len
 		Approver = frappe.qb.DocType("Department Approver")
 		for d in department_list:
 			approvers += (
-				frappe.qb.from_(User)
-				.from_(Approver)
+				frappe.qb.from_(Approver)
+				.join(User)
+				.on(Approver.approver == User.name)
 				.select(User.name, User.first_name, User.last_name)
 				.where(
-					(Approver.parent == d)
+					# department_list rows come from run(as_list=True) — d is a one-element list
+					(Approver.parent == d[0])
 					& (User.name.like("%" + txt + "%"))
 					& (Approver.parentfield == parentfield)
-					& (Approver.approver == User.name)
+					& (User.enabled == 1)  # @dokos: exclude disabled users from approver list
 				)
 			).run(as_list=True)
 

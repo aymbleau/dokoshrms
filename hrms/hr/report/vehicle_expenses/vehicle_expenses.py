@@ -122,6 +122,7 @@ def get_service_expense(logname):
 		.select(Sum(service.expense_amount))
 		.where(service.parent == log.name)
 		.where(log.name == logname)
+		.where(log.docstatus == 1)  # @dokos: only submitted vehicle logs count as service expense
 	).run()
 
 	return flt(expense_amount[0][0]) if expense_amount else 0.0

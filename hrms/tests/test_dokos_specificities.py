@@ -15,11 +15,32 @@ Employee Advance
 Leave Application
 - get_number_of_leave_days routes through the regional hook (FR jours ouvrables/ouvrés
   bookend counting) instead of a naive date_diff  -> HERE (TestLeaveDaysRegionalHookDokos)
+- LeaveApplication.validate_leave_overlap delegates to the module-level @allow_regional
+  validate_leave_overlap (France override in hooks.py regional_overrides); a port inlining
+  the upstream method body bypasses the FR override (ft-pr-4974 did exactly this)
+  -> HERE (TestLeaveOverlapRegionalHookDokos)
 
 Leave Ledger Entry
-- process_expired_allocation expiry SQL: (1) `to_date <= %s` boundary, (2) excludes plain
+- process_expired_allocation expiry query: (1) `to_date <=` boundary, (2) excludes plain
   allocation entries for carry-forward leave types, (3) cutoff honours
   frappe.flags.current_date  -> HERE (TestProcessExpiredAllocationDokos)
+
+Employee master override
+- get_timeline_data only counts docstatus=1 attendance in the sidebar heatmap
+  -> HERE (TestEmployeeTimelineDokos)
+
+Department Approver
+- get_approvers excludes disabled users (User.enabled=1) from the department approver
+  query  -> HERE (TestDepartmentApproverDokos)
+
+Vehicle Expenses report
+- get_service_expense only sums expenses of submitted (docstatus=1) vehicle logs
+  -> HERE (TestVehicleExpensesDokos)
+
+Upload Attendance
+- the doctype was deprecated (ft-pr-4948 + delete_upload_attendance_doctype patch); a
+  port of an upstream change touching it must not resurrect the module (ft-pr-4974
+  re-created upload_attendance.py)  -> HERE (TestUploadAttendanceStaysDeleted)
 
 hooks.py doc_events
 - Task.after_delete -> employee_boarding_controller.update_task (boarding status refresh
@@ -36,6 +57,7 @@ patches.txt
 """
 
 import os
+import re
 from unittest.mock import patch
 
 import frappe
@@ -112,23 +134,24 @@ class TestLeaveDaysRegionalHookDokos(FrappeTestCase):
 
 
 class TestProcessExpiredAllocationDokos(FrappeTestCase):
-	"""@dokos: process_expired_allocation's expiry SQL carries three fork specificities that a
-	query-builder refactor (branch ft-pr-4891) silently reverted to upstream:
-	  1. `to_date <= %s` (not `<`) so carry-forward entries expire on the first day of the
+	"""@dokos: process_expired_allocation's expiry query carries three fork specificities
+	that query-builder refactors (branches ft-pr-4891, then ft-pr-4974 which did convert it
+	to the query builder) silently reverted to upstream:
+	  1. `to_date <=` (not `<`) so carry-forward entries expire on the first day of the
 	     new period.
 	  2. a `NOT (is_carry_forward = 0 AND leave_type IN <carry-forward types>)` clause that
 	     excludes plain allocation entries for CF leave types — their remainder is carried
 	     forward to the next allocation, not expired.
 	  3. the cutoff date is `getdate(frappe.flags.current_date or today())`, honouring the
 	     test flag, not a bare `today()`.
-	The refactor did not convert this function to the query builder, so the guard inspects
-	the raw SQL it issues."""
+	The guard intercepts frappe.db.sql (which the query builder's .run() also routes
+	through) and inspects the generated expiry query."""
 
-	def test_expiry_sql_keeps_dokos_specificities(self):
+	def test_expiry_query_keeps_dokos_specificities(self):
 		calls = []
 
 		def fake_sql(query, values=None, *args, **kwargs):
-			calls.append((query, values))
+			calls.append((str(query), values))
 			return []
 
 		# A cutoff far from today() so a bare today() would produce a different param.
@@ -142,21 +165,31 @@ class TestProcessExpiredAllocationDokos(FrappeTestCase):
 			frappe.flags.current_date = previous
 
 		# Isolate the expiry query among any other sql calls the function triggered.
-		expiry = [(q, v) for q, v in calls if "NOT EXISTS" in q and "Leave Allocation" in q]
-		self.assertTrue(expiry, "process_expired_allocation did not issue its expiry SQL")
+		expiry = [(q, v) for q, v in calls if "EXISTS" in q and "Leave Ledger Entry" in q]
+		self.assertTrue(expiry, "process_expired_allocation did not issue its expiry query")
 		query, values = expiry[0]
-		normalized = " ".join(query.split())
+		compact = "".join(query.split())
 
-		# (1) inclusive boundary — the reverted version used `to_date` < %s
-		self.assertIn("`to_date` <= %s", normalized)
-		self.assertNotIn("`to_date` < %s", normalized)
+		# (1) inclusive boundary — the reverted version compares with a strict `<`
+		self.assertIn("`to_date`<=", compact)
+		self.assertIsNone(
+			re.search(r"`to_date`<(?!=)", compact),
+			"expiry cutoff uses a strict `<` — CF entries no longer expire on day one of the new period",
+		)
 
-		# (2) plain allocations of carry-forward leave types are excluded
-		self.assertIn("is_carry_forward = 0", normalized)
-		self.assertIn("is_carry_forward = 1", normalized)  # subquery on Leave Type
+		# (2) plain allocations of carry-forward leave types are excluded via a subquery
+		# on Leave Type — upstream's query never references that table
+		self.assertIn("tabLeaveType", compact.replace("`", ""))
 
 		# (3) cutoff honours frappe.flags.current_date, not a bare today()
-		self.assertIn(getdate(flag_date), list(values))
+		if isinstance(values, dict):
+			params = list(values.values())
+		else:
+			params = list(values or [])
+		self.assertTrue(
+			getdate(flag_date) in params or flag_date in str(query) or flag_date in str(params),
+			"expiry cutoff ignores frappe.flags.current_date",
+		)
 
 
 class TestDocEventsHooksDokos(FrappeTestCase):
@@ -220,3 +253,142 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 				entries,
 				f"Dokos patch {patch_name} dropped from patches.txt — the #@dokos block was lost.",
 			)
+
+
+class TestLeaveOverlapRegionalHookDokos(FrappeTestCase):
+	"""@dokos/@lne: LeaveApplication.validate_leave_overlap must delegate to the
+	module-level, @erpnext.allow_regional validate_leave_overlap so the France override
+	(regional_overrides["France"] in hooks.py -> hrms/regional/france/hr/utils.py) still
+	applies. A port that inlines the upstream method body (ft-pr-4974) silently bypasses
+	the regional override."""
+
+	def test_validate_leave_overlap_routes_through_regional_hook(self):
+		doc = frappe.new_doc("Leave Application")
+
+		with patch.object(leave_application, "validate_leave_overlap") as mock_overlap:
+			doc.validate_leave_overlap()
+
+		# The inlined (broken) version runs its own query loop and never consults the
+		# module-level function that carries the regional dispatch.
+		mock_overlap.assert_called_once_with(doc)
+
+
+class TestEmployeeTimelineDokos(FrappeTestCase):
+	"""@dokos: get_timeline_data must only count submitted (docstatus=1) attendance in the
+	employee sidebar heatmap (fix 127f7dc70). The query-builder rewrite ft-pr-4974 dropped
+	the filter, counting draft and cancelled attendance."""
+
+	def test_get_timeline_data_filters_on_docstatus(self):
+		from hrms.overrides import employee_master
+
+		captured = []
+
+		def fake_sql(query, *args, **kwargs):
+			captured.append(str(query))
+			return []
+
+		with (
+			patch("frappe.desk.notifications.get_open_count", return_value={"count": []}),
+			patch.object(frappe.db, "sql", side_effect=fake_sql),
+		):
+			employee_master.get_timeline_data("Employee", "EMP-GUARD-TEST")
+
+		timeline_queries = [q for q in captured if "tabAttendance" in q]
+		self.assertTrue(timeline_queries, "get_timeline_data did not issue its attendance query")
+		self.assertIn(
+			"docstatus",
+			" ".join(timeline_queries),
+			"attendance heatmap query lost its docstatus=1 filter",
+		)
+
+
+class TestDepartmentApproverDokos(FrappeTestCase):
+	"""@dokos: get_approvers must exclude disabled users from the department approver list
+	(fix 1de827c32) and join Department Approver to User on a scalar parent value. The
+	query-builder rewrite ft-pr-4974 dropped the User.enabled filter and compared parent
+	to a whole result row (a list), generating invalid SQL."""
+
+	def test_department_approver_query_keeps_enabled_filter(self):
+		from hrms.hr.doctype.department_approver import department_approver
+
+		captured = []
+
+		def fake_sql(query, *args, **kwargs):
+			text = str(query)
+			captured.append(text)
+			if "tabDepartment`" in text or "tabDepartment " in text:
+				return [["_Guard Department"]]
+			return []
+
+		employee_row = frappe._dict(
+			employee_name="Guard Employee",
+			department="_Guard Department",
+			leave_approver=None,
+			expense_approver=None,
+			shift_request_approver=None,
+		)
+
+		with (
+			patch.object(department_approver.frappe, "get_value", return_value=employee_row),
+			patch.object(frappe.db, "get_value", return_value=frappe._dict(lft=1, rgt=2)),
+			patch.object(frappe.db, "sql", side_effect=fake_sql),
+			patch.object(frappe, "throw"),
+		):
+			department_approver.get_approvers(
+				"Department Approver",
+				"",
+				"name",
+				0,
+				20,
+				{"employee": "EMP-GUARD-TEST", "doctype": "Leave Application"},
+			)
+
+		approver_queries = [q for q in captured if "tabDepartment Approver" in q]
+		self.assertTrue(approver_queries, "get_approvers did not issue its approver query")
+		self.assertIn(
+			"enabled",
+			" ".join(approver_queries),
+			"approver query lost its User.enabled=1 filter — disabled users become approvers",
+		)
+		self.assertNotIn(
+			"[", "".join(approver_queries), "approver query compares parent to a list — invalid SQL"
+		)
+
+
+class TestVehicleExpensesDokos(FrappeTestCase):
+	"""@dokos: get_service_expense must only sum service expenses of submitted
+	(docstatus=1) vehicle logs (fix 493ad0132). The query-builder rewrite ft-pr-4974
+	dropped the filter."""
+
+	def test_get_service_expense_filters_on_docstatus(self):
+		from hrms.hr.report.vehicle_expenses import vehicle_expenses
+
+		captured = []
+
+		def fake_sql(query, *args, **kwargs):
+			captured.append(str(query))
+			return [[0]]
+
+		with patch.object(frappe.db, "sql", side_effect=fake_sql):
+			vehicle_expenses.get_service_expense("VLOG-GUARD-TEST")
+
+		self.assertTrue(captured, "get_service_expense did not issue its query")
+		self.assertIn(
+			"docstatus",
+			captured[0],
+			"service expense query lost its docstatus=1 filter — draft/cancelled logs are counted",
+		)
+
+
+class TestUploadAttendanceStaysDeleted(FrappeTestCase):
+	"""@dokos: the Upload Attendance doctype was deprecated (ft-pr-4948 + the
+	delete_upload_attendance_doctype patch). A port of an upstream change that touches the
+	old controller must not resurrect the module (ft-pr-4974 re-created
+	upload_attendance.py without the doctype json)."""
+
+	def test_upload_attendance_module_not_resurrected(self):
+		path = os.path.join(os.path.dirname(hrms.__file__), "hr", "doctype", "upload_attendance")
+		self.assertFalse(
+			os.path.exists(path),
+			"hrms/hr/doctype/upload_attendance was resurrected — the doctype is deprecated on dokos",
+		)

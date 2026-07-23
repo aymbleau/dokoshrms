@@ -7,7 +7,9 @@ import frappe
 from frappe import _
 from frappe.model.workflow import get_workflow_name
 from frappe.query_builder import Order
-from frappe.query_builder.functions import Count, Max, Min, Sum
+
+# @dokos: IfNull is used by the Employment Contract leave-allocation blocks below
+from frappe.query_builder.functions import Count, IfNull, Max, Min, Sum
 from frappe.utils import (
 	add_days,
 	cint,
@@ -546,56 +548,10 @@ class LeaveApplication(Document, PWANotificationsMixin):
 			)
 
 	def validate_leave_overlap(self):
-		if not self.name:
-			# hack! if name is null, it could cause problems with !=
-			self.name = "New Leave Application"
-
-		LeaveApplication = frappe.qb.DocType("Leave Application")
-		overlapping_applications = (
-			frappe.qb.from_(LeaveApplication)
-			.select(
-				LeaveApplication.name,
-				LeaveApplication.leave_type,
-				LeaveApplication.posting_date,
-				LeaveApplication.from_date,
-				LeaveApplication.to_date,
-				LeaveApplication.total_leave_days,
-				LeaveApplication.half_day,
-				LeaveApplication.half_day_date,
-			)
-			.where(
-				(LeaveApplication.employee == self.employee)
-				& (LeaveApplication.docstatus < 2)
-				& (LeaveApplication.status.isin(["Open", "Approved"]))
-				& (LeaveApplication.to_date >= self.from_date)
-				& (LeaveApplication.from_date <= self.to_date)
-				& (LeaveApplication.name != self.name)
-			)
-		).run(as_dict=1)
-
-		for d in overlapping_applications:
-			if (
-				cint(self.half_day) == 1
-				and cint(d.half_day) == 1
-				and getdate(self.half_day_date) == getdate(d.half_day_date)
-				and (
-					flt(self.total_leave_days) == 0.5
-					or getdate(self.from_date) == getdate(d.to_date)
-					or getdate(self.to_date) == getdate(d.from_date)
-				)
-			):
-				total_leaves_on_half_day = self.get_total_leaves_on_half_day()
-				if total_leaves_on_half_day >= 1:
-					self.throw_overlap_error(d)
-			else:
-				self.throw_overlap_error(d)
-
-	def throw_overlap_error(self, d):
-		form_link = get_link_to_form("Leave Application", d.name)
-		msg = _("Employee {0} has already applied for {1} between {2} and {3} : {4}").format(
-			self.employee, d["leave_type"], formatdate(d["from_date"]), formatdate(d["to_date"]), form_link
-		)
-		frappe.throw(msg, OverlapError)
+		# @dokos/@lne: delegate to the module-level, @allow_regional validate_leave_overlap so
+		# the France regional override (regional_overrides["France"], hooks.py) still applies.
+		# The fix (require d.half_day and use inclusive date bounds) lives in that function.
+		validate_leave_overlap(self)
 
 	def get_total_leaves_on_half_day(self):
 		LeaveApplication = frappe.qb.DocType("Leave Application")
@@ -1752,22 +1708,30 @@ def validate_leave_overlap(leave_application):
 		# hack! if name is null, it could cause problems with !=
 		leave_application.name = "New Leave Application"
 
-	for d in frappe.db.sql(
-		"""
-		select
-			name, leave_type, posting_date, from_date, to_date, total_leave_days, half_day, half_day_date
-		from `tabLeave Application`
-		where employee = %(employee)s and docstatus < 2 and status in ('Open', 'Approved')
-		and to_date >= %(from_date)s and from_date <= %(to_date)s
-		and name != %(name)s""",
-		{
-			"employee": leave_application.employee,
-			"from_date": leave_application.from_date,
-			"to_date": leave_application.to_date,
-			"name": leave_application.name,
-		},
-		as_dict=1,
-	):
+	LeaveApplication = frappe.qb.DocType("Leave Application")
+	overlapping_applications = (
+		frappe.qb.from_(LeaveApplication)
+		.select(
+			LeaveApplication.name,
+			LeaveApplication.leave_type,
+			LeaveApplication.posting_date,
+			LeaveApplication.from_date,
+			LeaveApplication.to_date,
+			LeaveApplication.total_leave_days,
+			LeaveApplication.half_day,
+			LeaveApplication.half_day_date,
+		)
+		.where(
+			(LeaveApplication.employee == leave_application.employee)
+			& (LeaveApplication.docstatus < 2)
+			& (LeaveApplication.status.isin(["Open", "Approved"]))
+			& (LeaveApplication.to_date >= leave_application.from_date)
+			& (LeaveApplication.from_date <= leave_application.to_date)
+			& (LeaveApplication.name != leave_application.name)
+		)
+	).run(as_dict=1)
+
+	for d in overlapping_applications:
 		if (
 			cint(leave_application.half_day) == 1
 			and cint(d.half_day) == 1
