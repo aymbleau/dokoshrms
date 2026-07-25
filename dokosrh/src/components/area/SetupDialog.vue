@@ -82,7 +82,7 @@ watch(open, (isOpen) => {
 					<span class="text-xl-semibold px-2 text-ink-gray-9">{{
 						setup.title || __("Setup")
 					}}</span>
-					<div class="flex flex-col">
+					<div class="flex flex-col gap-1.5">
 						<Button
 							v-for="s in sections"
 							:key="s.key"
