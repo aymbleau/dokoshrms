@@ -91,7 +91,7 @@ async function save() {
 					<span class="text-xl-semibold px-2 text-ink-gray-9">{{
 						__("My Profile")
 					}}</span>
-					<div class="flex flex-col">
+					<div class="flex flex-col gap-1.5">
 						<Button
 							v-for="tab in tabs"
 							:key="tab.key"
