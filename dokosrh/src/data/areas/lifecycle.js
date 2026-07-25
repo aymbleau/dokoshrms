@@ -8,7 +8,7 @@ const lifecycleSummary = createResource({ url: "hrms.api.dokosrh.get_lifecycle_s
 export const lifecycleArea = {
 	key: "lifecycle",
 	label: __("Lifecycle"),
-	icon: "user-check",
+	icon: "lucide-user-check",
 	routeName: "Lifecycle",
 	basePath: "/lifecycle",
 

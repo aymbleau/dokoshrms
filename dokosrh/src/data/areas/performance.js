@@ -8,7 +8,7 @@ const performanceSummary = createResource({ url: "hrms.api.dokosrh.get_performan
 export const performanceArea = {
 	key: "performance",
 	label: __("Performance"),
-	icon: "star",
+	icon: "lucide-star",
 	routeName: "Performance",
 	basePath: "/performance",
 

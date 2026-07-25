@@ -80,7 +80,7 @@ function openEmployee(name) {
 				</div>
 				<AppEmptyState
 					v-else-if="!employees.length"
-					icon="users"
+					icon="lucide-users"
 					:title="__('No employees')"
 					:description="__('No active employee matches your search.')"
 				/>

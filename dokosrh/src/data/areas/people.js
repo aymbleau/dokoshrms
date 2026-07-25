@@ -10,7 +10,7 @@ const peopleSummary = createResource({ url: "hrms.api.dokosrh.get_people_summary
 export const peopleArea = {
 	key: "people",
 	label: __("People"),
-	icon: "users",
+	icon: "lucide-users",
 	routeName: "People",
 	basePath: "/people",
 

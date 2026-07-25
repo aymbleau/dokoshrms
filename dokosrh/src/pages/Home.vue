@@ -162,7 +162,7 @@ const quickActions = computed(() => {
 				</div>
 				<AppEmptyState
 					v-else-if="!leaveBalances.length"
-					icon="calendar"
+					icon="lucide-calendar"
 					:title="__('No leave balance')"
 					:description="__('Your leave allocations will appear here.')"
 				/>
@@ -206,7 +206,7 @@ const quickActions = computed(() => {
 					</template>
 					<AppEmptyState
 						v-if="!recentLeaves.length"
-						icon="calendar"
+						icon="lucide-calendar"
 						:title="__('No leave yet')"
 						:description="__('Your leave requests will appear here.')"
 					/>
@@ -240,7 +240,7 @@ const quickActions = computed(() => {
 					</template>
 					<AppEmptyState
 						v-if="!recentExpenses.length"
-						icon="credit-card"
+						icon="lucide-credit-card"
 						:title="__('No expenses yet')"
 						:description="__('Your expense claims will appear here.')"
 					/>

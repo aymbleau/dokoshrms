@@ -12,7 +12,7 @@ const recruitmentSummary = createResource({
 export const recruitmentArea = {
 	key: "recruitment",
 	label: __("Recruitment"),
-	icon: "users",
+	icon: "lucide-users",
 	routeName: "Recruitment",
 	basePath: "/recruitment",
 
