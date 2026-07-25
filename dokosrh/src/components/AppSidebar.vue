@@ -25,29 +25,29 @@ const { options } = useUserMenu();
 
 	<!-- Labels collapse to icons-only on mobile (the bottom tab bar); kept in the
 	a11y tree via sr-only so screen readers still announce each destination. -->
-	<BSidebarLink :to="{ name: 'Home' }" icon="home">
+	<BSidebarLink :to="{ name: 'Home' }" icon="lucide-home">
 		<span class="max-md:sr-only">{{ __("Home") }}</span>
 	</BSidebarLink>
-	<BSidebarLink :to="{ name: 'MyLeave' }" icon="calendar">
+	<BSidebarLink :to="{ name: 'MyLeave' }" icon="lucide-calendar">
 		<span class="max-md:sr-only">{{ __("Leave") }}</span>
 	</BSidebarLink>
-	<BSidebarLink :to="{ name: 'MyAttendance' }" icon="clock">
+	<BSidebarLink :to="{ name: 'MyAttendance' }" icon="lucide-clock">
 		<span class="max-md:sr-only">{{ __("Attendance") }}</span>
 	</BSidebarLink>
-	<BSidebarLink :to="{ name: 'MyExpenses' }" icon="credit-card">
+	<BSidebarLink :to="{ name: 'MyExpenses' }" icon="lucide-credit-card">
 		<span class="max-md:sr-only">{{ __("Expenses") }}</span>
 	</BSidebarLink>
-	<BSidebarLink :to="{ name: 'Directory' }" icon="users">
+	<BSidebarLink :to="{ name: 'Directory' }" icon="lucide-users">
 		<span class="max-md:sr-only">{{ __("Directory") }}</span>
 	</BSidebarLink>
 
 	<!-- HR / manager surfaces -->
 	<template v-if="session.isHR">
 		<hr class="max-md:hidden" />
-		<BSidebarLink :to="{ name: 'Approvals' }" icon="check-square">
+		<BSidebarLink :to="{ name: 'Approvals' }" icon="lucide-check-square">
 			<span class="max-md:sr-only">{{ __("Approvals") }}</span>
 		</BSidebarLink>
-		<BSidebarLink :to="{ name: 'Roster' }" icon="grid">
+		<BSidebarLink :to="{ name: 'Roster' }" icon="lucide-layout-grid">
 			<span class="max-md:sr-only">{{ __("Roster") }}</span>
 		</BSidebarLink>
 
@@ -57,7 +57,7 @@ const { options } = useUserMenu();
 			<hr />
 			<AppSidebarGroup
 				:label="__('People')"
-				icon="users"
+				icon="lucide-users"
 				storage-key="people"
 				route-prefix="/people"
 			>
@@ -73,7 +73,7 @@ const { options } = useUserMenu();
 			</AppSidebarGroup>
 			<AppSidebarGroup
 				:label="__('Recruitment')"
-				icon="users"
+				icon="lucide-users"
 				storage-key="recruitment"
 				route-prefix="/recruitment"
 			>
@@ -92,7 +92,7 @@ const { options } = useUserMenu();
 			</AppSidebarGroup>
 			<AppSidebarGroup
 				:label="__('Leaves')"
-				icon="calendar"
+				icon="lucide-calendar"
 				storage-key="leaves"
 				route-prefix="/leaves"
 			>
@@ -111,7 +111,7 @@ const { options } = useUserMenu();
 			</AppSidebarGroup>
 			<AppSidebarGroup
 				:label="__('Shift & Attendance')"
-				icon="clock"
+				icon="lucide-clock"
 				storage-key="attendance-admin"
 				route-prefix="/attendance-admin"
 			>
@@ -132,7 +132,7 @@ const { options } = useUserMenu();
 			</AppSidebarGroup>
 			<AppSidebarGroup
 				:label="__('Expenses')"
-				icon="credit-card"
+				icon="lucide-credit-card"
 				storage-key="expenses-admin"
 				route-prefix="/expenses-admin"
 			>
@@ -151,7 +151,7 @@ const { options } = useUserMenu();
 			</AppSidebarGroup>
 			<AppSidebarGroup
 				:label="__('Lifecycle')"
-				icon="user-check"
+				icon="lucide-user-check"
 				storage-key="lifecycle"
 				route-prefix="/lifecycle"
 			>
@@ -170,7 +170,7 @@ const { options } = useUserMenu();
 			</AppSidebarGroup>
 			<AppSidebarGroup
 				:label="__('Performance')"
-				icon="star"
+				icon="lucide-star"
 				storage-key="performance"
 				route-prefix="/performance"
 			>

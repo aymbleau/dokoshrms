@@ -225,7 +225,7 @@
 							<!-- Add Shift -->
 							<Button
 								variant="outline"
-								icon="plus"
+								icon="lucide-plus"
 								class="border-2 active:bg-white w-full"
 								:class="
 									hoveredCell.employee === employee.name &&
