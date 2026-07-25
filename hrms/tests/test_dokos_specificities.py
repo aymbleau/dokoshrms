@@ -54,6 +54,16 @@ patches.txt
   cleanup, ...). A port that appends a new upstream patch by rewriting the file tail can
   drop the whole block (ft-pr-4948 deprecating Upload Attendance did exactly this), so a
   fresh dokos install would never run them  -> HERE (TestPatchesTxtDokosBlock)
+- `hrms.patches.dokos.v5_0.sync_permission_type_columns` must stay registered *first* in
+  `[post_model_sync]`: it repairs Custom DocPerm / DocPerm / DocShare when a Permission Type
+  column is in the meta but missing from the table, which otherwise breaks every patch below
+  that saves one of those documents  -> HERE (TestPatchesTxtDokosBlock,
+  TestPermissionTypeColumnDriftDokos)
+
+Employee Self Service
+- The user type is deprecated in dokos (removed by remove_employee_self_service). The upstream
+  patch add_leave_type_permission_for_ess must no-op when no user relies on it, instead of
+  re-saving every Custom DocPerm of the ESS role  -> HERE (TestEssPatchSkippedWithoutEssUsers)
 """
 
 import os
@@ -67,6 +77,8 @@ from frappe.utils import getdate
 import hrms
 import hrms.hr.doctype.leave_application.leave_application as leave_application
 import hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry as leave_ledger_entry
+import hrms.patches.dokos.v5_0.sync_permission_type_columns as sync_permission_type_columns
+import hrms.patches.v15_0.add_leave_type_permission_for_ess as add_leave_type_permission_for_ess
 
 
 class TestEmployeeAdvanceDokos(FrappeTestCase):
@@ -240,12 +252,19 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 		"hrms.patches.v2_0.migrate_leave_application_bookend_to_real_dates",
 		"hrms.patches.v15_0.remove_employee_self_service",
 		"hrms.patches.v16_0.cleanup_redundant_hr_desktop_icons",
+		"hrms.patches.dokos.v5_0.sync_permission_type_columns",
 	)
 
-	def test_dokos_patch_block_present(self):
+	REPAIR_PATCH = "hrms.patches.dokos.v5_0.sync_permission_type_columns"
+
+	@staticmethod
+	def _entries():
 		path = os.path.join(os.path.dirname(hrms.__file__), "patches.txt")
 		with open(path, encoding="utf-8") as f:
-			entries = {line.split("#")[0].strip() for line in f}
+			return [line.split("#")[0].strip() for line in f]
+
+	def test_dokos_patch_block_present(self):
+		entries = set(self._entries())
 
 		for patch_name in self.DOKOS_PATCHES:
 			self.assertIn(
@@ -253,6 +272,21 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 				entries,
 				f"Dokos patch {patch_name} dropped from patches.txt — the #@dokos block was lost.",
 			)
+
+	def test_permission_type_repair_patch_runs_first(self):
+		"""@dokos: the repair patch must be the first entry of [post_model_sync]. Any patch
+		listed before it that saves a Custom DocPerm (setup_customizations_for_france,
+		add_leave_type_permission_for_ess, add_default_hr_role_permissions, ...) would still
+		crash with `Unknown column '<ptype>' in 'SET'` on a site whose permission tables drifted."""
+		entries = self._entries()
+		post_model_sync = entries[entries.index("[post_model_sync]") + 1 :]
+		patches = [entry for entry in post_model_sync if entry and not entry.startswith("[")]
+
+		self.assertEqual(
+			patches[0],
+			self.REPAIR_PATCH,
+			f"{self.REPAIR_PATCH} must be the first [post_model_sync] patch, got {patches[0]}.",
+		)
 
 
 class TestLeaveOverlapRegionalHookDokos(FrappeTestCase):
@@ -392,3 +426,90 @@ class TestUploadAttendanceStaysDeleted(FrappeTestCase):
 			os.path.exists(path),
 			"hrms/hr/doctype/upload_attendance was resurrected — the doctype is deprecated on dokos",
 		)
+
+
+class TestPermissionTypeColumnDriftDokos(FrappeTestCase):
+	"""@dokos: a `Permission Type` adds a Custom Field (e.g. `impersonate`) to Custom DocPerm /
+	DocPerm / DocShare. When the Custom Field row exists but the ALTER TABLE never ran, the
+	column is in the doctype meta yet missing from the table, and every full save of one of
+	those documents dies with `Unknown column '<ptype>' in 'SET'` — which is what broke
+	`bench migrate` on akyer.dokos.cloud. Guard that the repair patch puts the column back."""
+
+	FIELDNAME = "dokos_test_permission_type_drift"
+
+	def setUp(self):
+		self.custom_field = frappe.get_doc(
+			{
+				"doctype": "Custom Field",
+				"dt": "Custom DocPerm",
+				"fieldname": self.FIELDNAME,
+				"label": "Dokos Test Permission Type Drift",
+				"fieldtype": "Check",
+				"insert_after": "append",
+			}
+		).insert(ignore_permissions=True)
+
+	def tearDown(self):
+		frappe.delete_doc("Custom Field", self.custom_field.name, force=True, ignore_permissions=True)
+		if frappe.db.has_column("Custom DocPerm", self.FIELDNAME):
+			self._drop_column()
+
+	def _drop_column(self):
+		# ALTER TABLE, like the missing one this patch compensates for: not transactional
+		frappe.db.sql_ddl(f"ALTER TABLE `tabCustom DocPerm` DROP COLUMN `{self.FIELDNAME}`")
+		frappe.client_cache.delete_value("table_columns::tabCustom DocPerm")
+		frappe.clear_cache(doctype="Custom DocPerm")
+
+	def test_patch_restores_the_missing_column(self):
+		self._drop_column()
+		self.assertFalse(frappe.db.has_column("Custom DocPerm", self.FIELDNAME))
+
+		sync_permission_type_columns.execute()
+
+		self.assertTrue(frappe.db.has_column("Custom DocPerm", self.FIELDNAME))
+
+	def test_custom_docperm_can_be_saved_after_the_repair(self):
+		from frappe.permissions import setup_custom_perms
+
+		setup_custom_perms("Leave Type")
+		name = frappe.db.get_value("Custom DocPerm", {"parent": "Leave Type"}, "name")
+		self.assertTrue(name, "no Custom DocPerm to exercise the full-document save with")
+
+		self._drop_column()
+		sync_permission_type_columns.execute()
+
+		# raises OperationalError 1054 without the repair
+		frappe.get_doc("Custom DocPerm", name).save(ignore_permissions=True)
+
+
+class TestEssPatchSkippedWithoutEssUsers(FrappeTestCase):
+	"""@dokos: the Employee Self Service user type is deprecated and deleted by
+	hrms.patches.v15_0.remove_employee_self_service once no user relies on it. The upstream
+	patch add_leave_type_permission_for_ess must not re-save every Custom DocPerm of the ESS
+	role on those sites — a port dropping the guard brings the migrate failure back."""
+
+	def test_patch_is_a_noop_when_no_user_relies_on_ess(self):
+		"""The user type still exists but nobody uses it: the patch must bail out before
+		loading it, so `User Type.on_update` never re-saves the ESS Custom DocPerms."""
+		with (
+			patch.object(frappe, "get_all", return_value=[frappe._dict(name="Employee Self Service")]),
+			patch.object(frappe.db, "exists", return_value=False) as exists,
+			patch.object(frappe, "get_doc") as get_doc,
+		):
+			add_leave_type_permission_for_ess.execute()
+
+		exists.assert_called_once_with("User", dict(user_type="Employee Self Service"))
+		get_doc.assert_not_called()
+
+	def test_patch_still_runs_when_ess_users_exist(self):
+		"""Upstream behaviour is preserved where the user type is genuinely in use."""
+		doc = frappe._dict(user_doctypes=[], flags=frappe._dict(), append=lambda *a: None, save=lambda: None)
+
+		with (
+			patch.object(frappe, "get_all", return_value=[frappe._dict(name="Employee Self Service")]),
+			patch.object(frappe.db, "exists", return_value=True),
+			patch.object(frappe, "get_doc", return_value=doc) as get_doc,
+		):
+			add_leave_type_permission_for_ess.execute()
+
+		get_doc.assert_called_once_with("User Type", "Employee Self Service")
