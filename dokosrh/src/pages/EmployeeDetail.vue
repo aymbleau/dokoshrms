@@ -95,7 +95,7 @@ watch(
 				</h3>
 				<AppEmptyState
 					v-if="!balances.length"
-					icon="calendar"
+					icon="lucide-calendar"
 					:title="__('No leave balance')"
 					:description="__('No leave allocations for this employee.')"
 				/>
@@ -125,7 +125,7 @@ watch(
 				</h3>
 				<AppEmptyState
 					v-if="!leaves.length"
-					icon="calendar"
+					icon="lucide-calendar"
 					:title="__('No leave requests')"
 					:description="__('This employee has no leave requests.')"
 				/>
@@ -159,7 +159,7 @@ watch(
 				</h3>
 				<AppEmptyState
 					v-if="!expenses.length"
-					icon="credit-card"
+					icon="lucide-credit-card"
 					:title="__('No expense claims')"
 					:description="__('This employee has no expense claims.')"
 				/>
@@ -189,7 +189,7 @@ watch(
 				</h3>
 				<AppEmptyState
 					v-if="!attendanceRequests.length"
-					icon="clock"
+					icon="lucide-clock"
 					:title="__('No attendance requests')"
 					:description="__('This employee has no attendance requests.')"
 				/>

@@ -10,7 +10,7 @@ export const raiseToast = (type: "success" | "error", message: string) => {
 		return toast({
 			title: "Success",
 			text: message,
-			icon: "check-circle",
+			icon: "lucide-check-circle",
 			position: "bottom-right",
 			iconClasses: "text-green-500",
 		});
@@ -23,7 +23,7 @@ export const raiseToast = (type: "success" | "error", message: string) => {
 	toast({
 		title: "Error",
 		text: text,
-		icon: "alert-circle",
+		icon: "lucide-alert-circle",
 		position: "bottom-right",
 		iconClasses: "text-red-500",
 		timeout: 7,

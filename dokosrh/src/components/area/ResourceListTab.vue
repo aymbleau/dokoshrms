@@ -105,7 +105,7 @@ function cellValue(row, col) {
 		</div>
 		<AppEmptyState
 			v-else-if="!rows.length"
-			icon="inbox"
+			icon="lucide-inbox"
 			:title="__('Nothing here yet')"
 			:description="config.newLabel || __('Create the first record to get started.')"
 		/>

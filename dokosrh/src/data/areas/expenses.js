@@ -8,7 +8,7 @@ const expensesSummary = createResource({ url: "hrms.api.dokosrh.get_expenses_sum
 export const expensesArea = {
 	key: "expenses-admin",
 	label: __("Expenses"),
-	icon: "credit-card",
+	icon: "lucide-credit-card",
 	routeName: "ExpensesAdmin",
 	basePath: "/expenses-admin",
 

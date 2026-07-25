@@ -9,7 +9,7 @@ const attendanceSummary = createResource({ url: "hrms.api.dokosrh.get_attendance
 export const attendanceArea = {
 	key: "attendance-admin",
 	label: __("Shift & Attendance"),
-	icon: "clock",
+	icon: "lucide-clock",
 	routeName: "ShiftAttendance",
 	basePath: "/attendance-admin",
 

@@ -56,7 +56,7 @@ function onRootDrop() {
 		</div>
 		<AppEmptyState
 			v-else-if="!roots.length"
-			icon="users"
+			icon="lucide-users"
 			:title="__('No employees')"
 			:description="__('There is no one to show in the org chart.')"
 		/>

@@ -2,11 +2,11 @@
 	<div class="flex items-center">
 		<!-- Month Change -->
 		<div class="flex items-center bg-gray-50 rounded-md space-x-0.5">
-			<Button icon="chevron-left" variant="ghost" @click="emit('addToMonth', -1)" />
+			<Button icon="lucide-chevron-left" variant="ghost" @click="emit('addToMonth', -1)" />
 			<span class="w-32 text-center font-medium text-base">
 				{{ __(props.firstOfMonth.format("MMMM")) }}, {{ firstOfMonth.format("YYYY") }}
 			</span>
-			<Button icon="chevron-right" variant="ghost" @click="emit('addToMonth', 1)" />
+			<Button icon="lucide-chevron-right" variant="ghost" @click="emit('addToMonth', 1)" />
 		</div>
 
 		<!-- Filters -->
@@ -20,7 +20,10 @@
 					:disabled="!value.options.length"
 				/>
 			</div>
-			<Button icon="x" @click="Object.values(filters).forEach((d) => (d.model = null))" />
+			<Button
+				icon="lucide-x"
+				@click="Object.values(filters).forEach((d) => (d.model = null))"
+			/>
 		</div>
 	</div>
 </template>

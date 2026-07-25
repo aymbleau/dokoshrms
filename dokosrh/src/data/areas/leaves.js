@@ -8,7 +8,7 @@ const leavesSummary = createResource({ url: "hrms.api.dokosrh.get_leaves_summary
 export const leavesArea = {
 	key: "leaves",
 	label: __("Leaves"),
-	icon: "calendar",
+	icon: "lucide-calendar",
 	routeName: "Leaves",
 	basePath: "/leaves",
 
