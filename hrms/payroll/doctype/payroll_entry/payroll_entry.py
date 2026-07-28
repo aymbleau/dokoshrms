@@ -34,6 +34,8 @@ from hrms.payroll.doctype.salary_withholding.salary_withholding import link_bank
 
 
 class PayrollEntry(Document):
+<<<<<<< HEAD
+=======
 	# begin: auto-generated types
 	# This code is auto-generated. Do not modify anything in this block.
 
@@ -55,7 +57,7 @@ class PayrollEntry(Document):
 		designation: DF.Link | None
 		employees: DF.Table[PayrollEmployeeDetail]
 		end_date: DF.Date
-		error_message: DF.SmallText | None
+		error_message: DF.TextEditor | None
 		exchange_rate: DF.Float
 		grade: DF.Link | None
 		number_of_employees: DF.Int
@@ -73,6 +75,7 @@ class PayrollEntry(Document):
 		validate_attendance: DF.Check
 	# end: auto-generated types
 
+>>>>>>> 22f5c31 (fix: error message in html to text)
 	def onload(self):
 		if self.docstatus == 0 and not self.salary_slips_created and self.employees:
 			[employees_eligible_for_overtime, unsubmitted_overtime_slips] = self.get_overtime_slip_details()
