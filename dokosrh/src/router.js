@@ -26,6 +26,18 @@ const routes = [
 		meta: { title: "Expenses" },
 	},
 	{
+		path: "/requests",
+		name: "MyRequests",
+		component: () => import("@/pages/Requests.vue"),
+		meta: { title: "HR Requests" },
+	},
+	{
+		path: "/documents",
+		name: "MyDocuments",
+		component: () => import("@/pages/Documents.vue"),
+		meta: { title: "My Documents" },
+	},
+	{
 		path: "/directory",
 		name: "Directory",
 		component: () => import("@/pages/Directory.vue"),
@@ -82,6 +94,30 @@ const routes = [
 		name: "Performance",
 		component: () => import("@/pages/Performance.vue"),
 		meta: { title: "Performance", requiresHR: true },
+	},
+	{
+		path: "/skills/:tab?",
+		name: "Skills",
+		component: () => import("@/pages/Skills.vue"),
+		meta: { title: "Skills", requiresHR: true },
+	},
+	{
+		path: "/talent/:tab?",
+		name: "Talent",
+		component: () => import("@/pages/Talent.vue"),
+		meta: { title: "Career & Succession", requiresHR: true },
+	},
+	{
+		path: "/analytics/:tab?",
+		name: "Analytics",
+		component: () => import("@/pages/Analytics.vue"),
+		meta: { title: "Analytics", requiresHR: true },
+	},
+	{
+		path: "/training/:tab?",
+		name: "Training",
+		component: () => import("@/pages/Training.vue"),
+		meta: { title: "Training", requiresHR: true },
 	},
 	// HR / manager surfaces
 	{
