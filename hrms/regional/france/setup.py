@@ -8,6 +8,7 @@ from frappe.permissions import setup_custom_perms
 
 from hrms.regional.france.hr.expense_types import setup_default_expense_types
 from hrms.regional.france.hr.leave_types import setup_default_leaves
+from hrms.regional.france.hr.professional_review import setup_professional_review_template
 
 property_setters = [
 	{
@@ -83,6 +84,7 @@ def setup(company=None, patch=True):
 	make_custom_fields()
 	setup_default_leaves()
 	setup_default_expense_types(company)
+	setup_professional_review_template()
 	setup_document_permissions()
 	hide_payroll_workspace()
 

@@ -30,23 +30,53 @@ def before_uninstall():
 
 
 def after_app_install(app_name):
-	"""Set up loan integration with payroll"""
-	if app_name != "lending":
-		return
+	"""Set up integrations that only make sense once another app is present"""
+	if app_name == "lending":
+		print("Updating payroll setup for loans")
+		create_custom_fields(get_salary_slip_loan_fields(), ignore_validate=True)
+		add_lending_docperms_to_ess()
 
-	print("Updating payroll setup for loans")
-	create_custom_fields(get_salary_slip_loan_fields(), ignore_validate=True)
-	add_lending_docperms_to_ess()
+	if app_name == "lms":
+		print("Linking training programs to the course catalogue")
+		create_custom_fields(get_lms_training_fields(), ignore_validate=True)
+
+	if app_name == "helpdesk":
+		print("Setting up the HR service desk")
+		from hrms.integrations.helpdesk import setup_hr_desk
+
+		setup_hr_desk()
 
 
 def before_app_uninstall(app_name):
-	"""Clean up loan integration with payroll"""
-	if app_name != "lending":
-		return
+	"""Clean up integrations when the app they depend on goes away"""
+	if app_name == "lending":
+		print("Updating payroll setup for loans")
+		delete_custom_fields(get_salary_slip_loan_fields())
+		remove_lending_docperms_from_ess()
 
-	print("Updating payroll setup for loans")
-	delete_custom_fields(get_salary_slip_loan_fields())
-	remove_lending_docperms_from_ess()
+	if app_name == "lms":
+		print("Unlinking training programs from the course catalogue")
+		delete_custom_fields(get_lms_training_fields())
+
+
+def get_lms_training_fields():
+	"""Link a Training Program to an LMS course, when the LMS app provides one.
+
+	Kept out of get_custom_fields() because the field's Link target only exists
+	while the `lms` app is installed — a dangling Link would break the form.
+	"""
+	return {
+		"Training Program": [
+			{
+				"fieldname": "lms_course",
+				"fieldtype": "Link",
+				"label": _("Course"),
+				"options": "LMS Course",
+				"description": _("Course learners follow for this programme."),
+				"insert_after": "description",
+			}
+		]
+	}
 
 
 def get_custom_fields():
@@ -231,6 +261,14 @@ def get_custom_fields():
 				"label": "Grade",
 				"options": "Employee Grade",
 				"insert_after": "branch",
+			},
+			{
+				"fieldname": "job_profile",
+				"fieldtype": "Link",
+				"label": "Job Profile",
+				"options": "Job Profile",
+				"description": "Reference job this employee is measured against in skill gap analysis.",
+				"insert_after": "grade",
 			},
 			{
 				"fieldname": "default_shift",
@@ -446,6 +484,97 @@ def make_fixtures():
 		{"doctype": "Offer Term", "offer_term": frappe._("Leaves per Year")},
 		{"doctype": "Offer Term", "offer_term": frappe._("Notice Period")},
 		{"doctype": "Offer Term", "offer_term": frappe._("Incentives")},
+		# Skill Proficiency Level — gives the 5-star proficiency rating a shared meaning,
+		# without which declared levels cannot be compared between employees.
+		{
+			"doctype": "Skill Proficiency Level",
+			"level_name": frappe._("Awareness"),
+			"level": 1,
+			"description": frappe._("Understands the basics and works under supervision."),
+		},
+		{
+			"doctype": "Skill Proficiency Level",
+			"level_name": frappe._("Working Knowledge"),
+			"level": 2,
+			"description": frappe._("Applies the skill with occasional guidance."),
+		},
+		{
+			"doctype": "Skill Proficiency Level",
+			"level_name": frappe._("Proficient"),
+			"level": 3,
+			"description": frappe._("Works autonomously in standard situations."),
+		},
+		{
+			"doctype": "Skill Proficiency Level",
+			"level_name": frappe._("Advanced"),
+			"level": 4,
+			"description": frappe._("Handles complex situations and guides others."),
+		},
+		{
+			"doctype": "Skill Proficiency Level",
+			"level_name": frappe._("Expert"),
+			"level": 5,
+			"description": frappe._("Recognised reference who defines the practice."),
+		},
+		# Employee Document Type — the two sides of the employee vault. Mandatory and
+		# expiring flags drive the "missing documents" and "expiring soon" reporting.
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Identity Document"),
+			"side": "Employee",
+			"is_mandatory": 1,
+			"has_expiry": 1,
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Proof of Address"),
+			"side": "Employee",
+			"is_mandatory": 1,
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Bank Details"),
+			"side": "Employee",
+			"is_mandatory": 1,
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Diploma"),
+			"side": "Employee",
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Work Permit"),
+			"side": "Employee",
+			"has_expiry": 1,
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Employment Contract"),
+			"side": "Employer",
+			"is_mandatory": 1,
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Contract Amendment"),
+			"side": "Employer",
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Payslip"),
+			"side": "Employer",
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Work Certificate"),
+			"side": "Employer",
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Medical Check-up"),
+			"side": "Employer",
+			"has_expiry": 1,
+		},
 		# Email Account
 		{"doctype": "Email Account", "email_id": "jobs@example.com", "append_to": "Job Applicant"},
 	]

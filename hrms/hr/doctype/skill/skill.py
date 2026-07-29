@@ -16,6 +16,7 @@ class Skill(Document):
 		from frappe.types import DF
 
 		description: DF.Text | None
+		skill_category: DF.Link | None
 		skill_name: DF.Data | None
 	# end: auto-generated types
 

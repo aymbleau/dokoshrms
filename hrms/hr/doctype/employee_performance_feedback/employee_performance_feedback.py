@@ -32,8 +32,10 @@ class EmployeePerformanceFeedback(Document, AppraisalMixin):
 		employee: DF.Link
 		employee_name: DF.Data | None
 		feedback: DF.TextEditor
+		feedback_campaign: DF.Link | None
 		feedback_ratings: DF.Table[EmployeeFeedbackRating]
 		reviewer: DF.Link
+		reviewer_relationship: DF.Literal["", "Manager", "Peer", "Subordinate", "External"]
 		reviewer_designation: DF.Link | None
 		reviewer_name: DF.Data | None
 		total_score: DF.Float
@@ -50,9 +52,33 @@ class EmployeePerformanceFeedback(Document, AppraisalMixin):
 
 	def on_submit(self):
 		self.update_avg_feedback_score_in_appraisal()
+		self.update_campaign_progress("Submitted")
 
 	def on_cancel(self):
 		self.update_avg_feedback_score_in_appraisal()
+		self.update_campaign_progress("Pending")
+
+	def update_campaign_progress(self, status: str):
+		"""Mark this reviewer's line of the 360 campaign answered (or un-answered).
+
+		Written straight to the child row rather than through the campaign document:
+		a reviewer submitting their own feedback has no write permission on the
+		campaign, which belongs to HR.
+		"""
+		if not self.feedback_campaign:
+			return
+
+		frappe.db.set_value(
+			"Feedback Reviewer",
+			{"parent": self.feedback_campaign, "feedback": self.name},
+			"status",
+			status,
+			update_modified=False,
+		)
+
+		campaign = frappe.get_doc("Feedback Campaign", self.feedback_campaign)
+		all_in = campaign.reviewers and all(row.status == "Submitted" for row in campaign.reviewers)
+		campaign.db_set("status", "Completed" if all_in else "In Progress", update_modified=False)
 
 	def validate_employee(self):
 		if self.employee == self.reviewer:
