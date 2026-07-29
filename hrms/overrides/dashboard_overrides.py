@@ -65,6 +65,10 @@ def get_dashboard_for_employee(data):
 	data["non_standard_fieldnames"].update(
 		{
 			"Bank Account": "party",
+			# @dokos: Contract links to Employee through the dynamic party_type/party_name pair,
+			# not through an `employee` field — without this the Contract card added just above
+			# queries a non-existent Contract.employee column.
+			"Contract": "party_name",
 			"Employee Grievance": "raised_by",
 			"Holiday List Assignment": "assigned_to",
 		}
@@ -73,6 +77,7 @@ def get_dashboard_for_employee(data):
 	if not data.get("dynamic_links"):
 		data["dynamic_links"] = {}
 	data["dynamic_links"]["assigned_to"] = ["Employee", "applicable_for"]
+	data["dynamic_links"]["party_name"] = ["Employee", "party_type"]  # @dokos
 	data.update(
 		{
 			"heatmap": True,

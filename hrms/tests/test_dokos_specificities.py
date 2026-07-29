@@ -15,6 +15,18 @@ Employee Advance
 Leave Application
 - get_number_of_leave_days routes through the regional hook (FR jours ouvrables/ouvrés
   bookend counting) instead of a naive date_diff  -> HERE (TestLeaveDaysRegionalHookDokos)
+- LeaveApplication.validate_leave_overlap delegates to the module-level
+  @erpnext.allow_regional validate_leave_overlap(), so the France override (bookend
+  expected-working-day overlap detection) is consulted  -> HERE (TestLeaveOverlapRegionalHookDokos)
+
+Employee dashboard (overrides/dashboard_overrides.py)
+- the Contract connection card resolves through the dynamic party_type/party_name pair
+  ("Contract" -> "party_name" in non_standard_fieldnames + the "party_name" dynamic_link),
+  because Contract has no `employee` field  -> HERE (TestEmployeeDashboardContractLinkDokos)
+
+Package metadata
+- hrms.__version__ stays on the fork's 3.x line; upstream release-bump commits carry a 16.x
+  version that must not be replayed onto the fork  -> HERE (TestForkVersionLineDokos)
 
 Leave Ledger Entry
 - process_expired_allocation expiry SQL: (1) `to_date <= %s` boundary, (2) excludes plain
@@ -100,6 +112,79 @@ class TestLeaveDaysRegionalHookDokos(FrappeTestCase):
 		# ...and when it reports has_been_calculated=True its result is returned verbatim.
 		# The broken (inlined) version never calls the hook and returns date_diff+1 == 5.
 		self.assertEqual(result, regional_result)
+
+
+class TestLeaveOverlapRegionalHookDokos(FrappeTestCase):
+	"""@dokos: LeaveApplication.validate_leave_overlap must *delegate* to the module-level
+	validate_leave_overlap(), which is decorated @erpnext.allow_regional and remapped by
+	hooks.py to hrms.regional.france.hr.utils.validate_leave_overlap. The France version
+	detects overlaps against the bookend expected-working-days (so a Friday→Monday leave
+	conflicts with a Saturday one) instead of the raw from/to dates.
+
+	The version-16 port (upstream PR #4851) inlined upstream's body straight into the method,
+	which compiles and passes upstream tests while leaving the regional override — and its
+	hooks.py wiring — dead code."""
+
+	def test_method_delegates_to_regional_module_function(self):
+		doc = frappe.new_doc("Leave Application")
+		doc.employee = "EMP-TEST"
+		doc.from_date = "2026-01-01"
+		doc.to_date = "2026-01-05"
+
+		sentinel = []
+		with patch.object(leave_application, "validate_leave_overlap", side_effect=sentinel.append):
+			doc.validate_leave_overlap()
+
+		# The inlined version issues its own SQL and never touches the module-level function,
+		# so `sentinel` would stay empty and the regional override would never run.
+		self.assertEqual(len(sentinel), 1, "validate_leave_overlap() was not delegated to")
+		self.assertIs(sentinel[0], doc)
+
+	def test_module_function_is_regional_dispatchable(self):
+		# allow_regional wraps the function; the hooks.py override target must stay resolvable.
+		from hrms import hooks
+
+		self.assertEqual(
+			hooks.regional_overrides["France"][
+				"hrms.hr.doctype.leave_application.leave_application.validate_leave_overlap"
+			],
+			"hrms.regional.france.hr.utils.validate_leave_overlap",
+		)
+
+
+class TestEmployeeDashboardContractLinkDokos(FrappeTestCase):
+	"""@dokos: the Employee dashboard shows a Contract connection card (commit 18e8b2f5d).
+	Contract has no `employee` field — it points at the Employee through the dynamic
+	party_type/party_name pair — so the card only resolves if both the non_standard_fieldnames
+	entry and the party_name dynamic_link are registered. A port replaying an older upstream
+	dashboard_overrides drops the two mappings but keeps the card, leaving a broken link."""
+
+	def test_contract_card_has_its_dynamic_link_mapping(self):
+		from hrms.overrides.dashboard_overrides import get_dashboard_for_employee
+
+		data = get_dashboard_for_employee(
+			{"transactions": [], "non_standard_fieldnames": {}, "internal_links": {}}
+		)
+
+		carded = {item for group in data["transactions"] for item in group["items"]}
+		self.assertIn("Contract", carded)
+		self.assertEqual(data["non_standard_fieldnames"].get("Contract"), "party_name")
+		self.assertEqual(data["dynamic_links"].get("party_name"), ["Employee", "party_type"])
+
+
+class TestForkVersionLineDokos(FrappeTestCase):
+	"""@dokos: dokos/hrms versions on its own 3.x line. Upstream's "chore(release): Bumped to
+	Version 16.x" commits are pure noise for the fork, and replaying them (as the version-16
+	port did) rewrites hrms.__version__ to 16.x — which silently breaks version gating,
+	`bench version`, and Dokos Cloud release-group resolution."""
+
+	def test_version_stays_on_fork_line(self):
+		import hrms
+
+		major = hrms.__version__.split(".")[0]
+		self.assertNotEqual(
+			major, "16", f"hrms.__version__ was clobbered with an upstream version: {hrms.__version__}"
+		)
 
 
 class TestProcessExpiredAllocationDokos(FrappeTestCase):

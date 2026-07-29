@@ -799,6 +799,7 @@ class TestExpenseClaim(HRMSTestSuite):
 		self.assertEqual(1, expense_claim.docstatus)
 
 	def test_advance_in_different_currency_excluded_from_claim(self):
+		"""An advance in a currency different from the claim must be excluded (#4402)."""
 		from hrms.hr.doctype.employee_advance.test_employee_advance import (
 			create_advance_account,
 			make_employee_advance,

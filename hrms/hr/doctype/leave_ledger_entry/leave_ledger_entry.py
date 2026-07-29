@@ -186,8 +186,17 @@ def process_expired_allocation():
 						OR (is_carry_forward = 0 AND leave_type not in %s)
 			)))
 			AND transaction_type = 'Leave Allocation'
-			AND `to_date` < %s""",
-		(leave_type, today()),
+			AND `to_date` <= %s
+			AND NOT (
+				l.is_carry_forward = 0
+				AND l.leave_type IN (SELECT name FROM `tabLeave Type` WHERE is_carry_forward = 1)
+			)""",  # @dokos: changed < to <= to expire CF entries on the first day of new period
+		# @dokos: exclude plain allocation entries for carry-forward leave types — remaining
+		# leaves are carried forward to the next allocation, not expired
+		(
+			leave_type,
+			getdate(frappe.flags.current_date or today()),
+		),  # @dokos: respect frappe.flags.current_date for testing
 		as_dict=1,
 	)
 
