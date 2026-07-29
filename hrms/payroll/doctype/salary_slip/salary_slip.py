@@ -154,9 +154,6 @@ class SalarySlip(TransactionBase):
 
 	@property
 	def default_series(self):
-		# Read `employee` lazily: during a data import __init__ runs before the field values are
-		# populated, so computing the series eagerly yields "Sal Slip/None/.#####" (upstream #4983,
-		# already ported into the fork — do not fold this back into __init__).
 		return f"Sal Slip/{self.employee}/.#####"
 
 	def autoname(self):
