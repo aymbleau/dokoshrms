@@ -27,11 +27,9 @@ export const attendanceArea = {
 	// desk tools are surfaced as hand-offs until they get bespoke ports.
 	tools: [
 		{ key: "mark-attendance", label: __("Mark attendance"), dialog: AttendanceToolDialog },
-		{
-			key: "upload-attendance",
-			label: __("Upload attendance (desk)"),
-			href: "/app/upload-attendance",
-		},
+		// The Upload Attendance hand-off was removed with the doctype it pointed at
+		// (deleted by the v16 delete_upload_attendance_doctype patch, superseded by the
+		// Employee Attendance Tool); the link 404s, so it is gone rather than broken.
 		{
 			key: "shift-assignment-tool",
 			label: __("Shift assignment tool (desk)"),
