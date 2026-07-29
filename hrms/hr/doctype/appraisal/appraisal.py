@@ -28,6 +28,7 @@ class Appraisal(Document, AppraisalMixin):
 
 		amended_from: DF.Link | None
 		appraisal_cycle: DF.Link
+		appraisal_type: DF.Literal["Annual", "Professional Development"]
 		appraisal_kra: DF.Table[AppraisalKRA]
 		appraisal_template: DF.Link | None
 		avg_feedback_score: DF.Float
