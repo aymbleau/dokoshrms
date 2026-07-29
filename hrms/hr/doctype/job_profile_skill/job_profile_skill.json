@@ -1,0 +1,54 @@
+{
+ "actions": [],
+ "creation": "2026-07-28 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "skill",
+  "required_proficiency",
+  "is_essential"
+ ],
+ "fields": [
+  {
+   "columns": 5,
+   "fieldname": "skill",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Skill",
+   "options": "Skill",
+   "reqd": 1
+  },
+  {
+   "columns": 3,
+   "description": "Level expected of somebody holding this job.",
+   "fieldname": "required_proficiency",
+   "fieldtype": "Rating",
+   "in_list_view": 1,
+   "label": "Required Proficiency",
+   "options": "5",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "default": "1",
+   "description": "Essential skills weigh more in the skill gap analysis.",
+   "fieldname": "is_essential",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Essential"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-07-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Job Profile Skill",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "idx",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}
