@@ -1,0 +1,204 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:plan_name",
+ "creation": "2026-07-28 09:00:00.000000",
+ "description": "The development plan for a period: which training needs are taken on, and what budget they consume.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "plan_name",
+  "company",
+  "fiscal_year",
+  "column_break_details",
+  "from_date",
+  "to_date",
+  "status",
+  "section_budget",
+  "currency",
+  "total_budget",
+  "column_break_budget",
+  "committed_amount",
+  "spent_amount",
+  "column_break_budget_2",
+  "remaining_budget",
+  "budget_utilisation",
+  "section_items",
+  "items"
+ ],
+ "fields": [
+  {
+   "fieldname": "plan_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Plan Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fiscal_year",
+   "fieldtype": "Link",
+   "label": "Fiscal Year",
+   "options": "Fiscal Year"
+  },
+  {
+   "fieldname": "column_break_details",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nActive\nClosed",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_budget",
+   "fieldtype": "Section Break",
+   "label": "Budget"
+  },
+  {
+   "fetch_from": "company.default_currency",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "description": "The envelope available for this period.",
+   "fieldname": "total_budget",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Budget",
+   "options": "currency"
+  },
+  {
+   "fieldname": "column_break_budget",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Sum of the estimated cost of every line not cancelled.",
+   "fieldname": "committed_amount",
+   "fieldtype": "Currency",
+   "label": "Committed",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "description": "Sum of the actual cost of every line not cancelled.",
+   "fieldname": "spent_amount",
+   "fieldtype": "Currency",
+   "label": "Spent",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_budget_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Budget less whichever of committed and spent is larger.",
+   "fieldname": "remaining_budget",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Remaining",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "budget_utilisation",
+   "fieldtype": "Percent",
+   "label": "Utilisation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_items",
+   "fieldtype": "Section Break",
+   "label": "Plan Lines"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Training Plan Item"
+  }
+ ],
+ "links": [
+  {
+   "link_doctype": "Training Request",
+   "link_fieldname": "training_plan"
+  }
+ ],
+ "modified": "2026-07-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Training Plan",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
