@@ -1,0 +1,188 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-07-28 09:00:00.000000",
+ "description": "Positions an employee on the nine-box grid crossing demonstrated performance with estimated potential.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "employee",
+  "employee_name",
+  "review_cycle",
+  "column_break_details",
+  "department",
+  "designation",
+  "review_date",
+  "section_grid",
+  "performance_rating",
+  "column_break_grid",
+  "potential_rating",
+  "column_break_grid_2",
+  "nine_box_cell",
+  "is_high_potential",
+  "section_notes",
+  "development_actions"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "HR-TREV-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "description": "Ties this review to an appraisal campaign so positions can be compared year on year.",
+   "fieldname": "review_cycle",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Review Cycle",
+   "options": "Appraisal Cycle"
+  },
+  {
+   "fieldname": "column_break_details",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.department",
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Department",
+   "options": "Department",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.designation",
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "label": "Designation",
+   "options": "Designation",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "review_date",
+   "fieldtype": "Date",
+   "label": "Review Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_grid",
+   "fieldtype": "Section Break",
+   "label": "Nine-Box Position"
+  },
+  {
+   "default": "Medium",
+   "description": "Results delivered over the period under review.",
+   "fieldname": "performance_rating",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Performance",
+   "options": "Low\nMedium\nHigh",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_grid",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Medium",
+   "description": "Capacity to take on greater responsibility.",
+   "fieldname": "potential_rating",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Potential",
+   "options": "Low\nMedium\nHigh",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_grid_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "nine_box_cell",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nine-Box Cell",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "description": "Derived from the grid position, not declared.",
+   "fieldname": "is_high_potential",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "High Potential",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_notes",
+   "fieldtype": "Section Break",
+   "label": "Development"
+  },
+  {
+   "fieldname": "development_actions",
+   "fieldtype": "Text Editor",
+   "label": "Development Actions"
+  }
+ ],
+ "links": [],
+ "modified": "2026-07-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Talent Review",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "employee_name,nine_box_cell",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name",
+ "track_changes": 1
+}
