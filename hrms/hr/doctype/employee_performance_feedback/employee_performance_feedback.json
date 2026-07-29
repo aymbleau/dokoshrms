@@ -21,6 +21,8 @@
   "column_break_f0bz",
   "added_on",
   "appraisal_cycle",
+  "feedback_campaign",
+  "reviewer_relationship",
   "section_break_3",
   "appraisal",
   "feedback_ratings",
@@ -60,9 +62,10 @@
    "fieldtype": "Column Break"
   },
   {
+   "description": "Required to submit, but not to save: a 360 campaign creates one empty draft per reviewer for them to fill in.",
    "fieldname": "feedback",
    "fieldtype": "Text Editor",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.docstatus===1"
   },
   {
    "default": "Now",
@@ -145,6 +148,23 @@
    "in_standard_filter": 1,
    "label": "Appraisal Cycle",
    "options": "Appraisal Cycle",
+   "read_only": 1
+  },
+  {
+   "description": "Set when this feedback was requested as part of a 360 round.",
+   "fieldname": "feedback_campaign",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Feedback Campaign",
+   "options": "Feedback Campaign",
+   "read_only": 1
+  },
+  {
+   "description": "Where the reviewer stands relative to the employee. Stamped by the campaign.",
+   "fieldname": "reviewer_relationship",
+   "fieldtype": "Select",
+   "label": "Reviewer Relationship",
+   "options": "\nManager\nPeer\nSubordinate\nExternal",
    "read_only": 1
   },
   {
