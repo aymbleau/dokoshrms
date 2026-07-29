@@ -78,11 +78,44 @@ export const peopleArea = {
 				columns: [{ key: "designation_name", label: __("Name") }],
 			},
 		},
+		{
+			// The vault, HR-side: both the documents employees supply and the ones the
+			// company produces. Row-level permissions do the scoping server-side, so
+			// this list shows exactly what the caller is allowed to see.
+			name: "documents",
+			label: __("Documents"),
+			config: {
+				doctype: "Employee Document",
+				fields: [
+					"name",
+					"employee_name",
+					"document_type",
+					"side",
+					"is_confidential",
+					"valid_until",
+				],
+				orderBy: "creation desc",
+				newLabel: __("File a document"),
+				columns: [
+					{ key: "employee_name", label: __("Employee") },
+					{ key: "document_type", label: __("Document") },
+					{ key: "side", label: __("Side") },
+					{ key: "is_confidential", label: __("Confidential") },
+					{ key: "valid_until", label: __("Valid Until"), type: "date" },
+				],
+			},
+		},
 	],
 
 	setup: {
 		title: __("People setup"),
 		sections: [
+			{
+				key: "employee-document-type",
+				label: __("Document Types"),
+				kind: "config-master",
+				doctype: "Employee Document Type",
+			},
 			{
 				key: "hr-settings",
 				label: __("HR Settings"),
