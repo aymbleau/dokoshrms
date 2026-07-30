@@ -1,0 +1,259 @@
+# Copyright (c) 2026, Dokos SAS and contributors
+# For license information, please see license.txt
+
+"""The employee document vault.
+
+Two sides live in the same table: documents the employee supplies (identity, bank
+details, diplomas) and documents the employer produces (contract, payslips,
+certificates). Access is row-level, not role-level — an employee sees their own
+file and nothing else — so it is enforced through both a permission query
+condition (list views, reports) and a has_permission check (individual records).
+"""
+
+import frappe
+from frappe import _
+from frappe.model.document import Document
+from frappe.utils import add_days, getdate, today
+
+# How far ahead an expiring document is reported, so there is time to renew it.
+EXPIRY_WARNING_DAYS = 60
+
+HR_ROLES = {"HR Manager", "HR User"}
+
+
+class EmployeeDocument(Document):
+	# begin: auto-generated types
+	# This code is auto-generated. Do not modify anything in this block.
+
+	from typing import TYPE_CHECKING
+
+	if TYPE_CHECKING:
+		from frappe.types import DF
+
+		document_type: DF.Link
+		employee: DF.Link
+		employee_name: DF.Data | None
+		file: DF.Attach
+		has_expiry: DF.Check
+		is_confidential: DF.Check
+		naming_series: DF.Literal["HR-DOC-.YYYY.-"]
+		notes: DF.SmallText | None
+		side: DF.Literal["Employee", "Employer"]
+		uploaded_by: DF.Link | None
+		valid_from: DF.Date | None
+		valid_until: DF.Date | None
+	# end: auto-generated types
+
+	def before_insert(self):
+		if not self.uploaded_by:
+			self.uploaded_by = frappe.session.user
+
+	def validate(self):
+		self.validate_validity_period()
+		self.validate_own_document()
+
+	def validate_validity_period(self):
+		if self.valid_from and self.valid_until and getdate(self.valid_until) < getdate(self.valid_from):
+			frappe.throw(_("Valid Until cannot be before Valid From."), title=_("Invalid Validity Period"))
+
+	def validate_own_document(self):
+		"""An employee may only file documents against their own record."""
+		if _is_hr_user():
+			return
+
+		if self.employee != _session_employee():
+			frappe.throw(
+				_("You can only add documents to your own file."),
+				frappe.PermissionError,
+				title=_("Not Allowed"),
+			)
+
+		if self.is_confidential:
+			frappe.throw(
+				_("Only HR can mark a document confidential."),
+				frappe.PermissionError,
+				title=_("Not Allowed"),
+			)
+
+
+def _session_employee() -> str | None:
+	return frappe.db.get_value("Employee", {"user_id": frappe.session.user}, "name")
+
+
+def _is_hr_user() -> bool:
+	if frappe.session.user == "Administrator":
+		return True
+	return bool(HR_ROLES & set(frappe.get_roles()))
+
+
+def _is_hr_manager() -> bool:
+	if frappe.session.user == "Administrator":
+		return True
+	return "HR Manager" in frappe.get_roles()
+
+
+def get_permission_query_conditions(user: str | None = None) -> str:
+	"""Restrict list views and reports to what the caller may see.
+
+	HR Managers see everything. HR Users see everything except confidential files.
+	Everybody else sees their own non-confidential documents only.
+	"""
+	user = user or frappe.session.user
+
+	if user == "Administrator":
+		return ""
+
+	roles = set(frappe.get_roles(user))
+
+	if "HR Manager" in roles:
+		return ""
+
+	if "HR User" in roles:
+		return "`tabEmployee Document`.`is_confidential` = 0"
+
+	employee = frappe.db.get_value("Employee", {"user_id": user}, "name")
+	if not employee:
+		# No linked Employee means no vault of their own to look at.
+		return "1 = 0"
+
+	return f"""`tabEmployee Document`.`employee` = {frappe.db.escape(employee)}
+		and `tabEmployee Document`.`is_confidential` = 0"""
+
+
+def has_permission(doc, ptype: str = "read", user: str | None = None) -> bool:
+	"""Row-level check for an individual document.
+
+	The query condition above covers lists; this covers direct access to one record,
+	which would otherwise bypass it.
+	"""
+	user = user or frappe.session.user
+
+	if user == "Administrator":
+		return True
+
+	roles = set(frappe.get_roles(user))
+
+	if "HR Manager" in roles:
+		return True
+
+	if "HR User" in roles:
+		return not doc.is_confidential
+
+	if doc.is_confidential:
+		return False
+
+	employee = frappe.db.get_value("Employee", {"user_id": user}, "name")
+	if not employee or doc.employee != employee:
+		return False
+
+	# Employees may read and file their own documents, but not rewrite or remove
+	# what is already in their file — the vault is a record, not a scratch pad.
+	return ptype in ("read", "create", "print", "email")
+
+
+@frappe.whitelist()
+def get_missing_mandatory_documents(employee: str | None = None) -> list[dict]:
+	"""Mandatory document types with nothing filed against them."""
+	mandatory = frappe.get_all(
+		"Employee Document Type",
+		filters={"is_mandatory": 1},
+		fields=["name", "side"],
+	)
+	if not mandatory:
+		return []
+
+	employees = (
+		[employee] if employee else frappe.get_all("Employee", filters={"status": "Active"}, pluck="name")
+	)
+	if not employees:
+		return []
+
+	filed = frappe.get_all(
+		"Employee Document",
+		filters={"employee": ("in", employees)},
+		fields=["employee", "document_type"],
+	)
+	filed_pairs = {(row.employee, row.document_type) for row in filed}
+
+	names = dict(
+		frappe.get_all(
+			"Employee",
+			filters={"name": ("in", employees)},
+			fields=["name", "employee_name"],
+			as_list=True,
+		)
+	)
+
+	return [
+		{
+			"employee": emp,
+			"employee_name": names.get(emp),
+			"document_type": doc_type.name,
+			"side": doc_type.side,
+		}
+		for emp in employees
+		for doc_type in mandatory
+		if (emp, doc_type.name) not in filed_pairs
+	]
+
+
+@frappe.whitelist()
+def get_expiring_documents(within_days: int = EXPIRY_WARNING_DAYS) -> list[dict]:
+	"""Documents whose validity ends soon, or has already ended."""
+	return frappe.get_all(
+		"Employee Document",
+		filters={
+			"valid_until": ("<=", add_days(today(), int(within_days))),
+			"has_expiry": 1,
+		},
+		fields=["name", "employee", "employee_name", "document_type", "side", "valid_until"],
+		order_by="valid_until asc",
+	)
+
+
+def notify_expiring_documents():
+	"""Daily scheduled task: tell HR which documents need renewing.
+
+	Runs unattended, so it must not raise: a failure here would stall the rest of
+	the daily queue.
+	"""
+	expiring = get_expiring_documents()
+	if not expiring:
+		return
+
+	recipients = _hr_manager_emails()
+	if not recipients:
+		return
+
+	rows = "".join(
+		f"<tr><td>{frappe.utils.escape_html(row.employee_name or row.employee)}</td>"
+		f"<td>{frappe.utils.escape_html(row.document_type)}</td>"
+		f"<td>{frappe.utils.format_date(row.valid_until)}</td></tr>"
+		for row in expiring
+	)
+
+	frappe.sendmail(
+		recipients=recipients,
+		subject=_("Employee documents expiring soon"),
+		message=_("The following employee documents are reaching the end of their validity:")
+		+ f"<table border='1' cellpadding='6' style='border-collapse:collapse'>"
+		f"<tr><th>{_('Employee')}</th><th>{_('Document')}</th><th>{_('Valid Until')}</th></tr>"
+		f"{rows}</table>",
+		reference_doctype="Employee Document",
+	)
+
+
+def _hr_manager_emails() -> list[str]:
+	users = frappe.get_all(
+		"Has Role",
+		filters={"role": "HR Manager", "parenttype": "User"},
+		pluck="parent",
+	)
+	if not users:
+		return []
+
+	return frappe.get_all(
+		"User",
+		filters={"name": ("in", users), "enabled": 1},
+		pluck="email",
+	)

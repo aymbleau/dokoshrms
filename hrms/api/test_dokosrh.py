@@ -24,14 +24,20 @@ from hrms.api.dokosrh import (
 	get_employee_profile,
 	get_employees,
 	get_expenses_summary,
+	get_hr_analytics,
+	get_hr_reports,
 	get_leaves_summary,
 	get_lifecycle_summary,
+	get_nine_box,
 	get_org_children,
 	get_people_summary,
 	get_performance_summary,
 	get_profile_settings,
 	get_recruitment_summary,
 	get_single_settings,
+	get_skill_gap,
+	get_skills_summary,
+	get_talent_summary,
 	save_area_doc,
 	save_profile_settings,
 	save_single_settings,
@@ -478,16 +484,98 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 	def test_performance_summary_shape(self):
 		frappe.set_user("Administrator")
 		summary = get_performance_summary()
-		for key in ("active_appraisals", "goals_in_progress", "feedback_this_month", "appraisal_cycles"):
+		for key in (
+			"active_appraisals",
+			"goals_in_progress",
+			"feedback_this_month",
+			"appraisal_cycles",
+			"campaigns_in_progress",
+			"professional_reviews_overdue",
+		):
 			self.assertIn(key, summary)
 			self.assertIsInstance(summary[key], int)
+
+	def test_skills_summary_shape(self):
+		frappe.set_user("Administrator")
+		summary = get_skills_summary()
+		for key in ("skills", "job_profiles", "employees_with_gaps", "essential_gaps"):
+			self.assertIn(key, summary)
+			self.assertIsInstance(summary[key], int)
+
+	def test_talent_summary_shape(self):
+		frappe.set_user("Administrator")
+		summary = get_talent_summary()
+		for key in (
+			"key_positions",
+			"succession_plans",
+			"exposed_key_positions",
+			"high_potentials",
+		):
+			self.assertIn(key, summary)
+			self.assertIsInstance(summary[key], int)
+
+	def test_skill_gap_returns_capped_rows(self):
+		frappe.set_user("Administrator")
+		result = get_skill_gap(limit=5)
+		self.assertIsInstance(result["rows"], list)
+		self.assertLessEqual(len(result["rows"]), 5)
+		self.assertIsInstance(result["total"], int)
+		self.assertIsInstance(result["truncated"], bool)
+		# truncated must be an honest reflection of the cap, not a fixed flag.
+		self.assertEqual(result["truncated"], result["total"] > 5)
+
+	def test_hr_analytics_shape(self):
+		frappe.set_user("Administrator")
+		analytics = get_hr_analytics(months=3)
+		self.assertEqual(len(analytics["movements"]), 3)
+		for key in ("by_department", "by_employment_type", "by_gender"):
+			self.assertIsInstance(analytics[key], list)
+
+	def test_analytics_buckets_carry_their_drill_down_filter(self):
+		"""A bucket must hand back the filter that reproduces it, so the chart and the
+		list it drills into cannot disagree."""
+		frappe.set_user("Administrator")
+		for bucket in get_hr_analytics(months=1)["by_gender"]:
+			if bucket["label"] == "Not set":
+				# Nothing to filter on, so no drill-down is offered.
+				self.assertIsNone(bucket["filters"])
+			else:
+				self.assertEqual(bucket["filters"]["gender"], bucket["label"])
+				self.assertEqual(bucket["filters"]["status"], "Active")
+
+	def test_hr_reports_lists_only_existing_reports(self):
+		frappe.set_user("Administrator")
+		for group in get_hr_reports()["groups"]:
+			self.assertTrue(group["reports"])
+			for report in group["reports"]:
+				self.assertTrue(frappe.db.exists("Report", report["name"]))
+
+	def test_nine_box_always_returns_all_nine_cells(self):
+		frappe.set_user("Administrator")
+		result = get_nine_box()
+		self.assertEqual(len(result["cells"]), 9)
+		positions = {(cell["performance"], cell["potential"]) for cell in result["cells"]}
+		self.assertEqual(len(positions), 9)
+		for cell in result["cells"]:
+			self.assertIn("label", cell)
+			self.assertIsInstance(cell["employees"], list)
 
 	def test_summary_blocked_for_non_hr(self):
 		# Area summaries are HR-only (mirrors the requiresHR routes): a plain
 		# employee must not be able to read global aggregate counts.
 		user = _make_user(f"{PREFIX}plain@example.com", ["Employee"])
 		frappe.set_user(user)
-		for fn in (get_recruitment_summary, get_leaves_summary, get_people_summary):
+		for fn in (
+			get_recruitment_summary,
+			get_leaves_summary,
+			get_people_summary,
+			get_skills_summary,
+			get_talent_summary,
+			get_skill_gap,
+			get_nine_box,
+			get_hr_analytics,
+			get_hr_reports,
+		):
 			with self.assertRaises(frappe.PermissionError):
 				fn()
 

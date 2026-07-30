@@ -10,7 +10,8 @@ generic Frappe document/list resources.
 """
 
 import frappe
-from frappe.utils import cint, getdate, now_datetime, today
+from frappe.query_builder.functions import Count
+from frappe.utils import add_months, cint, flt, getdate, now_datetime, today
 
 from hrms.api import (
 	get_attendance_requests,
@@ -957,6 +958,9 @@ _AREA_FORM_DOCTYPES = frozenset(
 		"Branch",
 		"Employment Type",
 		"Identification Document Type",
+		# People — employee document vault
+		"Employee Document",
+		"Employee Document Type",
 		# Expenses
 		"Expense Claim",
 		"Employee Advance",
@@ -989,6 +993,24 @@ _AREA_FORM_DOCTYPES = frozenset(
 		"Appraisal Template",
 		"KRA",
 		"Employee Feedback Criteria",
+		# Performance — 360 campaigns
+		"Feedback Campaign",
+		# Skills
+		"Employee Skill Map",
+		"Job Profile",
+		# Skills config masters (Setup dialog)
+		"Skill",
+		"Skill Category",
+		"Skill Proficiency Level",
+		# Talent (career & succession)
+		"Succession Plan",
+		"Talent Review",
+		"Talent Pool",
+		# Training
+		"Training Request",
+		"Training Plan",
+		"Training Result",
+		"Training Feedback",
 	}
 )
 
@@ -1333,10 +1355,336 @@ def get_performance_summary() -> dict:
 	goals_in_progress = frappe.db.count("Goal", {"status": "In Progress"})
 	feedback_this_month = frappe.db.count("Employee Performance Feedback", {"creation": [">=", month_start]})
 	appraisal_cycles = frappe.db.count("Appraisal Cycle")
+	campaigns_in_progress = frappe.db.count("Feedback Campaign", {"status": "In Progress"})
+
+	from hrms.hr.report.professional_reviews_due.professional_reviews_due import execute as reviews_due
+
+	_columns, overdue_rows, *_rest = reviews_due(frappe._dict(overdue_only=1))
 
 	return {
 		"active_appraisals": active_appraisals,
 		"goals_in_progress": goals_in_progress,
 		"feedback_this_month": feedback_this_month,
 		"appraisal_cycles": appraisal_cycles,
+		"campaigns_in_progress": campaigns_in_progress,
+		"professional_reviews_overdue": len(overdue_rows),
+	}
+
+
+@frappe.whitelist()
+def get_skills_summary() -> dict:
+	"""Number-card figures for the Skills area header.
+
+	``employees_with_gaps`` runs the same comparison as the Skill Gap Analysis report
+	rather than a second implementation of it, so the card and the report can never
+	disagree.
+	"""
+	_assert_hr_area()
+
+	from hrms.hr.report.skill_gap_analysis.skill_gap_analysis import execute as skill_gap
+
+	_columns, gaps, *_rest = skill_gap(frappe._dict(only_gaps=1))
+
+	return {
+		"skills": frappe.db.count("Skill"),
+		"job_profiles": frappe.db.count("Job Profile", {"is_active": 1}),
+		"employees_with_gaps": len({row["employee"] for row in gaps}),
+		"essential_gaps": sum(1 for row in gaps if row["is_essential"]),
+	}
+
+
+# HR report catalogue for the Analytics area, grouped the way an HR user thinks
+# about them rather than by which module happens to own the file.
+_REPORT_GROUPS = [
+	(
+		"Workforce",
+		[
+			"Headcount Movements",
+			"Employee Analytics",
+			"Employee Information",
+			"Employee Exits",
+			"Employee Birthday",
+		],
+	),
+	(
+		"Skills and Performance",
+		["Skill Gap Analysis", "Professional Reviews Due", "Appraisal Overview"],
+	),
+	(
+		"Leave and Attendance",
+		[
+			"Employee Leave Balance",
+			"Employee Leave Balance Summary",
+			"Monthly Attendance Sheet",
+			"Shift Attendance",
+			"Employees working on a holiday",
+			"Leave Ledger",
+		],
+	),
+	(
+		"Recruitment",
+		["Recruitment Analytics"],
+	),
+	(
+		"Expenses",
+		["Employee Advance Summary", "Unpaid Expense Claim", "Vehicle Expenses"],
+	),
+]
+
+
+@frappe.whitelist()
+def get_hr_reports() -> dict:
+	"""The HR report catalogue, filtered to what the caller may actually run.
+
+	Both checks matter: a report listed in the catalogue may not exist on this site
+	(Skill Gap Analysis needs this app version), and one that exists may still be
+	closed to the caller's roles.
+	"""
+	_assert_hr_area()
+
+	groups = []
+	for label, report_names in _REPORT_GROUPS:
+		reports = []
+		for name in report_names:
+			if not frappe.db.exists("Report", name):
+				continue
+			if not frappe.has_permission("Report", ptype="read", doc=name):
+				continue
+			reports.append({"name": name, "label": frappe._(name)})
+
+		if reports:
+			groups.append({"label": frappe._(label), "reports": reports})
+
+	return {"groups": groups}
+
+
+@frappe.whitelist()
+def get_hr_analytics(company: str | None = None, months: int = 12) -> dict:
+	"""Series for the Analytics area charts.
+
+	Each series carries the filter that reproduces it as a list, so a bar can be
+	clicked through to the employees behind it rather than being a dead picture.
+	"""
+	_assert_hr_area()
+
+	from hrms.hr.report.headcount_movements.headcount_movements import execute as headcount
+
+	filters = frappe._dict(company=company) if company else frappe._dict()
+	filters.from_date = add_months(getdate(today()), -(cint(months) - 1))
+	filters.to_date = today()
+
+	_columns, movements, _msg, _chart, summary = headcount(filters)
+
+	employee_filters = {"status": "Active"}
+	if company:
+		employee_filters["company"] = company
+
+	return {
+		"movements": movements,
+		"summary": summary,
+		"by_department": _grouped_headcount("department", employee_filters),
+		"by_employment_type": _grouped_headcount("employment_type", employee_filters),
+		"by_gender": _grouped_headcount("gender", employee_filters),
+	}
+
+
+def _grouped_headcount(fieldname: str, base_filters: dict) -> list[dict]:
+	"""Active headcount grouped by one field, largest first.
+
+	Returns the drill-down filter alongside each bucket so the UI does not have to
+	reconstruct it and risk disagreeing with what was counted.
+	"""
+	employee = frappe.qb.DocType("Employee")
+	field = employee[fieldname]
+
+	query = frappe.qb.from_(employee).select(field, Count(employee.name)).groupby(field)
+	for key, value in base_filters.items():
+		query = query.where(employee[key] == value)
+
+	rows = query.run()
+
+	return sorted(
+		[
+			{
+				"label": label or frappe._("Not set"),
+				"value": count,
+				"filters": {**base_filters, fieldname: label} if label else None,
+			}
+			for label, count in rows
+		],
+		key=lambda row: row["value"],
+		reverse=True,
+	)
+
+
+@frappe.whitelist()
+def get_my_documents() -> dict:
+	"""The session user's own vault, both sides, plus what is still missing.
+
+	Reads through the ordinary permission stack (no ignore_permissions), so the
+	row-level rules on Employee Document are what decide the contents — including
+	hiding confidential documents from the employee they concern.
+	"""
+	employee = _session_employee()
+	if not employee:
+		return {"employee": None, "documents": [], "missing": []}
+
+	from hrms.hr.doctype.employee_document.employee_document import (
+		get_missing_mandatory_documents,
+	)
+
+	documents = frappe.get_list(
+		"Employee Document",
+		filters={"employee": employee},
+		fields=[
+			"name",
+			"document_type",
+			"side",
+			"file",
+			"valid_from",
+			"valid_until",
+			"uploaded_by",
+			"creation",
+		],
+		order_by="side asc, creation desc",
+	)
+
+	# Only the employee's own side is actionable by them; employer documents are
+	# produced by the company, so listing them as "missing" would be misleading.
+	missing = [row for row in get_missing_mandatory_documents(employee) if row.get("side") == "Employee"]
+
+	return {"employee": employee, "documents": documents, "missing": missing}
+
+
+@frappe.whitelist()
+def get_training_summary() -> dict:
+	"""Number-card figures for the Training area header.
+
+	``budget_utilisation`` is averaged across active plans weighted by envelope size,
+	so one small over-spent plan cannot make the whole year look overrun.
+	"""
+	_assert_hr_area()
+	year_start = getdate(today()).replace(month=1, day=1)
+
+	plans = frappe.get_all(
+		"Training Plan",
+		filters={"status": "Active"},
+		fields=["total_budget", "committed_amount", "spent_amount"],
+	)
+	total_budget = sum(flt(plan.total_budget) for plan in plans)
+	consumed = sum(max(flt(plan.committed_amount), flt(plan.spent_amount)) for plan in plans)
+
+	return {
+		"open_requests": frappe.db.count("Training Request", {"status": "Open"}),
+		"approved_requests": frappe.db.count("Training Request", {"status": "Approved"}),
+		"events_this_year": frappe.db.count("Training Event", {"start_time": (">=", year_start)}),
+		"budget_utilisation": round((consumed / total_budget) * 100) if total_budget else 0,
+	}
+
+
+@frappe.whitelist()
+def get_skill_gap(
+	department: str | None = None,
+	designation: str | None = None,
+	job_profile: str | None = None,
+	employee: str | None = None,
+	essential_only: int | None = 0,
+	limit: int | None = 200,
+) -> dict:
+	"""Skill gap rows for the Skills area, straight from the report.
+
+	Delegating to the report keeps one implementation of the comparison. The result
+	is capped because the area renders a table, not a paginated list — ``truncated``
+	tells the UI to say so rather than silently showing a partial picture.
+	"""
+	_assert_hr_area()
+
+	from hrms.hr.report.skill_gap_analysis.skill_gap_analysis import execute as skill_gap
+
+	_columns, rows, _msg, _chart, summary = skill_gap(
+		frappe._dict(
+			department=department,
+			designation=designation,
+			job_profile=job_profile,
+			employee=employee,
+			essential_only=cint(essential_only),
+			only_gaps=1,
+		)
+	)
+
+	limit = cint(limit) or 200
+	return {
+		"rows": rows[:limit],
+		"total": len(rows),
+		"truncated": len(rows) > limit,
+		"summary": summary,
+	}
+
+
+@frappe.whitelist()
+def get_nine_box(review_cycle: str | None = None) -> dict:
+	"""The nine-box grid: every cell, with the employees sitting in it.
+
+	Cells are returned even when empty so the grid always renders 3x3 — an empty
+	quadrant is itself a finding in a talent review.
+	"""
+	_assert_hr_area()
+
+	from hrms.hr.doctype.talent_review.talent_review import NINE_BOX_CELLS
+
+	filters = {"review_cycle": review_cycle} if review_cycle else {}
+	reviews = frappe.get_all(
+		"Talent Review",
+		filters=filters,
+		fields=[
+			"name",
+			"employee",
+			"employee_name",
+			"department",
+			"performance_rating",
+			"potential_rating",
+			"nine_box_cell",
+			"is_high_potential",
+		],
+		order_by="employee_name asc",
+	)
+
+	by_cell = {}
+	for review in reviews:
+		by_cell.setdefault(review.nine_box_cell, []).append(review)
+
+	cells = [
+		{
+			"performance": performance,
+			"potential": potential,
+			"label": label,
+			"employees": by_cell.get(label, []),
+			"count": len(by_cell.get(label, [])),
+		}
+		for (performance, potential), label in NINE_BOX_CELLS.items()
+	]
+
+	return {
+		"cells": cells,
+		"total": len(reviews),
+		"cycles": frappe.get_all("Appraisal Cycle", pluck="name", order_by="start_date desc"),
+	}
+
+
+@frappe.whitelist()
+def get_talent_summary() -> dict:
+	"""Number-card figures for the Talent area header.
+
+	``exposed_key_positions`` is the figure worth acting on: key positions with no
+	active plan naming an immediately-ready successor.
+	"""
+	_assert_hr_area()
+
+	from hrms.hr.doctype.succession_plan.succession_plan import get_unprotected_key_positions
+
+	return {
+		"key_positions": frappe.db.count("Job Profile", {"is_key_position": 1, "is_active": 1}),
+		"succession_plans": frappe.db.count("Succession Plan", {"status": "Active"}),
+		"exposed_key_positions": len(get_unprotected_key_positions()),
+		"high_potentials": frappe.db.count("Talent Review", {"is_high_potential": 1}),
 	}

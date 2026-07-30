@@ -1,0 +1,95 @@
+{
+ "actions": [],
+ "creation": "2026-07-28 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "training_request",
+  "employee",
+  "employee_name",
+  "training_program",
+  "estimated_cost",
+  "training_event",
+  "actual_cost",
+  "status"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "training_request",
+   "fieldtype": "Link",
+   "label": "Training Request",
+   "options": "Training Request"
+  },
+  {
+   "fetch_from": "training_request.employee",
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fetch_from": "training_request.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "training_program",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Training Program",
+   "options": "Training Program"
+  },
+  {
+   "columns": 2,
+   "description": "What this line is expected to cost. Sums into the plan's committed amount.",
+   "fieldname": "estimated_cost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Estimated Cost"
+  },
+  {
+   "columns": 2,
+   "description": "Set once the session is scheduled.",
+   "fieldname": "training_event",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Training Event",
+   "options": "Training Event"
+  },
+  {
+   "columns": 2,
+   "description": "What it actually cost. Sums into the plan's spent amount.",
+   "fieldname": "actual_cost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Actual Cost"
+  },
+  {
+   "default": "Planned",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Planned\nScheduled\nCompleted\nCancelled"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-07-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Training Plan Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "idx",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

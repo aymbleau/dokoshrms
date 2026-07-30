@@ -15,6 +15,7 @@
   "employee_image",
   "column_break0",
   "company",
+  "appraisal_type",
   "appraisal_cycle",
   "start_date",
   "end_date",
@@ -98,6 +99,16 @@
    "oldfieldtype": "Link",
    "options": "Company",
    "remember_last_selected_value": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Annual",
+   "description": "Annual reviews assess performance. Professional development reviews are a distinct, legally-scheduled conversation about career and training.",
+   "fieldname": "appraisal_type",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Appraisal Type",
+   "options": "Annual\nProfessional Development",
    "reqd": 1
   },
   {

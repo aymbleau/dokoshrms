@@ -37,6 +37,12 @@ const { options } = useUserMenu();
 	<BSidebarLink :to="{ name: 'MyExpenses' }" icon="lucide-credit-card">
 		<span class="max-md:sr-only">{{ __("Expenses") }}</span>
 	</BSidebarLink>
+	<BSidebarLink :to="{ name: 'MyDocuments' }" icon="lucide-folder-lock">
+		<span class="max-md:sr-only">{{ __("Documents") }}</span>
+	</BSidebarLink>
+	<BSidebarLink :to="{ name: 'MyRequests' }" icon="lucide-life-buoy">
+		<span class="max-md:sr-only">{{ __("HR Requests") }}</span>
+	</BSidebarLink>
 	<BSidebarLink :to="{ name: 'Directory' }" icon="lucide-users">
 		<span class="max-md:sr-only">{{ __("Directory") }}</span>
 	</BSidebarLink>
@@ -182,6 +188,67 @@ const { options } = useUserMenu();
 				</BSidebarLink>
 				<BSidebarLink :to="{ name: 'Performance', params: { tab: 'feedback' } }">
 					{{ __("Feedback") }}
+				</BSidebarLink>
+			</AppSidebarGroup>
+			<AppSidebarGroup
+				:label="__('Skills')"
+				icon="lucide-target"
+				storage-key="skills"
+				route-prefix="/skills"
+			>
+				<BSidebarLink :to="{ name: 'Skills', params: { tab: 'job-profiles' } }">
+					{{ __("Job Profiles") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Skills', params: { tab: 'skill-maps' } }">
+					{{ __("Skill Maps") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Skills', params: { tab: 'gap' } }">
+					{{ __("Skill Gap") }}
+				</BSidebarLink>
+			</AppSidebarGroup>
+			<AppSidebarGroup
+				:label="__('Analytics')"
+				icon="lucide-bar-chart-3"
+				storage-key="analytics"
+				route-prefix="/analytics"
+			>
+				<BSidebarLink :to="{ name: 'Analytics', params: { tab: 'headcount' } }">
+					{{ __("Headcount") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Analytics', params: { tab: 'reports' } }">
+					{{ __("Reports") }}
+				</BSidebarLink>
+			</AppSidebarGroup>
+			<AppSidebarGroup
+				:label="__('Training')"
+				icon="lucide-graduation-cap"
+				storage-key="training"
+				route-prefix="/training"
+			>
+				<BSidebarLink :to="{ name: 'Training', params: { tab: 'requests' } }">
+					{{ __("Needs") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Training', params: { tab: 'plans' } }">
+					{{ __("Plan & Budget") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Training', params: { tab: 'events' } }">
+					{{ __("Sessions") }}
+				</BSidebarLink>
+			</AppSidebarGroup>
+			<AppSidebarGroup
+				:label="__('Career & Succession')"
+				icon="lucide-trending-up"
+				storage-key="talent"
+				route-prefix="/talent"
+			>
+				<BSidebarLink :to="{ name: 'Talent', params: { tab: 'succession' } }">
+					{{ __("Succession Plans") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Talent', params: { tab: 'nine-box' } }">
+					{{ __("Nine-Box Grid") }}
+				</BSidebarLink>
+				<BSidebarLink :to="{ name: 'Talent', params: { tab: 'pools' } }">
+					{{ __("Talent Pools") }}
 				</BSidebarLink>
 			</AppSidebarGroup>
 		</div>
