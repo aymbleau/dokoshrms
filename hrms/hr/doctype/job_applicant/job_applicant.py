@@ -40,7 +40,6 @@ class JobApplicant(Document):
 		lower_range: DF.Currency
 		notes: DF.Data | None
 		phone_number: DF.Data | None
-		recaptcha_response: DF.SmallText | None
 		resume_attachment: DF.Attach | None
 		resume_link: DF.Data | None
 		source: DF.Link | None
@@ -93,44 +92,6 @@ class JobApplicant(Document):
 						exc=DuplicationError,
 						title=_("Duplicate Application"),
 					)
-
-		if frappe.flags.in_web_form:
-			if not self.source:
-				self.source = "Website Listing"
-			self.verify_recaptcha()
-
-	def verify_recaptcha(self):
-		import requests
-
-		settings = frappe.get_single("HR Settings")
-		if not settings.enable_recaptcha:
-			return
-
-		secret_key = settings.get_password("recaptcha_secret_key", raise_exception=False)
-		if not secret_key:
-			return
-
-		if not self.recaptcha_response:
-			frappe.throw(_("Please complete the reCAPTCHA verification."), title=_("Verification Required"))
-
-		try:
-			result = requests.post(
-				"https://www.google.com/recaptcha/api/siteverify",
-				data={"secret": secret_key, "response": self.recaptcha_response},
-				timeout=10,
-			).json()
-		except (requests.exceptions.RequestException, ValueError):
-			frappe.throw(
-				_("Could not reach reCAPTCHA verification service. Please try again."),
-				title=_("Verification Failed"),
-			)
-
-		if not result.get("success"):
-			frappe.throw(
-				_("reCAPTCHA verification failed. Please try again."), title=_("Verification Failed")
-			)
-
-		self.recaptcha_response = None
 
 	def set_status_for_employee_referral(self):
 		emp_ref = frappe.get_doc("Employee Referral", self.employee_referral)
@@ -257,18 +218,6 @@ def get_interview_details(job_applicant: str) -> dict:
 		interview_detail_map[detail.name] = detail
 
 	return {"interviews": interview_detail_map, "stars": number_of_stars}
-
-
-# Guest access is required: the job application web form is public and needs the reCAPTCHA
-# site key to render the widget. Only the public site key is exposed, never the secret key.
-# nosemgrep: frappe-semgrep-rules.rules.security.guest-whitelisted-method
-@frappe.whitelist(allow_guest=True)
-def get_job_application_settings() -> dict:
-	settings = frappe.get_single("HR Settings")
-	return {
-		"enable_recaptcha": settings.enable_recaptcha,
-		"recaptcha_site_key": settings.recaptcha_site_key if settings.enable_recaptcha else None,
-	}
 
 
 @frappe.whitelist()
