@@ -33,6 +33,11 @@ Leave Ledger Entry
   allocation entries for carry-forward leave types, (3) cutoff honours
   frappe.flags.current_date  -> HERE (TestProcessExpiredAllocationDokos)
 
+Job Applicant
+- the web-form default source is looked up *translated* (`_("Website Listing")`) and only
+  applied when the Job Applicant Source record exists, because dokos installs those fixtures
+  translated (hrms/setup.py)  -> HERE (TestJobApplicantWebFormSourceDokos)
+
 hooks.py doc_events
 - Task.after_delete -> employee_boarding_controller.update_task (boarding status refresh
   on task deletion) and File.on_trash -> expense.on_file_deletion (Expense receipt cleanup,
@@ -46,6 +51,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import getdate
 
+import hrms.hr.doctype.job_applicant.job_applicant as job_applicant
 import hrms.hr.doctype.leave_application.leave_application as leave_application
 import hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry as leave_ledger_entry
 
@@ -233,6 +239,47 @@ class TestProcessExpiredAllocationDokos(FrappeTestCase):
 
 		# (3) cutoff honours frappe.flags.current_date, not a bare today()
 		self.assertIn(getdate(flag_date), list(values))
+
+
+class TestJobApplicantWebFormSourceDokos(FrappeTestCase):
+	"""@dokos: dokos installs the Job Applicant Source fixtures *translated*
+	(`frappe._("Website Listing")` in hrms/setup.py, commit f8ce727e5), so on a non-english
+	site the record is named e.g. "Annonce sur le site web" — "Website Listing" simply does
+	not exist. Upstream's web-form default (`self.source = "Website Listing"`, ported by the
+	`chore: resolve conflicts` commit) hardcodes the english label and makes every web-form
+	application fail link validation. The fork mirrors Employee Referral ->
+	create_job_applicant: translate the label and only assign it if the record exists."""
+
+	@staticmethod
+	def _apply_web_form_source(translations, exists):
+		doc = frappe.new_doc("Job Applicant")
+		doc.job_title = None  # skip the Job Opening block, we only exercise the source default
+		doc.source = None
+		previous = frappe.flags.in_web_form
+		try:
+			frappe.flags.in_web_form = True
+			with (
+				patch.object(job_applicant, "_", side_effect=lambda text, *a, **kw: translations[text]),
+				patch.object(job_applicant.frappe.db, "exists", return_value=exists),
+			):
+				doc.before_insert()
+		finally:
+			frappe.flags.in_web_form = previous
+		return doc
+
+	def test_web_form_source_uses_the_translated_record_name(self):
+		translated = "Annonce sur le site web"
+		doc = self._apply_web_form_source({"Website Listing": translated}, exists=True)
+
+		# The hardcoded upstream version assigns the untranslated "Website Listing", which is
+		# not a Job Applicant Source on a translated site.
+		self.assertEqual(doc.source, translated)
+
+	def test_web_form_source_skipped_when_record_missing(self):
+		doc = self._apply_web_form_source({"Website Listing": "Annonce sur le site web"}, exists=False)
+
+		# Guarded lookup: never write a dangling link.
+		self.assertFalse(doc.source)
 
 
 class TestDocEventsHooksDokos(FrappeTestCase):
