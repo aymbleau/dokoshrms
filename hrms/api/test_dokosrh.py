@@ -30,6 +30,7 @@ from hrms.api.dokosrh import (
 	get_hr_reports,
 	get_leaves_summary,
 	get_lifecycle_summary,
+	get_list_view_fields,
 	get_nine_box,
 	get_org_children,
 	get_people_summary,
@@ -565,6 +566,43 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 		frappe.set_user("Administrator")
 		with self.assertRaises(frappe.PermissionError):
 			get_doctype_form_fields("User")
+
+	# -- get_list_view_fields ------------------------------------------------
+
+	def test_list_view_fields_are_wider_than_the_form_schema(self):
+		"""A list may filter on what no dialog will ever let you type into."""
+		frappe.set_user("Administrator")
+		result = get_list_view_fields("Job Opening")
+		self.assertEqual(result["doctype"], "Job Opening")
+		names = {f["fieldname"] for f in result["fields"]}
+		self.assertIn("job_title", names)
+		self.assertIn("status", names)
+		# A Text Editor: excluded from the form schema, filterable here.
+		self.assertIn("description", names)
+		# Layout breaks and child tables are never queryable.
+		self.assertNotIn("section_break_6", names)
+		for field in result["fields"]:
+			self.assertNotIn(field["fieldtype"], ("Section Break", "Column Break", "Tab Break", "Table"))
+
+	def test_list_view_fields_offer_the_standard_columns(self):
+		frappe.set_user("Administrator")
+		names = {f["fieldname"] for f in get_list_view_fields("Job Opening")["fields"]}
+		for fieldname in ("name", "owner", "creation", "modified"):
+			self.assertIn(fieldname, names)
+
+	def test_list_view_fields_bound_the_search_columns(self):
+		"""Search LIKEs every column it is given, so the set stays short and starts at name."""
+		frappe.set_user("Administrator")
+		search_fields = get_list_view_fields("Job Opening")["search_fields"]
+		self.assertEqual(search_fields[0], "name")
+		self.assertLessEqual(len(search_fields), 6)
+		self.assertEqual(len(search_fields), len(set(search_fields)))
+
+	def test_list_view_fields_rejects_doctype_outside_allowlist(self):
+		# Administrator HAS read permission on User, so only the allow-list can block it.
+		frappe.set_user("Administrator")
+		with self.assertRaises(frappe.PermissionError):
+			get_list_view_fields("User")
 
 	# -- Single settings -----------------------------------------------------
 
