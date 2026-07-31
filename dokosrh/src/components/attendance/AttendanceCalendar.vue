@@ -8,6 +8,7 @@ import { createResource, Dialog, toast } from "frappe-ui";
 import { ChevronLeft, ChevronRight, Clock } from "lucide-vue-next";
 import dayjs from "@/utils/dayjs";
 import { checkin, checkinStatus } from "@/data/attendance";
+import { statusDot } from "@/data/statusColors";
 import AttendanceRequestDialog from "@/components/attendance/AttendanceRequestDialog.vue";
 
 const firstOfMonth = ref(dayjs().date(1).startOf("day"));
@@ -17,14 +18,6 @@ const selectedDate = ref(null); // "YYYY-MM-DD"
 const showRequestDialog = ref(false);
 const requestDefaults = ref(null);
 
-const colorMap = {
-	Present: "bg-green-500",
-	"Work From Home": "bg-green-500",
-	"Half Day": "bg-yellow-400",
-	Absent: "bg-red-400",
-	"On Leave": "bg-blue-400",
-	Holiday: "bg-gray-300",
-};
 const summaryStatuses = ["Present", "Half Day", "Absent", "On Leave"];
 
 // Resources — events are month-scoped, so refetch on navigation. Shifts span a
@@ -183,7 +176,7 @@ function onRequestSubmitted() {
 						type="button"
 						class="relative flex h-9 w-9 items-center justify-center rounded-full text-sm text-gray-800 transition hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
 						:class="[
-							eventOn(day) ? colorMap[eventOn(day)] : '',
+							eventOn(day) ? statusDot(eventOn(day)) : '',
 							isToday(day) ? 'ring-2 ring-blue-500 ring-offset-1' : '',
 						]"
 						:aria-label="dayAriaLabel(day)"
@@ -211,7 +204,7 @@ function onRequestSubmitted() {
 					<div class="flex items-center gap-1.5">
 						<span
 							class="h-3 w-3 rounded-full"
-							:class="colorMap[status]"
+							:class="statusDot(status)"
 							aria-hidden="true"
 						/>
 						<span class="text-xs font-medium text-gray-500">{{ __(status) }}</span>

@@ -1,10 +1,15 @@
 <script setup>
 // A transaction/master list tab inside an AreaPage. Owns a createListResource for
-// its doctype and renders a clean table (matching the app's row styling). The
-// "New" button and row-click open the tab's dialog — a bespoke component when the
-// flow is rich, otherwise the generic ResourceFormDialog. Config shape:
+// its doctype and renders a clean table (matching the app's row styling).
+//
+// Creation opens a dialog — a bespoke component when the flow is rich, otherwise
+// the generic ResourceFormDialog. Clicking a row NAVIGATES to that record's page
+// (so records have a URL, a back button and room for related context). Doctypes
+// without a page yet fall back to opening the dialog in edit mode.
+//
+// Config shape:
 //   { doctype, fields, columns:[{key,label,type?,format?}], statusField,
-//     filters, orderBy, dialog?, newLabel?, getRowRoute? }
+//     filters, orderBy, dialog?, newLabel?, getRowRoute?, rowOpensDialog? }
 import { ref, computed, watch } from "vue";
 import { useRouter } from "vue-router";
 import { createListResource } from "frappe-ui";
@@ -12,6 +17,7 @@ import { Plus } from "lucide-vue-next";
 import StatusBadge from "@/components/StatusBadge.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import ResourceFormDialog from "@/components/area/ResourceFormDialog.vue";
+import { hasRecordPage, recordRoute } from "@/utils/recordRoute";
 import { formatDate, formatAmount, formatNumber } from "@/utils/format";
 
 const props = defineProps({
@@ -60,8 +66,14 @@ function openNew() {
 }
 
 function openRow(row) {
+	// An explicit route wins (People → Employees goes to the Employee file, not
+	// to the generic record page).
 	if (props.config.getRowRoute) {
 		router.push(props.config.getRowRoute(row));
+		return;
+	}
+	if (!props.config.rowOpensDialog && hasRecordPage(props.config.doctype)) {
+		router.push(recordRoute(props.config.doctype, row.name));
 		return;
 	}
 	editName.value = row.name;

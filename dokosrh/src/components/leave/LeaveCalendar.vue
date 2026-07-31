@@ -9,6 +9,7 @@ import { ChevronLeft, ChevronRight, CalendarDays } from "lucide-vue-next";
 import dayjs from "@/utils/dayjs";
 import { session } from "@/data/session";
 import { withdrawRequest } from "@/data/leave";
+import { statusSoft } from "@/data/statusColors";
 import LeaveRequestDialog from "@/components/leave/LeaveRequestDialog.vue";
 
 const PENDING = ["Open", "Draft", "Pending"];
@@ -76,12 +77,12 @@ function isPending(leave) {
 function dayClass(day) {
 	const leave = leaveOn(day);
 	if (leave) {
-		if (leave.status === "Approved") return "bg-green-600 text-white font-semibold";
-		if (isPending(leave))
-			return "border border-dashed border-orange-400 bg-orange-50 text-orange-700 font-medium";
-		return "bg-red-100 text-red-700 font-medium"; // Rejected / Cancelled
+		// Pending keeps its dashed outline: the pastel fills alone would leave
+		// "awaiting a decision" distinguishable by hue only.
+		const pending = isPending(leave) ? " border border-dashed border-amber-400" : "";
+		return `${statusSoft(leave.status)} font-medium${pending}`;
 	}
-	if (holidayOn(day)) return "bg-gray-100 text-gray-600 font-medium";
+	if (holidayOn(day)) return statusSoft("Holiday") + " font-medium";
 	return "text-gray-800 hover:bg-gray-50";
 }
 

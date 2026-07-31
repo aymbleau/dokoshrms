@@ -15,13 +15,15 @@ import erpnext
 
 from hrms.api import get_leave_balance_map
 from hrms.api.dokosrh import (
+	_FILE_PANELS,
 	_assert_can_view_employee,
 	_sees_all_employees,
 	_visible_employee_names,
 	get_attendance_summary,
 	get_dashboard,
 	get_doctype_form_fields,
-	get_employee_profile,
+	get_employee_file,
+	get_employee_file_tab,
 	get_employees,
 	get_expenses_summary,
 	get_hr_analytics,
@@ -33,6 +35,8 @@ from hrms.api.dokosrh import (
 	get_people_summary,
 	get_performance_summary,
 	get_profile_settings,
+	get_record,
+	get_record_figures,
 	get_recruitment_summary,
 	get_single_settings,
 	get_skill_gap,
@@ -204,17 +208,175 @@ class TestDokosRHVisibility(FrappeTestCase):
 		with self.assertRaises(frappe.PermissionError):
 			_assert_can_view_employee(self.other)
 
-	def test_get_employee_profile_shape(self):
-		frappe.set_user(self.mgr_user)
-		profile = get_employee_profile(self.rep1)
-		self.assertEqual(profile["employee"]["name"], self.rep1)
-		for key in ("leave_balances", "leaves", "expenses", "attendance_requests"):
-			self.assertIn(key, profile)
+	# -- employee file -------------------------------------------------------
 
-	def test_get_employee_profile_blocks_unrelated(self):
+	def test_employee_file_manifest_shape(self):
+		frappe.set_user(self.mgr_user)
+		manifest = get_employee_file(self.rep1)
+		self.assertEqual(manifest["employee"]["name"], self.rep1)
+		for key in ("manager", "direct_reports", "tabs", "can_edit"):
+			self.assertIn(key, manifest)
+		keys = [t["key"] for t in manifest["tabs"]]
+		self.assertIn("overview", keys)
+		self.assertIn("leave", keys)
+
+	def test_employee_file_blocks_unrelated(self):
 		frappe.set_user(self.mgr_user)
 		with self.assertRaises(frappe.PermissionError):
-			get_employee_profile(self.other)
+			get_employee_file(self.other)
+		with self.assertRaises(frappe.PermissionError):
+			get_employee_file_tab(self.other, "leave")
+
+	def test_employee_file_tab_rejects_unknown_key(self):
+		"""An unknown tab must be a permission error, not a KeyError/500."""
+		frappe.set_user(self.mgr_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_employee_file_tab(self.rep1, "salary")
+
+	def test_employee_file_excludes_payroll(self):
+		"""No Payroll doctype may be reachable through the file's panels.
+
+		/dokosrh deliberately does not do payroll (France), so this is a product
+		boundary, not a permission accident — assert it structurally.
+		"""
+		payroll = {
+			"Salary Slip",
+			"Salary Structure Assignment",
+			"Additional Salary",
+			"Employee Incentive",
+			"Retention Bonus",
+			"Gratuity",
+			"Employee Benefit Claim",
+			"Employee Benefit Application",
+			"Employee Tax Exemption Declaration",
+		}
+		used = {spec["doctype"] for panels in _FILE_PANELS.values() for spec in panels}
+		self.assertEqual(used & payroll, set())
+
+	def test_employee_file_overview_hides_salary_fields(self):
+		frappe.set_user("Administrator")
+		sections = get_employee_file_tab(self.rep1, "overview")["sections"]
+		fieldnames = {f["fieldname"] for s in sections for f in s["fields"]}
+		for hidden in ("ctc", "salary_currency", "salary_mode", "bank_ac_no", "iban"):
+			self.assertNotIn(hidden, fieldnames)
+
+	def test_employee_file_grievances_hidden_from_subject(self):
+		"""The subject of a grievance must not read it about themselves.
+
+		_assert_can_view_employee returns True for your OWN record, so the tab has
+		to be withheld explicitly rather than relying on the visibility rule.
+		"""
+		frappe.set_user(self.rep1_user)
+		keys = [t["key"] for t in get_employee_file(self.rep1)["tabs"]]
+		self.assertNotIn("grievances", keys)
+		with self.assertRaises(frappe.PermissionError):
+			get_employee_file_tab(self.rep1, "grievances")
+
+	def test_employee_file_grievances_visible_to_manager_and_hr(self):
+		frappe.set_user(self.mgr_user)
+		self.assertIn("grievances", [t["key"] for t in get_employee_file(self.rep1)["tabs"]])
+		frappe.set_user(self.hr_user)
+		self.assertIn("grievances", [t["key"] for t in get_employee_file(self.hr)["tabs"]])
+
+	def test_employee_file_panels_carry_columns(self):
+		frappe.set_user(self.mgr_user)
+		panels = get_employee_file_tab(self.rep1, "contract")["panels"]
+		self.assertTrue(panels)
+		for panel in panels:
+			self.assertTrue(panel["columns"])
+			# `name` is the row id, never a rendered column.
+			self.assertNotIn("name", [c["fieldname"] for c in panel["columns"]])
+
+	# -- record page ---------------------------------------------------------
+
+	def test_get_record_employee_blocks_unrelated(self):
+		"""The guard that makes get_record safe for Employee.
+
+		Employee is in _AREA_FORM_DOCTYPES and its Frappe permissions are
+		role-based, so without _RECORD_EXTRA_GUARDS a manager could read any
+		employee's whole record — a hole the endpoint would have opened.
+		"""
+		frappe.set_user(self.mgr_user)
+		self.assertEqual(get_record("Employee", self.rep1)["name"], self.rep1)
+		with self.assertRaises(frappe.PermissionError):
+			get_record("Employee", self.other)
+
+	def test_save_area_doc_employee_blocks_unrelated(self):
+		"""The write-side twin of the guard above."""
+		frappe.set_user(self.mgr_user)
+		with self.assertRaises(frappe.PermissionError):
+			save_area_doc("Employee", self.other, {"designation": _designation()})
+
+	def test_get_record_rejects_doctype_outside_allowlist(self):
+		frappe.set_user("Administrator")
+		with self.assertRaises(frappe.PermissionError):
+			get_record("Salary Slip", "whatever")
+
+	def test_get_record_returns_sections_not_layout_breaks(self):
+		frappe.set_user("Administrator")
+		record = get_record("Employee", self.rep1)
+		self.assertTrue(record["sections"])
+		fieldtypes = {f["fieldtype"] for s in record["sections"] for f in s["fields"]}
+		self.assertEqual(fieldtypes & {"Section Break", "Column Break", "Tab Break"}, set())
+		# Every section the client is asked to render has at least one field.
+		for section in record["sections"]:
+			self.assertTrue(section["fields"])
+
+	def test_get_record_returns_docstatus_and_permissions(self):
+		frappe.set_user("Administrator")
+		record = get_record("Employee", self.rep1)
+		self.assertEqual(record["docstatus"], 0)
+		self.assertIn("modified", record)
+		for key in ("read", "write", "submit", "cancel", "delete"):
+			self.assertIn(key, record["permissions"])
+		# Employee is not submittable, so submit/cancel must be False, not absent.
+		self.assertFalse(record["permissions"]["submit"])
+		self.assertFalse(record["permissions"]["cancel"])
+
+	def test_get_record_marks_display_only_fields_not_editable(self):
+		"""Guards against re-narrowing _DISPLAY_FIELD_TYPES back to the editable set.
+
+		`bio` is a Text Editor: the create/edit dialog's _EDITABLE_FIELD_TYPES drops
+		it entirely, but a record page must still SHOW it — read-only, because the
+		SPA has no rich-text editor.
+		"""
+		frappe.set_user("Administrator")
+		record = get_record("Employee", self.rep1)
+		fields = {f["fieldname"]: f for s in record["sections"] for f in s["fields"]}
+		self.assertIn("bio", fields)
+		self.assertEqual(fields["bio"]["fieldtype"], "Text Editor")
+		self.assertFalse(fields["bio"]["editable"])
+		self.assertTrue(fields["employee_name"]["editable"])
+
+	def test_get_record_omits_hidden_fields(self):
+		"""Employee.image is hidden:1 (it renders as the avatar, not as a field)."""
+		frappe.set_user("Administrator")
+		record = get_record("Employee", self.rep1)
+		fieldnames = {f["fieldname"] for s in record["sections"] for f in s["fields"]}
+		self.assertNotIn("image", fieldnames)
+
+	def test_save_area_doc_rejects_stale_modified(self):
+		frappe.set_user("Administrator")
+		record = get_record("Employee", self.rep1)
+		save_area_doc("Employee", self.rep1, {"designation": _designation()}, modified=record["modified"])
+		with self.assertRaises(frappe.TimestampMismatchError):
+			save_area_doc("Employee", self.rep1, {"designation": _designation()}, modified=record["modified"])
+
+	def test_save_area_doc_without_modified_still_saves(self):
+		"""Back-compat: the create/edit dialog sends no concurrency token."""
+		frappe.set_user("Administrator")
+		result = save_area_doc("Employee", self.rep1, {"designation": _designation()})
+		self.assertEqual(result["name"], self.rep1)
+		self.assertIn("modified", result)
+
+	def test_record_figures_empty_for_uncurated_doctype(self):
+		frappe.set_user("Administrator")
+		self.assertEqual(get_record_figures("Employee", self.rep1), {})
+
+	def test_record_figures_rejects_doctype_outside_allowlist(self):
+		frappe.set_user("Administrator")
+		with self.assertRaises(frappe.PermissionError):
+			get_record_figures("Salary Slip", "whatever")
 
 	# -- org chart -----------------------------------------------------------
 
