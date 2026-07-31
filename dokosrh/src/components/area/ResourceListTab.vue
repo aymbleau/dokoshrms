@@ -2,6 +2,12 @@
 // A transaction/master list tab inside an AreaPage. Owns a createListResource for
 // its doctype and renders a clean table (matching the app's row styling).
 //
+// The list is filterable and sortable: column headers toggle the sort, and the
+// Filters disclosure opens a ListFilterBar. Both are applied SERVER-side through
+// the list resource — a tab shows one page of rows, so sorting or filtering the
+// loaded page would quietly lie about the rest. The tab's own `config.filters`
+// stay in force underneath whatever the user adds.
+//
 // Creation opens a dialog — a bespoke component when the flow is rich, otherwise
 // the generic ResourceFormDialog. Clicking a row NAVIGATES to that record's page
 // (so records have a URL, a back button and room for related context). Doctypes
@@ -10,14 +16,16 @@
 // Config shape:
 //   { doctype, fields, columns:[{key,label,type?,format?}], statusField,
 //     filters, orderBy, dialog?, newLabel?, getRowRoute?, rowOpensDialog? }
-import { ref, computed, watch } from "vue";
+import { ref, computed, onBeforeUnmount, watch } from "vue";
 import { useRouter } from "vue-router";
-import { createListResource } from "frappe-ui";
-import { Plus } from "lucide-vue-next";
+import { createListResource, createResource } from "frappe-ui";
+import { ArrowDown, ArrowUp, ListFilter, Plus } from "lucide-vue-next";
 import StatusBadge from "@/components/StatusBadge.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
+import ListFilterBar from "@/components/area/ListFilterBar.vue";
 import ResourceFormDialog from "@/components/area/ResourceFormDialog.vue";
 import { hasRecordPage, recordRoute } from "@/utils/recordRoute";
+import { activeFilterCount, toFrappeFilters } from "@/utils/listFilters";
 import { formatDate, formatAmount, formatNumber } from "@/utils/format";
 
 const props = defineProps({
@@ -30,30 +38,125 @@ const router = useRouter();
 // on them); de-duplicate if the config already requested it.
 const listFields = (config) => [...new Set([...(config.fields || ["name"]), "docstatus"])];
 
+const showFilters = ref(false);
+const filterRows = ref([]);
+// null field = the tab's configured order; a column click overrides it.
+const sort = ref({ field: null, direction: "desc" });
+
+const defaultOrderBy = computed(() => props.config.orderBy || "modified desc");
+const orderBy = computed(() =>
+	sort.value.field ? `${sort.value.field} ${sort.value.direction}` : defaultOrderBy.value,
+);
+const queryFilters = computed(() => toFrappeFilters(props.config.filters, filterRows.value));
+const filterCount = computed(() => activeFilterCount(filterRows.value));
+
 const list = createListResource({
 	doctype: props.config.doctype,
 	fields: listFields(props.config),
-	filters: props.config.filters || {},
-	orderBy: props.config.orderBy || "modified desc",
+	filters: queryFilters.value,
+	orderBy: orderBy.value,
 	pageLength: 100,
 	auto: true,
 });
 
-// Reload when switching between tabs that reuse this component instance.
-watch(
-	() => props.config.doctype,
-	() => {
-		list.doctype = props.config.doctype;
-		list.fields = listFields(props.config);
-		list.filters = props.config.filters || {};
-		list.orderBy = props.config.orderBy || "modified desc";
-		list.reload();
-	},
-);
+// The schema behind the filter bar. Fetched the first time filters are opened —
+// a visitor who never filters never pays for it.
+const schema = createResource({ url: "hrms.api.dokosrh.get_doctype_form_fields" });
 
 const rows = computed(() => list.data || []);
 const columns = computed(() => props.config.columns || [{ key: "name", label: __("Name") }]);
 const dialogComponent = computed(() => props.config.dialog || ResourceFormDialog);
+
+// Fields offered as filters: the visible columns first (what the user is looking
+// at), then everything else the schema exposes, and `name` last as a fallback.
+const filterFields = computed(() => {
+	const fields = schema.data?.fields || [];
+	if (!fields.length) return [];
+	const rank = new Map(columns.value.map((col, index) => [col.key, index]));
+	const ordered = [...fields].sort(
+		(a, b) =>
+			(rank.get(a.fieldname) ?? Number.MAX_SAFE_INTEGER) -
+			(rank.get(b.fieldname) ?? Number.MAX_SAFE_INTEGER),
+	);
+	return [...ordered, { fieldname: "name", label: __("ID"), fieldtype: "Data", options: null }];
+});
+
+// Every trigger below funnels through ONE timer, so a tab switch — which changes
+// the doctype, the order AND the filters at once — still issues a single request.
+let queryTimer = null;
+// What the list currently holds. Adding a blank filter row, or reopening a tab on
+// the same query, must not cost a round trip.
+let lastQuery = querySignature();
+
+function querySignature() {
+	return JSON.stringify([
+		props.config.doctype,
+		listFields(props.config),
+		queryFilters.value,
+		orderBy.value,
+	]);
+}
+
+function runQuery() {
+	queryTimer = null;
+	const signature = querySignature();
+	if (signature === lastQuery) return;
+	lastQuery = signature;
+	list.doctype = props.config.doctype;
+	list.fields = listFields(props.config);
+	list.filters = queryFilters.value;
+	list.orderBy = orderBy.value;
+	list.start = 0;
+	list.reload();
+}
+
+function scheduleQuery(delay) {
+	clearTimeout(queryTimer);
+	queryTimer = setTimeout(runQuery, delay);
+}
+
+// Reload when switching between tabs that reuse this component instance. The
+// view resets with it: a filter on the previous doctype's fields is meaningless.
+watch(
+	() => props.config.doctype,
+	() => {
+		filterRows.value = [];
+		sort.value = { field: null, direction: "desc" };
+		showFilters.value = false;
+		scheduleQuery(0);
+	},
+);
+
+// Sorting is a discrete click and should feel immediate; a filter value is typed,
+// so it waits for a pause rather than querying on every keystroke.
+watch(orderBy, () => scheduleQuery(0));
+watch(queryFilters, () => scheduleQuery(350));
+
+onBeforeUnmount(() => clearTimeout(queryTimer));
+
+function toggleFilters() {
+	showFilters.value = !showFilters.value;
+	if (showFilters.value && schema.data?.doctype !== props.config.doctype) {
+		schema.fetch({ doctype: props.config.doctype });
+	}
+}
+
+function resetView() {
+	filterRows.value = [];
+	sort.value = { field: null, direction: "desc" };
+}
+
+function toggleSort(col) {
+	sort.value =
+		sort.value.field === col.key
+			? { field: col.key, direction: sort.value.direction === "asc" ? "desc" : "asc" }
+			: { field: col.key, direction: "asc" };
+}
+
+function ariaSort(col) {
+	if (sort.value.field !== col.key) return "none";
+	return sort.value.direction === "asc" ? "ascending" : "descending";
+}
 
 const showDialog = ref(false);
 const editName = ref(null);
@@ -105,16 +208,51 @@ function cellValue(row, col) {
 
 <template>
 	<div class="space-y-3">
-		<div class="flex items-center justify-end">
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<div class="flex items-center gap-2">
+				<Button
+					variant="subtle"
+					aria-controls="list-filter-bar"
+					:aria-expanded="showFilters"
+					@click="toggleFilters"
+				>
+					<template #prefix><ListFilter class="h-4 w-4" /></template>
+					{{ filterCount ? __("Filters ({0})", [filterCount]) : __("Filters") }}
+				</Button>
+				<Button v-if="filterCount || sort.field" variant="ghost" @click="resetView">
+					{{ __("Reset") }}
+				</Button>
+			</div>
 			<Button variant="solid" @click="openNew">
 				<template #prefix><Plus class="h-4 w-4" /></template>
 				{{ config.newLabel || __("New") }}
 			</Button>
 		</div>
 
+		<ListFilterBar
+			v-if="showFilters"
+			id="list-filter-bar"
+			v-model="filterRows"
+			:fields="filterFields"
+			:loading="schema.loading"
+		/>
+
+		<!-- Filtering and sorting change the table without moving focus; say so. -->
+		<p aria-live="polite" class="sr-only">
+			{{ list.loading ? __("Loading…") : __("{0} records shown", [rows.length]) }}
+		</p>
+
 		<div v-if="list.loading && !rows.length" class="py-8 text-center text-gray-500">
 			{{ __("Loading…") }}
 		</div>
+		<AppEmptyState
+			v-else-if="!rows.length && filterCount"
+			icon="lucide-search-x"
+			:title="__('No matching records')"
+			:description="__('No record matches the filters you set.')"
+		>
+			<Button variant="subtle" @click="resetView">{{ __("Clear filters") }}</Button>
+		</AppEmptyState>
 		<AppEmptyState
 			v-else-if="!rows.length"
 			icon="lucide-inbox"
@@ -132,9 +270,28 @@ function cellValue(row, col) {
 							v-for="col in columns"
 							:key="col.key"
 							scope="col"
-							class="px-3 py-2 font-medium"
+							:aria-sort="ariaSort(col)"
+							class="font-medium"
 						>
-							{{ col.label }}
+							<button
+								type="button"
+								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-gray-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								@click="toggleSort(col)"
+							>
+								{{ col.label }}
+								<!-- The arrow repeats aria-sort for sighted users; the
+								     header stays readable without it. -->
+								<ArrowUp
+									v-if="sort.field === col.key && sort.direction === 'asc'"
+									class="h-3 w-3"
+									aria-hidden="true"
+								/>
+								<ArrowDown
+									v-else-if="sort.field === col.key"
+									class="h-3 w-3"
+									aria-hidden="true"
+								/>
+							</button>
 						</th>
 					</tr>
 				</thead>

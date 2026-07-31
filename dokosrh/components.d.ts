@@ -33,6 +33,7 @@ declare module 'vue' {
     JobOpeningDialog: typeof import('./src/components/recruitment/JobOpeningDialog.vue')['default']
     LeaveCalendar: typeof import('./src/components/leave/LeaveCalendar.vue')['default']
     LeaveRequestDialog: typeof import('./src/components/leave/LeaveRequestDialog.vue')['default']
+    ListFilterBar: typeof import('./src/components/area/ListFilterBar.vue')['default']
     MonthView: typeof import('./src/components/roster/MonthView.vue')['default']
     MonthViewHeader: typeof import('./src/components/roster/MonthViewHeader.vue')['default']
     MonthViewTable: typeof import('./src/components/roster/MonthViewTable.vue')['default']
