@@ -10,7 +10,7 @@ import { computed } from "vue";
 import DOMPurify from "dompurify";
 import { Check, Minus, Paperclip, Star } from "lucide-vue-next";
 import StatusBadge from "@/components/StatusBadge.vue";
-import { hasRecordPage, recordRoute } from "@/utils/recordRoute";
+import { detailRoute, hasDetailPage } from "@/utils/recordRoute";
 import { formatAmount, formatDate, formatNumber } from "@/utils/format";
 
 const props = defineProps({
@@ -29,8 +29,8 @@ const isEmpty = computed(
 
 const linkTo = computed(() => {
 	if (props.field.fieldtype !== "Link" || !props.field.options || isEmpty.value) return null;
-	return hasRecordPage(props.field.options)
-		? recordRoute(props.field.options, value.value)
+	return hasDetailPage(props.field.options)
+		? detailRoute(props.field.options, value.value)
 		: null;
 });
 
@@ -76,22 +76,22 @@ const text = computed(() => {
 </script>
 
 <template>
-	<span v-if="isEmpty" class="text-gray-400" aria-label="—">—</span>
+	<span v-if="isEmpty" class="text-ink-gray-4" aria-label="—">—</span>
 
 	<StatusBadge v-else-if="asStatus" :status="String(value)" />
 
 	<router-link
 		v-else-if="linkTo"
 		:to="linkTo"
-		class="text-gray-900 underline decoration-gray-300 underline-offset-2 hover:decoration-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+		class="text-ink-gray-9 underline decoration-ink-gray-5 underline-offset-2 hover:decoration-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 	>
 		{{ value }}
 	</router-link>
 
 	<!-- Check: an icon alone would carry meaning by shape only, so label it. -->
 	<span v-else-if="field.fieldtype === 'Check'" class="inline-flex items-center gap-1">
-		<Check v-if="value" class="h-4 w-4 text-green-600" aria-hidden="true" />
-		<Minus v-else class="h-4 w-4 text-gray-400" aria-hidden="true" />
+		<Check v-if="value" class="h-4 w-4 text-ink-green-3" aria-hidden="true" />
+		<Minus v-else class="h-4 w-4 text-ink-gray-4" aria-hidden="true" />
 		<span class="sr-only">{{ value ? __("Yes") : __("No") }}</span>
 	</span>
 
@@ -105,7 +105,7 @@ const text = computed(() => {
 			v-for="n in 5"
 			:key="n"
 			class="h-3.5 w-3.5"
-			:class="n <= ratingStars ? 'fill-amber-400 text-amber-400' : 'text-gray-300'"
+			:class="n <= ratingStars ? 'fill-amber-400 text-amber-400' : 'text-ink-gray-3'"
 			aria-hidden="true"
 		/>
 	</span>
@@ -115,7 +115,7 @@ const text = computed(() => {
 		:href="String(value)"
 		target="_blank"
 		rel="noopener"
-		class="inline-flex items-center gap-1 text-gray-900 underline decoration-gray-300 underline-offset-2 hover:decoration-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+		class="inline-flex items-center gap-1 text-ink-gray-9 underline decoration-ink-gray-5 underline-offset-2 hover:decoration-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 	>
 		<Paperclip class="h-3.5 w-3.5" aria-hidden="true" />
 		{{ __("Open") }}
@@ -123,7 +123,7 @@ const text = computed(() => {
 
 	<span v-else-if="field.fieldtype === 'Color'" class="inline-flex items-center gap-1.5">
 		<span
-			class="inline-block h-3 w-3 rounded-full ring-1 ring-gray-300"
+			class="inline-block h-3 w-3 rounded-full ring-1 ring-outline-gray-3"
 			:style="{ backgroundColor: String(value) }"
 			aria-hidden="true"
 		/>
@@ -135,7 +135,7 @@ const text = computed(() => {
 	<!-- eslint-disable-next-line vue/no-v-html -- sanitised above, see safeHtml. -->
 	<div
 		v-else-if="['Text Editor', 'Markdown Editor', 'HTML Editor'].includes(field.fieldtype)"
-		class="prose prose-sm max-w-none text-gray-800"
+		class="prose prose-sm max-w-none text-ink-gray-8"
 		v-html="safeHtml"
 	/>
 

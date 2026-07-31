@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<span class="block text-xs leading-5 text-gray-600">
+		<span class="block text-xs leading-5 text-ink-gray-6">
 			{{ props.label }}
 		</span>
 		<Autocomplete

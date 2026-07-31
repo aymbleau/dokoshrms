@@ -84,11 +84,11 @@ async function submit() {
 				/>
 
 				<div class="space-y-2">
-					<div class="text-xs font-medium text-gray-600">{{ __("Expenses") }}</div>
+					<div class="text-xs font-medium text-ink-gray-6">{{ __("Expenses") }}</div>
 					<div
 						v-for="(row, idx) in form.expenses"
 						:key="idx"
-						class="grid grid-cols-12 items-end gap-2 rounded-lg border border-gray-200 p-2"
+						class="grid grid-cols-12 items-end gap-2 rounded-lg border border-outline-gray-2 p-2"
 					>
 						<div class="col-span-3">
 							<FormControl
@@ -133,8 +133,8 @@ async function submit() {
 				</div>
 
 				<div class="flex items-center justify-end gap-2 border-t pt-3 text-sm">
-					<span class="text-gray-500">{{ __("Total claimed") }}</span>
-					<span class="text-base font-semibold text-gray-900">
+					<span class="text-ink-gray-5">{{ __("Total claimed") }}</span>
+					<span class="text-base font-semibold text-ink-gray-9">
 						{{ formatNumber(total) }}
 					</span>
 				</div>

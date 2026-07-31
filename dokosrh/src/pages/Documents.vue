@@ -51,13 +51,13 @@ function onFiled() {
 				<!-- What the employee still owes. Only their own side is listed: employer
 				     documents are the company's to produce, not theirs to supply. -->
 				<SectionCard v-if="missing.length" :title="__('Still to provide')">
-					<ul class="divide-y divide-gray-100">
+					<ul class="divide-y divide-outline-gray-1">
 						<li
 							v-for="row in missing"
 							:key="row.document_type"
 							class="flex items-center justify-between py-2"
 						>
-							<span class="text-sm text-gray-800">{{ row.document_type }}</span>
+							<span class="text-sm text-ink-gray-8">{{ row.document_type }}</span>
 							<BBadge theme="orange">{{ __("Missing") }}</BBadge>
 						</li>
 					</ul>
@@ -72,17 +72,17 @@ function onFiled() {
 							__('Add your identity document, proof of address and bank details.')
 						"
 					/>
-					<ul v-else class="divide-y divide-gray-100">
+					<ul v-else class="divide-y divide-outline-gray-1">
 						<li
 							v-for="doc in mine"
 							:key="doc.name"
 							class="flex flex-wrap items-center justify-between gap-2 py-2"
 						>
 							<div class="min-w-0">
-								<p class="truncate text-sm text-gray-800">
+								<p class="truncate text-sm text-ink-gray-8">
 									{{ doc.document_type }}
 								</p>
-								<p v-if="doc.valid_until" class="text-xs text-gray-500">
+								<p v-if="doc.valid_until" class="text-xs text-ink-gray-5">
 									{{ __("Valid until") }} {{ formatDate(doc.valid_until) }}
 								</p>
 							</div>
@@ -90,7 +90,7 @@ function onFiled() {
 								:href="doc.file"
 								target="_blank"
 								rel="noopener"
-								class="rounded text-sm text-gray-700 underline focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								class="rounded text-sm text-ink-gray-7 underline focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 								:aria-label="`${__('Open')} ${doc.document_type}`"
 							>
 								{{ __("Open") }}
@@ -108,23 +108,25 @@ function onFiled() {
 							__('Your contract, certificates and payslips will appear here.')
 						"
 					/>
-					<ul v-else class="divide-y divide-gray-100">
+					<ul v-else class="divide-y divide-outline-gray-1">
 						<li
 							v-for="doc in fromEmployer"
 							:key="doc.name"
 							class="flex flex-wrap items-center justify-between gap-2 py-2"
 						>
 							<div class="min-w-0">
-								<p class="truncate text-sm text-gray-800">
+								<p class="truncate text-sm text-ink-gray-8">
 									{{ doc.document_type }}
 								</p>
-								<p class="text-xs text-gray-500">{{ formatDate(doc.creation) }}</p>
+								<p class="text-xs text-ink-gray-5">
+									{{ formatDate(doc.creation) }}
+								</p>
 							</div>
 							<a
 								:href="doc.file"
 								target="_blank"
 								rel="noopener"
-								class="rounded text-sm text-gray-700 underline focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								class="rounded text-sm text-ink-gray-7 underline focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 								:aria-label="`${__('Open')} ${doc.document_type}`"
 							>
 								{{ __("Open") }}

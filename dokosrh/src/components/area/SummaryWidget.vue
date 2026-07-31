@@ -12,14 +12,14 @@ defineProps({
 
 <template>
 	<div
-		class="rounded-lg border border-[var(--area-line,theme(colors.gray.200))] bg-[var(--area-tint,theme(colors.white))] p-4"
+		class="rounded-lg border border-[var(--area-line,theme(colors.outline.gray.2))] bg-[var(--area-tint,theme(colors.surface.white))] p-4"
 	>
 		<p
-			class="text-xs font-medium uppercase tracking-wide text-[var(--area-ink,theme(colors.gray.500))]"
+			class="text-xs font-medium uppercase tracking-wide text-[var(--area-ink,theme(colors.ink.gray.5))]"
 		>
 			{{ label }}
 		</p>
-		<p class="mt-1 text-2xl font-semibold tabular-nums text-gray-900">
+		<p class="mt-1 text-2xl font-semibold tabular-nums text-ink-gray-9">
 			{{ loading || value === null || value === undefined ? "—" : value }}
 		</p>
 	</div>

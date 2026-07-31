@@ -25,7 +25,7 @@ import StatusBadge from "@/components/StatusBadge.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import ListFilter from "@/components/area/ListFilter.vue";
 import ResourceFormDialog from "@/components/area/ResourceFormDialog.vue";
-import { hasRecordPage, recordRoute } from "@/utils/recordRoute";
+import { detailRoute, hasDetailPage } from "@/utils/recordRoute";
 import { fetchListViewFields, isSchemaLoading, listViewFields } from "@/data/listViewFields";
 import { activeFilterCount, toFrappeFilters, toSearchFilters } from "@/utils/listFilters";
 import { formatDate, formatAmount, formatNumber } from "@/utils/format";
@@ -187,8 +187,8 @@ function openRow(row) {
 		router.push(props.config.getRowRoute(row));
 		return;
 	}
-	if (!props.config.rowOpensDialog && hasRecordPage(props.config.doctype)) {
-		router.push(recordRoute(props.config.doctype, row.name));
+	if (!props.config.rowOpensDialog && hasDetailPage(props.config.doctype)) {
+		router.push(detailRoute(props.config.doctype, row.name));
 		return;
 	}
 	editName.value = row.name;
@@ -229,7 +229,7 @@ function cellValue(row, col) {
 						:placeholder="__('Search…')"
 						:aria-label="__('Search this list')"
 					>
-						<template #prefix><Search class="h-4 w-4 text-gray-500" /></template>
+						<template #prefix><Search class="h-4 w-4 text-ink-gray-5" /></template>
 					</FormControl>
 				</div>
 				<ListFilter v-model="filterRows" :fields="filterFields" :loading="schemaLoading" />
@@ -248,7 +248,7 @@ function cellValue(row, col) {
 			{{ list.loading ? __("Loading…") : __("{0} records shown", [rows.length]) }}
 		</p>
 
-		<div v-if="list.loading && !rows.length" class="py-8 text-center text-gray-500">
+		<div v-if="list.loading && !rows.length" class="py-8 text-center text-ink-gray-5">
 			{{ __("Loading…") }}
 		</div>
 		<AppEmptyState
@@ -268,11 +268,11 @@ function cellValue(row, col) {
 			:description="config.newLabel || __('Create the first record to get started.')"
 		/>
 
-		<div v-else class="overflow-hidden rounded-lg border border-gray-200 bg-white">
+		<div v-else class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
 			<table class="w-full text-sm">
 				<thead>
 					<tr
-						class="border-b border-gray-200 bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500"
+						class="border-b border-outline-gray-2 bg-surface-gray-2 text-left text-xs uppercase tracking-wide text-ink-gray-5"
 					>
 						<th
 							v-for="col in columns"
@@ -283,7 +283,7 @@ function cellValue(row, col) {
 						>
 							<button
 								type="button"
-								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-gray-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 								@click="toggleSort(col)"
 							>
 								{{ col.label }}
@@ -310,12 +310,16 @@ function cellValue(row, col) {
 						role="button"
 						tabindex="0"
 						:aria-label="`${__('Open')} ${row[columns[0].key] || row.name}`"
-						class="cursor-pointer border-b border-gray-100 last:border-0 hover:bg-gray-50 focus:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+						class="cursor-pointer border-b border-outline-gray-1 last:border-0 hover:bg-surface-gray-2 focus:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 						@click="openRow(row)"
 						@keydown.enter.prevent="openRow(row)"
 						@keydown.space.prevent="openRow(row)"
 					>
-						<td v-for="col in columns" :key="col.key" class="px-3 py-2 text-gray-800">
+						<td
+							v-for="col in columns"
+							:key="col.key"
+							class="px-3 py-2 text-ink-gray-8"
+						>
 							<StatusBadge
 								v-if="config.statusField && col.key === config.statusField"
 								:status="row[col.key]"

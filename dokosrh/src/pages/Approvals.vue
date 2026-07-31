@@ -32,7 +32,10 @@ async function decide(item, approve) {
 	<BPage>
 		<BHeader :title="__('Approvals')" />
 
-		<div v-if="approvalsInbox.loading && !items.length" class="py-8 text-center text-gray-500">
+		<div
+			v-if="approvalsInbox.loading && !items.length"
+			class="py-8 text-center text-ink-gray-5"
+		>
 			{{ __("Loading…") }}
 		</div>
 		<AppEmptyState
@@ -45,16 +48,16 @@ async function decide(item, approve) {
 			<li
 				v-for="item in items"
 				:key="`${item.doctype}:${item.name}`"
-				class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5"
+				class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-outline-gray-2 bg-white px-3 py-2.5"
 			>
 				<div class="min-w-0 flex-1">
 					<div class="flex items-center gap-2">
 						<BBadge theme="gray" variant="subtle">{{ __(item.doctype) }}</BBadge>
-						<span class="truncate text-sm font-medium text-gray-900">
+						<span class="truncate text-sm font-medium text-ink-gray-9">
 							{{ item.employee_name || item.employee }}
 						</span>
 					</div>
-					<div class="mt-0.5 text-xs text-gray-500">
+					<div class="mt-0.5 text-xs text-ink-gray-5">
 						<span v-if="item.title">{{ __(item.title) }} · </span>
 						<span v-if="item.from_date">{{
 							formatDateRange(item.from_date, item.to_date)
@@ -82,7 +85,7 @@ async function decide(item, approve) {
 						{{ __("Reject") }}
 					</Button>
 					<Button as="a" :href="item.route" target="_blank" variant="ghost">
-						<ExternalLink class="h-4 w-4 text-gray-400" />
+						<ExternalLink class="h-4 w-4 text-ink-gray-4" />
 					</Button>
 				</div>
 			</li>

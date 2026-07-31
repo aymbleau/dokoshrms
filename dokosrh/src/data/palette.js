@@ -35,10 +35,16 @@ const AREAS = [
 	analyticsArea,
 ];
 
-// Derived from the area configs rather than hand-written, so adding a tab to an
-// area automatically colours that doctype's record page. First area wins when a
-// doctype appears in two (Training Event is in both Lifecycle and Training).
-export const areaOfDoctype = {};
+// A doctype listed under two areas: say which one owns its record page, rather
+// than letting AREAS array order decide silently. Training Event is surfaced in
+// Lifecycle for convenience but belongs to Training.
+const AREA_OVERRIDES = {
+	"Training Event": "training",
+};
+
+// Otherwise derived from the area configs rather than hand-written, so adding a
+// tab to an area automatically colours that doctype's record page.
+export const areaOfDoctype = { ...AREA_OVERRIDES };
 for (const area of AREAS) {
 	for (const tab of area.tabs || []) {
 		const doctype = tab.config?.doctype;

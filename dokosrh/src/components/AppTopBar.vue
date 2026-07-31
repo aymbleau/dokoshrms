@@ -17,7 +17,7 @@ const { options } = useUserMenu();
 			<button
 				type="button"
 				:aria-label="session.user.full_name"
-				class="flex items-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500"
+				class="flex items-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 			>
 				<BAvatar
 					:label="session.user.full_name"

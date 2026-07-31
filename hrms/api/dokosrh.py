@@ -916,6 +916,11 @@ _FILE_PANEL_LIMIT = 20
 # Employee fields the file never shows: payroll figures and the bank coordinates
 # that exist to pay them. Frappe's permlevels already restrict some of these, but
 # /dokosrh excludes payroll by product decision, not by permission accident.
+# Employee's whole Salary tab is dropped from the file. Keyed on the Tab Break's
+# FIELDNAME, not its label: "Salary" is translated ("Salaire"), and an earlier
+# attempt that keyed on the section instead matched nothing and let the tab through.
+_PAYROLL_EMPLOYEE_TABS = frozenset({"salary_information"})
+
 _PAYROLL_EMPLOYEE_FIELDS = frozenset(
 	{
 		"ctc",
@@ -1007,6 +1012,8 @@ def _file_tab_overview(employee: str) -> dict:
 	doc = frappe.get_doc("Employee", employee)
 	sections = []
 	for section in _record_sections(meta, doc):
+		if section["tab_key"] in _PAYROLL_EMPLOYEE_TABS:
+			continue
 		fields = [f for f in section["fields"] if f["fieldname"] not in _PAYROLL_EMPLOYEE_FIELDS]
 		if fields:
 			sections.append({**section, "fields": fields})
@@ -1590,10 +1597,15 @@ def _record_sections(meta, doc) -> list[dict]:
 	sections: list[dict] = []
 	current: dict | None = None
 	tab: str | None = None
+	tab_key: str | None = None
 
 	def start_section(df=None, index=0):
 		section = {
 			"key": (df.fieldname if df is not None and df.fieldname else f"_section_{index}"),
+			# tab_key is the Tab Break's FIELDNAME: stable across upgrades and
+			# languages, so callers can group or exclude a tab without matching on
+			# its translated label.
+			"tab_key": tab_key,
 			"tab": tab,
 			"label": frappe._(df.label) if df is not None and df.label else None,
 			"collapsible": bool(cint(df.collapsible)) if df is not None else False,
@@ -1605,6 +1617,7 @@ def _record_sections(meta, doc) -> list[dict]:
 	for index, df in enumerate(meta.fields):
 		if df.fieldtype == "Tab Break":
 			tab = frappe._(df.label) if df.label else df.fieldname
+			tab_key = df.fieldname or f"_tab_{index}"
 			current = None
 			continue
 		if df.fieldtype == "Section Break":
@@ -1615,6 +1628,11 @@ def _record_sections(meta, doc) -> list[dict]:
 		if df.fieldtype not in _DISPLAY_FIELD_TYPES:  # Table, Button, Geolocation, …
 			continue
 		if df.hidden or df.fieldname not in readable:
+			continue
+		# naming_series holds the pattern ("HR-LAP-.YYYY.-"), not the name. It is
+		# consumed at insert and meaningless afterwards; desk hides it on saved docs
+		# and a record page only ever shows saved docs.
+		if df.fieldname == "naming_series":
 			continue
 		if current is None:
 			current = start_section(None, index)
@@ -1756,9 +1774,114 @@ def _expense_claim_figures(name: str) -> dict:
 	}
 
 
+def _job_opening_figures(name: str) -> dict:
+	posted_on = frappe.db.get_value("Job Opening", name, "posted_on")
+	applicants = frappe.get_list(
+		"Job Applicant", filters={"job_title": name}, fields=["name", "status"], limit_page_length=0
+	)
+	interviews = frappe.get_list(
+		"Interview", filters={"job_opening": name}, fields=["name"], limit_page_length=0
+	)
+	return {
+		"applicants": len(applicants),
+		"shortlisted": sum(1 for a in applicants if a.status == "Shortlisted"),
+		"interviews": len(interviews),
+		"days_open": (getdate(today()) - getdate(posted_on)).days if posted_on else None,
+	}
+
+
+def _job_applicant_figures(name: str) -> dict:
+	creation = frappe.db.get_value("Job Applicant", name, "creation")
+	interviews = frappe.get_list(
+		"Interview",
+		filters={"job_applicant": name},
+		fields=["name", "average_rating"],
+		limit_page_length=0,
+	)
+	offers = frappe.get_list(
+		"Job Offer", filters={"job_applicant": name}, fields=["name"], limit_page_length=0
+	)
+	rated = [flt(i.average_rating) for i in interviews if i.average_rating]
+	return {
+		"interviews": len(interviews),
+		"offers": len(offers),
+		"average_rating": flt(sum(rated) / len(rated), 2) if rated else None,
+		"days_in_pipeline": (getdate(today()) - getdate(creation)).days if creation else None,
+	}
+
+
+def _job_profile_figures(name: str) -> dict:
+	"""How real a job profile is: who holds it, and whether it is covered."""
+	# Employee.job_profile is an HRMS custom field; on a site whose patches have not
+	# run it does not exist and filtering on it would error.
+	employees = (
+		frappe.get_list(
+			"Employee",
+			filters={"job_profile": name, "status": "Active"},
+			fields=["name"],
+			limit_page_length=0,
+		)
+		if frappe.get_meta("Employee").has_field("job_profile")
+		else []
+	)
+	plans = frappe.get_list(
+		"Succession Plan",
+		filters={"job_profile": name},
+		fields=["name", "status"],
+		limit_page_length=0,
+	)
+	return {
+		"employees": len(employees),
+		"succession_plans": len(plans),
+		"active_plans": sum(1 for p in plans if p.status == "Active"),
+	}
+
+
+def _feedback_campaign_figures(name: str) -> dict:
+	"""Reviewer progress. Read off the doc: reviewers are a child table."""
+	doc = frappe.get_doc("Feedback Campaign", name)
+	reviewers = doc.reviewers or []
+	submitted = sum(1 for r in reviewers if r.status == "Submitted")
+	return {
+		"reviewers": len(reviewers),
+		"submitted": submitted,
+		"pending": len(reviewers) - submitted,
+	}
+
+
+def _appraisal_figures(name: str) -> dict:
+	feedback = frappe.get_list(
+		"Employee Performance Feedback",
+		filters={"appraisal": name, "docstatus": 1},
+		fields=["name"],
+		limit_page_length=0,
+	)
+	row = frappe.db.get_value("Appraisal", name, ["employee", "appraisal_cycle"], as_dict=True)
+	goals = (
+		frappe.get_list(
+			"Goal",
+			filters={"employee": row.employee, "appraisal_cycle": row.appraisal_cycle},
+			fields=["name", "status"],
+			limit_page_length=0,
+		)
+		if row
+		else []
+	)
+	return {
+		"feedback_received": len(feedback),
+		"goals": len(goals),
+		"goals_completed": sum(1 for g in goals if g.status == "Completed"),
+	}
+
+
 _RECORD_FIGURES = {
 	"Leave Application": _leave_application_figures,
 	"Expense Claim": _expense_claim_figures,
+	"Job Opening": _job_opening_figures,
+	"Job Applicant": _job_applicant_figures,
+	"Job Profile": _job_profile_figures,
+	"Feedback Campaign": _feedback_campaign_figures,
+	"Appraisal": _appraisal_figures,
 }
 
 

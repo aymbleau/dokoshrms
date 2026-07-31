@@ -1,8 +1,8 @@
 <template>
 	<div class="space-y-8">
 		<div class="flex items-center">
-			<FeatherIcon name="calendar" class="h-7 w-7 text-gray-500 mr-2.5" />
-			<span class="font-semibold text-2xl text-gray-500 mr-2">{{ __("Roster:") }}</span>
+			<FeatherIcon name="calendar" class="h-7 w-7 text-ink-gray-5 mr-2.5" />
+			<span class="font-semibold text-2xl text-ink-gray-5 mr-2">{{ __("Roster:") }}</span>
 			<span class="font-semibold text-2xl">{{ __("Month View") }}</span>
 			<div class="ml-auto space-x-2.5">
 				<Dropdown

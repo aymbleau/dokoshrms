@@ -45,7 +45,7 @@ function cellTint(potential, performance) {
 	const total = score[potential] + score[performance];
 	if (total >= 3) return "bg-green-50 border-green-200";
 	if (total <= 1) return "bg-red-50 border-red-200";
-	return "bg-gray-50 border-gray-200";
+	return "bg-surface-gray-2 border-outline-gray-2";
 }
 
 // The reviews tab opens records in a dialog rather than by URL, so this hands off
@@ -67,7 +67,7 @@ const cycles = computed(() => nineBox.data?.cycles || []);
 				:placeholder="__('All cycles')"
 				class="w-64"
 			/>
-			<span v-if="total" class="ml-auto text-sm text-gray-500">
+			<span v-if="total" class="ml-auto text-sm text-ink-gray-5">
 				{{ __("{0} employees positioned").replace("{0}", total) }}
 			</span>
 		</div>
@@ -85,7 +85,7 @@ const cycles = computed(() => nineBox.data?.cycles || []);
 			<!-- Y axis label -->
 			<div class="flex items-center">
 				<span
-					class="whitespace-nowrap text-xs font-medium uppercase tracking-wide text-gray-500"
+					class="whitespace-nowrap text-xs font-medium uppercase tracking-wide text-ink-gray-5"
 					style="writing-mode: vertical-rl; transform: rotate(180deg)"
 				>
 					{{ __("Potential") }}
@@ -103,10 +103,10 @@ const cycles = computed(() => nineBox.data?.cycles || []);
 								:class="cellTint(potential, performance)"
 							>
 								<div class="flex items-baseline justify-between gap-2">
-									<span class="text-xs font-semibold text-gray-700">
+									<span class="text-xs font-semibold text-ink-gray-7">
 										{{ cellAt(potential, performance).label }}
 									</span>
-									<span class="text-xs tabular-nums text-gray-500">
+									<span class="text-xs tabular-nums text-ink-gray-5">
 										{{ cellAt(potential, performance).count }}
 									</span>
 								</div>
@@ -117,7 +117,7 @@ const cycles = computed(() => nineBox.data?.cycles || []);
 									>
 										<button
 											type="button"
-											class="w-full truncate rounded px-1 text-left text-xs text-gray-800 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+											class="w-full truncate rounded px-1 text-left text-xs text-ink-gray-8 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 											:aria-label="`${__('Open talent review for')} ${
 												review.employee_name
 											}`"
@@ -138,13 +138,13 @@ const cycles = computed(() => nineBox.data?.cycles || []);
 						<span
 							v-for="performance in PERFORMANCE_COLUMNS"
 							:key="performance"
-							class="text-center text-xs text-gray-500"
+							class="text-center text-xs text-ink-gray-5"
 						>
 							{{ performance }}
 						</span>
 					</div>
 				</div>
-				<p class="text-center text-xs font-medium uppercase tracking-wide text-gray-500">
+				<p class="text-center text-xs font-medium uppercase tracking-wide text-ink-gray-5">
 					{{ __("Performance") }}
 				</p>
 			</div>
