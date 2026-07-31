@@ -122,7 +122,7 @@ watch(open, (isOpen) => {
 						<template v-else-if="activeSection?.kind === 'single'">
 							<div
 								v-if="singleSchema.loading"
-								class="py-8 text-center text-gray-500"
+								class="py-8 text-center text-ink-gray-5"
 							>
 								{{ __("Loading…") }}
 							</div>

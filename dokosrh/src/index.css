@@ -8,6 +8,25 @@ body,
 }
 
 /*
+ * Base text colour.
+ *
+ * Nothing in frappe-ui's or dokos-ui's reset sets one, so any element without an
+ * explicit `text-*` class inherits the user-agent default — pure black. That is
+ * invisible-by-luck on a white page and unreadable in dark mode: the clearest
+ * casualty was dokos-ui's BHeader <h1> (`.BHeader1.text-title-1` sets a size and
+ * weight but no colour), which rendered black-on-dark-grey on every page.
+ *
+ * Set it once so unstyled text follows the theme instead of every component
+ * having to remember a text-ink-* class. Applied through the utility rather than
+ * a hand-written var(): the runtime variable is `--ink-gray-9`, not the
+ * `--text-ink-gray-9` the preset source suggests, and @apply resolves whichever
+ * one the build actually emits.
+ */
+body {
+	@apply text-ink-gray-9;
+}
+
+/*
  * Area hues.
  *
  * Each HR area carries a pastel identity so a page announces where you are
@@ -32,52 +51,52 @@ body,
  * never tinted by the area.
  */
 [data-area="people"] {
-	--area-tint: theme(colors.blue.50);
+	--area-tint: theme(colors.blue.100);
 	--area-line: theme(colors.blue.200);
 	--area-ink: theme(colors.blue.700);
 }
 [data-area="leaves"] {
-	--area-tint: theme(colors.cyan.50);
+	--area-tint: theme(colors.cyan.100);
 	--area-line: theme(colors.cyan.200);
 	--area-ink: theme(colors.cyan.700);
 }
 [data-area="attendance-admin"] {
-	--area-tint: theme(colors.teal.50);
+	--area-tint: theme(colors.teal.100);
 	--area-line: theme(colors.teal.200);
 	--area-ink: theme(colors.teal.700);
 }
 [data-area="expenses-admin"] {
-	--area-tint: theme(colors.amber.50);
+	--area-tint: theme(colors.amber.100);
 	--area-line: theme(colors.amber.200);
 	--area-ink: theme(colors.amber.700);
 }
 [data-area="recruitment"] {
-	--area-tint: theme(colors.violet.50);
+	--area-tint: theme(colors.violet.100);
 	--area-line: theme(colors.violet.200);
 	--area-ink: theme(colors.violet.700);
 }
 [data-area="lifecycle"] {
-	--area-tint: theme(colors.yellow.50);
+	--area-tint: theme(colors.yellow.100);
 	--area-line: theme(colors.yellow.200);
 	--area-ink: theme(colors.yellow.700);
 }
 [data-area="performance"] {
-	--area-tint: theme(colors.pink.50);
+	--area-tint: theme(colors.pink.100);
 	--area-line: theme(colors.pink.200);
 	--area-ink: theme(colors.pink.700);
 }
 [data-area="skills"] {
-	--area-tint: theme(colors.green.50);
+	--area-tint: theme(colors.green.100);
 	--area-line: theme(colors.green.200);
 	--area-ink: theme(colors.green.700);
 }
 [data-area="talent"] {
-	--area-tint: theme(colors.purple.50);
+	--area-tint: theme(colors.purple.100);
 	--area-line: theme(colors.purple.200);
 	--area-ink: theme(colors.purple.700);
 }
 [data-area="training"] {
-	--area-tint: theme(colors.orange.50);
+	--area-tint: theme(colors.orange.100);
 	--area-line: theme(colors.orange.200);
 	--area-ink: theme(colors.orange.700);
 }

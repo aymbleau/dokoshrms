@@ -17,7 +17,11 @@ const BUCKETS = {
 	pending: { theme: "orange", dot: "bg-amber-400", soft: "bg-amber-50 text-amber-700" },
 	negative: { theme: "red", dot: "bg-red-400", soft: "bg-red-50 text-red-700" },
 	info: { theme: "blue", dot: "bg-blue-400", soft: "bg-blue-50 text-blue-700" },
-	neutral: { theme: "gray", dot: "bg-gray-300", soft: "bg-gray-100 text-gray-600" },
+	neutral: {
+		theme: "gray",
+		dot: "bg-surface-gray-5",
+		soft: "bg-surface-gray-3 text-ink-gray-6",
+	},
 };
 
 const BUCKET_OF_STATUS = {

@@ -67,7 +67,7 @@ const contentId = `sidebar-group-${props.storageKey}`;
 		<div
 			v-show="open"
 			:id="contentId"
-			class="ml-3 flex flex-col gap-0.5 border-l border-[var(--area-line,theme(colors.gray.200))] py-0.5 pl-1.5"
+			class="ml-3 flex flex-col gap-0.5 border-l border-[var(--area-line,theme(colors.outline.gray.2))] py-0.5 pl-1.5"
 		>
 			<slot />
 		</div>

@@ -120,17 +120,19 @@ function drillDown(bucket) {
 					<div class="h-64">
 						<DonutChart :config="donutConfig(byDepartment, __('By department'))" />
 					</div>
-					<ul class="mt-2 divide-y divide-gray-100">
+					<ul class="mt-2 divide-y divide-outline-gray-1">
 						<li v-for="bucket in byDepartment" :key="bucket.label">
 							<button
 								type="button"
-								class="flex w-full items-center justify-between rounded px-1 py-1.5 text-left text-sm hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								class="flex w-full items-center justify-between rounded px-1 py-1.5 text-left text-sm hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 								:disabled="!bucket.filters"
 								:aria-label="`${__('Show employees in')} ${bucket.label}`"
 								@click="drillDown(bucket)"
 							>
-								<span class="truncate text-gray-800">{{ bucket.label }}</span>
-								<span class="tabular-nums text-gray-500">{{ bucket.value }}</span>
+								<span class="truncate text-ink-gray-8">{{ bucket.label }}</span>
+								<span class="tabular-nums text-ink-gray-5">{{
+									bucket.value
+								}}</span>
 							</button>
 						</li>
 					</ul>
@@ -142,17 +144,19 @@ function drillDown(bucket) {
 							:config="donutConfig(byEmploymentType, __('By contract type'))"
 						/>
 					</div>
-					<ul class="mt-2 divide-y divide-gray-100">
+					<ul class="mt-2 divide-y divide-outline-gray-1">
 						<li v-for="bucket in byEmploymentType" :key="bucket.label">
 							<button
 								type="button"
-								class="flex w-full items-center justify-between rounded px-1 py-1.5 text-left text-sm hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								class="flex w-full items-center justify-between rounded px-1 py-1.5 text-left text-sm hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 								:disabled="!bucket.filters"
 								:aria-label="`${__('Show employees on')} ${bucket.label}`"
 								@click="drillDown(bucket)"
 							>
-								<span class="truncate text-gray-800">{{ bucket.label }}</span>
-								<span class="tabular-nums text-gray-500">{{ bucket.value }}</span>
+								<span class="truncate text-ink-gray-8">{{ bucket.label }}</span>
+								<span class="tabular-nums text-ink-gray-5">{{
+									bucket.value
+								}}</span>
 							</button>
 						</li>
 					</ul>
@@ -160,7 +164,7 @@ function drillDown(bucket) {
 			</div>
 
 			<SectionCard :title="__('Gender split')">
-				<p class="mb-2 text-xs text-gray-500">
+				<p class="mb-2 text-xs text-ink-gray-5">
 					{{
 						__(
 							"Distribution only. The regulatory Index Égalité Professionnelle calculation is not covered.",

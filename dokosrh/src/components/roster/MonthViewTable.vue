@@ -48,7 +48,7 @@
 								<div class="truncate text-base font-medium">
 									{{ employee.employee_name }}
 								</div>
-								<div class="mt-auto text-xs text-gray-500 truncate">
+								<div class="mt-auto text-xs text-ink-gray-5 truncate">
 									{{ employee.designation }}
 								</div>
 							</div>
@@ -72,7 +72,7 @@
 								events.data?.[employee.name]?.[day.date]?.holiday,
 							'align-middle bg-pink-50':
 								events.data?.[employee.name]?.[day.date]?.leave,
-							'bg-gray-50':
+							'bg-surface-gray-2':
 								dropCell.employee === employee.name &&
 								dropCell.date === day.date &&
 								!hasSameShift(employee.name, day.date),
@@ -187,7 +187,9 @@
 								>
 									{{ shift["shift_type"] }}
 								</div>
-								<div class="text-xs text-gray-500 pointer-events-none space-y-1.5">
+								<div
+									class="text-xs text-ink-gray-5 pointer-events-none space-y-1.5"
+								>
 									<div class="flex items-center space-x-1">
 										<FeatherIcon
 											name="clock"
@@ -535,6 +537,6 @@ td:first-child {
 }
 
 .blocked-cell {
-	@apply text-sm text-gray-500 text-center p-2;
+	@apply text-sm text-ink-gray-5 text-center p-2;
 }
 </style>

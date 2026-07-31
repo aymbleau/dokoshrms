@@ -95,20 +95,20 @@ async function withdraw(doctype, name) {
 
 			<!-- Shifts -->
 			<section v-if="shifts.length">
-				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-700">
+				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
 					{{ __("My shifts") }}
 				</h3>
 				<ul class="space-y-2">
 					<li
 						v-for="shift in shifts"
 						:key="shift.name"
-						class="flex items-center justify-between rounded-lg border border-gray-200 bg-white px-3 py-2.5"
+						class="flex items-center justify-between rounded-lg border border-outline-gray-2 bg-white px-3 py-2.5"
 					>
 						<div>
-							<div class="text-sm font-medium text-gray-900">
+							<div class="text-sm font-medium text-ink-gray-9">
 								{{ shift.shift_type }}
 							</div>
-							<div class="text-xs text-gray-500">
+							<div class="text-xs text-ink-gray-5">
 								{{ shift.start_time }} – {{ shift.end_time }}
 								<span v-if="shift.start_date">
 									· {{ __("from {0}", [formatDate(shift.start_date)]) }}
@@ -122,7 +122,7 @@ async function withdraw(doctype, name) {
 			<!-- Requests -->
 			<section class="grid grid-cols-1 gap-6 lg:grid-cols-2">
 				<div>
-					<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-700">
+					<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
 						{{ __("Attendance requests") }}
 					</h3>
 					<AppEmptyState
@@ -135,13 +135,13 @@ async function withdraw(doctype, name) {
 						<li
 							v-for="req in attendanceRequests"
 							:key="req.name"
-							class="flex items-center justify-between gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2.5"
+							class="flex items-center justify-between gap-2 rounded-lg border border-outline-gray-2 bg-white px-3 py-2.5"
 						>
 							<div class="min-w-0">
-								<div class="truncate text-sm font-medium text-gray-900">
+								<div class="truncate text-sm font-medium text-ink-gray-9">
 									{{ __(req.reason) }}
 								</div>
-								<div class="text-xs text-gray-500">
+								<div class="text-xs text-ink-gray-5">
 									{{ formatDateRange(req.from_date, req.to_date) }}
 								</div>
 							</div>
@@ -158,7 +158,7 @@ async function withdraw(doctype, name) {
 				</div>
 
 				<div>
-					<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-700">
+					<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
 						{{ __("Shift requests") }}
 					</h3>
 					<AppEmptyState
@@ -171,13 +171,13 @@ async function withdraw(doctype, name) {
 						<li
 							v-for="req in shiftRequests"
 							:key="req.name"
-							class="flex items-center justify-between gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2.5"
+							class="flex items-center justify-between gap-2 rounded-lg border border-outline-gray-2 bg-white px-3 py-2.5"
 						>
 							<div class="min-w-0">
-								<div class="truncate text-sm font-medium text-gray-900">
+								<div class="truncate text-sm font-medium text-ink-gray-9">
 									{{ req.shift_type }}
 								</div>
-								<div class="text-xs text-gray-500">
+								<div class="text-xs text-ink-gray-5">
 									{{ formatDateRange(req.from_date, req.to_date) }}
 								</div>
 							</div>

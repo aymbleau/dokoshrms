@@ -141,7 +141,7 @@ watch(
 	<BPage>
 		<BHeader :title="emp?.employee_name || __('Employee')" :back-to="true" />
 
-		<div v-if="employeeFile.loading && !emp" class="py-8 text-center text-gray-500">
+		<div v-if="employeeFile.loading && !emp" class="py-8 text-center text-ink-gray-5">
 			{{ __("Loading…") }}
 		</div>
 		<AppErrorState v-else-if="employeeFile.error" :error="employeeFile.error" />
@@ -155,13 +155,13 @@ watch(
 		<div v-else data-area="people" class="space-y-4">
 			<!-- Identity -->
 			<div
-				class="rounded-lg border border-[var(--area-line,theme(colors.gray.200))] bg-[var(--area-tint,theme(colors.white))] p-4"
+				class="rounded-lg border border-[var(--area-line,theme(colors.outline.gray.2))] bg-[var(--area-tint,theme(colors.surface.white))] p-4"
 			>
 				<div class="flex flex-wrap items-start gap-4">
 					<BAvatar :label="emp.employee_name" :image="emp.image" size="2xl" />
 					<div class="min-w-0 flex-1">
 						<div class="flex flex-wrap items-center gap-2">
-							<h2 class="truncate text-lg font-semibold text-gray-900">
+							<h2 class="truncate text-lg font-semibold text-ink-gray-9">
 								{{ emp.employee_name }}
 							</h2>
 							<StatusBadge
@@ -170,15 +170,15 @@ watch(
 								doctype="Employee"
 							/>
 						</div>
-						<p class="truncate text-sm text-gray-600">
+						<p class="truncate text-sm text-ink-gray-6">
 							{{ emp.designation || __("—") }}
 							<span v-if="emp.department"> · {{ emp.department }}</span>
 							<span v-if="emp.company"> · {{ emp.company }}</span>
 						</p>
-						<dl class="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-xs text-gray-500">
+						<dl class="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-xs text-ink-gray-5">
 							<div class="flex gap-1">
 								<dt>{{ __("ID") }}</dt>
-								<dd class="font-medium text-gray-700">{{ emp.name }}</dd>
+								<dd class="font-medium text-ink-gray-7">{{ emp.name }}</dd>
 							</div>
 							<div v-if="data.manager" class="flex gap-1">
 								<dt>{{ __("Reports to") }}</dt>
@@ -188,7 +188,7 @@ watch(
 											name: 'EmployeeDetail',
 											params: { employee: data.manager.name },
 										}"
-										class="font-medium text-gray-700 underline decoration-gray-300 underline-offset-2 hover:decoration-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+										class="font-medium text-ink-gray-7 underline decoration-ink-gray-5 underline-offset-2 hover:decoration-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 									>
 										{{ data.manager.employee_name }}
 									</router-link>
@@ -196,14 +196,17 @@ watch(
 							</div>
 							<div v-if="emp.branch" class="flex gap-1">
 								<dt>{{ __("Branch") }}</dt>
-								<dd class="font-medium text-gray-700">{{ emp.branch }}</dd>
+								<dd class="font-medium text-ink-gray-7">{{ emp.branch }}</dd>
 							</div>
 						</dl>
 					</div>
 				</div>
 
 				<!-- Direct reports -->
-				<div v-if="data.direct_reports?.length" class="mt-4 border-t border-white/60 pt-3">
+				<div
+					v-if="data.direct_reports?.length"
+					class="mt-4 border-t border-outline-gray-2 pt-3"
+				>
 					<p
 						class="mb-2 text-xs font-medium uppercase tracking-wide text-[var(--area-ink)]"
 					>
@@ -213,7 +216,7 @@ watch(
 						<li v-for="report in data.direct_reports" :key="report.name">
 							<router-link
 								:to="{ name: 'EmployeeDetail', params: { employee: report.name } }"
-								class="flex items-center gap-2 rounded-full bg-white/70 py-1 pl-1 pr-3 text-xs text-gray-800 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								class="flex items-center gap-2 rounded-full bg-surface-white py-1 pl-1 pr-3 text-xs text-ink-gray-8 hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 							>
 								<BAvatar
 									:label="report.employee_name"
@@ -232,14 +235,14 @@ watch(
 				<div
 					v-for="figure in figures"
 					:key="figure.key"
-					class="rounded-lg border border-[var(--area-line,theme(colors.gray.200))] bg-[var(--area-tint,theme(colors.white))] p-4"
+					class="rounded-lg border border-[var(--area-line,theme(colors.outline.gray.2))] bg-[var(--area-tint,theme(colors.surface.white))] p-4"
 				>
 					<p
-						class="text-xs font-medium uppercase tracking-wide text-[var(--area-ink,theme(colors.gray.500))]"
+						class="text-xs font-medium uppercase tracking-wide text-[var(--area-ink,theme(colors.ink.gray.5))]"
 					>
 						{{ figure.label }}
 					</p>
-					<p class="mt-1 truncate text-xl font-semibold text-gray-900">
+					<p class="mt-1 truncate text-xl font-semibold text-ink-gray-9">
 						{{ figure.value || "—" }}
 					</p>
 				</div>
@@ -247,7 +250,7 @@ watch(
 
 			<!-- Tabs -->
 			<nav
-				class="flex gap-1 overflow-x-auto border-b border-gray-200"
+				class="flex gap-1 overflow-x-auto border-b border-outline-gray-2"
 				:aria-label="__('Employee file')"
 			>
 				<button
@@ -258,19 +261,19 @@ watch(
 					class="whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3 motion-reduce:transition-none"
 					:class="
 						tab.key === activeTab
-							? 'border-[var(--area-ink,theme(colors.gray.900))] text-[var(--area-ink,theme(colors.gray.900))]'
-							: 'border-transparent text-gray-500 hover:text-gray-800'
+							? 'border-[var(--area-ink,theme(colors.ink.gray.9))] text-[var(--area-ink,theme(colors.ink.gray.9))]'
+							: 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'
 					"
 					@click="goToTab(tab.key)"
 				>
 					{{ tab.label }}
-					<span v-if="tab.count" class="ml-1 tabular-nums text-gray-400">{{
+					<span v-if="tab.count" class="ml-1 tabular-nums text-ink-gray-4">{{
 						tab.count
 					}}</span>
 				</button>
 			</nav>
 
-			<div v-if="tabLoading && !tabPayload" class="py-8 text-center text-gray-500">
+			<div v-if="tabLoading && !tabPayload" class="py-8 text-center text-ink-gray-5">
 				{{ __("Loading…") }}
 			</div>
 			<AppErrorState v-else-if="tabError" :error="tabError" @retry="reloadActiveTab" />
@@ -279,7 +282,6 @@ watch(
 				v-else-if="tabPayload"
 				ref="tabRef"
 				:payload="tabPayload"
-				:panels="tabPayload.panels || []"
 				:employee="employee"
 				@saved="reloadActiveTab"
 			/>

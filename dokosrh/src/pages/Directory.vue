@@ -36,12 +36,16 @@ function openEmployee(name) {
 
 		<SectionCard>
 			<template #actions>
-				<div class="inline-flex rounded-lg border border-gray-200 bg-gray-50 p-0.5">
+				<div
+					class="inline-flex rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-0.5"
+				>
 					<button
 						type="button"
 						class="rounded-md px-3 py-1 text-sm font-medium transition"
 						:class="
-							view === 'list' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500'
+							view === 'list'
+								? 'bg-white text-ink-gray-9 shadow-sm'
+								: 'text-ink-gray-5'
 						"
 						:aria-pressed="view === 'list'"
 						@click="view = 'list'"
@@ -52,7 +56,9 @@ function openEmployee(name) {
 						type="button"
 						class="rounded-md px-3 py-1 text-sm font-medium transition"
 						:class="
-							view === 'org' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500'
+							view === 'org'
+								? 'bg-white text-ink-gray-9 shadow-sm'
+								: 'text-ink-gray-5'
 						"
 						:aria-pressed="view === 'org'"
 						@click="view = 'org'"
@@ -74,7 +80,7 @@ function openEmployee(name) {
 			<template v-if="view === 'list'">
 				<div
 					v-if="allEmployees.loading && !employees.length"
-					class="py-8 text-center text-gray-500"
+					class="py-8 text-center text-ink-gray-5"
 				>
 					{{ __("Loading…") }}
 				</div>
@@ -90,17 +96,17 @@ function openEmployee(name) {
 						:key="emp.name"
 						role="button"
 						tabindex="0"
-						class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-200 bg-white p-3 transition hover:border-gray-300 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
+						class="flex cursor-pointer items-center gap-3 rounded-lg border border-outline-gray-2 bg-white p-3 transition hover:border-outline-gray-3 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 						@click="openEmployee(emp.name)"
 						@keydown.enter.prevent="openEmployee(emp.name)"
 						@keydown.space.prevent="openEmployee(emp.name)"
 					>
 						<BAvatar :label="emp.employee_name" :image="emp.image" size="lg" />
 						<div class="min-w-0">
-							<div class="truncate text-sm font-medium text-gray-900">
+							<div class="truncate text-sm font-medium text-ink-gray-9">
 								{{ emp.employee_name }}
 							</div>
-							<div class="truncate text-xs text-gray-500">
+							<div class="truncate text-xs text-ink-gray-5">
 								{{ emp.designation || __("—") }}
 								<span v-if="emp.department"> · {{ emp.department }}</span>
 							</div>

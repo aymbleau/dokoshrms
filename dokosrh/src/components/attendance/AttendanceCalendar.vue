@@ -140,17 +140,17 @@ function onRequestSubmitted() {
 
 <template>
 	<section v-if="calendarEvents.data">
-		<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-700">
+		<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
 			{{ __("Attendance calendar") }}
 		</h3>
 
-		<div class="rounded-lg border border-gray-200 bg-white p-4">
+		<div class="rounded-lg border border-outline-gray-2 bg-white p-4">
 			<!-- Month navigation -->
 			<div class="mb-4 flex items-center justify-between">
 				<Button variant="ghost" :aria-label="__('Previous month')" @click="prevMonth">
 					<ChevronLeft class="h-4 w-4" />
 				</Button>
-				<span class="text-sm font-semibold text-gray-900">{{ monthLabel }}</span>
+				<span class="text-sm font-semibold text-ink-gray-9">{{ monthLabel }}</span>
 				<Button variant="ghost" :aria-label="__('Next month')" @click="nextMonth">
 					<ChevronRight class="h-4 w-4" />
 				</Button>
@@ -165,7 +165,7 @@ function onRequestSubmitted() {
 				<div
 					v-for="(day, i) in DAYS"
 					:key="'dow-' + i"
-					class="flex justify-center text-xs font-medium text-gray-500"
+					class="flex justify-center text-xs font-medium text-ink-gray-5"
 					role="columnheader"
 				>
 					{{ day }}
@@ -174,7 +174,7 @@ function onRequestSubmitted() {
 				<div v-for="day in daysInMonth" :key="'day-' + day" class="flex justify-center">
 					<button
 						type="button"
-						class="relative flex h-9 w-9 items-center justify-center rounded-full text-sm text-gray-800 transition hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
+						class="relative flex h-9 w-9 items-center justify-center rounded-full text-sm text-ink-gray-8 transition hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
 						:class="[
 							eventOn(day) ? statusDot(eventOn(day)) : '',
 							isToday(day) ? 'ring-2 ring-blue-500 ring-offset-1' : '',
@@ -192,7 +192,7 @@ function onRequestSubmitted() {
 				</div>
 			</div>
 
-			<hr class="my-4 border-gray-100" />
+			<hr class="my-4 border-outline-gray-1" />
 
 			<!-- Summary -->
 			<div class="grid grid-cols-4">
@@ -207,9 +207,9 @@ function onRequestSubmitted() {
 							:class="statusDot(status)"
 							aria-hidden="true"
 						/>
-						<span class="text-xs font-medium text-gray-500">{{ __(status) }}</span>
+						<span class="text-xs font-medium text-ink-gray-5">{{ __(status) }}</span>
 					</div>
-					<span class="text-base font-semibold text-gray-900">{{
+					<span class="text-base font-semibold text-ink-gray-9">{{
 						summary[status] || 0
 					}}</span>
 				</div>
@@ -222,39 +222,39 @@ function onRequestSubmitted() {
 				<div class="space-y-4">
 					<!-- Status -->
 					<div class="flex items-center justify-between">
-						<span class="text-sm font-medium text-gray-500">
+						<span class="text-sm font-medium text-ink-gray-5">
 							{{ __("Attendance status") }}
 						</span>
 						<StatusBadge v-if="selectedStatus" :status="selectedStatus" />
-						<span v-else class="text-sm text-gray-500">{{ __("No record") }}</span>
+						<span v-else class="text-sm text-ink-gray-5">{{ __("No record") }}</span>
 					</div>
 
 					<!-- Shift -->
-					<div v-if="selectedShift" class="rounded-lg bg-gray-50 p-3 text-sm">
-						<div class="mb-1 flex items-center gap-1.5 font-semibold text-gray-700">
+					<div v-if="selectedShift" class="rounded-lg bg-surface-gray-2 p-3 text-sm">
+						<div class="mb-1 flex items-center gap-1.5 font-semibold text-ink-gray-7">
 							<Clock class="h-4 w-4" />
 							{{ __("Assigned shift") }}
 						</div>
 						<div class="flex justify-between">
-							<span class="text-gray-500">{{ __("Shift type") }}</span>
-							<span class="font-medium text-gray-900">{{
+							<span class="text-ink-gray-5">{{ __("Shift type") }}</span>
+							<span class="font-medium text-ink-gray-9">{{
 								selectedShift.shift_type
 							}}</span>
 						</div>
 						<div class="flex justify-between">
-							<span class="text-gray-500">{{ __("Timing") }}</span>
-							<span class="font-medium text-gray-900">{{
+							<span class="text-ink-gray-5">{{ __("Timing") }}</span>
+							<span class="font-medium text-ink-gray-9">{{
 								selectedShift.shift_timing
 							}}</span>
 						</div>
 					</div>
-					<p v-else class="text-sm italic text-gray-500">
+					<p v-else class="text-sm italic text-ink-gray-5">
 						{{ __("No shift assigned for this day.") }}
 					</p>
 
 					<p
 						v-if="isSelectedToday && checkinAllowed && lastPunch"
-						class="text-center text-xs text-gray-400"
+						class="text-center text-xs text-ink-gray-4"
 					>
 						{{ __("Last punch at {0}", [dayjs(lastPunch).format("HH:mm")]) }}
 					</p>

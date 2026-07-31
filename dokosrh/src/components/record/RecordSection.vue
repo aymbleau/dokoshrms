@@ -91,12 +91,14 @@ defineExpose({ dirty });
 </script>
 
 <template>
-	<section class="rounded-lg border border-gray-200 bg-white">
+	<section class="rounded-lg border border-outline-gray-2 bg-surface-white">
+		<!-- The header row always renders: it carries the Edit button, so hiding it
+		     when a section has no label (the pre-break "_main" group, which is most
+		     doctypes' first section) made those fields silently uneditable. -->
 		<div
-			class="flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-3"
-			:class="section.label ? '' : 'sr-only'"
+			class="flex items-center justify-between gap-2 border-b border-outline-gray-1 px-3 py-1.5"
 		>
-			<h3 class="text-sm font-semibold uppercase tracking-wide text-gray-700">
+			<h3 class="truncate text-xs font-semibold uppercase tracking-wide text-ink-gray-6">
 				{{ section.label || __("Details") }}
 			</h3>
 			<div class="flex items-center gap-2">
@@ -119,14 +121,16 @@ defineExpose({ dirty });
 		</div>
 
 		<!-- Read mode -->
-		<dl v-if="!editing" class="divide-y divide-gray-100">
+		<dl v-if="!editing" class="divide-y divide-outline-gray-1">
 			<div
 				v-for="field in visibleFields"
 				:key="field.fieldname"
-				class="flex items-start justify-between gap-4 px-4 py-2.5"
+				class="flex items-start justify-between gap-3 px-3 py-1.5"
 			>
-				<dt class="w-2/5 shrink-0 text-sm text-gray-500">{{ field.label }}</dt>
-				<dd class="min-w-0 flex-1 text-sm font-medium text-gray-900">
+				<dt class="w-2/5 shrink-0 truncate text-xs text-ink-gray-5" :title="field.label">
+					{{ field.label }}
+				</dt>
+				<dd class="min-w-0 flex-1 text-xs font-medium text-ink-gray-9">
 					<RecordFieldView
 						:field="field"
 						:record="record"
@@ -137,8 +141,8 @@ defineExpose({ dirty });
 		</dl>
 
 		<!-- Edit mode -->
-		<div v-else class="space-y-4 p-4">
-			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+		<div v-else class="space-y-3 p-3">
+			<div class="grid grid-cols-1 gap-x-3 gap-y-2 sm:grid-cols-2 2xl:grid-cols-3">
 				<ProfileFieldControl
 					v-for="field in visibleFields"
 					:key="field.fieldname"

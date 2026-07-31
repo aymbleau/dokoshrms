@@ -19,7 +19,7 @@ import RecordChildTable from "@/components/record/RecordChildTable.vue";
 import RecordFigures from "@/components/record/RecordFigures.vue";
 import RecordHero from "@/components/record/RecordHero.vue";
 import RecordRelatedPanel from "@/components/record/RecordRelatedPanel.vue";
-import RecordSection from "@/components/record/RecordSection.vue";
+import RecordSections from "@/components/record/RecordSections.vue";
 import { fetchRecord, recordFigures, recordResource, saveRecord } from "@/data/record";
 import { areaOfDoctype } from "@/data/palette";
 import { recordView } from "@/data/recordViews";
@@ -38,7 +38,7 @@ const areaKey = computed(() => (doctype.value ? areaOfDoctype[doctype.value] || 
 const editing = ref(null); // section key currently being edited, or null
 const saving = ref(false);
 const saveError = ref("");
-const sectionRefs = ref({});
+const sectionsRef = ref(null);
 
 // Every field across every section, flattened — the hero, the figures and the
 // related-panel filters all address fields by name without caring about layout.
@@ -88,7 +88,7 @@ const deskUrl = computed(() => {
 
 const isDirty = () => {
 	if (!editing.value) return false;
-	return !!sectionRefs.value[editing.value]?.dirty;
+	return !!sectionsRef.value?.isDirty();
 };
 
 function confirmDiscard() {
@@ -185,7 +185,10 @@ watch(
 			:title="__('Unknown record type')"
 			:description="__('This kind of record has no page here yet.')"
 		/>
-		<div v-else-if="recordResource.loading && !record" class="py-8 text-center text-gray-500">
+		<div
+			v-else-if="recordResource.loading && !record"
+			class="py-8 text-center text-ink-gray-5"
+		>
 			{{ __("Loading…") }}
 		</div>
 		<AppErrorState
@@ -214,17 +217,16 @@ watch(
 			<div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
 				<!-- The document itself -->
 				<div class="space-y-4 lg:col-span-2">
-					<RecordSection
-						v-for="section in sections"
-						:key="section.key"
-						:ref="(el) => (sectionRefs[section.key] = el)"
-						:section="section"
+					<RecordSections
+						ref="sectionsRef"
+						:sections="sections"
 						:record="values"
 						:status-field="view.hero?.status || ''"
 						:editable="canEdit"
-						:editing="editing === section.key"
+						:editing="editing"
 						:saving="saving"
-						:error="editing === section.key ? saveError : ''"
+						:error="saveError"
+						:columns="1"
 						@edit="startEdit"
 						@cancel="cancelEdit"
 						@save="onSectionSave"

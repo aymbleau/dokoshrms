@@ -55,7 +55,7 @@ function label(row) {
 <template>
 	<div class="space-y-3">
 		<div class="flex items-center justify-between">
-			<p class="text-sm text-gray-500">
+			<p class="text-sm text-ink-gray-5">
 				{{ __("{0} item(s)", [rows.length]) }}
 			</p>
 			<Button variant="subtle" @click="openNew">
@@ -69,20 +69,23 @@ function label(row) {
 			:title="__('No entries yet')"
 			:description="__('Add the first one.')"
 		/>
-		<ul v-else class="divide-y divide-gray-100 rounded-lg border border-gray-200 bg-white">
+		<ul
+			v-else
+			class="divide-y divide-outline-gray-1 rounded-lg border border-outline-gray-2 bg-white"
+		>
 			<li
 				v-for="row in rows"
 				:key="row.name"
 				class="flex items-center justify-between gap-2 px-3 py-2"
 			>
-				<span class="truncate text-sm text-gray-800">{{ label(row) }}</span>
+				<span class="truncate text-sm text-ink-gray-8">{{ label(row) }}</span>
 				<div class="flex items-center gap-1">
 					<Button
 						variant="ghost"
 						:aria-label="`${__('Edit')} ${label(row)}`"
 						@click="openEdit(row)"
 					>
-						<Pencil class="h-4 w-4 text-gray-400" />
+						<Pencil class="h-4 w-4 text-ink-gray-4" />
 					</Button>
 					<Button
 						variant="ghost"

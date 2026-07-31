@@ -5,13 +5,20 @@
 //
 // Rows navigate to the record page when that doctype has one; otherwise they are
 // inert text — better than a click that goes nowhere.
+import { computed } from "vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import RecordFieldView from "@/components/record/RecordFieldView.vue";
-import { hasRecordPage, recordRoute } from "@/utils/recordRoute";
+import { detailRoute, hasDetailPage } from "@/utils/recordRoute";
 import { useRouter } from "vue-router";
 
 const props = defineProps({
-	panels: { type: Array, default: () => [] },
+	// Every Employee-file tab component takes the same two props, so EmployeeDetail
+	// can mount whichever one applies without knowing which. This one reads its
+	// panels straight out of the payload; `panels` is the override EmployeeLeaveTab
+	// uses when it renders panels beneath its own content.
+	payload: { type: Object, default: () => ({}) },
+	employee: { type: String, default: "" },
+	panels: { type: Array, default: null },
 	// Panels with no rows are hidden by default; the tab stays readable when a
 	// person simply has no promotions or no exit interview.
 	showEmpty: { type: Boolean, default: false },
@@ -19,34 +26,36 @@ const props = defineProps({
 
 const router = useRouter();
 
-const visible = () => props.panels.filter((p) => props.showEmpty || p.rows?.length);
+const visible = computed(() =>
+	(props.panels ?? props.payload.panels ?? []).filter((p) => props.showEmpty || p.rows?.length),
+);
 
 function openRow(panel, row) {
-	if (hasRecordPage(panel.doctype)) router.push(recordRoute(panel.doctype, row.name));
+	if (hasDetailPage(panel.doctype)) router.push(detailRoute(panel.doctype, row.name));
 }
 </script>
 
 <template>
 	<div class="space-y-4">
 		<AppEmptyState
-			v-if="!visible().length"
+			v-if="!visible.length"
 			icon="lucide-inbox"
 			:title="__('Nothing recorded')"
 			:description="__('There is no data for this employee in this section yet.')"
 		/>
 
 		<section
-			v-for="panel in visible()"
+			v-for="panel in visible"
 			:key="panel.key"
-			class="overflow-hidden rounded-lg border border-gray-200 bg-white"
+			class="overflow-hidden rounded-lg border border-outline-gray-2 bg-surface-white"
 		>
 			<div
-				class="flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-3"
+				class="flex items-center justify-between gap-3 border-b border-outline-gray-1 px-4 py-3"
 			>
-				<h3 class="text-sm font-semibold uppercase tracking-wide text-gray-700">
+				<h3 class="text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
 					{{ panel.label }}
 				</h3>
-				<span class="text-xs tabular-nums text-gray-500">{{ panel.rows.length }}</span>
+				<span class="text-xs tabular-nums text-ink-gray-5">{{ panel.rows.length }}</span>
 			</div>
 
 			<AppEmptyState
@@ -59,7 +68,7 @@ function openRow(panel, row) {
 				<table class="w-full text-sm">
 					<thead>
 						<tr
-							class="border-b border-gray-200 bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500"
+							class="border-b border-outline-gray-2 bg-surface-gray-2 text-left text-xs uppercase tracking-wide text-ink-gray-5"
 						>
 							<th
 								v-for="col in panel.columns"
@@ -75,17 +84,17 @@ function openRow(panel, row) {
 						<tr
 							v-for="row in panel.rows"
 							:key="row.name"
-							:role="hasRecordPage(panel.doctype) ? 'button' : undefined"
-							:tabindex="hasRecordPage(panel.doctype) ? 0 : undefined"
+							:role="hasDetailPage(panel.doctype) ? 'button' : undefined"
+							:tabindex="hasDetailPage(panel.doctype) ? 0 : undefined"
 							:aria-label="
-								hasRecordPage(panel.doctype)
+								hasDetailPage(panel.doctype)
 									? `${__('Open')} ${row.name}`
 									: undefined
 							"
-							class="border-b border-gray-100 last:border-0"
+							class="border-b border-outline-gray-1 last:border-0"
 							:class="
-								hasRecordPage(panel.doctype)
-									? 'cursor-pointer hover:bg-gray-50 focus:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3'
+								hasDetailPage(panel.doctype)
+									? 'cursor-pointer hover:bg-surface-gray-2 focus:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3'
 									: ''
 							"
 							@click="openRow(panel, row)"
@@ -95,7 +104,7 @@ function openRow(panel, row) {
 							<td
 								v-for="col in panel.columns"
 								:key="col.fieldname"
-								class="px-4 py-2 text-gray-800"
+								class="px-4 py-2 text-ink-gray-8"
 							>
 								<RecordFieldView
 									:field="{ ...col, value: row[col.fieldname] }"

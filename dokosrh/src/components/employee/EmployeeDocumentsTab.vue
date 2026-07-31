@@ -8,7 +8,7 @@ import { BBadge } from "dokos-ui";
 import { AlertTriangle, ExternalLink } from "lucide-vue-next";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import { formatDate } from "@/utils/format";
-import { hasRecordPage, recordRoute } from "@/utils/recordRoute";
+import { detailRoute, hasDetailPage } from "@/utils/recordRoute";
 import dayjs from "@/utils/dayjs";
 
 const props = defineProps({
@@ -30,7 +30,7 @@ function expiryState(doc) {
 }
 
 const documentRoute = (doc) =>
-	hasRecordPage("Employee Document") ? recordRoute("Employee Document", doc.name) : null;
+	hasDetailPage("Employee Document") ? detailRoute("Employee Document", doc.name) : null;
 </script>
 
 <template>
@@ -38,11 +38,11 @@ const documentRoute = (doc) =>
 		<!-- Missing mandatory documents lead: they are the actionable part. -->
 		<section
 			v-if="missing.length"
-			class="rounded-lg border border-amber-200 bg-amber-50 p-4"
+			class="rounded-lg border border-outline-amber-2 bg-surface-amber-1 p-4"
 			role="region"
 			:aria-label="__('Missing documents')"
 		>
-			<h3 class="flex items-center gap-2 text-sm font-semibold text-amber-800">
+			<h3 class="flex items-center gap-2 text-sm font-semibold text-ink-amber-3">
 				<AlertTriangle class="h-4 w-4" aria-hidden="true" />
 				{{ __("Still to provide") }}
 			</h3>
@@ -66,10 +66,10 @@ const documentRoute = (doc) =>
 			<section
 				v-for="side in ['Employee', 'Employer']"
 				:key="side"
-				class="rounded-lg border border-gray-200 bg-white"
+				class="rounded-lg border border-outline-gray-2 bg-surface-white"
 			>
-				<div class="border-b border-gray-100 px-4 py-3">
-					<h3 class="text-sm font-semibold uppercase tracking-wide text-gray-700">
+				<div class="border-b border-outline-gray-1 px-4 py-3">
+					<h3 class="text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
 						{{
 							side === "Employee"
 								? __("Provided by the employee")
@@ -82,7 +82,7 @@ const documentRoute = (doc) =>
 					icon="lucide-folder"
 					:title="__('Nothing here')"
 				/>
-				<ul v-else class="divide-y divide-gray-100">
+				<ul v-else class="divide-y divide-outline-gray-1">
 					<li
 						v-for="doc in bySide(side)"
 						:key="doc.name"
@@ -92,16 +92,16 @@ const documentRoute = (doc) =>
 							<component
 								:is="documentRoute(doc) ? 'router-link' : 'span'"
 								:to="documentRoute(doc)"
-								class="block truncate text-sm font-medium text-gray-900"
+								class="block truncate text-sm font-medium text-ink-gray-9"
 								:class="
 									documentRoute(doc)
-										? 'underline decoration-gray-300 underline-offset-2 hover:decoration-gray-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3'
+										? 'underline decoration-ink-gray-5 underline-offset-2 hover:decoration-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3'
 										: ''
 								"
 							>
 								{{ doc.document_type }}
 							</component>
-							<p class="text-xs text-gray-500">
+							<p class="text-xs text-ink-gray-5">
 								<span v-if="doc.valid_until">
 									{{ __("Valid until {0}", [formatDate(doc.valid_until)]) }}
 								</span>
@@ -124,7 +124,7 @@ const documentRoute = (doc) =>
 								:href="doc.file"
 								target="_blank"
 								rel="noopener"
-								class="rounded p-1 text-gray-500 hover:text-gray-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								class="rounded p-1 text-ink-gray-5 hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 								:aria-label="__('Open {0}', [doc.document_type])"
 							>
 								<ExternalLink class="h-4 w-4" aria-hidden="true" />

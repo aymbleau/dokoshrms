@@ -20,9 +20,9 @@ const rows = computed(() => props.table.rows || []);
 </script>
 
 <template>
-	<section class="rounded-lg border border-gray-200 bg-white">
-		<div class="border-b border-gray-100 px-4 py-3">
-			<h3 class="text-sm font-semibold uppercase tracking-wide text-gray-700">
+	<section class="rounded-lg border border-outline-gray-2 bg-surface-white">
+		<div class="border-b border-outline-gray-1 px-4 py-3">
+			<h3 class="text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
 				{{ table.label }}
 			</h3>
 		</div>
@@ -38,7 +38,7 @@ const rows = computed(() => props.table.rows || []);
 			<table class="w-full text-sm">
 				<thead>
 					<tr
-						class="border-b border-gray-200 bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500"
+						class="border-b border-outline-gray-2 bg-surface-gray-2 text-left text-xs uppercase tracking-wide text-ink-gray-5"
 					>
 						<th
 							v-for="col in columns"
@@ -54,12 +54,12 @@ const rows = computed(() => props.table.rows || []);
 					<tr
 						v-for="(row, index) in rows"
 						:key="index"
-						class="border-b border-gray-100 last:border-0"
+						class="border-b border-outline-gray-1 last:border-0"
 					>
 						<td
 							v-for="col in columns"
 							:key="col.fieldname"
-							class="px-4 py-2 text-gray-800"
+							class="px-4 py-2 text-ink-gray-8"
 						>
 							<RecordFieldView
 								:field="{ ...col, value: row[col.fieldname] }"

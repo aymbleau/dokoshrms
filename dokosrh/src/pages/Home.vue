@@ -55,10 +55,10 @@ const quickActions = computed(() => {
 					v-for="action in quickActions"
 					:key="action.label"
 					type="button"
-					class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3.5 py-2 text-sm font-medium text-gray-800 transition hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500"
+					class="inline-flex items-center gap-2 rounded-lg border border-outline-gray-2 bg-white px-3.5 py-2 text-sm font-medium text-ink-gray-8 transition hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 					@click="router.push(action.to)"
 				>
-					<component :is="action.icon" class="h-4 w-4 text-gray-500" />
+					<component :is="action.icon" class="h-4 w-4 text-ink-gray-5" />
 					{{ action.label }}
 				</button>
 			</section>
@@ -68,7 +68,7 @@ const quickActions = computed(() => {
 				<template #actions>
 					<RouterLink
 						:to="{ name: 'Directory' }"
-						class="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-gray-800"
+						class="inline-flex items-center gap-1 text-xs text-ink-gray-5 hover:text-ink-gray-8"
 					>
 						{{ __("View all") }}
 						<ArrowRight class="h-3.5 w-3.5" />
@@ -76,46 +76,50 @@ const quickActions = computed(() => {
 				</template>
 
 				<div class="grid grid-cols-3 gap-3">
-					<div class="rounded-lg border border-gray-200 bg-gray-50 p-3 text-center">
-						<div class="text-2xl font-semibold text-gray-900">
+					<div
+						class="rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-3 text-center"
+					>
+						<div class="text-2xl font-semibold text-ink-gray-9">
 							{{ team.headcount }}
 						</div>
-						<div class="text-xs text-gray-500">{{ __("people") }}</div>
+						<div class="text-xs text-ink-gray-5">{{ __("people") }}</div>
 					</div>
-					<div class="rounded-lg border border-gray-200 bg-gray-50 p-3 text-center">
-						<div class="text-2xl font-semibold text-gray-900">
+					<div
+						class="rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-3 text-center"
+					>
+						<div class="text-2xl font-semibold text-ink-gray-9">
 							{{ onLeaveToday.length }}
 						</div>
-						<div class="text-xs text-gray-500">{{ __("off today") }}</div>
+						<div class="text-xs text-ink-gray-5">{{ __("off today") }}</div>
 					</div>
 					<RouterLink
 						:to="{ name: 'Approvals' }"
-						class="rounded-lg border border-gray-200 bg-gray-50 p-3 text-center transition hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
+						class="rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-3 text-center transition hover:bg-surface-gray-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 					>
-						<div class="text-2xl font-semibold text-gray-900">
+						<div class="text-2xl font-semibold text-ink-gray-9">
 							{{ pendingApprovals }}
 						</div>
-						<div class="text-xs text-gray-500">{{ __("approvals") }}</div>
+						<div class="text-xs text-ink-gray-5">{{ __("approvals") }}</div>
 					</RouterLink>
 				</div>
 
 				<div class="mt-4">
-					<h4 class="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
+					<h4 class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-gray-5">
 						{{ __("Off today") }}
 					</h4>
-					<p v-if="!onLeaveToday.length" class="text-sm text-gray-500">
+					<p v-if="!onLeaveToday.length" class="text-sm text-ink-gray-5">
 						{{ __("No one is off today.") }}
 					</p>
 					<ul v-else class="space-y-2">
 						<li
 							v-for="leave in onLeaveToday"
 							:key="leave.name || leave.employee"
-							class="flex items-center justify-between rounded-lg border border-gray-200 px-3 py-2"
+							class="flex items-center justify-between rounded-lg border border-outline-gray-2 px-3 py-2"
 						>
-							<span class="truncate text-sm font-medium text-gray-900">
+							<span class="truncate text-sm font-medium text-ink-gray-9">
 								{{ leave.employee_name }}
 							</span>
-							<span class="ml-3 shrink-0 text-xs text-gray-500">
+							<span class="ml-3 shrink-0 text-xs text-ink-gray-5">
 								{{ __(leave.leave_type) }} ·
 								{{ formatDateRange(leave.from_date, leave.to_date) }}
 							</span>
@@ -128,7 +132,7 @@ const quickActions = computed(() => {
 			<SectionCard v-else-if="session.isHR || pendingApprovals">
 				<button
 					type="button"
-					class="flex w-full items-center justify-between rounded-lg text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-500"
+					class="flex w-full items-center justify-between rounded-lg text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 					@click="router.push({ name: 'Approvals' })"
 				>
 					<div class="flex items-center gap-3">
@@ -136,10 +140,10 @@ const quickActions = computed(() => {
 							<ClipboardCheck class="h-5 w-5" />
 						</span>
 						<div>
-							<div class="text-sm font-semibold text-gray-900">
+							<div class="text-sm font-semibold text-ink-gray-9">
 								{{ __("Approvals") }}
 							</div>
-							<div class="text-xs text-gray-500">
+							<div class="text-xs text-ink-gray-5">
 								{{
 									pendingApprovals
 										? __("{0} item(s) waiting for you", [pendingApprovals])
@@ -148,7 +152,7 @@ const quickActions = computed(() => {
 							</div>
 						</div>
 					</div>
-					<ArrowRight class="h-4 w-4 text-gray-400" />
+					<ArrowRight class="h-4 w-4 text-ink-gray-4" />
 				</button>
 			</SectionCard>
 
@@ -156,7 +160,7 @@ const quickActions = computed(() => {
 			<SectionCard :title="__('Leave balance')">
 				<div
 					v-if="dashboard.loading && !leaveBalances.length"
-					class="py-6 text-center text-gray-500"
+					class="py-6 text-center text-ink-gray-5"
 				>
 					{{ __("Loading…") }}
 				</div>
@@ -170,15 +174,15 @@ const quickActions = computed(() => {
 					<div
 						v-for="[type, bal] in leaveBalances"
 						:key="type"
-						class="rounded-lg border border-gray-200 bg-gray-50 p-4"
+						class="rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-4"
 					>
-						<div class="truncate text-xs font-medium text-gray-500" :title="type">
+						<div class="truncate text-xs font-medium text-ink-gray-5" :title="type">
 							{{ __(type) }}
 						</div>
-						<div class="mt-1 text-2xl font-semibold text-gray-900">
+						<div class="mt-1 text-2xl font-semibold text-ink-gray-9">
 							{{ formatNumber(bal.balance_leaves, 1) }}
 						</div>
-						<div class="text-xs text-gray-500">
+						<div class="text-xs text-ink-gray-5">
 							{{ __("of {0} allocated", [formatNumber(bal.allocated_leaves, 1)]) }}
 						</div>
 					</div>
@@ -187,8 +191,8 @@ const quickActions = computed(() => {
 
 			<!-- Today's shift -->
 			<SectionCard v-if="todaysShift" :title="__('Today\'s shift')">
-				<div class="text-sm font-medium text-gray-900">{{ todaysShift.shift_type }}</div>
-				<div class="mt-1 text-xs text-gray-500">
+				<div class="text-sm font-medium text-ink-gray-9">{{ todaysShift.shift_type }}</div>
+				<div class="mt-1 text-xs text-ink-gray-5">
 					{{ todaysShift.start_time }} – {{ todaysShift.end_time }}
 				</div>
 			</SectionCard>
@@ -199,7 +203,7 @@ const quickActions = computed(() => {
 					<template #actions>
 						<RouterLink
 							:to="{ name: 'MyLeave' }"
-							class="text-xs text-gray-500 hover:text-gray-800"
+							class="text-xs text-ink-gray-5 hover:text-ink-gray-8"
 						>
 							{{ __("View all") }}
 						</RouterLink>
@@ -214,13 +218,13 @@ const quickActions = computed(() => {
 						<li
 							v-for="leave in recentLeaves"
 							:key="leave.name"
-							class="flex items-center justify-between rounded-lg border border-gray-200 px-3 py-2"
+							class="flex items-center justify-between rounded-lg border border-outline-gray-2 px-3 py-2"
 						>
 							<div class="min-w-0">
-								<div class="truncate text-sm font-medium text-gray-900">
+								<div class="truncate text-sm font-medium text-ink-gray-9">
 									{{ __(leave.leave_type) }}
 								</div>
-								<div class="text-xs text-gray-500">
+								<div class="text-xs text-ink-gray-5">
 									{{ formatDateRange(leave.from_date, leave.to_date) }}
 								</div>
 							</div>
@@ -233,7 +237,7 @@ const quickActions = computed(() => {
 					<template #actions>
 						<RouterLink
 							:to="{ name: 'MyExpenses' }"
-							class="text-xs text-gray-500 hover:text-gray-800"
+							class="text-xs text-ink-gray-5 hover:text-ink-gray-8"
 						>
 							{{ __("View all") }}
 						</RouterLink>
@@ -248,13 +252,13 @@ const quickActions = computed(() => {
 						<li
 							v-for="claim in recentExpenses"
 							:key="claim.name"
-							class="flex items-center justify-between rounded-lg border border-gray-200 px-3 py-2"
+							class="flex items-center justify-between rounded-lg border border-outline-gray-2 px-3 py-2"
 						>
 							<div class="min-w-0">
-								<div class="truncate text-sm font-medium text-gray-900">
+								<div class="truncate text-sm font-medium text-ink-gray-9">
 									{{ formatAmount(claim.total_claimed_amount, claim.currency) }}
 								</div>
-								<div class="text-xs text-gray-500">
+								<div class="text-xs text-ink-gray-5">
 									{{ formatDate(claim.posting_date) }}
 								</div>
 							</div>

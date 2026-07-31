@@ -15,7 +15,9 @@ import erpnext
 
 from hrms.api import get_leave_balance_map
 from hrms.api.dokosrh import (
+	_AREA_FORM_DOCTYPES,
 	_FILE_PANELS,
+	_RECORD_FIGURES,
 	_assert_can_view_employee,
 	_sees_all_employees,
 	_visible_employee_names,
@@ -378,6 +380,29 @@ class TestDokosRHVisibility(FrappeTestCase):
 		frappe.set_user("Administrator")
 		with self.assertRaises(frappe.PermissionError):
 			get_record_figures("Salary Slip", "whatever")
+
+	def test_every_figure_provider_is_allow_listed(self):
+		"""A provider for a doctype outside the allow-list is unreachable dead code.
+
+		get_record_figures gates on _AREA_FORM_DOCTYPES before dispatching, so a
+		provider keyed on anything else would silently never run.
+		"""
+		unreachable = set(_RECORD_FIGURES) - set(_AREA_FORM_DOCTYPES)
+		self.assertEqual(unreachable, set())
+
+	def test_figure_providers_survive_a_bare_record(self):
+		"""Each provider must cope with a record whose related data is all empty.
+
+		They fan out over other doctypes, so the empty case is the common one on a
+		fresh site — and a raise here blanks the figure row on a real page.
+		"""
+		frappe.set_user("Administrator")
+		for doctype, provider in _RECORD_FIGURES.items():
+			name = frappe.db.get_value(doctype, {}, "name")
+			if not name:
+				continue
+			with self.subTest(doctype=doctype):
+				self.assertIsInstance(provider(name), dict)
 
 	# -- org chart -----------------------------------------------------------
 

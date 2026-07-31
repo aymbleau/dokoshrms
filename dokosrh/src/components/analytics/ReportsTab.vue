@@ -30,23 +30,23 @@ function openReport(report) {
 		/>
 
 		<SectionCard v-for="group in groups" :key="group.label" :title="group.label">
-			<ul class="divide-y divide-gray-100">
+			<ul class="divide-y divide-outline-gray-1">
 				<li v-for="report in group.reports" :key="report.name">
 					<button
 						type="button"
-						class="flex w-full items-center justify-between gap-3 rounded px-1 py-2 text-left hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+						class="flex w-full items-center justify-between gap-3 rounded px-1 py-2 text-left hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 						:aria-label="`${__('Open report')} ${report.label}`"
 						@click="openReport(report)"
 					>
 						<span class="min-w-0">
-							<span class="block truncate text-sm text-gray-800">
+							<span class="block truncate text-sm text-ink-gray-8">
 								{{ report.label }}
 							</span>
-							<span v-if="report.description" class="block text-xs text-gray-500">
+							<span v-if="report.description" class="block text-xs text-ink-gray-5">
 								{{ report.description }}
 							</span>
 						</span>
-						<span class="shrink-0 text-xs text-gray-400">{{ __("Open") }}</span>
+						<span class="shrink-0 text-xs text-ink-gray-4">{{ __("Open") }}</span>
 					</button>
 				</li>
 			</ul>

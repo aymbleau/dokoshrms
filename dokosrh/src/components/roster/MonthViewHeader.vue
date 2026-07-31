@@ -1,7 +1,7 @@
 <template>
 	<div class="flex items-center">
 		<!-- Month Change -->
-		<div class="flex items-center bg-gray-50 rounded-md space-x-0.5">
+		<div class="flex items-center bg-surface-gray-2 rounded-md space-x-0.5">
 			<Button icon="lucide-chevron-left" variant="ghost" @click="emit('addToMonth', -1)" />
 			<span class="w-32 text-center font-medium text-base">
 				{{ __(props.firstOfMonth.format("MMMM")) }}, {{ firstOfMonth.format("YYYY") }}

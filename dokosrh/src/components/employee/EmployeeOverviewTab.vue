@@ -5,7 +5,7 @@
 // server-side and never reach here.
 import { ref } from "vue";
 import { toast } from "frappe-ui";
-import RecordSection from "@/components/record/RecordSection.vue";
+import RecordSections from "@/components/record/RecordSections.vue";
 import { saveEmployeeSection } from "@/data/employeeFile";
 import { errorMessage } from "@/utils/errors";
 
@@ -18,9 +18,9 @@ const emit = defineEmits(["saved"]);
 const editing = ref(null);
 const saving = ref(false);
 const saveError = ref("");
-const sectionRefs = ref({});
+const sectionsRef = ref(null);
 
-const isDirty = () => (editing.value ? !!sectionRefs.value[editing.value]?.dirty : false);
+const isDirty = () => !!sectionsRef.value?.isDirty();
 
 function startEdit(key) {
 	if (editing.value === key) return;
@@ -54,18 +54,17 @@ defineExpose({ isDirty });
 </script>
 
 <template>
-	<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-		<RecordSection
-			v-for="section in payload.sections || []"
-			:key="section.key"
-			:ref="(el) => (sectionRefs[section.key] = el)"
-			:section="section"
+	<div>
+		<RecordSections
+			ref="sectionsRef"
+			:sections="payload.sections || []"
 			:record="{}"
 			status-field="status"
 			:editable="!!payload.can_edit"
-			:editing="editing === section.key"
+			:editing="editing"
 			:saving="saving"
-			:error="editing === section.key ? saveError : ''"
+			:error="saveError"
+			:columns="2"
 			@edit="startEdit"
 			@cancel="editing = null"
 			@save="onSave"

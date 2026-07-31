@@ -114,7 +114,7 @@ async function submit() {
 							v-model="query"
 							class="flex-1"
 						/>
-						<label class="flex shrink-0 items-center gap-2 text-sm text-gray-600">
+						<label class="flex shrink-0 items-center gap-2 text-sm text-ink-gray-6">
 							<input
 								type="checkbox"
 								:checked="allFilteredSelected"
@@ -124,21 +124,23 @@ async function submit() {
 						</label>
 					</div>
 					<ul
-						class="max-h-64 divide-y divide-gray-100 overflow-y-auto rounded-lg border border-gray-200"
+						class="max-h-64 divide-y divide-outline-gray-1 overflow-y-auto rounded-lg border border-outline-gray-2"
 					>
 						<li v-for="e in filtered" :key="e.name">
 							<label
-								class="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-gray-50"
+								class="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-surface-gray-2"
 							>
 								<input
 									type="checkbox"
 									:checked="selected.has(e.name)"
 									@change="toggle(e.name)"
 								/>
-								<span class="text-sm text-gray-800">{{ e.employee_name }}</span>
-								<span v-if="e.department" class="ml-auto text-xs text-gray-400">{{
-									e.department
-								}}</span>
+								<span class="text-sm text-ink-gray-8">{{ e.employee_name }}</span>
+								<span
+									v-if="e.department"
+									class="ml-auto text-xs text-ink-gray-4"
+									>{{ e.department }}</span
+								>
 							</label>
 						</li>
 					</ul>
@@ -149,7 +151,7 @@ async function submit() {
 		</template>
 		<template #actions>
 			<div class="flex items-center justify-between gap-2">
-				<span class="text-sm text-gray-500">{{
+				<span class="text-sm text-ink-gray-5">{{
 					__("{0} selected", [selected.size])
 				}}</span>
 				<div class="flex gap-2">
