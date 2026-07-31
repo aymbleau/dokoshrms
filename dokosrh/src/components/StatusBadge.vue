@@ -1,32 +1,18 @@
 <script setup>
-// Maps an HRMS document status to a dokos-ui BBadge theme. Falls back to gray.
+// An HRMS document status as a pill. The status → colour mapping itself lives in
+// data/statusColors.js, shared with the calendars and grids so the same status
+// never reads as two different things in two places.
 import { computed } from "vue";
 import { BBadge } from "dokos-ui";
+import { statusTheme } from "@/data/statusColors";
 
 const props = defineProps({
 	status: { type: String, default: "" },
+	// Optional: disambiguates statuses that mean different things per doctype.
+	doctype: { type: String, default: "" },
 });
 
-const THEME = {
-	// approved / positive
-	Approved: "green",
-	Submitted: "green",
-	Active: "green",
-	Present: "green",
-	Paid: "green",
-	// pending / neutral-warning
-	Open: "orange",
-	Draft: "orange",
-	"Pending Approval": "orange",
-	"On Leave": "orange",
-	Inactive: "gray",
-	// negative
-	Rejected: "red",
-	Cancelled: "red",
-	Absent: "red",
-};
-
-const theme = computed(() => THEME[props.status] || "gray");
+const theme = computed(() => statusTheme(props.status, props.doctype));
 </script>
 
 <template>

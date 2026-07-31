@@ -1,0 +1,253 @@
+<script setup>
+// The record page: one component that renders ANY allow-listed doctype.
+//
+// Layout comes from the server (sections grouped by the doctype's own Tab and
+// Section Breaks); the curated registry in data/recordViews.js adds what meta
+// cannot know — which figures matter, and which OTHER doctypes give this record
+// its context. A doctype with no registry entry still gets a real page.
+//
+// Editing happens here, section by section, and only one section at a time. That
+// single rule is what keeps dirty-tracking, discard prompts and the concurrency
+// token simple. Creation is NOT here — it stays in a dialog on the list.
+import { computed, ref, watch, onBeforeUnmount, onMounted } from "vue";
+import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
+import { toast } from "frappe-ui";
+import { ExternalLink } from "lucide-vue-next";
+import AppEmptyState from "@/components/AppEmptyState.vue";
+import AppErrorState from "@/components/AppErrorState.vue";
+import RecordChildTable from "@/components/record/RecordChildTable.vue";
+import RecordFigures from "@/components/record/RecordFigures.vue";
+import RecordHero from "@/components/record/RecordHero.vue";
+import RecordRelatedPanel from "@/components/record/RecordRelatedPanel.vue";
+import RecordSection from "@/components/record/RecordSection.vue";
+import { fetchRecord, recordFigures, recordResource, saveRecord } from "@/data/record";
+import { areaOfDoctype } from "@/data/palette";
+import { recordView } from "@/data/recordViews";
+import { doctypeFromSlug } from "@/utils/recordRoute";
+import { errorMessage } from "@/utils/errors";
+
+const route = useRoute();
+const router = useRouter();
+
+const doctype = computed(() => doctypeFromSlug(route.params.slug));
+const name = computed(() => route.params.name);
+const record = computed(() => recordResource.data || null);
+const view = computed(() => (doctype.value ? recordView(doctype.value) : {}));
+const areaKey = computed(() => (doctype.value ? areaOfDoctype[doctype.value] || null : null));
+
+const editing = ref(null); // section key currently being edited, or null
+const saving = ref(false);
+const saveError = ref("");
+const sectionRefs = ref({});
+
+// Every field across every section, flattened — the hero, the figures and the
+// related-panel filters all address fields by name without caring about layout.
+const values = computed(() => {
+	const flat = {};
+	for (const section of record.value?.sections || []) {
+		for (const field of section.fields) flat[field.fieldname] = field.value;
+	}
+	return flat;
+});
+
+// The record as the registry's filters(record) callbacks expect it: field values
+// plus `name`, so a panel can exclude the record it is displayed on.
+const recordContext = computed(() => ({ ...values.value, name: record.value?.name }));
+
+const sections = computed(() => {
+	const all = record.value?.sections || [];
+	const config = view.value.sections || {};
+	const hidden = new Set(config.hide || []);
+	const visible = all.filter((s) => !hidden.has(s.key));
+	const renamed = visible.map((s) => ({
+		...s,
+		label: config.rename?.[s.key] ?? s.label,
+	}));
+	if (!config.order?.length) return renamed;
+	// Explicit order first, then anything the registry did not mention — so a new
+	// section added upstream shows up instead of silently vanishing.
+	const rank = new Map(config.order.map((key, index) => [key, index]));
+	return [...renamed].sort(
+		(a, b) =>
+			(rank.get(a.key) ?? Number.MAX_SAFE_INTEGER) -
+			(rank.get(b.key) ?? Number.MAX_SAFE_INTEGER),
+	);
+});
+
+// A submitted or cancelled document cannot be saved through save_area_doc, and a
+// caller without write permission must not be offered an Edit button at all.
+const canEdit = computed(
+	() => !!record.value && record.value.docstatus === 0 && record.value.permissions?.write,
+);
+
+const deskUrl = computed(() => {
+	if (!doctype.value || !record.value) return null;
+	const slug = doctype.value.toLowerCase().split(" ").join("-");
+	return `/app/${slug}/${encodeURIComponent(record.value.name)}`;
+});
+
+const isDirty = () => {
+	if (!editing.value) return false;
+	return !!sectionRefs.value[editing.value]?.dirty;
+};
+
+function confirmDiscard() {
+	// eslint-disable-next-line no-alert -- a native confirm is the only blocking
+	// prompt available; frappe-ui's Dialog cannot gate a synchronous navigation.
+	return window.confirm(__("You have unsaved changes. Discard them?"));
+}
+
+function startEdit(key) {
+	if (editing.value === key) return;
+	if (isDirty() && !confirmDiscard()) return;
+	saveError.value = "";
+	editing.value = key;
+}
+
+function cancelEdit() {
+	saveError.value = "";
+	editing.value = null;
+}
+
+async function onSectionSave({ values: changed }) {
+	saveError.value = "";
+	saving.value = true;
+	try {
+		await saveRecord.submit({
+			doctype: doctype.value,
+			name: record.value.name,
+			values: changed,
+			// Optimistic concurrency: section-scoped edits send few fields, so
+			// without this two people editing two sections would clobber silently.
+			modified: record.value.modified,
+		});
+		// Full refetch rather than an optimistic patch: validate() may rewrite
+		// fields the user never touched, and figures like total_leave_days or
+		// leave_balance are computed server-side.
+		await recordResource.reload();
+		recordFigures.fetch({ doctype: doctype.value, name: record.value.name }).catch(() => {});
+		editing.value = null;
+		toast.success(__("Saved"));
+	} catch {
+		saveError.value = errorMessage(saveRecord.error) || __("Could not save");
+	} finally {
+		saving.value = false;
+	}
+}
+
+function warnOnUnload(event) {
+	if (!isDirty()) return;
+	event.preventDefault();
+	event.returnValue = "";
+}
+
+onMounted(() => window.addEventListener("beforeunload", warnOnUnload));
+onBeforeUnmount(() => window.removeEventListener("beforeunload", warnOnUnload));
+
+onBeforeRouteLeave(() => {
+	if (!isDirty()) return true;
+	return confirmDiscard();
+});
+
+watch(
+	() => [route.params.slug, route.params.name],
+	() => {
+		editing.value = null;
+		saveError.value = "";
+		if (!doctype.value) return;
+		fetchRecord(doctype.value, name.value);
+	},
+	{ immediate: true },
+);
+</script>
+
+<template>
+	<BPage>
+		<BHeader :title="record?.title || __('Record')" :back-to="true">
+			<template #actions>
+				<Button
+					v-if="deskUrl && record && record.docstatus !== 0"
+					as="a"
+					:href="deskUrl"
+					target="_blank"
+					rel="noopener"
+					variant="subtle"
+				>
+					<template #prefix><ExternalLink class="h-4 w-4" /></template>
+					{{ __("Open in desk") }}
+				</Button>
+			</template>
+		</BHeader>
+
+		<AppEmptyState
+			v-if="!doctype"
+			icon="lucide-file-question"
+			:title="__('Unknown record type')"
+			:description="__('This kind of record has no page here yet.')"
+		/>
+		<div v-else-if="recordResource.loading && !record" class="py-8 text-center text-gray-500">
+			{{ __("Loading…") }}
+		</div>
+		<AppErrorState
+			v-else-if="recordResource.error"
+			:error="recordResource.error"
+			@retry="fetchRecord(doctype, name)"
+		/>
+		<AppEmptyState
+			v-else-if="!record"
+			icon="lucide-file-x"
+			:title="__('Record not found')"
+			:description="__('This record could not be loaded.')"
+		/>
+
+		<div v-else :data-area="areaKey" class="space-y-4">
+			<RecordHero :record="record" :view="view" :values="values" />
+
+			<RecordFigures
+				:figures="view.figures || []"
+				:values="values"
+				:server-figures="recordFigures.data || {}"
+				:currency="values.currency"
+				:loading="recordResource.loading"
+			/>
+
+			<div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+				<!-- The document itself -->
+				<div class="space-y-4 lg:col-span-2">
+					<RecordSection
+						v-for="section in sections"
+						:key="section.key"
+						:ref="(el) => (sectionRefs[section.key] = el)"
+						:section="section"
+						:record="values"
+						:status-field="view.hero?.status || ''"
+						:editable="canEdit"
+						:editing="editing === section.key"
+						:saving="saving"
+						:error="editing === section.key ? saveError : ''"
+						@edit="startEdit"
+						@cancel="cancelEdit"
+						@save="onSectionSave"
+					/>
+
+					<RecordChildTable
+						v-for="table in record.child_tables"
+						:key="table.fieldname"
+						:table="table"
+						:record="values"
+					/>
+				</div>
+
+				<!-- Its context -->
+				<div class="space-y-4">
+					<RecordRelatedPanel
+						v-for="panel in view.related || []"
+						:key="panel.key"
+						:panel="panel"
+						:record="recordContext"
+					/>
+				</div>
+			</div>
+		</div>
+	</BPage>
+</template>

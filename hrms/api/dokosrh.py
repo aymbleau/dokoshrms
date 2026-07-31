@@ -650,80 +650,541 @@ def set_reports_to(employee: str, reports_to: str | None = None) -> dict:
 	return {"employee": employee, "reports_to": reports_to}
 
 
-# Read-only display fields for the subordinate drill-down lists.
-_LEAVE_FIELDS = (
-	"name",
-	"posting_date",
-	"leave_type",
-	"status",
-	"from_date",
-	"to_date",
-	"total_leave_days",
-)
-_EXPENSE_FIELDS = (
-	"name",
-	"posting_date",
-	"approval_status",
-	"status",
-	"total_claimed_amount",
-	"currency",
-)
-_ATTENDANCE_REQUEST_FIELDS = (
-	"name",
-	"reason",
-	"from_date",
-	"to_date",
-	"docstatus",
-	"creation",
+# ---------------------------------------------------------------------------
+# Employee file
+#
+# The one screen that recaps everything HR holds about a person. Two endpoints:
+# a cheap manifest (identity + per-tab counts) and a per-tab loader, because
+# fanning out over ~30 doctypes in a single payload would stall a page most
+# people open to read one tab.
+#
+# _EMPLOYEE_FILE_TABS is the security boundary for the loader: the client names a
+# TAB KEY, never a doctype and never a filter. Row-level access is
+# _assert_can_view_employee (self + reports_to subtree, or everything for HR) —
+# the dokosrh rule, which is why these lists cannot be built client-side from
+# frappe.client.get_list: that would return rows for any employee an HR User can
+# read, ignoring the hierarchy.
+#
+# Payroll is absent by construction: no Payroll doctype appears in any panel.
+# ---------------------------------------------------------------------------
+
+
+def _panel(doctype: str, label: str, fields: str, order_by: str, field: str = "employee") -> dict:
+	"""One list on an employee-file tab. ``field`` is the Link back to Employee."""
+	return {
+		"doctype": doctype,
+		"label": label,  # translated at render time, not at import time
+		"fields": fields.split(","),
+		"order_by": order_by,
+		"field": field,
+	}
+
+
+_FILE_PANELS = {
+	"contract": (
+		_panel(
+			"Employment Contract",
+			"Contracts",
+			"name,contract_type,designation,weekly_working_hours,date_of_joining,relieving_date",
+			"date_of_joining desc",
+		),
+		_panel(
+			"Employee Onboarding",
+			"Onboarding",
+			"name,date_of_joining,boarding_status,company",
+			"date_of_joining desc",
+		),
+		_panel("Employee Promotion", "Promotions", "name,promotion_date,company", "promotion_date desc"),
+		_panel(
+			"Employee Transfer",
+			"Transfers",
+			"name,transfer_date,new_company,department",
+			"transfer_date desc",
+		),
+		_panel(
+			"Employee Separation",
+			"Separation",
+			"name,resignation_letter_date,boarding_status",
+			"resignation_letter_date desc",
+		),
+		_panel("Exit Interview", "Exit interview", "name,date,status,employee_status", "date desc"),
+		_panel(
+			"Full and Final Statement",
+			"Full & final",
+			"name,transaction_date,status,total_payable_amount",
+			"transaction_date desc",
+		),
+	),
+	"leave": (
+		_panel(
+			"Leave Application",
+			"Leave requests",
+			"name,leave_type,from_date,to_date,total_leave_days,status",
+			"from_date desc",
+		),
+		_panel(
+			"Leave Allocation",
+			"Allocations",
+			"name,leave_type,from_date,to_date,total_leaves_allocated",
+			"from_date desc",
+		),
+		_panel(
+			"Leave Policy Assignment",
+			"Policy assignments",
+			"name,leave_policy,effective_from,effective_to",
+			"effective_from desc",
+		),
+		_panel(
+			"Compensatory Leave Request",
+			"Compensatory requests",
+			"name,leave_type,work_from_date,work_end_date",
+			"work_from_date desc",
+		),
+		_panel(
+			"Leave Encashment",
+			"Encashments",
+			"name,leave_type,encashment_date,encashment_amount,status",
+			"encashment_date desc",
+		),
+	),
+	"attendance": (
+		_panel(
+			"Attendance",
+			"Attendance",
+			"name,attendance_date,status,working_hours,shift",
+			"attendance_date desc",
+		),
+		_panel(
+			"Attendance Request",
+			"Attendance requests",
+			"name,from_date,to_date,reason,docstatus",
+			"from_date desc",
+		),
+		_panel("Employee Checkin", "Check-ins", "name,log_type,time,shift", "time desc"),
+		_panel(
+			"Shift Assignment",
+			"Shift assignments",
+			"name,shift_type,start_date,end_date,status",
+			"start_date desc",
+		),
+		_panel(
+			"Shift Request", "Shift requests", "name,shift_type,from_date,to_date,status", "from_date desc"
+		),
+		_panel(
+			"Overtime Slip",
+			"Overtime",
+			"name,posting_date,start_date,end_date,total_overtime_duration",
+			"posting_date desc",
+		),
+		_panel("Timesheet", "Timesheets", "name,start_date,end_date,total_hours,status", "start_date desc"),
+	),
+	"expenses": (
+		_panel(
+			"Expense Claim",
+			"Expense claims",
+			"name,posting_date,total_claimed_amount,total_amount_reimbursed,approval_status,currency",
+			"posting_date desc",
+		),
+		_panel(
+			"Employee Advance",
+			"Advances",
+			"name,posting_date,purpose,advance_amount,claimed_amount,status,currency",
+			"posting_date desc",
+		),
+		_panel("Travel Request", "Travel requests", "name,travel_type,purpose_of_travel", "creation desc"),
+		_panel("Vehicle Log", "Vehicle logs", "name,date,license_plate,odometer", "date desc"),
+	),
+	"performance": (
+		_panel(
+			"Appraisal",
+			"Appraisals",
+			"name,appraisal_cycle,appraisal_type,total_score,self_score,final_score",
+			"creation desc",
+		),
+		_panel("Goal", "Goals", "name,goal_name,start_date,end_date,progress,status", "end_date desc"),
+		_panel(
+			"Employee Performance Feedback",
+			"Feedback received",
+			"name,reviewer_name,reviewer_relationship,total_score,added_on",
+			"added_on desc",
+		),
+		_panel(
+			"Employee Performance Feedback",
+			"Feedback given",
+			"name,employee_name,total_score,added_on",
+			"added_on desc",
+			field="reviewer",
+		),
+		_panel(
+			"Feedback Campaign", "360° campaigns", "name,appraisal_cycle,due_date,status", "due_date desc"
+		),
+	),
+	"training": (
+		_panel(
+			"Training Request",
+			"Training needs",
+			"name,request_date,training_program,linked_skill,priority,status",
+			"request_date desc",
+		),
+		_panel(
+			"Training Feedback",
+			"Session feedback",
+			"name,event_name,course,trainer_name",
+			"creation desc",
+		),
+	),
+	"talent": (
+		_panel(
+			"Talent Review",
+			"Nine-box reviews",
+			"name,review_cycle,review_date,performance_rating,potential_rating,nine_box_cell,is_high_potential",
+			"review_date desc",
+		),
+		_panel(
+			"Succession Plan",
+			"Key positions held",
+			"name,job_profile,status,risk_of_loss,impact_of_loss",
+			"creation desc",
+			field="incumbent",
+		),
+	),
+	"other": (
+		_panel(
+			"Employee Referral",
+			"Referrals made",
+			"name,full_name,for_designation,date,status",
+			"date desc",
+			field="referrer",
+		),
+		_panel(
+			"Job Applicant",
+			"Candidates sourced",
+			"name,applicant_name,designation,status",
+			"creation desc",
+			field="source_name",
+		),
+		_panel(
+			"Job Requisition",
+			"Requisitions raised",
+			"name,designation,no_of_positions,posting_date,status",
+			"posting_date desc",
+			field="requested_by",
+		),
+	),
+	# Grievances are separated out because they are gated differently: see
+	# _SELF_RESTRICTED_TABS below.
+	"grievances": (
+		_panel(
+			"Employee Grievance",
+			"Raised by this employee",
+			"name,subject,grievance_type,date,status",
+			"date desc",
+			field="raised_by",
+		),
+		_panel(
+			"Employee Grievance",
+			"Naming this employee",
+			"name,subject,grievance_type,date,status",
+			"date desc",
+			field="employee_responsible",
+		),
+	),
+}
+
+# Tabs an employee may not open about themselves. _assert_can_view_employee
+# returns True for your OWN record, so without this a self-view would surface the
+# grievances filed against you — which is exactly what the subject must not read.
+_SELF_RESTRICTED_TABS = frozenset({"grievances"})
+
+_FILE_TAB_LABELS = {
+	"overview": "Overview",
+	"contract": "Contract & tenure",
+	"leave": "Leave",
+	"attendance": "Attendance & time",
+	"expenses": "Expenses & travel",
+	"documents": "Documents",
+	"performance": "Performance",
+	"skills": "Skills",
+	"training": "Training",
+	"talent": "Career & succession",
+	"other": "Recruitment",
+	"grievances": "Grievances",
+}
+
+_FILE_PANEL_LIMIT = 20
+
+# Employee fields the file never shows: payroll figures and the bank coordinates
+# that exist to pay them. Frappe's permlevels already restrict some of these, but
+# /dokosrh excludes payroll by product decision, not by permission accident.
+_PAYROLL_EMPLOYEE_FIELDS = frozenset(
+	{
+		"ctc",
+		"salary_currency",
+		"salary_mode",
+		"payroll_cost_center",
+		"bank_name",
+		"bank_ac_no",
+		"iban",
+	}
 )
 
 
-def _list_for_employee(doctype: str, employee: str, fields: tuple, order_by: str) -> list[dict]:
-	"""Recent (non-cancelled) documents of ``doctype`` for one employee."""
-	return frappe.get_list(
-		doctype,
-		filters={"employee": employee, "docstatus": ["!=", 2]},
-		fields=list(fields),
-		order_by=order_by,
-		limit=20,
-		ignore_permissions=True,
+def _restricted_for(employee: str, tab: str) -> bool:
+	"""True when the caller may see the employee but not THIS tab about them."""
+	return tab in _SELF_RESTRICTED_TABS and not _sees_all_employees() and employee == _session_employee()
+
+
+def _load_panels(employee: str, tab: str) -> list[dict]:
+	"""Every panel of a tab. A failing panel degrades to empty, never to a 500.
+
+	ignore_permissions is deliberate and safe here: _assert_can_view_employee has
+	already run and IS the access control for these lists (see the module header).
+	The one exception is Employee Document, which has row-level rules of its own
+	and therefore gets its own loader — see _file_tab_documents.
+	"""
+	panels = []
+	for spec in _FILE_PANELS.get(tab, ()):
+		try:
+			rows = frappe.get_list(
+				spec["doctype"],
+				filters={spec["field"]: employee, "docstatus": ["!=", 2]},
+				fields=spec["fields"],
+				order_by=spec["order_by"],
+				limit=_FILE_PANEL_LIMIT,
+				ignore_permissions=True,
+			)
+			columns = _panel_columns(spec)
+		except Exception:
+			# Doctype missing (app not installed) or a field renamed upstream.
+			continue
+		panels.append(
+			{
+				"key": f"{spec['doctype']}:{spec['field']}",
+				"label": frappe._(spec["label"]),
+				"doctype": spec["doctype"],
+				"columns": columns,
+				"rows": rows,
+			}
+		)
+	return panels
+
+
+def _panel_columns(spec: dict) -> list[dict]:
+	"""Column headers for a panel, from the doctype's own meta.
+
+	Labels come from the schema rather than being humanised client-side, so a
+	panel says "Date of Joining", not "date of joining", and stays translated.
+	``name`` is the row identifier and is never rendered as a column.
+	"""
+	meta = frappe.get_meta(spec["doctype"])
+	columns = []
+	for fieldname in spec["fields"]:
+		if fieldname in ("name", "docstatus"):
+			continue
+		df = meta.get_field(fieldname)
+		columns.append(
+			{
+				"fieldname": fieldname,
+				"label": (frappe._(df.label) if df and df.label else fieldname),
+				"fieldtype": df.fieldtype if df else "Data",
+				"options": df.options if df else None,
+			}
+		)
+	return columns
+
+
+def _file_tab_overview(employee: str) -> dict:
+	"""The Employee document itself, grouped by its own Tab/Section Breaks.
+
+	Reuses _record_sections so the overview edits exactly like a record page,
+	minus the payroll block: /dokosrh does not do payroll, and salary and bank
+	details are the fields people least expect a manager drill-down to reveal.
+	Filtering by FIELDNAME rather than by section, because Employee's salary
+	Section Break carries no fieldname — keying on the section silently matched
+	nothing and let every one of these through.
+	"""
+	meta = frappe.get_meta("Employee")
+	doc = frappe.get_doc("Employee", employee)
+	sections = []
+	for section in _record_sections(meta, doc):
+		fields = [f for f in section["fields"] if f["fieldname"] not in _PAYROLL_EMPLOYEE_FIELDS]
+		if fields:
+			sections.append({**section, "fields": fields})
+	return {
+		"sections": sections,
+		"modified": str(doc.modified),
+		"can_edit": frappe.has_permission("Employee", ptype="write", doc=doc),
+	}
+
+
+def _file_tab_leave(employee: str) -> dict:
+	"""Leave panels plus the balance map — the most expensive call in the file, so
+	it lives here and never in the manifest."""
+	try:
+		balances = get_leave_balance_map(employee) or {}
+	except Exception:
+		balances = {}
+	return {"balances": balances, "panels": _load_panels(employee, "leave")}
+
+
+def _file_tab_documents(employee: str) -> dict:
+	"""The vault, permission-checked.
+
+	NOT _load_panels: that passes ignore_permissions=True, which would bypass
+	Employee Document's get_permission_query_conditions and expose confidential
+	files to a viewer who must not see them. frappe.get_list applies the query
+	condition, so an HR User silently gets the non-confidential subset — which is
+	the intended behaviour, and why no "N hidden" count is reported (that would
+	leak the very thing the condition hides).
+	"""
+	documents = frappe.get_list(
+		"Employee Document",
+		filters={"employee": employee},
+		fields=[
+			"name",
+			"document_type",
+			"side",
+			"file",
+			"valid_from",
+			"valid_until",
+			"is_confidential",
+			"uploaded_by",
+		],
+		order_by="side asc, creation desc",
+		limit=100,
 	)
+	try:
+		from hrms.hr.doctype.employee_document.employee_document import (
+			get_missing_mandatory_documents,
+		)
+
+		missing = get_missing_mandatory_documents(employee) or []
+	except Exception:
+		missing = []
+	return {"documents": documents, "missing": missing}
+
+
+def _file_tab_skills(employee: str) -> dict:
+	"""The employee's skill map rows (the child table is the interesting part)."""
+	name = frappe.db.get_value("Employee Skill Map", {"employee": employee}, "name")
+	if not name:
+		return {"skills": [], "trainings": []}
+	doc = frappe.get_doc("Employee Skill Map", name)
+	return {
+		"name": name,
+		"skills": [
+			{
+				"skill": row.skill,
+				"proficiency": row.proficiency,
+				"evaluation_date": row.evaluation_date,
+			}
+			for row in doc.employee_skills or []
+		],
+		"trainings": [
+			{"training": row.training, "training_date": row.training_date} for row in doc.trainings or []
+		],
+	}
+
+
+def _file_tab_panels_only(tab: str):
+	return lambda employee: {"panels": _load_panels(employee, tab)}
+
+
+# tab key -> loader. The allow-list IS the boundary: the client can name a key
+# here and nothing else.
+_EMPLOYEE_FILE_TABS = {
+	"overview": _file_tab_overview,
+	"contract": _file_tab_panels_only("contract"),
+	"leave": _file_tab_leave,
+	"attendance": _file_tab_panels_only("attendance"),
+	"expenses": _file_tab_panels_only("expenses"),
+	"documents": _file_tab_documents,
+	"performance": _file_tab_panels_only("performance"),
+	"skills": _file_tab_skills,
+	"training": _file_tab_panels_only("training"),
+	"talent": _file_tab_panels_only("talent"),
+	"other": _file_tab_panels_only("other"),
+	"grievances": _file_tab_panels_only("grievances"),
+}
+
+# Extra identity fields the file header shows beyond the directory set.
+_FILE_HEADER_FIELDS = (
+	"date_of_joining",
+	"relieving_date",
+	"employment_type",
+	"grade",
+	"branch",
+	"holiday_list",
+	"job_profile",
+	"employee_number",
+)
+
+
+def _file_tab_count(employee: str, tab: str) -> int:
+	"""Rows across a tab's panels. Counting is 1 indexed COUNT(*) per panel."""
+	total = 0
+	for spec in _FILE_PANELS.get(tab, ()):
+		try:
+			total += frappe.db.count(spec["doctype"], {spec["field"]: employee, "docstatus": ["!=", 2]})
+		except Exception:
+			continue
+	return total
 
 
 @frappe.whitelist()
-def get_employee_profile(employee: str) -> dict:
-	"""Read-only profile + recent activity for an employee the caller may view."""
+def get_employee_file(employee: str) -> dict:
+	"""Identity header and tab manifest for the Employee file. No document bodies."""
 	_assert_can_view_employee(employee)
 
-	info = frappe.db.get_value("Employee", employee, list(_DIRECTORY_FIELDS), as_dict=True)
+	# job_profile / employment_type / grade are HRMS custom fields on Employee; on a
+	# site whose patches have not run they simply do not exist, and asking for a
+	# missing column would 500 the whole page.
+	meta = frappe.get_meta("Employee")
+	fields = [f for f in (*_DIRECTORY_FIELDS, *_FILE_HEADER_FIELDS) if f == "name" or meta.has_field(f)]
+	info = frappe.db.get_value("Employee", employee, fields, as_dict=True) or {}
 
-	leaves: list[dict] = []
-	expenses: list[dict] = []
-	attendance_requests: list[dict] = []
-
-	leave_balances = get_leave_balance_map(employee) or {}
-	try:
-		leaves = _list_for_employee("Leave Application", employee, _LEAVE_FIELDS, "posting_date desc")
-	except Exception:
-		leaves = []
-	try:
-		expenses = _list_for_employee("Expense Claim", employee, _EXPENSE_FIELDS, "posting_date desc")
-	except Exception:
-		expenses = []
-	try:
-		attendance_requests = _list_for_employee(
-			"Attendance Request", employee, _ATTENDANCE_REQUEST_FIELDS, "creation desc"
+	manager = None
+	if info.get("reports_to"):
+		manager = frappe.db.get_value(
+			"Employee", info["reports_to"], ["name", "employee_name", "image", "designation"], as_dict=True
 		)
-	except Exception:
-		attendance_requests = []
+	direct_reports = frappe.get_list(
+		"Employee",
+		filters={"reports_to": employee, "status": "Active"},
+		fields=["name", "employee_name", "image", "designation"],
+		order_by="employee_name asc",
+		limit=50,
+		ignore_permissions=True,
+	)
+
+	tabs = []
+	for key in _EMPLOYEE_FILE_TABS:
+		if _restricted_for(employee, key):
+			continue  # not merely empty — the tab must not exist for the subject
+		entry = {"key": key, "label": frappe._(_FILE_TAB_LABELS[key]), "count": None}
+		if key in _FILE_PANELS:
+			entry["count"] = _file_tab_count(employee, key)
+		tabs.append(entry)
 
 	return {
 		"employee": info,
-		"leave_balances": leave_balances,
-		"leaves": leaves,
-		"expenses": expenses,
-		"attendance_requests": attendance_requests,
+		"manager": manager,
+		"direct_reports": direct_reports,
+		"tabs": tabs,
+		"can_edit": frappe.has_permission("Employee", ptype="write", doc=employee),
 	}
+
+
+@frappe.whitelist()
+def get_employee_file_tab(employee: str, tab: str) -> dict:
+	"""One tab's contents. ``tab`` must name a key in the allow-list."""
+	_assert_can_view_employee(employee)
+	loader = _EMPLOYEE_FILE_TABS.get(tab)
+	if not loader:
+		frappe.throw(frappe._("Unknown tab."), frappe.PermissionError)
+	if _restricted_for(employee, tab):
+		frappe.throw(frappe._("This information is visible to HR only."), frappe.PermissionError)
+	return loader(employee)
 
 
 # ---------------------------------------------------------------------------
@@ -781,10 +1242,43 @@ _EDITABLE_FIELD_TYPES = frozenset(
 	}
 )
 
+# What a record PAGE may render. A superset of _EDITABLE_FIELD_TYPES: a page must
+# show everything the reader would see in desk, including fieldtypes the SPA has
+# no editor for (Rating, Attach, Text Editor, …). _EDITABLE_FIELD_TYPES stays the
+# write clamp — these extra types are display-only, flagged `editable: False`.
+_DISPLAY_FIELD_TYPES = _EDITABLE_FIELD_TYPES | frozenset(
+	{
+		"Percent",
+		"Rating",
+		"Color",
+		"Duration",
+		"Read Only",
+		"Text Editor",
+		"Markdown Editor",
+		"HTML Editor",
+		"Code",
+		"Dynamic Link",
+		"Table MultiSelect",
+		"Attach",
+		"Attach Image",
+	}
+)
 
-def _field_descriptor(df, value, writable: bool) -> dict:
-	"""A single form field for the settings dialog (metadata + current value)."""
-	return {
+# Layout-only fieldtypes. Never returned as fields; Section/Tab Breaks are what
+# _record_sections groups on, Column Breaks are dropped (the SPA lays out its own
+# responsive grid).
+_LAYOUT_BREAKS = frozenset({"Section Break", "Column Break", "Tab Break"})
+
+
+def _field_descriptor(df, value, writable: bool, *, extended: bool = False) -> dict:
+	"""A single form field for the settings dialog (metadata + current value).
+
+	``extended`` adds the keys a record page needs (display/edit split, conditional
+	display, precision). It defaults to False so the dialog endpoints
+	(get_profile_settings / get_doctype_form_fields / get_single_settings) keep
+	their existing payload shape exactly.
+	"""
+	descriptor = {
 		"fieldname": df.fieldname,
 		"label": frappe._(df.label) if df.label else df.fieldname,
 		"fieldtype": df.fieldtype,
@@ -793,6 +1287,19 @@ def _field_descriptor(df, value, writable: bool) -> dict:
 		"read_only": bool(cint(df.read_only) or not writable),
 		"value": value,
 	}
+	if extended:
+		descriptor |= {
+			# Display-only fieldtypes stay read-only even when the caller may write
+			# the field: ProfileFieldControl has no renderer for Rating/Attach/….
+			"editable": df.fieldtype in _EDITABLE_FIELD_TYPES,
+			"depends_on": df.depends_on,
+			"mandatory_depends_on": df.mandatory_depends_on,
+			"read_only_depends_on": df.read_only_depends_on,
+			"precision": df.precision,
+			"description": frappe._(df.description) if df.description else None,
+			"default": df.default,
+		}
+	return descriptor
 
 
 def _employee_tabs(employee: str) -> list[dict]:
@@ -958,6 +1465,7 @@ _AREA_FORM_DOCTYPES = frozenset(
 		"Branch",
 		"Employment Type",
 		"Identification Document Type",
+		"Employment Contract",
 		# People — employee document vault
 		"Employee Document",
 		"Employee Document Type",
@@ -1051,16 +1559,215 @@ def _form_field_descriptors(meta, doc=None) -> list[dict]:
 	for a blank create form the values are None. Layout breaks, tables and other
 	non-editable fieldtypes are skipped, mirroring the My Profile dialog.
 	"""
+	# Filter on `readable` too, not just `writable`: without it a permlevel-restricted
+	# field's VALUE reaches the dialog (rendered read-only, but present in the JSON).
+	readable = set(meta.get_permitted_fieldnames(permission_type="read"))
 	writable = set(meta.get_permitted_fieldnames(permission_type="write"))
 	fields = []
 	for df in meta.fields:
 		if df.fieldtype not in _EDITABLE_FIELD_TYPES:
 			continue
-		if df.hidden:
+		if df.hidden or df.fieldname not in readable:
 			continue
 		value = doc.get(df.fieldname) if doc else None
 		fields.append(_field_descriptor(df, value, df.fieldname in writable))
 	return fields
+
+
+def _record_sections(meta, doc) -> list[dict]:
+	"""Readable fields grouped by Tab Break > Section Break, in meta order.
+
+	Returns ``[{key, tab, label, collapsible, fields: [descriptor, …]}]``. The key
+	is the Section Break's own fieldname so a client registry can address a section
+	stably across upgrades; breaks without one get a positional fallback. Fields
+	appearing before the first break land in a synthetic ``_main`` section, and
+	sections left with no visible field are dropped so a permlevel-restricted caller
+	never sees an empty heading.
+	"""
+	readable = set(meta.get_permitted_fieldnames(permission_type="read"))
+	writable = set(meta.get_permitted_fieldnames(permission_type="write"))
+
+	sections: list[dict] = []
+	current: dict | None = None
+	tab: str | None = None
+
+	def start_section(df=None, index=0):
+		section = {
+			"key": (df.fieldname if df is not None and df.fieldname else f"_section_{index}"),
+			"tab": tab,
+			"label": frappe._(df.label) if df is not None and df.label else None,
+			"collapsible": bool(cint(df.collapsible)) if df is not None else False,
+			"fields": [],
+		}
+		sections.append(section)
+		return section
+
+	for index, df in enumerate(meta.fields):
+		if df.fieldtype == "Tab Break":
+			tab = frappe._(df.label) if df.label else df.fieldname
+			current = None
+			continue
+		if df.fieldtype == "Section Break":
+			current = start_section(df, index)
+			continue
+		if df.fieldtype in _LAYOUT_BREAKS:  # Column Break
+			continue
+		if df.fieldtype not in _DISPLAY_FIELD_TYPES:  # Table, Button, Geolocation, …
+			continue
+		if df.hidden or df.fieldname not in readable:
+			continue
+		if current is None:
+			current = start_section(None, index)
+			if len(sections) == 1:  # fields before any break at all
+				current["key"] = "_main"
+		current["fields"].append(
+			_field_descriptor(df, doc.get(df.fieldname), df.fieldname in writable, extended=True)
+		)
+
+	return [section for section in sections if section["fields"]]
+
+
+def _record_title(meta, doc) -> str:
+	"""The document's display title: its title_field value, falling back to name."""
+	if meta.title_field:
+		return str(doc.get(meta.title_field) or doc.name)
+	return str(doc.name)
+
+
+# DocTypes needing a row-level check beyond frappe.has_permission before a record
+# page may read or write them.
+#
+# Employee is the load-bearing entry: it IS in _AREA_FORM_DOCTYPES, but the
+# dokosrh visibility rule (self + reports_to subtree) lives in
+# _visible_employee_names(), NOT in Frappe permissions. Without this guard a
+# manager holding Employee read permission could pull any employee's full record
+# through get_record, bypassing the boundary the Employee file enforces.
+_RECORD_EXTRA_GUARDS = {"Employee": _assert_can_view_employee}
+
+
+def _assert_record_access(doctype: str, name: str, perm: str) -> None:
+	"""Allow-list + Frappe permission + any row-level guard, for a record page."""
+	_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, perm, doc=name)
+	if guard := _RECORD_EXTRA_GUARDS.get(doctype):
+		guard(name)
+
+
+@frappe.whitelist()
+def get_record(doctype: str, name: str) -> dict:
+	"""Full read projection of one allow-listed document, for a record page.
+
+	Distinct from ``get_doctype_form_fields``, which answers "what may a create
+	dialog edit" (a flat, editable-only list). A page answers "what may this reader
+	see", grouped the way the doctype lays itself out, so it returns sections and
+	the wider _DISPLAY_FIELD_TYPES. ``modified`` is the optimistic-concurrency token
+	the client hands back to ``save_area_doc``.
+	"""
+	_assert_record_access(doctype, name, "read")
+	meta = frappe.get_meta(doctype)
+	doc = frappe.get_doc(doctype, name)
+	return {
+		"doctype": doctype,
+		"name": doc.name,
+		"title": _record_title(meta, doc),
+		"docstatus": doc.docstatus,
+		"is_submittable": bool(meta.is_submittable),
+		"modified": str(doc.modified),
+		"owner": doc.owner,
+		"creation": str(doc.creation),
+		"permissions": {
+			"read": True,  # implied by reaching here
+			"write": frappe.has_permission(doctype, ptype="write", doc=doc),
+			"submit": bool(meta.is_submittable) and frappe.has_permission(doctype, ptype="submit", doc=doc),
+			"cancel": bool(meta.is_submittable) and frappe.has_permission(doctype, ptype="cancel", doc=doc),
+			"delete": frappe.has_permission(doctype, ptype="delete", doc=doc),
+		},
+		"sections": _record_sections(meta, doc),
+		"child_tables": _child_table_descriptors(meta, doc),
+	}
+
+
+# ---------------------------------------------------------------------------
+# Record page key figures
+#
+# Only for figures that need AGGREGATION — anything readable straight off the
+# document is pulled from get_record's own sections by the client. Each callable
+# is written against exactly one doctype and takes no client input beyond the
+# record name, and every query inside goes through permission-checked
+# frappe.get_list so a figure can never widen what the caller may see.
+# ---------------------------------------------------------------------------
+
+
+def _leave_application_figures(name: str) -> dict:
+	row = frappe.db.get_value(
+		"Leave Application", name, ["employee", "leave_type", "from_date", "to_date"], as_dict=True
+	)
+	if not row:
+		return {}
+	year = getdate(row.from_date).year
+	taken = frappe.get_list(
+		"Leave Application",
+		filters={
+			"employee": row.employee,
+			"leave_type": row.leave_type,
+			"status": "Approved",
+			"docstatus": 1,
+			"from_date": ["between", [f"{year}-01-01", f"{year}-12-31"]],
+		},
+		fields=["total_leave_days"],
+		limit_page_length=0,
+	)
+	overlapping = frappe.get_list(
+		"Leave Application",
+		filters={
+			"name": ["!=", name],
+			"status": "Approved",
+			"docstatus": 1,
+			"from_date": ["<=", row.to_date],
+			"to_date": [">=", row.from_date],
+		},
+		fields=["name"],
+		limit_page_length=0,
+	)
+	return {
+		"taken_this_year": flt(sum(flt(r.total_leave_days) for r in taken), 1),
+		"others_away": len(overlapping),
+	}
+
+
+def _expense_claim_figures(name: str) -> dict:
+	row = frappe.db.get_value("Expense Claim", name, ["employee", "posting_date"], as_dict=True)
+	if not row:
+		return {}
+	year = getdate(row.posting_date).year
+	claims = frappe.get_list(
+		"Expense Claim",
+		filters={
+			"employee": row.employee,
+			"docstatus": 1,
+			"posting_date": ["between", [f"{year}-01-01", f"{year}-12-31"]],
+		},
+		fields=["total_claimed_amount", "total_amount_reimbursed"],
+		limit_page_length=0,
+	)
+	return {
+		"claimed_this_year": flt(sum(flt(r.total_claimed_amount) for r in claims), 2),
+		"reimbursed_this_year": flt(sum(flt(r.total_amount_reimbursed) for r in claims), 2),
+		"claims_this_year": len(claims),
+	}
+
+
+_RECORD_FIGURES = {
+	"Leave Application": _leave_application_figures,
+	"Expense Claim": _expense_claim_figures,
+}
+
+
+@frappe.whitelist()
+def get_record_figures(doctype: str, name: str) -> dict:
+	"""Aggregated key figures for a record page. ``{}`` for uncurated doctypes."""
+	_assert_record_access(doctype, name, "read")
+	provider = _RECORD_FIGURES.get(doctype)
+	return provider(name) if provider else {}
 
 
 def _child_table_descriptors(meta, doc=None) -> list[dict]:
@@ -1133,6 +1840,7 @@ def save_area_doc(
 	name: str | None = None,
 	values: dict | str | None = None,
 	children: dict | str | None = None,
+	modified: str | None = None,
 ) -> dict:
 	"""Create or update an allow-listed area document, including its child tables.
 
@@ -1141,14 +1849,28 @@ def save_area_doc(
 	scalar/child value to the caller's writable, editable-type fields. Permission is
 	checked (write, against the record on edit); the normal insert/save then enforces
 	Frappe's rules — no ignore_permissions.
+
+	``modified`` is an optional optimistic-concurrency token. The record page edits
+	one section at a time and sends only that section's changed fields, so two people
+	editing two different sections would otherwise clobber each other silently. The
+	create/edit dialog sends the whole form and omits the token, which stays valid.
 	"""
-	_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, "write", doc=name)
+	if name:
+		_assert_record_access(doctype, name, "write")
+	else:
+		_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, "write")
 	values = frappe.parse_json(values) if values else {}
 	children = frappe.parse_json(children) if children else {}
 
 	meta = frappe.get_meta(doctype)
 	writable = set(meta.get_permitted_fieldnames(permission_type="write"))
 	doc = frappe.get_doc(doctype, name) if name else frappe.new_doc(doctype)
+
+	if name and modified and str(doc.modified) != str(modified):
+		frappe.throw(
+			frappe._("This record was changed by someone else. Reload the page and try again."),
+			frappe.TimestampMismatchError,
+		)
 
 	for fieldname, value in values.items():
 		df = meta.get_field(fieldname)
@@ -1176,7 +1898,8 @@ def save_area_doc(
 		doc.save()
 	else:
 		doc.insert()
-	return {"name": doc.name}
+	# The refreshed token lets the record page keep editing without a full refetch.
+	return {"name": doc.name, "modified": str(doc.modified)}
 
 
 @frappe.whitelist()
