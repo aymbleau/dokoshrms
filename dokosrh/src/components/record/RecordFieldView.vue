@@ -7,6 +7,7 @@
 // for (Rating, Attach, Text Editor, Duration, …) — those come back from the server
 // flagged `editable: false`.
 import { computed } from "vue";
+import DOMPurify from "dompurify";
 import { Check, Minus, Paperclip, Star } from "lucide-vue-next";
 import StatusBadge from "@/components/StatusBadge.vue";
 import { hasRecordPage, recordRoute } from "@/utils/recordRoute";
@@ -43,6 +44,14 @@ const durationText = computed(() => {
 	const minutes = Math.floor((total % 3600) / 60);
 	return `${hours}h ${String(minutes).padStart(2, "0")}m`;
 });
+
+// Rich text is the one value rendered as MARKUP, so it is sanitised here rather
+// than trusted. Frappe does sanitise on write (BaseDocument._sanitize_content),
+// but that runs inside validate() and is skipped for fields flagged
+// `ignore_xss_filter`, for docs written through db_set / frappe.db.set_value, and
+// for rows imported or migrated straight into the table. Any of those reaches the
+// SPA as stored HTML with the user's full session behind it.
+const safeHtml = computed(() => DOMPurify.sanitize(String(value.value ?? "")));
 
 const text = computed(() => {
 	const raw = value.value;
@@ -123,11 +132,11 @@ const text = computed(() => {
 
 	<span v-else-if="field.fieldtype === 'Duration'">{{ durationText }}</span>
 
-	<!-- Rich text comes from Frappe already sanitised on write; render as a block. -->
+	<!-- eslint-disable-next-line vue/no-v-html -- sanitised above, see safeHtml. -->
 	<div
 		v-else-if="['Text Editor', 'Markdown Editor', 'HTML Editor'].includes(field.fieldtype)"
 		class="prose prose-sm max-w-none text-gray-800"
-		v-html="value"
+		v-html="safeHtml"
 	/>
 
 	<span
