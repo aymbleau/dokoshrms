@@ -1834,6 +1834,111 @@ def get_doctype_form_fields(doctype: str, name: str | None = None) -> dict:
 	}
 
 
+# What a list tab may filter and sort on. Wider than _EDITABLE_FIELD_TYPES on
+# purpose — a computed Percent or a Read Only field is perfectly good to filter by
+# even though no dialog will ever let you type into it. Only layout breaks, child
+# tables and blobs (which have no meaningful comparison) are out.
+_UNFILTERABLE_FIELD_TYPES = frozenset(
+	{
+		"Section Break",
+		"Column Break",
+		"Tab Break",
+		"Table",
+		"Table MultiSelect",
+		"HTML",
+		"Image",
+		"Button",
+		"Fold",
+		"Heading",
+		"Signature",
+		"Geolocation",
+		"Attach",
+		"Attach Image",
+		"Password",
+		"Barcode",
+	}
+)
+
+# Free-text search LIKEs every field it is given, so the set has to stay short:
+# each extra column is another OR against an unindexed string on every keystroke.
+_MAX_SEARCH_FIELDS = 6
+
+# Standard columns every doctype carries. Offered last — useful ("created this
+# month", "owned by me") but never what someone reaches for first.
+_STANDARD_FILTER_FIELDS = (
+	("name", "ID", "Data", None),
+	("owner", "Created By", "Link", "User"),
+	("creation", "Created On", "Datetime", None),
+	("modified", "Last Modified On", "Datetime", None),
+)
+
+
+def _search_fieldnames(meta, readable: set) -> list[str]:
+	"""The columns free-text search LIKEs across, best first.
+
+	`name` and the title field are what people actually type; the doctype's own
+	search_fields are the schema's opinion of the rest. Anything left is filled in
+	from short text columns already shown in list view, so the box finds what the
+	table displays.
+	"""
+	ordered = ["name"]
+	if meta.title_field and meta.title_field in readable:
+		ordered.append(meta.title_field)
+	for fieldname in (meta.search_fields or "").split(","):
+		fieldname = fieldname.strip()
+		if fieldname and fieldname in readable:
+			ordered.append(fieldname)
+	for df in meta.fields:
+		if len(ordered) >= _MAX_SEARCH_FIELDS:
+			break
+		if df.fieldtype not in ("Data", "Small Text", "Link", "Select"):
+			continue
+		if df.hidden or not df.in_list_view or df.fieldname not in readable:
+			continue
+		ordered.append(df.fieldname)
+	# dict.fromkeys de-duplicates while keeping the priority order above.
+	return list(dict.fromkeys(ordered))[:_MAX_SEARCH_FIELDS]
+
+
+@frappe.whitelist()
+def get_list_view_fields(doctype: str) -> dict:
+	"""What a /dokosrh list tab may filter, sort and search on.
+
+	Separate from get_doctype_form_fields because the two answer different
+	questions: that one describes what may be WRITTEN, this one what may be
+	QUERIED, and the second set is the wider of the two.
+
+	Restricted to the same area allow-list, and to the caller's readable
+	fieldnames — so a permlevel-restricted field can never be used to probe values
+	the caller is not allowed to see.
+	"""
+	_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, "read")
+	meta = frappe.get_meta(doctype)
+	readable = set(meta.get_permitted_fieldnames(permission_type="read"))
+
+	fields = [
+		{
+			"fieldname": df.fieldname,
+			"label": frappe._(df.label) if df.label else df.fieldname,
+			"fieldtype": df.fieldtype,
+			"options": df.options,
+		}
+		for df in meta.fields
+		if df.fieldtype not in _UNFILTERABLE_FIELD_TYPES and not df.hidden and df.fieldname in readable
+	]
+	fields += [
+		{"fieldname": fieldname, "label": frappe._(label), "fieldtype": fieldtype, "options": options}
+		for fieldname, label, fieldtype, options in _STANDARD_FILTER_FIELDS
+	]
+
+	return {
+		"doctype": doctype,
+		"title_field": meta.title_field or "name",
+		"fields": fields,
+		"search_fields": _search_fieldnames(meta, readable),
+	}
+
+
 @frappe.whitelist()
 def save_area_doc(
 	doctype: str,
