@@ -79,7 +79,7 @@ async function withdraw(leave) {
 		<template v-else>
 			<!-- Balances -->
 			<section>
-				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-700">
+				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
 					{{ __("Balance") }}
 				</h3>
 				<AppEmptyState
@@ -92,15 +92,15 @@ async function withdraw(leave) {
 					<div
 						v-for="[type, bal] in balances"
 						:key="type"
-						class="rounded-lg border border-gray-200 bg-white p-4"
+						class="rounded-lg border border-outline-gray-2 bg-white p-4"
 					>
-						<div class="truncate text-xs font-medium text-gray-500" :title="type">
+						<div class="truncate text-xs font-medium text-ink-gray-5" :title="type">
 							{{ __(type) }}
 						</div>
-						<div class="mt-1 text-2xl font-semibold text-gray-900">
+						<div class="mt-1 text-2xl font-semibold text-ink-gray-9">
 							{{ formatNumber(bal.balance_leaves, 1) }}
 						</div>
-						<div class="text-xs text-gray-500">
+						<div class="text-xs text-ink-gray-5">
 							{{ __("of {0} allocated", [formatNumber(bal.allocated_leaves, 1)]) }}
 						</div>
 					</div>
@@ -112,20 +112,20 @@ async function withdraw(leave) {
 
 			<!-- Upcoming -->
 			<section v-if="upcomingLeaves.length">
-				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-700">
+				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
 					{{ __("Upcoming leaves") }}
 				</h3>
 				<ul class="space-y-2">
 					<li
 						v-for="leave in upcomingLeaves"
 						:key="leave.name"
-						class="flex items-center justify-between gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5"
+						class="flex items-center justify-between gap-3 rounded-lg border border-outline-gray-2 bg-white px-3 py-2.5"
 					>
 						<div class="min-w-0">
-							<div class="truncate text-sm font-medium text-gray-900">
+							<div class="truncate text-sm font-medium text-ink-gray-9">
 								{{ __(leave.leave_type) }}
 							</div>
-							<div class="text-xs text-gray-500">
+							<div class="text-xs text-ink-gray-5">
 								{{ formatDateRange(leave.from_date, leave.to_date) }}
 							</div>
 						</div>
@@ -136,12 +136,12 @@ async function withdraw(leave) {
 
 			<!-- History -->
 			<section>
-				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-700">
+				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
 					{{ __("My requests") }}
 				</h3>
 				<div
 					v-if="myLeaves.loading && !leaves.length"
-					class="py-6 text-center text-gray-500"
+					class="py-6 text-center text-ink-gray-5"
 				>
 					{{ __("Loading…") }}
 				</div>
@@ -155,17 +155,17 @@ async function withdraw(leave) {
 					<li
 						v-for="leave in leaves"
 						:key="leave.name"
-						class="flex items-center justify-between gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5"
+						class="flex items-center justify-between gap-3 rounded-lg border border-outline-gray-2 bg-white px-3 py-2.5"
 					>
 						<div class="min-w-0">
-							<div class="truncate text-sm font-medium text-gray-900">
+							<div class="truncate text-sm font-medium text-ink-gray-9">
 								{{ __(leave.leave_type) }}
-								<span class="font-normal text-gray-500">
+								<span class="font-normal text-ink-gray-5">
 									· {{ formatNumber(leave.total_leave_days, 1) }}
 									{{ __("day(s)") }}
 								</span>
 							</div>
-							<div class="text-xs text-gray-500">
+							<div class="text-xs text-ink-gray-5">
 								{{ formatDateRange(leave.from_date, leave.to_date) }}
 								<span v-if="leave.posting_date">
 									· {{ __("requested {0}", [formatDate(leave.posting_date)]) }}

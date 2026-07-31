@@ -149,7 +149,7 @@ function clearAll() {
 					{{ __("Filters") }}
 					<template v-if="count" #suffix>
 						<span
-							class="flex h-4 min-w-4 items-center justify-center rounded bg-white px-1 text-xs font-medium tabular-nums text-gray-800"
+							class="flex h-4 min-w-4 items-center justify-center rounded bg-white px-1 text-xs font-medium tabular-nums text-ink-gray-8"
 						>
 							{{ count }}
 						</span>
@@ -158,7 +158,7 @@ function clearAll() {
 				<Button
 					v-if="count"
 					variant="subtle"
-					class="rounded-l-none border-l border-gray-300"
+					class="rounded-l-none border-l border-outline-gray-3"
 					:aria-label="__('Clear all filters')"
 					@click.stop="clearAll"
 				>
@@ -171,14 +171,14 @@ function clearAll() {
 			<div
 				role="group"
 				:aria-label="__('Filters')"
-				class="my-2 max-h-[70vh] min-w-80 overflow-y-auto rounded-lg border border-gray-200 bg-white p-3 shadow-xl sm:min-w-[34rem]"
+				class="my-2 max-h-[70vh] min-w-80 overflow-y-auto rounded-lg border border-outline-gray-2 bg-white p-3 shadow-xl sm:min-w-[34rem]"
 			>
-				<p v-if="loading && !fields.length" class="py-2 text-sm text-gray-500">
+				<p v-if="loading && !fields.length" class="py-2 text-sm text-ink-gray-5">
 					{{ __("Loading…") }}
 				</p>
 
 				<template v-else>
-					<p v-if="!rows.length" class="pb-3 text-sm text-gray-500">
+					<p v-if="!rows.length" class="pb-3 text-sm text-ink-gray-5">
 						{{ __("No filter yet. Pick a field to narrow this list.") }}
 					</p>
 
@@ -191,7 +191,7 @@ function clearAll() {
 							:aria-label="index === 0 ? __('First condition') : __('And condition')"
 							class="flex flex-wrap items-end gap-2"
 						>
-							<span class="pb-1.5 text-xs uppercase tracking-wide text-gray-500">
+							<span class="pb-1.5 text-xs uppercase tracking-wide text-ink-gray-5">
 								{{ index === 0 ? __("Where") : __("And") }}
 							</span>
 

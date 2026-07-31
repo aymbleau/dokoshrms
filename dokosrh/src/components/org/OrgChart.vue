@@ -51,7 +51,7 @@ function onRootDrop() {
 
 <template>
 	<div>
-		<div v-if="orgRoots.loading && !roots.length" class="py-8 text-center text-gray-500">
+		<div v-if="orgRoots.loading && !roots.length" class="py-8 text-center text-ink-gray-5">
 			{{ __("Loading…") }}
 		</div>
 		<AppEmptyState
@@ -61,7 +61,7 @@ function onRootDrop() {
 			:description="__('There is no one to show in the org chart.')"
 		/>
 		<div v-else class="overflow-x-auto pb-4">
-			<p v-if="editable" class="mb-3 text-xs text-gray-500">
+			<p v-if="editable" class="mb-3 text-xs text-ink-gray-5">
 				{{ __("Drag a card onto a manager to reassign who they report to.") }}
 			</p>
 
@@ -72,8 +72,8 @@ function onRootDrop() {
 				class="mb-3 rounded-lg border-2 border-dashed px-3 py-2 text-center text-xs transition"
 				:class="
 					overRoot
-						? 'border-gray-500 bg-gray-50 text-gray-700'
-						: 'border-gray-300 text-gray-400'
+						? 'border-outline-gray-4 bg-surface-gray-2 text-ink-gray-7'
+						: 'border-outline-gray-3 text-ink-gray-4'
 				"
 				@dragover.prevent="overRoot = true"
 				@dragleave="overRoot = false"

@@ -85,17 +85,17 @@ async function submitRequest() {
 					:title="__('No articles')"
 					:description="__('Nothing published matches your search yet.')"
 				/>
-				<ul v-else class="divide-y divide-gray-100">
+				<ul v-else class="divide-y divide-outline-gray-1">
 					<li v-for="article in articles" :key="article.name" class="py-2">
 						<a
 							:href="`/helpdesk/kb-public/articles/${article.name}`"
 							target="_blank"
 							rel="noopener"
-							class="rounded text-sm text-gray-800 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+							class="rounded text-sm text-ink-gray-8 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 						>
 							{{ article.title }}
 						</a>
-						<p v-if="article.category" class="text-xs text-gray-500">
+						<p v-if="article.category" class="text-xs text-ink-gray-5">
 							{{ article.category }}
 						</p>
 					</li>
@@ -109,15 +109,15 @@ async function submitRequest() {
 					:title="__('No requests yet')"
 					:description="__('Raise a request and the HR team will pick it up.')"
 				/>
-				<ul v-else class="divide-y divide-gray-100">
+				<ul v-else class="divide-y divide-outline-gray-1">
 					<li
 						v-for="ticket in tickets"
 						:key="ticket.name"
 						class="flex flex-wrap items-center justify-between gap-2 py-2"
 					>
 						<div class="min-w-0">
-							<p class="truncate text-sm text-gray-800">{{ ticket.subject }}</p>
-							<p class="text-xs text-gray-500">
+							<p class="truncate text-sm text-ink-gray-8">{{ ticket.subject }}</p>
+							<p class="text-xs text-ink-gray-5">
 								{{ ticket.ticket_type || __("Uncategorised") }} ·
 								{{ formatDate(ticket.creation) }}
 							</p>

@@ -13,10 +13,13 @@ const props = defineProps({
 	values: { type: Object, default: () => ({}) },
 });
 
+// Drop any subtitle part that just repeats the title: most doctypes' title_field
+// is employee_name, which is also the natural first subtitle field, and echoing it
+// immediately underneath reads like a rendering mistake.
 const subtitle = computed(() =>
 	(props.view.hero?.subtitle || [])
 		.map((fieldname) => props.values[fieldname])
-		.filter(Boolean)
+		.filter((value) => value && String(value) !== String(props.record.title))
 		.join(" · "),
 );
 
@@ -40,19 +43,21 @@ const docstatusTheme = computed(
 
 <template>
 	<div
-		class="rounded-lg border border-[var(--area-line,theme(colors.gray.200))] bg-[var(--area-tint,theme(colors.white))] p-4"
+		class="rounded-lg border border-[var(--area-line,theme(colors.outline.gray.2))] bg-[var(--area-tint,theme(colors.surface.white))] p-4"
 	>
 		<div class="flex flex-wrap items-start justify-between gap-3">
 			<div class="min-w-0">
 				<p
-					class="text-xs font-medium uppercase tracking-wide text-[var(--area-ink,theme(colors.gray.500))]"
+					class="text-xs font-medium uppercase tracking-wide text-[var(--area-ink,theme(colors.ink.gray.5))]"
 				>
 					{{ __(record.doctype) }}
 				</p>
-				<h2 class="mt-0.5 truncate text-lg font-semibold text-gray-900">
+				<h2 class="mt-0.5 truncate text-lg font-semibold text-ink-gray-9">
 					{{ record.title }}
 				</h2>
-				<p v-if="subtitle" class="mt-0.5 truncate text-sm text-gray-600">{{ subtitle }}</p>
+				<p v-if="subtitle" class="mt-0.5 truncate text-sm text-ink-gray-6">
+					{{ subtitle }}
+				</p>
 			</div>
 
 			<div class="flex flex-wrap items-center gap-2">
@@ -63,18 +68,18 @@ const docstatusTheme = computed(
 			</div>
 		</div>
 
-		<dl class="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-xs text-gray-500">
+		<dl class="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-xs text-ink-gray-5">
 			<div class="flex gap-1">
 				<dt>{{ __("ID") }}</dt>
-				<dd class="font-medium text-gray-700">{{ record.name }}</dd>
+				<dd class="font-medium text-ink-gray-7">{{ record.name }}</dd>
 			</div>
 			<div class="flex gap-1">
 				<dt>{{ __("Created") }}</dt>
-				<dd class="font-medium text-gray-700">{{ formatDate(record.creation) }}</dd>
+				<dd class="font-medium text-ink-gray-7">{{ formatDate(record.creation) }}</dd>
 			</div>
 			<div class="flex gap-1">
 				<dt>{{ __("Last modified") }}</dt>
-				<dd class="font-medium text-gray-700">{{ formatDate(record.modified) }}</dd>
+				<dd class="font-medium text-ink-gray-7">{{ formatDate(record.modified) }}</dd>
 			</div>
 		</dl>
 	</div>

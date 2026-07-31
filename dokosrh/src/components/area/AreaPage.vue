@@ -89,7 +89,7 @@ onMounted(() => {
 
 			<!-- Tab bar (router-driven, deep-linkable) -->
 			<nav
-				class="flex gap-1 overflow-x-auto border-b border-gray-200"
+				class="flex gap-1 overflow-x-auto border-b border-outline-gray-2"
 				:aria-label="area.label"
 			>
 				<router-link
@@ -100,8 +100,8 @@ onMounted(() => {
 					class="whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 					:class="
 						activeTab && activeTab.name === tab.name
-							? 'border-[var(--area-ink,theme(colors.gray.900))] text-[var(--area-ink,theme(colors.gray.900))]'
-							: 'border-transparent text-gray-500 hover:text-gray-800'
+							? 'border-[var(--area-ink,theme(colors.ink.gray.9))] text-[var(--area-ink,theme(colors.ink.gray.9))]'
+							: 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'
 					"
 				>
 					{{ tab.label }}

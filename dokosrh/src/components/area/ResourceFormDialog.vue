@@ -98,7 +98,7 @@ async function save() {
 <template>
 	<Dialog v-model="open" :options="{ title: dialogTitle, size: '3xl' }">
 		<template #body-content>
-			<div v-if="schema.loading" class="py-8 text-center text-gray-500">
+			<div v-if="schema.loading" class="py-8 text-center text-ink-gray-5">
 				{{ __("Loading…") }}
 			</div>
 			<div v-else class="space-y-6">
@@ -115,9 +115,9 @@ async function save() {
 				<fieldset
 					v-for="table in childTables"
 					:key="table.fieldname"
-					class="rounded-lg border border-gray-200 p-3"
+					class="rounded-lg border border-outline-gray-2 p-3"
 				>
-					<legend class="px-1 text-sm font-semibold text-gray-700">
+					<legend class="px-1 text-sm font-semibold text-ink-gray-7">
 						{{ table.label }}
 					</legend>
 					<div
@@ -149,7 +149,7 @@ async function save() {
 					</Button>
 					<p
 						v-else-if="!childForms[table.fieldname]?.length"
-						class="text-sm text-gray-400"
+						class="text-sm text-ink-gray-4"
 					>
 						{{ __("No rows") }}
 					</p>

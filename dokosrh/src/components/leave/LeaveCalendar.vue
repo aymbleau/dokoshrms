@@ -83,7 +83,7 @@ function dayClass(day) {
 		return `${statusSoft(leave.status)} font-medium${pending}`;
 	}
 	if (holidayOn(day)) return statusSoft("Holiday") + " font-medium";
-	return "text-gray-800 hover:bg-gray-50";
+	return "text-ink-gray-8 hover:bg-surface-gray-2";
 }
 
 function dayAriaLabel(day) {
@@ -151,17 +151,17 @@ function onRequestSubmitted() {
 
 <template>
 	<section>
-		<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-700">
+		<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
 			{{ __("Leave calendar") }}
 		</h3>
 
-		<div class="rounded-lg border border-gray-200 bg-white p-4">
+		<div class="rounded-lg border border-outline-gray-2 bg-white p-4">
 			<!-- Month navigation -->
 			<div class="mb-4 flex items-center justify-between">
 				<Button variant="ghost" :aria-label="__('Previous month')" @click="prevMonth">
 					<ChevronLeft class="h-4 w-4" />
 				</Button>
-				<span class="text-sm font-semibold text-gray-900">{{ monthLabel }}</span>
+				<span class="text-sm font-semibold text-ink-gray-9">{{ monthLabel }}</span>
 				<Button variant="ghost" :aria-label="__('Next month')" @click="nextMonth">
 					<ChevronRight class="h-4 w-4" />
 				</Button>
@@ -172,7 +172,7 @@ function onRequestSubmitted() {
 				<div
 					v-for="(day, i) in DAYS"
 					:key="'dow-' + i"
-					class="flex justify-center text-xs font-medium text-gray-500"
+					class="flex justify-center text-xs font-medium text-ink-gray-5"
 					role="columnheader"
 				>
 					{{ day }}
@@ -192,17 +192,17 @@ function onRequestSubmitted() {
 						{{ day }}
 						<span
 							v-if="holidayOn(day) && !leaveOn(day)"
-							class="absolute bottom-1 h-1 w-1 rounded-full bg-gray-400"
+							class="absolute bottom-1 h-1 w-1 rounded-full bg-surface-gray-6"
 							aria-hidden="true"
 						/>
 					</button>
 				</div>
 			</div>
 
-			<hr class="my-4 border-gray-100" />
+			<hr class="my-4 border-outline-gray-1" />
 
 			<!-- Legend -->
-			<ul class="flex flex-wrap justify-around gap-2 text-xs font-medium text-gray-500">
+			<ul class="flex flex-wrap justify-around gap-2 text-xs font-medium text-ink-gray-5">
 				<li class="flex items-center gap-1.5">
 					<span class="h-3 w-3 rounded-full bg-green-600" aria-hidden="true" />
 					{{ __("Approved") }}
@@ -215,7 +215,7 @@ function onRequestSubmitted() {
 					{{ __("Pending") }}
 				</li>
 				<li class="flex items-center gap-1.5">
-					<span class="h-3 w-3 rounded-full bg-gray-200" aria-hidden="true" />
+					<span class="h-3 w-3 rounded-full bg-surface-gray-4" aria-hidden="true" />
 					{{ __("Holiday") }}
 				</li>
 			</ul>
@@ -228,32 +228,32 @@ function onRequestSubmitted() {
 				<div v-if="selectedLeave" class="space-y-4">
 					<div class="flex items-center gap-2">
 						<StatusBadge :status="selectedLeave.status" />
-						<span class="text-sm font-medium text-gray-500">
+						<span class="text-sm font-medium text-ink-gray-5">
 							{{ __(selectedLeave.leave_type) }}
 						</span>
 					</div>
-					<dl class="space-y-2 rounded-lg bg-gray-50 p-3 text-sm">
+					<dl class="space-y-2 rounded-lg bg-surface-gray-2 p-3 text-sm">
 						<div class="flex justify-between">
-							<dt class="text-gray-500">{{ __("Duration") }}</dt>
-							<dd class="font-medium text-gray-900">
+							<dt class="text-ink-gray-5">{{ __("Duration") }}</dt>
+							<dd class="font-medium text-ink-gray-9">
 								{{ selectedLeave.total_leave_days }} {{ __("day(s)") }}
 							</dd>
 						</div>
 						<div class="flex justify-between">
-							<dt class="text-gray-500">{{ __("From → To") }}</dt>
-							<dd class="font-medium text-gray-900">
+							<dt class="text-ink-gray-5">{{ __("From → To") }}</dt>
+							<dd class="font-medium text-ink-gray-9">
 								{{ rangeLabel(selectedLeave.from_date, selectedLeave.to_date) }}
 							</dd>
 						</div>
 						<div v-if="selectedLeave.leave_approver" class="flex justify-between">
-							<dt class="text-gray-500">{{ __("Approver") }}</dt>
-							<dd class="font-medium text-gray-900">
+							<dt class="text-ink-gray-5">{{ __("Approver") }}</dt>
+							<dd class="font-medium text-ink-gray-9">
 								{{ selectedLeave.leave_approver }}
 							</dd>
 						</div>
 						<div
 							v-if="selectedLeave.description"
-							class="border-t border-gray-200 pt-2 text-gray-700"
+							class="border-t border-outline-gray-2 pt-2 text-ink-gray-7"
 						>
 							{{ selectedLeave.description }}
 						</div>
@@ -262,18 +262,18 @@ function onRequestSubmitted() {
 
 				<!-- Holiday -->
 				<div v-else-if="selectedHoliday" class="space-y-2">
-					<div class="flex items-center gap-2 text-sm font-semibold text-gray-700">
+					<div class="flex items-center gap-2 text-sm font-semibold text-ink-gray-7">
 						<CalendarDays class="h-4 w-4" />
 						{{ __("Holiday") }}
 					</div>
-					<p class="rounded-lg bg-gray-50 p-3 text-sm text-gray-800">
+					<p class="rounded-lg bg-surface-gray-2 p-3 text-sm text-ink-gray-8">
 						{{ __(selectedHoliday.description) || __("Holiday") }}
 					</p>
 				</div>
 
 				<!-- Free day -->
 				<div v-else class="space-y-4">
-					<p class="text-sm text-gray-500">
+					<p class="text-sm text-ink-gray-5">
 						{{ __("No leave requested or holiday scheduled for this day.") }}
 					</p>
 				</div>

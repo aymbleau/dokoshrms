@@ -89,12 +89,12 @@ async function raiseTrainingNeed(row) {
 			>
 				{{ __("Essential skills only") }}
 			</Button>
-			<span v-if="total" class="ml-auto text-sm text-gray-500">
+			<span v-if="total" class="ml-auto text-sm text-ink-gray-5">
 				{{ __("{0} gaps").replace("{0}", total) }}
 			</span>
 		</div>
 
-		<div v-if="gap.loading && !rows.length" class="py-8 text-center text-gray-500">
+		<div v-if="gap.loading && !rows.length" class="py-8 text-center text-ink-gray-5">
 			{{ __("Loading…") }}
 		</div>
 		<AppEmptyState
@@ -108,12 +108,12 @@ async function raiseTrainingNeed(row) {
 			"
 		/>
 
-		<div v-else class="overflow-hidden rounded-lg border border-gray-200 bg-white">
+		<div v-else class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
 			<div class="overflow-x-auto">
 				<table class="w-full text-sm">
 					<thead>
 						<tr
-							class="border-b border-gray-200 bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500"
+							class="border-b border-outline-gray-2 bg-surface-gray-2 text-left text-xs uppercase tracking-wide text-ink-gray-5"
 						>
 							<th scope="col" class="px-3 py-2 font-medium">{{ __("Employee") }}</th>
 							<th scope="col" class="px-3 py-2 font-medium">
@@ -134,28 +134,32 @@ async function raiseTrainingNeed(row) {
 						<tr
 							v-for="(row, index) in rows"
 							:key="`${row.employee}-${row.skill}-${index}`"
-							class="border-b border-gray-100 last:border-0"
+							class="border-b border-outline-gray-1 last:border-0"
 						>
-							<td class="px-3 py-2 text-gray-800">{{ row.employee_name }}</td>
-							<td class="px-3 py-2 text-gray-500">{{ row.job_profile }}</td>
-							<td class="px-3 py-2 text-gray-800">
+							<td class="px-3 py-2 text-ink-gray-8">{{ row.employee_name }}</td>
+							<td class="px-3 py-2 text-ink-gray-5">{{ row.job_profile }}</td>
+							<td class="px-3 py-2 text-ink-gray-8">
 								{{ row.skill }}
 								<!-- Essential skills carry the badge, so severity is not colour-only. -->
 								<BBadge v-if="row.is_essential" theme="orange" class="ml-1">
 									{{ __("Essential") }}
 								</BBadge>
 							</td>
-							<td class="px-3 py-2 text-gray-500">{{ row.required_level_label }}</td>
-							<td class="px-3 py-2 text-gray-500">{{ row.current_level_label }}</td>
+							<td class="px-3 py-2 text-ink-gray-5">
+								{{ row.required_level_label }}
+							</td>
+							<td class="px-3 py-2 text-ink-gray-5">
+								{{ row.current_level_label }}
+							</td>
 							<td
-								class="px-3 py-2 text-right font-medium tabular-nums text-gray-900"
+								class="px-3 py-2 text-right font-medium tabular-nums text-ink-gray-9"
 							>
 								{{ row.gap }}
 							</td>
 							<td class="px-3 py-2 text-right">
 								<span
 									v-if="raisedFor.has(rowKey(row))"
-									class="text-xs text-gray-500"
+									class="text-xs text-ink-gray-5"
 								>
 									{{ __("Need raised") }}
 								</span>
@@ -178,7 +182,7 @@ async function raiseTrainingNeed(row) {
 			</div>
 		</div>
 
-		<p v-if="truncated" class="text-xs text-gray-500">
+		<p v-if="truncated" class="text-xs text-ink-gray-5">
 			{{ __("Only the largest gaps are shown. Narrow the filters to see the rest.") }}
 		</p>
 	</div>

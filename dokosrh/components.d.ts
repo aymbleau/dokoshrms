@@ -48,6 +48,7 @@ declare module 'vue' {
     RecordHero: typeof import('./src/components/record/RecordHero.vue')['default']
     RecordRelatedPanel: typeof import('./src/components/record/RecordRelatedPanel.vue')['default']
     RecordSection: typeof import('./src/components/record/RecordSection.vue')['default']
+    RecordSections: typeof import('./src/components/record/RecordSections.vue')['default']
     ReportsTab: typeof import('./src/components/analytics/ReportsTab.vue')['default']
     ResourceFormDialog: typeof import('./src/components/area/ResourceFormDialog.vue')['default']
     ResourceListTab: typeof import('./src/components/area/ResourceListTab.vue')['default']

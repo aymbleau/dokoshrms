@@ -14,9 +14,9 @@ defineProps({
 
 <template>
 	<div class="flex flex-col items-center justify-center gap-2 py-8 text-center">
-		<BIcon v-if="icon" :name="icon" class="h-8 w-8 text-gray-400" />
-		<p v-if="title" class="text-sm font-medium text-gray-900">{{ title }}</p>
-		<p v-if="description" class="text-xs text-gray-500">{{ description }}</p>
+		<BIcon v-if="icon" :name="icon" class="h-8 w-8 text-ink-gray-4" />
+		<p v-if="title" class="text-sm font-medium text-ink-gray-9">{{ title }}</p>
+		<p v-if="description" class="text-xs text-ink-gray-5">{{ description }}</p>
 		<slot />
 	</div>
 </template>

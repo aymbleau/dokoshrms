@@ -76,7 +76,7 @@ function onDrop() {
 			<div
 				role="button"
 				tabindex="0"
-				class="org-card flex w-48 cursor-pointer items-center gap-3 rounded-lg border border-gray-200 bg-white p-3 text-left transition hover:border-gray-300 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
+				class="org-card flex w-48 cursor-pointer items-center gap-3 rounded-lg border border-outline-gray-2 bg-white p-3 text-left transition hover:border-outline-gray-3 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 				:class="{
 					'org-card--dragging': isDragging,
 					'org-card--drop': isDropTarget,
@@ -95,15 +95,15 @@ function onDrop() {
 			>
 				<BAvatar :label="node.name" :image="node.image" size="lg" />
 				<div class="min-w-0">
-					<div class="truncate text-sm font-medium text-gray-900">{{ node.name }}</div>
-					<div class="truncate text-xs text-gray-500">{{ node.title || __("—") }}</div>
+					<div class="truncate text-sm font-medium text-ink-gray-9">{{ node.name }}</div>
+					<div class="truncate text-xs text-ink-gray-5">{{ node.title || __("—") }}</div>
 				</div>
 			</div>
 
 			<button
 				v-if="node.expandable"
 				type="button"
-				class="mt-1 flex items-center gap-1 rounded px-2 py-0.5 text-xs text-gray-500 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
+				class="mt-1 flex items-center gap-1 rounded px-2 py-0.5 text-xs text-ink-gray-5 hover:bg-surface-gray-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 				:aria-expanded="expanded"
 				:aria-label="expanded ? __('Collapse reports') : __('Show reports')"
 				@click="toggle"
@@ -115,7 +115,7 @@ function onDrop() {
 
 		<div
 			v-if="expanded && childrenResource.loading"
-			class="py-2 text-center text-xs text-gray-400"
+			class="py-2 text-center text-xs text-ink-gray-4"
 		>
 			{{ __("Loading…") }}
 		</div>
