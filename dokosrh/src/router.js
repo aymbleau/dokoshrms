@@ -44,12 +44,23 @@ const routes = [
 		meta: { title: "Directory" },
 	},
 	{
-		// Manager/HR drill-down into a visible employee. Authorisation is enforced
-		// server-side by get_employee_profile, so no requiresHR meta here.
-		path: "/directory/:employee",
+		// The Employee file. Authorisation is enforced server-side by
+		// get_employee_file / get_employee_file_tab, so no requiresHR meta here.
+		// The optional :tab makes each section of the file deep-linkable; the old
+		// /directory/:employee URL still works and lands on the first tab.
+		path: "/directory/:employee/:tab?",
 		name: "EmployeeDetail",
 		component: () => import("@/pages/EmployeeDetail.vue"),
 		meta: { title: "Employee" },
+	},
+	{
+		// Generic record page. No requiresHR: an employee opens their own leave
+		// request here too — get_record enforces the allow-list and permissions.
+		// The slug (not the raw doctype) keeps the URL shareable.
+		path: "/r/:slug/:name",
+		name: "Record",
+		component: () => import("@/pages/RecordPage.vue"),
+		meta: { title: "Record" },
 	},
 	// HR area pages (one per ported workspace). The optional :tab param selects the
 	// active tab so each list is deep-linkable; AreaPage falls back to the first tab.

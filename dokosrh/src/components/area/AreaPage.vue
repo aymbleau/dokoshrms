@@ -79,7 +79,8 @@ onMounted(() => {
 			</template>
 		</BHeader>
 
-		<div class="space-y-4">
+		<!-- data-area tints every descendant that opts into the --area-* properties. -->
+		<div :data-area="area.key" class="space-y-4">
 			<AreaSummaryRow
 				v-if="area.summary"
 				:items="summaryItems"
@@ -99,7 +100,7 @@ onMounted(() => {
 					class="whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 					:class="
 						activeTab && activeTab.name === tab.name
-							? 'border-gray-900 text-gray-900'
+							? 'border-[var(--area-ink,theme(colors.gray.900))] text-[var(--area-ink,theme(colors.gray.900))]'
 							: 'border-transparent text-gray-500 hover:text-gray-800'
 					"
 				>
