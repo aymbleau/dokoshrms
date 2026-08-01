@@ -1,6 +1,7 @@
 # Copyright (c) 2022, Dokos SAS and Contributors
 # License: See license.txt
 
+import datetime
 import math
 from datetime import timedelta
 from typing import Optional
@@ -29,8 +30,10 @@ from hrms.hr.doctype.leave_policy_assignment.leave_policy_assignment import (
 from hrms.hr.utils import (
 	create_additional_leave_ledger_entry,
 	get_earned_leaves,
+	get_expected_allocation_date_for_period,
 	get_holidays_for_employee,
 	get_leave_allocations,
+	get_sub_period_start_and_end,
 	round_earned_leaves,
 )
 
@@ -157,24 +160,55 @@ class EarnedLeaveCalculator:
 		self.earned_leaves = 0
 		self.allocate_immediately = allocate_immediately
 
-		self.divide_by_frequency = {"Yearly": 1, "Half-Yearly": 6, "Quarterly": 4, "Monthly": 12}
+		# Number of accrual events per year. Must match hrms.hr.utils.get_monthly_earned_leave
+		# and get_monthly_earned_leave() below — a divergence here silently changes the rate.
+		self.divide_by_frequency = {"Yearly": 1, "Half-Yearly": 2, "Quarterly": 4, "Monthly": 12}
+
+	def is_allocation_date(self, today):
+		"""Whether `today` is the day this leave type is due to accrue on.
+
+		Gated on the date being processed, not on the wall clock: allocate_earned_leaves(date=X)
+		is how a missed run is backfilled, and comparing against nowdate() made that a silent
+		no-op unless the caller also set frappe.flags.current_date (which only tests do).
+
+		The shipped frequencies delegate to the core helper, which knows a Quarterly type accrues
+		on a quarter boundary — the previous day-only gate fired at every month end for them, so
+		a quarterly type accrued its full quarterly amount twelve times a year. The congés payés
+		modes accrue monthly by law and stay on the plain allocate_on_day gate.
+		"""
+		allocate_on_day = self.leave_type.allocate_on_day
+		frequency = self.leave_type.earned_leave_frequency
+
+		if frequency in self.divide_by_frequency:
+			try:
+				return (
+					get_expected_allocation_date_for_period(
+						frequency, allocate_on_day, today, self.get_date_of_joining()
+					)
+					== today
+				)
+			except KeyError:
+				# e.g. Quarterly + "Date of Joining": not a combination core supports. Fall
+				# through to the day-based gate rather than skipping the accrual entirely.
+				pass
+
+		if allocate_on_day == "First Day":
+			return today == get_first_day(today)
+
+		if allocate_on_day == "Last Day":
+			return today == get_last_day(today)
+
+		if allocate_on_day == "Date of Joining":
+			return today.day == getdate(self.get_date_of_joining()).day
+
+		return True
+
+	def get_date_of_joining(self):
+		return frappe.db.get_value("Employee", self.allocation.employee, "date_of_joining")
 
 	def calculate_allocation(self):
-		if not self.allocate_immediately:
-			if self.leave_type.allocate_on_day == "First Day" and getdate(nowdate()) != get_first_day(
-				getdate(nowdate())
-			):
-				return
-
-			elif self.leave_type.allocate_on_day == "Last Day" and getdate(nowdate()) != get_last_day(
-				getdate(nowdate())
-			):
-				return
-
-			elif self.leave_type.allocate_on_day == "Date of Joining":
-				date_of_joining = frappe.db.get_value("Employee", self.allocation.employee, "date_of_joining")
-				if getdate(nowdate()).day != getdate(date_of_joining).day:
-					return
+		if not self.allocate_immediately and not self.is_allocation_date(self.parent.today):
+			return
 
 		if self.allocation.leave_policy_assignment and self.allocation.leave_policy:
 			leave_policy = (
@@ -203,47 +237,72 @@ class EarnedLeaveCalculator:
 			elif self.leave_type.earned_leave_frequency == "Congés payés sur jours ouvrés":
 				self.conges_payes_ouvres()
 
-			elif self.leave_type.earned_leave_frequency in (
-				"Monthly",
-				"Quarterly",
-				"Half-Yearly",
-				"Yearly",
-			):
-				self.earned_leaves = (
-					flt(self.annual_allocation)
-					/ self.divide_by_frequency[self.leave_type.earned_leave_frequency]
+			elif self.leave_type.earned_leave_frequency in self.divide_by_frequency:
+				# Delegate to the shared helper so pro-rating on the joining sub-period and the
+				# documented `rounding` values ("", "0.25", "0.5", "1.0") behave exactly as they
+				# do outside France. The previous inline computation compared `rounding` against
+				# "None" — never a stored value — so an *unrounded* leave type fell through to
+				# the else branch and was silently rounded to a whole day, and "0.25" was ignored.
+				period_start, period_end = get_sub_period_start_and_end(
+					self.parent.today, self.leave_type.earned_leave_frequency
 				)
-				if self.leave_type.rounding == "None":
-					pass
-				elif self.leave_type.rounding == "0.5":
-					self.earned_leaves = round(self.earned_leaves * 2) / 2
-				else:
-					self.earned_leaves = round(self.earned_leaves)
+				self.earned_leaves = get_monthly_earned_leave(
+					self.get_date_of_joining(),
+					self.annual_allocation,
+					self.leave_type.earned_leave_frequency,
+					self.leave_type.rounding,
+					period_start_date=period_start,
+					period_end_date=period_end,
+				)
 
 				self.allocate_earned_leaves()
 
 	def allocate_earned_leaves(self):
 		# TODO: merge with allocate_earned_leaves_based_on_formula
+		#
+		# `new_leaves_allocated` is never written back by the scheduler — only
+		# `total_leaves_allocated` is (see create_additional_leave_ledger_entry, which mutates
+		# the in-memory doc only). Deriving the target from it therefore froze the counter at
+		# one sub-period's worth: from the second run on, the recomputed target equalled
+		# `total_leaves_allocated` and the method returned early. Accrue *incrementally*
+		# instead, mirroring hrms.hr.utils.update_previous_leave_allocation, and read what has
+		# already been earned from the ledger via get_existing_leave_count() (excludes CF).
 		allocation = frappe.get_doc("Leave Allocation", self.allocation.name)
-		new_allocation = flt(allocation.new_leaves_allocated) + flt(self.earned_leaves)
+		precision = allocation.precision("total_leaves_allocated")
 
-		if new_allocation > self.leave_type.max_leaves_allowed and self.leave_type.max_leaves_allowed > 0:
-			new_allocation = self.leave_type.max_leaves_allowed
-
-		if new_allocation == allocation.total_leaves_allocated:
+		earned_leaves = flt(self.earned_leaves, precision)
+		if earned_leaves <= 0:
 			return
 
-		allocation_difference = flt(new_allocation) - flt(allocation.total_leaves_allocated)
+		# The annual allocation from the leave policy is a hard ceiling on what may be *earned*
+		# over the period; only Yearly types are allowed to exceed it (upstream convention).
+		annual_allocation = flt(self.annual_allocation, precision)
+		if annual_allocation and self.leave_type.earned_leave_frequency != "Yearly":
+			already_earned = flt(allocation.get_existing_leave_count(), precision)
+			earned_leaves = min(earned_leaves, max(annual_allocation - already_earned, 0))
 
-		allocation.db_set("total_leaves_allocated", flt(new_allocation, 2), update_modified=False)
-		create_additional_leave_ledger_entry(allocation, allocation_difference, self.parent.today)
+		# max_leaves_allowed caps the whole allocation, carry-forward included.
+		max_leaves_allowed = flt(self.leave_type.max_leaves_allowed, precision)
+		if max_leaves_allowed > 0:
+			room = max(max_leaves_allowed - flt(allocation.total_leaves_allocated, precision), 0)
+			earned_leaves = min(earned_leaves, room)
 
-		if allocation_difference > 0:
-			text = _("allocated {0} leave(s) via scheduler on {1}").format(
-				frappe.bold(self.earned_leaves), frappe.bold(format_date(self.parent.today))
-			)
+		if earned_leaves <= 0:
+			return
 
-			allocation.add_comment(comment_type="Info", text=text)
+		allocation.db_set(
+			"total_leaves_allocated",
+			flt(flt(allocation.total_leaves_allocated) + earned_leaves, precision),
+			update_modified=False,
+		)
+		create_additional_leave_ledger_entry(allocation, earned_leaves, self.parent.today)
+
+		allocation.add_comment(
+			comment_type="Info",
+			text=_("allocated {0} leave(s) via scheduler on {1}").format(
+				frappe.bold(earned_leaves), frappe.bold(format_date(self.parent.today))
+			),
+		)
 
 	def conges_payes_ouvrables(self):
 		months = month_diff(self.period_end, self.period_start) - (
@@ -550,7 +609,6 @@ def get_holidays_for_leave_type(leave_type, employee, from_date, to_date):
 		# Fall back to the default_holiday_list field on the Company record
 		company = frappe.db.get_value("Employee", employee, "company")
 		default_list = frappe.db.get_value("Company", company, "default_holiday_list")
-		print("default_list", default_list)
 		if default_list:
 			holiday_lists = [(default_list,)]
 
@@ -733,13 +791,16 @@ def create_leave_application_ledger_entry(
 
 @frappe.whitelist()
 def get_monthly_earned_leave(
-	date_of_joining,
-	annual_leaves,
-	frequency,
-	rounding,
-	period_start_date=None,
-	period_end_date=None,
-	pro_rated=True,
+	# Annotations must mirror hrms.hr.utils.get_monthly_earned_leave: this is a whitelisted
+	# regional override, and frappe enforces type checking on whitelisted callables in request
+	# and test contexts — an unannotated argument raises FrappeTypeError before the body runs.
+	date_of_joining: str | datetime.date,
+	annual_leaves: float,
+	frequency: str,
+	rounding: str | float,
+	period_start_date: str | datetime.date | None = None,
+	period_end_date: str | datetime.date | None = None,
+	pro_rated: bool = True,
 ):
 	if frequency in ["Congés payés sur jours ouvrables", "Congés payés sur jours ouvrés"]:
 		frequency = "Monthly"
