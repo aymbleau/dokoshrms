@@ -54,6 +54,10 @@ class TestLeavePolicyAssignment(HRMSTestSuite):
 		self.assertEqual(getdate(leave_alloc_doc.to_date), getdate(leave_period.to_date))
 		self.assertEqual(leave_alloc_doc.leave_policy, leave_policy.name)
 		self.assertEqual(leave_alloc_doc.leave_policy_assignment, assignments[0])
+		# @dokos: the leave period must be stamped on the allocation. It never was, because
+		# create_leave_allocation() tested `assignment_based_on == "Leave Policy"` — not one of
+		# the field's options — which left Leave Period unusable as a rollover anchor.
+		self.assertEqual(leave_alloc_doc.leave_period, leave_period.name)
 
 	def test_allow_to_grant_all_leave_after_cancellation_of_every_leave_allocation(self):
 		leave_period = get_leave_period(current=True)
