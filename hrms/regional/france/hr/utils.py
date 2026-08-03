@@ -28,6 +28,7 @@ from hrms.hr.doctype.leave_policy_assignment.leave_policy_assignment import (
 	calculate_pro_rated_leaves,
 )
 from hrms.hr.utils import (
+	allocate_leaves_from_contracts_enabled,
 	create_additional_leave_ledger_entry,
 	get_earned_leaves,
 	get_expected_allocation_date_for_period,
@@ -63,7 +64,7 @@ class EarnedLeaveAllocator:
 
 	def allocate(self):
 		EC = frappe.qb.DocType("Employment Contract")
-		if cint(frappe.db.get_single_value("HR Settings", "allocate_leaves_from_contracts")):
+		if allocate_leaves_from_contracts_enabled():
 			for contract in frappe.get_all(
 				"Employment Contract", filters={IfNull(EC.relieving_date, "3999-12-31"): (">=", nowdate())}
 			):
@@ -229,12 +230,16 @@ class EarnedLeaveCalculator:
 
 		if self.annual_allocation:
 			self.earneable_leaves = flt(flt(self.annual_allocation) / 12, 2)
-			self.get_attendance()
 
+			# Only the congés payés modes read self.attendance; gathering it for the shipped
+			# frequencies was dead work, and it reads the France-only HR Settings field
+			# `calculate_attendances`, which crashes on a site where the regional setup never ran.
 			if self.leave_type.earned_leave_frequency == "Congés payés sur jours ouvrables":
+				self.get_attendance()
 				self.conges_payes_ouvrables()
 
 			elif self.leave_type.earned_leave_frequency == "Congés payés sur jours ouvrés":
+				self.get_attendance()
 				self.conges_payes_ouvres()
 
 			elif self.leave_type.earned_leave_frequency in self.divide_by_frequency:
