@@ -16,12 +16,14 @@ class ExpenseClaimDetail(Document):
 
 		amount: DF.Currency
 		base_amount: DF.Currency
+		base_net_expense_amount: DF.Currency
 		base_sanctioned_amount: DF.Currency
 		cost_center: DF.Link | None
 		default_account: DF.Link | None
 		description: DF.TextEditor | None
 		expense_date: DF.Date | None
 		expense_type: DF.Link
+		net_expense_amount: DF.Currency
 		parent: DF.Data
 		parentfield: DF.Data
 		parenttype: DF.Data
