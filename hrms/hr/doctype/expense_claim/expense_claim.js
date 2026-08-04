@@ -306,9 +306,13 @@ frappe.ui.form.on("Expense Claim", {
 		var from_currency = frm.doc.currency;
 		var company_currency = erpnext.get_currency(frm.doc.company);
 		// expenses table
-		frm.set_currency_labels(["amount", "sanctioned_amount"], from_currency, "expenses");
 		frm.set_currency_labels(
-			["base_amount", "base_sanctioned_amount"],
+			["amount", "sanctioned_amount", "net_expense_amount"],
+			from_currency,
+			"expenses",
+		);
+		frm.set_currency_labels(
+			["base_amount", "base_sanctioned_amount", "base_net_expense_amount"],
 			company_currency,
 			"expenses",
 		);
