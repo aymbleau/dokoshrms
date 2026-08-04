@@ -1114,6 +1114,176 @@ class TestExpenseClaim(HRMSTestSuite):
 		self.assertEqual(advance.status, "Paid")
 		self.assertEqual(advance.claimed_amount, 0)
 
+	def test_tax_included_claim_posts_net_and_reverses_in_balance(self):
+		# @dokos: an expense claim whose sanctioned amounts are VAT-inclusive must debit the
+		# expense account with the *net* amount, the VAT going to its own accounts. Debiting
+		# the gross double-counts the VAT and unbalances the entry.
+		#
+		# The reversal must mirror what was posted, not what the code would build today: a
+		# rebuilt map made the cancellation of such a claim go 8.16 EUR out of balance, which
+		# no report showed (the lines carry is_cancelled=1) and which only surfaced as an
+		# unbalanced FEC. Hence the assertions below span *all* GL entries, cancelled included.
+		payable_account = get_payable_account(company_name)
+		expense_account = "Travel Expenses - _TC3"
+
+		frappe.db.set_value(
+			"Company",
+			company_name,
+			"round_off_account",
+			create_round_off_account(company_name),
+		)
+
+		# 83.64 incl. 10% and 3.33 incl. 20% -> net 76.04 + 2.78, VAT 7.60 + 0.56.
+		# The second line does not divide cleanly, so this also exercises the round-off line.
+		lines = [(83.64, 10), (3.33, 20)]
+		templates = {rate: create_tax_included_template(company_name, rate) for _amount, rate in lines}
+
+		employee = frappe.db.get_value(
+			"Employee", {"status": "Active", "company": company_name}
+		) or make_employee("test_employee@expenseclaim.com", company=company_name)
+		currency, cost_center = frappe.db.get_value(
+			"Company", company_name, ["default_currency", "cost_center"]
+		)
+
+		claim = frappe.get_doc(
+			{
+				"doctype": "Expense Claim",
+				"employee": employee,
+				"payable_account": payable_account,
+				"approval_status": "Approved",
+				"company": company_name,
+				"currency": currency,
+				"exchange_rate": 1,
+				"expenses": [
+					{
+						"expense_type": "Travel",
+						"default_account": expense_account,
+						"currency": currency,
+						"amount": amount,
+						"sanctioned_amount": amount,
+						"cost_center": cost_center,
+						"tax_template": templates[rate],
+					}
+					for amount, rate in lines
+				],
+			}
+		).submit()
+
+		claim.reload()
+		total_sanctioned = sum(amount for amount, _rate in lines)
+		total_net = sum(flt(d.net_expense_amount) for d in claim.expenses)
+
+		# the VAT was extracted, not added on top
+		self.assertAlmostEqual(flt(claim.total_taxes_and_charges), 8.16, places=2)
+		self.assertAlmostEqual(flt(claim.grand_total), total_sanctioned, places=2)
+		self.assertLess(total_net, total_sanctioned)
+
+		# the expense account carries the net, not the gross
+		posted = get_gl_totals_by_account(claim.name)
+		self.assertAlmostEqual(posted[expense_account], total_net, places=2)
+		self.assertNotAlmostEqual(posted[expense_account], total_sanctioned, places=2)
+
+		self.assert_gl_entries_balance(claim.name)
+
+		claim.cancel()
+
+		# every voucher of the claim, cancelled lines included, still balances
+		self.assert_gl_entries_balance(claim.name)
+
+	def assert_gl_entries_balance(self, voucher_no):
+		"""Assert debit == credit overall *and* per accounting entry number.
+
+		This is the FEC's view of the ledger -- it has no is_cancelled filter, unlike the
+		trial balance -- so it is the only check that sees an unbalanced reversal.
+		"""
+		entries = frappe.get_all(
+			"GL Entry",
+			filters={"voucher_type": "Expense Claim", "voucher_no": voucher_no},
+			fields=["accounting_entry_number", "debit", "credit"],
+		)
+		self.assertTrue(entries, f"no GL entries found for {voucher_no}")
+
+		self.assertAlmostEqual(
+			sum(flt(e.debit) for e in entries),
+			sum(flt(e.credit) for e in entries),
+			places=2,
+			msg=f"{voucher_no}: total debit != total credit",
+		)
+
+		per_voucher = {}
+		for entry in entries:
+			per_voucher.setdefault(entry.accounting_entry_number, []).append(entry)
+
+		for number, voucher_entries in per_voucher.items():
+			self.assertAlmostEqual(
+				sum(flt(e.debit) for e in voucher_entries),
+				sum(flt(e.credit) for e in voucher_entries),
+				places=2,
+				msg=f"accounting entry {number} is not balanced",
+			)
+
+
+def create_tax_included_template(company, rate):
+	"""Purchase tax template whose rate is included in the expense amount (French VAT)."""
+	title = f"_Test Expense Claim VAT {rate}% Included"
+	if frappe.db.exists("Purchase Taxes and Charges Template", {"title": title, "company": company}):
+		return frappe.db.get_value(
+			"Purchase Taxes and Charges Template", {"title": title, "company": company}
+		)
+
+	parent_account = frappe.db.get_value(
+		"Account", filters={"account_name": "Duties and Taxes", "company": company}
+	)
+	account = create_account(
+		company=company,
+		account_name=f"_Test Input VAT {rate}",
+		account_type="Tax",
+		parent_account=parent_account,
+	)
+
+	template = frappe.get_doc(
+		{
+			"doctype": "Purchase Taxes and Charges Template",
+			"title": title,
+			"company": company,
+			"taxes": [
+				{
+					"charge_type": "On Net Total",
+					"account_head": account,
+					"description": f"VAT {rate}%",
+					"rate": rate,
+					"included_in_print_rate": 1,
+					"cost_center": frappe.db.get_value("Company", company, "cost_center"),
+				}
+			],
+		}
+	).insert()
+
+	return template.name
+
+
+def create_round_off_account(company):
+	parent_account = frappe.db.get_value(
+		"Account", filters={"account_name": "Indirect Expenses", "company": company}
+	)
+	return create_account(
+		company=company,
+		account_name="_Test Expense Claim Round Off",
+		parent_account=parent_account,
+	)
+
+
+def get_gl_totals_by_account(voucher_no):
+	"""Net debit per account across the *live* entries of a voucher."""
+	totals = {}
+	for entry in frappe.get_all(
+		"GL Entry",
+		filters={"voucher_type": "Expense Claim", "voucher_no": voucher_no, "is_cancelled": 0},
+		fields=["account", "debit", "credit"],
+	):
+		totals[entry.account] = totals.get(entry.account, 0) + flt(entry.debit) - flt(entry.credit)
+	return totals
+
 
 def get_payable_account(company):
 	return frappe.get_cached_value("Company", company, "default_payable_account")

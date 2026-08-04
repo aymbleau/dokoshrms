@@ -18,6 +18,8 @@
   "column_break_8",
   "sanctioned_amount",
   "base_sanctioned_amount",
+  "net_expense_amount",
+  "base_net_expense_amount",
   "accounting_dimensions_section",
   "cost_center",
   "dimension_col_break",
@@ -150,6 +152,23 @@
    "print_hide": 1,
    "print_width": "150px",
    "width": "150px"
+  },
+  {
+   "description": "Sanctioned amount excluding the taxes included in it. Equal to the sanctioned amount when no included tax applies.",
+   "fieldname": "net_expense_amount",
+   "fieldtype": "Currency",
+   "label": "Net Expense Amount",
+   "options": "currency",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "base_net_expense_amount",
+   "fieldtype": "Currency",
+   "label": "Net Expense Amount (Company Currency)",
+   "options": "Company:company:default_currency",
+   "print_hide": 1,
+   "read_only": 1
   },
   {
    "fieldname": "expense",
