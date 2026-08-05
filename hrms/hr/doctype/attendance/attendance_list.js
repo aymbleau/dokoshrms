@@ -54,7 +54,7 @@ frappe.listview_settings["Attendance"] = {
 							fieldtype: "Date",
 							fieldname: "from_date",
 							reqd: 1,
-							default: first_day_of_month.toDate(),
+							default: frappe.datetime.obj_to_str(first_day_of_month),
 							onchange: () => me.get_unmarked_days(dialog),
 						},
 						{
@@ -73,7 +73,7 @@ frappe.listview_settings["Attendance"] = {
 							fieldtype: "Date",
 							fieldname: "to_date",
 							reqd: 1,
-							default: moment().toDate(),
+							default: frappe.datetime.obj_to_str(moment()),
 							onchange: () => me.get_unmarked_days(dialog),
 						},
 						{
