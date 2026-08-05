@@ -18,6 +18,9 @@ Leave Application
 - LeaveApplication.validate_leave_overlap delegates to the module-level
   @erpnext.allow_regional validate_leave_overlap(), so the France override (bookend
   expected-working-day overlap detection) is consulted  -> HERE (TestLeaveOverlapRegionalHookDokos)
+- get_leave_details falls back to Employment Contract leave types when no allocation exists
+  (HR Settings.allocate_leaves_from_contracts); needs the IfNull import that upstream's
+  query_builder.functions import line does not carry  -> HERE (TestLeaveDetailsContractAllocationDokos)
 
 Employee dashboard (overrides/dashboard_overrides.py)
 - the Contract connection card resolves through the dynamic party_type/party_name pair
@@ -29,7 +32,7 @@ Package metadata
   version that must not be replayed onto the fork  -> HERE (TestForkVersionLineDokos)
 
 Leave Ledger Entry
-- process_expired_allocation expiry SQL: (1) `to_date <= %s` boundary, (2) excludes plain
+- process_expired_allocation expiry query: (1) `to_date <= cutoff` boundary, (2) excludes plain
   allocation entries for carry-forward leave types, (3) cutoff honours
   frappe.flags.current_date  -> HERE (TestProcessExpiredAllocationDokos)
 
@@ -45,6 +48,7 @@ hooks.py doc_events
   rewriting the doc_events dict  -> HERE (TestDocEventsHooksDokos)
 """
 
+import re
 from unittest.mock import patch
 
 import frappe
@@ -54,6 +58,14 @@ from frappe.utils import getdate
 import hrms.hr.doctype.job_applicant.job_applicant as job_applicant
 import hrms.hr.doctype.leave_application.leave_application as leave_application
 import hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry as leave_ledger_entry
+
+
+def _as_date(value):
+	"""getdate() that returns None instead of raising on non-date query parameters."""
+	try:
+		return getdate(value)
+	except Exception:
+		return None
 
 
 class TestEmployeeAdvanceDokos(FrappeTestCase):
@@ -194,27 +206,32 @@ class TestForkVersionLineDokos(FrappeTestCase):
 
 
 class TestProcessExpiredAllocationDokos(FrappeTestCase):
-	"""@dokos: process_expired_allocation's expiry SQL carries three fork specificities that a
-	query-builder refactor (branch ft-pr-4920/v5-dev, MR !2457) silently reverted to upstream:
-	  1. `to_date <= %s` (not `<`) so carry-forward entries expire on the first day of the
+	"""@dokos: process_expired_allocation's expiry query carries three fork specificities that
+	query-builder refactors keep reverting to upstream (branch ft-pr-4920/v5-dev MR !2457, then
+	again ft-pr-4990/v5-dev):
+	  1. `to_date <= <cutoff>` (not `<`) so carry-forward entries expire on the first day of the
 	     new period.
 	  2. a `NOT (is_carry_forward = 0 AND leave_type IN <carry-forward types>)` clause that
 	     excludes plain allocation entries for CF leave types — their remainder is carried
 	     forward to the next allocation, not expired.
 	  3. the cutoff date is `getdate(frappe.flags.current_date or today())`, honouring the
 	     test flag, not a bare `today()`.
-	The refactor did not convert this function to the query builder, so the guard inspects
-	the raw SQL it issues."""
+	The function is now built with frappe.qb, so the guard inspects the SQL the builder hands to
+	frappe.db.sql — written to accept both the raw-SQL and the query-builder rendering, so it
+	survives the *next* refactor too."""
 
-	def test_expiry_sql_keeps_dokos_specificities(self):
+	@staticmethod
+	def _squash(query: str) -> str:
+		"""Strip backticks/quotes and all whitespace so raw SQL and query-builder output compare."""
+		return re.sub(r"[\s`\"]+", "", query).lower()
+
+	def _capture_expiry_query(self, flag_date):
 		calls = []
 
 		def fake_sql(query, values=None, *args, **kwargs):
 			calls.append((query, values))
 			return []
 
-		# A cutoff far from today() so a bare today() would produce a different param.
-		flag_date = "2020-06-15"
 		previous = frappe.flags.current_date
 		try:
 			frappe.flags.current_date = flag_date
@@ -224,21 +241,58 @@ class TestProcessExpiredAllocationDokos(FrappeTestCase):
 			frappe.flags.current_date = previous
 
 		# Isolate the expiry query among any other sql calls the function triggered.
-		expiry = [(q, v) for q, v in calls if "NOT EXISTS" in q and "Leave Allocation" in q]
-		self.assertTrue(expiry, "process_expired_allocation did not issue its expiry SQL")
-		query, values = expiry[0]
-		normalized = " ".join(query.split())
+		# (String literals are parameterized by the query builder, so match on the table only.)
+		expiry = [(q, v) for q, v in calls if "NOT EXISTS" in q.upper() and "tabLeave Ledger Entry" in q]
+		self.assertTrue(expiry, "process_expired_allocation did not issue its expiry query")
+		return expiry[0]
 
-		# (1) inclusive boundary — the reverted version used `to_date` < %s
-		self.assertIn("`to_date` <= %s", normalized)
-		self.assertNotIn("`to_date` < %s", normalized)
+	def test_expiry_query_keeps_dokos_specificities(self):
+		# A cutoff far from today() so a bare today() would produce a different param.
+		flag_date = "2020-06-15"
+		query, values = self._capture_expiry_query(flag_date)
+		squashed = self._squash(query)
+
+		# (1) inclusive boundary — the reverted version used `to_date` < <cutoff>
+		self.assertIn("to_date<=", squashed, "the `to_date <= cutoff` boundary was reverted to `<`")
+		self.assertIsNone(re.search(r"to_date<[^=]", squashed), "an exclusive `to_date <` comparison is back")
 
 		# (2) plain allocations of carry-forward leave types are excluded
-		self.assertIn("is_carry_forward = 0", normalized)
-		self.assertIn("is_carry_forward = 1", normalized)  # subquery on Leave Type
+		self.assertRegex(
+			squashed,
+			r"not\([^)]*is_carry_forward=0and[^)]*leave_typein\(select.*?is_carry_forward=1",
+			"the NOT (is_carry_forward = 0 AND leave_type IN <CF types>) exclusion was dropped",
+		)
 
-		# (3) cutoff honours frappe.flags.current_date, not a bare today()
-		self.assertIn(getdate(flag_date), list(values))
+		# (3) cutoff honours frappe.flags.current_date, not a bare today().
+		# The date reaches the driver either inlined in the SQL or as a bound parameter.
+		bound = list(values.values()) if isinstance(values, dict) else list(values or [])
+		self.assertTrue(
+			str(getdate(flag_date)) in query or getdate(flag_date) in [_as_date(v) for v in bound],
+			"the expiry cutoff ignored frappe.flags.current_date",
+		)
+
+
+class TestLeaveDetailsContractAllocationDokos(FrappeTestCase):
+	"""@dokos: get_leave_details() falls back to the employee's Employment Contract leave types
+	when HR Settings.allocate_leaves_from_contracts is on and no Leave Allocation exists yet
+	(the first month of a contract). That fork-only block filters on
+	`IfNull(EC.relieving_date, "3999-12-31") >= date`, so the module must keep importing IfNull.
+
+	Query-builder ports (ft-pr-4990/v5-dev) rewrite the import line from
+	`frappe.query_builder.functions` for the symbols *they* need and drop IfNull, which the
+	upstream file never uses. Nothing fails at import time — the block only runs on a site with
+	the setting enabled, and then raises NameError."""
+
+	def test_ifnull_is_available_for_the_contract_fallback(self):
+		import inspect
+
+		self.assertTrue(
+			hasattr(leave_application, "IfNull"),
+			"IfNull import dropped — the @dokos Employment Contract leave fallback raises NameError",
+		)
+		# ...and the fallback still uses it (so the import isn't just dead weight).
+		source = inspect.getsource(leave_application.get_leave_details)
+		self.assertIn("IfNull(EC.relieving_date", source)
 
 
 class TestJobApplicantWebFormSourceDokos(FrappeTestCase):
