@@ -28,6 +28,7 @@ class HRSettings(Document):
 		emp_created_by: DF.Literal["Naming Series", "Employee Number", "Full Name"]
 		enable_recaptcha: DF.Check
 		exit_questionnaire_notification_template: DF.Link | None
+		enable_multi_currency_expense_claim: DF.Check
 		exit_questionnaire_web_form: DF.Link | None
 		expense_approver_mandatory_in_expense_claim: DF.Check
 		feedback_reminder_notification_template: DF.Link | None
