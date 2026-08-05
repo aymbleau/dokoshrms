@@ -2,6 +2,8 @@
 # License: GNU General Public License v3. See license.txt
 
 
+from itertools import groupby
+
 import frappe
 from frappe import _
 from frappe.model.document import Document
@@ -15,7 +17,7 @@ from erpnext.accounts.doctype.repost_accounting_ledger.repost_accounting_ledger 
 	validate_docs_for_voucher_types,
 )
 from erpnext.accounts.doctype.sales_invoice.sales_invoice import get_bank_cash_account
-from erpnext.accounts.general_ledger import make_gl_entries
+from erpnext.accounts.general_ledger import make_gl_entries, make_reverse_gl_entries
 from erpnext.accounts.utils import (
 	create_gain_loss_journal,
 	unlink_ref_doc_from_payment_entries,
@@ -282,13 +284,43 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		return projects
 
 	def make_gl_entries(self, cancel=False):
+		if cancel:  # @dokos
+			self.reverse_gl_entries()
+			return
+
 		if flt(self.total_sanctioned_amount) > 0:
 			expense_gl_entries = self.get_expense_gl_entries()  # @dokos
-			make_gl_entries(expense_gl_entries, cancel)  # @dokos
+			make_gl_entries(expense_gl_entries)  # @dokos
 
 			if self.is_paid and self.grand_total:  # @dokos
 				bank_gl_entries = self.get_bank_gl_entries()  # @dokos
-				make_gl_entries(bank_gl_entries, cancel)  # @dokos
+				make_gl_entries(bank_gl_entries)  # @dokos
+
+	def reverse_gl_entries(self):  # @dokos
+		"""Reverse what was actually posted, not what the current code would post today.
+
+		Rebuilding the map on cancellation makes the reversal reflect the posting logic in
+		force *now*, so any change between submission and cancellation yields a reversal that
+		does not mirror its original. That is how the cancellation of an expense claim carrying
+		included VAT ended up 8.16 EUR out of balance.
+
+		Reverse one accounting entry number at a time so each source voucher keeps its own
+		reversal voucher instead of the whole claim collapsing into a single one.
+		"""
+		gl_entry = frappe.qb.DocType("GL Entry")
+		gl_entries = (
+			frappe.qb.from_(gl_entry)
+			.select("*")
+			.where(gl_entry.voucher_type == self.doctype)
+			.where(gl_entry.voucher_no == self.name)
+			.where(gl_entry.is_cancelled == 0)
+			.orderby(gl_entry.accounting_entry_number)
+			.orderby(gl_entry.creation)
+			.for_update()
+		).run(as_dict=1)
+
+		for _number, entries in groupby(gl_entries, key=lambda entry: entry.accounting_entry_number):
+			make_reverse_gl_entries(gl_entries=list(entries))
 
 	def get_gl_entries(self):  # @dokos for retro-compatibility
 		return self.get_expense_gl_entries()
@@ -322,13 +354,22 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 		# expense entries
 		for data in self.expenses:
+			# @dokos: when the tax is included in the sanctioned amount, the expense account
+			# takes the net and the tax accounts take the rest (see add_tax_gl_entries).
+			# Debiting the gross here would double-count the tax and unbalance the entry.
+			# net_expense_amount is initialised to the sanctioned amount in calculate_taxes,
+			# so it only differs when an included tax applies; the fallback covers documents
+			# submitted before the field existed.
+			net_amount = flt(data.net_expense_amount) or flt(data.sanctioned_amount)
+			base_net_amount = flt(data.base_net_expense_amount) or flt(data.base_sanctioned_amount)
+
 			gl_entry.append(
 				self.get_gl_dict(
 					{
 						"account": data.default_account,
-						"debit": data.base_sanctioned_amount,
-						"debit_in_account_currency": data.sanctioned_amount,
-						"debit_in_transaction_currency": data.sanctioned_amount,
+						"debit": base_net_amount,
+						"debit_in_account_currency": net_amount,
+						"debit_in_transaction_currency": net_amount,
 						"against": self.employee,
 						"cost_center": data.cost_center or self.cost_center,
 						"project": data.project or self.project,
@@ -561,6 +602,17 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 			self.calculate_manual_taxes()
 		else:
 			self.auto_set_taxes()
+
+		# @dokos: the net amount is what gets debited to the expense account when the tax is
+		# included in the sanctioned amount, so it needs its company-currency counterpart.
+		for d in self.expenses:
+			self.set_base_fields_amount(d, ["net_expense_amount"])
+
+		# @dokos: add_tax_gl_entries debits base_tax_amount, which auto_set_taxes never set --
+		# the tax lines posted as zero and the entry went out of balance by the whole tax.
+		# calculate_manual_taxes already does this; doing it here covers both paths.
+		for tax in self.taxes:
+			self.set_base_fields_amount(tax, ["tax_amount", "total"])
 
 		self.round_floats_in(self, ["total_taxes_and_charges"])
 
