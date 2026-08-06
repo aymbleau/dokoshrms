@@ -1,10 +1,10 @@
 <template>
 	<BaseLayout>
 		<template #body>
-			<div class="flex flex-col gap-5 p-4 max-w-5xl mx-auto w-full">
+			<div class="flex flex-col gap-5 p-4 max-w-6xl mx-auto w-full">
 
 				<div>
-					<h1 class="text-xl font-semibold">
+					<h1 class="text-xl font-semibold text-gray-900">
 						{{ __("Employee Onboarding") }}
 					</h1>
 
@@ -14,21 +14,20 @@
 				</div>
 
 
-				<!-- Filters -->
 				<div class="flex flex-col sm:flex-row gap-3">
 
 					<input
 						v-model="search"
-						type="text"
-						:placeholder="__('Search employee...')"
 						class="border rounded-lg px-3 py-2 w-full"
+						:placeholder="__('Search employee')"
 					/>
 
 
 					<select
 						v-model="statusFilter"
-						class="border rounded-lg px-3 py-2 sm:w-48"
+						class="border rounded-lg px-3 py-2"
 					>
+
 						<option value="">
 							{{ __("All statuses") }}
 						</option>
@@ -44,6 +43,7 @@
 						<option value="Completed">
 							{{ __("Completed") }}
 						</option>
+
 					</select>
 
 				</div>
@@ -52,7 +52,7 @@
 
 				<div
 					v-if="filteredOnboardings.length"
-					class="grid gap-4 md:grid-cols-2"
+					class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
 				>
 
 					<OnboardingCard
@@ -62,7 +62,6 @@
 					/>
 
 				</div>
-
 
 
 				<EmptyState
@@ -77,16 +76,26 @@
 </template>
 
 
-
 <script setup>
 
-import { inject, ref, computed } from "vue"
-import { createListResource } from "frappe-ui"
+import {
+	inject,
+	computed,
+	ref,
+	watch
+} from "vue"
+
+import {
+	onIonViewWillEnter
+} from "@ionic/vue"
+
+import {
+	createListResource
+} from "frappe-ui"
 
 
 import BaseLayout from "@/components/BaseLayout.vue"
 import EmptyState from "@/components/EmptyState.vue"
-
 import OnboardingCard from "@/components/onboarding/OnboardingCard.vue"
 
 
@@ -94,9 +103,7 @@ import OnboardingCard from "@/components/onboarding/OnboardingCard.vue"
 const __ = inject("$translate")
 
 
-
 const search = ref("")
-
 const statusFilter = ref("")
 
 
@@ -105,28 +112,18 @@ const onboardings = createListResource({
 
 	doctype: "Employee Onboarding",
 
-
 	fields: [
-
 		"name",
-
 		"employee_name",
-
 		"employee",
-
 		"boarding_status",
-
 		"date_of_joining",
-
 		"department",
-
 		"designation",
-
+		"project",
 	],
 
-
 	orderBy: "creation desc",
-
 
 	auto: true,
 
@@ -134,29 +131,167 @@ const onboardings = createListResource({
 
 
 
+const tasks = createListResource({
+
+	doctype: "Task",
+
+	fields: [
+		"name",
+		"project",
+		"status",
+	],
+
+	auto: false,
+
+})
+
+
+
+function updateTaskCounters() {
+
+	if (!onboardings.data || !tasks.data)
+		return
+
+
+	const grouped = {}
+
+
+	for (const task of tasks.data) {
+
+		if (!grouped[task.project]) {
+
+			grouped[task.project] = {
+				total: 0,
+				completed: 0,
+			}
+
+		}
+
+
+		grouped[task.project].total++
+
+
+		if (task.status === "Completed") {
+
+			grouped[task.project].completed++
+
+		}
+
+	}
+
+
+
+	for (const onboarding of onboardings.data) {
+
+		const progress =
+			grouped[onboarding.project]
+
+
+		onboarding.total_tasks =
+			progress?.total || 0
+
+
+		onboarding.completed_tasks =
+			progress?.completed || 0
+
+	}
+
+}
+
+
+
+async function loadTasks() {
+
+	const projects =
+		(onboardings.data || [])
+			.map(item => item.project)
+			.filter(Boolean)
+
+
+
+	if (!projects.length)
+		return
+
+
+
+	await tasks.reload({
+
+		filters: {
+
+			project: [
+				"in",
+				projects,
+			],
+
+		},
+
+	})
+
+
+	updateTaskCounters()
+
+}
+
+
+
+watch(
+
+	() => onboardings.data,
+
+	() => {
+
+		loadTasks()
+
+	}
+
+)
+
+
+
+watch(
+
+	() => tasks.data,
+
+	() => {
+
+		updateTaskCounters()
+
+	}
+
+)
+
+
+
+onIonViewWillEnter(() => {
+
+	onboardings.reload()
+
+})
+
+
+
 const filteredOnboardings = computed(() => {
 
-	if (!onboardings.data)
-		return []
+	return (onboardings.data || []).filter(item => {
 
 
-	return onboardings.data.filter((item) => {
-
-
-		const matchesSearch =
+		const searchMatch =
 			!search.value ||
 			item.employee_name
 				?.toLowerCase()
-				.includes(search.value.toLowerCase())
+				.includes(
+					search.value.toLowerCase()
+				)
 
 
-		const matchesStatus =
+
+		const statusMatch =
 			!statusFilter.value ||
 			item.boarding_status === statusFilter.value
 
 
 
-		return matchesSearch && matchesStatus
+		return searchMatch && statusMatch
 
 	})
 
