@@ -29,6 +29,14 @@ Employee master override
 - get_timeline_data only counts docstatus=1 attendance in the sidebar heatmap
   -> HERE (TestEmployeeTimelineDokos)
 
+Monthly Attendance Sheet report
+- get_employee_holiday_map resolves holidays through the dokos-only Holiday List Assignment
+  doctype (per-employee effective date ranges, with company-level assignments filling the
+  gaps) instead of upstream's flat Employee.holiday_list link. A port that reinstates the
+  upstream single-holiday-list lookup silently ignores mid-period holiday list switches
+  -> hrms/hr/report/monthly_attendance_sheet/test_monthly_attendance_sheet.py
+  (test_multiple_holiday_list_assignments_in_detailed_view / _in_summarized_view)
+
 Department Approver
 - get_approvers excludes disabled users (User.enabled=1) from the department approver
   query  -> HERE (TestDepartmentApproverDokos)
