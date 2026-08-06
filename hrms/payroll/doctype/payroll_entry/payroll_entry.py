@@ -1753,8 +1753,6 @@ def get_payroll_entries_for_jv(
 		.where(JournalEntryAccount.reference_type == "Payroll Entry")
 	)
 
-<<<<<<< HEAD
-=======
 	return (
 		frappe.qb.from_(PayrollEntry)
 		.select(PayrollEntry.name)
@@ -1766,7 +1764,6 @@ def get_payroll_entries_for_jv(
 		.offset(start)
 	).run()
 
->>>>>>> 450aa41e5 (fix(payroll): filter submitted records in get_payroll_entries_for_jv)
 
 def get_employee_list(
 	filters: frappe._dict,

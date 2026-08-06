@@ -36,6 +36,21 @@ Leave Ledger Entry
   allocation entries for carry-forward leave types, (3) cutoff honours
   frappe.flags.current_date  -> HERE (TestProcessExpiredAllocationDokos)
 
+docstatus / enabled filters upstream does not have (untagged — no @dokos marker survives a
+query rewrite, so only a behavioural guard catches them)
+- employee_master.get_timeline_data filters the attendance heatmap on `docstatus = 1`
+  (commit 127f7dc70)  -> HERE (TestDocstatusFiltersDokos)
+- vehicle_expenses.get_service_expense filters on `Vehicle Log.docstatus = 1`
+  (commit 493ad0132)  -> HERE (TestDocstatusFiltersDokos)
+- department_approver.get_approvers only lists enabled users (`User.enabled = 1`,
+  commit 1de827c32) and matches the department rows it gets back from an `as_list` query
+  by `parent == d[0]`, not `d`  -> HERE (TestDepartmentApproverDokos)
+
+Port hygiene
+- forktool cherry-picks upstream commits with a `# Conflicts:` block; an unresolved conflict
+  committed into a source file makes the whole module unimportable (it hit
+  payroll_entry.get_payroll_entries_for_jv on ft-pr-5045)  -> HERE (TestNoConflictMarkersDokos)
+
 Job Applicant
 - the web-form default source is looked up *translated* (`_("Website Listing")`) and only
   applied when the Job Applicant Source record exists, because dokos installs those fixtures
@@ -48,16 +63,22 @@ hooks.py doc_events
   rewriting the doc_events dict  -> HERE (TestDocEventsHooksDokos)
 """
 
+import os
 import re
+from typing import ClassVar
 from unittest.mock import patch
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import getdate
 
+import hrms
+import hrms.hr.doctype.department_approver.department_approver as department_approver
 import hrms.hr.doctype.job_applicant.job_applicant as job_applicant
 import hrms.hr.doctype.leave_application.leave_application as leave_application
 import hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry as leave_ledger_entry
+import hrms.hr.report.vehicle_expenses.vehicle_expenses as vehicle_expenses
+import hrms.overrides.employee_master as employee_master
 
 
 def _as_date(value):
@@ -334,6 +355,183 @@ class TestJobApplicantWebFormSourceDokos(FrappeTestCase):
 
 		# Guarded lookup: never write a dangling link.
 		self.assertFalse(doc.source)
+
+
+class _SQLCaptureMixin:
+	"""Run a callable with frappe.db.sql stubbed out, returning every query it issued.
+
+	The query builder hands its rendered SQL to frappe.db.sql, so this works for both the
+	raw-SQL and the frappe.qb rendering of a call site — a guard written this way survives
+	the *next* query-builder refactor instead of going blind.
+	"""
+
+	@staticmethod
+	def _capture(fn, responder=None):
+		"""Return [(query, bound values), ...]. String literals are parameterized by the query
+		builder, so a guard on a *value* must look at the bindings, not the SQL text."""
+		calls = []
+
+		def fake_sql(query, values=None, *args, **kwargs):
+			calls.append((query, values))
+			return responder(query) if responder else []
+
+		with patch.object(frappe.db, "sql", side_effect=fake_sql):
+			fn()
+
+		return calls
+
+	@staticmethod
+	def _squash(query: str) -> str:
+		return re.sub(r"[\s`\"]+", "", query).lower()
+
+	@staticmethod
+	def _bound(values) -> list:
+		if isinstance(values, dict):
+			return list(values.values())
+		return list(values or [])
+
+
+class TestDocstatusFiltersDokos(FrappeTestCase, _SQLCaptureMixin):
+	"""@dokos: two queries carry a `docstatus = 1` filter upstream does not have, so cancelled
+	and draft records stop leaking into user-facing figures:
+	  1. employee_master.get_timeline_data — the Employee attendance heatmap (commit 127f7dc70);
+	  2. vehicle_expenses.get_service_expense — the Vehicle Expenses report (commit 493ad0132).
+	Neither carries a `@dokos` marker, so a query rewrite mirroring upstream (the frappe.db.sql
+	-> frappe.qb conversion of ft-pr-5045) drops them with nothing to grep for. Only the
+	behaviour discriminates it."""
+
+	def test_attendance_heatmap_counts_submitted_attendance_only(self):
+		def call():
+			with (
+				patch.object(employee_master.frappe, "has_permission", return_value=True),
+				patch(
+					"frappe.desk.notifications.get_open_count",
+					return_value={"count": []},
+				),
+			):
+				employee_master.get_timeline_data("Employee", "EMP-TEST")
+
+		heatmap = [q for q, _v in self._capture(call) if "tabAttendance" in q]
+		self.assertTrue(heatmap, "get_timeline_data did not issue its attendance query")
+		self.assertIn(
+			"docstatus=1",
+			self._squash(heatmap[0]),
+			"the @dokos docstatus filter is gone — cancelled attendance is back in the heatmap",
+		)
+
+	def test_service_expense_sums_submitted_vehicle_logs_only(self):
+		calls = self._capture(lambda: vehicle_expenses.get_service_expense("VLOG-TEST"))
+
+		self.assertTrue(calls, "get_service_expense did not issue a query")
+		self.assertIn(
+			"docstatus=1",
+			self._squash(calls[0][0]),
+			"the @dokos docstatus filter is gone — draft/cancelled logs are summed again",
+		)
+
+
+class TestDepartmentApproverDokos(FrappeTestCase, _SQLCaptureMixin):
+	"""@dokos: get_approvers() only offers *enabled* users as approvers (`User.enabled = 1`,
+	commit 1de827c32); upstream happily proposes disabled ones. The department query returns
+	`as_list` rows, so the approver lookup must compare `parent == d[0]` — comparing against
+	the row `d` itself renders a list into the SQL and blows up. Both details are untagged and
+	sit in exactly the block query-builder ports rewrite."""
+
+	DEPARTMENT = "_Test Guard Department"
+
+	def _capture_approver_query(self):
+		def responder(query):
+			# feed the department lookup one row so the approver block below actually runs
+			if "tabDepartment" in query and "tabDepartment Approver" not in query:
+				return [[self.DEPARTMENT]]
+			return []
+
+		def call():
+			with (
+				patch.object(
+					department_approver.frappe,
+					"get_value",
+					return_value=frappe._dict(
+						employee_name="Test",
+						department=self.DEPARTMENT,
+						leave_approver=None,
+						expense_approver=None,
+						shift_request_approver=None,
+					),
+				),
+				patch.object(
+					department_approver.frappe.db, "get_value", return_value=frappe._dict(lft=1, rgt=2)
+				),
+			):
+				# no approver is found, so the function ends by throwing — that is expected here
+				with self.assertRaises(frappe.ValidationError):
+					department_approver.get_approvers(
+						"User", "", "name", 0, 20, {"employee": "EMP-TEST", "doctype": "Leave Application"}
+					)
+
+		approver = [c for c in self._capture(call, responder=responder) if "tabDepartment Approver" in c[0]]
+		self.assertTrue(approver, "get_approvers did not issue its Department Approver query")
+		return approver[0]
+
+	def test_only_enabled_users_are_offered_as_approvers(self):
+		query, _values = self._capture_approver_query()
+		self.assertIn(
+			"enabled=1",
+			self._squash(query),
+			"the @dokos `User.enabled = 1` filter is gone — disabled users are proposed again",
+		)
+
+	def test_department_rows_are_matched_by_their_first_column(self):
+		# `for d in department_list` iterates as_list rows: the filter must use d[0], not d.
+		# The department name reaches the driver as a bound parameter either way, but comparing
+		# against the row itself renders an array literal — `parent`=[%(param1)s] — which is
+		# not valid SQL, so the rendering is what discriminates the bug.
+		query, values = self._capture_approver_query()
+		squashed = self._squash(query)
+
+		self.assertIn(
+			self.DEPARTMENT,
+			self._bound(values),
+			f"the department never reached the query (bound values: {self._bound(values)!r})",
+		)
+		self.assertRegex(
+			squashed,
+			r"\.parent=%\(",
+			"the department row was not unwrapped with d[0] — a list was rendered into the SQL",
+		)
+
+
+class TestNoConflictMarkersDokos(FrappeTestCase):
+	"""@dokos: forktool ports upstream commits by cherry-picking them, and a conflicted pick is
+	committed with its `# Conflicts:` block intact. Leaving the `<<<<<<< HEAD` / `>>>>>>>`
+	markers in a source file makes the whole module unimportable — on ft-pr-5045 that happened
+	to payroll_entry.py, taking every Payroll Entry code path with it. Nothing in the normal
+	test suite necessarily imports the affected module, so guard the tree itself."""
+
+	SCANNED_SUFFIXES = (".py", ".js", ".ts", ".vue", ".json", ".html", ".css", ".md", ".txt")
+	SKIPPED_DIRS: ClassVar[set] = {".git", "node_modules", "__pycache__", "dist", ".venv", "locale"}
+
+	def test_no_unresolved_conflict_markers_in_the_app(self):
+		app_root = os.path.dirname(os.path.dirname(os.path.abspath(hrms.__file__)))
+		offenders = []
+
+		for dirpath, dirnames, filenames in os.walk(app_root):
+			dirnames[:] = [d for d in dirnames if d not in self.SKIPPED_DIRS]
+			for filename in filenames:
+				if not filename.endswith(self.SCANNED_SUFFIXES):
+					continue
+				path = os.path.join(dirpath, filename)
+				try:
+					with open(path, encoding="utf-8") as f:
+						for lineno, line in enumerate(f, start=1):
+							if line.startswith("<<<<<<< ") or line.startswith(">>>>>>> "):
+								offenders.append(f"{os.path.relpath(path, app_root)}:{lineno}")
+				except (OSError, UnicodeDecodeError):
+					continue
+
+		self.assertEqual(
+			offenders, [], "unresolved merge-conflict markers committed at: " + ", ".join(offenders)
+		)
 
 
 class TestDocEventsHooksDokos(FrappeTestCase):
