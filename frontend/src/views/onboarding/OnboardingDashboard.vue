@@ -1,10 +1,11 @@
 <template>
 	<BaseLayout>
 		<template #body>
+
 			<div class="flex flex-col gap-5 p-4 max-w-6xl mx-auto w-full">
 
 				<div>
-					<h1 class="text-xl font-semibold text-gray-900">
+					<h1 class="text-xl font-semibold">
 						{{ __("Employee Onboarding") }}
 					</h1>
 
@@ -20,7 +21,7 @@
 						v-model="search"
 						class="border rounded-lg px-3 py-2 w-full"
 						:placeholder="__('Search employee')"
-					/>
+					>
 
 
 					<select
@@ -71,9 +72,11 @@
 				/>
 
 			</div>
+
 		</template>
 	</BaseLayout>
 </template>
+
 
 
 <script setup>
@@ -94,6 +97,7 @@ import {
 } from "frappe-ui"
 
 
+
 import BaseLayout from "@/components/BaseLayout.vue"
 import EmptyState from "@/components/EmptyState.vue"
 import OnboardingCard from "@/components/onboarding/OnboardingCard.vue"
@@ -101,6 +105,7 @@ import OnboardingCard from "@/components/onboarding/OnboardingCard.vue"
 
 
 const __ = inject("$translate")
+
 
 
 const search = ref("")
@@ -115,7 +120,6 @@ const onboardings = createListResource({
 	fields: [
 		"name",
 		"employee_name",
-		"employee",
 		"boarding_status",
 		"date_of_joining",
 		"department",
@@ -147,65 +151,18 @@ const tasks = createListResource({
 
 
 
-function updateTaskCounters() {
 
-	if (!onboardings.data || !tasks.data)
-		return
+const taskProgress = ref({})
 
-
-	const grouped = {}
-
-
-	for (const task of tasks.data) {
-
-		if (!grouped[task.project]) {
-
-			grouped[task.project] = {
-				total: 0,
-				completed: 0,
-			}
-
-		}
-
-
-		grouped[task.project].total++
-
-
-		if (task.status === "Completed") {
-
-			grouped[task.project].completed++
-
-		}
-
-	}
-
-
-
-	for (const onboarding of onboardings.data) {
-
-		const progress =
-			grouped[onboarding.project]
-
-
-		onboarding.total_tasks =
-			progress?.total || 0
-
-
-		onboarding.completed_tasks =
-			progress?.completed || 0
-
-	}
-
-}
 
 
 
 async function loadTasks() {
 
-	const projects =
-		(onboardings.data || [])
-			.map(item => item.project)
-			.filter(Boolean)
+
+	const projects = (onboardings.data || [])
+		.map(item => item.project)
+		.filter(Boolean)
 
 
 
@@ -228,9 +185,46 @@ async function loadTasks() {
 	})
 
 
-	updateTaskCounters()
+
+	const result = {}
+
+
+
+	for (const task of tasks.data || []) {
+
+
+		if (!result[task.project]) {
+
+			result[task.project] = {
+
+				total: 0,
+
+				completed: 0,
+
+			}
+
+		}
+
+
+
+		result[task.project].total++
+
+
+
+		if (task.status === "Completed") {
+
+			result[task.project].completed++
+
+		}
+
+	}
+
+
+
+	taskProgress.value = result
 
 }
+
 
 
 
@@ -254,7 +248,7 @@ watch(
 
 	() => {
 
-		updateTaskCounters()
+		loadTasks()
 
 	}
 
@@ -270,13 +264,50 @@ onIonViewWillEnter(() => {
 
 
 
+
+const enrichedOnboardings = computed(() => {
+
+
+	return (onboardings.data || []).map(item => {
+
+
+		const progress =
+			taskProgress.value[item.project]
+			||
+			{
+				total: 0,
+				completed: 0,
+			}
+
+
+
+		return {
+
+			...item,
+
+			total_tasks: progress.total,
+
+			completed_tasks: progress.completed,
+
+		}
+
+	})
+
+})
+
+
+
+
+
 const filteredOnboardings = computed(() => {
 
-	return (onboardings.data || []).filter(item => {
+
+	return enrichedOnboardings.value.filter(item => {
 
 
 		const searchMatch =
-			!search.value ||
+			!search.value
+			||
 			item.employee_name
 				?.toLowerCase()
 				.includes(
@@ -286,7 +317,8 @@ const filteredOnboardings = computed(() => {
 
 
 		const statusMatch =
-			!statusFilter.value ||
+			!statusFilter.value
+			||
 			item.boarding_status === statusFilter.value
 
 
@@ -296,6 +328,7 @@ const filteredOnboardings = computed(() => {
 	})
 
 })
+
 
 
 </script>

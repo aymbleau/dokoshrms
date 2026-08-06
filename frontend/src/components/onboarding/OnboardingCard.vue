@@ -8,7 +8,6 @@
 
 			<div>
 
-
 				<h2 class="font-semibold">
 					{{ onboarding.employee_name }}
 				</h2>
@@ -29,9 +28,7 @@
 
 
 			<Badge>
-
 				{{ onboarding.boarding_status }}
-
 			</Badge>
 
 
@@ -41,20 +38,37 @@
 
 		<div class="mt-4">
 
-			<div class="text-sm text-gray-600">
-				{{ __("Progress") }}
+
+			<div class="flex justify-between text-sm mb-1">
+
+				<span>
+					{{ __("Progress") }}
+				</span>
+
+
+				<span>
+
+					{{ onboarding.completed_tasks || 0 }}
+
+					/
+
+					{{ onboarding.total_tasks || 0 }}
+
+				</span>
+
+
 			</div>
 
 
-			<div class="font-medium">
 
-				{{ onboarding.completed_tasks || 0 }}
+			<div class="h-2 bg-gray-200 rounded">
 
-				/
-
-				{{ onboarding.total_tasks || 0 }}
-
-				{{ __("tasks completed") }}
+				<div
+					class="h-2 bg-green-500 rounded"
+					:style="{
+						width: `${progress}%`
+					}"
+				/>
 
 			</div>
 
@@ -64,23 +78,13 @@
 
 
 
-		<div class="mt-4">
+		<div class="mt-4 text-sm text-gray-600">
 
-			<div class="text-sm text-gray-600">
-
-				{{ __("Joining date") }}
-
-			</div>
-
-
-			<div>
-
-				{{ onboarding.date_of_joining }}
-
-			</div>
+			{{ __("Joining date") }}
+			:
+			{{ onboarding.date_of_joining }}
 
 		</div>
-
 
 
 
@@ -98,7 +102,6 @@
 		</div>
 
 
-
 	</div>
 
 </template>
@@ -108,9 +111,13 @@
 <script setup>
 
 import {
+	inject,
+	computed
+} from "vue"
+
+import {
 	useRouter
 } from "vue-router"
-import { inject } from "vue"
 
 
 
@@ -127,6 +134,27 @@ const props = defineProps({
 
 
 const router = useRouter()
+
+
+
+const progress = computed(() => {
+
+
+	if (!props.onboarding.total_tasks)
+		return 0
+
+
+
+	return Math.round(
+
+		(props.onboarding.completed_tasks /
+		props.onboarding.total_tasks)
+		*
+		100
+
+	)
+
+})
 
 
 
