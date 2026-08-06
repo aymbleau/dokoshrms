@@ -28,11 +28,13 @@ export const lifecycleArea = {
 		quickActions: [
 			{
 				label: __("Start onboarding"),
-				tab: "onboarding",
+				action: "create",
+				doctype: "Employee Onboarding",
 			},
 			{
 				label: __("New separation"),
-				tab: "separations",
+				action: "create",
+				doctype: "Employee Separation",
 			},
 		],
 

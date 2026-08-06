@@ -140,18 +140,27 @@ const { options } = useUserMenu();
 			</AppSidebarGroup>
 			<AppSidebarGroup :label="__('Lifecycle')" icon="lucide-user-check" storage-key="lifecycle"
 				route-prefix="/lifecycle">
+
+				<BSidebarLink :to="{ name: 'Lifecycle' }">
+					{{ __("Dashboard") }}
+				</BSidebarLink>
+
 				<BSidebarLink :to="{ name: 'Lifecycle', params: { tab: 'onboarding' } }">
 					{{ __("Onboarding") }}
 				</BSidebarLink>
+
 				<BSidebarLink :to="{ name: 'Lifecycle', params: { tab: 'separations' } }">
 					{{ __("Separations") }}
 				</BSidebarLink>
+
 				<BSidebarLink :to="{ name: 'Lifecycle', params: { tab: 'grievances' } }">
 					{{ __("Grievances") }}
 				</BSidebarLink>
+
 				<BSidebarLink :to="{ name: 'Lifecycle', params: { tab: 'training-events' } }">
 					{{ __("Training Events") }}
 				</BSidebarLink>
+
 			</AppSidebarGroup>
 			<AppSidebarGroup :label="__('Performance')" icon="lucide-star" storage-key="performance"
 				route-prefix="/performance">
