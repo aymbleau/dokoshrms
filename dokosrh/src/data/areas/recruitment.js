@@ -26,6 +26,24 @@ export const recruitmentArea = {
 		],
 	},
 
+	dashboard: {
+				title: __("Recruitment pipeline"),
+
+				quickActions: [
+					{
+						label: __("New job opening"),
+						tab: "openings",
+					},
+				],
+
+				widgets: [
+					{
+						type: "pipeline",
+						resource: "hrms.api.dokosrh.get_recruitment_pipeline",
+					}
+				]
+			},
+
 	tabs: [
 		{
 			name: "openings",

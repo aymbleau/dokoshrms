@@ -22,6 +22,27 @@ export const lifecycleArea = {
 		],
 	},
 
+	dashboard: {
+		title: __("Employee lifecycle"),
+
+		quickActions: [
+			{
+				label: __("Start onboarding"),
+				tab: "onboarding",
+			},
+			{
+				label: __("New separation"),
+				tab: "separations",
+			},
+		],
+
+		widgets: [
+			{
+				type: "onboarding",
+				resource: "hrms.api.dokosrh.get_onboarding_dashboard",
+			},
+		],
+	},
 	tabs: [
 		{
 			name: "onboarding",

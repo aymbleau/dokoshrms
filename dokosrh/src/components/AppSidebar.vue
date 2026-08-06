@@ -61,12 +61,7 @@ const { options } = useUserMenu();
 		full layout, not the mobile bottom tab bar. -->
 		<div class="max-md:hidden">
 			<hr />
-			<AppSidebarGroup
-				:label="__('People')"
-				icon="lucide-users"
-				storage-key="people"
-				route-prefix="/people"
-			>
+			<AppSidebarGroup :label="__('People')" icon="lucide-users" storage-key="people" route-prefix="/people">
 				<BSidebarLink :to="{ name: 'People', params: { tab: 'employees' } }">
 					{{ __("Employees") }}
 				</BSidebarLink>
@@ -77,31 +72,29 @@ const { options } = useUserMenu();
 					{{ __("Designations") }}
 				</BSidebarLink>
 			</AppSidebarGroup>
-			<AppSidebarGroup
-				:label="__('Recruitment')"
-				icon="lucide-users"
-				storage-key="recruitment"
-				route-prefix="/recruitment"
-			>
+			<AppSidebarGroup :label="__('Recruitment')" icon="lucide-users" storage-key="recruitment"
+				route-prefix="/recruitment">
+				<BSidebarLink :to="{ name: 'Recruitment' }">
+					{{ __("Dashboard") }}
+				</BSidebarLink>
+
 				<BSidebarLink :to="{ name: 'Recruitment', params: { tab: 'openings' } }">
 					{{ __("Job Openings") }}
 				</BSidebarLink>
+
 				<BSidebarLink :to="{ name: 'Recruitment', params: { tab: 'applicants' } }">
 					{{ __("Applicants") }}
 				</BSidebarLink>
+
 				<BSidebarLink :to="{ name: 'Recruitment', params: { tab: 'interviews' } }">
 					{{ __("Interviews") }}
 				</BSidebarLink>
+
 				<BSidebarLink :to="{ name: 'Recruitment', params: { tab: 'offers' } }">
 					{{ __("Job Offers") }}
 				</BSidebarLink>
 			</AppSidebarGroup>
-			<AppSidebarGroup
-				:label="__('Leaves')"
-				icon="lucide-calendar"
-				storage-key="leaves"
-				route-prefix="/leaves"
-			>
+			<AppSidebarGroup :label="__('Leaves')" icon="lucide-calendar" storage-key="leaves" route-prefix="/leaves">
 				<BSidebarLink :to="{ name: 'Leaves', params: { tab: 'applications' } }">
 					{{ __("Applications") }}
 				</BSidebarLink>
@@ -115,18 +108,12 @@ const { options } = useUserMenu();
 					{{ __("Holiday Lists") }}
 				</BSidebarLink>
 			</AppSidebarGroup>
-			<AppSidebarGroup
-				:label="__('Shift & Attendance')"
-				icon="lucide-clock"
-				storage-key="attendance-admin"
-				route-prefix="/attendance-admin"
-			>
+			<AppSidebarGroup :label="__('Shift & Attendance')" icon="lucide-clock" storage-key="attendance-admin"
+				route-prefix="/attendance-admin">
 				<BSidebarLink :to="{ name: 'ShiftAttendance', params: { tab: 'attendance' } }">
 					{{ __("Attendance") }}
 				</BSidebarLink>
-				<BSidebarLink
-					:to="{ name: 'ShiftAttendance', params: { tab: 'shift-assignments' } }"
-				>
+				<BSidebarLink :to="{ name: 'ShiftAttendance', params: { tab: 'shift-assignments' } }">
 					{{ __("Shift Assignments") }}
 				</BSidebarLink>
 				<BSidebarLink :to="{ name: 'ShiftAttendance', params: { tab: 'timesheets' } }">
@@ -136,12 +123,8 @@ const { options } = useUserMenu();
 					{{ __("Overtime") }}
 				</BSidebarLink>
 			</AppSidebarGroup>
-			<AppSidebarGroup
-				:label="__('Expenses')"
-				icon="lucide-credit-card"
-				storage-key="expenses-admin"
-				route-prefix="/expenses-admin"
-			>
+			<AppSidebarGroup :label="__('Expenses')" icon="lucide-credit-card" storage-key="expenses-admin"
+				route-prefix="/expenses-admin">
 				<BSidebarLink :to="{ name: 'ExpensesAdmin', params: { tab: 'claims' } }">
 					{{ __("Expense Claims") }}
 				</BSidebarLink>
@@ -155,12 +138,8 @@ const { options } = useUserMenu();
 					{{ __("Vehicle Logs") }}
 				</BSidebarLink>
 			</AppSidebarGroup>
-			<AppSidebarGroup
-				:label="__('Lifecycle')"
-				icon="lucide-user-check"
-				storage-key="lifecycle"
-				route-prefix="/lifecycle"
-			>
+			<AppSidebarGroup :label="__('Lifecycle')" icon="lucide-user-check" storage-key="lifecycle"
+				route-prefix="/lifecycle">
 				<BSidebarLink :to="{ name: 'Lifecycle', params: { tab: 'onboarding' } }">
 					{{ __("Onboarding") }}
 				</BSidebarLink>
@@ -174,12 +153,8 @@ const { options } = useUserMenu();
 					{{ __("Training Events") }}
 				</BSidebarLink>
 			</AppSidebarGroup>
-			<AppSidebarGroup
-				:label="__('Performance')"
-				icon="lucide-star"
-				storage-key="performance"
-				route-prefix="/performance"
-			>
+			<AppSidebarGroup :label="__('Performance')" icon="lucide-star" storage-key="performance"
+				route-prefix="/performance">
 				<BSidebarLink :to="{ name: 'Performance', params: { tab: 'appraisals' } }">
 					{{ __("Appraisals") }}
 				</BSidebarLink>
@@ -190,12 +165,7 @@ const { options } = useUserMenu();
 					{{ __("Feedback") }}
 				</BSidebarLink>
 			</AppSidebarGroup>
-			<AppSidebarGroup
-				:label="__('Skills')"
-				icon="lucide-target"
-				storage-key="skills"
-				route-prefix="/skills"
-			>
+			<AppSidebarGroup :label="__('Skills')" icon="lucide-target" storage-key="skills" route-prefix="/skills">
 				<BSidebarLink :to="{ name: 'Skills', params: { tab: 'job-profiles' } }">
 					{{ __("Job Profiles") }}
 				</BSidebarLink>
@@ -206,12 +176,8 @@ const { options } = useUserMenu();
 					{{ __("Skill Gap") }}
 				</BSidebarLink>
 			</AppSidebarGroup>
-			<AppSidebarGroup
-				:label="__('Analytics')"
-				icon="lucide-bar-chart-3"
-				storage-key="analytics"
-				route-prefix="/analytics"
-			>
+			<AppSidebarGroup :label="__('Analytics')" icon="lucide-bar-chart-3" storage-key="analytics"
+				route-prefix="/analytics">
 				<BSidebarLink :to="{ name: 'Analytics', params: { tab: 'headcount' } }">
 					{{ __("Headcount") }}
 				</BSidebarLink>
@@ -219,12 +185,8 @@ const { options } = useUserMenu();
 					{{ __("Reports") }}
 				</BSidebarLink>
 			</AppSidebarGroup>
-			<AppSidebarGroup
-				:label="__('Training')"
-				icon="lucide-graduation-cap"
-				storage-key="training"
-				route-prefix="/training"
-			>
+			<AppSidebarGroup :label="__('Training')" icon="lucide-graduation-cap" storage-key="training"
+				route-prefix="/training">
 				<BSidebarLink :to="{ name: 'Training', params: { tab: 'requests' } }">
 					{{ __("Needs") }}
 				</BSidebarLink>
@@ -235,12 +197,8 @@ const { options } = useUserMenu();
 					{{ __("Sessions") }}
 				</BSidebarLink>
 			</AppSidebarGroup>
-			<AppSidebarGroup
-				:label="__('Career & Succession')"
-				icon="lucide-trending-up"
-				storage-key="talent"
-				route-prefix="/talent"
-			>
+			<AppSidebarGroup :label="__('Career & Succession')" icon="lucide-trending-up" storage-key="talent"
+				route-prefix="/talent">
 				<BSidebarLink :to="{ name: 'Talent', params: { tab: 'succession' } }">
 					{{ __("Succession Plans") }}
 				</BSidebarLink>
