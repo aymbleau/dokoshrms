@@ -54,13 +54,24 @@
 						class="border rounded-lg p-3 mb-3"
 					>
 
-						<div class="font-medium">
-							{{ task.subject }}
-						</div>
+						<div class="flex justify-between items-start">
+
+							<div class="font-medium">
+								{{ task.subject }}
+							</div>
 
 
-						<div class="text-sm text-gray-600 mt-1">
-							{{ task.status }}
+							<div
+								class="text-sm"
+								:class="
+									task.status === 'Completed'
+										? 'text-green-600'
+										: 'text-gray-600'
+								"
+							>
+								{{ task.status }}
+							</div>
+
 						</div>
 
 
@@ -69,6 +80,28 @@
 							class="text-sm text-gray-700 mt-3"
 							v-html="task.description"
 						/>
+
+
+						<div class="mt-3 flex justify-end">
+
+							<Button
+								v-if="task.status !== 'Completed'"
+								variant="solid"
+								@click="completeTask(task.name)"
+							>
+								{{ __("Complete") }}
+							</Button>
+
+
+							<div
+								v-else
+								class="text-sm text-green-600 font-medium"
+							>
+								✓ {{ __("Completed") }}
+							</div>
+
+						</div>
+
 
 					</div>
 
@@ -85,8 +118,8 @@
 
 import { inject, computed, watch } from "vue"
 import { useRoute } from "vue-router"
-import { createResource } from "frappe-ui"
-import { Badge } from "frappe-ui"
+import { createResource, call } from "frappe-ui"
+import { Badge, Button } from "frappe-ui"
 
 import BaseLayout from "@/components/BaseLayout.vue"
 
@@ -178,6 +211,34 @@ watch(tasks, (value) => {
 	completedTasks.reload()
 
 })
+
+
+async function completeTask(taskName) {
+
+	await call(
+
+		"frappe.client.set_value",
+
+		{
+
+			doctype: "Task",
+
+			name: taskName,
+
+			fieldname: {
+
+				status: "Completed",
+
+			},
+
+		}
+
+	)
+
+
+	completedTasks.reload()
+
+}
 
 
 const progress = computed(() => {
