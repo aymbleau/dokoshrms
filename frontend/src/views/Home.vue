@@ -24,6 +24,7 @@ import ExpenseIcon from "@/components/icons/ExpenseIcon.vue"
 import EmployeeAdvanceIcon from "@/components/icons/EmployeeAdvanceIcon.vue"
 import TimesheetIcon from "../components/icons/TimesheetIcon.vue"
 import SalaryIcon from "@/components/icons/SalaryIcon.vue"
+import OnboardingIcon from "@/components/icons/OnboardingIcon.vue"
 
 const __ = inject("$translate")
 
@@ -68,5 +69,10 @@ const quickLinks = [
 	// 	title: __("View Salary Slips"),
 	// 	route: "SalarySlipsDashboard",
 	// },
+	{
+    	icon: markRaw(OnboardingIcon),
+    	title: __("Employee Onboarding"),
+    	route: "OnboardingDashboard",
+	},
 ]
 </script>
