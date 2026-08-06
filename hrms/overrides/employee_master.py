@@ -134,14 +134,20 @@ def get_timeline_data(doctype: str, name: str) -> dict:
 
 	Attendance = frappe.qb.DocType("Attendance")
 	timeline_data = dict(
-		frappe.qb.from_(Attendance)
-		.select(UnixTimestamp(Attendance.attendance_date), Count("*"))
-		.where(Attendance.employee == name)
-		.where(Attendance.docstatus == 1)  # @dokos: draft/cancelled attendance must not feed the heatmap
-		.where(Attendance.attendance_date > (CurDate() - Interval(years=1)))
-		.where(Attendance.status.isin(["Present", "Half Day"]))
-		.groupby(Attendance.attendance_date)
-		.run()
+		(
+			frappe.qb.from_(Attendance)
+			.select(
+				UnixTimestamp(Attendance.attendance_date),
+				Count("*"),
+			)
+			.where(
+				(Attendance.employee == name)
+				& (Attendance.docstatus == 1)
+				& (Attendance.attendance_date > (CurDate() - Interval(years=1)))
+				& (Attendance.status.isin(["Present", "Half Day"]))
+			)
+			.groupby(Attendance.attendance_date)
+		).run()
 	)
 
 	out["timeline_data"] = timeline_data
