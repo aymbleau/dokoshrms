@@ -40,6 +40,8 @@ declare module 'vue' {
     MonthViewHeader: typeof import('./src/components/roster/MonthViewHeader.vue')['default']
     MonthViewTable: typeof import('./src/components/roster/MonthViewTable.vue')['default']
     NineBoxTab: typeof import('./src/components/talent/NineBoxTab.vue')['default']
+    OnboardingCard: typeof import('./src/components/onboarding/OnboardingCard.vue')['default']
+    OnboardingDashboardWidget: typeof import('./src/components/onboarding/OnboardingDashboardWidget.vue')['default']
     OrgChart: typeof import('./src/components/org/OrgChart.vue')['default']
     OrgNode: typeof import('./src/components/org/OrgNode.vue')['default']
     ProfileFieldControl: typeof import('./src/components/profile/ProfileFieldControl.vue')['default']

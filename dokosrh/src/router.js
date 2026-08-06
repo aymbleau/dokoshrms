@@ -62,6 +62,12 @@ const routes = [
 		component: () => import("@/pages/RecordPage.vue"),
 		meta: { title: "Record" },
 	},
+	{
+		path: "/onboarding/:name",
+		name: "OnboardingDetails",
+		component: () => import("@/pages/onboarding/OnboardingDetails.vue"),
+		meta: { title: "Onboarding", requiresHR: true },
+	},
 	// HR area pages (one per ported workspace). The optional :tab param selects the
 	// active tab so each list is deep-linkable; AreaPage falls back to the first tab.
 	{
