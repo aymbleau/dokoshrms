@@ -44,10 +44,12 @@ watch(open, async (isOpen) => {
 	Object.assign(form, blank());
 	if (isEdit.value) {
 		await getValue.fetch({
-			doctype: "Job Opening",
-			filters: props.name,
-			fieldname: FETCH_FIELDS,
-		});
+        doctype: "Job Opening",
+        filters: {
+                name: props.name,
+        },
+        fieldname: FETCH_FIELDS,
+});
 		Object.assign(form, getValue.data || {});
 	}
 });
