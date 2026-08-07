@@ -7,7 +7,12 @@ import EmployeeDashboard from "@/components/dashboard/EmployeeDashboard.vue";
 import HRDashboard from "@/components/dashboard/HRDashboard.vue";
 import ManagerDashboard from "@/components/dashboard/ManagerDashboard.vue";
 import DepartmentDashboard from "@/components/dashboard/DepartmentDashboard.vue";
-
+import {
+	User,
+	Users,
+	BriefcaseBusiness,
+	Building2
+} from "lucide-vue-next";
 
 const activeDashboard = ref("hr");
 
@@ -15,23 +20,38 @@ const activeDashboard = ref("hr");
 const dashboards = [
 	{
 		key: "employee",
-		label: __("Vue employé"),
-		icon: "👤",
+		label: "Vue employé",
+		title: "Mon espace collaborateur",
+		description: "Vos informations et demandes",
+		icon: User,
+		component: EmployeeDashboard,
 	},
+
 	{
 		key: "hr",
-		label: __("Vue RH"),
-		icon: "👥",
+		label: "Vue RH",
+		title: "Pilotage RH",
+		description: "Gestion du cycle de vie collaborateur",
+		icon: Users,
+		component: HRDashboard,
 	},
+
 	{
 		key: "manager",
-		label: __("Vue manager"),
-		icon: "👔",
+		label: "Vue manager",
+		title: "Pilotage équipe",
+		description: "Suivi des collaborateurs",
+		icon: BriefcaseBusiness,
+		component: ManagerDashboard,
 	},
+
 	{
 		key: "department",
-		label: __("Vue responsable"),
-		icon: "🏢",
+		label: "Vue responsable",
+		title: "Pilotage département",
+		description: "Organisation et performance",
+		icon: Building2,
+		component: DepartmentDashboard,
 	},
 ];
 
@@ -57,55 +77,62 @@ const currentDashboard = computed(() => {
 
 });
 
+const currentDashboardConfig = computed(() => {
+
+	return dashboards.find(
+		d => d.key === activeDashboard.value
+	);
+
+});
+
+console.log(
+	"dashboard config",
+	currentDashboardConfig.value
+);
 
 </script>
 
 
 <template>
-
 	<BPage>
 
-		<BHeader title="Tableau de bord RH" />
+		<div class="space-y-6">
+
+			<!-- Header dashboard -->
+			<div>
+				<h1 class="text-2xl font-semibold text-ink-gray-9">
+					{{ currentDashboardConfig?.title || "Tableau de bord" }}
+				</h1>
+
+				<p class="text-sm text-ink-gray-5 mt-1">
+					{{ currentDashboardConfig?.description }}
+				</p>
+			</div>
 
 
-		<div class="p-4">
+			<!-- Switcher -->
+			<div class="flex gap-2 overflow-x-auto">
 
-			<div class="flex gap-2 overflow-x-auto p-4">
+				<Button v-for="dashboard in dashboards" :key="dashboard.key" :variant="activeDashboard === dashboard.key
+						? 'solid'
+						: 'subtle'
+					" size="sm" @click="activeDashboard = dashboard.key" class="whitespace-nowrap">
+					<div class="flex items-center gap-2">
+						<component :is="dashboard.icon" class="h-4 w-4 shrink-0" />
 
-	<Button
-		v-for="dashboard in dashboards"
-		:key="dashboard.key"
-		:variant="
-			activeDashboard === dashboard.key
-				? 'solid'
-				: 'subtle'
-		"
-		size="sm"
-		@click="activeDashboard = dashboard.key"
-	>
-
-		<span class="mr-2">
-			{{ dashboard.icon }}
-		</span>
-
-		{{ dashboard.label }}
-
-	</Button>
-
-</div>
-
-
-			<div class="mt-6">
-
-				<component
-					:is="currentDashboard"
-				/>
+						<span>
+							{{ dashboard.label }}
+						</span>
+					</div>
+				</Button>
 
 			</div>
 
 
-		</div>
+			<!-- Dashboard -->
+			<component :is="currentDashboardConfig.component" />
 
+		</div>
 
 	</BPage>
 
