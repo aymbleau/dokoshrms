@@ -54,6 +54,12 @@ const routes = [
 		meta: { title: "Employee" },
 	},
 	{
+		path: "/lifecycle/onboarding/:name",
+		name: "OnboardingDetail",
+		component: () => import("@/pages/OnboardingDetail.vue"),
+		meta: { title: "Onboarding", requiresHR: true },
+	},
+	{
 		// Generic record page. No requiresHR: an employee opens their own leave
 		// request here too — get_record enforces the allow-list and permissions.
 		// The slug (not the raw doctype) keeps the URL shareable.
@@ -65,8 +71,14 @@ const routes = [
 	{
 		path: "/onboarding/:name",
 		name: "OnboardingDetails",
-		component: () => import("@/pages/onboarding/OnboardingDetails.vue"),
+		component: () => import("@/pages/OnboardingDetail.vue"),
 		meta: { title: "Onboarding", requiresHR: true },
+	},
+	{
+		path: "/recruitment/applicants/:name",
+		name: "ApplicantDetail",
+		component: () => import("@/pages/ApplicantDetail.vue"),
+		meta: { title: "Applicant", requiresHR: true },
 	},
 	// HR area pages (one per ported workspace). The optional :tab param selects the
 	// active tab so each list is deep-linkable; AreaPage falls back to the first tab.

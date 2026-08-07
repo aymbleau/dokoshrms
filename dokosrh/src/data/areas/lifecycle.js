@@ -61,6 +61,7 @@ export const lifecycleArea = {
 				orderBy: "creation desc",
 				statusField: "boarding_status",
 				newLabel: __("New onboarding"),
+				getRowRoute: (row) => ({ name: "OnboardingDetail", params: { name: row.name } }), // ← ajout ici
 				columns: [
 					{ key: "employee_name", label: __("Employee") },
 					{ key: "job_applicant", label: __("Applicant") },

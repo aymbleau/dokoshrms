@@ -46,22 +46,7 @@ const dashboardType = computed(() => {
 		v-if="dashboardType === 'onboarding'"
 		:dashboard="dashboard"
 	/>
-
-
-	<LifecycleDashboard
-		v-else-if="dashboardType === 'lifecycle'"
-		:dashboard="dashboard"
-	/>
-
-
-	<div
-		v-else-if="dashboardType === 'recruitment'"
-		class="rounded-xl border border-dashed border-outline-gray-3 p-8 text-center text-ink-gray-5"
-	>
-		{{ __("Recruitment dashboard unavailable") }}
-	</div>
-
-
+	<RecruitmentDashboard v-else-if="dashboardType === 'recruitment'" :dashboard="dashboard" />
 	<div
 		v-else
 		class="rounded-xl border border-dashed border-outline-gray-3 p-8 text-center text-ink-gray-5"
