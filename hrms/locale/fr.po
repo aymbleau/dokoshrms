@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-08-06 03:11+0000\n"
+"POT-Creation-Date: 2026-08-07 03:10+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -780,7 +780,7 @@ msgstr "Jours encaissables réels"
 msgid "Actual Overtime Duration"
 msgstr "Durée réelle des heures supplémentaires"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:533
+#: hrms/hr/doctype/leave_application/leave_application.py:535
 msgid "Actual balances aren't available because the leave application spans over different leave allocations. You can still apply for leaves which would be compensated during the next allocation."
 msgstr "Le solde réel n'est pas disponible car la demande de congés couvre plusieurs périodes d'allocation différentes. Vous pouvez cependant demander vos congés, ils seront couverts lors de la prochaine allocation."
 
@@ -1579,11 +1579,11 @@ msgstr "Statut de la candidature"
 msgid "Application Web Form Route"
 msgstr "Route du formulaire web de candidature"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:285
+#: hrms/hr/doctype/leave_application/leave_application.py:287
 msgid "Application period cannot be across two allocation records"
 msgstr "La période de demande ne peut pas être sur deux périodes d'allocations"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:282
+#: hrms/hr/doctype/leave_application/leave_application.py:284
 msgid "Application period cannot be outside leave allocation period"
 msgstr "La période de la demande ne peut pas être hors de la période d'allocation de congé"
 
@@ -2160,7 +2160,7 @@ msgstr "La présence de l'employé {0} est déjà marquée pour une équipe {1} 
 msgid "Attendance for employee {0} is already marked for the date {1}: {2}"
 msgstr "La présence de l'employé {0} est déjà marquée pour la date {1} : {2}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:664
+#: hrms/hr/doctype/leave_application/leave_application.py:666
 #, python-brace-format
 msgid "Attendance for employee {0} is already marked for the following dates: {1}"
 msgstr "La présence de l'employé {0} est déjà marquée pour les dates suivantes : {1}"
@@ -2319,7 +2319,7 @@ msgstr "En attente d'une réponse"
 msgid "Back to Login"
 msgstr "Retour à la connexion"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:212
+#: hrms/hr/doctype/leave_application/leave_application.py:214
 #, python-brace-format
 msgid "Backdated Leave Application is restricted. Please set the {} in {}"
 msgstr "Les demandes de congés dans le passé ne sont pas autorisées. Veuillez définir le {} dans les {}"
@@ -2816,7 +2816,7 @@ msgstr "Il n'est pas possible de créer une note de frais depuis un document en 
 msgid "Cannot create or change transactions against a {0} Appraisal Cycle."
 msgstr "Il n'est pas possible de créer ou modifier des transactions liées à un cycle d'évaluation {0}."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:681
+#: hrms/hr/doctype/leave_application/leave_application.py:683
 msgid "Cannot find active Leave Period"
 msgstr "Impossible de trouver une période de congés active"
 
@@ -5183,7 +5183,7 @@ msgstr "Email envoyé à"
 msgid "Email Template"
 msgstr "Modèle d'e-mail"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:779
+#: hrms/hr/doctype/leave_application/leave_application.py:781
 #, python-brace-format
 msgid "Email sent to {0}"
 msgstr "E-mail envoyé à {0}"
@@ -6170,7 +6170,7 @@ msgstr "L'employé {0} a déjà envoyé une demande {1} pour la période de calc
 msgid "Employee {0} has already applied for Shift {1}: {2} that overlaps within this period"
 msgstr "L'employé {0} a déjà postulé pour le poste {1} : {2} qui se chevauchent dans cette période"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:1753
+#: hrms/hr/doctype/leave_application/leave_application.py:1769
 #, python-brace-format
 msgid "Employee {0} has already applied for {1} between {2} and {3} : {4}"
 msgstr "L'employé {0} a déjà fait une demande de {1} entre le {2} et le {3} : {4}"
@@ -8268,7 +8268,7 @@ msgstr "Responsable RH"
 #. Name of a DocType
 #. Label of a Link in the HR Setup Workspace
 #: hrms/hr/doctype/hr_settings/hr_settings.json
-#: hrms/hr/doctype/leave_application/leave_application.py:214
+#: hrms/hr/doctype/leave_application/leave_application.py:216
 #: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:37
 #: hrms/hr/report/project_profitability/project_profitability.py:103
 #: hrms/hr/workspace/hr_setup/hr_setup.json
@@ -8416,7 +8416,7 @@ msgstr "Demi-journée"
 msgid "Half Day Date"
 msgstr "Date de la demi-Journée"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:934
+#: hrms/hr/doctype/leave_application/leave_application.py:950
 msgid "Half Day Date cannot be a holiday"
 msgstr "La date de demi-journée ne peut pas être un jour férié"
 
@@ -8424,7 +8424,7 @@ msgstr "La date de demi-journée ne peut pas être un jour férié"
 msgid "Half Day Date is mandatory"
 msgstr "La date de la demi-journée est obligatoire"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:937
+#: hrms/hr/doctype/leave_application/leave_application.py:953
 msgid "Half Day Date should be between From Date and To Date"
 msgstr "La Date de Demi-Journée doit être entre la Date de Début et la Date de Fin"
 
@@ -8526,7 +8526,7 @@ msgstr "En attente"
 
 #: hrms/hr/doctype/attendance/attendance.py:363
 #: hrms/hr/doctype/attendance/attendance.py:364
-#: hrms/hr/doctype/leave_application/leave_application.py:1623
+#: hrms/hr/doctype/leave_application/leave_application.py:1639
 #: hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.py:46
 msgid "Holiday"
 msgstr "Jour férié"
@@ -9110,12 +9110,12 @@ msgstr "Installer"
 msgid "Install Dokos HR"
 msgstr "Installer Dokos RH"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:545
+#: hrms/hr/doctype/leave_application/leave_application.py:547
 msgid "Insufficient Balance"
 msgstr "Solde insuffisant"
 
 # | msgid "Total leaves allocated is mandatory for Leave Type {0}"
-#: hrms/hr/doctype/leave_application/leave_application.py:543
+#: hrms/hr/doctype/leave_application/leave_application.py:545
 #, python-brace-format
 msgid "Insufficient leave balance for Leave Type {0}"
 msgstr "Solde insuffisant pour le type de congé {0}"
@@ -10052,7 +10052,7 @@ msgstr "Allocations de congé"
 msgid "Leave Application"
 msgstr "Demande de congés"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:830
+#: hrms/hr/doctype/leave_application/leave_application.py:832
 #, python-brace-format
 msgid "Leave Application period cannot be across two non-consecutive leave allocations {0} and {1}."
 msgstr "La période de demande de congé ne peut pas être comprise entre deux allocations de congé non consécutives {0} et {1}."
@@ -10094,6 +10094,10 @@ msgstr "Approbateur de congé manquant"
 #: hrms/hr/doctype/leave_application/leave_application.json
 msgid "Leave Approver Name"
 msgstr "Nom de l'approbateur de congés"
+
+#: hrms/hr/doctype/leave_application/leave_application.py:917
+msgid "Leave Approver is mandatory"
+msgstr "L'approbateur de départ est obligatoire"
 
 #. Label of the leave_balance (Float) field in DocType 'Leave Encashment'
 #. Label of a Workspace Sidebar Item
@@ -10157,7 +10161,7 @@ msgstr "Dates de la liste de blocage des congés"
 msgid "Leave Block List Name"
 msgstr "Nom de la liste de blocage des congés"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:1597
+#: hrms/hr/doctype/leave_application/leave_application.py:1613
 msgid "Leave Blocked"
 msgstr "Laisser Verrouillé"
 
@@ -10449,7 +10453,7 @@ msgstr "Demande de congé soumise"
 msgid "Leave cannot be allocated before {0}, as leave balance has already been carry-forwarded in the future leave allocation record {1}"
 msgstr "Les congés ne peuvent être alloués avant le {0}, car le solde de congés est déjà un report dans la fiche d'allocation de congés {1}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:329
+#: hrms/hr/doctype/leave_application/leave_application.py:331
 #, python-brace-format
 msgid "Leave cannot be applied/cancelled before {0}, as leave balance has already been carry-forwarded in the future leave allocation record {1}"
 msgstr "Congé ne peut être demandé / annulé avant le {0}, car le solde de congés a déjà été reporté dans la feuille d'allocation de congés futurs {1}"
@@ -10460,7 +10464,7 @@ msgid "Leave for optional holiday"
 msgstr "Congé pour jour férié facultatif"
 
 # | msgid "Leave of type {0} cannot be longer than {1}"
-#: hrms/hr/doctype/leave_application/leave_application.py:580
+#: hrms/hr/doctype/leave_application/leave_application.py:582
 #, python-brace-format
 msgid "Leave of type {0} cannot be longer than {1}."
 msgstr "Les Congés de type {0} ne peuvent pas être plus long que {1}"
@@ -11012,7 +11016,7 @@ msgstr "Report de congés maximum"
 msgid "Maximum Consecutive Leaves Allowed"
 msgstr "Nombre maximum de congés consécutifs autorisés"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:590
+#: hrms/hr/doctype/leave_application/leave_application.py:592
 msgid "Maximum Consecutive Leaves Exceeded"
 msgstr "Le nombre maximum de congés consécutifs autorisés est dépassé"
 
@@ -11887,7 +11891,7 @@ msgid "Not Started"
 msgstr "Non démarré"
 
 #: hrms/api/__init__.py:94
-#: hrms/hr/doctype/leave_application/leave_application.py:1785
+#: hrms/hr/doctype/leave_application/leave_application.py:1801
 msgid "Not permitted"
 msgstr "Non autorisé"
 
@@ -12164,7 +12168,7 @@ msgstr "Seuls les interviewers sont autorisés à valider les retours d'entretie
 msgid "Only Interviews with Cleared or Rejected status can be submitted."
 msgstr "Seuls les entretiens avec un statut \"Approuvé\" ou \"Rejeté\" peuvent être validés."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:140
+#: hrms/hr/doctype/leave_application/leave_application.py:142
 msgid "Only Leave Applications with status 'Approved' and 'Rejected' can be submitted"
 msgstr "Seules les Demandes de Congés avec le statut 'Appouvée' ou 'Rejetée' peuvent être soumises"
 
@@ -12180,7 +12184,7 @@ msgstr "Seules les allocations expirées peuvent être annulées"
 msgid "Only interviewers can submit feedback"
 msgstr "Seuls les interviewers peuvent valider des retours"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:220
+#: hrms/hr/doctype/leave_application/leave_application.py:222
 #, python-brace-format
 msgid "Only users with the {0} role can create backdated leave applications"
 msgstr "Seuls les utilisateurs avec le rôle {0} peuvent créer des demandes de congés antidatées."
@@ -12245,7 +12249,7 @@ msgstr "Soldes d'ouverture"
 msgid "Opening closed."
 msgstr "Poste fermé."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:687
+#: hrms/hr/doctype/leave_application/leave_application.py:689
 #, python-brace-format
 msgid "Optional Holiday List not set for leave period {0}"
 msgstr "Une liste de jours fériés facultatifs n'est pas définie pour la période de congé {0}"
@@ -13346,11 +13350,11 @@ msgstr "Veuillez ajouter un compte dans la composante de paie {0}"
 msgid "Please set cost to company(CTC) for employee {0} in the {1}"
 msgstr "Veuillez définir le coût pour l'entreprise (CTC) pour l'employé {0} dans le {1}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:742
+#: hrms/hr/doctype/leave_application/leave_application.py:744
 msgid "Please set default template for Leave Approval Notification in HR Settings."
 msgstr "Veuillez définir un modèle par défaut pour les notifications d'autorisation de congés dans les paramètres RH."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:717
+#: hrms/hr/doctype/leave_application/leave_application.py:719
 msgid "Please set default template for Leave Status Notification in HR Settings."
 msgstr "Veuillez définir un modèle par défaut pour la notification de statut de congés dans les paramètres RH."
 
@@ -14090,7 +14094,7 @@ msgid "Reference Type"
 msgstr "Type de référence"
 
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:419
-#: hrms/hr/doctype/leave_application/leave_application.py:584
+#: hrms/hr/doctype/leave_application/leave_application.py:586
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:219
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:141
 #, python-brace-format
@@ -14628,7 +14632,7 @@ msgstr "Rôle"
 #. Label of the role_allowed_to_create_backdated_leave_application (Link) field
 #. in DocType 'HR Settings'
 #: hrms/hr/doctype/hr_settings/hr_settings.json
-#: hrms/hr/doctype/leave_application/leave_application.py:213
+#: hrms/hr/doctype/leave_application/leave_application.py:215
 msgid "Role Allowed to Create Backdated Leave Application"
 msgstr "Rôle autorisé à créer des demandes de congés antidatées"
 
@@ -15136,7 +15140,7 @@ msgstr "Cycle de prélèvement à la source sur salaire"
 msgid "Salary Withholding {0} already exists for employee {1} for the selected period"
 msgstr "Le prélèvement à la source sur salaire {0} existe déjà pour l'employé {1} pour la période sélectionnée"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:459
+#: hrms/hr/doctype/leave_application/leave_application.py:461
 #, python-brace-format
 msgid "Salary already processed for period between {0} and {1}, Leave application period cannot be between this date range."
 msgstr "Salaire déjà traité pour la période entre {0} et {1}, La période de demande de congé ne peut pas être entre cette plage de dates."
@@ -15345,7 +15349,7 @@ msgid "Select Payment Account to make Bank Entry"
 msgstr "Sélectionner une compte de paiement pour faire l'écriture bancaire"
 
 # | msgid "Payroll Frequency"
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1815
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1816
 msgid "Select Payroll Frequency."
 msgstr "Sélectionnez la fréquence de la paie."
 
@@ -15490,7 +15494,7 @@ msgstr "Auto-formation"
 msgid "Self-approval for Expense Claims is not allowed"
 msgstr "L'auto-approbation des notes de frais n'est pas autorisée"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:920
+#: hrms/hr/doctype/leave_application/leave_application.py:936
 msgid "Self-approval for leaves is not allowed"
 msgstr "L'auto-approbation des congés n'est pas autorisée"
 
@@ -16951,7 +16955,7 @@ msgstr "Jour du mois où les congés sont alloués"
 # | "The day(s) on which you are applying for leave are holidays or the total
 # "
 # | "leave days is equal to 0. You don't need to apply for leave"
-#: hrms/hr/doctype/leave_application/leave_application.py:502
+#: hrms/hr/doctype/leave_application/leave_application.py:504
 msgid "The day(s) on which you are applying for leave are holidays or the total leave days is equal to 0. You don't need to apply for leave."
 msgstr "Vous demandez des congé sur des jours fériés ou bien le total des congés demandés est égal à 0. Vous n'avez pas besoin d'effectuer de demande."
 
@@ -17376,7 +17380,7 @@ msgstr "La date de fin ne peut pas dépasser la date de libération de l'employ�
 
 # | msgid "To date needs to be before from date"
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:219
-#: hrms/hr/doctype/leave_application/leave_application.py:226
+#: hrms/hr/doctype/leave_application/leave_application.py:228
 msgid "To date cannot be before from date"
 msgstr "La date de fin ne peut pas être avant la date de début"
 
@@ -18626,7 +18630,7 @@ msgstr "ATTENTION: Le module de gestion des prêts à été séparé d'ERPNext."
 msgid "Walk In"
 msgstr "Sans rendez-vous"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:540
+#: hrms/hr/doctype/leave_application/leave_application.py:542
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:235
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:254
 #: hrms/payroll/doctype/salary_component/salary_component.py:104
@@ -18636,17 +18640,17 @@ msgstr "Sans rendez-vous"
 msgid "Warning"
 msgstr "Avertissement"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:528
+#: hrms/hr/doctype/leave_application/leave_application.py:530
 #, python-brace-format
 msgid "Warning: Insufficient leave balance for Leave Type {0} in this allocation."
 msgstr "Attention: Le solde de congés pour le type de congés {0} est insuffisant pour cette allocation."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:536
+#: hrms/hr/doctype/leave_application/leave_application.py:538
 #, python-brace-format
 msgid "Warning: Insufficient leave balance for Leave Type {0}."
 msgstr "Attention: Le solde de congés est insuffisant pour le type de congés {0}."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:474
+#: hrms/hr/doctype/leave_application/leave_application.py:476
 msgid "Warning: Leave application contains following block dates"
 msgstr "Attention : la demande de congé contient les dates bloquées suivantes"
 
@@ -18961,7 +18965,7 @@ msgstr "Oui"
 msgid "Yes, Proceed"
 msgstr "Oui, continuer"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:484
+#: hrms/hr/doctype/leave_application/leave_application.py:486
 msgid "You are not authorized to approve leaves on Block Dates"
 msgstr "Vous n'êtes pas autorisé à approuver les congés sur les Dates Bloquées"
 
@@ -19297,7 +19301,7 @@ msgstr "{0} existe déjà pour l'employé {1} et la période {2}"
 msgid "{0} already has an active Shift Assignment {1} for some/all of these dates."
 msgstr "L'employé {0} a déjà une demande de présence {1} pour quelques-unes ou toutes ces dates"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:197
+#: hrms/hr/doctype/leave_application/leave_application.py:199
 #, python-brace-format
 msgid "{0} applicable after {1} calendar days"
 msgstr "{0} applicable après {1} jours calendaires"
@@ -19334,12 +19338,12 @@ msgstr "{0} employés"
 msgid "{0} failed!"
 msgstr "{0} a échoué !"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:254
+#: hrms/hr/doctype/leave_application/leave_application.py:256
 #, python-brace-format
 msgid "{0} falls on a Sunday. No leave days will be counted for that boundary."
 msgstr "{0} tombe un dimanche. Aucun jour de congé ne sera comptabilisé pour cette limite."
 
-#: hrms/hr/doctype/leave_application/leave_application.py:269
+#: hrms/hr/doctype/leave_application/leave_application.py:271
 #, python-brace-format
 msgid "{0} falls on a public holiday. No leave days will be counted for that boundary."
 msgstr "{0} tombe un jour férié. Aucun jour de congé ne sera comptabilisé pour cette limite."
@@ -19375,7 +19379,7 @@ msgstr "{0} n'est pas un jour férié."
 msgid "{0} is not allowed to submit Interview Feedback for the Interview: {1}"
 msgstr "{0} n'est pas autorisé à valider le retour d'entretien pour l'entretien: {1}"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:695
+#: hrms/hr/doctype/leave_application/leave_application.py:697
 #, python-brace-format
 msgid "{0} is not in Optional Holiday List"
 msgstr "{0} n'est pas dans la liste des jours fériés facultatifs"
