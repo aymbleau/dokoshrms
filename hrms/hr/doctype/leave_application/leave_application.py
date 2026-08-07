@@ -7,7 +7,7 @@ import frappe
 from frappe import _
 from frappe.model.workflow import get_workflow_name
 from frappe.query_builder import Order
-from frappe.query_builder.functions import Count, IfNull, Max, Min, Sum
+from frappe.query_builder.functions import Count, Max, Min, Sum
 from frappe.utils import (
 	add_days,
 	cint,
@@ -549,11 +549,56 @@ class LeaveApplication(Document, PWANotificationsMixin):
 			)
 
 	def validate_leave_overlap(self):
-		# @dokos: delegate to the module-level, @erpnext.allow_regional function so the France
-		# override (hrms.regional.france.hr.utils.validate_leave_overlap, wired in hooks.py) is
-		# consulted — it detects overlaps against the bookend expected-working-days rather than
-		# the raw from/to dates. Inlining upstream's body here silently kills that override.
-		validate_leave_overlap(self)
+		if not self.name:
+			# hack! if name is null, it could cause problems with !=
+			self.name = "New Leave Application"
+
+		LeaveApplication = frappe.qb.DocType("Leave Application")
+		overlapping_applications = (
+			frappe.qb.from_(LeaveApplication)
+			.select(
+				LeaveApplication.name,
+				LeaveApplication.leave_type,
+				LeaveApplication.posting_date,
+				LeaveApplication.from_date,
+				LeaveApplication.to_date,
+				LeaveApplication.total_leave_days,
+				LeaveApplication.half_day,
+				LeaveApplication.half_day_date,
+			)
+			.where(
+				(LeaveApplication.employee == self.employee)
+				& (LeaveApplication.docstatus < 2)
+				& (LeaveApplication.status.isin(["Open", "Approved"]))
+				& (LeaveApplication.to_date >= self.from_date)
+				& (LeaveApplication.from_date <= self.to_date)
+				& (LeaveApplication.name != self.name)
+			)
+		).run(as_dict=1)
+
+		for d in overlapping_applications:
+			if (
+				cint(self.half_day) == 1
+				and cint(d.half_day) == 1
+				and getdate(self.half_day_date) == getdate(d.half_day_date)
+				and (
+					flt(self.total_leave_days) == 0.5
+					or getdate(self.from_date) == getdate(d.to_date)
+					or getdate(self.to_date) == getdate(d.from_date)
+				)
+			):
+				total_leaves_on_half_day = self.get_total_leaves_on_half_day()
+				if total_leaves_on_half_day >= 1:
+					self.throw_overlap_error(d)
+			else:
+				self.throw_overlap_error(d)
+
+	def throw_overlap_error(self, d):
+		form_link = get_link_to_form("Leave Application", d.name)
+		msg = _("Employee {0} has already applied for {1} between {2} and {3} : {4}").format(
+			self.employee, d["leave_type"], formatdate(d["from_date"]), formatdate(d["to_date"]), form_link
+		)
+		frappe.throw(msg, OverlapError)
 
 	def get_total_leaves_on_half_day(self):
 		LeaveApplication = frappe.qb.DocType("Leave Application")

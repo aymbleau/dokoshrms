@@ -94,8 +94,7 @@ class JobApplicant(Document):
 					)
 
 		if frappe.flags.in_web_form and not self.source:
-			if frappe.db.exists("Job Applicant Source", _("Website Listing")):
-				self.source = _("Website Listing")
+			self.source = "Website Listing"
 
 	def set_status_for_employee_referral(self):
 		emp_ref = frappe.get_doc("Employee Referral", self.employee_referral)
