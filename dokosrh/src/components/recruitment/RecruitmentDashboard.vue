@@ -15,6 +15,25 @@ import { Plus, Search } from "lucide-vue-next";
 import JobOpeningDialog from "@/components/recruitment/JobOpeningDialog.vue";
 import ApplicantCard from "@/components/recruitment/ApplicantCard.vue";
 
+const stageLabels = {
+    Applicant: {
+        label: __("To qualify"),
+        icon: "🆕",
+    },
+    Offer: {
+        label: __("Offer sent"),
+        icon: "💼",
+    },
+    Onboarding: {
+        label: __("Onboarding"),
+        icon: "🚀",
+    },
+    Employee: {
+        label: __("Employees"),
+        icon: "👤",
+    },
+};
+
 const props = defineProps({
     dashboard: { type: Object, required: true },
 });
@@ -168,13 +187,16 @@ async function moveApplicant(applicant, fromStatus, toStatus) {
         <div v-else-if="localColumns.length" class="flex gap-4 overflow-x-auto pb-2">
             <div v-for="column in filteredColumns" :key="column.status"
                 class="w-72 shrink-0 rounded-xl border p-3 transition-colors" :class="dragOverStatus === column.status
-                        ? 'border-[var(--area-ink,theme(colors.ink.gray.9))] bg-surface-gray-2'
-                        : 'border-outline-gray-2 bg-surface-gray-1'
+                    ? 'border-[var(--area-ink,theme(colors.ink.gray.9))] bg-surface-gray-2'
+                    : 'border-outline-gray-2 bg-surface-gray-1'
                     " @dragover.prevent="dragOverStatus = column.status"
                 @dragleave="dragOverStatus = dragOverStatus === column.status ? null : dragOverStatus"
                 @drop.prevent="onDrop(column.status)">
                 <div class="mb-3 flex items-center justify-between px-1">
-                    <h3 class="text-sm font-semibold text-ink-gray-7">{{ column.status }}</h3>
+                    <h3 class="text-sm font-semibold text-ink-gray-7">
+                        {{ stageLabels[column.status]?.icon }}
+                        {{ stageLabels[column.status]?.label || column.status }}
+                    </h3>
                     <span class="rounded-full bg-surface-gray-3 px-2 py-0.5 text-xs font-medium text-ink-gray-6">
                         {{ column.applicants.length }}
                     </span>
