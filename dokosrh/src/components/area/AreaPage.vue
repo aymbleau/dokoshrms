@@ -89,13 +89,13 @@ onMounted(() => {
 
 		<!-- data-area tints every descendant that opts into the --area-* properties. -->
 		<div :data-area="area.key" class="space-y-4">
+			<AreaSummaryRow v-if="area.summary && isDashboard" :items="summaryItems"
+				:loading="!!area.summary.resource?.loading" />
+
 			<LifecycleDashboard v-if="area.key === 'lifecycle' && isDashboard" :dashboard="area.dashboard" />
 
 			<AreaDashboard v-if="area.dashboard && area.key !== 'lifecycle' && isDashboard"
 				:dashboard="area.dashboard" />
-
-			<AreaSummaryRow v-if="area.summary && isDashboard" :items="summaryItems"
-				:loading="!!area.summary.resource?.loading" />
 
 			<!-- Tab bar (router-driven, deep-linkable) -->
 			<nav v-if="!isDashboard" class="flex gap-1 overflow-x-auto border-b border-outline-gray-2"

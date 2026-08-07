@@ -19,30 +19,42 @@ export const recruitmentArea = {
 	summary: {
 		resource: recruitmentSummary,
 		widgets: [
-			{ key: "open_openings", label: __("Open openings") },
-			{ key: "applicants_this_month", label: __("Applicants this month") },
-			{ key: "open_interviews", label: __("Interviews pending") },
-			{ key: "offers_this_month", label: __("Offers this month") },
+			{
+				key: "open_openings",
+				label: __("Open openings"),
+			},
+			{
+				key: "applicants_this_month",
+				label: __("Applicants this month"),
+			},
+			{
+				key: "interviews_next_7_days",
+				label: __("Candidates to interview"),
+			},
+			{
+				key: "offers_awaiting_response",
+				label: __("Offers awaiting response"),
+			},
 		],
 	},
 
 	dashboard: {
-				title: __("Recruitment pipeline"),
+		title: __("Recruitment pipeline"),
 
-				quickActions: [
-					{
-						label: __("New job opening"),
-						tab: "openings",
-					},
-				],
-
-				widgets: [
-					{
-						type: "pipeline",
-						resource: "hrms.api.dokosrh.get_recruitment_pipeline",
-					}
-				]
+		quickActions: [
+			{
+				label: __("New job opening"),
+				tab: "openings",
 			},
+		],
+
+		widgets: [
+			{
+				type: "pipeline",
+				resource: "hrms.api.dokosrh.get_recruitment_pipeline",
+			}
+		]
+	},
 
 	tabs: [
 		{
