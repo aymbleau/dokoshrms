@@ -7,6 +7,8 @@ import EmployeeDashboard from "@/components/dashboard/EmployeeDashboard.vue";
 import HRDashboard from "@/components/dashboard/HRDashboard.vue";
 import ManagerDashboard from "@/components/dashboard/ManagerDashboard.vue";
 import DepartmentDashboard from "@/components/dashboard/DepartmentDashboard.vue";
+import DashboardSwitcher from "@/components/dashboard/DashboardSwitcher.vue";
+
 import {
 	User,
 	Users,
@@ -111,22 +113,7 @@ console.log(
 
 
 			<!-- Switcher -->
-			<div class="flex gap-2 overflow-x-auto">
-
-				<Button v-for="dashboard in dashboards" :key="dashboard.key" :variant="activeDashboard === dashboard.key
-						? 'solid'
-						: 'subtle'
-					" size="sm" @click="activeDashboard = dashboard.key" class="whitespace-nowrap">
-					<div class="flex items-center gap-2">
-						<component :is="dashboard.icon" class="h-4 w-4 shrink-0" />
-
-						<span>
-							{{ dashboard.label }}
-						</span>
-					</div>
-				</Button>
-
-			</div>
+			<DashboardSwitcher :dashboards="dashboards" v-model:activeDashboard="activeDashboard" />
 
 
 			<!-- Dashboard -->
