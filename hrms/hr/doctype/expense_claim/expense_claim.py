@@ -42,6 +42,8 @@ class MismatchError(frappe.ValidationError):
 
 
 class ExpenseClaim(AccountsController, PWANotificationsMixin):
+<<<<<<< HEAD
+=======
 	# begin: auto-generated types
 	# This code is auto-generated. Do not modify anything in this block.
 
@@ -83,7 +85,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		posting_date: DF.Date
 		project: DF.Link | None
 		remark: DF.SmallText | None
-		status: DF.Literal["Draft", "Paid", "Unpaid", "Rejected", "Submitted", "Cancelled"]
+		status: DF.Literal["Draft", "Paid", "Partially Paid", "Unpaid", "Rejected", "Submitted", "Cancelled"]
 		task: DF.Link | None
 		taxes: DF.Table[ExpenseTaxesandCharges]
 		total_advance_amount: DF.Currency
@@ -95,6 +97,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		vehicle_log: DF.Link | None
 	# end: auto-generated types
 
+>>>>>>> 543b4e9 (feat(expense_claim): add partially paid status)
 	def onload(self):
 		self.set_onload(
 			"self_expense_approval_not_allowed",
@@ -146,7 +149,10 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 				):
 					status = "Paid"
 				elif flt(self.total_sanctioned_amount) > 0:
-					status = "Unpaid"
+					if flt(self.total_amount_reimbursed, precision) > 0:
+						status = "Partially Paid"
+					else:
+						status = "Unpaid"
 			elif self.approval_status == "Rejected":
 				status = "Rejected"
 
