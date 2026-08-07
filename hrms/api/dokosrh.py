@@ -2688,74 +2688,91 @@ def get_onboarding_dashboard():
 
 @frappe.whitelist()
 def get_recruitment_pipeline():
-    applicants = frappe.get_all(
-        "Job Applicant",
-        fields=[
-            "name",
-            "applicant_name",
-            "job_title",
-            "status",
-            "email_id",
-            "applicant_rating",
-            "creation",
-        ],
-        order_by="creation desc",
-    )
+	applicants = frappe.get_all(
+		"Job Applicant",
+		fields=[
+			"name",
+			"applicant_name",
+			"job_title",
+			"status",
+			"email_id",
+			"applicant_rating",
+			"creation",
+		],
+		order_by="creation desc",
+	)
 
-    for applicant in applicants:
+	for applicant in applicants:
 
-        # Job Offer
-        offer = frappe.db.get_value(
-            "Job Offer",
-            {"job_applicant": applicant.name},
-            [
-                "name",
-                "status",
-                "offer_date",
-            ],
-            as_dict=True,
-        )
+		# Job Opening
+		if applicant.job_title:
+			job_opening = frappe.db.get_value(
+				"Job Opening",
+				applicant.job_title,
+				[
+					"name",
+					"job_title",
+					"designation",
+					"department",
+					"location",
+				],
+				as_dict=True,
+			)
 
-        applicant["offer"] = offer
+			applicant["job_opening"] = job_opening
 
-        # Employee
-        employee = frappe.db.get_value(
-            "Employee",
-            {"job_applicant": applicant.name},
-            [
-                "name",
-                "employee_name",
-            ],
-            as_dict=True,
-        )
+		# Job Offer
+		offer = frappe.db.get_value(
+			"Job Offer",
+			{"job_applicant": applicant.name},
+			[
+				"name",
+				"status",
+				"offer_date",
+			],
+			as_dict=True,
+		)
 
-        applicant["employee"] = employee
+		applicant["offer"] = offer
 
-        # Onboarding
-        if employee:
-            onboarding = frappe.db.get_value(
-                "Employee Onboarding",
-                {"employee": employee.name},
-                [
-                    "name",
-                    "boarding_status",
-                ],
-                as_dict=True,
-            )
+		# Employee
+		employee = frappe.db.get_value(
+			"Employee",
+			{"job_applicant": applicant.name},
+			[
+				"name",
+				"employee_name",
+			],
+			as_dict=True,
+		)
 
-            applicant["onboarding"] = onboarding
+		applicant["employee"] = employee
 
-    pipeline = {}
+		# Onboarding
+		if employee:
+			onboarding = frappe.db.get_value(
+				"Employee Onboarding",
+				{"employee": employee.name},
+				[
+					"name",
+					"boarding_status",
+				],
+				as_dict=True,
+			)
 
-    for a in applicants:
-        pipeline.setdefault(a.status, []).append(a)
+			applicant["onboarding"] = onboarding
 
-    return {
-        "pipeline": [
-            {
-                "status": status,
-                "applicants": items,
-            }
-            for status, items in pipeline.items()
-        ]
-    }
+	pipeline = {}
+
+	for a in applicants:
+		pipeline.setdefault(a.status, []).append(a)
+
+	return {
+		"pipeline": [
+			{
+				"status": status,
+				"applicants": items,
+			}
+			for status, items in pipeline.items()
+		]
+	}
