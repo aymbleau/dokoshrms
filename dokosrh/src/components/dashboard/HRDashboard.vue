@@ -19,6 +19,10 @@ import {
 } from "lucide-vue-next";
 
 
+import KpiCard from "@/components/cards/KpiCard.vue";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
 
 /*
 |--------------------------------------------------------------------------
@@ -287,89 +291,54 @@ watch(
 
 const kpis = computed(() => [
 
-
-    {
-
-        label: __("Collaborateurs actifs"),
-
-        value:
-            employees.data?.length || 0,
-
-        icon: Users,
-
-    },
+{
+	label: __("Collaborateurs actifs"),
+	value: employees.data?.length || 0,
+	icon: Users,
+	route: "/people/employees",
+},
 
 
-
-    {
-
-        label: __("Candidatures ouvertes"),
-
-        value:
-            applicants.data?.length || 0,
-
-        icon: UserPlus,
-
-    },
+{
+	label: __("Candidatures ouvertes"),
+	value: applicants.data?.length || 0,
+	icon: UserPlus,
+	route: "/recruitment",
+},
 
 
-
-    {
-
-        label: __("Onboardings actifs"),
-
-        value:
-
-            onboardings.data
-                ?.filter(
-                    o => o.boarding_status !== "Completed"
-                )
-                .length || 0,
+{
+	label: __("Onboardings actifs"),
+	value:
+		onboardings.data
+			?.filter(o => o.boarding_status !== "Completed")
+			.length || 0,
+	icon: ClipboardList,
+	route: "/onboarding",
+},
 
 
-        icon: ClipboardList,
-
-    },
-
-
-
-    {
-        label: __("Actions RH à traiter"),
-
-        value:
-            onboardingTasks.data
-                ?.filter(
-                    t => [
-                        "Open",
-                        "Working",
-                        "Overdue"
-                    ]
-                        .includes(t.status)
-                )
-                .length || 0,
-
-        icon: ClipboardList,
-    },
+{
+	label: __("Actions RH à traiter"),
+	value: onboardingTasks.data?.length || 0,
+	icon: ClipboardList,
+	route: "/onboarding",
+},
 
 
-
-    {
-        label: __("Actions en retard"),
-
-        value:
-            onboardingTasks.data
-                ?.filter(
-                    t => t.status === "Overdue"
-                )
-                .length || 0,
-
-        icon: AlertTriangle,
-    },
-
+{
+	label: __("Actions en retard"),
+	value:
+		onboardingTasks.data
+			?.filter(
+				task => task.status === "Overdue"
+			)
+			.length || 0,
+	icon: AlertTriangle,
+	route: "/tasks",
+},
 
 ]);
-
-
 
 function refresh() {
 
@@ -411,53 +380,30 @@ function refresh() {
         <!-- KPI -->
 
 
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div class="
+		grid
+		grid-cols-1
+		sm:grid-cols-2
+		xl:grid-cols-5
+		gap-4
+	">
 
-
-            <Card v-for="kpi in kpis" :key="kpi.label">
-
-
-                <div class="p-5 flex justify-between">
-
-
-                    <div>
-
-
-                        <p class="text-sm text-ink-gray-5">
-
-                            {{ kpi.label }}
-
-                        </p>
-
-
-                        <p class="text-3xl font-semibold mt-2">
-
-                            {{ kpi.value }}
-
-                        </p>
-
-
-                    </div>
-
-
-
-                    <component :is="kpi.icon" class="h-8 w-8 text-ink-gray-5" />
-
-
-                </div>
-
-
-            </Card>
-
+            <KpiCard
+	v-for="kpi in kpis"
+	:key="kpi.label"
+	:label="kpi.label"
+	:value="kpi.value"
+	:icon="kpi.icon"
+	@click="
+		kpi.route &&
+		router.push(kpi.route)
+	"
+/>
 
         </div>
 
 
-
-
-
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-
 
 
             <!-- CANDIDATS -->
