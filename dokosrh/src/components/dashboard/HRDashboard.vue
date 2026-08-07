@@ -1,16 +1,22 @@
 <script setup>
 
-import { computed } from "vue";
-import { createResource } from "frappe-ui";
+import { computed, watch } from "vue";
 
 import {
-	Users,
-	UserPlus,
-	ClipboardList,
-	RefreshCcw
-} from "lucide-vue-next";
+    Button,
+    Card,
+    Badge,
+    createResource,
+} from "frappe-ui";
 
-import { Button } from "frappe-ui";
+
+import {
+    Users,
+    UserPlus,
+    ClipboardList,
+    AlertTriangle,
+    RefreshCcw,
+} from "lucide-vue-next";
 
 
 
@@ -22,29 +28,27 @@ import { Button } from "frappe-ui";
 
 const employees = createResource({
 
-	url: "frappe.client.get_list",
+    url: "frappe.client.get_list",
 
-	params: {
+    params: {
 
-		doctype: "Employee",
+        doctype: "Employee",
 
-		fields: [
-			"name",
-			"employee_name",
-			"status",
-		],
+        fields: [
+            "name",
+            "employee_name",
+            "status",
+        ],
 
-		filters: {
+        filters: {
+            status: "Active",
+        },
 
-			status: "Active",
+        limit_page_length: 0,
 
-		},
+    },
 
-		limit_page_length: 0,
-
-	},
-
-	auto: true,
+    auto: true,
 
 });
 
@@ -56,43 +60,40 @@ const employees = createResource({
 |--------------------------------------------------------------------------
 */
 
-
 const applicants = createResource({
 
-	url: "frappe.client.get_list",
+    url: "frappe.client.get_list",
 
-	params: {
+    params: {
 
-		doctype: "Job Applicant",
+        doctype: "Job Applicant",
 
-		fields: [
+        fields: [
+            "name",
+            "applicant_name",
+            "status",
+        ],
 
-			"name",
-			"applicant_name",
-			"status",
+        filters: {
 
-		],
+            status: [
+                "not in",
+                [
+                    "Rejected",
+                    "Withdrawn",
+                    "Accepted",
+                ],
+            ],
 
-		filters: {
+        },
 
-			status: [
-				"not in",
-				[
-					"Rejected",
-					"Withdrawn",
-				],
-			],
+        limit_page_length: 0,
 
-		},
+    },
 
-		limit_page_length: 0,
-
-	},
-
-	auto: true,
+    auto: true,
 
 });
-
 
 
 
@@ -102,80 +103,288 @@ const applicants = createResource({
 |--------------------------------------------------------------------------
 */
 
-
 const onboardings = createResource({
 
-	url: "frappe.client.get_list",
+    url: "frappe.client.get_list",
 
-	params: {
+    params: {
 
-		doctype: "Employee Onboarding",
+        doctype: "Employee Onboarding",
 
-		fields: [
+        fields: [
 
-			"name",
-			"employee_name",
-			"boarding_status",
+            "name",
+            "employee_name",
+            "boarding_status",
+            "project",
 
-		],
+        ],
 
-		filters: {
+        filters: {
 
-			docstatus: [
-				"!=",
-				2
-			],
+            docstatus: [
+                "!=",
+                2,
+            ],
 
-		},
+        },
 
-		limit_page_length: 0,
+        limit_page_length: 0,
 
-	},
+    },
 
-	auto: true,
+    auto: true,
 
 });
 
 
 
+/*
+|--------------------------------------------------------------------------
+| Projects onboarding
+|--------------------------------------------------------------------------
+*/
+
+const onboardingProjects = createResource({
+
+    url: "frappe.client.get_list",
+
+    params: {
+
+        doctype: "Employee Onboarding",
+
+        fields: [
+            "project",
+        ],
+
+        filters: {
+            docstatus: [
+                "!=",
+                2,
+            ],
+        },
+
+        limit_page_length: 0,
+
+    },
+
+    auto: true,
+
+});
 
 
-const refresh = () => {
 
-	employees.reload();
-	applicants.reload();
-	onboardings.reload();
-
-};
-
+/*
+|--------------------------------------------------------------------------
+| Tasks RH
+|--------------------------------------------------------------------------
+*/
 
 
-const stats = computed(() => [
+const onboardingTasks = createResource({
 
-	{
-		label: __("Collaborateurs actifs"),
-		value: employees.data?.length || 0,
-		icon: Users,
-		color: "blue",
-	},
+    url: "frappe.client.get_list",
+
+    params: {
+
+        doctype: "Task",
+
+        fields: [
+
+            "name",
+            "subject",
+            "status",
+            "project",
+
+        ],
+
+        limit_page_length: 20,
+
+    },
+
+    auto: false,
+
+});
 
 
-	{
-		label: __("Candidatures ouvertes"),
-		value: applicants.data?.length || 0,
-		icon: UserPlus,
-		color: "green",
-	},
+
+watch(
+
+    () => onboardingProjects.data,
+
+    (projects) => {
 
 
-	{
-		label: __("Onboardings en cours"),
-		value: onboardings.data?.length || 0,
-		icon: ClipboardList,
-		color: "orange",
-	},
+        if (!projects?.length)
+            return;
+
+
+        const projectNames =
+            projects
+                .map(p => p.project)
+                .filter(Boolean);
+
+
+
+        onboardingTasks.update({
+
+            params: {
+
+                doctype: "Task",
+
+                fields: [
+
+                    "name",
+                    "subject",
+                    "status",
+                    "project",
+
+                ],
+
+                filters: {
+
+                    project: [
+                        "in",
+                        projectNames,
+                    ],
+
+                    status: [
+                        "not in",
+                        [
+                            "Completed",
+                            "Cancelled",
+                        ],
+                    ],
+
+                },
+
+                limit_page_length: 20,
+
+            },
+
+        });
+
+
+        onboardingTasks.reload();
+
+
+    },
+
+    {
+        immediate: true,
+    }
+
+);
+
+
+
+/*
+|--------------------------------------------------------------------------
+| KPI
+|--------------------------------------------------------------------------
+*/
+
+
+const kpis = computed(() => [
+
+
+    {
+
+        label: __("Collaborateurs actifs"),
+
+        value:
+            employees.data?.length || 0,
+
+        icon: Users,
+
+    },
+
+
+
+    {
+
+        label: __("Candidatures ouvertes"),
+
+        value:
+            applicants.data?.length || 0,
+
+        icon: UserPlus,
+
+    },
+
+
+
+    {
+
+        label: __("Onboardings actifs"),
+
+        value:
+
+            onboardings.data
+                ?.filter(
+                    o => o.boarding_status !== "Completed"
+                )
+                .length || 0,
+
+
+        icon: ClipboardList,
+
+    },
+
+
+
+    {
+        label: __("Actions RH à traiter"),
+
+        value:
+            onboardingTasks.data
+                ?.filter(
+                    t => [
+                        "Open",
+                        "Working",
+                        "Overdue"
+                    ]
+                        .includes(t.status)
+                )
+                .length || 0,
+
+        icon: ClipboardList,
+    },
+
+
+
+    {
+        label: __("Actions en retard"),
+
+        value:
+            onboardingTasks.data
+                ?.filter(
+                    t => t.status === "Overdue"
+                )
+                .length || 0,
+
+        icon: AlertTriangle,
+    },
+
 
 ]);
+
+
+
+function refresh() {
+
+    employees.reload();
+
+    applicants.reload();
+
+    onboardings.reload();
+
+    onboardingProjects.reload();
+
+    onboardingTasks.reload();
+
+}
+
 
 </script>
 
@@ -183,235 +392,246 @@ const stats = computed(() => [
 
 <template>
 
-	<div class="space-y-6">
 
+    <div class="space-y-6">
 
-		<div class="flex items-center justify-between">
 
-			<div>
+        <!-- HEADER -->
 
-				<h2 class="text-xl font-semibold text-ink-gray-9">
-					{{ __("Vue RH") }}
-				</h2>
+        <div class="flex justify-end">
+            <Button variant="subtle" class="!flex !flex-row !items-center gap-2" @click="refresh">
+                <RefreshCcw class="h-4 w-4" />
 
-				<p class="text-sm text-ink-gray-5">
-					{{ __("Pilotage du cycle de vie collaborateur") }}
-				</p>
+                <span>
+                    {{ __("Actualiser") }}
+                </span>
+            </Button>
+        </div>
 
-			</div>
+        <!-- KPI -->
 
 
-			<Button
-				variant="subtle"
-				@click="refresh"
-			>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
 
-				<RefreshCcw class="h-4 w-4 mr-2"/>
 
-				{{ __("Actualiser") }}
+            <Card v-for="kpi in kpis" :key="kpi.label">
 
-			</Button>
 
+                <div class="p-5 flex justify-between">
 
-		</div>
 
+                    <div>
 
 
+                        <p class="text-sm text-ink-gray-5">
 
-		<div
-			class="
-				grid
-				grid-cols-1
-				md:grid-cols-3
-				gap-4
-			"
-		>
+                            {{ kpi.label }}
 
+                        </p>
 
-			<div
 
-				v-for="stat in stats"
+                        <p class="text-3xl font-semibold mt-2">
 
-				:key="stat.label"
+                            {{ kpi.value }}
 
-				class="
-					rounded-xl
-					border
-					border-outline-gray-2
-					bg-white
-					p-5
-				"
+                        </p>
 
-			>
 
+                    </div>
 
-				<div class="flex items-center justify-between">
 
 
-					<div>
+                    <component :is="kpi.icon" class="h-8 w-8 text-ink-gray-5" />
 
-						<p class="text-sm text-ink-gray-5">
 
-							{{ stat.label }}
+                </div>
 
-						</p>
 
+            </Card>
 
-						<p class="mt-2 text-3xl font-semibold text-ink-gray-9">
 
-							{{ stat.value }}
+        </div>
 
-						</p>
 
 
-					</div>
 
 
-					<component
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
-						:is="stat.icon"
 
-						class="
-							h-8
-							w-8
-							text-ink-gray-5
-						"
 
-					/>
+            <!-- CANDIDATS -->
 
 
-				</div>
+            <Card>
 
 
-			</div>
+                <div class="p-5">
 
 
-		</div>
+                    <h3 class="font-semibold">
 
+                        {{ __("Dernières candidatures") }}
 
+                    </h3>
 
 
 
-		<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="mt-4 space-y-3">
 
 
-			<div
-				class="
-					rounded-xl
-					border
-					border-outline-gray-2
-					bg-white
-					p-5
-				"
-			>
+                        <div v-for="applicant in applicants.data?.slice(0, 5)" :key="applicant.name"
+                            class="flex justify-between">
 
-				<h3 class="font-semibold">
 
-					{{ __("Dernières candidatures") }}
+                            <span>
 
-				</h3>
+                                {{ applicant.applicant_name }}
 
+                            </span>
 
-				<div class="mt-4 space-y-2">
 
+                            <Badge>
 
-					<div
+                                {{ applicant.status }}
 
-						v-for="applicant in applicants.data?.slice(0,5)"
+                            </Badge>
 
-						:key="applicant.name"
 
-						class="
-							flex
-							justify-between
-							text-sm
-						"
+                        </div>
 
-					>
 
-						<span>
+                    </div>
 
-							{{ applicant.applicant_name }}
 
-						</span>
+                </div>
 
 
-						<span class="text-ink-gray-5">
+            </Card>
 
-							{{ applicant.status }}
 
-						</span>
 
 
-					</div>
+            <!-- ONBOARDING -->
 
 
-				</div>
+            <Card>
 
 
-			</div>
+                <div class="p-5">
 
 
+                    <h3 class="font-semibold">
 
+                        {{ __("Onboardings actifs") }}
 
+                    </h3>
 
-			<div
-				class="
-					rounded-xl
-					border
-					border-outline-gray-2
-					bg-white
-					p-5
-				"
-			>
 
+                    <div class="mt-4 space-y-3">
 
-				<h3 class="font-semibold">
 
-					{{ __("Onboardings actifs") }}
+                        <div v-for="onboarding in onboardings.data
+                            ?.filter(o => o.boarding_status !== 'Completed')
+                            .slice(0, 5)" :key="onboarding.name" class="flex justify-between">
 
-				</h3>
 
+                            <span>
 
-				<div class="mt-4 space-y-2">
+                                {{ onboarding.employee_name }}
 
+                            </span>
 
-					<div
 
-						v-for="onboarding in onboardings.data?.slice(0,5)"
+                            <Badge>
 
-						:key="onboarding.name"
+                                {{ onboarding.boarding_status }}
 
-						class="flex justify-between text-sm"
+                            </Badge>
 
-					>
 
-						<span>
+                        </div>
 
-							{{ onboarding.employee_name }}
 
-						</span>
+                    </div>
 
 
-						<span class="text-ink-gray-5">
+                </div>
 
-							{{ onboarding.boarding_status }}
 
-						</span>
+            </Card>
 
 
-					</div>
 
 
-				</div>
+            <!-- ACTIONS RH -->
 
 
-			</div>
+            <Card>
 
 
-		</div>
+                <div class="p-5">
 
 
-	</div>
+                    <h3 class="font-semibold">
+
+                        {{ __("Actions RH prioritaires") }}
+
+                    </h3>
+
+
+
+                    <div class="mt-4 space-y-4">
+
+
+                        <div v-for="task in onboardingTasks.data?.slice(0, 5)" :key="task.name">
+
+
+                            <div class="flex justify-between gap-2">
+
+
+                                <span class="text-sm font-medium">
+
+                                    {{ task.subject }}
+
+                                </span>
+
+
+                                <Badge>
+
+                                    {{ task.status }}
+
+                                </Badge>
+
+
+                            </div>
+
+
+                            <p class="text-xs text-ink-gray-5">
+
+                                {{ task.project }}
+
+                            </p>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </Card>
+
+
+
+        </div>
+
+
+
+    </div>
+
 
 </template>
