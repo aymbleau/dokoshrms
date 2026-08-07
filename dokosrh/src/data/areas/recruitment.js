@@ -73,6 +73,7 @@ export const recruitmentArea = {
 				orderBy: "creation desc",
 				statusField: "status",
 				newLabel: __("New applicant"),
+				getRowRoute: (row) => ({ name: "ApplicantDetail", params: { name: row.name } }),
 				columns: [
 					{ key: "applicant_name", label: __("Name") },
 					{ key: "email_id", label: __("Email") },
