@@ -2705,21 +2705,20 @@ def get_recruitment_pipeline():
 	for applicant in applicants:
 
 		# Job Opening
-		if applicant.job_title:
-			job_opening = frappe.db.get_value(
-				"Job Opening",
-				applicant.job_title,
-				[
-					"name",
-					"job_title",
-					"designation",
-					"department",
-					"location",
-				],
-				as_dict=True,
-			)
+		job_opening = frappe.db.get_value(
+			"Job Opening",
+			applicant.job_title,
+			[
+				"name",
+				"job_title",
+				"designation",
+				"department",
+				"location",
+			],
+			as_dict=True,
+		)
 
-			applicant["job_opening"] = job_opening
+		applicant["job_opening"] = job_opening
 
 		# Job Offer
 		offer = frappe.db.get_value(
@@ -2748,7 +2747,9 @@ def get_recruitment_pipeline():
 
 		applicant["employee"] = employee
 
-		# Onboarding
+		# Employee Onboarding
+		onboarding = None
+
 		if employee:
 			onboarding = frappe.db.get_value(
 				"Employee Onboarding",
@@ -2760,19 +2761,43 @@ def get_recruitment_pipeline():
 				as_dict=True,
 			)
 
-			applicant["onboarding"] = onboarding
+		applicant["onboarding"] = onboarding
+
+		# Business journey stage
+		#
+		# Onboarding terminé = collaborateur actif
+		# Onboarding en cours = parcours d'intégration
+		# Offre envoyée = attente décision candidat
+		#
+		if onboarding:
+			if onboarding.boarding_status == "Completed":
+				applicant["journey_stage"] = "Employee"
+			else:
+				applicant["journey_stage"] = "Onboarding"
+
+		elif employee:
+			applicant["journey_stage"] = "Employee"
+
+		elif offer:
+			applicant["journey_stage"] = "Offer"
+
+		else:
+			applicant["journey_stage"] = "Applicant"
 
 	pipeline = {}
 
-	for a in applicants:
-		pipeline.setdefault(a.status, []).append(a)
+	for applicant in applicants:
+		pipeline.setdefault(
+			applicant.journey_stage,
+			[],
+		).append(applicant)
 
 	return {
 		"pipeline": [
 			{
-				"status": status,
+				"status": stage,
 				"applicants": items,
 			}
-			for status, items in pipeline.items()
+			for stage, items in pipeline.items()
 		]
 	}
