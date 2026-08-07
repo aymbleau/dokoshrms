@@ -25,9 +25,13 @@ const resource = createResource({
 	auto: true,
 });
 
+resource.promise.then(() => {
+	console.log("ONBOARDING API DATA", resource.data);
+});
+
 
 const onboardings = computed(() => {
-
+	console.log("ONBOARDING RESOURCE", resource.data);
 	const data = resource.data;
 
 	if (!data)
@@ -50,30 +54,19 @@ const onboardings = computed(() => {
 		<div class="flex items-center justify-between">
 
 			<h2 class="text-lg font-semibold text-ink-gray-9">
-				{{ __("Employee onboarding") }}
+				TEST ONBOARDING
 			</h2>
+		</div>
+
+
+		<div v-if="onboardings.length" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+
+			<OnboardingCard v-for="item in onboardings" :key="item.name" :onboarding="item" />
 
 		</div>
 
 
-		<div
-			v-if="onboardings.length"
-			class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
-		>
-
-			<OnboardingCard
-				v-for="item in onboardings"
-				:key="item.name"
-				:onboarding="item"
-			/>
-
-		</div>
-
-
-		<div
-			v-else
-			class="rounded-xl border border-dashed border-outline-gray-3 p-8 text-center text-ink-gray-5"
-		>
+		<div v-else class="rounded-xl border border-dashed border-outline-gray-3 p-8 text-center text-ink-gray-5">
 			{{ __("No onboarding found") }}
 		</div>
 

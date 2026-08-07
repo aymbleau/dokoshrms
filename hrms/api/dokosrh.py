@@ -11,7 +11,7 @@ generic Frappe document/list resources.
 
 import frappe
 from frappe.query_builder.functions import Count
-from frappe.utils import add_months, cint, flt, getdate, now_datetime, today
+from frappe.utils import add_months, cint, flt, getdate, now_datetime, today, add_days
 
 from hrms.api import (
 	get_attendance_requests,
@@ -2167,29 +2167,54 @@ def save_single_settings(doctype: str, values: dict | str | None = None) -> dict
 # Recruitment area summary widgets
 # ---------------------------------------------------------------------------
 
-
 @frappe.whitelist()
+@frappe.read_only()
 def get_recruitment_summary() -> dict:
-	"""Number-card figures for the Recruitment area header.
+    """Number-card figures for the Recruitment area header.
 
-	Read-only counts via permission-checked ``frappe.db.count`` (the caller needs
-	read on each doctype; HR roles do). Returns a flat dict the SPA renders as
-	SummaryWidget cards.
-	"""
-	_assert_hr_area()
-	month_start = getdate(today()).replace(day=1)
+    Returns recruitment KPIs used by the SPA SummaryWidget cards.
+    """
+    _assert_hr_area()
 
-	open_openings = frappe.db.count("Job Opening", {"status": "Open"})
-	applicants_this_month = frappe.db.count("Job Applicant", {"creation": [">=", month_start]})
-	open_interviews = frappe.db.count("Interview", {"status": "Pending"})
-	offers_this_month = frappe.db.count("Job Offer", {"creation": [">=", month_start]})
+    month_start = getdate(today()).replace(day=1)
+    next_week = add_days(today(), 7)
 
-	return {
-		"open_openings": open_openings,
-		"applicants_this_month": applicants_this_month,
-		"open_interviews": open_interviews,
-		"offers_this_month": offers_this_month,
-	}
+    open_openings = frappe.db.count(
+        "Job Opening",
+        {
+            "status": "Open"
+        }
+    )
+
+    applicants_this_month = frappe.db.count(
+        "Job Applicant",
+        {
+            "creation": [">=", month_start]
+        }
+    )
+
+    interviews_next_7_days = frappe.db.sql(
+    """
+    SELECT COUNT(DISTINCT job_applicant)
+    FROM `tabInterview`
+    WHERE scheduled_on BETWEEN %s AND %s
+    """,
+    (today(), next_week)
+	)[0][0]
+
+    offers_awaiting_response = frappe.db.count(
+        "Job Offer",
+        {
+            "status": "Awaiting Response"
+        }
+    )
+
+    return {
+        "open_openings": open_openings,
+        "applicants_this_month": applicants_this_month,
+        "interviews_next_7_days": interviews_next_7_days,
+        "offers_awaiting_response": offers_awaiting_response,
+    }
 
 
 @frappe.whitelist()
@@ -2801,3 +2826,36 @@ def get_recruitment_pipeline():
 			for stage, items in pipeline.items()
 		]
 	}
+
+@frappe.whitelist()
+def get_applicant_onboarding(name: str):
+    ob = frappe.get_doc(
+        "Employee Onboarding",
+        name
+    )
+
+    activities = []
+
+    for a in ob.activities:
+        status = None
+
+    if a.task:
+        status = frappe.db.get_value(
+            "Task",
+            a.task,
+            "status"
+        )
+
+    activities.append({
+        "name": a.activity_name,
+        "task": a.task,
+        "status": status
+    })
+
+    return {
+        "name": ob.name,
+        "employee_name": ob.employee_name,
+        "boarding_status": ob.boarding_status,
+        "date_of_joining": ob.date_of_joining,
+        "activities": activities
+    }
