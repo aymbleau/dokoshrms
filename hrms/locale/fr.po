@@ -19436,3 +19436,19 @@ msgstr "{} est invalide. Valeurs acceptées : {}"
 #, python-brace-format
 msgid "{} {} open for this position."
 msgstr "{} {}  ouverts pour ce poste."
+
+#: dokosrh/src/components/recruitment/RecruitmentDashboard.vue
+msgid "To qualify"
+msgstr "À qualifier"
+
+msgid "Offer sent"
+msgstr "Offre envoyée"
+
+msgid "Integration"
+msgstr "Intégration"
+
+msgid "Employees"
+msgstr "Collaborateurs"
+
+msgid "Applications"
+msgstr "Candidatures"
