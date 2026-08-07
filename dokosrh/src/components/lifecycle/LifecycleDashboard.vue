@@ -185,56 +185,9 @@ function onSubmitted() {
 
 		</div>
 
+		<OnboardingDashboardWidget :dashboard="dashboard" />
 
-
-
-
-		<div class="rounded-xl border bg-white p-5">
-
-			<h3 class="mb-4 text-sm font-semibold uppercase text-ink-gray-6">
-				{{ __("Onboarding pipeline") }}
-			</h3>
-
-
-
-			<div
-				v-if="data.pipeline?.length"
-				class="grid gap-4 md:grid-cols-5"
-			>
-
-
-				<div
-					v-for="stage in data.pipeline"
-					:key="stage.status"
-					class="rounded-lg bg-surface-gray-2 p-4"
-				>
-
-
-					<div class="text-xs text-ink-gray-5">
-						{{ stage.status }}
-					</div>
-
-
-					<div class="mt-2 text-2xl font-semibold">
-						{{ stage.count }}
-					</div>
-
-
-				</div>
-
-
-			</div>
-
-
-			<div
-				v-else
-				class="text-sm text-ink-gray-5"
-			>
-				{{ __("No onboarding data yet") }}
-			</div>
-
-
-		</div>
+		<div>
 
 
 
@@ -248,5 +201,5 @@ function onSubmitted() {
 
 
 	</div>
-
+</div>
 </template>
