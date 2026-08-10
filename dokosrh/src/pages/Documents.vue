@@ -12,21 +12,15 @@ import AppEmptyState from "@/components/AppEmptyState.vue";
 import ResourceFormDialog from "@/components/area/ResourceFormDialog.vue";
 import { formatDate } from "@/utils/format";
 
-const myDocuments = createResource({ url: "hrms.api.dokosrh.get_my_documents", auto: true });
-
+const myDocuments = createResource({ url: "hrms.api.dokosrh.get_my_documents", auto: true, });
 const showUpload = ref(false);
-
 const documents = computed(() => myDocuments.data?.documents || []);
-const missing = computed(() => myDocuments.data?.missing || []);
+const missingEmployee = computed(() => myDocuments.data?.missing_employee || []);
+const missingEmployer = computed(() => myDocuments.data?.missing_employer || []);
 const employee = computed(() => myDocuments.data?.employee);
-
 const mine = computed(() => documents.value.filter((doc) => doc.side === "Employee"));
 const fromEmployer = computed(() => documents.value.filter((doc) => doc.side === "Employer"));
-
-function onFiled() {
-	showUpload.value = false;
-	myDocuments.reload();
-}
+function onFiled() { showUpload.value = false; myDocuments.reload(); };
 </script>
 
 <template>
@@ -40,44 +34,65 @@ function onFiled() {
 		</BHeader>
 
 		<div class="space-y-4">
-			<AppEmptyState
-				v-if="!myDocuments.loading && !employee"
-				icon="lucide-user-x"
+			<AppEmptyState v-if="!myDocuments.loading && !employee" icon="lucide-user-x"
 				:title="__('No employee record')"
-				:description="__('Your user account is not linked to an employee file yet.')"
-			/>
+				:description="__('Your user account is not linked to an employee file yet.')" />
 
 			<template v-else>
 				<!-- What the employee still owes. Only their own side is listed: employer
 				     documents are the company's to produce, not theirs to supply. -->
-				<SectionCard v-if="missing.length" :title="__('Still to provide')">
+
+				<!-- Documents que l'employé doit fournir -->
+				<SectionCard v-if="missingEmployee.length" :title="__('Still to provide')">
 					<ul class="divide-y divide-outline-gray-1">
-						<li
-							v-for="row in missing"
-							:key="row.document_type"
-							class="flex items-center justify-between py-2"
-						>
-							<span class="text-sm text-ink-gray-8">{{ row.document_type }}</span>
-							<BBadge theme="orange">{{ __("Missing") }}</BBadge>
+						<li v-for="row in missingEmployee" :key="row.document_type"
+							class="flex items-center justify-between gap-4 py-3">
+							<div class="min-w-0">
+								<p class="text-sm font-medium text-ink-gray-8">
+									{{ row.document_type }}
+								</p>
+
+								<p class="text-xs text-ink-gray-5">
+									{{ __("Required document") }}
+								</p>
+							</div>
+
+							<BBadge theme="orange">
+								{{ __("Missing") }}
+							</BBadge>
+						</li>
+					</ul>
+				</SectionCard>
+
+				<!-- Documents que l'employeur doit fournir -->
+				<SectionCard v-if="missingEmployer.length" :title="__('Waiting for my employer')">
+					<ul class="divide-y divide-outline-gray-1">
+						<li v-for="row in missingEmployer" :key="row.document_type"
+							class="flex items-center justify-between gap-4 py-3">
+							<div class="min-w-0">
+								<p class="text-sm font-medium text-ink-gray-8">
+									{{ row.document_type }}
+								</p>
+
+								<p class="text-xs text-ink-gray-5">
+									{{ __("Required document") }}
+								</p>
+							</div>
+
+							<BBadge theme="blue">
+								{{ __("Waiting") }}
+							</BBadge>
 						</li>
 					</ul>
 				</SectionCard>
 
 				<SectionCard :title="__('Documents I provided')">
-					<AppEmptyState
-						v-if="!mine.length"
-						icon="lucide-file-text"
-						:title="__('Nothing filed yet')"
-						:description="
-							__('Add your identity document, proof of address and bank details.')
-						"
-					/>
+					<AppEmptyState v-if="!mine.length" icon="lucide-file-text" :title="__('Nothing filed yet')"
+						:description="__('Add your identity document, proof of address and bank details.')
+							" />
 					<ul v-else class="divide-y divide-outline-gray-1">
-						<li
-							v-for="doc in mine"
-							:key="doc.name"
-							class="flex flex-wrap items-center justify-between gap-2 py-2"
-						>
+						<li v-for="doc in mine" :key="doc.name"
+							class="flex flex-wrap items-center justify-between gap-2 py-2">
 							<div class="min-w-0">
 								<p class="truncate text-sm text-ink-gray-8">
 									{{ doc.document_type }}
@@ -86,13 +101,9 @@ function onFiled() {
 									{{ __("Valid until") }} {{ formatDate(doc.valid_until) }}
 								</p>
 							</div>
-							<a
-								:href="doc.file"
-								target="_blank"
-								rel="noopener"
+							<a :href="doc.file" target="_blank" rel="noopener"
 								class="rounded text-sm text-ink-gray-7 underline focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-								:aria-label="`${__('Open')} ${doc.document_type}`"
-							>
+								:aria-label="`${__('Open')} ${doc.document_type}`">
 								{{ __("Open") }}
 							</a>
 						</li>
@@ -100,20 +111,12 @@ function onFiled() {
 				</SectionCard>
 
 				<SectionCard :title="__('Documents from my employer')">
-					<AppEmptyState
-						v-if="!fromEmployer.length"
-						icon="lucide-lock"
-						:title="__('Nothing here yet')"
-						:description="
-							__('Your contract, certificates and payslips will appear here.')
-						"
-					/>
+					<AppEmptyState v-if="!fromEmployer.length" icon="lucide-lock" :title="__('Nothing here yet')"
+						:description="__('Your contract, certificates and payslips will appear here.')
+							" />
 					<ul v-else class="divide-y divide-outline-gray-1">
-						<li
-							v-for="doc in fromEmployer"
-							:key="doc.name"
-							class="flex flex-wrap items-center justify-between gap-2 py-2"
-						>
+						<li v-for="doc in fromEmployer" :key="doc.name"
+							class="flex flex-wrap items-center justify-between gap-2 py-2">
 							<div class="min-w-0">
 								<p class="truncate text-sm text-ink-gray-8">
 									{{ doc.document_type }}
@@ -122,13 +125,9 @@ function onFiled() {
 									{{ formatDate(doc.creation) }}
 								</p>
 							</div>
-							<a
-								:href="doc.file"
-								target="_blank"
-								rel="noopener"
+							<a :href="doc.file" target="_blank" rel="noopener"
 								class="rounded text-sm text-ink-gray-7 underline focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-								:aria-label="`${__('Open')} ${doc.document_type}`"
-							>
+								:aria-label="`${__('Open')} ${doc.document_type}`">
 								{{ __("Open") }}
 							</a>
 						</li>
@@ -137,11 +136,7 @@ function onFiled() {
 			</template>
 		</div>
 
-		<ResourceFormDialog
-			v-model="showUpload"
-			doctype="Employee Document"
-			:defaults="{ employee }"
-			@submitted="onFiled"
-		/>
+		<ResourceFormDialog v-model="showUpload" doctype="Employee Document" :defaults="{ employee }"
+			@submitted="onFiled" />
 	</BPage>
 </template>
