@@ -20,7 +20,20 @@ const missingEmployer = computed(() => myDocuments.data?.missing_employer || [])
 const employee = computed(() => myDocuments.data?.employee);
 const mine = computed(() => documents.value.filter((doc) => doc.side === "Employee"));
 const fromEmployer = computed(() => documents.value.filter((doc) => doc.side === "Employer"));
-function onFiled() { showUpload.value = false; myDocuments.reload(); };
+const selectedDocumentType = ref(null);
+
+
+function openUpload(documentType) {
+	selectedDocumentType.value = documentType;
+	showUpload.value = true;
+}
+
+function onFiled() {
+	showUpload.value = false;
+	selectedDocumentType.value = null;
+	myDocuments.reload();
+}
+
 </script>
 
 <template>
@@ -45,22 +58,34 @@ function onFiled() { showUpload.value = false; myDocuments.reload(); };
 				<!-- Documents que l'employé doit fournir -->
 				<SectionCard v-if="missingEmployee.length" :title="__('Still to provide')">
 					<ul class="divide-y divide-outline-gray-1">
-						<li v-for="row in missingEmployee" :key="row.document_type"
-							class="flex items-center justify-between gap-4 py-3">
-							<div class="min-w-0">
-								<p class="text-sm font-medium text-ink-gray-8">
-									{{ row.document_type }}
-								</p>
+						<li
+	v-for="row in missingEmployee"
+	:key="row.document_type"
+	class="flex items-center justify-between gap-4 py-3"
+>
+	<div class="min-w-0">
+		<p class="text-sm font-medium text-ink-gray-8">
+			{{ row.document_type }}
+		</p>
 
-								<p class="text-xs text-ink-gray-5">
-									{{ __("Required document") }}
-								</p>
-							</div>
+		<p class="text-xs text-ink-gray-5">
+			{{ __("Required document") }}
+		</p>
+	</div>
 
-							<BBadge theme="orange">
-								{{ __("Missing") }}
-							</BBadge>
-						</li>
+	<div class="flex items-center gap-3">
+		<BBadge theme="orange">
+			{{ __("Missing") }}
+		</BBadge>
+
+		<Button
+			variant="subtle"
+			@click="openUpload(row.document_type)"
+		>
+			{{ __("Add") }}
+		</Button>
+	</div>
+</li>
 					</ul>
 				</SectionCard>
 
@@ -136,7 +161,14 @@ function onFiled() { showUpload.value = false; myDocuments.reload(); };
 			</template>
 		</div>
 
-		<ResourceFormDialog v-model="showUpload" doctype="Employee Document" :defaults="{ employee }"
-			@submitted="onFiled" />
+		<ResourceFormDialog
+	v-model="showUpload"
+	doctype="Employee Document"
+	:defaults="{
+		employee: employee,
+		document_type: selectedDocumentType,
+	}"
+	@submitted="onFiled"
+/>
 	</BPage>
 </template>
