@@ -384,9 +384,6 @@ async function save() {
 
 					</div>
 
-
-
-
 					<Button
 						v-if="!readonly"
 						variant="subtle"
