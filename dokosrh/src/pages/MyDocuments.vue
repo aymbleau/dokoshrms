@@ -5,7 +5,7 @@
 //
 // Which documents appear at all is decided server-side by the row-level permissions
 // on Employee Document, so nothing confidential reaches this page.
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { createResource } from "frappe-ui";
 import SectionCard from "@/components/SectionCard.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
@@ -21,6 +21,40 @@ const employee = computed(() => myDocuments.data?.employee);
 const mine = computed(() => documents.value.filter((doc) => doc.side === "Employee"));
 const fromEmployer = computed(() => documents.value.filter((doc) => doc.side === "Employer"));
 const selectedDocumentType = ref(null);
+const documentTypeRules = ref(null);
+const documentTypeRulesResource = createResource({
+	url: "hrms.api.dokosrh.get_employee_document_type",
+});
+
+
+const documentFieldVisibility = computed(() => {
+	if (!selectedDocumentType.value)
+		return {};
+
+	return {
+		side: false,
+		has_expiry: false,
+		valid_until: Boolean(
+			documentTypeRules.value?.has_expiry
+		),
+	};
+});
+
+watch(
+	selectedDocumentType,
+	async (documentType) => {
+		documentTypeRules.value = null;
+
+		if (!documentType)
+			return;
+
+		await documentTypeRulesResource.fetch({
+			document_type: documentType,
+		});
+
+		documentTypeRules.value = documentTypeRulesResource.data;
+	}
+);
 
 
 function openUpload(documentType) {
@@ -58,34 +92,28 @@ function onFiled() {
 				<!-- Documents que l'employé doit fournir -->
 				<SectionCard v-if="missingEmployee.length" :title="__('Still to provide')">
 					<ul class="divide-y divide-outline-gray-1">
-						<li
-	v-for="row in missingEmployee"
-	:key="row.document_type"
-	class="flex items-center justify-between gap-4 py-3"
->
-	<div class="min-w-0">
-		<p class="text-sm font-medium text-ink-gray-8">
-			{{ row.document_type }}
-		</p>
+						<li v-for="row in missingEmployee" :key="row.document_type"
+							class="flex items-center justify-between gap-4 py-3">
+							<div class="min-w-0">
+								<p class="text-sm font-medium text-ink-gray-8">
+									{{ row.document_type }}
+								</p>
 
-		<p class="text-xs text-ink-gray-5">
-			{{ __("Required document") }}
-		</p>
-	</div>
+								<p class="text-xs text-ink-gray-5">
+									{{ __("Required document") }}
+								</p>
+							</div>
 
-	<div class="flex items-center gap-3">
-		<BBadge theme="orange">
-			{{ __("Missing") }}
-		</BBadge>
+							<div class="flex items-center gap-3">
+								<BBadge theme="orange">
+									{{ __("Missing") }}
+								</BBadge>
 
-		<Button
-			variant="subtle"
-			@click="openUpload(row.document_type)"
-		>
-			{{ __("Add") }}
-		</Button>
-	</div>
-</li>
+								<Button variant="subtle" @click="openUpload(row.document_type)">
+									{{ __("Add") }}
+								</Button>
+							</div>
+						</li>
 					</ul>
 				</SectionCard>
 
@@ -167,6 +195,21 @@ function onFiled() {
 	:defaults="{
 		employee: employee,
 		document_type: selectedDocumentType,
+	}"
+	:fieldVisibility="{
+		naming_series: false,
+		side: false,
+		has_expiry: false,
+		is_confidential: false,
+		uploaded_by: false,
+		employee_name: false,
+		file: false,
+		valid_until: Boolean(documentTypeRules?.has_expiry),
+	}"
+	:fieldReadOnly="{
+		employee: true,
+		document_type: true,
+		employee_name: true,
 	}"
 	@submitted="onFiled"
 />
