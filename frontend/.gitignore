@@ -4,4 +4,3 @@ dev-dist
 dist
 dist-ssr
 *.local
-.d.ts
