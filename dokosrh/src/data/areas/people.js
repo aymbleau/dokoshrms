@@ -4,6 +4,7 @@
 // Employment Type/ID Document Type) lives behind the Setup gear.
 import { createResource } from "frappe-ui";
 import EmployeeDialog from "@/components/people/EmployeeDialog.vue";
+import PeopleDocuments from "@/pages/PeopleDocuments.vue";
 
 const peopleSummary = createResource({ url: "hrms.api.dokosrh.get_people_summary" });
 
@@ -23,7 +24,12 @@ export const peopleArea = {
 			{ key: "new_this_year", label: __("New this year") },
 		],
 	},
-
+	dashboard: {
+		title: __("People"),
+		widgets: [
+			{ type: "compliance", resource: "hrms.api.dokosrh.get_hr_documents_overview" },
+				],
+	},
 	tabs: [
 		{
 			name: "employees",
@@ -79,32 +85,10 @@ export const peopleArea = {
 			},
 		},
 		{
-			// The vault, HR-side: both the documents employees supply and the ones the
-			// company produces. Row-level permissions do the scoping server-side, so
-			// this list shows exactly what the caller is allowed to see.
-			name: "documents",
-			label: __("Documents"),
-			config: {
-				doctype: "Employee Document",
-				fields: [
-					"name",
-					"employee_name",
-					"document_type",
-					"side",
-					"is_confidential",
-					"valid_until",
-				],
-				orderBy: "creation desc",
-				newLabel: __("File a document"),
-				columns: [
-					{ key: "employee_name", label: __("Employee") },
-					{ key: "document_type", label: __("Document") },
-					{ key: "side", label: __("Side") },
-					{ key: "is_confidential", label: __("Confidential") },
-					{ key: "valid_until", label: __("Valid Until"), type: "date" },
-				],
-			},
-		},
+	name: "documents",
+	label: __("Documents"),
+	component: PeopleDocuments,
+},
 	],
 
 	setup: {
