@@ -26,6 +26,7 @@ declare module 'vue' {
     ConfigMasterList: typeof import('./src/components/area/ConfigMasterList.vue')['default']
     DashboardSwitcher: typeof import('./src/components/dashboard/DashboardSwitcher.vue')['default']
     DepartmentDashboard: typeof import('./src/components/dashboard/DepartmentDashboard.vue')['default']
+    DocumentComplianceOverview: typeof import('./src/components/people/DocumentComplianceOverview.vue')['default']
     EmployeeDashboard: typeof import('./src/components/dashboard/EmployeeDashboard.vue')['default']
     EmployeeDialog: typeof import('./src/components/people/EmployeeDialog.vue')['default']
     EmployeeDocumentsTab: typeof import('./src/components/employee/EmployeeDocumentsTab.vue')['default']

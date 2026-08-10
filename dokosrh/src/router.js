@@ -31,11 +31,22 @@ const routes = [
 		component: () => import("@/pages/Requests.vue"),
 		meta: { title: "HR Requests" },
 	},
+	//{
+	//path: "/grievances",
+	//name: "MyGrievances",
+	//component: () => import("@/pages/Grievances.vue"),
+	//meta: { title: "My Grievances" },
+	//},
 	{
 		path: "/documents",
 		name: "MyDocuments",
-		component: () => import("@/pages/Documents.vue"),
+		component: () => import("@/pages/MyDocuments.vue"),
 		meta: { title: "My Documents" },
+	},
+	{
+		path: "/people/documents",
+		name: "PeopleDocuments",
+		component: () => import("@/pages/PeopleDocuments.vue"),
 	},
 	{
 		path: "/directory",

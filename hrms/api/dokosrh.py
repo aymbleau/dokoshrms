@@ -1580,6 +1580,28 @@ def _form_field_descriptors(meta, doc=None) -> list[dict]:
 		fields.append(_field_descriptor(df, value, df.fieldname in writable))
 	return fields
 
+def _attach_field_descriptor(meta, doc=None) -> dict | None:
+    """The doctype's Attach field (fieldname, label, reqd), if any.
+
+    Attach fields are excluded from _form_field_descriptors' generic list —
+    they're rendered by the dialog's own uploader, not ProfileFieldControl —
+    so the frontend needs this separately to know the real fieldname to fill.
+    """
+    readable = set(meta.get_permitted_fieldnames(permission_type="read"))
+    writable = set(meta.get_permitted_fieldnames(permission_type="write"))
+    for df in meta.fields:
+        if df.fieldtype != "Attach":
+            continue
+        if df.hidden or df.fieldname not in readable:
+            continue
+        return {
+            "fieldname": df.fieldname,
+            "label": df.label,
+            "reqd": bool(df.reqd),
+            "read_only": df.fieldname not in writable,
+            "value": doc.get(df.fieldname) if doc else None,
+        }
+    return None
 
 def _record_sections(meta, doc) -> list[dict]:
 	"""Readable fields grouped by Tab Break > Section Break, in meta order.
@@ -1954,6 +1976,7 @@ def get_doctype_form_fields(doctype: str, name: str | None = None) -> dict:
 		"docstatus": doc.docstatus if doc else 0,
 		"fields": _form_field_descriptors(meta, doc),
 		"child_tables": _child_table_descriptors(meta, doc),
+  		"attach_field": _attach_field_descriptor(meta, doc),
 	}
 
 
@@ -2102,7 +2125,7 @@ def save_area_doc(
 
 	for fieldname, value in values.items():
 		df = meta.get_field(fieldname)
-		if df and fieldname in writable and df.fieldtype in _EDITABLE_FIELD_TYPES:
+		if df and fieldname in writable and (df.fieldtype in _EDITABLE_FIELD_TYPES or df.fieldtype == "Attach"):
 			doc.set(fieldname, value)
 
 	for table_fieldname, rows in children.items():
@@ -2495,43 +2518,149 @@ def _grouped_headcount(fieldname: str, base_filters: dict) -> list[dict]:
 
 @frappe.whitelist()
 def get_my_documents() -> dict:
-	"""The session user's own vault, both sides, plus what is still missing.
+    """Return the session user's document vault and missing mandatory documents."""
 
-	Reads through the ordinary permission stack (no ignore_permissions), so the
-	row-level rules on Employee Document are what decide the contents — including
-	hiding confidential documents from the employee they concern.
+    employee = _session_employee()
+
+    if not employee:
+        return {
+            "employee": None,
+            "documents": [],
+            "missing_employee": [],
+            "missing_employer": [],
+        }
+
+    from hrms.hr.doctype.employee_document.employee_document import (
+        get_missing_mandatory_documents,
+    )
+
+    documents = frappe.get_list(
+        "Employee Document",
+        filters={"employee": employee},
+        fields=[
+            "name",
+            "document_type",
+            "side",
+            "file",
+            "valid_from",
+            "valid_until",
+            "uploaded_by",
+            "creation",
+        ],
+        order_by="side asc, creation desc",
+    )
+
+    missing = get_missing_mandatory_documents(employee)
+
+    missing_employee = [
+        row for row in missing
+        if row.get("side") == "Employee"
+    ]
+
+    missing_employer = [
+        row for row in missing
+        if row.get("side") == "Employer"
+    ]
+
+    return {
+        "employee": employee,
+        "documents": documents,
+        "missing_employee": missing_employee,
+        "missing_employer": missing_employer,
+    }
+
+@frappe.whitelist()
+def get_hr_documents_overview() -> dict:
+	"""Org-wide view of missing mandatory documents, grouped by document type.
+
+	Reuses the same per-employee rule as get_my_documents (get_missing_mandatory_
+	documents) rather than re-deriving mandatory/side logic here — just aggregated
+	the other way round: by document type instead of by employee.
 	"""
-	employee = _session_employee()
-	if not employee:
-		return {"employee": None, "documents": [], "missing": []}
+	_assert_hr_area()
 
 	from hrms.hr.doctype.employee_document.employee_document import (
 		get_missing_mandatory_documents,
 	)
 
-	documents = frappe.get_list(
+	employees = frappe.get_all(
+		"Employee",
+		filters={"status": "Active"},
+		fields=["name", "employee_name", "department", "designation"],
+	)
+
+	by_type = {}
+	for emp in employees:
+		for row in get_missing_mandatory_documents(emp.name):
+			key = (row.get("document_type"), row.get("side"))
+			by_type.setdefault(key, []).append(emp)
+
+	groups = [
+		{
+			"document_type": doc_type,
+			"side": side,
+			"employees": emps,
+		}
+		for (doc_type, side), emps in by_type.items()
+	]
+	# Employee-side gaps (the person owes the document) surface before
+	# Employer-side ones (HR owes it) — that's the actionable-for-HR order.
+	groups.sort(key=lambda g: (g["side"] != "Employee", g["document_type"]))
+
+	return {
+		"employees_total": len(employees),
+		"groups": groups,
+	}
+
+@frappe.whitelist()
+def get_hr_documents() -> dict:
+	_assert_hr_area()
+
+	documents = frappe.get_all(
 		"Employee Document",
-		filters={"employee": employee},
 		fields=[
 			"name",
+			"employee",
+			"employee_name",
 			"document_type",
 			"side",
 			"file",
-			"valid_from",
 			"valid_until",
-			"uploaded_by",
+			"is_confidential",
 			"creation",
-		],
-		order_by="side asc, creation desc",
-	)
+			"modified",
+	],
+	order_by="modified desc",
+	limit_page_length=1000,
+)
 
-	# Only the employee's own side is actionable by them; employer documents are
-	# produced by the company, so listing them as "missing" would be misleading.
-	missing = [row for row in get_missing_mandatory_documents(employee) if row.get("side") == "Employee"]
+	return {
+		"documents": documents,
+		"total": len(documents),
+}
 
-	return {"employee": employee, "documents": documents, "missing": missing}
 
+@frappe.whitelist()
+def get_employee_document_type(document_type: str) -> dict:
+    """Return the rules attached to an Employee Document Type."""
 
+    if not document_type:
+        return {}
+
+    if not frappe.db.exists("Employee Document Type", document_type):
+        return {}
+
+    doc = frappe.get_doc("Employee Document Type", document_type)
+
+    return {
+        "name": doc.name,
+        "side": doc.side,
+        "is_mandatory": doc.is_mandatory,
+        "has_expiry": doc.has_expiry,
+        "retention_months": doc.retention_months,
+        "description": doc.description,
+    }
+    
 @frappe.whitelist()
 def get_training_summary() -> dict:
 	"""Number-card figures for the Training area header.
