@@ -149,7 +149,6 @@ function refresh() {
         <!-- Header                                                            -->
         <!-- ================================================================= -->
 
-
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h2 class="text-base font-semibold text-ink-gray-9">
@@ -165,7 +164,11 @@ function refresh() {
                 </p>
             </div>
 
-            <Button variant="subtle" :loading="jobOpenings.loading" @click="refresh">
+            <Button
+                variant="subtle"
+                :loading="jobOpenings.loading"
+                @click="refresh"
+            >
                 {{ __("Refresh") }}
             </Button>
         </div>
@@ -174,11 +177,16 @@ function refresh() {
         <!-- Loading                                                           -->
         <!-- ================================================================= -->
 
-        <div v-if="
-            jobOpenings.loading &&
-            !jobOpenings.data
-        " class="rounded-xl border border-outline-gray-2 bg-white p-10 text-center">
-            <BriefcaseBusiness class="mx-auto h-8 w-8 text-ink-gray-4" />
+        <div
+            v-if="
+                jobOpenings.loading &&
+                !jobOpenings.data
+            "
+            class="rounded-xl border border-outline-gray-2 bg-white p-10 text-center"
+        >
+            <BriefcaseBusiness
+                class="mx-auto h-8 w-8 text-ink-gray-4"
+            />
 
             <p class="mt-3 text-sm text-ink-gray-5">
                 {{ __("Loading job openings…") }}
@@ -189,7 +197,10 @@ function refresh() {
         <!-- Error                                                             -->
         <!-- ================================================================= -->
 
-        <div v-else-if="jobOpenings.error" class="rounded-xl border border-red-200 bg-red-50 p-5">
+        <div
+            v-else-if="jobOpenings.error"
+            class="rounded-xl border border-red-200 bg-red-50 p-5"
+        >
             <p class="text-sm font-medium text-red-700">
                 {{
                     __(
@@ -205,7 +216,11 @@ function refresh() {
                 }}
             </p>
 
-            <Button class="mt-3" variant="subtle" @click="refresh">
+            <Button
+                class="mt-3"
+                variant="subtle"
+                @click="refresh"
+            >
                 {{ __("Retry") }}
             </Button>
         </div>
@@ -214,23 +229,37 @@ function refresh() {
         <!-- Kanban                                                            -->
         <!-- ================================================================= -->
 
-        <div v-else class="w-full overflow-x-auto pb-4">
+        <div
+            v-else
+            class="w-full overflow-x-auto pb-3"
+        >
             <div class="flex min-w-max items-start gap-4">
                 <!-- ========================================================= -->
-                <!-- Column                                                       -->
+                <!-- Column                                                      -->
                 <!-- ========================================================= -->
 
-                <div v-for="column in columns" :key="column.value"
-                    class="w-[320px] shrink-0 rounded-xl bg-surface-gray-1 p-3">
+                <div
+                    v-for="column in columns"
+                    :key="column.value"
+                    class="flex h-[calc(100vh-280px)] w-80 shrink-0 flex-col rounded-xl border border-outline-gray-2 bg-surface-gray-1 p-3"
+                >
                     <!-- Column header -->
-                    <div class="mb-3 flex items-center justify-between px-1">
-                        <div class="flex items-center gap-2">
-                            <h3 class="text-sm font-semibold text-ink-gray-8">
+
+                    <div
+                        class="mb-3 shrink-0 border-b border-outline-gray-2 px-1 pb-3"
+                    >
+                        <div
+                            class="flex items-center justify-between gap-2"
+                        >
+                            <h3
+                                class="text-sm font-semibold text-ink-gray-8"
+                            >
                                 {{ column.label }}
                             </h3>
 
                             <span
-                                class="flex h-5 min-w-5 items-center justify-center rounded-full bg-surface-gray-3 px-1.5 text-xs font-medium text-ink-gray-6">
+                                class="flex h-5 min-w-5 items-center justify-center rounded-full bg-surface-gray-3 px-1.5 text-xs font-medium text-ink-gray-6"
+                            >
                                 {{
                                     openingsForStatus(
                                         column.value,
@@ -241,49 +270,69 @@ function refresh() {
                     </div>
 
                     <!-- ===================================================== -->
-                    <!-- Cards                                                    -->
+                    <!-- Cards                                                   -->
                     <!-- ===================================================== -->
 
-                    <div v-if="
-                        openingsForStatus(
-                            column.value,
-                        ).length
-                    " class="space-y-3">
-                        <button v-for="opening in openingsForStatus(
-                            column.value,
-                        )" :key="opening.name" type="button"
+                    <div
+                        v-if="
+                            openingsForStatus(
+                                column.value,
+                            ).length
+                        "
+                        class="min-h-0 flex-1 space-y-2 overflow-y-auto pr-1"
+                    >
+                        <button
+                            v-for="opening in openingsForStatus(
+                                column.value,
+                            )"
+                            :key="opening.name"
+                            type="button"
                             class="group w-full rounded-xl border border-outline-gray-2 bg-white p-4 text-left shadow-sm transition hover:border-outline-gray-3 hover:shadow-md"
                             @click="
                                 openJobOpening(
                                     opening,
                                 )
-                                ">
+                            "
+                        >
                             <!-- Card header -->
-                            <div class="flex items-start justify-between gap-3">
+
+                            <div
+                                class="flex items-start justify-between gap-3"
+                            >
                                 <div class="min-w-0">
-                                    <p class="truncate text-sm font-semibold text-ink-gray-9">
+                                    <p
+                                        class="truncate text-sm font-semibold text-ink-gray-9"
+                                    >
                                         {{
                                             opening.job_title ||
                                             opening.name
                                         }}
                                     </p>
 
-                                    <p class="mt-1 truncate text-xs text-ink-gray-5">
-                                        {{
-                                            opening.name
-                                        }}
+                                    <p
+                                        class="mt-1 truncate text-xs text-ink-gray-5"
+                                    >
+                                        {{ opening.name }}
                                     </p>
                                 </div>
 
-                                <BriefcaseBusiness class="h-4 w-4 shrink-0 text-ink-gray-4" />
+                                <BriefcaseBusiness
+                                    class="h-4 w-4 shrink-0 text-ink-gray-4"
+                                />
                             </div>
 
                             <!-- Card information -->
+
                             <div class="mt-4 space-y-2">
-                                <div v-if="
-                                    opening.department
-                                " class="flex items-center gap-2 text-xs text-ink-gray-6">
-                                    <BriefcaseBusiness class="h-3.5 w-3.5 shrink-0" />
+                                <div
+                                    v-if="
+                                        opening.department
+                                    "
+                                    class="flex items-center gap-2 text-xs text-ink-gray-6"
+                                >
+                                    <BriefcaseBusiness
+                                        class="h-3.5 w-3.5 shrink-0"
+                                    />
 
                                     <span class="truncate">
                                         {{
@@ -292,10 +341,15 @@ function refresh() {
                                     </span>
                                 </div>
 
-                                <div v-if="
-                                    opening.location
-                                " class="flex items-center gap-2 text-xs text-ink-gray-6">
-                                    <MapPin class="h-3.5 w-3.5 shrink-0" />
+                                <div
+                                    v-if="
+                                        opening.location
+                                    "
+                                    class="flex items-center gap-2 text-xs text-ink-gray-6"
+                                >
+                                    <MapPin
+                                        class="h-3.5 w-3.5 shrink-0"
+                                    />
 
                                     <span class="truncate">
                                         {{
@@ -304,10 +358,15 @@ function refresh() {
                                     </span>
                                 </div>
 
-                                <div v-if="
-                                    opening.posted_on
-                                " class="flex items-center gap-2 text-xs text-ink-gray-6">
-                                    <CalendarDays class="h-3.5 w-3.5 shrink-0" />
+                                <div
+                                    v-if="
+                                        opening.posted_on
+                                    "
+                                    class="flex items-center gap-2 text-xs text-ink-gray-6"
+                                >
+                                    <CalendarDays
+                                        class="h-3.5 w-3.5 shrink-0"
+                                    />
 
                                     <span>
                                         {{
@@ -320,9 +379,16 @@ function refresh() {
                             </div>
 
                             <!-- Card footer -->
-                            <div class="mt-4 flex items-center justify-between border-t border-outline-gray-1 pt-3">
-                                <div class="flex items-center gap-1.5 text-xs text-ink-gray-6">
-                                    <Users class="h-3.5 w-3.5" />
+
+                            <div
+                                class="mt-4 flex items-center justify-between border-t border-outline-gray-1 pt-3"
+                            >
+                                <div
+                                    class="flex items-center gap-1.5 text-xs text-ink-gray-6"
+                                >
+                                    <Users
+                                        class="h-3.5 w-3.5"
+                                    />
 
                                     <span>
                                         {{
@@ -342,7 +408,8 @@ function refresh() {
                                 </div>
 
                                 <span
-                                    class="text-xs font-medium text-ink-gray-5 transition-colors group-hover:text-ink-gray-8">
+                                    class="text-xs font-medium text-ink-gray-5 transition-colors group-hover:text-ink-gray-8"
+                                >
                                     {{ __("Open") }}
                                 </span>
                             </div>
@@ -350,24 +417,32 @@ function refresh() {
                     </div>
 
                     <!-- ===================================================== -->
-                    <!-- Empty column                                             -->
+                    <!-- Empty column                                            -->
                     <!-- ===================================================== -->
 
-                    <div v-else
-                        class="rounded-lg border border-dashed border-outline-gray-3 bg-white/50 px-4 py-8 text-center">
-                        <BriefcaseBusiness class="mx-auto h-6 w-6 text-ink-gray-4" />
+                    <div
+                        v-else
+                        class="flex min-h-24 flex-1 items-center justify-center rounded-lg border border-dashed border-outline-gray-3 bg-white/50 px-4 py-8 text-center"
+                    >
+                        <div>
+                            <BriefcaseBusiness
+                                class="mx-auto h-6 w-6 text-ink-gray-4"
+                            />
 
-                        <p class="mt-2 text-xs text-ink-gray-5">
-                            {{
-                                __(
-                                    "No job openings",
-                                )
-                            }}
-                        </p>
+                            <p
+                                class="mt-2 text-xs text-ink-gray-5"
+                            >
+                                {{
+                                    __(
+                                        "No job openings",
+                                    )
+                                }}
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
 </template>
+
