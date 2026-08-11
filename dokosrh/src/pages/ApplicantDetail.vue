@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { createResource, frappeRequest } from "frappe-ui";
+import { createResource, frappeRequest, FileUploader, FormControl } from "frappe-ui";
 import {
 	Mail,
 	Briefcase,
@@ -12,9 +12,11 @@ import {
 	FilePlus2,
 	ExternalLink,
 	Upload,
+	Plus,
 } from "lucide-vue-next";
 
 import StatusBadge from "@/components/StatusBadge.vue";
+import { detailRoute } from "@/utils/recordRoute";
 
 const route = useRoute();
 const router = useRouter();
@@ -43,17 +45,154 @@ const interviews = createResource({
 		fields: [
 			"name",
 			"interview_type",
+			"job_applicant",
+			"job_opening",
 			"designation",
 			"scheduled_on",
+			"from_time",
+			"to_time",
 			"status",
 		],
 		filters: {
 			job_applicant: route.params.name,
 		},
-		order_by: "scheduled_on asc",
+		order_by: "scheduled_on asc, from_time asc",
+		limit_page_length: 100,
 	},
 	auto: true,
 });
+
+/* -------------------------------------------------------------------------- */
+/* Interview types                                                           */
+/* -------------------------------------------------------------------------- */
+
+const interviewTypes = createResource({
+	url: "frappe.client.get_list",
+	params: {
+		doctype: "Interview Type",
+		fields: ["name"],
+		order_by: "name asc",
+		limit_page_length: 100,
+	},
+	auto: true,
+});
+
+const interviewTypeOptions = computed(() => {
+	return (interviewTypes.data || []).map((item) => ({
+		value: item.name,
+		label: item.name,
+	}));
+});
+
+/* -------------------------------------------------------------------------- */
+/* Schedule interview                                                        */
+/* -------------------------------------------------------------------------- */
+
+const showScheduleInterview = ref(false);
+const schedulingInterview = ref(false);
+const scheduleInterviewError = ref("");
+
+const scheduleForm = ref({
+	interview_type: "",
+	scheduled_on: "",
+	from_time: "",
+	to_time: "",
+});
+
+function openScheduleInterview() {
+	scheduleInterviewError.value = "";
+
+	scheduleForm.value = {
+		interview_type: interviewTypeOptions.value[0]?.value || "",
+		scheduled_on: getTodayDate(),
+		from_time: "09:00",
+		to_time: "10:00",
+	};
+
+	showScheduleInterview.value = true;
+}
+
+function closeScheduleInterview() {
+	if (schedulingInterview.value) {
+		return;
+	}
+
+	showScheduleInterview.value = false;
+	scheduleInterviewError.value = "";
+}
+
+function getTodayDate() {
+	const date = new Date();
+
+	const year = date.getFullYear();
+	const month = String(date.getMonth() + 1).padStart(2, "0");
+	const day = String(date.getDate()).padStart(2, "0");
+
+	return `${year}-${month}-${day}`;
+}
+
+async function scheduleInterview() {
+	scheduleInterviewError.value = "";
+
+	if (!scheduleForm.value.interview_type) {
+		scheduleInterviewError.value = __("Please select an interview type.");
+		return;
+	}
+
+	if (!scheduleForm.value.scheduled_on) {
+		scheduleInterviewError.value = __("Please select a date.");
+		return;
+	}
+
+	if (!scheduleForm.value.from_time) {
+		scheduleInterviewError.value = __("Please select a start time.");
+		return;
+	}
+
+	if (!scheduleForm.value.to_time) {
+		scheduleInterviewError.value = __("Please select an end time.");
+		return;
+	}
+
+	if (scheduleForm.value.to_time <= scheduleForm.value.from_time) {
+		scheduleInterviewError.value = __("The end time must be after the start time.");
+		return;
+	}
+
+	schedulingInterview.value = true;
+
+	try {
+		const doc = {
+			doctype: "Interview",
+			interview_type: scheduleForm.value.interview_type,
+			job_applicant: applicant.data.name,
+			job_opening: applicant.data.job_title || null,
+			designation: applicant.data.designation || null,
+			status: "Pending",
+			scheduled_on: scheduleForm.value.scheduled_on,
+			from_time: scheduleForm.value.from_time,
+			to_time: scheduleForm.value.to_time,
+		};
+
+		await frappeRequest({
+			url: "frappe.client.insert",
+			params: {
+				doc: JSON.stringify(doc),
+			},
+		});
+
+		await interviews.reload();
+
+		showScheduleInterview.value = false;
+		scheduleInterviewError.value = "";
+	} catch (error) {
+		console.error("Interview scheduling failed:", error);
+
+		scheduleInterviewError.value = error?.message || __("Unable to schedule the interview.");
+	} finally {
+		schedulingInterview.value = false;
+	}
+}
 
 /* -------------------------------------------------------------------------- */
 /* Offer                                                                      */
@@ -63,11 +202,7 @@ const offer = createResource({
 	url: "frappe.client.get_list",
 	params: {
 		doctype: "Job Offer",
-		fields: [
-			"name",
-			"status",
-			"offer_date",
-		],
+		fields: ["name", "status", "offer_date"],
 		filters: {
 			job_applicant: route.params.name,
 		},
@@ -144,9 +279,7 @@ const onboardingTasks = computed(() => {
 });
 
 const completedTasks = computed(() => {
-	return onboardingTasks.value.filter(
-		(task) => task.status === "Completed",
-	).length;
+	return onboardingTasks.value.filter((task) => task.status === "Completed").length;
 });
 
 const totalTasks = computed(() => {
@@ -158,13 +291,11 @@ const onboardingProgress = computed(() => {
 		return 0;
 	}
 
-	return Math.round(
-		(completedTasks.value / totalTasks.value) * 100,
-	);
+	return Math.round((completedTasks.value / totalTasks.value) * 100);
 });
 
 /* -------------------------------------------------------------------------- */
-/* Interviews                                                                 */
+/* Next interview                                                            */
 /* -------------------------------------------------------------------------- */
 
 const nextInterview = computed(() => {
@@ -172,31 +303,24 @@ const nextInterview = computed(() => {
 
 	return (
 		interviews.data?.find(
-			(i) =>
-				i.scheduled_on &&
-				new Date(i.scheduled_on) >= now &&
-				i.status !== "Cleared",
+			(interview) =>
+				interview.scheduled_on &&
+				new Date(`${interview.scheduled_on}T${interview.from_time || "00:00:00"}`) >= now &&
+				interview.status !== "Cleared" &&
+				interview.status !== "Cancelled",
 		) || null
 	);
 });
 
 /* -------------------------------------------------------------------------- */
-/* Applicant documents                                                        */
+/* Applicant documents                                                       */
 /* -------------------------------------------------------------------------- */
 
 const documentsResource = createResource({
 	url: "frappe.client.get_list",
 	params: {
 		doctype: "File",
-		fields: [
-			"name",
-			"file_name",
-			"file_url",
-			"is_private",
-			"document_type",
-			"creation",
-			"modified",
-		],
+		fields: ["name", "file_name", "file_url", "is_private", "document_type", "creation", "modified"],
 		filters: {
 			attached_to_doctype: "Job Applicant",
 			attached_to_name: route.params.name,
@@ -222,9 +346,7 @@ const resumeDocument = computed(() => {
 
 	return {
 		name: "resume_attachment",
-		file_name:
-			resumeAttachment.value.split("/").pop() ||
-			__("Resume"),
+		file_name: resumeAttachment.value.split("/").pop() || __("Resume"),
 		file_url: resumeAttachment.value,
 		document_type: "Resume",
 		is_resume: true,
@@ -236,10 +358,7 @@ const displayedDocuments = computed(() => {
 
 	if (
 		resumeDocument.value &&
-		!result.some(
-			(document) =>
-				document.file_url === resumeDocument.value.file_url,
-		)
+		!result.some((document) => document.file_url === resumeDocument.value.file_url)
 	) {
 		result.unshift(resumeDocument.value);
 	}
@@ -248,156 +367,74 @@ const displayedDocuments = computed(() => {
 });
 
 /* -------------------------------------------------------------------------- */
-/* Document upload                                                            */
+/* Document upload (via frappe-ui FileUploader)                              */
 /* -------------------------------------------------------------------------- */
 
 const showDocumentUpload = ref(false);
 const selectedDocumentType = ref("Other");
-const selectedFile = ref(null);
-const uploadingDocument = ref(false);
 const uploadError = ref("");
-const fileInputRef = ref(null);
 
 const documentTypes = [
-	{
-		value: "Resume",
-		label: "CV",
-	},
-	{
-		value: "Offer",
-		label: "Proposition d'embauche",
-	},
-	{
-		value: "Contract",
-		label: "Contrat",
-	},
-	{
-		value: "Other",
-		label: "Autre document",
-	},
+	{ value: "Resume", label: __("CV") },
+	{ value: "Offer", label: __("Proposition d'embauche") },
+	{ value: "Contract", label: __("Contrat") },
+	{ value: "Other", label: __("Autre document") },
 ];
 
 function openDocumentUpload(type = "Other") {
 	selectedDocumentType.value = type;
-	selectedFile.value = null;
 	uploadError.value = "";
 	showDocumentUpload.value = true;
 }
 
 function closeDocumentUpload() {
-	if (uploadingDocument.value) {
-		return;
-	}
-
 	showDocumentUpload.value = false;
-	selectedFile.value = null;
-	uploadError.value = "";
-
-	if (fileInputRef.value) {
-		fileInputRef.value.value = "";
-	}
-}
-
-function onFileSelected(event) {
-	const file = event.target.files?.[0];
-
-	selectedFile.value = file || null;
 	uploadError.value = "";
 }
 
-async function uploadDocument() {
-	if (!selectedFile.value) {
-		return;
-	}
-
-	uploadingDocument.value = true;
+async function onDocumentUploaded(file) {
 	uploadError.value = "";
 
 	try {
-		const formData = new FormData();
-
-		formData.append("file", selectedFile.value);
-		formData.append("doctype", "Job Applicant");
-		formData.append("docname", applicant.data.name);
-		formData.append("is_private", "1");
-
-		const response = await fetch("/api/method/upload_file", {
-			method: "POST",
-			headers: {
-				"X-Frappe-CSRF-Token": window.csrf_token,
-			},
-			body: formData,
-		});
-
-		const result = await response.json();
-
-		if (!response.ok || result.exc) {
-			throw new Error(
-				result.message ||
-					result.exc ||
-					__("Unable to upload document"),
-			);
-		}
-
-		const fileUrl = result.message?.file_url;
-		const fileName = result.message?.name;
-
-		if (!fileUrl) {
-			throw new Error(__("The uploaded file URL is missing"));
-		}
-
-		// Enregistre le type choisi sur le File nouvellement créé
-		if (fileName) {
+		if (file?.name) {
 			await frappeRequest({
 				url: "frappe.client.set_value",
 				params: {
 					doctype: "File",
-					name: fileName,
+					name: file.name,
 					fieldname: "document_type",
 					value: selectedDocumentType.value,
 				},
 			});
 		}
 
-		// Ne toucher au champ resume_attachment que si on vient
-		// d'ajouter le CV. Les autres types de documents restent
-		// simplement rattachés au Job Applicant via le File ci-dessus,
-		// et remonteront automatiquement dans documentsResource.
-		if (selectedDocumentType.value === "Resume") {
+		if (selectedDocumentType.value === "Resume" && file?.file_url) {
 			await frappeRequest({
 				url: "frappe.client.set_value",
 				params: {
 					doctype: "Job Applicant",
 					name: applicant.data.name,
 					fieldname: "resume_attachment",
-					value: fileUrl,
+					value: file.file_url,
 				},
 			});
 
 			await applicant.reload();
 		}
 
-		// Rafraîchir la liste des documents
 		await documentsResource.reload();
 
-		// Reset du formulaire
-		selectedFile.value = null;
-		selectedDocumentType.value = "Other";
-
-		if (fileInputRef.value) {
-			fileInputRef.value.value = "";
-		}
-
-		// Fermer le dialog
 		showDocumentUpload.value = false;
 	} catch (error) {
 		console.error("Candidate document upload failed:", error);
 
-		uploadError.value =
-			error?.message || __("Unable to upload document");
-	} finally {
-		uploadingDocument.value = false;
+		uploadError.value = error?.message || __("Unable to upload document");
 	}
+}
+
+function onDocumentUploadError(error) {
+	console.error("Candidate document upload failed:", error);
+	uploadError.value = error?.message || __("Unable to upload document");
 }
 
 /* -------------------------------------------------------------------------- */
@@ -430,40 +467,44 @@ function formatWhen(value) {
 	});
 }
 
+function formatInterviewTime(interview) {
+	if (!interview.from_time) {
+		return formatWhen(interview.scheduled_on);
+	}
+
+	return `${formatWhen(interview.scheduled_on)} · ${interview.from_time}${
+		interview.to_time ? ` – ${interview.to_time}` : ""
+	}`;
+}
+
 const documentTypeLabels = {
 	Resume: __("CV"),
-	Offer: __("Offer"),
-	Contract: __("Contract"),
+	Offer: __("Proposition d'embauche"),
+	Contract: __("Contrat"),
 	Other: __("Document"),
 };
 
 function formatDocumentType(document) {
-	// Source de vérité : le champ document_type stocké sur le File.
 	if (document.document_type && documentTypeLabels[document.document_type]) {
 		return documentTypeLabels[document.document_type];
 	}
 
-	// Filet de sécurité pour les anciens fichiers uploadés avant
-	// l'introduction du champ document_type (devinette sur le nom).
 	if (document.is_resume) {
 		return __("CV");
 	}
 
 	const name = String(document.file_name || "").toLowerCase();
 
-	if (
-		name.includes("offre") ||
-		name.includes("offer") ||
-		name.includes("proposition")
-	) {
-		return __("Offer");
+	if (name.includes("offre") || name.includes("offer") || name.includes("proposition")) {
+		return __("Proposition d'embauche");
 	}
 
-	if (
-		name.includes("contrat") ||
-		name.includes("contract")
-	) {
-		return __("Contract");
+	if (name.includes("contrat") || name.includes("contract")) {
+		return __("Contrat");
+	}
+
+	if (name.includes("cv") || name.includes("resume")) {
+		return __("CV");
 	}
 
 	return __("Document");
@@ -475,10 +516,13 @@ function documentBadgeTheme(document) {
 	switch (type) {
 		case "Resume":
 			return "blue";
+
 		case "Offer":
 			return "orange";
+
 		case "Contract":
 			return "green";
+
 		default:
 			return "gray";
 	}
@@ -488,6 +532,8 @@ function documentBadgeTheme(document) {
 /* Navigation                                                                 */
 /* -------------------------------------------------------------------------- */
 
+// Employee Onboarding has no entry in DETAIL_ROUTES yet, so this stays a
+// hand-written route to the dedicated OnboardingDetail page on purpose.
 function openOnboarding() {
 	if (!currentOnboarding.value) {
 		return;
@@ -509,6 +555,16 @@ function backToRecruitment() {
 		},
 	});
 }
+
+// Interview has a generic record page (see RECORD_DOCTYPES), so this goes
+// through the shared helper rather than building the route by hand.
+function openInterview(interview) {
+	if (!interview?.name) {
+		return;
+	}
+
+	router.push(detailRoute("Interview", interview.name));
+}
 </script>
 
 <template>
@@ -521,28 +577,20 @@ function backToRecruitment() {
 			</template>
 		</BHeader>
 
-		<div
-			v-if="applicant.loading && !applicant.data"
-			class="py-12 text-center text-ink-gray-5"
-		>
+		<div v-if="applicant.loading && !applicant.data" class="py-12 text-center text-ink-gray-5">
 			{{ __("Loading…") }}
 		</div>
 
-		<div
-			v-else-if="applicant.data"
-			data-area="recruitment"
-			class="space-y-4 p-4"
-		>
-			<!-- ================================================================= -->
-			<!-- Candidate header                                                   -->
-			<!-- ================================================================= -->
+		<div v-else-if="applicant.data" data-area="recruitment" class="space-y-4 p-4">
+			<!-- ============================================================= -->
+			<!-- Candidate header                                               -->
+			<!-- ============================================================= -->
 
 			<div class="rounded-xl border border-outline-gray-2 bg-white p-5">
 				<div class="flex flex-wrap items-start justify-between gap-4">
 					<div class="flex items-center gap-4">
 						<div
-							class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-surface-gray-2 text-lg font-semibold text-ink-gray-8"
-						>
+							class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-surface-gray-2 text-lg font-semibold text-ink-gray-8">
 							{{ initials(applicant.data.applicant_name) }}
 						</div>
 
@@ -567,51 +615,36 @@ function backToRecruitment() {
 				</div>
 
 				<!-- Next interview -->
-				<div
-					v-if="nextInterview && !currentOnboarding"
-					class="mt-4 flex items-center gap-3 rounded-lg border border-outline-gray-2 bg-surface-gray-1 p-3"
-				>
+
+				<div v-if="nextInterview && !currentOnboarding"
+					class="mt-4 flex items-center gap-3 rounded-lg border border-outline-gray-2 bg-surface-gray-1 p-3">
 					<CalendarClock class="h-5 w-5" />
 
 					<div class="text-sm">
-						<span class="font-medium text-ink-gray-9">
-							{{ __("Next up") }}:
-						</span>
-
+						<span class="font-medium text-ink-gray-9">{{ __("Next up") }}:</span>
 						{{ nextInterview.interview_type }}
-
 						—
-
-						{{ formatWhen(nextInterview.scheduled_on) }}
+						{{ formatInterviewTime(nextInterview) }}
 					</div>
 				</div>
 
 				<!-- Offer -->
-				<div
-					v-if="latestOffer"
-					class="mt-3 flex items-center gap-2 text-sm text-ink-gray-6"
-				>
+
+				<div v-if="latestOffer" class="mt-3 flex items-center gap-2 text-sm text-ink-gray-6">
 					{{ __("Offer") }}
-
 					<StatusBadge :status="latestOffer.status" />
-
-					<span>
-						{{ formatWhen(latestOffer.offer_date) }}
-					</span>
+					<span>{{ formatWhen(latestOffer.offer_date) }}</span>
 				</div>
 
-				<!-- ============================================================= -->
-				<!-- Documents                                                       -->
-				<!-- ============================================================= -->
+				<!-- ========================================================= -->
+				<!-- Documents                                                   -->
+				<!-- ========================================================= -->
 
 				<div class="mt-5 rounded-xl border border-outline-gray-2 bg-white">
 					<div
-						class="flex flex-col gap-3 border-b border-outline-gray-1 px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
-					>
+						class="flex flex-col gap-3 border-b border-outline-gray-1 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
 						<div class="flex items-center gap-3">
-							<div
-								class="flex h-9 w-9 items-center justify-center rounded-lg bg-surface-gray-2"
-							>
+							<div class="flex h-9 w-9 items-center justify-center rounded-lg bg-surface-gray-2">
 								<FileText class="h-5 w-5 text-ink-gray-7" />
 							</div>
 
@@ -627,60 +660,39 @@ function backToRecruitment() {
 						</div>
 
 						<div class="flex flex-wrap gap-2">
-							<Button
-								v-if="latestOffer"
-								variant="subtle"
-								@click="openDocumentUpload('Offer')"
-							>
+							<Button v-if="latestOffer" variant="subtle" @click="openDocumentUpload('Offer')">
 								<template #prefix>
 									<FilePlus2 class="h-4 w-4" />
 								</template>
-
 								{{ __("Add offer") }}
 							</Button>
 
-							<Button
-								variant="solid"
-								@click="openDocumentUpload('Other')"
-							>
+							<Button variant="solid" @click="openDocumentUpload('Other')">
 								<template #prefix>
 									<Upload class="h-4 w-4" />
 								</template>
-
 								{{ __("Add document") }}
 							</Button>
 						</div>
 					</div>
 
-					<!-- Documents loading -->
-					<div
-						v-if="documentsResource.loading && !displayedDocuments.length"
-						class="p-8 text-center text-sm text-ink-gray-5"
-					>
+					<div v-if="documentsResource.loading && !displayedDocuments.length"
+						class="p-8 text-center text-sm text-ink-gray-5">
 						{{ __("Loading documents…") }}
 					</div>
 
-					<!-- Documents -->
-					<div
-						v-else-if="displayedDocuments.length"
-						class="divide-y divide-outline-gray-1"
-					>
-						<div
-							v-for="document in displayedDocuments"
-							:key="document.name"
-							class="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
-						>
+					<div v-else-if="displayedDocuments.length" class="divide-y divide-outline-gray-1">
+						<div v-for="document in displayedDocuments" :key="document.name"
+							class="flex items-center justify-between gap-4 px-4 py-3 transition-colors hover:bg-surface-gray-1">
 							<div class="flex min-w-0 items-center gap-3">
-								<div
-									class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-gray-2"
-								>
+								<div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-gray-2">
 									<FileText class="h-4 w-4 text-ink-gray-6" />
 								</div>
 
 								<div class="min-w-0">
 									<div class="flex flex-wrap items-center gap-2">
 										<p class="truncate text-sm font-medium text-ink-gray-9">
-											{{ document.file_name }}
+											{{ formatDocumentType(document) }}
 										</p>
 
 										<BBadge :theme="documentBadgeTheme(document)">
@@ -688,54 +700,38 @@ function backToRecruitment() {
 										</BBadge>
 									</div>
 
-									<p class="mt-0.5 text-xs text-ink-gray-5">
-										{{
-											document.is_resume
-												? __("Candidate resume")
-												: __("Attached document")
-										}}
+									<p class="truncate text-xs text-ink-gray-5">
+										{{ document.file_name || __("Document") }}
 									</p>
 								</div>
 							</div>
 
-							<a
-								:href="document.file_url"
-								target="_blank"
-								rel="noopener"
-								class="flex shrink-0 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-xs font-medium text-ink-gray-7 hover:bg-surface-gray-2 hover:text-ink-gray-9"
-							>
+							<a v-if="document.file_url" :href="document.file_url" target="_blank" rel="noopener"
+								class="flex shrink-0 items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium text-ink-gray-6 hover:bg-surface-gray-2 hover:text-ink-gray-9">
 								{{ __("Open") }}
-
 								<ExternalLink class="h-3.5 w-3.5" />
 							</a>
 						</div>
 					</div>
 
-					<!-- Empty -->
-					<div
-						v-else
-						class="p-8 text-center"
-					>
+					<div v-else class="p-8 text-center">
 						<FileText class="mx-auto h-8 w-8 text-ink-gray-5" />
 
 						<p class="mt-3 text-sm font-medium text-ink-gray-8">
-							{{ __("No documents yet") }}
+							{{ __("No documents") }}
 						</p>
 
 						<p class="mt-1 text-xs text-ink-gray-5">
-							{{ __("Add the candidate's CV, offer or other documents.") }}
+							{{ __("No documents are attached to this candidate yet.") }}
 						</p>
 					</div>
 				</div>
 
-				<!-- ============================================================= -->
-				<!-- Onboarding                                                      -->
-				<!-- ============================================================= -->
+				<!-- ========================================================= -->
+				<!-- Onboarding                                                 -->
+				<!-- ========================================================= -->
 
-				<div
-					v-if="currentOnboarding"
-					class="mt-5 rounded-lg border border-outline-gray-2 bg-white p-4"
-				>
+				<div v-if="currentOnboarding" class="mt-5 rounded-lg border border-outline-gray-2 bg-white p-4">
 					<div class="flex items-center justify-between">
 						<h2 class="text-sm font-semibold uppercase tracking-wide text-ink-gray-6">
 							{{ __("Onboarding") }}
@@ -747,64 +743,35 @@ function backToRecruitment() {
 					<div class="mt-3 space-y-1 text-sm text-ink-gray-7">
 						<p>
 							{{ __("Employee") }}:
-
-							<strong>
-								{{ currentOnboarding.employee_name }}
-							</strong>
+							<strong>{{ currentOnboarding.employee_name }}</strong>
 						</p>
 
 						<p v-if="currentOnboarding.date_of_joining">
 							{{ __("Joining date") }}:
-
 							{{ currentOnboarding.date_of_joining }}
 						</p>
 					</div>
 
-					<!-- Progress -->
 					<div v-if="totalTasks" class="mt-4">
 						<div class="mb-2 flex justify-between text-sm">
-							<span>
-								{{ __("Progress") }}
-							</span>
-
-							<span>
-								{{ completedTasks }} / {{ totalTasks }}
-							</span>
+							<span>{{ __("Progress") }}</span>
+							<span>{{ completedTasks }} / {{ totalTasks }}</span>
 						</div>
 
 						<div class="h-2 overflow-hidden rounded bg-gray-200">
-							<div
-								class="h-full rounded bg-green-500 transition-all"
-								:style="{
-									width: `${onboardingProgress}%`,
-								}"
-							/>
+							<div class="h-full rounded bg-green-500 transition-all" :style="{ width: `${onboardingProgress}%` }" />
 						</div>
 					</div>
 
-					<!-- Tasks -->
-					<div
-						v-if="onboardingTasks.length"
-						class="mt-5 space-y-2"
-					>
+					<div v-if="onboardingTasks.length" class="mt-5 space-y-2">
 						<h3 class="text-xs font-semibold uppercase tracking-wide text-ink-gray-6">
 							{{ __("Tasks") }}
 						</h3>
 
-						<div
-							v-for="task in onboardingTasks"
-							:key="task.task"
-							class="flex items-start gap-3 rounded-lg border border-outline-gray-2 p-3"
-						>
-							<CheckCircle2
-								v-if="task.status === 'Completed'"
-								class="mt-0.5 h-5 w-5 text-green-600"
-							/>
-
-							<Circle
-								v-else
-								class="mt-0.5 h-5 w-5 text-gray-400"
-							/>
+						<div v-for="task in onboardingTasks" :key="task.task"
+							class="flex items-start gap-3 rounded-lg border border-outline-gray-2 p-3">
+							<CheckCircle2 v-if="task.status === 'Completed'" class="mt-0.5 h-5 w-5 text-green-600" />
+							<Circle v-else class="mt-0.5 h-5 w-5 text-gray-400" />
 
 							<div>
 								<p class="text-sm font-medium text-ink-gray-9">
@@ -817,126 +784,203 @@ function backToRecruitment() {
 							</div>
 						</div>
 
-						<Button
-							variant="solid"
-							@click="openOnboarding"
-						>
+						<Button variant="solid" @click="openOnboarding">
 							{{ __("Open onboarding") }}
 						</Button>
 					</div>
 				</div>
 			</div>
 
-			<!-- ================================================================= -->
-			<!-- Interview timeline                                                 -->
-			<!-- ================================================================= -->
+			<!-- ============================================================= -->
+			<!-- Interview timeline                                             -->
+			<!-- ============================================================= -->
 
 			<div class="rounded-xl border border-outline-gray-2 bg-white p-5">
-				<h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-ink-gray-6">
-					{{ __("Interview timeline") }}
-				</h2>
+				<div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+					<div>
+						<h2 class="text-sm font-semibold uppercase tracking-wide text-ink-gray-6">
+							{{ __("Interview timeline") }}
+						</h2>
 
-				<div
-					v-if="interviews.loading"
-					class="py-6 text-center text-sm text-ink-gray-5"
-				>
+						<p class="mt-1 text-xs text-ink-gray-5">
+							{{ __("Scheduled interviews for this candidate") }}
+						</p>
+					</div>
+
+					<Button variant="solid" @click="openScheduleInterview">
+						<template #prefix>
+							<Plus class="h-4 w-4" />
+						</template>
+						{{ __("Schedule interview") }}
+					</Button>
+				</div>
+
+				<div v-if="interviews.loading" class="py-6 text-center text-sm text-ink-gray-5">
 					{{ __("Loading…") }}
 				</div>
 
-				<ol
-					v-else-if="interviews.data?.length"
-					class="space-y-5"
-				>
-					<li
-						v-for="interview in interviews.data"
-						:key="interview.name"
-						class="flex items-center justify-between gap-4"
-					>
-						<div>
-							<p class="font-medium text-ink-gray-9">
-								{{ interview.interview_type }}
-							</p>
+				<ol v-else-if="interviews.data?.length" class="space-y-4">
+					<li v-for="interview in interviews.data" :key="interview.name"
+						class="flex items-center justify-between gap-4 rounded-lg border border-outline-gray-2 p-4">
+						<div class="flex min-w-0 items-center gap-3">
+							<div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-gray-2">
+								<CalendarClock class="h-4 w-4 text-ink-gray-7" />
+							</div>
 
-							<p class="text-xs text-ink-gray-5">
-								{{ interview.designation }}
-							</p>
+							<div class="min-w-0">
+								<p class="font-medium text-ink-gray-9">
+									{{ interview.interview_type }}
+								</p>
+
+								<p class="text-xs text-ink-gray-5">
+									{{ formatInterviewTime(interview) }}
+									<span v-if="interview.designation">
+										· {{ interview.designation }}
+									</span>
+								</p>
+							</div>
 						</div>
 
-						<div class="flex items-center gap-2">
-							<span class="text-xs text-ink-gray-5">
-								{{ formatWhen(interview.scheduled_on) }}
-							</span>
-
+						<div class="flex shrink-0 items-center gap-3">
 							<StatusBadge :status="interview.status" />
+
+							<Button variant="subtle" @click="openInterview(interview)">
+								{{ __("Open") }}
+							</Button>
 						</div>
 					</li>
 				</ol>
 
-				<p
-					v-else
-					class="py-6 text-center text-sm text-ink-gray-5"
-				>
+				<p v-else class="py-8 text-center text-sm text-ink-gray-5">
 					{{ __("No interviews scheduled yet.") }}
 				</p>
 			</div>
 		</div>
 
-		<!-- =================================================================== -->
-		<!-- Document upload dialog                                                -->
-		<!-- =================================================================== -->
+		<!-- ================================================================= -->
+		<!-- Schedule interview dialog                                         -->
+		<!-- ================================================================= -->
 
-		<Dialog
-			v-model="showDocumentUpload"
-			:options="{
-				title: __('Add candidate document'),
-				size: 'md',
-			}"
-		>
+		<Dialog v-model="showScheduleInterview" :options="{ title: __('Schedule interview'), size: 'md' }">
 			<template #body-content>
 				<div class="space-y-5">
-					<div>
-						<label class="mb-2 block text-sm font-medium text-ink-gray-8">
-							{{ __("Document type") }}
-						</label>
+					<!-- Candidate -->
 
-						<select
-							v-model="selectedDocumentType"
-							class="w-full rounded-lg border border-outline-gray-2 bg-white px-3 py-2.5 text-sm text-ink-gray-9 outline-none focus:border-outline-gray-4"
-						>
-							<option
-								v-for="type in documentTypes"
-								:key="type.value"
-								:value="type.value"
-							>
-								{{ __(type.label) }}
-							</option>
-						</select>
+					<div class="rounded-lg border border-outline-gray-2 bg-surface-gray-1 p-4">
+						<p class="text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+							{{ __("Candidate") }}
+						</p>
+
+						<p class="mt-1 text-sm font-semibold text-ink-gray-9">
+							{{ applicant.data?.applicant_name }}
+						</p>
+
+						<p class="mt-0.5 text-xs text-ink-gray-5">
+							{{ applicant.data?.job_title }}
+						</p>
 					</div>
+
+					<!-- Interview type -->
+
+					<FormControl
+						type="select"
+						:label="__('Interview type')"
+						v-model="scheduleForm.interview_type"
+						:options="interviewTypeOptions"
+						:disabled="interviewTypes.loading || schedulingInterview"
+						:placeholder="interviewTypes.loading ? __('Loading interview types…') : __('Select an interview type')"
+					/>
+
+					<!-- Date -->
+
+					<FormControl
+						type="date"
+						:label="__('Date')"
+						v-model="scheduleForm.scheduled_on"
+						:disabled="schedulingInterview"
+					/>
+
+					<!-- Times -->
+
+					<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+						<FormControl
+							type="time"
+							:label="__('From')"
+							v-model="scheduleForm.from_time"
+							:disabled="schedulingInterview"
+						/>
+
+						<FormControl
+							type="time"
+							:label="__('To')"
+							v-model="scheduleForm.to_time"
+							:disabled="schedulingInterview"
+						/>
+					</div>
+
+					<!-- Error -->
+
+					<div v-if="scheduleInterviewError"
+						class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+						{{ scheduleInterviewError }}
+					</div>
+				</div>
+			</template>
+
+			<template #actions>
+				<div class="flex justify-end gap-2">
+					<Button variant="subtle" :disabled="schedulingInterview" @click="closeScheduleInterview">
+						{{ __("Cancel") }}
+					</Button>
+
+					<Button variant="solid" :loading="schedulingInterview"
+						:disabled="!scheduleForm.interview_type || !scheduleForm.scheduled_on || !scheduleForm.from_time || !scheduleForm.to_time"
+						@click="scheduleInterview">
+						<template #prefix>
+							<CalendarClock class="h-4 w-4" />
+						</template>
+						{{ __("Schedule interview") }}
+					</Button>
+				</div>
+			</template>
+		</Dialog>
+
+		<!-- ================================================================= -->
+		<!-- Document upload dialog                                            -->
+		<!-- ================================================================= -->
+
+		<Dialog v-model="showDocumentUpload" :options="{ title: __('Add candidate document'), size: 'md' }">
+			<template #body-content>
+				<div class="space-y-5">
+					<FormControl
+						type="select"
+						:label="__('Document type')"
+						v-model="selectedDocumentType"
+						:options="documentTypes"
+					/>
 
 					<div>
 						<label class="mb-2 block text-sm font-medium text-ink-gray-8">
 							{{ __("File") }}
 						</label>
 
-						<input
-							ref="fileInputRef"
-							type="file"
-							class="block w-full rounded-lg border border-outline-gray-2 bg-white p-2 text-sm"
-							@change="onFileSelected"
-						/>
-
-						<p
-							v-if="selectedFile"
-							class="mt-2 text-xs text-ink-gray-5"
+						<FileUploader
+							:upload-args="{ doctype: 'Job Applicant', docname: applicant.data?.name, private: true }"
+							@success="onDocumentUploaded"
+							@failure="onDocumentUploadError"
 						>
-							{{ selectedFile.name }}
-						</p>
+							<template #default="{ progress, uploading, openFileSelector }">
+								<Button variant="subtle" :loading="uploading" @click="openFileSelector">
+									<template #prefix>
+										<Upload class="h-4 w-4" />
+									</template>
+									{{ uploading ? `${__("Uploading…")} ${progress}%` : __("Choose a file") }}
+								</Button>
+							</template>
+						</FileUploader>
 					</div>
 
-					<div
-						v-if="uploadError"
-						class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
-					>
+					<div v-if="uploadError" class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
 						{{ uploadError }}
 					</div>
 				</div>
@@ -944,25 +988,8 @@ function backToRecruitment() {
 
 			<template #actions>
 				<div class="flex justify-end gap-2">
-					<Button
-						variant="subtle"
-						:disabled="uploadingDocument"
-						@click="closeDocumentUpload"
-					>
-						{{ __("Cancel") }}
-					</Button>
-
-					<Button
-						variant="solid"
-						:loading="uploadingDocument"
-						:disabled="!selectedFile"
-						@click="uploadDocument"
-					>
-						<template #prefix>
-							<Upload class="h-4 w-4" />
-						</template>
-
-						{{ __("Upload document") }}
+					<Button variant="subtle" @click="closeDocumentUpload">
+						{{ __("Close") }}
 					</Button>
 				</div>
 			</template>
