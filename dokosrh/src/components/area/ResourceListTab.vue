@@ -18,7 +18,6 @@
 //   { doctype, fields, columns:[{key,label,type?,format?}], statusField,
 //     filters, orderBy, dialog?, newLabel?, getRowRoute?, rowOpensDialog? }
 import { ref, computed, onBeforeUnmount, onMounted, watch } from "vue";
-import { useRouter } from "vue-router";
 import { createListResource } from "frappe-ui";
 import { ArrowDown, ArrowUp, Plus, Search } from "lucide-vue-next";
 import StatusBadge from "@/components/StatusBadge.vue";
@@ -29,11 +28,13 @@ import { detailRoute, hasDetailPage } from "@/utils/recordRoute";
 import { fetchListViewFields, isSchemaLoading, listViewFields } from "@/data/listViewFields";
 import { activeFilterCount, toFrappeFilters, toSearchFilters } from "@/utils/listFilters";
 import { formatDate, formatAmount, formatNumber } from "@/utils/format";
+import { useRoute, useRouter } from "vue-router";
 
 const props = defineProps({
 	config: { type: Object, required: true },
 });
 
+const route = useRoute();
 const router = useRouter();
 
 // Always fetch docstatus so submitted records can open read-only (set_value fails
@@ -41,7 +42,17 @@ const router = useRouter();
 const listFields = (config) => [...new Set([...(config.fields || ["name"]), "docstatus"])];
 
 const search = ref("");
-const filterRows = ref([]);
+const filterRows = ref(
+	route.query.job_title
+		? [
+			{
+				fieldname: "job_title",
+				operator: "=",
+				value: route.query.job_title,
+			},
+		]
+		: [],
+);
 // null field = the tab's configured order; a column click overrides it.
 const sort = ref({ field: null, direction: "desc" });
 
@@ -134,6 +145,16 @@ watch(
 		search.value = "";
 		fetchListViewFields(doctype);
 		scheduleQuery(0);
+		filterRows.value =
+			props.config.doctype === "Job Applicant" && route.query.job_title
+				? [
+					{
+						fieldname: "job_title",
+						operator: "=",
+						value: route.query.job_title,
+					},
+				]
+				: [];
 	},
 );
 
@@ -223,13 +244,11 @@ function cellValue(row, col) {
 		<div class="flex flex-wrap items-center justify-between gap-2">
 			<div class="flex flex-wrap items-center gap-2">
 				<div role="search" class="w-56">
-					<FormControl
-						v-model="search"
-						type="text"
-						:placeholder="__('Search…')"
-						:aria-label="__('Search this list')"
-					>
-						<template #prefix><Search class="h-4 w-4 text-ink-gray-5" /></template>
+					<FormControl v-model="search" type="text" :placeholder="__('Search…')"
+						:aria-label="__('Search this list')">
+						<template #prefix>
+							<Search class="h-4 w-4 text-ink-gray-5" />
+						</template>
 					</FormControl>
 				</div>
 				<ListFilter v-model="filterRows" :fields="filterFields" :loading="schemaLoading" />
@@ -238,7 +257,9 @@ function cellValue(row, col) {
 				</Button>
 			</div>
 			<Button variant="solid" @click="openNew">
-				<template #prefix><Plus class="h-4 w-4" /></template>
+				<template #prefix>
+					<Plus class="h-4 w-4" />
+				</template>
 				{{ config.newLabel || __("New") }}
 			</Button>
 		</div>
@@ -251,79 +272,44 @@ function cellValue(row, col) {
 		<div v-if="list.loading && !rows.length" class="py-8 text-center text-ink-gray-5">
 			{{ __("Loading…") }}
 		</div>
-		<AppEmptyState
-			v-else-if="!rows.length && isNarrowed"
-			icon="lucide-search-x"
-			:title="__('No matching records')"
-			:description="__('No record matches this search and filters.')"
-		>
+		<AppEmptyState v-else-if="!rows.length && isNarrowed" icon="lucide-search-x" :title="__('No matching records')"
+			:description="__('No record matches this search and filters.')">
 			<Button variant="subtle" @click="resetView">{{
 				__("Clear search and filters")
 			}}</Button>
 		</AppEmptyState>
-		<AppEmptyState
-			v-else-if="!rows.length"
-			icon="lucide-inbox"
-			:title="__('Nothing here yet')"
-			:description="config.newLabel || __('Create the first record to get started.')"
-		/>
+		<AppEmptyState v-else-if="!rows.length" icon="lucide-inbox" :title="__('Nothing here yet')"
+			:description="config.newLabel || __('Create the first record to get started.')" />
 
 		<div v-else class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
 			<table class="w-full text-sm">
 				<thead>
 					<tr
-						class="border-b border-outline-gray-2 bg-surface-gray-2 text-left text-xs uppercase tracking-wide text-ink-gray-5"
-					>
-						<th
-							v-for="col in columns"
-							:key="col.key"
-							scope="col"
-							:aria-sort="ariaSort(col)"
-							class="font-medium"
-						>
-							<button
-								type="button"
+						class="border-b border-outline-gray-2 bg-surface-gray-2 text-left text-xs uppercase tracking-wide text-ink-gray-5">
+						<th v-for="col in columns" :key="col.key" scope="col" :aria-sort="ariaSort(col)"
+							class="font-medium">
+							<button type="button"
 								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-								@click="toggleSort(col)"
-							>
+								@click="toggleSort(col)">
 								{{ col.label }}
 								<!-- The arrow repeats aria-sort for sighted users; the
 								     header stays readable without it. -->
-								<ArrowUp
-									v-if="sort.field === col.key && sort.direction === 'asc'"
-									class="h-3 w-3"
-									aria-hidden="true"
-								/>
-								<ArrowDown
-									v-else-if="sort.field === col.key"
-									class="h-3 w-3"
-									aria-hidden="true"
-								/>
+								<ArrowUp v-if="sort.field === col.key && sort.direction === 'asc'" class="h-3 w-3"
+									aria-hidden="true" />
+								<ArrowDown v-else-if="sort.field === col.key" class="h-3 w-3" aria-hidden="true" />
 							</button>
 						</th>
 					</tr>
 				</thead>
 				<tbody>
-					<tr
-						v-for="row in rows"
-						:key="row.name"
-						role="button"
-						tabindex="0"
+					<tr v-for="row in rows" :key="row.name" role="button" tabindex="0"
 						:aria-label="`${__('Open')} ${row[columns[0].key] || row.name}`"
 						class="cursor-pointer border-b border-outline-gray-1 last:border-0 hover:bg-surface-gray-2 focus:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-						@click="openRow(row)"
-						@keydown.enter.prevent="openRow(row)"
-						@keydown.space.prevent="openRow(row)"
-					>
-						<td
-							v-for="col in columns"
-							:key="col.key"
-							class="px-3 py-2 text-ink-gray-8"
-						>
-							<StatusBadge
-								v-if="config.statusField && col.key === config.statusField"
-								:status="row[col.key]"
-							/>
+						@click="openRow(row)" @keydown.enter.prevent="openRow(row)"
+						@keydown.space.prevent="openRow(row)">
+						<td v-for="col in columns" :key="col.key" class="px-3 py-2 text-ink-gray-8">
+							<StatusBadge v-if="config.statusField && col.key === config.statusField"
+								:status="row[col.key]" />
 							<span v-else>{{ cellValue(row, col) }}</span>
 						</td>
 					</tr>
@@ -331,13 +317,7 @@ function cellValue(row, col) {
 			</table>
 		</div>
 
-		<component
-			:is="dialogComponent"
-			v-model="showDialog"
-			:doctype="config.doctype"
-			:name="editName"
-			:readonly="editReadonly"
-			@submitted="onSubmitted"
-		/>
+		<component :is="dialogComponent" v-model="showDialog" :doctype="config.doctype" :name="editName"
+			:readonly="editReadonly" @submitted="onSubmitted" />
 	</div>
 </template>

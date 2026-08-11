@@ -3,6 +3,7 @@ import { computed } from "vue";
 
 import LifecycleDashboard from "@/components/lifecycle/LifecycleDashboard.vue";
 import OnboardingDashboardWidget from "@/components/onboarding/OnboardingDashboardWidget.vue";
+import RecruitmentDashboard from "@/components/recruitment/RecruitmentDashboard.vue";
 
 
 const props = defineProps({
