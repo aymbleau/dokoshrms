@@ -2842,119 +2842,315 @@ def get_onboarding_dashboard():
 
 @frappe.whitelist()
 def get_recruitment_pipeline():
-	applicants = frappe.get_all(
-		"Job Applicant",
-		fields=[
-			"name",
-			"applicant_name",
-			"job_title",
-			"status",
-			"email_id",
-			"applicant_rating",
-			"creation",
-		],
-		order_by="creation desc",
-	)
+    applicants = frappe.get_all(
+        "Job Applicant",
+        fields=[
+            "name",
+            "applicant_name",
+            "job_title",
+            "status",
+            "email_id",
+            "applicant_rating",
+            "creation",
+            "designation",
+        ],
+        order_by="creation desc",
+    )
 
-	for applicant in applicants:
+    if not applicants:
+        return {"pipeline": []}
 
-		# Job Opening
-		job_opening = frappe.db.get_value(
-			"Job Opening",
-			applicant.job_title,
-			[
-				"name",
-				"job_title",
-				"designation",
-				"department",
-				"location",
-			],
-			as_dict=True,
-		)
+    applicant_names = [applicant.name for applicant in applicants]
 
-		applicant["job_opening"] = job_opening
+    # ------------------------------------------------------------------
+    # Job Openings
+    # ------------------------------------------------------------------
 
-		# Job Offer
-		offer = frappe.db.get_value(
-			"Job Offer",
-			{"job_applicant": applicant.name},
-			[
-				"name",
-				"status",
-				"offer_date",
-			],
-			as_dict=True,
-		)
+    job_opening_names = list(
+        {
+            applicant.job_title
+            for applicant in applicants
+            if applicant.job_title
+        }
+    )
 
-		applicant["offer"] = offer
+    job_openings = {}
 
-		# Employee
-		employee = frappe.db.get_value(
-			"Employee",
-			{"job_applicant": applicant.name},
-			[
-				"name",
-				"employee_name",
-			],
-			as_dict=True,
-		)
+    if job_opening_names:
+        openings = frappe.get_all(
+            "Job Opening",
+            filters={"name": ["in", job_opening_names]},
+            fields=[
+                "name",
+                "job_title",
+                "designation",
+                "department",
+                "location",
+            ],
+        )
 
-		applicant["employee"] = employee
+        job_openings = {
+            opening.name: opening
+            for opening in openings
+        }
 
-		# Employee Onboarding
-		onboarding = None
+    # ------------------------------------------------------------------
+    # Interviews
+    # ------------------------------------------------------------------
 
-		if employee:
-			onboarding = frappe.db.get_value(
-				"Employee Onboarding",
-				{"employee": employee.name},
-				[
-					"name",
-					"boarding_status",
-				],
-				as_dict=True,
-			)
+    interview_rows = frappe.get_all(
+        "Interview",
+        filters={
+            "job_applicant": ["in", applicant_names],
+        },
+        fields=[
+            "name",
+            "job_applicant",
+            "interview_type",
+            "status",
+            "scheduled_on",
+            "from_time",
+            "to_time",
+            "designation",
+        ],
+        order_by="scheduled_on asc, from_time asc",
+    )
 
-		applicant["onboarding"] = onboarding
+    interviews_by_applicant = {}
 
-		# Business journey stage
-		#
-		# Onboarding terminé = collaborateur actif
-		# Onboarding en cours = parcours d'intégration
-		# Offre envoyée = attente décision candidat
-		#
-		if onboarding:
-			if onboarding.boarding_status == "Completed":
-				applicant["journey_stage"] = "Employee"
-			else:
-				applicant["journey_stage"] = "Onboarding"
+    for interview in interview_rows:
+        interviews_by_applicant.setdefault(
+            interview.job_applicant,
+            [],
+        ).append(interview)
 
-		elif employee:
-			applicant["journey_stage"] = "Employee"
+    # ------------------------------------------------------------------
+    # Job Offers
+    # ------------------------------------------------------------------
 
-		elif offer:
-			applicant["journey_stage"] = "Offer"
+    offer_rows = frappe.get_all(
+        "Job Offer",
+        filters={
+            "job_applicant": ["in", applicant_names],
+        },
+        fields=[
+            "name",
+            "job_applicant",
+            "status",
+            "offer_date",
+        ],
+        order_by="offer_date desc",
+    )
 
-		else:
-			applicant["journey_stage"] = "Applicant"
+    offers_by_applicant = {}
 
-	pipeline = {}
+    for offer in offer_rows:
+        # Keep the most recent offer only.
+        if offer.job_applicant not in offers_by_applicant:
+            offers_by_applicant[offer.job_applicant] = offer
 
-	for applicant in applicants:
-		pipeline.setdefault(
-			applicant.journey_stage,
-			[],
-		).append(applicant)
+    # ------------------------------------------------------------------
+    # Employees
+    # ------------------------------------------------------------------
 
-	return {
-		"pipeline": [
-			{
-				"status": stage,
-				"applicants": items,
-			}
-			for stage, items in pipeline.items()
-		]
-	}
+    employee_rows = frappe.get_all(
+        "Employee",
+        filters={
+            "job_applicant": ["in", applicant_names],
+        },
+        fields=[
+            "name",
+            "employee_name",
+            "job_applicant",
+        ],
+    )
+
+    employees_by_applicant = {
+        employee.job_applicant: employee
+        for employee in employee_rows
+    }
+
+    # ------------------------------------------------------------------
+    # Employee Onboarding
+    # ------------------------------------------------------------------
+
+    onboarding_rows = frappe.get_all(
+        "Employee Onboarding",
+        filters={
+            "job_applicant": ["in", applicant_names],
+            "docstatus": ["!=", 2],
+        },
+        fields=[
+            "name",
+            "job_applicant",
+            "employee",
+            "employee_name",
+            "boarding_status",
+            "date_of_joining",
+            "boarding_begins_on",
+        ],
+    )
+
+    onboarding_by_applicant = {
+        onboarding.job_applicant: onboarding
+        for onboarding in onboarding_rows
+    }
+
+    # ------------------------------------------------------------------
+    # Compute recruitment stage
+    # ------------------------------------------------------------------
+
+    def compute_stage(applicant):
+        status = applicant.status
+        applicant_interviews = interviews_by_applicant.get(
+            applicant.name,
+            [],
+        )
+
+        offer = offers_by_applicant.get(applicant.name)
+        onboarding = onboarding_by_applicant.get(applicant.name)
+        employee = employees_by_applicant.get(applicant.name)
+
+        # --------------------------------------------------------------
+        # Terminal / transversal statuses
+        # --------------------------------------------------------------
+
+        if status == "Rejected":
+            return "rejected", False
+
+        if status == "Hold":
+            return "hold", False
+
+        # --------------------------------------------------------------
+        # Initial qualification
+        # --------------------------------------------------------------
+
+        if status in ("Open", "Replied"):
+            return "to_qualify", False
+
+        # --------------------------------------------------------------
+        # Accepted
+        # --------------------------------------------------------------
+
+        if status == "Accepted":
+            if onboarding:
+                return "onboarding", False
+
+            return "offer_accepted", False
+
+        # --------------------------------------------------------------
+        # Shortlisted
+        # --------------------------------------------------------------
+
+        if status == "Shortlisted":
+            # Cancelled interviews do not participate in the calculation.
+            active_interviews = [
+                interview
+                for interview in applicant_interviews
+                if interview.status != "Cancelled"
+            ]
+
+            has_rejected_interview = any(
+                interview.status == "Rejected"
+                for interview in active_interviews
+            )
+
+            # No active interview means that an interview must be scheduled.
+            if not active_interviews:
+                return "interview_to_schedule", has_rejected_interview
+
+            # Any Pending / Under Review means that the interview process
+            # is still active.
+            has_pending_interview = any(
+                interview.status in ("Pending", "Under Review")
+                for interview in active_interviews
+            )
+
+            if has_pending_interview:
+                return "interviews_in_progress", has_rejected_interview
+
+            # At this point there are no Pending / Under Review interviews.
+            #
+            # If all active interviews are Cleared, the candidate is ready
+            # for an offer.
+            all_cleared = all(
+                interview.status == "Cleared"
+                for interview in active_interviews
+            )
+
+            if all_cleared:
+                if offer:
+                    return "offer_sent", has_rejected_interview
+
+                return "ready_for_offer", has_rejected_interview
+
+            # Defensive fallback.
+            #
+            # This protects the pipeline if HRMS introduces another
+            # Interview status later that we do not know about yet.
+            return "interviews_in_progress", has_rejected_interview
+
+        # --------------------------------------------------------------
+        # Unknown status
+        # --------------------------------------------------------------
+
+        return "to_qualify", False
+
+    # ------------------------------------------------------------------
+    # Build pipeline
+    # ------------------------------------------------------------------
+
+    pipeline = {}
+
+    for applicant in applicants:
+        job_opening = job_openings.get(applicant.job_title)
+        offer = offers_by_applicant.get(applicant.name)
+        employee = employees_by_applicant.get(applicant.name)
+        onboarding = onboarding_by_applicant.get(applicant.name)
+
+        stage, has_rejected_interview = compute_stage(applicant)
+
+        applicant["job_opening"] = job_opening
+        applicant["offer"] = offer
+        applicant["employee"] = employee
+        applicant["onboarding"] = onboarding
+
+        applicant["interviews"] = interviews_by_applicant.get(
+            applicant.name,
+            [],
+        )
+
+        applicant["has_rejected_interview"] = has_rejected_interview
+        applicant["recruitment_stage"] = stage
+
+        pipeline.setdefault(stage, []).append(applicant)
+
+    # ------------------------------------------------------------------
+    # Fixed Kanban order
+    # ------------------------------------------------------------------
+
+    stage_order = [
+        "to_qualify",
+        "interview_to_schedule",
+        "interviews_in_progress",
+        "ready_for_offer",
+        "offer_sent",
+        "offer_accepted",
+        "onboarding",
+        "hold",
+        "rejected",
+    ]
+
+    return {
+        "pipeline": [
+            {
+                "status": stage,
+                "applicants": pipeline.get(stage, []),
+            }
+            for stage in stage_order
+            if pipeline.get(stage)
+        ]
+    }
 
 @frappe.whitelist()
 def get_applicant_onboarding(name: str):
