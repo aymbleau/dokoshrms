@@ -1,6 +1,9 @@
 # Copyright (c) 2026, Dokos SAS and contributors
 # For license information, please see license.txt
 
+# DEPRECATED: Ce fichier est en cours de migration vers `hrms/api/dokosrh/`.
+# Nouveau code : utiliser `hrms/api/dokosrh/recruitment/`, `hrms/api/dokosrh/onboarding/`, etc.
+
 """Aggregation endpoints for the Dokos RH (/dokosrh) web frontend.
 
 This module hosts only the screen-shaped endpoints that have no clean single
@@ -3153,34 +3156,78 @@ def get_recruitment_pipeline():
     }
 
 @frappe.whitelist()
-def get_applicant_onboarding(name: str):
-    ob = frappe.get_doc(
-        "Employee Onboarding",
-        name
+def get_job_openings(
+    filters: dict | None = None,
+    fields: list[str] | None = None,
+    limit_start: int = 0,
+    limit_page_length: int = 20,
+) -> list[dict]:
+    if not filters:
+        filters = {}
+
+    if not fields:
+        fields = [
+            "name",
+            "job_title",
+            "designation",
+            "department",
+            "location",
+            "status",
+            "posted_on",
+            "employment_type",
+            "company",
+        ]
+
+    job_openings = frappe.get_all(
+        "Job Opening",
+        filters=filters,
+        fields=fields,
+        limit_start=limit_start,
+        limit_page_length=limit_page_length,
+        order_by="posted_on desc",
     )
 
-    activities = []
+    if not job_openings:
+        return []
 
-    for a in ob.activities:
-        status = None
+    # Le Job Applicant est lié au Job Opening via son champ `job_title`.
+    # Ici, `job_title` contient donc le nom de l'offre (name),
+    # pas le titre affiché de l'offre.
+    job_opening_names = list(
+        {
+            opening.get("name")
+            for opening in job_openings
+            if opening.get("name")
+        }
+    )
 
-    if a.task:
-        status = frappe.db.get_value(
-            "Task",
-            a.task,
-            "status"
+    applicant_counts = {}
+
+    if job_opening_names:
+        rows = frappe.db.sql(
+            """
+            SELECT
+                job_title,
+                COUNT(*) AS applicants_count
+            FROM `tabJob Applicant`
+            WHERE job_title IN %(job_openings)s
+            GROUP BY job_title
+            """,
+            {
+                "job_openings": tuple(job_opening_names),
+            },
+            as_dict=True,
         )
 
-    activities.append({
-        "name": a.activity_name,
-        "task": a.task,
-        "status": status
-    })
+        applicant_counts = {
+            row["job_title"]: row["applicants_count"]
+            for row in rows
+        }
 
-    return {
-        "name": ob.name,
-        "employee_name": ob.employee_name,
-        "boarding_status": ob.boarding_status,
-        "date_of_joining": ob.date_of_joining,
-        "activities": activities
-    }
+    for opening in job_openings:
+        opening["applicants_count"] = applicant_counts.get(
+            opening.get("name"),
+            0,
+        )
+
+    return job_openings
