@@ -27,6 +27,12 @@ const route = useRoute();
 const router = useRouter();
 
 /* -------------------------------------------------------------------------- */
+/* Translation                                                                */
+/* -------------------------------------------------------------------------- */
+
+const _ = (text) => text;
+
+/* -------------------------------------------------------------------------- */
 /* Applicant                                                                  */
 /* -------------------------------------------------------------------------- */
 
@@ -46,27 +52,27 @@ const applicant = createResource({
 const applicantStatusOptions = [
     {
         value: "Open",
-        label: __("À qualifier"),
+        label: _("À qualifier"),
     },
     {
         value: "Replied",
-        label: __("Réponse reçue"),
+        label: _("Réponse reçue"),
     },
     {
         value: "Shortlisted",
-        label: __("Présélectionné"),
+        label: _("Présélectionné"),
     },
     {
         value: "Rejected",
-        label: __("Refusé"),
+        label: _("Refusé"),
     },
     {
         value: "Hold",
-        label: __("En attente"),
+        label: _("En attente"),
     },
     {
         value: "Accepted",
-        label: __("Accepté"),
+        label: _("Accepté"),
     },
 ];
 
@@ -126,7 +132,7 @@ async function saveApplicantStatus() {
         console.error("Applicant status update failed:", error);
 
         applicantStatusError.value =
-            error?.message || __("Unable to update applicant status.");
+            error?.message || _("Unable to update applicant status.");
 
         selectedApplicantStatus.value = applicant.data.status;
     } finally {
@@ -235,34 +241,41 @@ async function scheduleInterview() {
     scheduleInterviewError.value = "";
 
     if (!scheduleForm.value.interview_type) {
-        scheduleInterviewError.value = __(
+        scheduleInterviewError.value = _(
             "Please select an interview type.",
         );
         return;
     }
 
     if (!scheduleForm.value.scheduled_on) {
-        scheduleInterviewError.value = __("Please select a date.");
+        scheduleInterviewError.value = _("Please select a date.");
         return;
     }
 
     if (!scheduleForm.value.from_time) {
-        scheduleInterviewError.value = __(
+        scheduleInterviewError.value = _(
             "Please select a start time.",
         );
         return;
     }
 
     if (!scheduleForm.value.to_time) {
-        scheduleInterviewError.value = __(
+        scheduleInterviewError.value = _(
             "Please select an end time.",
         );
         return;
     }
 
     if (scheduleForm.value.to_time <= scheduleForm.value.from_time) {
-        scheduleInterviewError.value = __(
+        scheduleInterviewError.value = _(
             "The end time must be after the start time.",
+        );
+        return;
+    }
+
+    if (!applicant.data?.name) {
+        scheduleInterviewError.value = _(
+            "Applicant information is not available.",
         );
         return;
     }
@@ -274,7 +287,7 @@ async function scheduleInterview() {
             doctype: "Interview",
             interview_type: scheduleForm.value.interview_type,
             job_applicant: applicant.data.name,
-            job_opening: applicant.data.job_title || null,
+            job_opening: applicant.data.job_opening || null,
             designation: applicant.data.designation || null,
             status: "Pending",
             scheduled_on: scheduleForm.value.scheduled_on,
@@ -297,7 +310,7 @@ async function scheduleInterview() {
         console.error("Interview scheduling failed:", error);
 
         scheduleInterviewError.value =
-            error?.message || __("Unable to schedule the interview.");
+            error?.message || _("Unable to schedule the interview.");
     } finally {
         schedulingInterview.value = false;
     }
@@ -415,17 +428,23 @@ const nextInterview = computed(() => {
     const now = new Date();
 
     return (
-        interviews.data?.find(
-            (interview) =>
-                interview.scheduled_on &&
-                new Date(
-                    `${interview.scheduled_on}T${
-                        interview.from_time || "00:00:00"
-                    }`,
-                ) >= now &&
+        interviews.data?.find((interview) => {
+            if (!interview.scheduled_on) {
+                return false;
+            }
+
+            const interviewDate = new Date(
+                `${interview.scheduled_on}T${
+                    interview.from_time || "00:00:00"
+                }`,
+            );
+
+            return (
+                interviewDate >= now &&
                 interview.status !== "Cleared" &&
-                interview.status !== "Cancelled",
-        ) || null
+                interview.status !== "Cancelled"
+            );
+        }) || null
     );
 });
 
@@ -472,7 +491,7 @@ const resumeDocument = computed(() => {
     return {
         name: "resume_attachment",
         file_name:
-            resumeAttachment.value.split("/").pop() || __("Resume"),
+            resumeAttachment.value.split("/").pop() || _("Resume"),
         file_url: resumeAttachment.value,
         document_type: "Resume",
         is_resume: true,
@@ -480,17 +499,34 @@ const resumeDocument = computed(() => {
 });
 
 const displayedDocuments = computed(() => {
-    const result = [...documents.value];
+    const result = [];
+    const seen = new Set();
 
-    if (
-        resumeDocument.value &&
-        !result.some(
-            (document) =>
-                document.file_url === resumeDocument.value.file_url,
-        )
-    ) {
-        result.unshift(resumeDocument.value);
-    }
+    const addDocument = (document) => {
+        if (!document) {
+            return;
+        }
+
+        const fileUrl = String(document.file_url || "")
+            .trim()
+            .toLowerCase();
+
+        const fileName = String(document.file_name || "")
+            .trim()
+            .toLowerCase();
+
+        const key = fileUrl || fileName;
+
+        if (!key || seen.has(key)) {
+            return;
+        }
+
+        seen.add(key);
+        result.push(document);
+    };
+
+    documents.value.forEach(addDocument);
+    addDocument(resumeDocument.value);
 
     return result;
 });
@@ -504,18 +540,21 @@ const selectedDocumentType = ref("Other");
 const uploadError = ref("");
 
 const documentTypes = [
-    { value: "Resume", label: __("CV") },
+    {
+        value: "Resume",
+        label: _("CV"),
+    },
     {
         value: "Offer",
-        label: __("Proposition d'embauche"),
+        label: _("Proposition d'embauche"),
     },
     {
         value: "Contract",
-        label: __("Contrat"),
+        label: _("Contrat"),
     },
     {
         value: "Other",
-        label: __("Autre document"),
+        label: _("Autre document"),
     },
 ];
 
@@ -573,7 +612,7 @@ async function onDocumentUploaded(file) {
         );
 
         uploadError.value =
-            error?.message || __("Unable to upload document");
+            error?.message || _("Unable to upload document");
     }
 }
 
@@ -584,7 +623,7 @@ function onDocumentUploadError(error) {
     );
 
     uploadError.value =
-        error?.message || __("Unable to upload document");
+        error?.message || _("Unable to upload document");
 }
 
 /* -------------------------------------------------------------------------- */
@@ -628,10 +667,10 @@ function formatInterviewTime(interview) {
 }
 
 const documentTypeLabels = {
-    Resume: __("CV"),
-    Offer: __("Proposition d'embauche"),
-    Contract: __("Contrat"),
-    Other: __("Document"),
+    Resume: _("CV"),
+    Offer: _("Proposition d'embauche"),
+    Contract: _("Contrat"),
+    Other: _("Document"),
 };
 
 function formatDocumentType(document) {
@@ -643,36 +682,34 @@ function formatDocumentType(document) {
     }
 
     if (document.is_resume) {
-        return __("CV");
+        return _("CV");
     }
 
-    const name = String(
-        document.file_name || "",
-    ).toLowerCase();
+    const name = String(document.file_name || "").toLowerCase();
 
     if (
         name.includes("offre") ||
         name.includes("offer") ||
         name.includes("proposition")
     ) {
-        return __("Proposition d'embauche");
+        return _("Proposition d'embauche");
     }
 
     if (
         name.includes("contrat") ||
         name.includes("contract")
     ) {
-        return __("Contrat");
+        return _("Contrat");
     }
 
     if (
         name.includes("cv") ||
         name.includes("resume")
     ) {
-        return __("CV");
+        return _("CV");
     }
 
-    return __("Document");
+    return _("Document");
 }
 
 function documentBadgeTheme(document) {
@@ -734,13 +771,13 @@ function openInterview(interview) {
 
 <template>
     <BPage>
-        <BHeader :title="__('Applicant')">
+        <BHeader :title="_('Applicant')">
             <template #actions>
                 <Button
                     variant="subtle"
                     @click="backToRecruitment"
                 >
-                    {{ __("Back to Applicants") }}
+                    {{ _("Back to Applicants") }}
                 </Button>
             </template>
         </BHeader>
@@ -749,7 +786,7 @@ function openInterview(interview) {
             v-if="applicant.loading && !applicant.data"
             class="py-12 text-center text-ink-gray-5"
         >
-            {{ __("Loading…") }}
+            {{ _("Loading…") }}
         </div>
 
         <div
@@ -757,9 +794,7 @@ function openInterview(interview) {
             data-area="recruitment"
             class="space-y-4 p-4"
         >
-            <!-- ============================================================= -->
-            <!-- Candidate header                                               -->
-            <!-- ============================================================= -->
+            <!-- Candidate header -->
 
             <div
                 class="rounded-xl border border-outline-gray-2 bg-white p-5"
@@ -773,8 +808,7 @@ function openInterview(interview) {
                         >
                             {{
                                 initials(
-                                    applicant.data
-                                        .applicant_name,
+                                    applicant.data.applicant_name,
                                 )
                             }}
                         </div>
@@ -784,8 +818,7 @@ function openInterview(interview) {
                                 class="text-xl font-semibold text-ink-gray-9"
                             >
                                 {{
-                                    applicant.data
-                                        .applicant_name
+                                    applicant.data.applicant_name
                                 }}
                             </h1>
 
@@ -793,22 +826,14 @@ function openInterview(interview) {
                                 class="mt-1 flex items-center gap-1 text-sm text-ink-gray-5"
                             >
                                 <Mail class="h-3.5 w-3.5" />
-                                {{
-                                    applicant.data
-                                        .email_id
-                                }}
+                                {{ applicant.data.email_id }}
                             </p>
 
                             <p
                                 class="mt-1 flex items-center gap-1 text-sm text-ink-gray-5"
                             >
-                                <Briefcase
-                                    class="h-3.5 w-3.5"
-                                />
-                                {{
-                                    applicant.data
-                                        .job_title
-                                }}
+                                <Briefcase class="h-3.5 w-3.5" />
+                                {{ applicant.data.job_title }}
                             </p>
                         </div>
                     </div>
@@ -830,36 +855,28 @@ function openInterview(interview) {
                             <p
                                 class="mb-2 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
                             >
-                                {{ __("Application status") }}
+                                {{ _("Application status") }}
                             </p>
 
                             <FormControl
                                 type="select"
                                 v-model="selectedApplicantStatus"
-                                :options="
-                                    applicantStatusOptions
-                                "
-                                :disabled="
-                                    savingApplicantStatus
-                                "
+                                :options="applicantStatusOptions"
+                                :disabled="savingApplicantStatus"
                             />
                         </div>
 
                         <Button
                             variant="solid"
-                            :loading="
-                                savingApplicantStatus
-                            "
+                            :loading="savingApplicantStatus"
                             :disabled="
                                 savingApplicantStatus ||
                                 selectedApplicantStatus ===
                                     applicant.data.status
                             "
-                            @click="
-                                saveApplicantStatus
-                            "
+                            @click="saveApplicantStatus"
                         >
-                            {{ __("Save status") }}
+                            {{ _("Save status") }}
                         </Button>
                     </div>
 
@@ -867,16 +884,14 @@ function openInterview(interview) {
                         v-if="applicantStatusSuccess"
                         class="mt-3 text-sm text-green-600"
                     >
-                        {{ __("Status updated successfully.") }}
+                        {{ _("Status updated successfully.") }}
                     </div>
 
                     <div
                         v-if="applicantStatusError"
                         class="mt-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
                     >
-                        {{
-                            applicantStatusError
-                        }}
+                        {{ applicantStatusError }}
                     </div>
                 </div>
 
@@ -889,26 +904,18 @@ function openInterview(interview) {
                     "
                     class="mt-4 flex items-center gap-3 rounded-lg border border-outline-gray-2 bg-surface-gray-1 p-3"
                 >
-                    <CalendarClock
-                        class="h-5 w-5"
-                    />
+                    <CalendarClock class="h-5 w-5" />
 
                     <div class="text-sm">
                         <span
                             class="font-medium text-ink-gray-9"
                         >
-                            {{ __("Next up") }}:
+                            {{ _("Next up") }}:
                         </span>
 
-                        {{
-                            nextInterview.interview_type
-                        }}
+                        {{ nextInterview.interview_type }}
                         —
-                        {{
-                            formatInterviewTime(
-                                nextInterview,
-                            )
-                        }}
+                        {{ formatInterviewTime(nextInterview) }}
                     </div>
                 </div>
 
@@ -918,26 +925,18 @@ function openInterview(interview) {
                     v-if="latestOffer"
                     class="mt-3 flex items-center gap-2 text-sm text-ink-gray-6"
                 >
-                    {{ __("Offer") }}
+                    {{ _("Offer") }}
 
                     <StatusBadge
-                        :status="
-                            latestOffer.status
-                        "
+                        :status="latestOffer.status"
                     />
 
                     <span>
-                        {{
-                            formatWhen(
-                                latestOffer.offer_date,
-                            )
-                        }}
+                        {{ formatWhen(latestOffer.offer_date) }}
                     </span>
                 </div>
 
-                <!-- ========================================================= -->
-                <!-- Documents                                                   -->
-                <!-- ========================================================= -->
+                <!-- Documents -->
 
                 <div
                     class="mt-5 rounded-xl border border-outline-gray-2 bg-white"
@@ -945,9 +944,7 @@ function openInterview(interview) {
                     <div
                         class="flex flex-col gap-3 border-b border-outline-gray-1 px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
                     >
-                        <div
-                            class="flex items-center gap-3"
-                        >
+                        <div class="flex items-center gap-3">
                             <div
                                 class="flex h-9 w-9 items-center justify-center rounded-lg bg-surface-gray-2"
                             >
@@ -960,16 +957,14 @@ function openInterview(interview) {
                                 <h2
                                     class="text-sm font-semibold text-ink-gray-9"
                                 >
-                                    {{
-                                        __("Documents")
-                                    }}
+                                    {{ _("Documents") }}
                                 </h2>
 
                                 <p
                                     class="text-xs text-ink-gray-5"
                                 >
                                     {{
-                                        __(
+                                        _(
                                             "CV, offer documents and other candidate files",
                                         )
                                     }}
@@ -977,44 +972,32 @@ function openInterview(interview) {
                             </div>
                         </div>
 
-                        <div
-                            class="flex flex-wrap gap-2"
-                        >
+                        <div class="flex flex-wrap gap-2">
                             <Button
                                 v-if="latestOffer"
                                 variant="subtle"
                                 @click="
-                                    openDocumentUpload(
-                                        'Offer',
-                                    )
+                                    openDocumentUpload('Offer')
                                 "
                             >
                                 <template #prefix>
-                                    <FilePlus2
-                                        class="h-4 w-4"
-                                    />
+                                    <FilePlus2 class="h-4 w-4" />
                                 </template>
 
-                                {{ __("Add offer") }}
+                                {{ _("Add offer") }}
                             </Button>
 
                             <Button
                                 variant="solid"
                                 @click="
-                                    openDocumentUpload(
-                                        'Other',
-                                    )
+                                    openDocumentUpload('Other')
                                 "
                             >
                                 <template #prefix>
-                                    <Upload
-                                        class="h-4 w-4"
-                                    />
+                                    <Upload class="h-4 w-4" />
                                 </template>
 
-                                {{
-                                    __("Add document")
-                                }}
+                                {{ _("Add document") }}
                             </Button>
                         </div>
                     </div>
@@ -1026,17 +1009,11 @@ function openInterview(interview) {
                         "
                         class="p-8 text-center text-sm text-ink-gray-5"
                     >
-                        {{
-                            __(
-                                "Loading documents…",
-                            )
-                        }}
+                        {{ _("Loading documents…") }}
                     </div>
 
                     <div
-                        v-else-if="
-                            displayedDocuments.length
-                        "
+                        v-else-if="displayedDocuments.length"
                         class="divide-y divide-outline-gray-1"
                     >
                         <div
@@ -1063,9 +1040,8 @@ function openInterview(interview) {
                                             class="truncate text-sm font-medium text-ink-gray-9"
                                         >
                                             {{
-                                                formatDocumentType(
-                                                    document,
-                                                )
+                                                document.file_name ||
+                                                _("Document")
                                             }}
                                         </p>
 
@@ -1083,32 +1059,17 @@ function openInterview(interview) {
                                             }}
                                         </BBadge>
                                     </div>
-
-                                    <p
-                                        class="truncate text-xs text-ink-gray-5"
-                                    >
-                                        {{
-                                            document.file_name ||
-                                            __(
-                                                "Document",
-                                            )
-                                        }}
-                                    </p>
                                 </div>
                             </div>
 
                             <a
-                                v-if="
-                                    document.file_url
-                                "
-                                :href="
-                                    document.file_url
-                                "
+                                v-if="document.file_url"
+                                :href="document.file_url"
                                 target="_blank"
                                 rel="noopener"
                                 class="flex shrink-0 items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium text-ink-gray-6 hover:bg-surface-gray-2 hover:text-ink-gray-9"
                             >
-                                {{ __("Open") }}
+                                {{ _("Open") }}
 
                                 <ExternalLink
                                     class="h-3.5 w-3.5"
@@ -1128,14 +1089,14 @@ function openInterview(interview) {
                         <p
                             class="mt-3 text-sm font-medium text-ink-gray-8"
                         >
-                            {{ __("No documents") }}
+                            {{ _("No documents") }}
                         </p>
 
                         <p
                             class="mt-1 text-xs text-ink-gray-5"
                         >
                             {{
-                                __(
+                                _(
                                     "No documents are attached to this candidate yet.",
                                 )
                             }}
@@ -1143,9 +1104,7 @@ function openInterview(interview) {
                     </div>
                 </div>
 
-                <!-- ========================================================= -->
-                <!-- Onboarding                                                 -->
-                <!-- ========================================================= -->
+                <!-- Onboarding -->
 
                 <div
                     v-if="currentOnboarding"
@@ -1157,7 +1116,7 @@ function openInterview(interview) {
                         <h2
                             class="text-sm font-semibold uppercase tracking-wide text-ink-gray-6"
                         >
-                            {{ __("Onboarding") }}
+                            {{ _("Onboarding") }}
                         </h2>
 
                         <StatusBadge
@@ -1171,7 +1130,7 @@ function openInterview(interview) {
                         class="mt-3 space-y-1 text-sm text-ink-gray-7"
                     >
                         <p>
-                            {{ __("Employee") }}:
+                            {{ _("Employee") }}:
                             <strong>
                                 {{
                                     currentOnboarding.employee_name
@@ -1184,7 +1143,7 @@ function openInterview(interview) {
                                 currentOnboarding.date_of_joining
                             "
                         >
-                            {{ __("Joining date") }}:
+                            {{ _("Joining date") }}:
                             {{
                                 currentOnboarding.date_of_joining
                             }}
@@ -1199,7 +1158,7 @@ function openInterview(interview) {
                             class="mb-2 flex justify-between text-sm"
                         >
                             <span>
-                                {{ __("Progress") }}
+                                {{ _("Progress") }}
                             </span>
 
                             <span>
@@ -1227,7 +1186,7 @@ function openInterview(interview) {
                         <h3
                             class="text-xs font-semibold uppercase tracking-wide text-ink-gray-6"
                         >
-                            {{ __("Tasks") }}
+                            {{ _("Tasks") }}
                         </h3>
 
                         <div
@@ -1236,10 +1195,7 @@ function openInterview(interview) {
                             class="flex items-start gap-3 rounded-lg border border-outline-gray-2 p-3"
                         >
                             <CheckCircle2
-                                v-if="
-                                    task.status ===
-                                    'Completed'
-                                "
+                                v-if="task.status === 'Completed'"
                                 class="mt-0.5 h-5 w-5 text-green-600"
                             />
 
@@ -1260,7 +1216,7 @@ function openInterview(interview) {
                                 >
                                     {{
                                         task.status ||
-                                        __("Pending")
+                                        _("Pending")
                                     }}
                                 </p>
                             </div>
@@ -1270,17 +1226,13 @@ function openInterview(interview) {
                             variant="solid"
                             @click="openOnboarding"
                         >
-                            {{
-                                __("Open onboarding")
-                            }}
+                            {{ _("Open onboarding") }}
                         </Button>
                     </div>
                 </div>
             </div>
 
-            <!-- ============================================================= -->
-            <!-- Interview timeline                                             -->
-            <!-- ============================================================= -->
+            <!-- Interview timeline -->
 
             <div
                 class="rounded-xl border border-outline-gray-2 bg-white p-5"
@@ -1292,16 +1244,14 @@ function openInterview(interview) {
                         <h2
                             class="text-sm font-semibold uppercase tracking-wide text-ink-gray-6"
                         >
-                            {{
-                                __("Interview timeline")
-                            }}
+                            {{ _("Interview timeline") }}
                         </h2>
 
                         <p
                             class="mt-1 text-xs text-ink-gray-5"
                         >
                             {{
-                                __(
+                                _(
                                     "Scheduled interviews for this candidate",
                                 )
                             }}
@@ -1310,17 +1260,13 @@ function openInterview(interview) {
 
                     <Button
                         variant="solid"
-                        @click="
-                            openScheduleInterview
-                        "
+                        @click="openScheduleInterview"
                     >
                         <template #prefix>
                             <Plus class="h-4 w-4" />
                         </template>
 
-                        {{
-                            __("Schedule interview")
-                        }}
+                        {{ _("Schedule interview") }}
                     </Button>
                 </div>
 
@@ -1328,13 +1274,11 @@ function openInterview(interview) {
                     v-if="interviews.loading"
                     class="py-6 text-center text-sm text-ink-gray-5"
                 >
-                    {{ __("Loading…") }}
+                    {{ _("Loading…") }}
                 </div>
 
                 <ol
-                    v-else-if="
-                        interviews.data?.length
-                    "
+                    v-else-if="interviews.data?.length"
                     class="space-y-4"
                 >
                     <li
@@ -1389,20 +1333,16 @@ function openInterview(interview) {
                             class="flex shrink-0 items-center gap-3"
                         >
                             <StatusBadge
-                                :status="
-                                    interview.status
-                                "
+                                :status="interview.status"
                             />
 
                             <Button
                                 variant="subtle"
                                 @click="
-                                    openInterview(
-                                        interview,
-                                    )
+                                    openInterview(interview)
                                 "
                             >
-                                {{ __("Open") }}
+                                {{ _("Open") }}
                             </Button>
                         </div>
                     </li>
@@ -1413,7 +1353,7 @@ function openInterview(interview) {
                     class="py-8 text-center text-sm text-ink-gray-5"
                 >
                     {{
-                        __(
+                        _(
                             "No interviews scheduled yet.",
                         )
                     }}
@@ -1421,28 +1361,24 @@ function openInterview(interview) {
             </div>
         </div>
 
-        <!-- ================================================================= -->
-        <!-- Schedule interview dialog                                         -->
-        <!-- ================================================================= -->
+        <!-- Schedule interview dialog -->
 
         <Dialog
             v-model="showScheduleInterview"
             :options="{
-                title: __('Schedule interview'),
+                title: _('Schedule interview'),
                 size: 'md',
             }"
         >
             <template #body-content>
                 <div class="space-y-5">
-                    <!-- Candidate -->
-
                     <div
                         class="rounded-lg border border-outline-gray-2 bg-surface-gray-1 p-4"
                     >
                         <p
                             class="text-xs font-medium uppercase tracking-wide text-ink-gray-5"
                         >
-                            {{ __("Candidate") }}
+                            {{ _("Candidate") }}
                         </p>
 
                         <p
@@ -1464,55 +1400,43 @@ function openInterview(interview) {
                         </p>
                     </div>
 
-                    <!-- Interview type -->
-
                     <FormControl
                         type="select"
-                        :label="
-                            __('Interview type')
-                        "
+                        :label="_('Interview type')"
                         v-model="
                             scheduleForm.interview_type
                         "
-                        :options="
-                            interviewTypeOptions
-                        "
+                        :options="interviewTypeOptions"
                         :disabled="
                             interviewTypes.loading ||
                             schedulingInterview
                         "
                         :placeholder="
                             interviewTypes.loading
-                                ? __(
+                                ? _(
                                       'Loading interview types…',
                                   )
-                                : __(
+                                : _(
                                       'Select an interview type',
                                   )
                         "
                     />
 
-                    <!-- Date -->
-
                     <FormControl
                         type="date"
-                        :label="__('Date')"
+                        :label="_('Date')"
                         v-model="
                             scheduleForm.scheduled_on
                         "
-                        :disabled="
-                            schedulingInterview
-                        "
+                        :disabled="schedulingInterview"
                     />
-
-                    <!-- Times -->
 
                     <div
                         class="grid grid-cols-1 gap-4 sm:grid-cols-2"
                     >
                         <FormControl
                             type="time"
-                            :label="__('From')"
+                            :label="_('From')"
                             v-model="
                                 scheduleForm.from_time
                             "
@@ -1523,7 +1447,7 @@ function openInterview(interview) {
 
                         <FormControl
                             type="time"
-                            :label="__('To')"
+                            :label="_('To')"
                             v-model="
                                 scheduleForm.to_time
                             "
@@ -1533,74 +1457,52 @@ function openInterview(interview) {
                         />
                     </div>
 
-                    <!-- Error -->
-
                     <div
-                        v-if="
-                            scheduleInterviewError
-                        "
+                        v-if="scheduleInterviewError"
                         class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
                     >
-                        {{
-                            scheduleInterviewError
-                        }}
+                        {{ scheduleInterviewError }}
                     </div>
                 </div>
             </template>
 
             <template #actions>
-                <div
-                    class="flex justify-end gap-2"
-                >
+                <div class="flex justify-end gap-2">
                     <Button
                         variant="subtle"
-                        :disabled="
-                            schedulingInterview
-                        "
-                        @click="
-                            closeScheduleInterview
-                        "
+                        :disabled="schedulingInterview"
+                        @click="closeScheduleInterview"
                     >
-                        {{ __("Cancel") }}
+                        {{ _("Cancel") }}
                     </Button>
 
                     <Button
                         variant="solid"
-                        :loading="
-                            schedulingInterview
-                        "
+                        :loading="schedulingInterview"
                         :disabled="
                             !scheduleForm.interview_type ||
                             !scheduleForm.scheduled_on ||
                             !scheduleForm.from_time ||
                             !scheduleForm.to_time
                         "
-                        @click="
-                            scheduleInterview
-                        "
+                        @click="scheduleInterview"
                     >
                         <template #prefix>
-                            <CalendarClock
-                                class="h-4 w-4"
-                            />
+                            <CalendarClock class="h-4 w-4" />
                         </template>
 
-                        {{
-                            __("Schedule interview")
-                        }}
+                        {{ _("Schedule interview") }}
                     </Button>
                 </div>
             </template>
         </Dialog>
 
-        <!-- ================================================================= -->
-        <!-- Document upload dialog                                            -->
-        <!-- ================================================================= -->
+        <!-- Document upload dialog -->
 
         <Dialog
             v-model="showDocumentUpload"
             :options="{
-                title: __('Add candidate document'),
+                title: _('Add candidate document'),
                 size: 'md',
             }"
         >
@@ -1608,12 +1510,8 @@ function openInterview(interview) {
                 <div class="space-y-5">
                     <FormControl
                         type="select"
-                        :label="
-                            __('Document type')
-                        "
-                        v-model="
-                            selectedDocumentType
-                        "
+                        :label="_('Document type')"
+                        v-model="selectedDocumentType"
                         :options="documentTypes"
                     />
 
@@ -1621,23 +1519,18 @@ function openInterview(interview) {
                         <label
                             class="mb-2 block text-sm font-medium text-ink-gray-8"
                         >
-                            {{ __("File") }}
+                            {{ _("File") }}
                         </label>
 
                         <FileUploader
                             :upload-args="{
                                 doctype: 'Job Applicant',
                                 docname:
-                                    applicant.data
-                                        ?.name,
+                                    applicant.data?.name,
                                 private: true,
                             }"
-                            @success="
-                                onDocumentUploaded
-                            "
-                            @failure="
-                                onDocumentUploadError
-                            "
+                            @success="onDocumentUploaded"
+                            @failure="onDocumentUploadError"
                         >
                             <template
                                 #default="{
@@ -1648,9 +1541,7 @@ function openInterview(interview) {
                             >
                                 <Button
                                     variant="subtle"
-                                    :loading="
-                                        uploading
-                                    "
+                                    :loading="uploading"
                                     @click="
                                         openFileSelector
                                     "
@@ -1663,10 +1554,10 @@ function openInterview(interview) {
 
                                     {{
                                         uploading
-                                            ? `${__(
+                                            ? `${_(
                                                   "Uploading…",
                                               )} ${progress}%`
-                                            : __(
+                                            : _(
                                                   "Choose a file",
                                               )
                                     }}
@@ -1685,20 +1576,15 @@ function openInterview(interview) {
             </template>
 
             <template #actions>
-                <div
-                    class="flex justify-end gap-2"
-                >
+                <div class="flex justify-end gap-2">
                     <Button
                         variant="subtle"
-                        @click="
-                            closeDocumentUpload
-                        "
+                        @click="closeDocumentUpload"
                     >
-                        {{ __("Close") }}
+                        {{ _("Close") }}
                     </Button>
                 </div>
             </template>
         </Dialog>
     </BPage>
 </template>
-
