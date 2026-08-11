@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-08-07 03:10+0000\n"
+"POT-Creation-Date: 2026-08-11 03:10+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -3070,6 +3070,10 @@ msgstr "Cliquez sur {0} pour modifier la configuration et ré-enregistrez la fic
 #: hrms/hr/doctype/goal/goal.js:88
 msgid "Close"
 msgstr "Fermer"
+
+#: hrms/hr/doctype/job_opening/job_opening.js:21
+msgid "Close Job Opening"
+msgstr "Fermer l'offre d'emploi"
 
 #. Option for the 'Status' (Select) field in DocType 'Goal'
 #. Option for the 'Status' (Select) field in DocType 'Job Opening'
@@ -11583,7 +11587,7 @@ msgstr "Aucune structure de salaires"
 msgid "No Shift Requests Selected"
 msgstr "Aucune demande de quart n'a été sélectionnée"
 
-#: hrms/hr/doctype/job_opening/job_opening.js:35
+#: hrms/hr/doctype/job_opening/job_opening.js:49
 msgid "No Staffing Plans found for this Designation"
 msgstr "Aucun plan de dotation trouvé pour ce poste"
 
@@ -14251,6 +14255,10 @@ msgstr "Voiture de location"
 #: hrms/hr/doctype/goal/goal.js:66
 msgid "Reopen"
 msgstr "Rouvrir"
+
+#: hrms/hr/doctype/job_opening/job_opening.js:21
+msgid "Reopen Job Opening"
+msgstr "Rouvrir l'offre d'emploi"
 
 #: hrms/setup.py:853
 msgid "Repay From Salary"
