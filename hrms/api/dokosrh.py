@@ -2729,11 +2729,10 @@ def get_training_summary() -> dict:
     # ---------------------------------------------------------
 
     return {
-        "open_requests": open_requests,
-        "approved_requests": approved_requests,
-        "upcoming_events": len(upcoming_event_names),
-        "upcoming_participants": upcoming_participants,
-        "mandatory_participants": mandatory_participants,
+    		"open_requests": open_requests,
+    		"approved_requests": approved_requests,
+    		"upcoming_events": len(upcoming_events),
+    		"mandatory_participants": mandatory_participants,
     }
     
 @frappe.whitelist()
