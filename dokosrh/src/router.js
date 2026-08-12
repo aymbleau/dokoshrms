@@ -8,6 +8,12 @@ const routes = [
 		component: () => import("@/pages/Home.vue"),
 	},
 	{
+		path: "/hr",
+		name: "HR",
+		component: () => import("@/pages/HR.vue"),
+		meta: { title: "HR", requiresHR: true },
+	},
+	{
 		path: "/leave",
 		name: "MyLeave",
 		component: () => import("@/pages/Leave.vue"),
