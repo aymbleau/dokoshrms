@@ -42,16 +42,15 @@ const router = useRouter();
 const listFields = (config) => [...new Set([...(config.fields || ["name"]), "docstatus"])];
 
 const search = ref("");
+
 const filterRows = ref(
-	route.query.job_title
-		? [
-			{
-				fieldname: "job_title",
-				operator: "=",
-				value: route.query.job_title,
-			},
-		]
-		: [],
+	Object.entries(route.query)
+		.filter(([fieldname]) => fieldname !== "tab")
+		.map(([fieldname, value]) => ({
+			fieldname,
+			operator: "=",
+			value,
+		})),
 );
 // null field = the tab's configured order; a column click overrides it.
 const sort = ref({ field: null, direction: "desc" });
@@ -145,16 +144,13 @@ watch(
 		search.value = "";
 		fetchListViewFields(doctype);
 		scheduleQuery(0);
-		filterRows.value =
-			props.config.doctype === "Job Applicant" && route.query.job_title
-				? [
-					{
-						fieldname: "job_title",
-						operator: "=",
-						value: route.query.job_title,
-					},
-				]
-				: [];
+filterRows.value = Object.entries(route.query)
+	.filter(([fieldname]) => fieldname !== "tab")
+	.map(([fieldname, value]) => ({
+		fieldname,
+		operator: "=",
+		value,
+	}));
 	},
 );
 
