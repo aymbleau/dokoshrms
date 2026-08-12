@@ -3,7 +3,7 @@ import HRDashboard from "@/components/dashboard/HRDashboard.vue";
 </script>
 
 <template>
-        <BPage>
-                <HRDashboard />
-        </BPage>
+    <BPage>
+        <HRDashboard />
+    </BPage>
 </template>

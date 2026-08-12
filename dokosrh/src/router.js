@@ -8,10 +8,22 @@ const routes = [
 		component: () => import("@/pages/Home.vue"),
 	},
 	{
+    path: "/manager",
+    name: "ManagerDashboard",
+    component: () => import("@/components/dashboard/ManagerDashboard.vue"),
+    meta: {
+        title: "Manager Dashboard",
+        //requiresManager: true,
+    },
+},
+	{
 		path: "/hr",
-		name: "HR",
+		name: "HRDashboard",
 		component: () => import("@/pages/HR.vue"),
-		meta: { title: "HR", requiresHR: true },
+		meta: {
+			title: "HR Dashboard",
+			requiresHR: true,
+		},
 	},
 	{
 		path: "/leave",

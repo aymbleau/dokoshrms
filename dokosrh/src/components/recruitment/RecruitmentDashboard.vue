@@ -91,44 +91,6 @@ function onOpeningSubmitted() {
         <!-- Header                                                            -->
         <!-- ================================================================= -->
 
-        <div
-            class="flex flex-wrap items-center justify-between gap-3"
-        >
-            <div>
-                <h1
-                    class="text-xl font-semibold text-ink-gray-9"
-                >
-                    {{ dashboard.title }}
-                </h1>
-
-                <p
-                    class="mt-1 text-sm text-ink-gray-5"
-                >
-                    {{
-                        __("Manage recruitment, candidates and onboarding")
-                    }}
-                </p>
-            </div>
-
-            <div
-                v-if="dashboard.quickActions?.length"
-                class="flex flex-wrap gap-2"
-            >
-                <Button
-                    v-for="action in dashboard.quickActions"
-                    :key="action.label"
-                    variant="solid"
-                    @click="runAction(action)"
-                >
-                    <template #prefix>
-                        <Plus class="h-4 w-4" />
-                    </template>
-
-                    {{ action.label }}
-                </Button>
-            </div>
-        </div>
-
         <!-- ================================================================= -->
         <!-- Tabs                                                               -->
         <!-- ================================================================= -->

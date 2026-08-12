@@ -1,7 +1,9 @@
 <script setup>
 import { BSidebarLink, BSidebarBrand } from "dokos-ui";
+
 import { session } from "@/data/session";
 import { useUserMenu } from "@/data/userMenu";
+
 import AppSidebarGroup from "@/components/AppSidebarGroup.vue";
 
 const logoUrl = "/assets/hrms/images/dokos-hr-logo.svg";
@@ -10,8 +12,9 @@ const { options } = useUserMenu();
 </script>
 
 <template>
+
 	<!-- ========================================================= -->
-	<!-- BRAND                                                       -->
+	<!-- BRAND                                                     -->
 	<!-- ========================================================= -->
 
 	<BSidebarBrand :title="session.user?.full_name" :options="options">
@@ -22,8 +25,9 @@ const { options } = useUserMenu();
 		{{ session.user?.full_name }}
 	</BSidebarBrand>
 
+
 	<!-- ========================================================= -->
-	<!-- ACCUEIL                                                     -->
+	<!-- HOME                                                      -->
 	<!-- ========================================================= -->
 
 	<BSidebarLink :to="{ name: 'Home' }" icon="lucide-home">
@@ -32,8 +36,9 @@ const { options } = useUserMenu();
 		</span>
 	</BSidebarLink>
 
+
 	<!-- ========================================================= -->
-	<!-- MON ESPACE                                                  -->
+	<!-- MY SPACE                                                  -->
 	<!-- ========================================================= -->
 
 	<AppSidebarGroup :label="__('My Space')" icon="lucide-user" storage-key="my-space" route-prefix="/leave">
@@ -57,10 +62,11 @@ const { options } = useUserMenu();
 			{{ __("My HR Requests") }}
 		</BSidebarLink>
 
-		<!-- Placeholder until the Dokos ticket integration is implemented -->
 		<BSidebarLink to="#" @click.prevent>
 			<div class="flex items-center justify-between gap-2">
-				<span>{{ __("My Grievances") }}</span>
+				<span>
+					{{ __("My Grievances") }}
+				</span>
 
 				<span class="rounded-full bg-surface-gray-2 px-1.5 py-0.5 text-xs text-ink-gray-5">
 					{{ __("Soon") }}
@@ -70,10 +76,41 @@ const { options } = useUserMenu();
 	</AppSidebarGroup>
 
 	<!-- ========================================================= -->
-	<!-- ÉQUIPE                                                      -->
+<!-- RESPONSABLE DE SERVICE                                    -->
+<!-- ========================================================= -->
+
+<AppSidebarGroup
+    :label="__('Service Manager')"
+    icon="lucide-building-2"
+    storage-key="service-manager"
+    route-prefix="/manager"
+>
+    <BSidebarLink to="#" @click.prevent>
+        <div class="flex items-center justify-between gap-2">
+            <span>
+                {{ __("Vue Responsable de service") }}
+            </span>
+
+            <span
+                class="rounded-full bg-surface-gray-2 px-1.5 py-0.5 text-xs text-ink-gray-5"
+            >
+                {{ __("Soon") }}
+            </span>
+        </div>
+    </BSidebarLink>
+</AppSidebarGroup>
+
+	<!-- ========================================================= -->
+	<!-- TEAM                                                       -->
 	<!-- ========================================================= -->
 
 	<AppSidebarGroup :label="__('Team')" icon="lucide-users" storage-key="team" route-prefix="/roster">
+		<BSidebarLink
+    :to="{ name: 'ManagerDashboard' }"
+    icon="lucide-layout-dashboard"
+>
+    {{ __("Manager Dashboard") }}
+</BSidebarLink>
 		<BSidebarLink :to="{ name: 'Roster' }">
 			{{ __("My Team") }}
 		</BSidebarLink>
@@ -87,20 +124,25 @@ const { options } = useUserMenu();
 		</BSidebarLink>
 	</AppSidebarGroup>
 
+
 	<!-- ========================================================= -->
-	<!-- RH                                                            -->
+	<!-- RH                                                        -->
 	<!-- ========================================================= -->
 
-	<template v-if="session.isHR">
-		<AppSidebarGroup :label="__('HR')" icon="lucide-layout-dashboard" storage-key="hr" route-prefix="/hr">
-			<BSidebarLink :to="{ name: 'HR' }">
-				{{ __("Dashboard") }}
-			</BSidebarLink>
-		</AppSidebarGroup>
+	<AppSidebarGroup v-if="session.isHR" :label="__('HR')" icon="lucide-briefcase-business" storage-key="hr" section>
 
-		<!-- ======================================================= -->
-		<!-- PERSONNEL                                                -->
-		<!-- ======================================================= -->
+		<!-- ================================================= -->
+		<!-- HR DASHBOARD                                      -->
+		<!-- ================================================= -->
+
+		<BSidebarLink :to="{ name: 'HRDashboard' }" icon="lucide-layout-dashboard">
+			{{ __("HR Dashboard") }}
+		</BSidebarLink>
+
+
+		<!-- ================================================= -->
+		<!-- PEOPLE                                            -->
+		<!-- ================================================= -->
 
 		<AppSidebarGroup :label="__('People')" icon="lucide-users-round" storage-key="people" route-prefix="/people">
 			<BSidebarLink :to="{
@@ -124,26 +166,27 @@ const { options } = useUserMenu();
 				{{ __("Functions") }}
 			</BSidebarLink>
 
-			<!-- Job Profiles = Fiches de postes -->
 			<BSidebarLink :to="{
 				name: 'Skills',
 				params: { tab: 'job-profiles' },
 			}">
 				{{ __("Job Profiles") }}
 			</BSidebarLink>
-
-			<!-- Employee documents -->
-			<BSidebarLink :to="{
-				name: 'People',
-				params: { tab: 'documents' },
-			}">
-				{{ __("Documents") }}
-			</BSidebarLink>
 		</AppSidebarGroup>
 
-		<!-- ======================================================= -->
-		<!-- RECRUTEMENT                                              -->
-		<!-- ======================================================= -->
+
+		<!-- ================================================= -->
+		<!-- DOCUMENTS                                         -->
+		<!-- ================================================= -->
+
+		<BSidebarLink :to="{ name: 'PeopleDocuments' }" icon="lucide-folder-open">
+			{{ __("Documents") }}
+		</BSidebarLink>
+
+
+		<!-- ================================================= -->
+		<!-- RECRUITMENT                                       -->
+		<!-- ================================================= -->
 
 		<AppSidebarGroup :label="__('Recruitment')" icon="lucide-user-plus" storage-key="recruitment"
 			route-prefix="/recruitment">
@@ -180,9 +223,10 @@ const { options } = useUserMenu();
 			</BSidebarLink>
 		</AppSidebarGroup>
 
-		<!-- ======================================================= -->
-		<!-- CYCLE DE VIE                                             -->
-		<!-- ======================================================= -->
+
+		<!-- ================================================= -->
+		<!-- EMPLOYEE LIFECYCLE                                -->
+		<!-- ================================================= -->
 
 		<AppSidebarGroup :label="__('Employee Lifecycle')" icon="lucide-refresh-cw" storage-key="lifecycle"
 			route-prefix="/lifecycle">
@@ -210,18 +254,12 @@ const { options } = useUserMenu();
 			}">
 				{{ __("Grievances") }}
 			</BSidebarLink>
-
-			<BSidebarLink :to="{
-				name: 'Lifecycle',
-				params: { tab: 'training-events' },
-			}">
-				{{ __("Training") }}
-			</BSidebarLink>
 		</AppSidebarGroup>
 
-		<!-- ======================================================= -->
-		<!-- TEMPS & ABSENCES                                         -->
-		<!-- ======================================================= -->
+
+		<!-- ================================================= -->
+		<!-- TIME & ABSENCE                                    -->
+		<!-- ================================================= -->
 
 		<AppSidebarGroup :label="__('Time & Absence')" icon="lucide-clock" storage-key="time-absence"
 			route-prefix="/attendance-admin">
@@ -261,9 +299,10 @@ const { options } = useUserMenu();
 			</BSidebarLink>
 		</AppSidebarGroup>
 
-		<!-- ======================================================= -->
-		<!-- NOTES DE FRAIS                                           -->
-		<!-- ======================================================= -->
+
+		<!-- ================================================= -->
+		<!-- EXPENSES                                           -->
+		<!-- ================================================= -->
 
 		<AppSidebarGroup :label="__('Expenses')" icon="lucide-credit-card" storage-key="expenses"
 			route-prefix="/expenses-admin">
@@ -296,26 +335,28 @@ const { options } = useUserMenu();
 			</BSidebarLink>
 		</AppSidebarGroup>
 
-		<!-- ======================================================= -->
-		<!-- DÉVELOPPEMENT                                            -->
-		<!-- ======================================================= -->
+
+		<!-- ================================================= -->
+		<!-- DEVELOPMENT                                       -->
+		<!-- ================================================= -->
 
 		<AppSidebarGroup :label="__('Development')" icon="lucide-trending-up" storage-key="development"
 			route-prefix="/performance">
+			<BSidebarLink :to="{ name: 'Training' }">
+				{{ __("Training") }}
+			</BSidebarLink>
 			<BSidebarLink :to="{
 				name: 'Performance',
 				params: { tab: 'appraisals' },
 			}">
 				{{ __("Appraisals") }}
 			</BSidebarLink>
-
 			<BSidebarLink :to="{
 				name: 'Performance',
 				params: { tab: 'goals' },
 			}">
 				{{ __("Goals") }}
 			</BSidebarLink>
-
 			<BSidebarLink :to="{
 				name: 'Performance',
 				params: { tab: 'feedback' },
@@ -373,9 +414,10 @@ const { options } = useUserMenu();
 			</BSidebarLink>
 		</AppSidebarGroup>
 
-		<!-- ======================================================= -->
-		<!-- ANALYTIQUE                                               -->
-		<!-- ======================================================= -->
+
+		<!-- ================================================= -->
+		<!-- ANALYTICS                                         -->
+		<!-- ================================================= -->
 
 		<AppSidebarGroup :label="__('Analytics')" icon="lucide-bar-chart-3" storage-key="analytics"
 			route-prefix="/analytics">
@@ -394,5 +436,6 @@ const { options } = useUserMenu();
 			</BSidebarLink>
 		</AppSidebarGroup>
 
-	</template>
+	</AppSidebarGroup>
+
 </template>
