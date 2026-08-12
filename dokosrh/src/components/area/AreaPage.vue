@@ -20,6 +20,7 @@ import ResourceListTab from "@/components/area/ResourceListTab.vue";
 import SetupDialog from "@/components/area/SetupDialog.vue";
 import AreaDashboard from "@/components/area/AreaDashboard.vue";
 import LifecycleDashboard from "@/components/lifecycle/LifecycleDashboard.vue";
+import TrainingDashboard from "@/components/training/TrainingDashboard.vue";
 
 
 const props = defineProps({
@@ -93,8 +94,8 @@ onMounted(() => {
 				:loading="!!area.summary.resource?.loading" />
 
 			<LifecycleDashboard v-if="area.key === 'lifecycle' && isDashboard" :dashboard="area.dashboard" />
-
-			<AreaDashboard v-if="area.dashboard && area.key !== 'lifecycle' && isDashboard"
+			<TrainingDashboard v-if="area.key === 'training' && isDashboard" />
+			<AreaDashboard v-if="area.dashboard && area.key !== 'lifecycle' && area.key !== 'training' && isDashboard"
 				:dashboard="area.dashboard" />
 
 			<!-- Tab bar (router-driven, deep-linkable) -->

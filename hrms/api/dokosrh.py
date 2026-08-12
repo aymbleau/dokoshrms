@@ -2666,29 +2666,76 @@ def get_employee_document_type(document_type: str) -> dict:
     
 @frappe.whitelist()
 def get_training_summary() -> dict:
-	"""Number-card figures for the Training area header.
+    """Summary figures for the Training area header."""
 
-	``budget_utilisation`` is averaged across active plans weighted by envelope size,
-	so one small over-spent plan cannot make the whole year look overrun.
-	"""
-	_assert_hr_area()
-	year_start = getdate(today()).replace(month=1, day=1)
+    _assert_hr_area()
 
-	plans = frappe.get_all(
-		"Training Plan",
-		filters={"status": "Active"},
-		fields=["total_budget", "committed_amount", "spent_amount"],
-	)
-	total_budget = sum(flt(plan.total_budget) for plan in plans)
-	consumed = sum(max(flt(plan.committed_amount), flt(plan.spent_amount)) for plan in plans)
+    now = now_datetime()
 
-	return {
-		"open_requests": frappe.db.count("Training Request", {"status": "Open"}),
-		"approved_requests": frappe.db.count("Training Request", {"status": "Approved"}),
-		"events_this_year": frappe.db.count("Training Event", {"start_time": (">=", year_start)}),
-		"budget_utilisation": round((consumed / total_budget) * 100) if total_budget else 0,
-	}
+    # ---------------------------------------------------------
+    # Training requests
+    # ---------------------------------------------------------
 
+    open_requests = frappe.db.count(
+        "Training Request",
+        {"status": "Open"},
+    )
+
+    approved_requests = frappe.db.count(
+        "Training Request",
+        {"status": "Approved"},
+    )
+
+    # ---------------------------------------------------------
+    # Upcoming training events
+    # ---------------------------------------------------------
+
+    upcoming_events = frappe.get_all(
+        "Training Event",
+        filters={
+            "event_status": "Scheduled",
+            "start_time": (">=", now),
+        },
+        fields=["name"],
+    )
+
+    upcoming_event_names = [event.name for event in upcoming_events]
+
+    # ---------------------------------------------------------
+    # Participants on upcoming events
+    # ---------------------------------------------------------
+
+    upcoming_participants = 0
+    mandatory_participants = 0
+
+    if upcoming_event_names:
+        participants = frappe.get_all(
+            "Training Event Employee",
+            filters={
+                "parent": ["in", upcoming_event_names],
+                "parenttype": "Training Event",
+            },
+            fields=["is_mandatory"],
+        )
+
+        upcoming_participants = len(participants)
+        mandatory_participants = sum(
+            1 for participant in participants
+            if participant.is_mandatory
+        )
+
+    # ---------------------------------------------------------
+    # Result
+    # ---------------------------------------------------------
+
+    return {
+        "open_requests": open_requests,
+        "approved_requests": approved_requests,
+        "upcoming_events": len(upcoming_event_names),
+        "upcoming_participants": upcoming_participants,
+        "mandatory_participants": mandatory_participants,
+    }
+    
 @frappe.whitelist()
 def get_training_dashboard() -> dict:
     """Dashboard data for the Training area."""
