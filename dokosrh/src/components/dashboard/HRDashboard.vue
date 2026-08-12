@@ -363,43 +363,6 @@ async function refresh() {
 
 
 <template>
-
-
-    <div class="space-y-6">
-
-
-        <!-- HEADER -->
-
-        <div class="flex justify-end">
-            <Button variant="subtle" :loading="refreshing" :disabled="refreshing" @click="refresh">
-                <template #default>
-                    <span class="inline-flex items-center gap-2 whitespace-nowrap">
-                        <RefreshCcw class="h-4 w-4 shrink-0" />
-                        <span>{{ __("Actualiser") }}</span>
-                    </span>
-                </template>
-            </Button>
-        </div>
-
-        <!-- KPI -->
-
-
-        <div class="
-		grid
-		grid-cols-1
-		sm:grid-cols-2
-		xl:grid-cols-5
-		gap-4
-	">
-
-            <KpiCard v-for="kpi in kpis" :key="kpi.label" :label="kpi.label" :value="kpi.value" :icon="kpi.icon" @click="
-                kpi.route &&
-                router.push(kpi.route)
-                " />
-
-        </div>
-
-
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
 
@@ -538,14 +501,6 @@ async function refresh() {
 
 
             </Card>
-
-
-
         </div>
-
-
-
-    </div>
-
 
 </template>

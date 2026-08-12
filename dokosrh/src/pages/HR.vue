@@ -1,9 +1,8 @@
 <script setup>
-import HRDashboard from "@/components/dashboard/HRDashboard.vue";
+import AreaPage from "@/components/area/AreaPage.vue";
+import { hrArea } from "@/data/areas/hr";
 </script>
 
 <template>
-    <BPage>
-        <HRDashboard />
-    </BPage>
+        <AreaPage :area="hrArea" />
 </template>
