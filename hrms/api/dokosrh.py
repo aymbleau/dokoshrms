@@ -3471,3 +3471,43 @@ def get_manager_summary():
         "on_leave_today": 0,
         "pending_approvals": 0,
     }
+    
+@frappe.whitelist()
+def get_hr_summary():
+    return {
+        "active_employees": frappe.db.count(
+            "Employee",
+            {"status": "Active"},
+        ),
+        "open_applicants": frappe.db.count(
+            "Job Applicant",
+            {
+                "status": [
+                    "not in",
+                    ["Rejected", "Withdrawn", "Accepted"],
+                ],
+            },
+        ),
+        "active_onboardings": frappe.db.count(
+            "Employee Onboarding",
+            {
+                "docstatus": ["!=", 2],
+                "boarding_status": ["!=", "Completed"],
+            },
+        ),
+        "pending_actions": frappe.db.count(
+            "Task",
+            {
+                "status": [
+                    "not in",
+                    ["Completed", "Cancelled"],
+                ],
+            },
+        ),
+        "overdue_actions": frappe.db.count(
+            "Task",
+            {
+                "status": "Overdue",
+            },
+        ),
+    }

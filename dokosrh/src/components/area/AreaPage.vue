@@ -22,6 +22,7 @@ import AreaDashboard from "@/components/area/AreaDashboard.vue";
 import LifecycleDashboard from "@/components/lifecycle/LifecycleDashboard.vue";
 import TrainingDashboard from "@/components/training/TrainingDashboard.vue";
 import AreaHeader from "@/components/area/AreaHeader.vue";
+import HRDashboard from "@/components/dashboard/HRDashboard.vue";
 
 const props = defineProps({
 	area: { type: Object, required: true },
@@ -52,14 +53,17 @@ const toolOptions = computed(() =>
 );
 
 const summaryItems = computed(() => {
-	const summary = props.area.summary;
-	if (!summary) return [];
-	const data = summary.resource?.data || {};
-	return (summary.widgets || []).map((w) => ({
-		key: w.key,
-		label: w.label,
-		value: data[w.key],
-	}));
+        const summary = props.area.summary;
+        if (!summary) return [];
+
+        const data = summary.resource?.data || {};
+
+        return (summary.widgets || []).map((w) => ({
+                key: w.key,
+                label: w.label,
+                value: data[w.key],
+                route: w.route,
+        }));
 });
 
 onMounted(() => {
@@ -69,10 +73,7 @@ onMounted(() => {
 
 <template>
 	<BPage>
-		<AreaHeader
-    :area="area"
-    @refresh="area.summary?.resource?.reload?.()"
-/>
+		<AreaHeader :area="area" @refresh="area.summary?.resource?.reload?.()" />
 
 		<!-- data-area tints every descendant that opts into the --area-* properties. -->
 		<div :data-area="area.key" class="space-y-4">
@@ -81,6 +82,7 @@ onMounted(() => {
 
 			<LifecycleDashboard v-if="area.key === 'lifecycle' && isDashboard" :dashboard="area.dashboard" />
 			<TrainingDashboard v-if="area.key === 'training' && isDashboard" />
+			<HRDashboard v-if="area.key === 'hr' && isDashboard" />
 			<AreaDashboard v-if="area.dashboard && area.key !== 'lifecycle' && area.key !== 'training' && isDashboard"
 				:dashboard="area.dashboard" />
 
