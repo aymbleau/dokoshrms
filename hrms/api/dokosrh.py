@@ -2689,7 +2689,164 @@ def get_training_summary() -> dict:
 		"budget_utilisation": round((consumed / total_budget) * 100) if total_budget else 0,
 	}
 
+@frappe.whitelist()
+def get_training_dashboard() -> dict:
+    """Dashboard data for the Training area."""
 
+    _assert_hr_area()
+
+    now = now_datetime()
+
+    # =========================================================
+    # PROCHAINES SESSIONS
+    # =========================================================
+
+    events = frappe.get_all(
+        "Training Event",
+        filters={
+            "start_time": (">=", now),
+            "event_status": ["in", ["Scheduled"]],
+        },
+        fields=[
+            "name",
+            "event_name",
+            "training_program",
+            "event_status",
+            "type",
+            "level",
+            "location",
+            "delivery_mode",
+            "start_time",
+            "end_time",
+            "cost",
+            "has_certificate",
+        ],
+        order_by="start_time asc",
+        limit_page_length=6,
+    )
+
+    upcoming_events = []
+
+    for event in events:
+        participants = frappe.get_all(
+            "Training Event Employee",
+            filters={"parent": event.name},
+            fields=[
+                "employee",
+                "employee_name",
+                "status",
+                "attendance",
+                "is_mandatory",
+            ],
+            order_by="idx asc",
+        )
+
+        upcoming_events.append(
+            {
+                **event,
+                "participants": participants,
+                "participant_count": len(participants),
+                "mandatory_count": sum(
+                    cint(p.is_mandatory) for p in participants
+                ),
+            }
+        )
+
+    # =========================================================
+    # DEMANDES À TRAITER
+    # =========================================================
+
+    requests = frappe.get_all(
+        "Training Request",
+        filters={
+            "status": ["in", ["Open", "Approved"]],
+        },
+        fields=[
+            "name",
+            "employee",
+            "employee_name",
+            "department",
+            "request_date",
+            "source",
+            "training_program",
+            "priority",
+            "estimated_cost",
+            "status",
+            "training_need",
+            "justification",
+        ],
+        order_by="request_date desc, creation desc",
+        limit_page_length=8,
+    )
+
+    pending_requests = []
+
+    for request in requests:
+        pending_requests.append(
+            {
+                **request,
+                "action_required": request.status == "Open",
+            }
+        )
+
+    # =========================================================
+    # STATISTIQUES
+    # =========================================================
+
+    upcoming_count = frappe.db.count(
+        "Training Event",
+        {
+            "start_time": (">=", now),
+            "event_status": "Scheduled",
+        },
+    )
+
+    open_requests = frappe.db.count(
+        "Training Request",
+        {"status": "Open"},
+    )
+
+    approved_requests = frappe.db.count(
+        "Training Request",
+        {"status": "Approved"},
+    )
+
+    completed_requests = frappe.db.count(
+        "Training Request",
+        {"status": "Completed"},
+    )
+
+    # =========================================================
+    # PARTICIPANTS DES PROCHAINES SESSIONS
+    # =========================================================
+
+    upcoming_participant_count = sum(
+        event["participant_count"]
+        for event in upcoming_events
+    )
+
+    mandatory_participant_count = sum(
+        event["mandatory_count"]
+        for event in upcoming_events
+    )
+
+    # =========================================================
+    # RETOUR
+    # =========================================================
+
+    return {
+        "upcoming_events": upcoming_events,
+        "pending_requests": pending_requests,
+        "stats": {
+            "upcoming_events": upcoming_count,
+            "open_requests": open_requests,
+            "approved_requests": approved_requests,
+            "completed_requests": completed_requests,
+            "upcoming_participants": upcoming_participant_count,
+            "mandatory_participants": mandatory_participant_count,
+        },
+    }
+    
 @frappe.whitelist()
 def get_skill_gap(
 	department: str | None = None,
