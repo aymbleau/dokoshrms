@@ -20,20 +20,15 @@ export const recruitmentArea = {
 	header: {
 		eyebrow: __("Recruitment"),
 		icon: "users",
-
-		description: __(
-			"Pilotez vos recrutements, suivez les candidatures et accompagnez vos futurs talents."
-		),
-
 		actions: [
 			{
 				key: "refresh",
-				label: __("Actualiser"),
+				label: __("refresh"),
 				icon: "refresh-cw",
 			},
 			{
 				key: "new-opening",
-				label: __("Nouveau poste"),
+				label: __("new opening"),
 				icon: "plus",
 				primary: true,
 			},
@@ -47,7 +42,7 @@ export const recruitmentArea = {
 			{
 				key: "open_openings",
 				label: __("Open openings"),
-				icon: "lucide-briefcase-business",
+				icon: "briefcase",
 				description: __("postes ouverts"),
 
 				route: {
@@ -64,7 +59,7 @@ export const recruitmentArea = {
 			{
 				key: "applicants_this_month",
 				label: __("Applicants this month"),
-				icon: "lucide-user-plus",
+				icon: "user-plus",
 				description: __("candidatures ce mois-ci"),
 
 				route: {
@@ -78,7 +73,7 @@ export const recruitmentArea = {
 			{
 				key: "interviews_next_7_days",
 				label: __("Candidates to interview"),
-				icon: "lucide-calendar-clock",
+				icon: "calendar",
 				description: __("entretiens à venir"),
 
 				route: {
@@ -95,7 +90,7 @@ export const recruitmentArea = {
 			{
 				key: "offers_awaiting_response",
 				label: __("Offers awaiting response"),
-				icon: "lucide-file-clock",
+				icon: "file",
 				description: __("offres en attente"),
 
 				route: {
