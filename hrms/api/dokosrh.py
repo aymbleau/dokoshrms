@@ -3435,3 +3435,39 @@ def get_job_openings(
         )
 
     return job_openings
+
+
+@frappe.whitelist()
+def get_manager_summary():
+    user = frappe.session.user
+
+    employee = frappe.db.get_value(
+        "Employee",
+        {"user_id": user},
+        ["name", "employee_name", "department"],
+        as_dict=True,
+    )
+
+    if not employee:
+        return {
+            "team_members": 0,
+            "present_today": 0,
+            "on_leave_today": 0,
+            "pending_approvals": 0,
+        }
+
+    team_members = frappe.get_all(
+        "Employee",
+        filters={
+            "reports_to": employee.name,
+            "status": "Active",
+        },
+        pluck="name",
+    )
+
+    return {
+        "team_members": len(team_members),
+        "present_today": 0,
+        "on_leave_today": 0,
+        "pending_approvals": 0,
+    }
