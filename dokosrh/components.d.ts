@@ -80,5 +80,6 @@ declare module 'vue' {
     SkillGapTab: typeof import('./src/components/skills/SkillGapTab.vue')['default']
     StatusBadge: typeof import('./src/components/StatusBadge.vue')['default']
     SummaryWidget: typeof import('./src/components/area/SummaryWidget.vue')['default']
+    TrainingDashboard: typeof import('./src/components/training/TrainingDashboard.vue')['default']
   }
 }

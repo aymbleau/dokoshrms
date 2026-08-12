@@ -19,10 +19,36 @@ export const trainingArea = {
 	summary: {
 		resource: trainingSummary,
 		widgets: [
-			{ key: "open_requests", label: __("Needs to review") },
-			{ key: "approved_requests", label: __("Approved, not planned") },
-			{ key: "events_this_year", label: __("Sessions this year") },
-			{ key: "budget_utilisation", label: __("Budget used (%)") },
+			{
+				key: "open_requests",
+				label: __("À traiter"),
+				icon: "lucide-clipboard-list",
+				description: __("besoins ouverts"),
+			},
+			{
+				key: "approved_requests",
+				label: __("À planifier"),
+				icon: "lucide-calendar-plus",
+				description: __("besoins approuvés"),
+			},
+			{
+				key: "upcoming_events",
+				label: __("Sessions à venir"),
+				icon: "lucide-calendar-days",
+				description: __("formations planifiées"),
+			},
+			{
+				key: "upcoming_participants",
+				label: __("Participants"),
+				icon: "lucide-users",
+				description: __("sur les prochaines sessions"),
+			},
+			{
+				key: "mandatory_participants",
+				label: __("Obligatoires"),
+				icon: "lucide-shield-check",
+				description: __("participations obligatoires"),
+			},
 		],
 	},
 
