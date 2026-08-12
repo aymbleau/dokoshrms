@@ -91,71 +91,34 @@ const reload = () => {
 <template>
     <div class="space-y-6 pb-8">
         <!-- ================================================= -->
-        <!-- HERO -->
+        <!-- INSIGHT -->
         <!-- ================================================= -->
 
-        <section
-            class="relative overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
-        >
-            <div
-                class="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-blue-50"
-            ></div>
-
-            <div
-                class="absolute -bottom-28 right-24 h-48 w-48 rounded-full bg-purple-50"
-            ></div>
-
-            <div class="relative px-5 py-6 sm:px-7 sm:py-7">
-                <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-                    <div class="max-w-2xl">
-                        <div class="mb-3 flex items-center gap-2">
-                            <div
-                                class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
-                            >
-                                <FeatherIcon name="book-open" class="h-5 w-5" />
-                            </div>
-
-                            <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">
-                                {{ __("Learning & Development") }}
-                            </span>
-                        </div>
-
-                        <h1 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
-                            {{ __("Formation") }}
-                        </h1>
-
-                        <p class="mt-2 max-w-xl text-sm leading-6 text-gray-500 sm:text-base">
-                            {{
-                                __("Pilotez les besoins, planifiez les sessions et accompagnez le développement des compétences.")
-                            }}
-                        </p>
-                    </div>
-
-                    <div class="flex flex-wrap gap-2">
-                        <Button
-                            appearance="minimal"
-                            :loading="dashboard.loading"
-                            @click="reload"
-                        >
-                            <template #prefix>
-                                <FeatherIcon name="refresh-cw" class="h-4 w-4" />
-                            </template>
-
-                            {{ __("Actualiser") }}
-                        </Button>
-
-                        <Button variant="solid">
-                            <template #prefix>
-                                <FeatherIcon name="plus" class="h-4 w-4" />
-                            </template>
-
-                            {{ __("Nouvelle demande") }}
-                        </Button>
-                    </div>
-                </div>
+        <div class="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50/70 px-5 py-4">
+            <div class="rounded-lg bg-white p-2 text-blue-600 shadow-sm">
+                <FeatherIcon name="lightbulb" class="h-4 w-4" />
             </div>
-        </section>
 
+            <div class="min-w-0">
+                <p class="text-sm font-semibold text-blue-900">
+                    {{ __("Point d'attention") }}
+                </p>
+
+                <p class="mt-1 text-sm leading-5 text-blue-700">
+                    <template v-if="stats.mandatory_participants">
+                        {{ __("Cette semaine,") }}
+                        {{ stats.mandatory_participants }}
+                        {{ __("participant(s) sont concernés par une formation obligatoire.") }}
+                    </template>
+
+                    <template v-else>
+                        {{
+                            __("Aucune formation obligatoire n'est actuellement planifiée.")
+                        }}
+                    </template>
+                </p>
+            </div>
+        </div>
         <!-- ================================================= -->
         <!-- FEATURED + ACTIONS -->
         <!-- ================================================= -->
@@ -163,10 +126,7 @@ const reload = () => {
         <div class="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
             <!-- FEATURED EVENT -->
 
-            <Card
-                v-if="featuredEvent"
-                class="overflow-hidden !rounded-2xl"
-            >
+            <Card v-if="featuredEvent" class="overflow-hidden !rounded-2xl">
                 <div class="border-b border-gray-100 px-5 py-4 sm:px-6">
                     <div class="flex items-center justify-between gap-3">
                         <div>
@@ -179,10 +139,7 @@ const reload = () => {
                             </h2>
                         </div>
 
-                        <StatusBadge
-                            :status="featuredEvent.event_status"
-                            doctype="Training Event"
-                        />
+                        <StatusBadge :status="featuredEvent.event_status" doctype="Training Event" />
                     </div>
                 </div>
 
@@ -191,8 +148,7 @@ const reload = () => {
                         <!-- DATE BLOCK -->
 
                         <div
-                            class="flex h-fit w-full flex-row items-center gap-4 rounded-2xl bg-gray-50 p-4 md:w-28 md:flex-col md:gap-1 md:p-5"
-                        >
+                            class="flex h-fit w-full flex-row items-center gap-4 rounded-2xl bg-gray-50 p-4 md:w-28 md:flex-col md:gap-1 md:p-5">
                             <span class="text-xs font-semibold uppercase text-gray-500">
                                 {{ formatWeekday(featuredEvent.start_time) }}
                             </span>
@@ -230,10 +186,8 @@ const reload = () => {
 
                                 <div class="flex items-center gap-3">
                                     <div class="rounded-lg bg-gray-50 p-2 text-gray-500">
-                                        <FeatherIcon
-                                            :name="eventModeIcon(featuredEvent.delivery_mode)"
-                                            class="h-4 w-4"
-                                        />
+                                        <FeatherIcon :name="eventModeIcon(featuredEvent.delivery_mode)"
+                                            class="h-4 w-4" />
                                     </div>
 
                                     <div>
@@ -253,18 +207,12 @@ const reload = () => {
                             <div class="mt-6 flex items-center justify-between gap-4">
                                 <div class="flex items-center">
                                     <div class="flex -space-x-2">
-                                        <BAvatar
-                                            v-for="participant in eventParticipants(featuredEvent).slice(0, 5)"
-                                            :key="participant.employee"
-                                            :label="participant.employee_name"
-                                            size="sm"
-                                            class="ring-2 ring-white"
-                                        />
+                                        <BAvatar v-for="participant in eventParticipants(featuredEvent).slice(0, 5)"
+                                            :key="participant.employee" :label="participant.employee_name" size="sm"
+                                            class="ring-2 ring-white" />
 
-                                        <div
-                                            v-if="featuredEvent.participant_count > 5"
-                                            class="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-xs font-medium text-gray-600 ring-2 ring-white"
-                                        >
+                                        <div v-if="featuredEvent.participant_count > 5"
+                                            class="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-xs font-medium text-gray-600 ring-2 ring-white">
                                             +{{ featuredEvent.participant_count - 5 }}
                                         </div>
                                     </div>
@@ -277,10 +225,8 @@ const reload = () => {
                                     </span>
                                 </div>
 
-                                <div
-                                    v-if="featuredEvent.has_certificate"
-                                    class="hidden items-center gap-1.5 text-xs font-medium text-green-600 sm:flex"
-                                >
+                                <div v-if="featuredEvent.has_certificate"
+                                    class="hidden items-center gap-1.5 text-xs font-medium text-green-600 sm:flex">
                                     <FeatherIcon name="award" class="h-4 w-4" />
                                     {{ __("Certificat") }}
                                 </div>
@@ -306,27 +252,17 @@ const reload = () => {
                         </div>
 
                         <div
-                            class="flex h-8 min-w-8 items-center justify-center rounded-full bg-orange-50 px-2 text-xs font-semibold text-orange-700"
-                        >
+                            class="flex h-8 min-w-8 items-center justify-center rounded-full bg-orange-50 px-2 text-xs font-semibold text-orange-700">
                             {{ pendingRequests.length }}
                         </div>
                     </div>
                 </div>
 
-                <div
-                    v-if="pendingRequests.length"
-                    class="divide-y divide-gray-100"
-                >
-                    <div
-                        v-for="request in pendingRequests.slice(0, 4)"
-                        :key="request.name"
-                        class="p-4 transition hover:bg-gray-50 sm:px-5"
-                    >
+                <div v-if="pendingRequests.length" class="divide-y divide-gray-100">
+                    <div v-for="request in pendingRequests.slice(0, 4)" :key="request.name"
+                        class="p-4 transition hover:bg-gray-50 sm:px-5">
                         <div class="flex gap-3">
-                            <BAvatar
-                                :label="request.employee_name"
-                                size="sm"
-                            />
+                            <BAvatar :label="request.employee_name" size="sm" />
 
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-start justify-between gap-2">
@@ -340,24 +276,15 @@ const reload = () => {
                                         </p>
                                     </div>
 
-                                    <BBadge
-                                        :theme="priorityTheme(request.priority)"
-                                        variant="subtle"
-                                    >
+                                    <BBadge :theme="priorityTheme(request.priority)" variant="subtle">
                                         {{ priorityLabel(request.priority) }}
                                     </BBadge>
                                 </div>
 
                                 <div class="mt-3 flex items-center justify-between gap-3">
-                                    <StatusBadge
-                                        :status="request.status"
-                                        doctype="Training Request"
-                                    />
+                                    <StatusBadge :status="request.status" doctype="Training Request" />
 
-                                    <Button
-                                        appearance="minimal"
-                                        size="sm"
-                                    >
+                                    <Button appearance="minimal" size="sm">
                                         {{
                                             request.action_required
                                                 ? __("Examiner")
@@ -365,10 +292,7 @@ const reload = () => {
                                         }}
 
                                         <template #suffix>
-                                            <FeatherIcon
-                                                name="arrow-right"
-                                                class="h-3.5 w-3.5"
-                                            />
+                                            <FeatherIcon name="arrow-right" class="h-3.5 w-3.5" />
                                         </template>
                                     </Button>
                                 </div>
@@ -377,10 +301,7 @@ const reload = () => {
                     </div>
                 </div>
 
-                <div
-                    v-else
-                    class="flex min-h-48 flex-col items-center justify-center px-5 text-center"
-                >
+                <div v-else class="flex min-h-48 flex-col items-center justify-center px-5 text-center">
                     <div class="rounded-full bg-green-50 p-3 text-green-600">
                         <FeatherIcon name="check" class="h-5 w-5" />
                     </div>
@@ -418,19 +339,11 @@ const reload = () => {
                 </span>
             </div>
 
-            <div
-                v-if="otherEvents.length"
-                class="grid gap-px bg-gray-100 md:grid-cols-2 xl:grid-cols-4"
-            >
-                <div
-                    v-for="event in otherEvents"
-                    :key="event.name"
-                    class="group bg-white p-5 transition hover:bg-gray-50"
-                >
+            <div v-if="otherEvents.length" class="grid gap-px bg-gray-100 md:grid-cols-2 xl:grid-cols-4">
+                <div v-for="event in otherEvents" :key="event.name"
+                    class="group bg-white p-5 transition hover:bg-gray-50">
                     <div class="flex items-start justify-between gap-3">
-                        <div
-                            class="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl bg-blue-50"
-                        >
+                        <div class="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl bg-blue-50">
                             <span class="text-[10px] font-semibold uppercase text-blue-500">
                                 {{ formatWeekday(event.start_time).slice(0, 3) }}
                             </span>
@@ -440,15 +353,11 @@ const reload = () => {
                             </span>
                         </div>
 
-                        <StatusBadge
-                            :status="event.event_status"
-                            doctype="Training Event"
-                        />
+                        <StatusBadge :status="event.event_status" doctype="Training Event" />
                     </div>
 
                     <h3
-                        class="mt-4 line-clamp-2 text-sm font-semibold text-gray-900 transition group-hover:text-blue-600"
-                    >
+                        class="mt-4 line-clamp-2 text-sm font-semibold text-gray-900 transition group-hover:text-blue-600">
                         {{ event.event_name }}
                     </h3>
 
@@ -466,10 +375,7 @@ const reload = () => {
                         </div>
 
                         <div class="flex items-center gap-2 text-xs text-gray-500">
-                            <FeatherIcon
-                                :name="eventModeIcon(event.delivery_mode)"
-                                class="h-3.5 w-3.5 shrink-0"
-                            />
+                            <FeatherIcon :name="eventModeIcon(event.delivery_mode)" class="h-3.5 w-3.5 shrink-0" />
 
                             {{ event.location || __("À définir") }}
                         </div>
@@ -477,13 +383,9 @@ const reload = () => {
 
                     <div class="mt-5 flex items-center justify-between">
                         <div class="flex -space-x-2">
-                            <BAvatar
-                                v-for="participant in eventParticipants(event).slice(0, 3)"
-                                :key="participant.employee"
-                                :label="participant.employee_name"
-                                size="xs"
-                                class="ring-2 ring-white"
-                            />
+                            <BAvatar v-for="participant in eventParticipants(event).slice(0, 3)"
+                                :key="participant.employee" :label="participant.employee_name" size="xs"
+                                class="ring-2 ring-white" />
                         </div>
 
                         <span class="text-xs font-medium text-gray-500">
@@ -494,51 +396,13 @@ const reload = () => {
                 </div>
             </div>
 
-            <div
-                v-else
-                class="flex min-h-40 flex-col items-center justify-center px-5 text-center"
-            >
-                <FeatherIcon
-                    name="calendar"
-                    class="h-6 w-6 text-gray-300"
-                />
+            <div v-else class="flex min-h-40 flex-col items-center justify-center px-5 text-center">
+                <FeatherIcon name="calendar" class="h-6 w-6 text-gray-300" />
 
                 <p class="mt-3 text-sm text-gray-500">
                     {{ __("Aucune session à venir.") }}
                 </p>
             </div>
         </Card>
-
-        <!-- ================================================= -->
-        <!-- INSIGHT -->
-        <!-- ================================================= -->
-
-        <div
-            class="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50/70 px-5 py-4"
-        >
-            <div class="rounded-lg bg-white p-2 text-blue-600 shadow-sm">
-                <FeatherIcon name="lightbulb" class="h-4 w-4" />
-            </div>
-
-            <div class="min-w-0">
-                <p class="text-sm font-semibold text-blue-900">
-                    {{ __("Point d'attention") }}
-                </p>
-
-                <p class="mt-1 text-sm leading-5 text-blue-700">
-                    <template v-if="stats.mandatory_participants">
-    {{ __("Cette semaine,") }}
-    {{ stats.mandatory_participants }}
-    {{ __("participant(s) sont concernés par une formation obligatoire.") }}
-</template>
-
-                    <template v-else>
-                        {{
-                            __("Aucune formation obligatoire n'est actuellement planifiée.")
-                        }}
-                    </template>
-                </p>
-            </div>
-        </div>
     </div>
 </template>

@@ -21,7 +21,7 @@ import SetupDialog from "@/components/area/SetupDialog.vue";
 import AreaDashboard from "@/components/area/AreaDashboard.vue";
 import LifecycleDashboard from "@/components/lifecycle/LifecycleDashboard.vue";
 import TrainingDashboard from "@/components/training/TrainingDashboard.vue";
-
+import AreaHeader from "@/components/area/AreaHeader.vue";
 
 const props = defineProps({
 	area: { type: Object, required: true },
@@ -69,24 +69,10 @@ onMounted(() => {
 
 <template>
 	<BPage>
-		<BHeader :title="area.label">
-			<template #actions>
-				<Dropdown v-if="tools.length" :options="toolOptions">
-					<Button variant="subtle">
-						<template #prefix>
-							<Wrench class="h-4 w-4" />
-						</template>
-						{{ __("Tools") }}
-					</Button>
-				</Dropdown>
-				<Button v-if="area.setup" variant="subtle" @click="showSetup = true">
-					<template #prefix>
-						<Settings class="h-4 w-4" />
-					</template>
-					{{ __("Setup") }}
-				</Button>
-			</template>
-		</BHeader>
+		<AreaHeader
+    :area="area"
+    @refresh="area.summary?.resource?.reload?.()"
+/>
 
 		<!-- data-area tints every descendant that opts into the --area-* properties. -->
 		<div :data-area="area.key" class="space-y-4">

@@ -15,7 +15,20 @@ export const recruitmentArea = {
 	icon: "lucide-users",
 	routeName: "Recruitment",
 	basePath: "/recruitment",
-
+	header: {
+    eyebrow: __("Talent Acquisition"),
+    icon: "users",
+    description: __(
+        "Pilotez vos recrutements, suivez les candidatures et accompagnez vos futurs talents."
+    ),
+    actions: [
+        {
+            key: "refresh",
+            label: __("Actualiser"),
+            icon: "refresh-cw",
+        },
+    ],
+},
 	summary: {
 		resource: recruitmentSummary,
 		widgets: [
