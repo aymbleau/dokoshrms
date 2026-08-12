@@ -15,6 +15,7 @@ const dashboard = createResource({
 });
 
 const data = computed(() => dashboard.data || {});
+const alerts = computed(() => data.value.alerts || []);
 const stats = computed(() => data.value.stats || {});
 const upcomingEvents = computed(() => data.value.upcoming_events || []);
 const pendingRequests = computed(() => data.value.pending_requests || []);
@@ -99,6 +100,35 @@ const priorityLabel = (priority) => {
 
 const reload = () => {
     dashboard.reload();
+};
+
+const alertTheme = (type) => {
+    return {
+        danger: {
+            icon: "alert-circle",
+            iconClass: "text-red-600 bg-red-50",
+            titleClass: "text-red-900",
+        },
+        warning: {
+            icon: "clock",
+            iconClass: "text-orange-600 bg-orange-50",
+            titleClass: "text-gray-900",
+        },
+        info: {
+            icon: "shield",
+            iconClass: "text-blue-600 bg-blue-50",
+            titleClass: "text-gray-900",
+        },
+    }[type] || {
+        icon: "info",
+        iconClass: "text-gray-600 bg-gray-50",
+        titleClass: "text-gray-900",
+    };
+};
+const openAlert = (alert) => {
+    if (!alert?.route) return;
+
+    window.location.href = `/dokosrh${alert.route}`;
 };
 </script>
 

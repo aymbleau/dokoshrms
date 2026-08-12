@@ -2774,7 +2774,7 @@ def get_training_dashboard() -> dict:
         "Training Event",
         filters={
             "start_time": (">=", now),
-            "event_status": ["in", ["Scheduled"]],
+            "event_status": "Scheduled",
         },
         fields=[
             "name",
@@ -2799,7 +2799,10 @@ def get_training_dashboard() -> dict:
     for event in events:
         participants = frappe.get_all(
             "Training Event Employee",
-            filters={"parent": event.name},
+            filters={
+                "parent": event.name,
+                "parenttype": "Training Event",
+            },
             fields=[
                 "employee",
                 "employee_name",
@@ -2810,14 +2813,20 @@ def get_training_dashboard() -> dict:
             order_by="idx asc",
         )
 
+        participant_count = len(participants)
+
+        mandatory_participants = [
+            participant
+            for participant in participants
+            if cint(participant.is_mandatory)
+        ]
+
         upcoming_events.append(
             {
                 **event,
                 "participants": participants,
-                "participant_count": len(participants),
-                "mandatory_count": sum(
-                    cint(p.is_mandatory) for p in participants
-                ),
+                "participant_count": participant_count,
+                "mandatory_count": len(mandatory_participants),
             }
         )
 
@@ -2872,17 +2881,23 @@ def get_training_dashboard() -> dict:
 
     open_requests = frappe.db.count(
         "Training Request",
-        {"status": "Open"},
+        {
+            "status": "Open",
+        },
     )
 
     approved_requests = frappe.db.count(
         "Training Request",
-        {"status": "Approved"},
+        {
+            "status": "Approved",
+        },
     )
 
     completed_requests = frappe.db.count(
         "Training Request",
-        {"status": "Completed"},
+        {
+            "status": "Completed",
+        },
     )
 
     # =========================================================
@@ -2906,20 +2921,38 @@ def get_training_dashboard() -> dict:
     # BUDGET
     # =========================================================
 
-    budget = frappe.db.sql(
-        """
-        SELECT
-            COALESCE(SUM(total_budget), 0) AS total_budget,
-            COALESCE(SUM(committed_amount), 0) AS committed_amount,
-            COALESCE(SUM(spent_amount), 0) AS spent_amount,
-            COALESCE(SUM(remaining_budget), 0) AS remaining_budget
-        FROM `tabTraining Plan`
-        WHERE status != 'Cancelled'
-        """,
-        as_dict=True,
+    budget_row = frappe.db.get_all(
+        "Training Plan",
+        filters={
+            "status": ["!=", "Cancelled"],
+        },
+        fields=[
+            "total_budget",
+            "committed_amount",
+            "spent_amount",
+            "remaining_budget",
+        ],
     )
 
-    budget = budget[0] if budget else {}
+    total_budget = sum(
+        flt(row.total_budget)
+        for row in budget_row
+    )
+
+    committed_amount = sum(
+        flt(row.committed_amount)
+        for row in budget_row
+    )
+
+    spent_amount = sum(
+        flt(row.spent_amount)
+        for row in budget_row
+    )
+
+    remaining_budget = sum(
+        flt(row.remaining_budget)
+        for row in budget_row
+    )
 
     # =========================================================
     # PARTICIPANTS DES PROCHAINES SESSIONS
@@ -2936,12 +2969,109 @@ def get_training_dashboard() -> dict:
     )
 
     # =========================================================
+    # ALERTES — À SURVEILLER
+    # =========================================================
+
+    alerts = []
+
+    # ---------------------------------------------------------
+    # 1. DEMANDES OUVERTES DEPUIS 5 JOURS OU PLUS
+    # ---------------------------------------------------------
+
+    old_request_cutoff = add_days(now, -5)
+
+    old_requests = frappe.get_all(
+        "Training Request",
+        filters={
+            "status": "Open",
+            "request_date": ("<=", old_request_cutoff.date()),
+        },
+        fields=[
+            "name",
+            "employee_name",
+            "training_program",
+            "request_date",
+            "priority",
+        ],
+        order_by="request_date asc",
+        limit_page_length=20,
+    )
+
+    if old_requests:
+        alerts.append(
+            {
+                "type": "warning",
+                "icon": "clock",
+                "title": f"{len(old_requests)} demande(s) en attente",
+                "description": "Certaines demandes attendent depuis plus de 5 jours.",
+                "count": len(old_requests),
+                "route": "/training/requests",
+            }
+        )
+
+    # ---------------------------------------------------------
+    # 2. SESSIONS SANS PARTICIPANTS
+    # ---------------------------------------------------------
+
+    empty_events = [
+        event
+        for event in upcoming_events
+        if event["participant_count"] == 0
+    ]
+
+    if empty_events:
+        first_empty_event = empty_events[0]
+
+        alerts.append(
+            {
+                "type": "danger",
+                "icon": "user-x",
+                "title": first_empty_event["event_name"],
+                "description": "Aucun participant n'est actuellement inscrit.",
+                "count": len(empty_events),
+                "event": first_empty_event["name"],
+                "route": "/training/events",
+            }
+        )
+
+    # ---------------------------------------------------------
+    # 3. FORMATIONS AVEC PARTICIPANTS OBLIGATOIRES
+    # ---------------------------------------------------------
+
+    mandatory_events = [
+        event
+        for event in upcoming_events
+        if event["mandatory_count"] > 0
+    ]
+
+    if mandatory_events:
+        first_mandatory_event = mandatory_events[0]
+
+        alerts.append(
+            {
+                "type": "info",
+                "icon": "shield",
+                "title": first_mandatory_event["event_name"],
+                "description": (
+                    f"{first_mandatory_event['mandatory_count']} "
+                    "participant(s) obligatoire(s)."
+                ),
+                "count": first_mandatory_event["mandatory_count"],
+                "event": first_mandatory_event["name"],
+                "route": "/training/events",
+            }
+        )
+
+    # =========================================================
     # RETOUR
     # =========================================================
 
     return {
         "upcoming_events": upcoming_events,
         "pending_requests": pending_requests,
+
+        "alerts": alerts,
+
         "stats": {
             "upcoming_events": upcoming_count,
             "open_requests": open_requests,
@@ -2951,11 +3081,12 @@ def get_training_dashboard() -> dict:
             "upcoming_participants": upcoming_participant_count,
             "mandatory_participants": mandatory_participant_count,
         },
+
         "budget": {
-            "total_budget": flt(budget.get("total_budget")),
-            "committed_amount": flt(budget.get("committed_amount")),
-            "spent_amount": flt(budget.get("spent_amount")),
-            "remaining_budget": flt(budget.get("remaining_budget")),
+            "total_budget": total_budget,
+            "committed_amount": committed_amount,
+            "spent_amount": spent_amount,
+            "remaining_budget": remaining_budget,
         },
     }
     
