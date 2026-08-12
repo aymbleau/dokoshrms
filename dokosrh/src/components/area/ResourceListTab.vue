@@ -43,15 +43,54 @@ const listFields = (config) => [...new Set([...(config.fields || ["name"]), "doc
 
 const search = ref("");
 
-const filterRows = ref(
-	Object.entries(route.query)
-		.filter(([fieldname]) => fieldname !== "tab")
-		.map(([fieldname, value]) => ({
-			fieldname,
-			operator: "=",
-			value,
-		})),
-);
+function getRouteFilters() {
+    const filters = [];
+
+    Object.entries(route.query).forEach(([fieldname, value]) => {
+        if (value == null || value === "") return;
+
+        const normalizedValue = Array.isArray(value)
+            ? value[0]
+            : value;
+
+        // Navigation interne : ce ne sont pas des filtres
+        if (fieldname === "tab" || fieldname === "new") {
+            return;
+        }
+
+        // Filtre spécial : année
+        if (fieldname === "year") {
+            const year = Number(normalizedValue);
+
+            if (!Number.isNaN(year)) {
+                filters.push({
+                    fieldname: "start_time",
+                    operator: ">=",
+                    value: `${year}-01-01 00:00:00`,
+                });
+
+                filters.push({
+                    fieldname: "start_time",
+                    operator: "<=",
+                    value: `${year}-12-31 23:59:59`,
+                });
+            }
+
+            return;
+        }
+
+        filters.push({
+            fieldname,
+            operator: "=",
+            value: normalizedValue,
+        });
+    });
+
+    return filters;
+}
+
+const filterRows = ref(getRouteFilters());
+
 // null field = the tab's configured order; a column click overrides it.
 const sort = ref({ field: null, direction: "desc" });
 
@@ -144,13 +183,7 @@ watch(
 		search.value = "";
 		fetchListViewFields(doctype);
 		scheduleQuery(0);
-filterRows.value = Object.entries(route.query)
-	.filter(([fieldname]) => fieldname !== "tab")
-	.map(([fieldname, value]) => ({
-		fieldname,
-		operator: "=",
-		value,
-	}));
+		filterRows.value = getRouteFilters();
 	},
 );
 
@@ -233,6 +266,35 @@ function cellValue(row, col) {
 			return raw ?? "";
 	}
 }
+
+watch(
+    () => route.query,
+    (query) => {
+        filterRows.value = getRouteFilters();
+        sort.value = { field: null, direction: "desc" };
+        search.value = "";
+
+        scheduleQuery(0);
+    },
+    { deep: true },
+);
+
+watch(
+    () => route.query.new,
+    (value) => {
+        if (value === "1") {
+            openNew();
+
+            const query = { ...route.query };
+            delete query.new;
+
+            router.replace({
+                query,
+            });
+        }
+    },
+    { immediate: true },
+);
 </script>
 
 <template>

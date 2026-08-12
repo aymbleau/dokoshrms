@@ -2687,6 +2687,25 @@ def get_training_summary() -> dict:
     )
 
     # ---------------------------------------------------------
+    # Training events this year
+    # ---------------------------------------------------------
+
+    current_year = now.year
+
+    training_events_this_year = frappe.db.count(
+        "Training Event",
+        {
+            "start_time": [
+                "between",
+                [
+                    f"{current_year}-01-01 00:00:00",
+                    f"{current_year}-12-31 23:59:59",
+                ],
+            ],
+        },
+    )
+
+    # ---------------------------------------------------------
     # Upcoming training events
     # ---------------------------------------------------------
 
@@ -2719,8 +2738,10 @@ def get_training_summary() -> dict:
         )
 
         upcoming_participants = len(participants)
+
         mandatory_participants = sum(
-            1 for participant in participants
+            1
+            for participant in participants
             if participant.is_mandatory
         )
 
@@ -2729,12 +2750,14 @@ def get_training_summary() -> dict:
     # ---------------------------------------------------------
 
     return {
-    		"open_requests": open_requests,
-    		"approved_requests": approved_requests,
-    		"upcoming_events": len(upcoming_events),
-    		"mandatory_participants": mandatory_participants,
+        "open_requests": open_requests,
+        "approved_requests": approved_requests,
+        "upcoming_events": len(upcoming_events),
+        "training_events_this_year": training_events_this_year,
+        "upcoming_participants": upcoming_participants,
+        "mandatory_participants": mandatory_participants,
     }
-    
+
 @frappe.whitelist()
 def get_training_dashboard() -> dict:
     """Dashboard data for the Training area."""
@@ -2863,6 +2886,42 @@ def get_training_dashboard() -> dict:
     )
 
     # =========================================================
+    # FORMATIONS CETTE ANNÉE
+    # =========================================================
+
+    training_events_this_year = frappe.db.count(
+        "Training Event",
+        {
+            "start_time": [
+                "between",
+                [
+                    f"{now.year}-01-01 00:00:00",
+                    f"{now.year}-12-31 23:59:59",
+                ],
+            ],
+        },
+    )
+
+    # =========================================================
+    # BUDGET
+    # =========================================================
+
+    budget = frappe.db.sql(
+        """
+        SELECT
+            COALESCE(SUM(total_budget), 0) AS total_budget,
+            COALESCE(SUM(committed_amount), 0) AS committed_amount,
+            COALESCE(SUM(spent_amount), 0) AS spent_amount,
+            COALESCE(SUM(remaining_budget), 0) AS remaining_budget
+        FROM `tabTraining Plan`
+        WHERE status != 'Cancelled'
+        """,
+        as_dict=True,
+    )
+
+    budget = budget[0] if budget else {}
+
+    # =========================================================
     # PARTICIPANTS DES PROCHAINES SESSIONS
     # =========================================================
 
@@ -2888,8 +2947,15 @@ def get_training_dashboard() -> dict:
             "open_requests": open_requests,
             "approved_requests": approved_requests,
             "completed_requests": completed_requests,
+            "training_events_this_year": training_events_this_year,
             "upcoming_participants": upcoming_participant_count,
             "mandatory_participants": mandatory_participant_count,
+        },
+        "budget": {
+            "total_budget": flt(budget.get("total_budget")),
+            "committed_amount": flt(budget.get("committed_amount")),
+            "spent_amount": flt(budget.get("spent_amount")),
+            "remaining_budget": flt(budget.get("remaining_budget")),
         },
     }
     
