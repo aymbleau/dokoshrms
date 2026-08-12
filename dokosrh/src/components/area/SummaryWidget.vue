@@ -1,3 +1,4 @@
+//#dokosrh/src/components/area/SummaryWidget.vue
 <script setup>
 import { FeatherIcon } from "frappe-ui";
 import { useRouter } from "vue-router";
