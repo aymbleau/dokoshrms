@@ -16,6 +16,27 @@ export const trainingArea = {
 	routeName: "Training",
 	basePath: "/training",
 
+	header: {
+		eyebrow: __("Learning & Development"),
+		icon: "book-open",
+		description: __(
+			"Pilotez les besoins, planifiez les sessions et accompagnez le développement des compétences."
+		),
+		actions: [
+			{
+				key: "refresh",
+				label: __("Actualiser"),
+				icon: "refresh-cw",
+			},
+			{
+				key: "new-request",
+				label: __("Nouvelle demande"),
+				icon: "plus",
+				primary: true,
+			},
+		],
+	},
+
 	summary: {
 		resource: trainingSummary,
 		widgets: [
@@ -51,7 +72,6 @@ export const trainingArea = {
 			},
 		],
 	},
-
 	tabs: [
 		{
 			name: "requests",

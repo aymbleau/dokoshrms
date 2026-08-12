@@ -14,7 +14,20 @@ export const peopleArea = {
 	icon: "lucide-users",
 	routeName: "People",
 	basePath: "/people",
-
+	header: {
+    eyebrow: __("People"),
+    icon: "users",
+    description: __(
+        "Retrouvez vos collaborateurs et pilotez les informations essentielles de vos équipes."
+    ),
+    actions: [
+        {
+            key: "refresh",
+            label: __("Actualiser"),
+            icon: "refresh-cw",
+        },
+    ],
+},
 	summary: {
 		resource: peopleSummary,
 		widgets: [
