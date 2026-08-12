@@ -1,4 +1,5 @@
 <script setup>
+import { FeatherIcon } from "frappe-ui";
 defineProps({
         label: { type: String, required: true },
         value: { type: [Number, String], default: null },
@@ -27,86 +28,59 @@ defineProps({
 </script>
 
 <template>
-        <div
-                class="
-                rounded-xl
-                border
-                border-[var(--area-line,theme(colors.outline.gray.2))]
-                bg-[var(--area-tint,theme(colors.surface.white))]
-                p-5
-                transition
-                hover:shadow-md
-                "
-        >
-                <div class="flex items-start justify-between">
-
-                        <div>
-
-                                <p
-                                        class="
-                                        text-xs
-                                        font-medium
-                                        uppercase
-                                        tracking-wide
-                                        text-[var(--area-ink,theme(colors.ink.gray.5))]
-                                        "
-                                >
+        <div class="
+                        rounded-2xl
+                        border
+                        border-outline-gray-2
+                        bg-surface-white
+                        p-5
+                        transition
+                        hover:shadow-sm
+                ">
+                <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                                <p class="text-sm font-medium text-ink-gray-5">
                                         {{ label }}
                                 </p>
 
-
-                                <p
-                                        class="
-                                        mt-2
-                                        text-3xl
-                                        font-bold
-                                        tabular-nums
-                                        text-ink-gray-9
-                                        "
-                                >
+                                <p class="
+                                                mt-2
+                                                text-3xl
+                                                font-bold
+                                                tabular-nums
+                                                text-ink-gray-9
+                                        ">
                                         {{
-                                                loading || value === null || value === undefined
-                                                ? "—"
-                                                : value
+                                                loading ||
+                                                        value === null ||
+                                                        value === undefined
+                                                        ? "—"
+                                                        : value
                                         }}
                                 </p>
 
+                                <p v-if="description" class="mt-1 text-xs text-ink-gray-5">
+                                        {{ description }}
+                                </p>
+
+                                <p v-if="trend" class="mt-2 text-xs font-medium text-ink-gray-6">
+                                        {{ trend }}
+                                </p>
                         </div>
 
-
-                        <div
-                                v-if="icon"
-                                class="
-                                flex
-                                h-10
-                                w-10
-                                items-center
-                                justify-center
-                                rounded-full
-                                bg-white/50
-                                text-xl
-                                "
-                        >
-                                {{ icon }}
+                        <div v-if="icon" class="
+                                        flex
+                                        h-10
+                                        w-10
+                                        shrink-0
+                                        items-center
+                                        justify-center
+                                        rounded-xl
+                                        bg-surface-gray-2
+                                        text-lg
+                                ">
+                                <FeatherIcon :name="icon" class="h-5 w-5" />
                         </div>
-
                 </div>
-
-
-                <p
-                        v-if="description"
-                        class="mt-3 text-sm text-ink-gray-6"
-                >
-                        {{ description }}
-                </p>
-
-
-                <p
-                        v-if="trend"
-                        class="mt-2 text-sm font-medium text-green-600"
-                >
-                        {{ trend }}
-                </p>
-
         </div>
 </template>
