@@ -1,3 +1,4 @@
+//#dokosrh/src/data/areas/training.js
 // Training area configuration. The chain runs left to right across the tabs:
 // a need is expressed (Requests), taken into a plan with a budget (Plans),
 // scheduled (Events), then assessed (Results, Feedback).
@@ -11,17 +12,13 @@ const trainingSummary = createResource({ url: "hrms.api.dokosrh.get_training_sum
 
 export const trainingArea = {
 	key: "training",
-	label: __("Training"),
 	icon: "lucide-graduation-cap",
 	routeName: "Training",
 	basePath: "/training",
 
 	header: {
-		eyebrow: __("Learning & Development"),
+		eyebrow: __("Training"),
 		icon: "book-open",
-		description: __(
-			"Pilotez les besoins, planifiez les sessions et accompagnez le développement des compétences."
-		),
 		actions: [
 			{
 				key: "refresh",
@@ -47,19 +44,27 @@ export const trainingArea = {
 				description: __("besoins ouverts"),
 				route: {
 					name: "Training",
-					params: { tab: "requests" },
-					query: { status: "Open" },
+					params: {
+						tab: "requests",
+					},
+					query: {
+						status: "Open",
+					},
 				},
 			},
 			{
 				key: "approved_requests",
 				label: __("approved requests"),
-				icon: "calendar-plus",
+				icon: "calendar",
 				description: __("besoins approuvés"),
 				route: {
 					name: "Training",
-					params: { tab: "requests" },
-					query: { status: "Approved" },
+					params: {
+						tab: "requests",
+					},
+					query: {
+						status: "Approved",
+					},
 				},
 			},
 			{
@@ -69,7 +74,12 @@ export const trainingArea = {
 				description: __("formations planifiées"),
 				route: {
 					name: "Training",
-					params: { tab: "events" },
+					params: {
+						tab: "events",
+					},
+					query: {
+						event_status: "Scheduled",
+					},
 				},
 			},
 			{
@@ -79,10 +89,11 @@ export const trainingArea = {
 				description: __("formations prévues cette année"),
 				route: {
 					name: "Training",
-					params: { tab: "events" },
+					params: {
+						tab: "events",
+					},
 					query: {
-						from_date: `${new Date().getFullYear()}-01-01`,
-						to_date: `${new Date().getFullYear()}-12-31`,
+						year: new Date().getFullYear(),
 					},
 				},
 			},

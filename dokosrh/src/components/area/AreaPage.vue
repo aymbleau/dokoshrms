@@ -1,21 +1,12 @@
 <script setup>
 // The shell for an HR functional area (Recruitment, Leaves, …). Driven entirely by
 // a per-area config object: a header with summary number-cards and a Setup gear, a
-// router-driven tab bar, and the active tab's content. Tabs show transactions and
-// core masters (ResourceListTab by default, or a bespoke component); all
-// configuration lives behind the Setup gear (SetupDialog).
-//
-// Active tab comes from the `:tab` route param so tabs are deep-linkable.
-// Area config shape:
-//   { key, label, icon, routeName, basePath,
-//     tabs: [{ name, label, config?, component?, props? }],
-//     setup?: { title, sections },
-//     summary?: { resource, widgets: [{ key, label }] } }
+// router-driven tab bar, and the active tab's content.
 import { ref, reactive, computed, onMounted } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { Dropdown } from "frappe-ui";
 import { Settings, Wrench } from "lucide-vue-next";
-import AreaSummaryRow from "@/components/area/AreaSummaryRow.vue";
+
 import ResourceListTab from "@/components/area/ResourceListTab.vue";
 import SetupDialog from "@/components/area/SetupDialog.vue";
 import AreaDashboard from "@/components/area/AreaDashboard.vue";
@@ -29,31 +20,48 @@ const props = defineProps({
 });
 
 const route = useRoute();
+const router = useRouter();
+
 const isDashboard = computed(() => !route.params.tab);
+
 const tabs = computed(() => props.area.tabs || []);
+
 const activeTab = computed(
 	() => tabs.value.find((t) => t.name === route.params.tab) || tabs.value[0],
 );
 
 const showSetup = ref(false);
 
-// Optional area "Tools": each is either a bespoke dialog component or a desk
-// hand-off (href). Dialog tools toggle an open flag keyed by tool.key.
+// Optional area "Tools"
 const tools = computed(() => props.area.tools || []);
+
 const toolOpen = reactive({});
+
 function runTool(tool) {
 	if (tool.href) {
 		window.open(tool.href, "_blank", "noopener");
 		return;
 	}
-	if (tool.dialog) toolOpen[tool.key] = true;
+
+	if (tool.dialog) {
+		toolOpen[tool.key] = true;
+	}
 }
+
 const toolOptions = computed(() =>
-	tools.value.map((t) => ({ label: t.label, onClick: () => runTool(t) })),
+	tools.value.map((t) => ({
+		label: t.label,
+		onClick: () => runTool(t),
+	})),
 );
+
+// ---------------------------------------------------------
+// SUMMARY / KPI
+// ---------------------------------------------------------
 
 const summaryItems = computed(() => {
 	const summary = props.area.summary;
+
 	if (!summary) return [];
 
 	const data = summary.resource?.data || {};
@@ -70,36 +78,90 @@ const summaryItems = computed(() => {
 	}));
 });
 
+const summaryLoading = computed(
+	() => !!props.area.summary?.resource?.loading,
+);
+
+function refreshSummary() {
+	props.area.summary?.resource?.reload?.();
+}
+
 onMounted(() => {
 	props.area.summary?.resource?.fetch?.();
 });
+
+function handleHeaderAction(action) {
+    if (!action) return;
+
+    if (action.key === "new-request") {
+        router.push({
+            name: props.area.routeName,
+            params: {
+                tab: "requests",
+            },
+            query: {
+                new: "1",
+            },
+        });
+
+        return;
+    }
+
+	if (action.key === "new-opening") {
+    router.push({
+        name: "Recruitment",
+        params: {
+            tab: "openings",
+        },
+        query: {
+            new: "1",
+        },
+    });
+}
+}
 </script>
 
 <template>
 	<BPage>
-		<AreaHeader :area="area" @refresh="area.summary?.resource?.reload?.()" />
+		<!-- Header + KPI -->
+<AreaHeader
+    :area="area"
+    :summary-items="summaryItems"
+    :loading="!!area.summary?.resource?.loading"
+    :show-back="!isDashboard"
+    @back="router.push({ name: area.routeName })"
+    @refresh="area.summary?.resource?.reload?.()"
+/>
 
-		<!-- data-area tints every descendant that opts into the --area-* properties. -->
 		<div :data-area="area.key" class="space-y-4">
-			<AreaSummaryRow v-if="area.summary && isDashboard" :items="summaryItems"
-				:loading="!!area.summary.resource?.loading" />
-
+			<!-- Dashboard -->
 			<LifecycleDashboard v-if="area.key === 'lifecycle' && isDashboard" :dashboard="area.dashboard" />
-			<TrainingDashboard v-if="area.key === 'training' && isDashboard" />
-			<HRDashboard v-if="area.key === 'hr' && isDashboard" />
-			<AreaDashboard v-if="area.dashboard && area.key !== 'lifecycle' && area.key !== 'training' && isDashboard"
-				:dashboard="area.dashboard" />
 
-			<!-- Tab bar (router-driven, deep-linkable) -->
+			<TrainingDashboard v-if="area.key === 'training' && isDashboard" />
+
+			<HRDashboard v-if="area.key === 'hr' && isDashboard" />
+
+			<AreaDashboard v-if="
+				area.dashboard &&
+				area.key !== 'lifecycle' &&
+				area.key !== 'training' &&
+				isDashboard
+			" :dashboard="area.dashboard" />
+
+			<!-- Tab bar -->
 			<nav v-if="!isDashboard" class="flex gap-1 overflow-x-auto border-b border-outline-gray-2"
 				:aria-label="area.label">
-				<router-link v-for="tab in tabs" :key="tab.name"
-					:to="{ name: area.routeName, params: { tab: tab.name } }"
-					:aria-current="activeTab && activeTab.name === tab.name ? 'page' : undefined"
+				<router-link v-for="tab in tabs" :key="tab.name" :to="{
+					name: area.routeName,
+					params: { tab: tab.name },
+				}" :aria-current="activeTab && activeTab.name === tab.name
+							? 'page'
+							: undefined
+						"
 					class="whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 					:class="activeTab && activeTab.name === tab.name
-						? 'border-[var(--area-ink,theme(colors.ink.gray.9))] text-[var(--area-ink,theme(colors.ink.gray.9))]'
-						: 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'
+							? 'border-[var(--area-ink,theme(colors.ink.gray.9))] text-[var(--area-ink,theme(colors.ink.gray.9))]'
+							: 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'
 						">
 					{{ tab.label }}
 				</router-link>
@@ -112,10 +174,9 @@ onMounted(() => {
 
 		<SetupDialog v-if="area.setup" v-model="showSetup" :setup="area.setup" />
 
-		<!-- Bespoke tool dialogs (desk-handoff tools open via href, no mount). -->
+		<!-- Bespoke tool dialogs -->
 		<template v-for="tool in tools" :key="tool.key">
-			<component :is="tool.dialog" v-if="tool.dialog" v-model="toolOpen[tool.key]"
-				@submitted="area.summary?.resource?.reload?.()" />
+			<component :is="tool.dialog" v-if="tool.dialog" v-model="toolOpen[tool.key]" @submitted="refreshSummary" />
 		</template>
 	</BPage>
 </template>
