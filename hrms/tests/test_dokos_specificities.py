@@ -31,6 +31,13 @@ Package metadata
 - hrms.__version__ stays on the fork's 3.x line; upstream release-bump commits carry a 16.x
   version that must not be replayed onto the fork  -> HERE (TestForkVersionLineDokos)
 
+patches.txt
+- The trailing `#@dokos` block registers fork-only migrations (hide payroll for France,
+  expense-structure migration, employee self-service removal, redundant desktop-icon
+  cleanup, ...). A port that appends a new upstream patch by rewriting the file tail can
+  drop the whole block (MR !2633 did exactly this), so a fresh dokos install would never
+  run them  -> HERE (TestPatchesTxtDokosBlock)
+
 Leave Ledger Entry
 - process_expired_allocation expiry query: (1) `to_date <= cutoff` boundary, (2) excludes plain
   allocation entries for carry-forward leave types, (3) cutoff honours
@@ -565,3 +572,29 @@ class TestDocEventsHooksDokos(FrappeTestCase):
 			"hrms.hr.doctype.expense.expense.on_file_deletion",
 			self._handlers(hooks.doc_events, "File", "on_trash"),
 		)
+
+
+class TestPatchesTxtDokosBlock(FrappeTestCase):
+	"""@dokos: the trailing `#@dokos` block in patches.txt registers fork-only migrations
+	(hide payroll for France, expense-structure migration, employee self-service removal,
+	redundant desktop-icon cleanup, ...). A port that appends a new upstream patch by
+	rewriting the file tail can drop the whole block (e.g. the job-applicant kanban
+	indicator patch of MR !2633), so a fresh dokos install would never run them."""
+
+	def test_dokos_block_present(self):
+		patches_txt = os.path.join(os.path.dirname(hrms.__file__), "patches.txt")
+		content = open(patches_txt).read()
+
+		matches = re.findall(r"^#@dokos$", content, flags=re.MULTILINE)
+		self.assertEqual(len(matches), 2, "the #@dokos ... #@dokos block markers must appear exactly twice")
+
+		block = content.split("#@dokos")[1]
+		for patch_module in (
+			"hrms.patches.v1_0.hide_payroll_module_for_france",
+			"hrms.patches.v2_0.migrate_expense_structure",
+			"hrms.patches.v2_0.set_cancelled_expenses_status",
+			"hrms.patches.v2_0.migrate_leave_application_bookend_to_real_dates",
+			"hrms.patches.v15_0.remove_employee_self_service",
+			"hrms.patches.v16_0.cleanup_redundant_hr_desktop_icons",
+		):
+			self.assertIn(patch_module, block, f"{patch_module} missing from the #@dokos block")
