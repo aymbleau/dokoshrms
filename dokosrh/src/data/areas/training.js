@@ -25,12 +25,12 @@ export const trainingArea = {
 		actions: [
 			{
 				key: "refresh",
-				label: __("Actualiser"),
+				label: __("refresh"),
 				icon: "refresh-cw",
 			},
 			{
 				key: "new-request",
-				label: __("Nouvelle demande"),
+				label: __("new request"),
 				icon: "plus",
 				primary: true,
 			},
@@ -42,33 +42,49 @@ export const trainingArea = {
 		widgets: [
 			{
 				key: "open_requests",
-				label: __("À traiter"),
-				icon: "lucide-clipboard-list",
+				label: __("open requests"),
+				icon: "clipboard",
 				description: __("besoins ouverts"),
+				route: {
+					name: "Training",
+					params: { tab: "requests" },
+					query: { status: "Open" },
+				},
 			},
 			{
 				key: "approved_requests",
-				label: __("À planifier"),
-				icon: "lucide-calendar-plus",
+				label: __("approved requests"),
+				icon: "calendar-plus",
 				description: __("besoins approuvés"),
+				route: {
+					name: "Training",
+					params: { tab: "requests" },
+					query: { status: "Approved" },
+				},
 			},
 			{
 				key: "upcoming_events",
-				label: __("Sessions à venir"),
-				icon: "lucide-calendar-days",
+				label: __("upcoming events"),
+				icon: "calendar",
 				description: __("formations planifiées"),
+				route: {
+					name: "Training",
+					params: { tab: "events" },
+				},
 			},
 			{
-				key: "upcoming_participants",
-				label: __("Participants"),
-				icon: "lucide-users",
-				description: __("sur les prochaines sessions"),
-			},
-			{
-				key: "mandatory_participants",
-				label: __("Obligatoires"),
-				icon: "lucide-shield-check",
-				description: __("participations obligatoires"),
+				key: "training_events_this_year",
+				label: __("training events this year"),
+				icon: "calendar",
+				description: __("formations prévues cette année"),
+				route: {
+					name: "Training",
+					params: { tab: "events" },
+					query: {
+						from_date: `${new Date().getFullYear()}-01-01`,
+						to_date: `${new Date().getFullYear()}-12-31`,
+					},
+				},
 			},
 		],
 	},

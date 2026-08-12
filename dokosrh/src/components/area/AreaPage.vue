@@ -53,17 +53,21 @@ const toolOptions = computed(() =>
 );
 
 const summaryItems = computed(() => {
-        const summary = props.area.summary;
-        if (!summary) return [];
+	const summary = props.area.summary;
+	if (!summary) return [];
 
-        const data = summary.resource?.data || {};
+	const data = summary.resource?.data || {};
 
-        return (summary.widgets || []).map((w) => ({
-                key: w.key,
-                label: w.label,
-                value: data[w.key],
-                route: w.route,
-        }));
+	return (summary.widgets || []).map((w) => ({
+		key: w.key,
+		label: w.label,
+		value: data[w.key],
+		icon: w.icon,
+		description: w.description,
+		trend: w.trend,
+		variant: w.variant,
+		route: w.route,
+	}));
 });
 
 onMounted(() => {
