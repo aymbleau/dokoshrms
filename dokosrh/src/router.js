@@ -8,14 +8,14 @@ const routes = [
 		component: () => import("@/pages/Home.vue"),
 	},
 	{
-    path: "/manager",
-    name: "ManagerDashboard",
-    component: () => import("@/components/dashboard/ManagerDashboard.vue"),
-    meta: {
-        title: "Manager Dashboard",
-        //requiresManager: true,
-    },
-},
+		path: "/manager",
+		name: "ManagerDashboard",
+		component: () => import("@/components/dashboard/ManagerDashboard.vue"),
+		meta: {
+			title: "Manager Dashboard",
+			//requiresManager: true,
+		},
+	},
 	{
 		path: "/hr",
 		name: "HRDashboard",
@@ -111,6 +111,13 @@ const routes = [
 	},
 	// HR area pages (one per ported workspace). The optional :tab param selects the
 	// active tab so each list is deep-linkable; AreaPage falls back to the first tab.
+	// HR area pages
+	{
+		path: "/hr/:tab?",
+		name: "HR",
+		component: () => import("@/pages/HR.vue"),
+		meta: { title: "HR", requiresHR: true },
+	},
 	{
 		path: "/recruitment/:tab?",
 		name: "Recruitment",
