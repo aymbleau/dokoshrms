@@ -11,7 +11,20 @@ export const lifecycleArea = {
 	icon: "lucide-user-check",
 	routeName: "Lifecycle",
 	basePath: "/lifecycle",
-
+	header: {
+    eyebrow: __("Employee Lifecycle"),
+    icon: "git-branch",
+    description: __(
+        "Suivez les grandes étapes du parcours collaborateur, de l'arrivée au départ."
+    ),
+    actions: [
+        {
+            key: "refresh",
+            label: __("Actualiser"),
+            icon: "refresh-cw",
+        },
+    ],
+},
 	summary: {
 		resource: lifecycleSummary,
 		widgets: [

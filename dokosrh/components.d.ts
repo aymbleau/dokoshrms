@@ -18,6 +18,7 @@ declare module 'vue' {
     AppSidebarGroup: typeof import('./src/components/AppSidebarGroup.vue')['default']
     AppTopBar: typeof import('./src/components/AppTopBar.vue')['default']
     AreaDashboard: typeof import('./src/components/area/AreaDashboard.vue')['default']
+    AreaHeader: typeof import('./src/components/area/AreaHeader.vue')['default']
     AreaPage: typeof import('./src/components/area/AreaPage.vue')['default']
     AreaSummaryRow: typeof import('./src/components/area/AreaSummaryRow.vue')['default']
     AttendanceCalendar: typeof import('./src/components/attendance/AttendanceCalendar.vue')['default']
