@@ -137,7 +137,9 @@ function openTraining(event) {
 }
 
 function openProgram(program) {
-    console.log("Training program:", program.name);
+    if (!program?.name) return;
+
+    router.push(detailRoute("Training Program", program.name));
 }
 
 /* -------------------------------------------------------------------------- */
