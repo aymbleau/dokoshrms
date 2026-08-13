@@ -61,7 +61,9 @@ const { options } = useUserMenu();
 		<BSidebarLink :to="{ name: 'MyRequests' }">
 			{{ __("My HR Requests") }}
 		</BSidebarLink>
-
+		<BSidebarLink :to="{ name: 'MyTraining' }">
+			{{ __("My Training") }}
+		</BSidebarLink>
 		<BSidebarLink to="#" @click.prevent>
 			<div class="flex items-center justify-between gap-2">
 				<span>
@@ -76,41 +78,32 @@ const { options } = useUserMenu();
 	</AppSidebarGroup>
 
 	<!-- ========================================================= -->
-<!-- RESPONSABLE DE SERVICE                                    -->
-<!-- ========================================================= -->
+	<!-- RESPONSABLE DE SERVICE                                    -->
+	<!-- ========================================================= -->
 
-<AppSidebarGroup
-    :label="__('Service Manager')"
-    icon="lucide-building-2"
-    storage-key="service-manager"
-    route-prefix="/manager"
->
-    <BSidebarLink to="#" @click.prevent>
-        <div class="flex items-center justify-between gap-2">
-            <span>
-                {{ __("Vue Responsable de service") }}
-            </span>
+	<AppSidebarGroup :label="__('Service Manager')" icon="lucide-building-2" storage-key="service-manager"
+		route-prefix="/manager">
+		<BSidebarLink to="#" @click.prevent>
+			<div class="flex items-center justify-between gap-2">
+				<span>
+					{{ __("Vue Responsable de service") }}
+				</span>
 
-            <span
-                class="rounded-full bg-surface-gray-2 px-1.5 py-0.5 text-xs text-ink-gray-5"
-            >
-                {{ __("Soon") }}
-            </span>
-        </div>
-    </BSidebarLink>
-</AppSidebarGroup>
+				<span class="rounded-full bg-surface-gray-2 px-1.5 py-0.5 text-xs text-ink-gray-5">
+					{{ __("Soon") }}
+				</span>
+			</div>
+		</BSidebarLink>
+	</AppSidebarGroup>
 
 	<!-- ========================================================= -->
 	<!-- TEAM                                                       -->
 	<!-- ========================================================= -->
 
 	<AppSidebarGroup :label="__('Team')" icon="lucide-users" storage-key="team" route-prefix="/roster">
-		<BSidebarLink
-    :to="{ name: 'ManagerDashboard' }"
-    icon="lucide-layout-dashboard"
->
-    {{ __("Manager Dashboard") }}
-</BSidebarLink>
+		<BSidebarLink :to="{ name: 'ManagerDashboard' }" icon="lucide-layout-dashboard">
+			{{ __("Manager Dashboard") }}
+		</BSidebarLink>
 		<BSidebarLink :to="{ name: 'Roster' }">
 			{{ __("My Team") }}
 		</BSidebarLink>
