@@ -16,6 +16,8 @@ import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import { formatDate } from "@/utils/format";
 
+import { detailRoute } from "@/utils/recordRoute";
+
 import { employeeTrainingArea } from "@/data/areas/employeeTraining";
 
 const route = useRoute();
@@ -129,7 +131,9 @@ function refresh() {
 }
 
 function openTraining(event) {
-    console.log("Training event:", event.name);
+    if (!event?.name) return;
+
+    router.push(detailRoute("Training Event", event.name));
 }
 
 function openProgram(program) {
