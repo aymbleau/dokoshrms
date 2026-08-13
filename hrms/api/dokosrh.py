@@ -3729,6 +3729,7 @@ def get_my_training() -> dict:
                 "this_year": 0,
                 "upcoming": 0,
                 "to_evaluate": 0,
+                "catalog": 0,
             },
         }
 
@@ -3811,6 +3812,12 @@ def get_my_training() -> dict:
         if event.participant_status != "Feedback Submitted"
     ]
 
+    # Nombre de formations disponibles dans le catalogue
+    catalog = frappe.db.count(
+        "Training Program",
+        {"status": "Scheduled"},
+    )
+
     return {
         "employee": employee,
 
@@ -3824,5 +3831,151 @@ def get_my_training() -> dict:
             "this_year": len(this_year_events),
             "upcoming": len(upcoming),
             "to_evaluate": len(to_evaluate),
+            "catalog": catalog,
         },
+    }
+
+
+@frappe.whitelist()
+def get_training_catalogue(search: str | None = None) -> dict:
+    """Return active training programs with their next scheduled session."""
+
+    filters = {
+        "status": ["!=", "Cancelled"],
+    }
+
+    programs = frappe.get_all(
+        "Training Program",
+        filters=filters,
+        fields=[
+            "name",
+            "training_program",
+            "status",
+            "company",
+            "trainer_name",
+            "trainer_email",
+            "supplier",
+            "description",
+        ],
+        order_by="training_program asc",
+    )
+
+    if search:
+        search = search.strip().lower()
+
+        programs = [
+            program
+            for program in programs
+            if search in (program.training_program or "").lower()
+            or search in (program.description or "").lower()
+            or search in (program.trainer_name or "").lower()
+        ]
+
+    now = now_datetime()
+
+    for program in programs:
+        next_event = frappe.db.sql(
+            """
+            SELECT
+                name,
+                event_name,
+                event_status,
+                type,
+                level,
+                location,
+                delivery_mode,
+                start_time,
+                end_time,
+                has_certificate
+            FROM `tabTraining Event`
+            WHERE
+                training_program = %(training_program)s
+                AND event_status = 'Scheduled'
+                AND start_time >= %(now)s
+            ORDER BY start_time ASC
+            LIMIT 1
+            """,
+            {
+                "training_program": program.name,
+                "now": now,
+            },
+            as_dict=True,
+        )
+
+        program["next_event"] = next_event[0] if next_event else None
+
+    return {
+        "programs": programs,
+    }
+
+@frappe.whitelist()
+def get_training_catalogue(search: str | None = None) -> dict:
+    """Return active training programs with their next scheduled session."""
+
+    filters = {
+        "status": ["!=", "Cancelled"],
+    }
+
+    programs = frappe.get_all(
+        "Training Program",
+        filters=filters,
+        fields=[
+            "name",
+            "training_program",
+            "status",
+            "company",
+            "trainer_name",
+            "trainer_email",
+            "supplier",
+            "description",
+        ],
+        order_by="training_program asc",
+    )
+
+    if search:
+        search = search.strip().lower()
+
+        programs = [
+            program
+            for program in programs
+            if search in (program.training_program or "").lower()
+            or search in (program.description or "").lower()
+            or search in (program.trainer_name or "").lower()
+        ]
+
+    now = now_datetime()
+
+    for program in programs:
+        next_event = frappe.db.sql(
+            """
+            SELECT
+                name,
+                event_name,
+                event_status,
+                type,
+                level,
+                location,
+                delivery_mode,
+                start_time,
+                end_time,
+                has_certificate
+            FROM `tabTraining Event`
+            WHERE
+                training_program = %(training_program)s
+                AND event_status = 'Scheduled'
+                AND start_time >= %(now)s
+            ORDER BY start_time ASC
+            LIMIT 1
+            """,
+            {
+                "training_program": program.name,
+                "now": now,
+            },
+            as_dict=True,
+        )
+
+        program["next_event"] = next_event[0] if next_event else None
+
+    return {
+        "programs": programs,
     }
