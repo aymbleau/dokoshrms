@@ -49,8 +49,8 @@ const routes = [
 		component: () => import("@/pages/Requests.vue"),
 		meta: { title: "HR Requests" },
 	},
-	{
-    path: "/training",
+{
+    path: "/training/:tab?",
     name: "MyTraining",
     component: () => import("@/pages/MyTraining.vue"),
     meta: { title: "My Training" },

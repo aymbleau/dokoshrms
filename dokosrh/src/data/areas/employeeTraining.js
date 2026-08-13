@@ -6,7 +6,7 @@ const myTraining = createResource({
 
 export const employeeTrainingArea = {
     key: "employee-training",
-    label: __(""),
+    label: __("My Training"),
     icon: "lucide-graduation-cap",
 
     header: {
@@ -26,25 +26,49 @@ export const employeeTrainingArea = {
                 label: __("This year"),
                 icon: "calendar",
                 description: __("formations cette année"),
+                route: {
+                    name: "MyTraining",
+                    params: {
+                        tab: "this-year",
+                    },
+                },
             },
             {
                 key: "upcoming",
                 label: __("Upcoming"),
                 icon: "calendar",
                 description: __("formations à venir"),
+                route: {
+                    name: "MyTraining",
+                    params: {
+                        tab: "upcoming",
+                    },
+                },
             },
             {
                 key: "to_evaluate",
                 label: __("To evaluate"),
                 icon: "clipboard",
                 description: __("évaluations en attente"),
+                route: {
+                    name: "MyTraining",
+                    params: {
+                        tab: "to-evaluate",
+                    },
+                },
             },
             {
-    key: "catalog",
-    label: __("catalog"),
-    icon: "book-open",
-    description: __("formations disponibles"),
-},
+                key: "catalog",
+                label: __("Catalogue"),
+                icon: "book-open",
+                description: __("formations disponibles"),
+                route: {
+                    name: "MyTraining",
+                    params: {
+                        tab: "catalog",
+                    },
+                },
+            },
         ],
     },
 };
