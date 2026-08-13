@@ -3707,3 +3707,122 @@ def get_hr_summary():
             },
         ),
     }
+    
+@frappe.whitelist()
+def get_my_training() -> dict:
+    """Return the current employee's training journey."""
+
+    employee = frappe.db.get_value(
+        "Employee",
+        {"user_id": frappe.session.user},
+        ["name", "employee_name"],
+        as_dict=True,
+    )
+
+    if not employee:
+        return {
+            "employee": None,
+            "upcoming": [],
+            "ongoing": [],
+            "completed": [],
+            "stats": {
+                "this_year": 0,
+                "upcoming": 0,
+                "to_evaluate": 0,
+            },
+        }
+
+    events = frappe.db.sql(
+        """
+        SELECT
+            te.name,
+            te.event_name,
+            te.training_program,
+            te.event_status,
+            te.has_certificate,
+            te.type,
+            te.level,
+            te.location,
+            te.delivery_mode,
+            te.start_time,
+            te.end_time,
+
+            tee.status AS participant_status,
+            tee.attendance,
+            tee.is_mandatory
+
+        FROM `tabTraining Event` te
+
+        INNER JOIN `tabTraining Event Employee` tee
+            ON tee.parent = te.name
+
+        WHERE tee.employee = %(employee)s
+
+        ORDER BY te.start_time DESC
+        """,
+        {
+            "employee": employee.name,
+        },
+        as_dict=True,
+    )
+
+    now = now_datetime()
+    current_year = now.year
+
+    upcoming = []
+    ongoing = []
+    completed = []
+
+    for event in events:
+        start_time = event.start_time
+        end_time = event.end_time
+
+        # Session à venir
+        if (
+            event.event_status == "Scheduled"
+            and start_time
+            and start_time > now
+        ):
+            upcoming.append(event)
+
+        # Session actuellement en cours
+        elif (
+            event.event_status == "Scheduled"
+            and start_time
+            and end_time
+            and start_time <= now <= end_time
+        ):
+            ongoing.append(event)
+
+        # Session officiellement terminée
+        elif event.event_status == "Completed":
+            completed.append(event)
+
+    this_year_events = [
+        event
+        for event in events
+        if event.start_time
+        and getdate(event.start_time).year == current_year
+    ]
+
+    to_evaluate = [
+        event
+        for event in completed
+        if event.participant_status != "Feedback Submitted"
+    ]
+
+    return {
+        "employee": employee,
+
+        "upcoming": upcoming,
+
+        "ongoing": ongoing,
+
+        "completed": completed,
+
+        "stats": {
+            "this_year": len(this_year_events),
+            "upcoming": len(upcoming),
+            "to_evaluate": len(to_evaluate),
+        },
+    }
