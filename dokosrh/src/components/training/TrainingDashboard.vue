@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from "vue";
+import { useRouter } from "vue-router";
 import {
     Button,
     Card,
@@ -7,14 +8,27 @@ import {
     createResource,
 } from "frappe-ui";
 import { BAvatar, BBadge } from "dokos-ui";
+
 import StatusBadge from "@/components/StatusBadge.vue";
+import { detailRoute } from "@/utils/recordRoute";
+
+const router = useRouter();
+
+/* -------------------------------------------------------------------------- */
+/* Resource                                                                  */
+/* -------------------------------------------------------------------------- */
 
 const dashboard = createResource({
     url: "hrms.api.dokosrh.get_training_dashboard",
     auto: true,
 });
 
+/* -------------------------------------------------------------------------- */
+/* Data                                                                       */
+/* -------------------------------------------------------------------------- */
+
 const data = computed(() => dashboard.data || {});
+
 const alerts = computed(() => data.value.alerts || []);
 const stats = computed(() => data.value.stats || {});
 const upcomingEvents = computed(() => data.value.upcoming_events || []);
@@ -31,6 +45,10 @@ const planningRequests = computed(() =>
     pendingRequests.value.slice(0, 4),
 );
 
+/* -------------------------------------------------------------------------- */
+/* Budget                                                                     */
+/* -------------------------------------------------------------------------- */
+
 const budgetPercentage = computed(() => {
     const total = Number(budget.value.total_budget || 0);
     const spent = Number(budget.value.spent_amount || 0);
@@ -39,6 +57,10 @@ const budgetPercentage = computed(() => {
 
     return Math.min(Math.round((spent / total) * 100), 100);
 });
+
+/* -------------------------------------------------------------------------- */
+/* Formatting                                                                 */
+/* -------------------------------------------------------------------------- */
 
 const formatDate = (date) => {
     if (!date) return "";
@@ -76,6 +98,10 @@ const formatAmount = (value) => {
     }).format(Number(value));
 };
 
+/* -------------------------------------------------------------------------- */
+/* Training helpers                                                           */
+/* -------------------------------------------------------------------------- */
+
 const eventParticipants = (event) =>
     event?.participants || [];
 
@@ -98,9 +124,35 @@ const priorityLabel = (priority) => {
     }[priority] || priority;
 };
 
+/* -------------------------------------------------------------------------- */
+/* Navigation                                                                 */
+/* -------------------------------------------------------------------------- */
+
+const openRecord = (doctype, name) => {
+    if (!name) return;
+
+    router.push(detailRoute(doctype, name));
+};
+
+const openTrainingEvent = (event) => {
+    openRecord("Training Event", event?.name);
+};
+
+const openTrainingRequest = (request) => {
+    openRecord("Training Request", request?.name);
+};
+
+/* -------------------------------------------------------------------------- */
+/* Actions                                                                    */
+/* -------------------------------------------------------------------------- */
+
 const reload = () => {
     dashboard.reload();
 };
+
+/* -------------------------------------------------------------------------- */
+/* Alerts                                                                     */
+/* -------------------------------------------------------------------------- */
 
 const alertTheme = (type) => {
     return {
@@ -125,6 +177,7 @@ const alertTheme = (type) => {
         titleClass: "text-gray-900",
     };
 };
+
 const openAlert = (alert) => {
     if (!alert?.route) return;
 
@@ -143,7 +196,8 @@ const openAlert = (alert) => {
 
             <!-- PROCHAINE SESSION -->
 
-            <Card v-if="featuredEvent" class="overflow-hidden !rounded-2xl">
+            <Card v-if="featuredEvent" class="cursor-pointer overflow-hidden !rounded-2xl transition hover:shadow-md"
+                @click="openTrainingEvent(featuredEvent)">
                 <div class="border-b border-gray-100 px-5 py-4 sm:px-6">
                     <div class="flex items-center justify-between gap-3">
                         <div>
@@ -263,7 +317,7 @@ const openAlert = (alert) => {
                             </div>
 
                             <div class="mt-5">
-                                <Button appearance="minimal" size="sm">
+                                <Button appearance="minimal" size="sm" @click.stop="openTrainingEvent(featuredEvent)">
                                     {{ __("Voir les inscrits") }}
 
                                     <template #suffix>
@@ -384,7 +438,8 @@ const openAlert = (alert) => {
             <div v-if="planningRequests.length" class="divide-y divide-gray-100">
 
                 <div v-for="request in planningRequests" :key="request.name"
-                    class="flex items-center gap-4 px-5 py-4 transition hover:bg-gray-50 sm:px-6">
+                    class="flex cursor-pointer items-center gap-4 px-5 py-4 transition hover:bg-gray-50 sm:px-6"
+                    @click="openTrainingRequest(request)">
 
                     <BAvatar :label="request.employee_name" size="sm" />
 
@@ -404,7 +459,7 @@ const openAlert = (alert) => {
 
                     <StatusBadge :status="request.status" doctype="Training Request" />
 
-                    <Button appearance="minimal" size="sm">
+                    <Button appearance="minimal" size="sm" @click.stop="openTrainingRequest(request)">
                         <FeatherIcon name="arrow-right" class="h-4 w-4" />
                     </Button>
 
@@ -440,7 +495,9 @@ const openAlert = (alert) => {
 
                 <div v-if="planningEvents.length" class="divide-y divide-gray-100">
 
-                    <div v-for="event in planningEvents" :key="event.name" class="flex items-center gap-4 px-5 py-4">
+                    <div v-for="event in planningEvents" :key="event.name"
+                        class="flex cursor-pointer items-center gap-4 px-5 py-4 transition hover:bg-gray-50"
+                        @click="openTrainingEvent(event)">
 
                         <div class="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl bg-blue-50">
                             <span class="text-[10px] font-semibold uppercase text-blue-500">
@@ -468,6 +525,8 @@ const openAlert = (alert) => {
                             {{ event.participant_count }}
                             {{ __("participants") }}
                         </span>
+
+                        <FeatherIcon name="arrow-right" class="h-4 w-4 shrink-0 text-gray-400" />
 
                     </div>
 
