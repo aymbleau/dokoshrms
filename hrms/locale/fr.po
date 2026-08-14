@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-08-11 03:10+0000\n"
+"POT-Creation-Date: 2026-08-14 03:10+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -395,8 +395,8 @@ msgstr "<table class='table table-bordered'><tr><th>{0}</th><th>{1}</th></tr>"
 msgid "A Job Requisition already exists for {0} requested by {1} for the same department.<br> Do you want to continue?"
 msgstr "Une demande d'emploi existe déjà pour {0} demandée par {1} pour le même département.<br> Voulez-vous continuer ?"
 
-#: hrms/controllers/employee_reminders.py:123
-#: hrms/controllers/employee_reminders.py:216
+#: hrms/controllers/employee_reminders.py:125
+#: hrms/controllers/employee_reminders.py:210
 msgid "A friendly reminder of an important date for our team."
 msgstr "Aujourd'hui est un jour important pour toute notre équipe."
 
@@ -428,7 +428,7 @@ msgstr "Abrév."
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.json
 #: hrms/hr/doctype/training_event_employee/training_event_employee.json
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:795
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:831
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Absent"
 msgstr "Absent"
@@ -783,6 +783,10 @@ msgstr "Durée réelle des heures supplémentaires"
 #: hrms/hr/doctype/leave_application/leave_application.py:537
 msgid "Actual balances aren't available because the leave application spans over different leave allocations. You can still apply for leaves which would be compensated during the next allocation."
 msgstr "Le solde réel n'est pas disponible car la demande de congés couvre plusieurs périodes d'allocation différentes. Vous pouvez cependant demander vos congés, ils seront couverts lors de la prochaine allocation."
+
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:21
+msgid "Add Checkin for Another Employee"
+msgstr "Enregistrer une présence pour un autre employé"
 
 #. Label of the add_day_wise_dates (Button) field in DocType 'Leave Block List'
 #: hrms/hr/doctype/leave_block_list/leave_block_list.json
@@ -1455,6 +1459,10 @@ msgstr "Un document d'arriérés existe déjà pour l'employé {0} avec la struc
 #: hrms/hr/doctype/employee_checkin/employee_checkin.py:83
 msgid "An attendance record is linked to this checkin. Please cancel the attendance before modifying time."
 msgstr "Un enregistrement de présence est lié à ce pointage. Veuillez annuler la présence avant de modifier l'heure."
+
+#: hrms/public/js/utils/index.js:217
+msgid "An unknown error occurred while fetching your geolocation"
+msgstr "Une erreur inconnue est survenue lors de la récupération de votre géolocalisation"
 
 #: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:275
 msgid "Annual"
@@ -2392,7 +2400,7 @@ msgstr "Démarrer les enregistrements entrants avant le début du quart (en minu
 msgid "Beginner"
 msgstr "Débutant"
 
-#: hrms/controllers/employee_reminders.py:75
+#: hrms/controllers/employee_reminders.py:77
 msgid "Below is the list of upcoming holidays for you:"
 msgstr "Liste des congés à venir pour vous:"
 
@@ -2473,11 +2481,11 @@ msgstr "Heures facturées (B)"
 msgid "Bimonthly"
 msgstr "Bimensuel"
 
-#: hrms/controllers/employee_reminders.py:134
+#: hrms/controllers/employee_reminders.py:136
 msgid "Birthday Reminder"
 msgstr "Rappel d'anniversaire"
 
-#: hrms/controllers/employee_reminders.py:141
+#: hrms/controllers/employee_reminders.py:143
 msgid "Birthday Reminder 🎂"
 msgstr "Rappel d'anniversaire 🎂"
 
@@ -2910,10 +2918,13 @@ msgid "Check Error Log {0} for more details."
 msgstr "Consultez les journaux d'erreur {0} pour plus d'information."
 
 #: frontend/src/components/CheckInPanel.vue:125
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:49
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:95
 msgid "Check In"
 msgstr "Check In"
 
 #: frontend/src/components/CheckInPanel.vue:124
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:43
 msgid "Check Out"
 msgstr "Check Out"
 
@@ -2921,6 +2932,10 @@ msgstr "Check Out"
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Check Vacancies On Job Offer Creation"
 msgstr "Vérifier les postes vacants lors de la création d'offres d'emploi"
+
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:92
+msgid "Check in to create your first log."
+msgstr "Connectez-vous pour créer votre premier enregistrement."
 
 #: hrms/hr/doctype/leave_type/leave_type_tour.js:65
 msgid "Check this option if this type of leaves is earned based on a working period."
@@ -2963,6 +2978,14 @@ msgstr "Date de départ"
 #: hrms/hr/doctype/shift_location/shift_location.json
 msgid "Checkin Radius"
 msgstr "Rayon de pointage"
+
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:50
+msgid "Checking In..."
+msgstr "Connexion en cours..."
+
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:44
+msgid "Checking Out..."
+msgstr "Déconnexion en cours..."
 
 #: hrms/hr/doctype/goal/goal_tree.js:52
 msgid "Child nodes can only be created under 'Group' type nodes"
@@ -3446,6 +3469,7 @@ msgid "Confirm New Password"
 msgstr "Confirmer le nouveau mot de passe"
 
 #: frontend/src/components/CheckInPanel.vue:78
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:208
 #, python-brace-format
 msgid "Confirm {0}"
 msgstr "Confirmer {0}"
@@ -4969,7 +4993,7 @@ msgstr "Durée"
 msgid "Duration (Days)"
 msgstr "Durée (Jours)"
 
-#: hrms/public/js/utils/index.js:208
+#: hrms/public/js/utils/index.js:214
 #, python-brace-format
 msgid "ERROR({0}): {1}"
 msgstr "Erreur({0}): {1}"
@@ -6700,11 +6724,11 @@ msgstr "Tous les enregistrements entrants et sortants valides"
 msgid "Every Week"
 msgstr "Toutes les semaines"
 
-#: hrms/controllers/employee_reminders.py:218
+#: hrms/controllers/employee_reminders.py:212
 msgid "Everyone, let’s congratulate them on their work anniversary!"
 msgstr "Joyeux anniversaire de travail !"
 
-#: hrms/controllers/employee_reminders.py:125
+#: hrms/controllers/employee_reminders.py:127
 #, python-brace-format
 msgid "Everyone, let’s congratulate {0} on their birthday."
 msgstr "Joyeux-anniversaire {0}."
@@ -7347,7 +7371,8 @@ msgstr "Récupération des employés"
 msgid "Fetching Shift"
 msgstr "Récupération du quart"
 
-#: hrms/public/js/utils/index.js:191
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:130
+#: hrms/public/js/utils/index.js:221
 msgid "Fetching your geolocation"
 msgstr "Récupération de votre géolocalisation"
 
@@ -7852,13 +7877,13 @@ msgid "Geolocation"
 msgstr "Géolocalisation"
 
 # | msgid "Allocation Expired!"
-#: hrms/public/js/utils/index.js:184
-#: hrms/public/js/utils/index.js:212
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:143
+#: hrms/public/js/utils/index.js:234
 msgid "Geolocation Error"
 msgstr "Erreur de géolocalisation"
 
 #: frontend/src/components/CheckInPanel.vue:145
-#: hrms/public/js/utils/index.js:183
+#: hrms/public/js/utils/index.js:202
 msgid "Geolocation is not supported by your current browser"
 msgstr "La géolocalisation n'est pas supportée par votre navigateur actuel"
 
@@ -8459,7 +8484,7 @@ msgstr "Bonjour"
 msgid "Help"
 msgstr "Aide"
 
-#: hrms/controllers/employee_reminders.py:72
+#: hrms/controllers/employee_reminders.py:74
 #, python-brace-format
 msgid "Hey {}! This email is to remind you about the upcoming holidays."
 msgstr "Bonjour {} ! Voici un rappel des dates de vos congés à venir."
@@ -8564,11 +8589,11 @@ msgid "Holidays in this month"
 msgstr "Jours fériés ce mois-ci"
 
 # | msgid "Exits (This Month)"
-#: hrms/controllers/employee_reminders.py:65
+#: hrms/controllers/employee_reminders.py:67
 msgid "Holidays this Month."
 msgstr "Jours fériés du mois"
 
-#: hrms/controllers/employee_reminders.py:65
+#: hrms/controllers/employee_reminders.py:67
 msgid "Holidays this Week."
 msgstr "Jours fériés de la semaine."
 
@@ -9935,6 +9960,7 @@ msgstr "Délai supplémentaire pour les arrivées tardives"
 #. Label of the latitude (Float) field in DocType 'Employee Checkin'
 #. Label of the latitude (Float) field in DocType 'Shift Location'
 #: hrms/hr/doctype/employee_checkin/employee_checkin.json
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:186
 #: hrms/hr/doctype/shift_location/shift_location.json
 msgid "Latitude"
 msgstr "Latitude"
@@ -9952,7 +9978,7 @@ msgstr "Latitude: {0}°"
 #. DocType 'Payroll Settings'
 #. Default value of the payroll_based_on (Select) field in DocType 'Payroll
 #. Settings'
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:797
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:833
 #: hrms/overrides/dashboard_overrides.py:12
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Leave"
@@ -10689,6 +10715,7 @@ msgstr "La connexion a échoué"
 #. Label of the longitude (Float) field in DocType 'Employee Checkin'
 #. Label of the longitude (Float) field in DocType 'Shift Location'
 #: hrms/hr/doctype/employee_checkin/employee_checkin.json
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:195
 #: hrms/hr/doctype/shift_location/shift_location.json
 msgid "Longitude"
 msgstr "Longitude"
@@ -11664,6 +11691,10 @@ msgstr "Aucun enregistrement de présence à créer pour les raisons suivantes"
 #: hrms/hr/doctype/interview/interview.py:116
 msgid "No changes found in timings."
 msgstr "Aucun changement détecté dans les horaires."
+
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:91
+msgid "No check-ins yet"
+msgstr "Aucune présence enregistrée pour le moment"
 
 # | msgid "No employee found"
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:288
@@ -13461,7 +13492,7 @@ msgstr "Zone préférée pour l'hébergement"
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.json
 #: hrms/hr/doctype/training_event_employee/training_event_employee.json
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:796
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:832
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Present"
 msgstr "Présent"
@@ -14502,6 +14533,10 @@ msgstr "Prime de rétention pour"
 msgid "Retirement Age (In Years)"
 msgstr "Age de la retraite (en Années)"
 
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:146
+msgid "Retry"
+msgstr "Réessayer"
+
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:495
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:503
 msgid "Retry Failed"
@@ -14593,8 +14628,8 @@ msgid "Role Allowed to Create Backdated Leave Application"
 msgstr "Rôle autorisé à créer des demandes de congés antidatées"
 
 #. Label of a Workspace Sidebar Item
-#: hrms/public/js/utils/index.js:250
-#: hrms/public/js/utils/index.js:271
+#: hrms/public/js/utils/index.js:273
+#: hrms/public/js/utils/index.js:294
 #: hrms/workspace_sidebar/shift_&_attendance.json
 #: roster/src/components/NavBar.vue:9
 msgid "Roster"
@@ -15826,8 +15861,8 @@ msgstr "Historique d'affectation de poste"
 #. Label of a Link in the Shift & Attendance Workspace
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
-#: hrms/public/js/utils/index.js:238
-#: hrms/public/js/utils/index.js:260
+#: hrms/public/js/utils/index.js:261
+#: hrms/public/js/utils/index.js:283
 msgid "Shift Assignment Tool"
 msgstr "Outil d'affectation de quart"
 
@@ -15978,10 +16013,10 @@ msgstr "Statut de poste"
 msgid "Shift Timings"
 msgstr "Horaires des quarts"
 
-#: hrms/public/js/utils/index.js:246
-#: hrms/public/js/utils/index.js:254
-#: hrms/public/js/utils/index.js:268
-#: hrms/public/js/utils/index.js:275
+#: hrms/public/js/utils/index.js:269
+#: hrms/public/js/utils/index.js:277
+#: hrms/public/js/utils/index.js:291
+#: hrms/public/js/utils/index.js:298
 msgid "Shift Tools"
 msgstr "Outils de poste"
 
@@ -17128,6 +17163,7 @@ msgstr "Jeudi"
 #. Label of a Card Break in the Shift & Attendance Workspace
 #: frontend/src/components/BottomTabs.vue:69
 #: hrms/hr/doctype/employee_checkin/employee_checkin.json
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:178
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Time"
 msgstr "Heure"
@@ -17362,17 +17398,17 @@ msgstr "La date de fin ne peut être antérieure à la date de début"
 msgid "Today"
 msgstr "Aujourd'hui"
 
-#: hrms/controllers/employee_reminders.py:122
+#: hrms/controllers/employee_reminders.py:124
 #, python-brace-format
 msgid "Today is {0}'s birthday 🎉"
 msgstr "Aujourd'hui c'est l'anniversaire de {0} 🎉"
 
-#: hrms/controllers/employee_reminders.py:261
+#: hrms/controllers/employee_reminders.py:255
 #, python-brace-format
 msgid "Today {0} at our Company! 🎉"
 msgstr "Aujourd'hui c'est l'anniversaire de {0} ! 🎉"
 
-#: hrms/controllers/employee_reminders.py:241
+#: hrms/controllers/employee_reminders.py:235
 #, python-brace-format
 msgid "Today {0} completed {1} {2} at our Company! 🎉"
 msgstr "Aujourd'hui, {0} a accompli {1} {2} dans notre entreprise ! 🎉"
@@ -18121,10 +18157,6 @@ msgstr "Type de preuve"
 msgid "Unable to load leave allocation details right now."
 msgstr "Impossible de charger les détails d'allocation de congés pour le moment."
 
-#: hrms/public/js/utils/index.js:206
-msgid "Unable to retrieve your location"
-msgstr "Nous n'arrivons pas à récupérer votre position"
-
 #: hrms/hr/doctype/goal/goal.js:55
 msgid "Unarchive"
 msgstr "Dé-archiver"
@@ -18265,7 +18297,7 @@ msgstr "Congés non utilisés"
 msgid "Upcoming Holidays"
 msgstr "Jours fériés à venir"
 
-#: hrms/controllers/employee_reminders.py:69
+#: hrms/controllers/employee_reminders.py:71
 msgid "Upcoming Holidays Reminder"
 msgstr "Rappel de jours fériés à venir"
 
@@ -18393,6 +18425,10 @@ msgstr "Congé(s) utilisé(s)"
 #: hrms/hr/report/daily_work_summary_replies/daily_work_summary_replies.py:20
 msgid "User"
 msgstr "Utilisateur"
+
+#: hrms/public/js/utils/index.js:206
+msgid "User denied location prompt. Please allow access to your location in your browser settings and try again."
+msgstr "L'utilisateur a refusé la demande de localisation. Veuillez autoriser l'accès à votre position dans les paramètres de votre navigateur et réessayez."
 
 #. Label of the users (Table) field in DocType 'Daily Work Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
@@ -18708,8 +18744,8 @@ msgid "Work Anniversaries "
 msgstr "Anniversaires de travail"
 
 # | msgid "Work Anniversaries "
-#: hrms/controllers/employee_reminders.py:278
-#: hrms/controllers/employee_reminders.py:285
+#: hrms/controllers/employee_reminders.py:272
+#: hrms/controllers/employee_reminders.py:279
 msgid "Work Anniversary Reminder"
 msgstr "Rappel d'anniversaire de travail"
 
@@ -19167,17 +19203,17 @@ msgstr "à <b>{0}</b>"
 msgid "via Salary Component sync"
 msgstr "via la synchronisations des types de salaire"
 
-#: hrms/controllers/employee_reminders.py:265
+#: hrms/controllers/employee_reminders.py:259
 msgid "year"
 msgstr "an"
 
-#: hrms/controllers/employee_reminders.py:265
+#: hrms/controllers/employee_reminders.py:259
 msgid "years"
 msgstr "ans"
 
-#: hrms/controllers/employee_reminders.py:120
+#: hrms/controllers/employee_reminders.py:122
+#: hrms/controllers/employee_reminders.py:248
 #: hrms/controllers/employee_reminders.py:254
-#: hrms/controllers/employee_reminders.py:260
 #, python-brace-format
 msgid "{0} & {1}"
 msgstr "{0} & {1}"
@@ -19203,7 +19239,7 @@ msgstr "{0} <br> Cette erreur est probablement due à un champ manquant ou suppr
 msgid "{0} Appraisal(s) are not submitted yet"
 msgstr "{0} évaluation(s) n'ont pas encore été validées"
 
-#: hrms/public/js/utils/index.js:229
+#: hrms/public/js/utils/index.js:252
 #, python-brace-format
 msgid "{0} Field"
 msgstr "Champ {0}"
@@ -19263,7 +19299,7 @@ msgctxt "Leave Type"
 msgid "{0} balance"
 msgstr "Solde de {0}"
 
-#: hrms/controllers/employee_reminders.py:253
+#: hrms/controllers/employee_reminders.py:247
 #, python-brace-format
 msgid "{0} completed {1} {2}"
 msgstr "{0} a accompli {1} {2}"
@@ -19365,6 +19401,16 @@ msgstr "{0} doit être soumis"
 #, python-brace-format
 msgid "{0} of {1} Completed"
 msgstr "{0} sur {1} terminés"
+
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:235
+#, python-brace-format
+msgid "{0} recorded outside shift hours. It will not be considered for attendance."
+msgstr "{0} enregistré en dehors des heures de travail. Il ne sera pas pris en compte pour la présence."
+
+#: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:239
+#, python-brace-format
+msgid "{0} successful"
+msgstr "{0} réussi"
 
 #: frontend/src/components/CheckInPanel.vue:176
 #, python-brace-format
