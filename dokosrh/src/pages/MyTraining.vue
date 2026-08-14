@@ -140,9 +140,13 @@ function openTraining(event) {
 function openProgram(program) {
     if (!program?.name) return;
 
-    router.push(detailRoute("Training Program", program.name));
+    router.push({
+        name: "TrainingProgramDetail",
+        params: {
+            name: program.name,
+        },
+    });
 }
-
 /* -------------------------------------------------------------------------- */
 /* Catalogue                                                                  */
 /* -------------------------------------------------------------------------- */
