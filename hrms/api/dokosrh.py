@@ -3904,3 +3904,99 @@ def get_training_catalogue(search: str | None = None) -> dict:
     return {
         "programs": programs,
     }
+
+@frappe.whitelist()
+def get_training_program_detail(training_program: str) -> dict:
+        """Return the employee-facing details of a training programme."""
+        program = frappe.db.get_value(
+                "Training Program",
+                training_program,
+                [
+                        "name",
+                        "training_program",
+                        "status",
+                        "company",
+                        "trainer_name",
+                        "trainer_email",
+                        "supplier",
+                        "description",
+                ],
+                as_dict=True,
+        )
+
+        if not program:
+                frappe.throw(
+                        frappe._("Training Program {0} not found.").format(training_program)
+                )
+
+        events = frappe.db.sql(
+                """
+                SELECT
+                        name,
+                        event_name,
+                        event_status,
+                        type,
+                        level,
+                        location,
+                        delivery_mode,
+                        start_time,
+                        end_time,
+                        has_certificate
+                FROM `tabTraining Event`
+                WHERE training_program = %(training_program)s
+                  AND event_status = 'Scheduled'
+                  AND start_time >= %(now)s
+                ORDER BY start_time ASC
+                """,
+                {
+                        "training_program": training_program,
+                        "now": now_datetime(),
+                },
+                as_dict=True,
+        )
+
+        return {
+                "program": program,
+                "upcoming_events": events,
+        }
+        
+@frappe.whitelist()
+def request_training(training_program: str) -> str:
+    """Create a training request for the current employee."""
+    employee = _require_employee()
+
+    if not frappe.db.exists("Training Program", training_program):
+        frappe.throw(
+            frappe._("Training Program {0} not found.").format(training_program)
+        )
+
+    company = frappe.db.get_value("Employee", employee, "company")
+
+    # Avoid duplicate active requests for the same programme.
+    existing = frappe.db.exists(
+        "Training Request",
+        {
+            "employee": employee,
+            "training_program": training_program,
+            "status": ("in", ["Open", "Approved", "Planned"]),
+        },
+    )
+
+    if existing:
+        return existing
+
+    request = frappe.get_doc(
+        {
+            "doctype": "Training Request",
+            "employee": employee,
+            "company": company,
+            "source": "Employee",
+            "training_program": training_program,
+            "status": "Open",
+            "priority": "Medium",
+        }
+    )
+
+    request.insert()
+
+    return request.name
