@@ -1,9 +1,6 @@
 # Copyright (c) 2026, Dokos SAS and contributors
 # For license information, please see license.txt
 
-# DEPRECATED: Ce fichier est en cours de migration vers `hrms/api/dokosrh/`.
-# Nouveau code : utiliser `hrms/api/dokosrh/recruitment/`, `hrms/api/dokosrh/onboarding/`, etc.
-
 """Aggregation endpoints for the Dokos RH (/dokosrh) web frontend.
 
 This module hosts only the screen-shaped endpoints that have no clean single
