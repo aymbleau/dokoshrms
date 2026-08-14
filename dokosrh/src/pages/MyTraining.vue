@@ -34,6 +34,7 @@ const training = createResource({
 
 const catalogue = createResource({
     url: "hrms.api.dokosrh.get_training_catalogue",
+    auto: true,
 });
 
 /* -------------------------------------------------------------------------- */
@@ -146,18 +147,8 @@ function openProgram(program) {
 /* Catalogue                                                                  */
 /* -------------------------------------------------------------------------- */
 
-function loadCatalogue() {
-    if (!catalogue.data && !catalogue.loading) {
-        catalogue.reload();
-    }
-}
-
 onMounted(() => {
     employeeTrainingArea.summary?.resource?.fetch?.();
-
-    if (currentTab.value === "catalog") {
-        loadCatalogue();
-    }
 });
 </script>
 
