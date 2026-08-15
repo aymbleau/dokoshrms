@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-08-14 03:10+0000\n"
+"POT-Creation-Date: 2026-08-15 03:10+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -428,7 +428,7 @@ msgstr "Abrév."
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.json
 #: hrms/hr/doctype/training_event_employee/training_event_employee.json
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:831
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:835
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Absent"
 msgstr "Absent"
@@ -2004,6 +2004,11 @@ msgstr "L'attribution commence à partir du"
 msgid "Assignment based on"
 msgstr "Attribution basée sur"
 
+#: hrms/public/js/erpnext/employee.js:200
+#, python-brace-format
+msgid "Assignment must start between {0} and {1}"
+msgstr "La date de début de l'affectation doit être comprise entre {0} et {1}"
+
 #: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.py:66
 msgid "Assignment start date cannot be outside holiday list dates"
 msgstr "La date de début de l'attribution ne peut pas être en dehors des dates de la liste de jours fériés"
@@ -2550,6 +2555,11 @@ msgstr "Date de paiement du bonus"
 msgid "Bonus Payment Date cannot be a past date"
 msgstr "La date de paiement du bonus ne peut pas être une date passée"
 
+#. Description of a DocType
+#: hrms/hr/doctype/hr_telemetry_milestone/hr_telemetry_milestone.json
+msgid "Bookkeeping for once-per-site activation telemetry. The document name is the event name, so the primary key makes claiming a milestone atomic across concurrent transactions."
+msgstr "Comptabilité pour l'activation ponctuelle par site de télémétrie. Le nom du document est le nom de l'événement, donc la clé primaire permet de revendiquer un jalon de manière atomique entre transactions simultanées."
+
 #. Label of the branch (Link) field in DocType 'Appraisal Cycle'
 #. Label of the branch (Link) field in DocType 'Appraisee'
 #. Label of the branch (Link) field in DocType 'Employee Attendance Tool'
@@ -2571,7 +2581,7 @@ msgstr "La date de paiement du bonus ne peut pas être une date passée"
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:168
 #: hrms/hr/report/employee_analytics/employee_analytics.py:33
 #: hrms/hr/report/employee_birthday/employee_birthday.py:29
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:110
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:117
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.js:32
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:68
 #: hrms/hr/workspace/hr_setup/hr_setup.json
@@ -3292,7 +3302,7 @@ msgstr "Commission"
 #: hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.js:34
 #: hrms/hr/report/leave_ledger/leave_ledger.js:46
 #: hrms/hr/report/leave_ledger/leave_ledger.py:103
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:88
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:95
 #: hrms/hr/report/project_profitability/project_profitability.js:9
 #: hrms/hr/report/recruitment_analytics/recruitment_analytics.js:9
 #: hrms/hr/report/shift_attendance/shift_attendance.js:40
@@ -3698,6 +3708,10 @@ msgstr "Créer une composante de salaire additionnel"
 msgid "Create Appraisals"
 msgstr "Créer des évaluations"
 
+#: hrms/public/js/erpnext/employee.js:266
+msgid "Create Assignments"
+msgstr "Créer des affectations"
+
 #: hrms/hr/doctype/job_offer/job_offer.js:45
 msgid "Create Employee"
 msgstr "Créer un employé"
@@ -4101,7 +4115,7 @@ msgstr "Date"
 msgid "Date Range"
 msgstr "Plage de dates"
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:187
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:194
 msgid "Date Range Exceeded"
 msgstr "Plage de dates dépassée"
 
@@ -4481,7 +4495,7 @@ msgstr "Tournée de livraison"
 #: hrms/hr/report/employee_leave_balance_summary/employee_leave_balance_summary.py:27
 #: hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.js:28
 #: hrms/hr/report/leave_ledger/leave_ledger.js:54
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:96
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:103
 #: hrms/hr/report/shift_attendance/shift_attendance.js:34
 #: hrms/hr/report/shift_attendance/shift_attendance.py:100
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.js:19
@@ -5127,6 +5141,10 @@ msgstr "Modifier la dépense"
 #: frontend/src/components/ExpenseTaxesTable.vue:225
 msgid "Edit Expense Tax"
 msgstr "Modifier les taxes liées aux dépenses"
+
+#: hrms/public/js/erpnext/employee.js:113
+msgid "Edit Full Form"
+msgstr "Modifier le formulaire complet"
 
 # | msgid "Effective from"
 #. Label of the effective_from (Date) field in DocType 'Leave Policy
@@ -6663,6 +6681,11 @@ msgstr "Date d'évaluation"
 msgid "Evaluation Method cannot be changed as there are existing appraisals created for this cycle"
 msgstr "La méthode d'évaluation ne peut pas être modifiée car il existe des évaluation en cours pour ce cycle"
 
+#. Label of the event (Data) field in DocType 'HR Telemetry Milestone'
+#: hrms/hr/doctype/hr_telemetry_milestone/hr_telemetry_milestone.json
+msgid "Event"
+msgstr "Événement"
+
 # | msgid "Leave Details"
 #. Label of the event_details (Section Break) field in DocType 'Travel Request'
 #: hrms/hr/doctype/travel_request/travel_request.json
@@ -8127,7 +8150,7 @@ msgid "Group"
 msgstr "Groupe"
 
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.js:74
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:116
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:123
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.js:51
 msgid "Group By"
 msgstr "Regrouper par"
@@ -8279,6 +8302,11 @@ msgstr "Paramètres RH"
 #: hrms/workspace_sidebar/hr_setup.json
 msgid "HR Setup"
 msgstr "Configuration RH"
+
+#. Name of a DocType
+#: hrms/hr/doctype/hr_telemetry_milestone/hr_telemetry_milestone.json
+msgid "HR Telemetry Milestone"
+msgstr "Jalon de télémétrie RH"
 
 #. Name of a role
 #: hrms/hr/doctype/appraisal/appraisal.json
@@ -8542,6 +8570,7 @@ msgstr "Jour férié"
 #: hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.js:22
 #: hrms/hr/report/leave_ledger/leave_ledger.py:110
 #: hrms/hr/workspace/leaves/leaves.json
+#: hrms/public/js/erpnext/employee.js:9
 #: hrms/workspace_sidebar/leaves.json
 msgid "Holiday List"
 msgstr "Liste des jours fériés"
@@ -8923,7 +8952,7 @@ msgstr "Montant des avantages"
 msgid "Incentives"
 msgstr "Primes"
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:122
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:129
 msgid "Include Company Descendants"
 msgstr "Inclure les descendants de la société"
 
@@ -9978,7 +10007,7 @@ msgstr "Latitude: {0}°"
 #. DocType 'Payroll Settings'
 #. Default value of the payroll_based_on (Select) field in DocType 'Payroll
 #. Settings'
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:833
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:837
 #: hrms/overrides/dashboard_overrides.py:12
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Leave"
@@ -10240,6 +10269,7 @@ msgstr "Types de congés de la période"
 #: hrms/hr/doctype/leave_policy/leave_policy.json
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
 #: hrms/hr/workspace/leaves/leaves.json
+#: hrms/public/js/erpnext/employee.js:25
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Policy"
 msgstr "Politique de congés"
@@ -13316,7 +13346,7 @@ msgstr "Veuillez définir la base de calcul de la paie dans les paramètres de p
 msgid "Please set Relieving Date for employee: {0}"
 msgstr "Veuillez définir la date de départ de l'employé: {0}"
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:186
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:193
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:56
 msgid "Please set a date range less than 90 days."
 msgstr "Veuillez définir une plage de dates inférieure à 90 jours."
@@ -13492,7 +13522,7 @@ msgstr "Zone préférée pour l'hébergement"
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.json
 #: hrms/hr/doctype/training_event_employee/training_event_employee.json
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:832
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:836
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Present"
 msgstr "Présent"
@@ -15050,6 +15080,7 @@ msgstr "Fiches de paie validées pour la période du {0} au {1}"
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
 #: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/public/js/erpnext/employee.js:40
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Structure"
 msgstr "Structure salariale"
@@ -15214,6 +15245,7 @@ msgstr "Samedi"
 
 #: frontend/src/views/scan/Form.vue:67
 #: hrms/hr/doctype/leave_application/leave_application.js:307
+#: hrms/public/js/erpnext/employee.js:118
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -15801,6 +15833,7 @@ msgstr "Document partagé avec l'utilisateur {0} avec la permission 'Soumettre'"
 #: hrms/hr/report/shift_attendance/shift_attendance.py:39
 #: hrms/hr/report/shift_attendance/shift_attendance.py:209
 #: hrms/overrides/dashboard_overrides.py:38
+#: hrms/public/js/erpnext/employee.js:47
 msgid "Shift"
 msgstr "Équipe"
 
@@ -15970,6 +16003,7 @@ msgstr "Les demandes de quart démarrant après cette date seront exclues."
 #: hrms/hr/doctype/shift_schedule/shift_schedule.json
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.json
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: hrms/public/js/erpnext/employee.js:53
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Shift Schedule"
 msgstr "Planning de poste"
@@ -16398,6 +16432,7 @@ msgstr "Composante statistique"
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.js:37
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:217
 #: hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.py:41
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:88
 #: hrms/hr/report/shift_attendance/shift_attendance.py:52
 #: hrms/payroll/doctype/gratuity/gratuity.json
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
@@ -16575,7 +16610,7 @@ msgstr "Somme des tranches précédentes"
 msgid "Sum of benefit amounts {0} exceeds maximum limit of {1}"
 msgstr "La somme des montants d'avantages {0} dépasse la limite maximale de {1}"
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:128
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:135
 msgid "Summarized View"
 msgstr "Vue aggrégée"
 
@@ -16656,6 +16691,7 @@ msgstr "Erreur de syntaxe dans la condition: {0} dans la tranche d'impôts sur l
 #: hrms/hr/doctype/grievance_type/grievance_type.json
 #: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
 #: hrms/hr/doctype/hr_settings/hr_settings.json
+#: hrms/hr/doctype/hr_telemetry_milestone/hr_telemetry_milestone.json
 #: hrms/hr/doctype/identification_document_type/identification_document_type.json
 #: hrms/hr/doctype/interview/interview.json
 #: hrms/hr/doctype/job_applicant/job_applicant.json
@@ -19436,6 +19472,11 @@ msgstr "{0} mis à jour avec succès !"
 #, python-brace-format
 msgid "{0} vacancies and {1} budget for {2} already planned for subsidiary companies of {3}. You can only plan for upto {4} vacancies and and budget {5} as per staffing plan {6} for parent company {3}."
 msgstr "{0} ouvertures de poste et un budget de {1} pour {2} sont déjà planifiés pour les sociétés filiales de {3}. Vous pouvez seulement planifier jusqu'à {4} ouvertures de poste et un budget de {5} d'après le plan de recrutement {6} pour la société parente {3}."
+
+#: hrms/public/js/erpnext/employee.js:213
+#, python-brace-format
+msgid "{0} was assigned {1}"
+msgstr "{0} a été affecté à {1}"
 
 #: hrms/payroll/doctype/salary_component/salary_component.js:130
 #, python-brace-format
