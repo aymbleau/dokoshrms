@@ -365,7 +365,7 @@ const openAlert = (alert) => {
                             </p>
                         </div>
                     </div>
-
+</div>
                     <!-- PARTICIPANTS -->
 
                     <div class="flex gap-3 px-5 py-4">

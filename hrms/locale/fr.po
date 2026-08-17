@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-08-17 14:29+0009\n"
+"POT-Creation-Date: 2026-08-17 16:27+0009\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language: fr\n"
@@ -1595,8 +1595,7 @@ msgstr "Statut d'approbation"
 msgid "Approval Status must be 'Approved' or 'Rejected'"
 msgstr "Le Statut d'Approbation doit être 'Approuvé' ou 'Rejeté'"
 
-#: dokosrh/src/pages/Approvals.vue:33
-#: dokosrh/src/pages/Home.vue:147
+#: dokosrh/src/pages/Approvals.vue:33 dokosrh/src/pages/Home.vue:147
 msgid "Approvals"
 msgstr "Approbations"
 
@@ -2231,8 +2230,7 @@ msgstr "Démarrer les enregistrements entrants avant le début du quart (en minu
 msgid "Beginner"
 msgstr "Débutant"
 
-#: dokosrh/src/data/recordViews.js:532
-#: dokosrh/src/data/recordViews.js:561
+#: dokosrh/src/data/recordViews.js:532 dokosrh/src/data/recordViews.js:561
 msgid "Begins"
 msgstr "Commence"
 
@@ -2531,7 +2529,6 @@ msgstr "L'annulation du journal de véhicule {0} mettra à jour le brouillon de 
 #: dokosrh/src/components/recruitment/SendOfferDialog.vue:108
 #: dokosrh/src/data/areas/recruitment.js:384
 #: dokosrh/src/pages/ApplicantDetail.vue:1381
-
 msgid "Candidate"
 msgstr "Candidat"
 
@@ -3530,7 +3527,7 @@ msgstr "Cyan"
 #: dokosrh/src/data/recordViews.js:825 dokosrh/src/data/recordViews.js:854
 #: dokosrh/src/data/recordViews.js:902
 msgid "Cycle"
-msgstr ""
+msgstr "Cicle"
 
 #. Label of the cycle_name (Data) field in DocType 'Appraisal Cycle'
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
@@ -3589,11 +3586,11 @@ msgstr "La date est répétée"
 
 #: dokosrh/src/components/people/EmployeeDialog.vue:77
 msgid "Date of birth"
-msgstr ""
+msgstr "Date de naissance"
 
 #: dokosrh/src/components/people/EmployeeDialog.vue:82
 msgid "Date of joining"
-msgstr ""
+msgstr "Date d’arrivée"
 
 #: hrms/hr/doctype/overtime_slip/overtime_slip.py:84
 #, python-brace-format
@@ -3621,7 +3618,7 @@ msgstr "Les dates ont été saisies dans l'ancien format de délimitation (derni
 
 #: hrms/hr/report/professional_reviews_due/professional_reviews_due.py:63
 msgid "Days Overdue"
-msgstr ""
+msgstr "Jours de retard"
 
 #: hrms/setup.py:95
 msgid "Days for which Holidays are blocked for this department."
@@ -3629,11 +3626,11 @@ msgstr "Jours pour lesquels les congés sont bloqués pour ce département."
 
 #: dokosrh/src/data/recordViews.js:374
 msgid "Days in pipeline"
-msgstr ""
+msgstr "Jours dans le pipeline"
 
 #: dokosrh/src/data/recordViews.js:332
 msgid "Days open"
-msgstr ""
+msgstr "Jours ouverts"
 
 #. Label of the days_to_reverse (Float) field in DocType 'Payroll Correction'
 #: hrms/payroll/doctype/payroll_correction/payroll_correction.json
@@ -3791,16 +3788,16 @@ msgstr "Supprimer {0}"
 
 #: dokosrh/src/components/area/ConfigMasterList.vue:43
 msgid "Deleted"
-msgstr ""
+msgstr "Supprimé"
 
 #. Label of the delivery_mode (Select) field in DocType 'Training Event'
 #: hrms/hr/doctype/training_event/training_event.json
 msgid "Delivery Mode"
-msgstr ""
+msgstr "Mode de formation"
 
 #: dokosrh/src/components/training/TrainingDashboard.vue:423
 msgid "Demandes nécessitant une action"
-msgstr ""
+msgstr "Demandes nécessitant une action"
 
 #. Name of a DocType
 #: hrms/hr/doctype/department_approver/department_approver.json
@@ -3848,7 +3845,7 @@ msgstr "Département: {0}"
 #: dokosrh/src/components/AppSidebar.vue:152
 #: dokosrh/src/data/areas/people.js:33 dokosrh/src/data/areas/people.js:74
 msgid "Departments"
-msgstr ""
+msgstr "Departements"
 
 # | msgid "Departure Datetime"
 #. Label of the departure_date (Datetime) field in DocType 'Travel Itinerary'
@@ -3873,15 +3870,15 @@ msgstr "Dépend des jours de paiement"
 #. Description of the 'High Potential' (Check) field in DocType 'Talent Review'
 #: hrms/hr/doctype/talent_review/talent_review.json
 msgid "Derived from the grid position, not declared."
-msgstr ""
+msgstr "Déduit de la position dans la grille, et non déclaré."
 
 #: dokosrh/src/components/dashboard/HRDashboard.vue:380
 msgid "Dernières candidatures"
-msgstr ""
+msgstr "Dernières candidatures"
 
 #: hrms/integrations/helpdesk.py:128
 msgid "Describe your request in the subject."
-msgstr ""
+msgstr "Décrivez votre demande dans l’objet."
 
 #. Description of a DocType
 #: hrms/hr/doctype/job_opening/job_opening.json
@@ -3915,17 +3912,17 @@ msgstr "Salaires par poste (mois dernier)"
 #. Description of the 'Designation' (Link) field in DocType 'Job Profile'
 #: hrms/hr/doctype/job_profile/job_profile.json
 msgid "Designation held by employees on this job."
-msgstr ""
+msgstr "Poste occupé par les employés exerçant ce métier."
 
 # | msgid "Designation Skill"
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:283
 #, python-brace-format
 msgid "Designation: {0}"
-msgstr "Poste: {0}"
+msgstr "Poste : {0}"
 
 #: dokosrh/src/data/areas/people.js:34 dokosrh/src/data/areas/people.js:89
 msgid "Designations"
-msgstr ""
+msgstr "Postes"
 
 # | msgid "Details of Sponsor (Name, Location)"
 #. Label of the details_of_sponsor (Data) field in DocType 'Travel Request'
@@ -3942,39 +3939,39 @@ msgstr "Déterminer les entrées et les sorties"
 
 #: hrms/hr/doctype/training_request/training_request.py:87
 msgid "Develop {0}."
-msgstr ""
+msgstr "Développer {0}."
 
 #. Label of the section_notes (Section Break) field in DocType 'Talent Review'
 #: dokosrh/src/components/AppSidebar.vue:336
 #: hrms/hr/doctype/talent_review/talent_review.json
 msgid "Development"
-msgstr ""
+msgstr "Développement"
 
 #. Label of the development_actions (Text Editor) field in DocType 'Talent
 #. Review'
 #: hrms/hr/doctype/talent_review/talent_review.json
 msgid "Development Actions"
-msgstr ""
+msgstr "Actions de développement"
 
 #. Label of the development_notes (Small Text) field in DocType 'Succession
 #. Candidate'
 #: hrms/hr/doctype/succession_candidate/succession_candidate.json
 msgid "Development Notes"
-msgstr ""
+msgstr "Notes de développement"
 
 #. Description of the 'Training Plan' (Link) field in DocType 'Training Event'
 #: hrms/hr/doctype/training_event/training_event.json
 msgid "Development plan this session is charged against."
-msgstr ""
+msgstr "Plan de développement auquel cette session est imputée."
 
 #: hrms/setup.py:542
 msgid "Diploma"
-msgstr ""
+msgstr "Diplôme"
 
 #: dokosrh/src/pages/EmployeeDetail.vue:76
 #: dokosrh/src/pages/EmployeeDetail.vue:213
 msgid "Direct reports"
-msgstr ""
+msgstr "Subordonnés directs"
 
 #: dokosrh/src/components/AppSidebar.vue:116 dokosrh/src/pages/Directory.vue:35
 msgid "Directory"
@@ -3996,7 +3993,7 @@ msgstr "Désactivation des notifications Push..."
 
 #: dokosrh/src/pages/MyTraining.vue:385
 msgid "Discover the training programmes available to you."
-msgstr ""
+msgstr "Découvrez les programmes de formation qui vous sont proposés."
 
 #: frontend/src/components/WorkflowActionSheet.vue:111
 msgid "Dismiss"
@@ -4004,7 +4001,7 @@ msgstr "Ignorer"
 
 #: dokosrh/src/components/analytics/HeadcountTab.vue:169
 msgid "Distribution only. The regulatory Index Égalité Professionnelle calculation is not covered."
-msgstr ""
+msgstr "Distribution uniquement. Le calcul réglementaire de l’Index Égalité Professionnelle n’est pas pris en charge."
 
 #. Label of the do_not_include_in_accounts (Check) field in DocType 'Salary
 #. Component'
@@ -4041,11 +4038,11 @@ msgstr "Statut du document"
 
 #: dokosrh/src/data/areas/people.js:110
 msgid "Document Types"
-msgstr ""
+msgstr "Types de documents"
 
 #: dokosrh/src/components/people/DocumentComplianceOverview.vue:334
 msgid "Document compliance"
-msgstr ""
+msgstr "Conformité des documents"
 
 #: frontend/src/components/TimeSheetSubmitDialog.vue:147
 msgid "Document has been submitted"
@@ -4054,33 +4051,33 @@ msgstr "Le document a été soumis"
 #: frontend/src/components/RequestActionSheet.vue:300
 #, python-brace-format
 msgid "Document {0} failed!"
-msgstr "L'{0} du document a échouée"
+msgstr "Le document {0} a échoué !"
 
 #: dokosrh/src/components/people/DocumentComplianceOverview.vue:479
 msgid "Documents HR still needs to provide"
-msgstr ""
+msgstr "Documents que les RH doivent encore fournir"
 
 #: dokosrh/src/pages/MyDocuments.vue:142
 msgid "Documents I provided"
-msgstr ""
+msgstr "Documents que j’ai fournis"
 
 #: dokosrh/src/components/people/DocumentComplianceOverview.vue:452
 msgid "Documents employees still need to provide"
-msgstr ""
+msgstr "Documents que les employés doivent encore fournir"
 
 #: dokosrh/src/pages/MyDocuments.vue:166
 msgid "Documents from my employer"
-msgstr ""
+msgstr "Documents fournis par mon employeur"
 
 #: dokosrh/src/data/recordViews.js:541
 msgid "Documents on file"
-msgstr ""
+msgstr "Documents au dossier"
 
 #. Description of the 'Has Expiry' (Check) field in DocType 'Employee Document
 #. Type'
 #: hrms/hr/doctype/employee_document_type/employee_document_type.json
 msgid "Documents that expire are reported ahead of their end of validity."
-msgstr ""
+msgstr "Les documents qui arrivent à expiration sont signalés avant leur date de fin de validité."
 
 #. Label of a Desktop Icon
 #: frontend/src/components/BaseLayout.vue:9 frontend/src/views/Login.vue:40
@@ -4090,29 +4087,29 @@ msgstr "Dokos RH"
 
 #: dokosrh/src/components/org/OrgChart.vue:65
 msgid "Drag a card onto a manager to reassign who they report to."
-msgstr ""
+msgstr "Faites glisser une carte sur un responsable pour réattribuer le responsable hiérarchique."
 
 #: dokosrh/src/components/recruitment/CandidatePipeline.vue:856
 msgid "Drop candidates here"
-msgstr ""
+msgstr "Déposez les candidats ici"
 
 #: dokosrh/src/components/org/OrgChart.vue:82
 msgid "Drop here to make top-level (no manager)"
-msgstr ""
+msgstr "Déposez ici pour placer au niveau supérieur (sans responsable)"
 
 #: dokosrh/src/data/areas/performance.js:105
 #: dokosrh/src/data/recordViews.js:728
 msgid "Due"
-msgstr ""
+msgstr "À échéance"
 
 #: hrms/hr/report/professional_reviews_due/professional_reviews_due.py:62
 msgid "Due On"
-msgstr ""
+msgstr "Échéance"
 
 #: hrms/hr/report/professional_reviews_due/professional_reviews_due.js:45
 #: hrms/hr/report/professional_reviews_due/professional_reviews_due.py:126
 msgid "Due soon"
-msgstr ""
+msgstr "Échéance proche"
 
 #: frontend/src/components/CameraQR.vue:17
 msgctxt "HRMS Scan"
@@ -4146,7 +4143,7 @@ msgstr "Ajustement de congé en double"
 
 #: hrms/hr/doctype/talent_pool/talent_pool.py:39
 msgid "Duplicate Member"
-msgstr ""
+msgstr "Membre en double"
 
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:222
 msgid "Duplicate Overwritten Salary"
@@ -4154,11 +4151,11 @@ msgstr "Salaire avec structure remplacée en double"
 
 #: hrms/hr/doctype/talent_review/talent_review.py:81
 msgid "Duplicate Review"
-msgstr ""
+msgstr "Évaluation en double"
 
 #: hrms/hr/doctype/feedback_campaign/feedback_campaign.py:52
 msgid "Duplicate Reviewer"
-msgstr ""
+msgstr "Évaluateur en double"
 
 #: hrms/payroll/doctype/salary_withholding/salary_withholding.py:71
 msgid "Duplicate Salary Withholding"
@@ -4166,11 +4163,11 @@ msgstr "Prélèvement à la source en double"
 
 #: hrms/hr/doctype/job_profile/job_profile.py:43
 msgid "Duplicate Skill"
-msgstr ""
+msgstr "Compétence en double"
 
 #: hrms/hr/doctype/succession_plan/succession_plan.py:51
 msgid "Duplicate Successor"
-msgstr ""
+msgstr "Successeur en double"
 
 #: frontend/src/views/scan/Form.vue:85
 msgctxt "HRMS Scan"
@@ -4180,7 +4177,7 @@ msgstr "Dupliquer en minuteur"
 #. Option for the 'Delivery Mode' (Select) field in DocType 'Training Event'
 #: hrms/hr/doctype/training_event/training_event.json
 msgid "E-learning"
-msgstr ""
+msgstr "E-learning"
 
 #: hrms/public/js/utils/index.js:208
 #, python-brace-format
@@ -4314,11 +4311,11 @@ msgstr "Modifier les taxes liées aux dépenses"
 
 #: dokosrh/src/components/recruitment/JobOpeningDialog.vue:80
 msgid "Edit job opening"
-msgstr ""
+msgstr "Modifier l’offre d’emploi"
 
 #: dokosrh/src/components/profile/ProfileSettingsDialog.vue:82
 msgid "Edit your user and employee details."
-msgstr ""
+msgstr "Modifiez vos informations utilisateur et vos informations d’employé."
 
 # | msgid "Effective from"
 #. Label of the effective_from (Date) field in DocType 'Leave Policy
@@ -4367,7 +4364,7 @@ msgstr "Envoi des fiches de paie à l'employé par email en fonction de l'email 
 
 #: hrms/regional/france/hr/professional_review.py:38
 msgid "Employability"
-msgstr ""
+msgstr "Employabilité"
 
 #: hrms/payroll/report/bank_remittance/bank_remittance.py:40
 msgid "Employee A/C Number"
@@ -4564,12 +4561,12 @@ msgstr "Détails des employés"
 #. Name of a DocType
 #: hrms/hr/doctype/employee_document/employee_document.json
 msgid "Employee Document"
-msgstr ""
+msgstr "Document employé"
 
 #. Name of a DocType
 #: hrms/hr/doctype/employee_document_type/employee_document_type.json
 msgid "Employee Document Type"
-msgstr ""
+msgstr "Type de document employé"
 
 # | msgid "Employee Emails"
 #. Label of the employee_emails (Small Text) field in DocType 'Training Event'
@@ -4648,7 +4645,7 @@ msgstr "Echelon des employés"
 
 #: dokosrh/src/data/areas/people.js:128
 msgid "Employee Grades"
-msgstr ""
+msgstr "Catégories d’employés"
 
 #. Name of a DocType
 #. Label of a Link in the Tenure Workspace
@@ -4660,7 +4657,7 @@ msgstr "Griefs des employés"
 
 #: dokosrh/src/data/areas/people.js:122
 msgid "Employee Groups"
-msgstr ""
+msgstr "Groupes d’employés"
 
 #. Name of a DocType
 #: hrms/hr/doctype/employee_health_insurance/employee_health_insurance.json
@@ -4968,28 +4965,28 @@ msgstr "L'employé peut être nommé par l'ID de l'employé si vous en attribuez
 
 #: dokosrh/src/components/people/EmployeeDialog.vue:47
 msgid "Employee created"
-msgstr ""
+msgstr "Employé créé"
 
 #. Description of the 'Side' (Select) field in DocType 'Employee Document Type'
 #: hrms/hr/doctype/employee_document_type/employee_document_type.json
 msgid "Employee documents are supplied by the employee; Employer documents are produced by the company."
-msgstr ""
+msgstr "Les documents employés sont fournis par l’employé ; les documents employeur sont produits par l’entreprise."
 
 #: hrms/hr/doctype/employee_document/employee_document.py:237
 msgid "Employee documents expiring soon"
-msgstr ""
+msgstr "Documents des employés arrivant bientôt à expiration"
 
 #: dokosrh/src/pages/EmployeeDetail.vue:254
 msgid "Employee file"
-msgstr ""
+msgstr "Dossier de l’employé"
 
 #: dokosrh/src/data/areas/lifecycle.js:39
 msgid "Employee lifecycle"
-msgstr ""
+msgstr "Cycle de vie de l’employé"
 
 #: dokosrh/src/components/lifecycle/LifecycleDashboard.vue:81
 msgid "Employee lifecycle overview"
-msgstr ""
+msgstr "Vue d’ensemble du cycle de vie de l’employé"
 
 #. Label of the employee_name (Data) field in DocType 'Leave Policy Assignment'
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
@@ -5077,7 +5074,7 @@ msgstr "Employé {0} introuvable dans les participants à la formation."
 
 #: hrms/hr/doctype/training_request/training_request.py:77
 msgid "Employee {0} not found."
-msgstr ""
+msgstr "Employé {0} introuvable."
 
 #: hrms/hr/doctype/attendance/attendance.py:226
 #, python-brace-format
@@ -5148,7 +5145,7 @@ msgstr "Les employés ne peuvent pas se donner d'évaluation à eux-même. Veuil
 
 #: hrms/hr/report/skill_gap_analysis/skill_gap_analysis.py:310
 msgid "Employees concerned"
-msgstr ""
+msgstr "Employés concernés"
 
 #. Label of the half_marked_employees_html (HTML) field in DocType 'Employee
 #. Attendance Tool'
@@ -5168,30 +5165,30 @@ msgstr "Employés en congé aujourd'hui"
 
 #: dokosrh/src/components/people/DocumentComplianceOverview.vue:583
 msgid "Employees still need to provide this document"
-msgstr ""
+msgstr "Les employés doivent encore fournir ce document"
 
 #: hrms/hr/doctype/hr_settings/hr_settings.py:125
 #, python-brace-format
 msgid "Employees will miss holiday reminders from {} until {}. <br> Do you want to proceed with this change?"
-msgstr "Les employés ne recevront pas les rappels des Fêtes de {} à {}. <br> Voulez-vous procéder à ce changement?"
+msgstr "Les employés ne recevront pas les rappels de jours fériés du {} au {}. <br> Voulez-vous procéder à ce changement ?"
 
 #: dokosrh/src/data/areas/skills.js:25
 msgid "Employees with gaps"
-msgstr ""
+msgstr "Employés présentant des écarts"
 
 #: dokosrh/src/data/recordViews.js:769
 msgid "Employees with this profile"
-msgstr ""
+msgstr "Employés avec ce profil"
 
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.js:167
 #, python-brace-format
 msgid "Employees without Feedback: {0}"
-msgstr "Employés sans évaluation: {0}"
+msgstr "Employés sans évaluation : {0}"
 
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.js:171
 #, python-brace-format
 msgid "Employees without Goals: {0}"
-msgstr "Employés sans objectifs: {0}"
+msgstr "Employés sans objectifs : {0}"
 
 #. Name of a report
 #. Label of a Link in the Leaves Workspace
@@ -5209,7 +5206,7 @@ msgstr "Employés travaillant un jour férié"
 #: hrms/hr/doctype/employee_document/employee_document.json
 #: hrms/hr/doctype/employee_document_type/employee_document_type.json
 msgid "Employer"
-msgstr ""
+msgstr "Employeur"
 
 #. Option for the 'Type' (Select) field in DocType 'Salary Component'
 #: hrms/payroll/doctype/salary_component/salary_component.json
@@ -5224,7 +5221,7 @@ msgstr "Cotisations patronales"
 
 #: dokosrh/src/components/people/DocumentComplianceOverview.vue:586
 msgid "Employer still needs to provide this document"
-msgstr ""
+msgstr "L’employeur doit encore fournir ce document"
 
 # | msgid "Employment Contract Leaves"
 #. Name of a DocType
@@ -5248,13 +5245,13 @@ msgstr "Type de contrat de travail"
 
 #: dokosrh/src/data/areas/lifecycle.js:215
 msgid "Employment Contract Types"
-msgstr ""
+msgstr "Types de contrat de travail"
 
 #. Label of the employment_period_tab (Tab Break) field in DocType 'Employment
 #. Contract'
 #: hrms/hr/doctype/employment_contract/employment_contract.json
 msgid "Employment Period"
-msgstr "Période d'embauche"
+msgstr "Période d'emploi"
 
 #. Label of the employment_type (Link) field in DocType 'Employee Attendance
 #. Tool'
@@ -5279,19 +5276,19 @@ msgstr "Type de poste"
 
 #: dokosrh/src/data/areas/people.js:135
 msgid "Employment Types"
-msgstr ""
+msgstr "Types de poste"
 
 #: dokosrh/src/components/recruitment/JobOpeningDialog.vue:98
 msgid "Employment type"
-msgstr ""
+msgstr "Type de poste"
 
 #: dokosrh/src/components/recruitment/OnboardingBoard.vue:100
 msgid "En attente"
-msgstr ""
+msgstr "En attente"
 
 #: dokosrh/src/components/recruitment/OnboardingBoard.vue:150
 msgid "En cours"
-msgstr ""
+msgstr "En cours"
 
 # | msgid "Enable Auto Attendance"
 #. Label of the enable_auto_attendance (Check) field in DocType 'Shift Type'
@@ -5372,11 +5369,11 @@ msgstr "Seuil de jours d'encaissement"
 
 #: dokosrh/src/data/areas/leaves.js:124
 msgid "Encashments"
-msgstr ""
+msgstr "Indemnités de congés"
 
 #: dokosrh/src/data/areas/leaves.js:21
 msgid "Encashments this month"
-msgstr ""
+msgstr "Indemnités de congés ce mois-ci"
 
 # | msgid "Encrypt Salary Slips in Emails"
 #. Label of the encrypt_salary_slips_in_emails (Check) field in DocType
@@ -5405,7 +5402,7 @@ msgstr "L'heure de fin ne peut pas être avant l'heure de début"
 
 #: dokosrh/src/components/training/TrainingDashboard.vue:590
 msgid "Engagé"
-msgstr ""
+msgstr "Engagé"
 
 #: hrms/hr/doctype/leave_adjustment/leave_adjustment.py:74
 msgid "Enter a non-zero value to adjust."
@@ -5481,24 +5478,24 @@ msgstr "Erreur pendant l'évaluation du {doctype} {doclink} à la ligne {row_id}
 #: hrms/hr/doctype/job_profile_skill/job_profile_skill.json
 #: hrms/hr/report/skill_gap_analysis/skill_gap_analysis.py:84
 msgid "Essential"
-msgstr ""
+msgstr "Essentiel"
 
 #: hrms/hr/report/skill_gap_analysis/skill_gap_analysis.js:45
 msgid "Essential Skills Only"
-msgstr ""
+msgstr "Compétences essentielles uniquement"
 
 #: dokosrh/src/components/skills/SkillGapTab.vue:90
 msgid "Essential skills only"
-msgstr ""
+msgstr "Compétences essentielles uniquement"
 
 #. Description of the 'Essential' (Check) field in DocType 'Job Profile Skill'
 #: hrms/hr/doctype/job_profile_skill/job_profile_skill.json
 msgid "Essential skills weigh more in the skill gap analysis."
-msgstr ""
+msgstr "Les compétences essentielles ont davantage de poids dans l’analyse des écarts de compétences."
 
 #: dokosrh/src/data/areas/training.js:127 dokosrh/src/data/recordViews.js:958
 msgid "Estimated"
-msgstr ""
+msgstr "Estimé"
 
 # | msgid "Estimated Cost Per Position"
 #. Label of the estimated_cost_per_position (Currency) field in DocType
@@ -5509,11 +5506,11 @@ msgstr "Coût estimé par poste"
 
 #: dokosrh/src/data/recordViews.js:989
 msgid "Estimated cost"
-msgstr ""
+msgstr "Coût estimé"
 
 #: dokosrh/src/pages/MyTraining.vue:360
 msgid "Evaluate"
-msgstr ""
+msgstr "Évaluer"
 
 #: hrms/overrides/dashboard_overrides.py:60
 msgid "Evaluation"
@@ -5596,7 +5593,7 @@ msgstr "Toutes les semaines"
 
 #: dokosrh/src/components/skills/SkillGapTab.vue:105
 msgid "Everyone meets the level their job profile requires — or no job profile defines required skills yet."
-msgstr ""
+msgstr "Tout le monde atteint le niveau requis par son profil de poste — ou aucun profil de poste ne définit encore de compétences requises."
 
 #: hrms/controllers/employee_reminders.py:218
 msgid "Everyone, let’s congratulate them on their work anniversary!"
@@ -5734,7 +5731,7 @@ msgstr "Exit Interview {0} existe déjà pour l'employé : {1}"
 
 #: dokosrh/src/data/areas/lifecycle.js:142
 msgid "Exit Interviews"
-msgstr ""
+msgstr "Entretiens de départ"
 
 #. Label of the exit_questionnaire_section (Section Break) field in DocType
 #. 'Exit Interview'
@@ -5771,7 +5768,7 @@ msgstr "Formulaire web de questionnaire de départ"
 
 #: dokosrh/src/data/recordViews.js:568
 msgid "Exit interview"
-msgstr ""
+msgstr "Entretien de départ"
 
 #. Label of a quick_list in the Tenure Workspace
 #: hrms/hr/workspace/tenure/tenure.json
@@ -5817,7 +5814,7 @@ msgstr "Compétences attendues"
 
 #: dokosrh/src/data/areas/recruitment.js:350
 msgid "Expected by"
-msgstr ""
+msgstr "Prévu pour"
 
 # | msgid "Leave Approver"
 #. Name of a role
@@ -5872,7 +5869,7 @@ msgstr "Type de note de frais"
 
 #: dokosrh/src/data/areas/expenses.js:119
 msgid "Expense Claim Types"
-msgstr ""
+msgstr "Types de notes de frais"
 
 #: hrms/hr/doctype/vehicle_log/vehicle_log.py:90
 #, python-brace-format
@@ -5937,11 +5934,11 @@ msgstr "Type de dépense"
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:65
 msgid "Expense claim submitted"
-msgstr ""
+msgstr "Note de frais soumise"
 
 #: dokosrh/src/pages/Expense.vue:39
 msgid "Expense claim withdrawn"
-msgstr ""
+msgstr "Note de frais retirée"
 
 # | msgid "Expenses & Advances"
 #. Label of the expenses_and_advances_tab (Tab Break) field in DocType 'Expense
@@ -5958,11 +5955,11 @@ msgstr "Paramètres des notes de frais"
 
 #: dokosrh/src/data/areas/expenses.js:115
 msgid "Expenses setup"
-msgstr ""
+msgstr "Configuration des notes de frais"
 
 #: hrms/setup.py:515
 msgid "Expert"
-msgstr ""
+msgstr "Expert"
 
 #: hrms/hr/doctype/leave_allocation/leave_allocation.js:42
 msgid "Expire Allocation"
@@ -5987,7 +5984,7 @@ msgstr "Congé(s) expiré(s)"
 
 #: dokosrh/src/components/employee/EmployeeDocumentsTab.vue:28
 msgid "Expires soon"
-msgstr ""
+msgstr "Expire bientôt"
 
 # | msgid "Exemption"
 #. Label of the explanation (Small Text) field in DocType 'Attendance Request'
@@ -5998,16 +5995,16 @@ msgstr "Explication"
 
 #: hrms/public/js/hierarchy_chart/hierarchy_chart_desktop.js:136
 msgid "Exporting..."
-msgstr "Export..."
+msgstr "Exportation..."
 
 #. Label of the section_risk (Section Break) field in DocType 'Succession Plan'
 #: hrms/hr/doctype/succession_plan/succession_plan.json
 msgid "Exposure"
-msgstr ""
+msgstr "Exposition"
 
 #: dokosrh/src/components/training/TrainingDashboard.vue:123
 msgid "Faible"
-msgstr ""
+msgstr "Faible"
 
 #: hrms/hr/utils.py:982 hrms/public/js/utils/index.js:143
 #, python-brace-format
@@ -6068,7 +6065,7 @@ msgstr "Échec de l'allocation automatique des congés acquis"
 
 #: dokosrh/src/data/areas/skills.js:48 dokosrh/src/data/areas/talent.js:95
 msgid "Family"
-msgstr ""
+msgstr "Famille"
 
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:37
 #: hrms/public/js/salary_slip_deductions_report_filters.js:20
@@ -6086,15 +6083,15 @@ msgstr "Février"
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json
 #: hrms/hr/doctype/feedback_campaign/feedback_campaign.json
 msgid "Feedback Campaign"
-msgstr ""
+msgstr "Campagne d’évaluation"
 
 #: hrms/hr/report/appraisal_overview/appraisal_overview.py:48
 msgid "Feedback Count"
-msgstr "Décompte de commentaire"
+msgstr "Nombre d’évaluations"
 
 #: dokosrh/src/data/areas/performance.js:147
 msgid "Feedback Criteria"
-msgstr ""
+msgstr "Critères d’évaluation"
 
 # | msgid "Feedback HTML"
 #. Label of the feedback_html (HTML) field in DocType 'Appraisal'
@@ -6120,7 +6117,7 @@ msgstr "Modèle de notification de rappel de feedback"
 #. Name of a DocType
 #: hrms/hr/doctype/feedback_reviewer/feedback_reviewer.json
 msgid "Feedback Reviewer"
-msgstr ""
+msgstr "Évaluateur"
 
 #: hrms/hr/report/appraisal_overview/appraisal_overview.py:124
 msgid "Feedback Score"
@@ -6147,15 +6144,15 @@ msgstr "Une évaluation ne peut ps être enregistrée lorsqu'un employé est abs
 
 #: dokosrh/src/data/recordViews.js:735
 msgid "Feedback collected"
-msgstr ""
+msgstr "Évaluations recueillies"
 
 #: dokosrh/src/data/recordViews.js:639 dokosrh/src/data/recordViews.js:660
 msgid "Feedback received"
-msgstr ""
+msgstr "Évaluations reçues"
 
 #: dokosrh/src/data/recordViews.js:638
 msgid "Feedback score"
-msgstr ""
+msgstr "Score d’évaluation"
 
 #: hrms/public/js/performance/performance_feedback.js:120
 #, python-brace-format
@@ -6164,7 +6161,7 @@ msgstr "Commentaire {0} ajouté avec succès"
 
 #: dokosrh/src/components/people/EmployeeDialog.vue:70
 msgid "Female"
-msgstr ""
+msgstr "Femme"
 
 # | msgid "Leave Allocation"
 #. Label of the fetch_geolocation (Button) field in DocType 'Employee Checkin'
@@ -6205,7 +6202,7 @@ msgstr "Prévisualisation du fichier"
 
 #: dokosrh/src/components/area/ResourceFormDialog.vue:509
 msgid "File uploaded successfully"
-msgstr ""
+msgstr "Fichier téléversé avec succès"
 
 #: hrms/hr/doctype/leave_application/leave_application.js:99
 #: hrms/hr/doctype/leave_encashment/leave_encashment.js:60
@@ -6261,15 +6258,15 @@ msgstr "Formule de calcul du score final"
 
 #: dokosrh/src/data/recordViews.js:636
 msgid "Final score"
-msgstr ""
+msgstr "Score final"
 
 #: dokosrh/src/data/areas/people.js:20
 msgid "Find your employees and manage the essential information about your teams."
-msgstr ""
+msgstr "Trouvez vos employés et gérez les informations essentielles de vos équipes."
 
 #: dokosrh/src/pages/Home.vue:64
 msgid "Find your requests, leave, expenses, and useful everyday information."
-msgstr ""
+msgstr "Retrouvez vos demandes, vos congés, vos notes de frais et les informations utiles au quotidien."
 
 #. Option for the 'Working Hours Calculation Based On' (Select) field in
 #. DocType 'Shift Type'
@@ -6289,11 +6286,11 @@ msgstr "Prénom "
 
 #: dokosrh/src/components/area/ListFilter.vue:191
 msgid "First condition"
-msgstr ""
+msgstr "Première condition"
 
 #: dokosrh/src/components/people/EmployeeDialog.vue:62
 msgid "First name"
-msgstr ""
+msgstr "Prénom"
 
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1575
 #, python-brace-format
@@ -6349,7 +6346,7 @@ msgstr "En attente de la fiche de règlement final"
 
 #: dokosrh/src/components/recruitment/OnboardingBoard.vue:71
 msgid "Follow employee onboarding currently in progress."
-msgstr ""
+msgstr "Suivez les intégrations des employés actuellement en cours."
 
 #. Label of the follow_via_email (Check) field in DocType 'Leave Application'
 #: hrms/hr/doctype/leave_application/leave_application.json
@@ -6382,7 +6379,7 @@ msgstr "Pour chaque congé pris, si vous payez, par exemple, 50% du salaire quot
 
 #: dokosrh/src/data/areas/recruitment.js:388
 msgid "For designation"
-msgstr ""
+msgstr "Pour le poste"
 
 #: frontend/src/views/Login.vue:77
 msgid "Forgot Password?"
@@ -6487,7 +6484,7 @@ msgstr "Les dates de début et de fin sont obligatoires pour les salaires additi
 
 #: dokosrh/src/data/areas/lifecycle.js:97
 msgid "From company"
-msgstr ""
+msgstr "De l’entreprise"
 
 #: hrms/hr/utils.py:201
 msgid "From date can not be less than employee's joining date"
@@ -6500,12 +6497,12 @@ msgstr "La date de début ne peut pas être inférieure à la date d'embauche de
 #: dokosrh/src/components/people/DocumentComplianceOverview.vue:442
 #: dokosrh/src/components/people/DocumentComplianceOverview.vue:544
 msgid "From employees"
-msgstr ""
+msgstr "Des employés"
 
 #: dokosrh/src/components/people/DocumentComplianceOverview.vue:469
 #: dokosrh/src/components/people/DocumentComplianceOverview.vue:545
 msgid "From employer"
-msgstr ""
+msgstr "De l’employeur"
 
 #: hrms/hr/doctype/leave_type/leave_type.js:54
 msgid "From here, you can enable encashment for the balance leaves."
@@ -6518,7 +6515,7 @@ msgstr "De {0} à {1}"
 
 #: dokosrh/src/components/leave/LeaveCalendar.vue:243
 msgid "From → To"
-msgstr ""
+msgstr "Du → Au"
 
 #. Label of the from_year (Int) field in DocType 'Gratuity Rule Slab'
 #: hrms/payroll/doctype/gratuity_rule_slab/gratuity_rule_slab.json
@@ -6553,7 +6550,7 @@ msgstr "Qté Carburant"
 
 #: dokosrh/src/data/recordViews.js:583
 msgid "Full & final"
-msgstr ""
+msgstr "Solde de tout compte"
 
 #. Name of a DocType
 #: hrms/hr/doctype/full_and_final_asset/full_and_final_asset.json
@@ -6577,7 +6574,7 @@ msgstr "Entièrement commandité"
 
 #: dokosrh/src/components/AppSidebar.vue:159
 msgid "Functions"
-msgstr ""
+msgstr "Fonctions"
 
 #. Label of the funded_amount (Currency) field in DocType 'Travel Request
 #. Costing'
@@ -6587,7 +6584,7 @@ msgstr "Montant financé"
 
 #: dokosrh/src/data/areas/expenses.js:92
 msgid "Funding"
-msgstr ""
+msgstr "Financement"
 
 # | msgid "Future Income Tax"
 #. Label of the future_income_tax_deductions (Currency) field in DocType
@@ -6608,11 +6605,11 @@ msgstr "Compte de gain/perte"
 #: dokosrh/src/components/skills/SkillGapTab.vue:126
 #: hrms/hr/report/skill_gap_analysis/skill_gap_analysis.py:102
 msgid "Gap"
-msgstr ""
+msgstr "Écart"
 
 #: dokosrh/src/data/areas/skills.js:26
 msgid "Gaps on essential skills"
-msgstr ""
+msgstr "Écarts sur les compétences essentielles"
 
 #. Name of the Dashboard Chart'Gender Diversity Ratio'
 #: hrms/hr/dashboard_chart/gender_diversity_ratio/gender_diversity_ratio.json
@@ -6622,7 +6619,7 @@ msgstr "Ratio de diversité de genre"
 #: dokosrh/src/components/analytics/HeadcountTab.vue:166
 #: dokosrh/src/components/analytics/HeadcountTab.vue:175
 msgid "Gender split"
-msgstr ""
+msgstr "Répartition par genre"
 
 #. Label of the geolocation (Geolocation) field in DocType 'Employee Checkin'
 #. Label of the geolocation (Geolocation) field in DocType 'Shift Location'
@@ -6676,7 +6673,7 @@ msgstr "Installez l'application sur votre iPhone pour un accès rapide & une mei
 #. Description of a DocType
 #: hrms/hr/doctype/skill_proficiency_level/skill_proficiency_level.json
 msgid "Gives a meaning to each step of the proficiency rating used on Employee Skill and Job Profile Skill."
-msgstr ""
+msgstr "Donne une signification à chaque niveau de maîtrise utilisé pour les compétences des employés et les compétences des profils de poste."
 
 #. Option for the 'Meal Preference' (Select) field in DocType 'Travel
 #. Itinerary'
@@ -6735,11 +6732,11 @@ msgstr "Objectif mis à jour avec succès"
 
 #: dokosrh/src/data/areas/performance.js:19
 msgid "Goals in progress"
-msgstr ""
+msgstr "Objectifs en cours"
 
 #: dokosrh/src/data/recordViews.js:645
 msgid "Goals in this cycle"
-msgstr ""
+msgstr "Objectifs de ce cycle"
 
 # | msgid "Leave granted Successfully"
 #: hrms/hr/doctype/goal/goal_list.js:129
@@ -6827,12 +6824,12 @@ msgstr "Type de grief"
 
 #: dokosrh/src/data/areas/lifecycle.js:209
 msgid "Grievance Types"
-msgstr ""
+msgstr "Types de griefs"
 
 #: dokosrh/src/components/AppSidebar.vue:248
 #: dokosrh/src/data/areas/lifecycle.js:158
 msgid "Grievances"
-msgstr ""
+msgstr "Griefs"
 
 #: hrms/payroll/report/income_tax_computation/income_tax_computation.py:646
 msgid "Gross Earnings"
@@ -6882,7 +6879,7 @@ msgstr "L'avancement des groupes d'objectifs est calculé automatiquement sur la
 #. Description of the 'Job Family' (Data) field in DocType 'Job Profile'
 #: hrms/hr/doctype/job_profile/job_profile.json
 msgid "Group of related jobs, e.g. Engineering, Finance, Sales."
-msgstr ""
+msgstr "Groupe de métiers similaires, par exemple Ingénierie, Finance, Ventes."
 
 # | msgid "HRMS"
 #: dokosrh/src/components/AppSidebar.vue:125 dokosrh/src/data/areas/hr.js:9
@@ -6900,11 +6897,11 @@ msgstr "Paramètres RH et Paie"
 
 #: dokosrh/src/components/AppSidebar.vue:132
 msgid "HR Dashboard"
-msgstr ""
+msgstr "Tableau de bord RH"
 
 #: dokosrh/src/pages/Requests.vue:56
 msgid "HR Requests"
-msgstr ""
+msgstr "Demandes RH"
 
 #. Name of a DocType
 #. Label of a Link in the HR Setup Workspace
@@ -6927,11 +6924,11 @@ msgstr "Configuration RH"
 
 #: dokosrh/src/components/dashboard/HRDashboard.vue:322
 msgid "HR actions to process"
-msgstr ""
+msgstr "Actions RH à traiter"
 
 #: dokosrh/src/pages/Requests.vue:67
 msgid "HR request management is not enabled"
-msgstr ""
+msgstr "La gestion des demandes RH n’est pas activée"
 
 #. Default value of the naming_series (Select) field in DocType 'Expense Claim'
 #: hrms/hr/doctype/expense_claim/expense_claim.json
@@ -7000,7 +6997,7 @@ msgstr "Demi-journées"
 #: dokosrh/src/components/leave/LeaveRequestDialog.vue:99
 #: dokosrh/src/data/recordViews.js:240
 msgid "Half day"
-msgstr ""
+msgstr "Demi-journée"
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:55
 msgid "Half day date should be in between from date and to date"
@@ -7008,7 +7005,7 @@ msgstr "La date de la demi-journée doit être comprise entre la date de début 
 
 #: hrms/setup.py:511
 msgid "Handles complex situations and guides others."
-msgstr ""
+msgstr "Gère des situations complexes et accompagne les autres."
 
 #. Label of the has_certificate (Check) field in DocType 'Training Event'
 #: hrms/hr/doctype/training_event/training_event.json
@@ -7020,24 +7017,24 @@ msgstr "A un certificat"
 #: hrms/hr/doctype/employee_document/employee_document.json
 #: hrms/hr/doctype/employee_document_type/employee_document_type.json
 msgid "Has Expiry"
-msgstr ""
+msgstr "A une date d’expiration"
 
 #: dokosrh/src/components/training/TrainingDashboard.vue:121
 msgid "Haute"
-msgstr ""
+msgstr "Haute"
 
 #. Name of a report
 #: hrms/hr/report/headcount_movements/headcount_movements.json
 msgid "Headcount Movements"
-msgstr ""
+msgstr "Évolution des effectifs"
 
 #: dokosrh/src/components/analytics/HeadcountTab.vue:97
 msgid "Headcount analytics appear once employees have joining dates on record."
-msgstr ""
+msgstr "Les analyses des effectifs apparaîtront une fois que les dates d’embauche des employés seront renseignées."
 
 #: dokosrh/src/components/analytics/HeadcountTab.vue:110
 msgid "Headcount evolution"
-msgstr ""
+msgstr "Évolution des effectifs"
 
 #: hrms/setup.py:105
 msgid "Health Insurance"
@@ -7059,11 +7056,11 @@ msgstr "Fournisseur d'assurance santé"
 
 #: dokosrh/src/data/areas/performance.js:123
 msgid "Held On"
-msgstr ""
+msgstr "Tenu le"
 
 #: dokosrh/src/pages/Home.vue:60
 msgid "Hello, {0}"
-msgstr ""
+msgstr "Bonjour, {0}"
 
 #: hrms/controllers/employee_reminders.py:74
 #, python-brace-format
@@ -7079,21 +7076,21 @@ msgstr "Bonjour, {0} 👋"
 #. Campaign'
 #: hrms/hr/doctype/feedback_campaign/feedback_campaign.json
 msgid "Hide who said what in the results. Cannot be changed once the campaign is launched — reviewers answer on the basis of the promise made to them."
-msgstr ""
+msgstr "Masque l’auteur de chaque commentaire dans les résultats. Ne peut pas être modéifié une fois la campagne lancée — les évaluateurs répondent sur la base de l’engagement qui leur a été fait."
 
 #. Label of the is_high_potential (Check) field in DocType 'Talent Review'
 #: dokosrh/src/data/areas/talent.js:76
 #: hrms/hr/doctype/talent_review/talent_review.json
 msgid "High Potential"
-msgstr ""
+msgstr "Haut potentiel"
 
 #: dokosrh/src/data/recordViews.js:888
 msgid "High potential"
-msgstr ""
+msgstr "Haut potentiel"
 
 #: dokosrh/src/data/areas/talent.js:26
 msgid "High potentials"
-msgstr ""
+msgstr "Hauts potentiels"
 
 #: hrms/hr/dashboard_chart_source/hiring_vs_attrition_count/hiring_vs_attrition_count.py:55
 msgid "Hiring Count"
@@ -7147,7 +7144,7 @@ msgstr "Liste de jours fériés pour congé facultatif"
 
 #: dokosrh/src/data/areas/leaves.js:141
 msgid "Holiday Lists"
-msgstr ""
+msgstr "Listes de jours fériés"
 
 #. Name of the Number Card'Holidays in this month'
 #. Label of a number card in the Leaves Workspace
@@ -7167,7 +7164,7 @@ msgstr "Jours fériés de la semaine."
 
 #: dokosrh/src/components/training/TrainingDashboard.vue:254
 msgid "Horaire"
-msgstr ""
+msgstr "Horaire"
 
 #. Label of the horizontal_break (HTML) field in DocType 'Employee Attendance
 #. Tool'
@@ -7202,35 +7199,35 @@ msgstr "Les dates de location du logement doivent être au moins à 15 jours d'i
 #. Plan'
 #: hrms/hr/doctype/succession_plan/succession_plan.json
 msgid "How likely the incumbent is to leave the position."
-msgstr ""
+msgstr "Probabilité que la personne actuellement en poste quitte son poste."
 
 #. Description of the 'Retention (months)' (Int) field in DocType 'Employee
 #. Document Type'
 #: hrms/hr/doctype/employee_document_type/employee_document_type.json
 msgid "How long the document must be kept after the employee leaves. Informational."
-msgstr ""
+msgstr "Durée pendant laquelle le document doit être conservé après le départ de l’employé. À titre informatif."
 
 #. Description of the 'Impact of Loss' (Select) field in DocType 'Succession
 #. Plan'
 #: hrms/hr/doctype/succession_plan/succession_plan.json
 msgid "How much their departure would disrupt the organisation."
-msgstr ""
+msgstr "Dans quelle mesure leur départ perturberait l’organisation."
 
 #. Description of the 'Readiness' (Select) field in DocType 'Succession
 #. Candidate'
 #: hrms/hr/doctype/succession_candidate/succession_candidate.json
 msgid "How soon this person could take over."
-msgstr ""
+msgstr "Dans combien de temps cette personne pourrait prendre le relais."
 
 #. Description of the 'Delivery Mode' (Select) field in DocType 'Training
 #. Event'
 #: hrms/hr/doctype/training_event/training_event.json
 msgid "How the session is delivered."
-msgstr ""
+msgstr "Mode de déroulement de la session."
 
 #: dokosrh/src/data/areas/people.js:141
 msgid "ID Document Types"
-msgstr ""
+msgstr "Types de pièces d’identité"
 
 #: hrms/payroll/report/salary_payments_via_ecs/salary_payments_via_ecs.py:62
 msgid "IFSC"
@@ -7262,7 +7259,7 @@ msgstr "Type de document d'identification"
 
 #: hrms/setup.py:523
 msgid "Identity Document"
-msgstr ""
+msgstr "Pièce d’identité"
 
 #: hrms/regional/france/setup.py:108
 msgid "If checked the associated leave request will be calculated in business days"
@@ -7443,11 +7440,11 @@ msgstr "Si vous utilisez les prêts dans les fiches de paie, veuillez installer 
 #. Label of the impact_of_loss (Select) field in DocType 'Succession Plan'
 #: hrms/hr/doctype/succession_plan/succession_plan.json
 msgid "Impact of Loss"
-msgstr ""
+msgstr "Impact de la perte"
 
 #: dokosrh/src/data/recordViews.js:839
 msgid "Impact of loss"
-msgstr ""
+msgstr "Impact de la perte"
 
 #. Label of the in_time (Datetime) field in DocType 'Attendance'
 #: hrms/hr/doctype/attendance/attendance.json
@@ -7617,16 +7614,16 @@ msgstr "Allocation de pondération incorrecte"
 #: dokosrh/src/data/recordViews.js:871
 #: hrms/hr/doctype/succession_plan/succession_plan.json
 msgid "Incumbent"
-msgstr ""
+msgstr "Titulaire"
 
 #. Label of the incumbent_name (Data) field in DocType 'Succession Plan'
 #: hrms/hr/doctype/succession_plan/succession_plan.json
 msgid "Incumbent Name"
-msgstr ""
+msgstr "Nom du titulaire"
 
 #: dokosrh/src/data/recordViews.js:848
 msgid "Incumbent's talent reviews"
-msgstr ""
+msgstr "Évaluations des talents du titulaire"
 
 #. Description of the 'Non-Encashable Leaves' (Int) field in DocType 'Leave
 #. Type'
@@ -7675,7 +7672,7 @@ msgstr "Compte de revenus des intérêts"
 
 #: dokosrh/src/pages/TrainingProgramDetail.vue:164
 msgid "Interested in this training?"
-msgstr ""
+msgstr "Cette formation vous intéresse ?"
 
 #. Option for the 'Level' (Select) field in DocType 'Training Event'
 #: hrms/hr/doctype/training_event/training_event.json
@@ -7776,7 +7773,7 @@ msgstr "Entretien re-planifié avec succès"
 
 #: dokosrh/src/data/areas/recruitment.js:417
 msgid "Interview Rounds"
-msgstr ""
+msgstr "Étapes d’entretien"
 
 #: hrms/hr/doctype/interview_feedback/interview_feedback.py:61
 msgid "Interview Scheduled Date"
@@ -7836,11 +7833,11 @@ msgstr "Le type d'entretien {0} est uniquement pour le poste {1}. Le candidat a 
 
 #: dokosrh/src/data/areas/recruitment.js:410
 msgid "Interview Types"
-msgstr ""
+msgstr "Types d’entretien"
 
 #: dokosrh/src/data/recordViews.js:396
 msgid "Interview feedback"
-msgstr ""
+msgstr "Retour d’entretien"
 
 #: hrms/hr/doctype/job_applicant/job_applicant.js:205
 msgid "Interview scheduled successfully"
@@ -7848,16 +7845,16 @@ msgstr "L'entretien a été planifié avec succès"
 
 #: dokosrh/src/pages/ApplicantDetail.vue:1247
 msgid "Interview timeline"
-msgstr ""
+msgstr "Historique des entretiens"
 
 #: dokosrh/src/components/recruitment/CandidatePipeline.vue:41
 msgid "Interview to schedule"
-msgstr ""
+msgstr "Entretien à planifier"
 
 #: dokosrh/src/components/recruitment/ScheduleInterviewDialog.vue:234
 #: dokosrh/src/pages/ApplicantDetail.vue:1405
 msgid "Interview type"
-msgstr ""
+msgstr "Type d’entretien"
 
 # | msgid "No Interview has been scheduled."
 #: hrms/hr/doctype/interview/interview.py:132
@@ -7909,11 +7906,11 @@ msgstr "Entretiens (Cette semaine)"
 
 #: dokosrh/src/data/recordViews.js:495
 msgid "Interviews behind this offer"
-msgstr ""
+msgstr "Entretiens liés à cette offre"
 
 #: dokosrh/src/components/recruitment/CandidatePipeline.vue:46
 msgid "Interviews in progress"
-msgstr ""
+msgstr "Entretiens en cours"
 
 #: hrms/payroll/doctype/salary_component/salary_component.py:113
 #: hrms/payroll/doctype/salary_component/salary_component.py:127
@@ -7951,7 +7948,7 @@ msgstr "Écriture de grand livre de congés invalide"
 
 #: hrms/hr/doctype/skill_proficiency_level/skill_proficiency_level.py:78
 msgid "Invalid Level"
-msgstr ""
+msgstr "Niveau invalide"
 
 #: hrms/payroll/doctype/salary_structure/salary_structure.py:322
 #, python-brace-format
@@ -7960,11 +7957,11 @@ msgstr "Compte de paie invalide. La devise du compte doit être {0} ou {1}"
 
 #: hrms/hr/doctype/training_plan/training_plan.py:42
 msgid "Invalid Period"
-msgstr ""
+msgstr "Période invalide"
 
 #: hrms/hr/doctype/feedback_campaign/feedback_campaign.py:64
 msgid "Invalid Reviewer"
-msgstr ""
+msgstr "Évaluateur invalide"
 
 #: hrms/hr/doctype/shift_type/shift_type.py:87
 #: hrms/hr/doctype/shift_type/shift_type.py:96
@@ -7973,15 +7970,15 @@ msgstr "Heures de poste invalides"
 
 #: hrms/hr/doctype/succession_plan/succession_plan.py:44
 msgid "Invalid Successor"
-msgstr ""
+msgstr "Successeur invalide"
 
 #: hrms/hr/doctype/employee_document/employee_document.py:57
 msgid "Invalid Validity Period"
-msgstr ""
+msgstr "Période de validité invalide"
 
 #: hrms/api/dokosrh.py:263
 msgid "Invalid check-in type."
-msgstr ""
+msgstr "Type de pointage invalide."
 
 #: hrms/api/roster.py:32
 #, python-brace-format
@@ -8129,7 +8126,7 @@ msgstr "Est taxable"
 
 #: dokosrh/src/components/employee/EmployeeDocumentsTab.vue:76
 msgid "Issued by the employer"
-msgstr ""
+msgstr "Délivré par l’employeur"
 
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:36
 #: hrms/public/js/salary_slip_deductions_report_filters.js:19
@@ -8217,7 +8214,7 @@ msgstr "Description du poste"
 #: hrms/hr/doctype/job_profile/job_profile.json
 #: hrms/hr/doctype/talent_pool/talent_pool.json
 msgid "Job Family"
-msgstr ""
+msgstr "Famille de métiers"
 
 #. Label of the job_offer (Link) field in DocType 'Employee Onboarding'
 #. Name of a DocType
@@ -8338,17 +8335,17 @@ msgstr "Portail d'emploi"
 #: hrms/hr/report/skill_gap_analysis/skill_gap_analysis.py:63
 #: hrms/patches/v16_0/create_job_profile_field_in_employee_master.py:23
 msgid "Job Profile"
-msgstr ""
+msgstr "Profil de poste"
 
 #. Name of a DocType
 #: hrms/hr/doctype/job_profile_skill/job_profile_skill.json
 msgid "Job Profile Skill"
-msgstr ""
+msgstr "Compétence du profil de poste"
 
 #: dokosrh/src/components/AppSidebar.vue:166
 #: dokosrh/src/data/areas/skills.js:33
 msgid "Job Profiles"
-msgstr ""
+msgstr "Profils de poste"
 
 #. Label of the job_requisition (Link) field in DocType 'Job Opening'
 #. Name of a DocType
@@ -8368,38 +8365,38 @@ msgstr "La demande d'ouverture de poste {0} a été associée avec l'offre d'emp
 
 #: dokosrh/src/data/recordViews.js:410
 msgid "Job offers"
-msgstr ""
+msgstr "Offres d'emploi"
 
 #: dokosrh/src/components/recruitment/JobOpeningDialog.vue:67
 msgid "Job opening created"
-msgstr ""
+msgstr "Offre d'emploi créée"
 
 #: dokosrh/src/components/recruitment/JobOpeningDialog.vue:67
 msgid "Job opening updated"
-msgstr ""
+msgstr "Offre d'emploi mise à jour"
 
 #: dokosrh/src/components/recruitment/JobOpeningsBoard.vue:172
 #: dokosrh/src/components/recruitment/RecruitmentDashboard.vue:34
 msgid "Job openings"
-msgstr ""
+msgstr "Offres d'emploi"
 
 #: dokosrh/src/data/recordViews.js:916
 msgid "Job profile"
-msgstr ""
+msgstr "Profil de poste"
 
 #. Description of the 'Description' (Text Editor) field in DocType 'Job
 #. Opening'
 #: hrms/hr/doctype/job_opening/job_opening.json
 msgid "Job profile, qualifications required etc."
-msgstr "Profil du poste. qualifications requises ect..."
+msgstr "Profil du poste, qualifications requises, etc."
 
 #: dokosrh/src/data/areas/skills.js:23
 msgid "Job profiles"
-msgstr ""
+msgstr "Profils de poste"
 
 #: dokosrh/src/components/recruitment/JobOpeningDialog.vue:84
 msgid "Job title"
-msgstr ""
+msgstr "Intitulé du poste"
 
 #. Label of a Card Break in the Recruitment Workspace
 #: hrms/hr/workspace/recruitment/recruitment.json
@@ -8438,7 +8435,7 @@ msgstr "Date d'entrée"
 #: dokosrh/src/data/recordViews.js:430 dokosrh/src/data/recordViews.js:515
 #: dokosrh/src/data/recordViews.js:531
 msgid "Joins"
-msgstr ""
+msgstr "Rejoindre"
 
 #: dokosrh/src/components/roster/MonthViewHeader.vue:138
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:42
@@ -8457,7 +8454,7 @@ msgstr "Juin"
 #. Label of the justification (Small Text) field in DocType 'Training Request'
 #: hrms/hr/doctype/training_request/training_request.json
 msgid "Justification"
-msgstr ""
+msgstr "Justification"
 
 #. Label of the kra (Link) field in DocType 'Appraisal KRA'
 #. Label of the key_result_area (Link) field in DocType 'Appraisal Template
@@ -8507,7 +8504,7 @@ msgstr "Indicateur clé de performance"
 #: dokosrh/src/data/areas/skills.js:51 dokosrh/src/data/areas/talent.js:48
 #: hrms/hr/doctype/job_profile/job_profile.json
 msgid "Key Position"
-msgstr ""
+msgstr "Poste clé"
 
 # | msgid "Key Responsibility Area"
 #. Description of the 'Goal' (Small Text) field in DocType 'Appraisal Goal'
@@ -8523,20 +8520,20 @@ msgstr "Indicateur de performance"
 
 #: dokosrh/src/data/recordViews.js:761
 msgid "Key position"
-msgstr ""
+msgstr "Poste clé"
 
 #: dokosrh/src/data/areas/talent.js:23
 msgid "Key positions"
-msgstr ""
+msgstr "Postes clés"
 
 #. Description of the 'Key Position' (Check) field in DocType 'Job Profile'
 #: hrms/hr/doctype/job_profile/job_profile.json
 msgid "Key positions are the ones a succession plan is expected for."
-msgstr ""
+msgstr "Les postes clés sont ceux pour lesquels un plan de succession est prévu."
 
 #: dokosrh/src/pages/Requests.vue:72
 msgid "Knowledge base"
-msgstr ""
+msgstr "Base de connaissances"
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:2656
 #, python-brace-format
@@ -8545,7 +8542,7 @@ msgstr "Jours CSS inversés ({0}) ne correspond pas au total réel des correctio
 
 #: dokosrh/src/utils/listFilters.js:96
 msgid "Last 6 Months"
-msgstr ""
+msgstr "6 derniers mois"
 
 # | msgid "Last Day"
 #. Option for the 'Allocate on Day' (Select) field in DocType 'Leave Type'
@@ -8572,7 +8569,7 @@ msgstr "Dernière valeur du compteur kilométrique"
 
 #: hrms/hr/report/professional_reviews_due/professional_reviews_due.py:57
 msgid "Last Review"
-msgstr ""
+msgstr "Dernière évaluation"
 
 # | msgid "Last Sync of Checkin"
 #. Label of the last_sync_of_checkin (Datetime) field in DocType 'Shift Type'
@@ -8582,15 +8579,15 @@ msgstr "Dernière synchronisation d'enregistrement"
 
 #: dokosrh/src/components/record/RecordHero.vue:81
 msgid "Last modified"
-msgstr ""
+msgstr "Dernière modification"
 
 #: dokosrh/src/components/people/EmployeeDialog.vue:63
 msgid "Last name"
-msgstr ""
+msgstr "Nom"
 
 #: dokosrh/src/components/attendance/AttendanceCalendar.vue:259
 msgid "Last punch at {0}"
-msgstr ""
+msgstr "Dernier pointage à {0}"
 
 #: frontend/src/components/CheckInPanel.vue:9
 #, python-brace-format
@@ -8632,7 +8629,7 @@ msgstr "Délai supplémentaire pour les arrivées tardives"
 
 #: dokosrh/src/data/recordViews.js:214
 msgid "Late entry"
-msgstr ""
+msgstr "Arrivée tardive"
 
 #: hrms/hr/doctype/employee_checkin/employee_checkin.py:127
 msgid "Latitude and longitude values are required for checking in."
@@ -8641,12 +8638,12 @@ msgstr "Les valeurs de latitude et longitude sont requises pour le pointage."
 #: frontend/src/components/CheckInPanel.vue:133
 #, python-brace-format
 msgid "Latitude: {0}°"
-msgstr "Latitude: {0}°"
+msgstr "Latitude : {0}°"
 
 #. Label of the launched_on (Datetime) field in DocType 'Feedback Campaign'
 #: hrms/hr/doctype/feedback_campaign/feedback_campaign.json
 msgid "Launched On"
-msgstr ""
+msgstr "Lancé le"
 
 #. Option for the 'Calculate Payroll Working Days Based On' (Select) field in
 #. DocType 'Payroll Settings'
@@ -8813,7 +8810,7 @@ msgstr "Nom de la liste de blocage des congés"
 
 #: dokosrh/src/data/areas/leaves.js:180
 msgid "Leave Block Lists"
-msgstr ""
+msgstr "Listes de blocage des congés"
 
 #: hrms/hr/doctype/leave_application/leave_application.py:1597
 msgid "Leave Blocked"
@@ -8899,11 +8896,11 @@ msgstr "Types de congés de la période"
 
 #: dokosrh/src/data/areas/leaves.js:168
 msgid "Leave Periods"
-msgstr ""
+msgstr "Périodes de congés"
 
 #: dokosrh/src/data/areas/leaves.js:174
 msgid "Leave Policies"
-msgstr ""
+msgstr "Politiques de congés"
 
 #. Label of the leave_policy (Link) field in DocType 'Leave Allocation'
 #. Label of the leave_policy (Link) field in DocType 'Leave Control Panel'
@@ -9103,12 +9100,12 @@ msgstr "Demande de congé soumise"
 #: dokosrh/src/components/employee/EmployeeLeaveTab.vue:21
 #: dokosrh/src/pages/Home.vue:163
 msgid "Leave balance"
-msgstr ""
+msgstr "Solde de congés"
 
 #: dokosrh/src/components/leave/LeaveCalendar.vue:155
 #: dokosrh/src/components/leave/LeaveCalendar.vue:171
 msgid "Leave calendar"
-msgstr ""
+msgstr "Calendrier des congés"
 
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:271
 #, python-brace-format
@@ -9133,20 +9130,20 @@ msgstr "Les Congés de type {0} ne peuvent pas être plus long que {1}"
 
 #: dokosrh/src/components/leave/LeaveRequestDialog.vue:72
 msgid "Leave request submitted"
-msgstr ""
+msgstr "Demande de congé soumise"
 
 #: dokosrh/src/components/leave/LeaveCalendar.vue:133
 #: dokosrh/src/pages/Leave.vue:53
 msgid "Leave request withdrawn"
-msgstr ""
+msgstr "Demande de congé retirée"
 
 #: dokosrh/src/data/recordViews.js:101
 msgid "Leave taken against this type"
-msgstr ""
+msgstr "Congés pris pour ce type"
 
 #: dokosrh/src/components/leave/LeaveRequestDialog.vue:88
 msgid "Leave type"
-msgstr ""
+msgstr "Type de congé"
 
 #: hrms/hr/report/employee_leave_balance/employee_leave_balance.py:61
 msgid "Leave(s) Allocated"
@@ -9170,7 +9167,7 @@ msgstr "Congé(s) pris"
 #: hrms/hr/report/headcount_movements/headcount_movements.py:132
 #: hrms/hr/report/headcount_movements/headcount_movements.py:156
 msgid "Leavers"
-msgstr ""
+msgstr "Départs"
 
 #. Label of a Desktop Icon
 #. Label of the leaves_tab (Tab Break) field in DocType 'Employment Contract'
@@ -9228,7 +9225,7 @@ msgstr "Congés par Année"
 
 #: dokosrh/src/data/areas/leaves.js:158
 msgid "Leaves setup"
-msgstr ""
+msgstr "Configuration des congés"
 
 #. Label of the leaves_to_adjust (Float) field in DocType 'Leave Adjustment'
 #: hrms/hr/doctype/leave_adjustment/leave_adjustment.json
@@ -9259,21 +9256,21 @@ msgstr "Dates de délimitation héritées"
 #. Label of the level_name (Data) field in DocType 'Skill Proficiency Level'
 #: hrms/hr/doctype/skill_proficiency_level/skill_proficiency_level.json
 msgid "Level Name"
-msgstr ""
+msgstr "Nom du niveau"
 
 #. Description of the 'Required Proficiency' (Rating) field in DocType 'Job
 #. Profile Skill'
 #: hrms/hr/doctype/job_profile_skill/job_profile_skill.json
 msgid "Level expected of somebody holding this job."
-msgstr ""
+msgstr "Niveau attendu d’une personne occupant ce poste."
 
 #: hrms/hr/doctype/skill_proficiency_level/skill_proficiency_level.py:77
 msgid "Level must be between {0} and {1}."
-msgstr ""
+msgstr "Le niveau doit être compris entre {0} et {1}."
 
 #: dokosrh/src/components/training/TrainingDashboard.vue:273
 msgid "Lieu"
-msgstr ""
+msgstr "Lieu"
 
 #: dokosrh/src/data/areas/lifecycle.js:10
 #: hrms/overrides/dashboard_overrides.py:21
@@ -9282,11 +9279,11 @@ msgstr "Cycle de vie"
 
 #: dokosrh/src/components/AppSidebar.vue:227
 msgid "Lifecycle Dashnboard"
-msgstr ""
+msgstr "Tableau de bord du cycle de vie"
 
 #: dokosrh/src/data/areas/lifecycle.js:193
 msgid "Lifecycle setup"
-msgstr ""
+msgstr "Configuration du cycle de vie"
 
 #. Option for the 'Roster Color' (Select) field in DocType 'Shift Type'
 #: hrms/hr/doctype/shift_type/shift_type.json
@@ -9316,24 +9313,24 @@ msgstr "Charger plus"
 
 #: dokosrh/src/pages/MyTraining.vue:391
 msgid "Loading catalogue…"
-msgstr ""
+msgstr "Chargement du catalogue…"
 
 #: dokosrh/src/components/people/DocumentComplianceOverview.vue:493
 msgid "Loading document compliance…"
-msgstr ""
+msgstr "Chargement du suivi des documents…"
 
 #: dokosrh/src/components/people/DocumentComplianceOverview.vue:709
 #: dokosrh/src/pages/ApplicantDetail.vue:1012
 msgid "Loading documents…"
-msgstr ""
+msgstr "Chargement des documents…"
 
 #: dokosrh/src/pages/ApplicantDetail.vue:1416
 msgid "Loading interview types…"
-msgstr ""
+msgstr "Chargement des types d’entretien…"
 
 #: dokosrh/src/components/recruitment/JobOpeningsBoard.vue:200
 msgid "Loading job openings…"
-msgstr ""
+msgstr "Chargement des offres d’emploi…"
 
 #: dokosrh/src/components/area/ListFilter.vue:177
 #: dokosrh/src/components/area/ResourceFormDialog.vue:402
@@ -9421,7 +9418,7 @@ msgstr "Le type de journal est obligatoire pour les enregistrements entrants du 
 
 #: dokosrh/src/data/userMenu.js:36
 msgid "Log out"
-msgstr ""
+msgstr "Se déconnecter"
 
 #: frontend/src/views/Login.vue:44 frontend/src/views/Login.vue:70
 msgid "Login"
@@ -9463,11 +9460,11 @@ msgstr "Créer une note de frais"
 
 #: dokosrh/src/components/people/EmployeeDialog.vue:69
 msgid "Male"
-msgstr ""
+msgstr "Homme"
 
 #: dokosrh/src/components/recruitment/JobOpeningsBoard.vue:177
 msgid "Manage and follow your open positions."
-msgstr ""
+msgstr "Gérez et suivez vos postes ouverts."
 
 #: dokosrh/src/data/areas/hr.js:17
 msgid "Manage your employees and key HR activities."
@@ -9475,11 +9472,11 @@ msgstr "Pilotez vos collaborateurs et les principales actions RH."
 
 #: dokosrh/src/components/AppSidebar.vue:105
 msgid "Manager Dashboard"
-msgstr ""
+msgstr "Tableau de bord manager"
 
 #: hrms/api/dokosrh.py:640
 msgid "Manager {0} does not exist."
-msgstr ""
+msgstr "Le manager {0} n’existe pas."
 
 #. Label of the mandatory_benefit_application (Check) field in DocType 'Payroll
 #. Settings'
@@ -9491,7 +9488,7 @@ msgstr "Demande d'avantage obligatoire"
 #. Type'
 #: hrms/hr/doctype/employee_document_type/employee_document_type.json
 msgid "Mandatory documents are reported as missing until supplied."
-msgstr ""
+msgstr "Les documents obligatoires sont signalés comme manquants tant qu’ils n’ont pas été fournis."
 
 #: hrms/public/js/utils/index.js:37
 msgid "Mandatory fields required for this action:"
@@ -9570,7 +9567,7 @@ msgstr "Marquer comme {0}"
 #: dokosrh/src/data/areas/attendance.js:29
 #: dokosrh/src/data/areas/attendance.js:49
 msgid "Mark attendance"
-msgstr ""
+msgstr "Marquer la présence"
 
 #: hrms/hr/doctype/attendance/attendance_list.js:116
 #, python-brace-format
@@ -9799,13 +9796,13 @@ msgstr "Médical"
 
 #: hrms/setup.py:574
 msgid "Medical Check-up"
-msgstr ""
+msgstr "Visite médicale"
 
 #. Label of the section_members (Section Break) field in DocType 'Talent Pool'
 #. Label of the members (Table) field in DocType 'Talent Pool'
 #: hrms/hr/doctype/talent_pool/talent_pool.json
 msgid "Members"
-msgstr ""
+msgstr "Membres"
 
 # | msgid "Mileage"
 #. Option for the 'Frequency' (Select) field in DocType 'Vehicle Service'
@@ -9864,7 +9861,7 @@ msgstr "Composants de salaire manquants"
 
 #: hrms/hr/doctype/training_request/training_request.py:59
 msgid "Missing Skill"
-msgstr ""
+msgstr "Compétence manquante"
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1959
 msgid "Missing Tax Slab"
@@ -9892,7 +9889,7 @@ msgstr "Mission et Responsabilités"
 
 #: dokosrh/src/data/areas/training.js:184
 msgid "Mode"
-msgstr ""
+msgstr "Mode"
 
 # | msgid "Mode of Travel"
 #. Label of the mode_of_travel (Select) field in DocType 'Travel Itinerary'
@@ -9991,7 +9988,7 @@ msgstr "Mes Dépenses"
 
 #: dokosrh/src/components/AppSidebar.vue:70
 msgid "My Grievances"
-msgstr ""
+msgstr "Mes griefs"
 
 #: dokosrh/src/components/AppSidebar.vue:62
 msgid "My HR Requests"
@@ -10046,7 +10043,7 @@ msgstr "Mes demandes"
 
 #: dokosrh/src/pages/Attendance.vue:99
 msgid "My shifts"
-msgstr ""
+msgstr "Mes horaires"
 
 #: dokosrh/src/data/areas/manager.js:32
 msgid "My team"
@@ -10076,7 +10073,7 @@ msgstr "Besoin"
 
 #: dokosrh/src/components/skills/SkillGapTab.vue:164
 msgid "Need raised"
-msgstr ""
+msgstr "Besoin créé"
 
 #: dokosrh/src/data/areas/training.js:105
 msgid "Needs"
@@ -10084,11 +10081,11 @@ msgstr "Besoins"
 
 #: dokosrh/src/data/recordViews.js:944
 msgid "Needs covered"
-msgstr ""
+msgstr "Besoins couverts"
 
 #: hrms/hr/report/headcount_movements/headcount_movements.py:40
 msgid "Net"
-msgstr ""
+msgstr "Net"
 
 #. Label of the net_expense_amount (Currency) field in DocType 'Expense Claim
 #. Detail'
@@ -10136,11 +10133,11 @@ msgstr "Le salaire net ne peut pas être négatif"
 
 #: hrms/hr/report/professional_reviews_due/professional_reviews_due.py:162
 msgid "Never held"
-msgstr ""
+msgstr "Jamais réalisée"
 
 #: dokosrh/src/data/areas/performance.js:99
 msgid "New 360° campaign"
-msgstr ""
+msgstr "Nouvelle campagne 360°"
 
 #. Label of the new_employee_id (Link) field in DocType 'Employee Transfer'
 #: hrms/hr/doctype/employee_transfer/employee_transfer.json
@@ -10456,21 +10453,21 @@ msgstr "À venir"
 #. Label of the nine_box_cell (Data) field in DocType 'Talent Review'
 #: hrms/hr/doctype/talent_review/talent_review.json
 msgid "Nine-Box Cell"
-msgstr ""
+msgstr "Case de la matrice 9 cases"
 
 #: dokosrh/src/data/areas/talent.js:82
 msgid "Nine-Box Grid"
-msgstr ""
+msgstr "Matrice 9 cases"
 
 #. Label of the section_grid (Section Break) field in DocType 'Talent Review'
 #: hrms/hr/doctype/talent_review/talent_review.json
 msgid "Nine-Box Position"
-msgstr ""
+msgstr "Position dans la matrice 9 cases"
 
 #: dokosrh/src/data/recordViews.js:826 dokosrh/src/data/recordViews.js:855
 #: dokosrh/src/data/recordViews.js:885 dokosrh/src/data/recordViews.js:903
 msgid "Nine-box"
-msgstr ""
+msgstr "Matrice 9 cases"
 
 #: hrms/hr/doctype/feedback_campaign/feedback_campaign.py:152
 msgid "No Appraisal"
@@ -11447,7 +11444,7 @@ msgstr "Ouvrir le CV dans un nouvel onglet"
 
 #: dokosrh/src/components/dashboard/HRDashboard.vue:303
 msgid "Open applications"
-msgstr ""
+msgstr "Candidatures ouvertes"
 
 #: dokosrh/src/data/areas/lifecycle.js:33
 msgid "Open grievances"
@@ -11592,7 +11589,7 @@ msgstr "En retard uniquement"
 
 #: dokosrh/src/components/dashboard/HRDashboard.vue:330
 msgid "Overdue actions"
-msgstr ""
+msgstr "Actions en retard"
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:140
 msgid "Overlapping Attendance Request"
@@ -12233,7 +12230,7 @@ msgstr "Travail à la pièce"
 
 #: dokosrh/src/data/areas/manager.js:14
 msgid "Pilotez votre équipe, suivez les absences et gérez les actions à traiter."
-msgstr ""
+msgstr "Pilotez votre équipe, suivez les absences et gérez les actions à traiter."
 
 #. Option for the 'Roster Color' (Select) field in DocType 'Shift Type'
 #: hrms/hr/doctype/shift_type/shift_type.json
@@ -12278,7 +12275,7 @@ msgstr "Veuillez d'abord assigner une structure de salaire applicable avant ou �
 
 #: dokosrh/src/components/area/ResourceFormDialog.vue:316
 msgid "Please choose a file before saving."
-msgstr ""
+msgstr "Veuillez choisir un fichier avant d’enregistrer."
 
 #: hrms/templates/emails/training_event.html:17
 msgid "Please confirm once you have completed your training"
@@ -12382,7 +12379,7 @@ msgstr "Veuillez sélectionner une date."
 
 #: dokosrh/src/pages/ApplicantDetail.vue:256
 msgid "Please select a start time."
-msgstr ""
+msgstr "Veuillez sélectionner une heure de début."
 
 #: hrms/hr/utils.py:859
 msgid "Please select an Applicant"
@@ -12398,12 +12395,12 @@ msgstr "Veuillez sélectionner un type d'activité."
 
 #: dokosrh/src/pages/ApplicantDetail.vue:263
 msgid "Please select an end time."
-msgstr ""
+msgstr "Veuillez sélectionner une heure de fin."
 
 #: dokosrh/src/components/recruitment/ScheduleInterviewDialog.vue:115
 #: dokosrh/src/pages/ApplicantDetail.vue:244
 msgid "Please select an interview type."
-msgstr ""
+msgstr "Veuillez sélectionner un type d’entretien."
 
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:287
 msgid "Please select at least one Shift Request to perform this action."
@@ -15691,6 +15688,7 @@ msgstr "Erreur de syntaxe dans la condition : {0} dans la tranche d'impôt sur l
 # | msgid "Mark as Completed"
 #. Option for the 'Work Experience Calculation Method' (Select) field in
 #. DocType 'Gratuity Rule'
+#: hrms/payroll/doctype/gratuity_rule/gratuity_rule.json
 msgid "Take Exact Completed Years"
 msgstr "Prendre en compte les années complètes exactes"
 
@@ -17183,8 +17181,8 @@ msgstr "Non réclamée"
 msgid "Unclaimed Amount"
 msgstr "Montant non réclamé"
 
-#. Label of the base_unclaimed_amount (Currency) field in DocType 'Expense Claim
-#. Advance'
+#. Label of the base_unclaimed_amount (Currency) field in DocType 'Expense
+#. Claim Advance'
 #: hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json
 msgid "Unclaimed Amount (Company Currency)"
 msgstr "Montant non réclamé (Devise de la société)"
@@ -17873,7 +17871,7 @@ msgstr "Permis de travail"
 msgid "Work References"
 msgstr "Références professionnelles"
 
-hrms/hr/doctype/daily_work_summary/daily_work_summary.py:113
+#: hrms/hr/doctype/daily_work_summary/daily_work_summary.py:113
 #, python-brace-format
 msgid "Work Summary for {0}"
 msgstr "Récapitulatif de travail de {0}"
@@ -18010,11 +18008,11 @@ msgstr "Oui, continuer"
 
 #: dokosrh/src/utils/listFilters.js:87
 msgid "Yesterday"
-msgstr ""
+msgstr "Hier"
 
 #: dokosrh/src/components/AppErrorState.vue:28
 msgid "You are not allowed to view this."
-msgstr ""
+msgstr "Vous n’êtes pas autorisé à consulter ceci."
 
 #: hrms/hr/doctype/leave_application/leave_application.py:487
 msgid "You are not authorized to approve leaves on Block Dates"
@@ -18026,11 +18024,11 @@ msgstr "Vous n'êtes pas autorisé à accéder au rapport CTC d'un autre employ�
 
 #: hrms/api/dokosrh.py:626
 msgid "You are not permitted to change reporting relationships."
-msgstr ""
+msgstr "Vous n’êtes pas autorisé à modifier les relations hiérarchiques."
 
 #: hrms/api/dokosrh.py:88
 msgid "You are not permitted to view this employee."
-msgstr ""
+msgstr "Vous n’êtes pas autorisé à consulter cet employé."
 
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py:79
 msgid "You are not present all day(s) between compensatory leave request days"
@@ -18047,7 +18045,7 @@ msgstr "Vous ne pouvez pas faire de demande pour votre quart par défaut : {0}"
 
 #: hrms/hr/doctype/employee_document/employee_document.py:66
 msgid "You can only add documents to your own file."
-msgstr ""
+msgstr "Vous pouvez uniquement ajouter des documents à votre propre dossier."
 
 #: hrms/hr/doctype/staffing_plan/staffing_plan.py:122
 #, python-brace-format
@@ -18064,7 +18062,7 @@ msgstr "Vous ne pouvez télécharger que des documents JPG, PNG, PDF, TXT ou des
 
 #: hrms/api/dokosrh.py:216
 msgid "You can only withdraw your own requests."
-msgstr ""
+msgstr "Vous pouvez uniquement retirer vos propres demandes."
 
 #: hrms/payroll/doctype/payroll_correction/payroll_correction.py:78
 #, python-brace-format
@@ -18098,7 +18096,7 @@ msgstr "Vous n'avez aucune notification"
 
 #: dokosrh/src/pages/MyTraining.vue:329
 msgid "You have no pending training evaluations."
-msgstr ""
+msgstr "Vous n’avez aucune évaluation de formation en attente."
 
 #: frontend/src/components/RequestList.vue:31
 msgid "You have no requests"
@@ -18115,7 +18113,7 @@ msgstr "Vous n'avez aucun poste à venir"
 #: dokosrh/src/components/employee/EmployeeOverviewTab.vue:28
 #: dokosrh/src/pages/EmployeeDetail.vue:91 dokosrh/src/pages/RecordPage.vue:97
 msgid "You have unsaved changes. Discard them?"
-msgstr ""
+msgstr "Vous avez des modifications non enregistrées. Voulez-vous les abandonner ?"
 
 #: hrms/public/js/templates/hierarchy_empty_state.html:9
 #, python-brace-format
@@ -18151,15 +18149,15 @@ msgstr "Votre navigateur ne prend pas en charge l'élément vidéo."
 
 #: dokosrh/src/pages/MyDocuments.vue:168
 msgid "Your contract, certificates and payslips will appear here."
-msgstr ""
+msgstr "Votre contrat, vos certificats et vos bulletins de paie apparaîtront ici."
 
 #: dokosrh/src/pages/Home.vue:226
 msgid "Your expense claims will appear here."
-msgstr ""
+msgstr "Vos notes de frais apparaîtront ici."
 
 #: dokosrh/src/pages/Home.vue:168 dokosrh/src/pages/Leave.vue:89
 msgid "Your leave allocations will appear here."
-msgstr ""
+msgstr "Vos allocations de congés apparaîtront ici."
 
 #: hrms/hr/doctype/leave_application/leave_application_email_template.html:28
 msgid "Your leave has been approved"
@@ -18175,7 +18173,7 @@ msgstr "Votre demande de congé a été soumise avec succès et est en attente d
 
 #: dokosrh/src/pages/Home.vue:202
 msgid "Your leave requests will appear here."
-msgstr ""
+msgstr "Vos demandes de congés apparaîtront ici."
 
 #: frontend/src/views/ChangePassword.vue:85
 msgid "Your password has been updated."
@@ -18187,32 +18185,32 @@ msgstr "Votre mot de passe a expiré. Veuillez réinitialiser votre mot de passe
 
 #: dokosrh/src/pages/TrainingProgramDetail.vue:153
 msgid "Your request has been sent to HR."
-msgstr ""
+msgstr "Votre demande a été envoyée aux RH."
 
 #: dokosrh/src/components/analytics/ReportsTab.vue:29
 msgid "Your roles do not give access to any HR report."
-msgstr ""
+msgstr "Vos rôles ne vous donnent accès à aucun rapport RH."
 
 #: dokosrh/src/pages/Attendance.vue:168
 msgid "Your shift change requests appear here."
-msgstr ""
+msgstr "Vos demandes de changement d’horaire apparaîtront ici."
 
 #: dokosrh/src/pages/MyTraining.vue:180
 msgid "Your training sessions for this year will appear here."
-msgstr ""
+msgstr "Vos sessions de formation de cette année apparaîtront ici."
 
 #: dokosrh/src/pages/MyTraining.vue:255
 msgid "Your upcoming training sessions will appear here."
-msgstr ""
+msgstr "Vos prochaines sessions de formation apparaîtront ici."
 
 #: dokosrh/src/pages/MyDocuments.vue:86
 msgid "Your user account is not linked to an employee file yet."
-msgstr ""
+msgstr "Votre compte utilisateur n’est pas encore lié à un dossier employé."
 
 #: dokosrh/src/pages/Attendance.vue:89 dokosrh/src/pages/Expense.vue:62
 #: dokosrh/src/pages/Leave.vue:76
 msgid "Your user is not linked to an employee record yet."
-msgstr ""
+msgstr "Votre compte utilisateur n’est pas encore lié à une fiche employé."
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:69
 msgid "action"
@@ -18224,11 +18222,11 @@ msgstr "actif"
 
 #: dokosrh/src/data/areas/hr.js:34
 msgid "active employees"
-msgstr ""
+msgstr "employés actifs"
 
 #: dokosrh/src/data/areas/hr.js:46
 msgid "actives onboardings"
-msgstr ""
+msgstr "onboardings actifs"
 
 #: hrms/regional/france/hr/utils.py:242 hrms/regional/france/hr/utils.py:305
 #, python-brace-format
@@ -18241,19 +18239,19 @@ msgstr "et puis sur \"Ajouter à l'écran d'accueil\""
 
 #: dokosrh/src/components/recruitment/JobOpeningsBoard.vue:116
 msgid "applicant"
-msgstr ""
+msgstr "candidat"
 
 #: dokosrh/src/components/recruitment/JobOpeningsBoard.vue:117
 msgid "applicants"
-msgstr ""
+msgstr "candidats"
 
 #: dokosrh/src/pages/Home.vue:110
 msgid "approvals"
-msgstr ""
+msgstr "approbations"
 
 #: dokosrh/src/data/areas/training.js:57
 msgid "approved requests"
-msgstr ""
+msgstr "demandes approuvées"
 
 #: hrms/public/js/templates/feedback_summary.html:16
 msgid "based on"
@@ -18261,11 +18259,11 @@ msgstr "sur la base de"
 
 #: dokosrh/src/data/areas/training.js:59
 msgid "besoins approuvés"
-msgstr ""
+msgstr "besoins approuvés"
 
 #: dokosrh/src/data/areas/training.js:44
 msgid "besoins ouverts"
-msgstr ""
+msgstr "besoins ouverts"
 
 #: frontend/src/components/RequestActionSheet.vue:300
 msgid "cancellation"
@@ -18277,11 +18275,11 @@ msgstr "annulé"
 
 #: dokosrh/src/data/areas/recruitment.js:63
 msgid "candidatures ce mois-ci"
-msgstr ""
+msgstr "candidatures ce mois-ci"
 
 #: dokosrh/src/utils/listFilters.js:51
 msgid "contains"
-msgstr ""
+msgstr "contient"
 
 #: hrms/public/js/utils/index.js:131
 msgid "create/submit"
@@ -18299,15 +18297,15 @@ msgstr "jour(s)"
 
 #: dokosrh/src/components/training/TrainingDashboard.vue:360
 msgid "demandes en attente"
-msgstr ""
+msgstr "demandes en attente"
 
 #: dokosrh/src/utils/listFilters.js:53
 msgid "does not contain"
-msgstr ""
+msgstr "ne contient pas"
 
 #: dokosrh/src/components/training/TrainingDashboard.vue:562
 msgid "du budget consommé"
-msgstr ""
+msgstr "du budget consommé"
 
 #: hrms/payroll/notification/retention_bonus/retention_bonus.html:3
 msgid "due on"
@@ -18457,6 +18455,14 @@ msgstr "offres en attente"
 msgid "open applicants"
 msgstr "candidatures ouvertes"
 
+#: dokosrh/src/data/areas/training.js:42
+msgid "open requests"
+msgstr "demandes ouvertes"
+
+#: hrms/hr/doctype/department_approver/department_approver.py:120
+msgid "or for the Employee's Department: {0}"
+msgstr "ou pour le département de l'employé : {0}"
+
 #: dokosrh/src/data/areas/hr.js:58
 msgid "overdue actions"
 msgstr "actions en retard"
@@ -18481,6 +18487,25 @@ msgstr "collaborateurs"
 #: dokosrh/src/data/areas/recruitment.js:46
 msgid "postes ouverts"
 msgstr "postes ouverts"
+
+#: hrms/public/js/utils/index.js:134
+msgid "process"
+msgstr "traiter"
+
+#: hrms/public/js/utils/index.js:135
+msgid "processed"
+msgstr "traité"
+
+#: hrms/hr/doctype/attendance_request/attendance_request.py:68
+msgid "reason"
+msgstr "motif"
+
+#: dokosrh/src/data/areas/hr.js:23 dokosrh/src/data/areas/lifecycle.js:23
+#: dokosrh/src/data/areas/manager.js:20 dokosrh/src/data/areas/people.js:24
+#: dokosrh/src/data/areas/recruitment.js:26
+#: dokosrh/src/data/areas/training.js:25
+msgid "refresh"
+msgstr "actualiser"
 
 #: dokosrh/src/pages/Leave.vue:171
 msgid "requested {0}"
