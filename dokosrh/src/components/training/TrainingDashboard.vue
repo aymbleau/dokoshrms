@@ -391,20 +391,18 @@ const openAlert = (alert) => {
                         <div class="mt-0.5 text-gray-500">
                             <FeatherIcon name="calendar" class="h-4 w-4" />
                         </div>
-
                         <div class="min-w-0 flex-1">
                             <p class="text-sm font-medium text-gray-900">
                                 {{ stats.upcoming_events || 0 }}
-                                {{ __("sessions à venir") }}
+                                {{ __("upcoming sessions") }}
                             </p>
 
                             <p class="mt-1 text-xs text-gray-500">
-                                {{ __("Planning des prochaines semaines") }}
+                                {{ __("Schedule for the coming weeks") }}
                             </p>
                         </div>
-                    </div>
 
-                </div>
+                    </div>
             </Card>
         </div>
 
