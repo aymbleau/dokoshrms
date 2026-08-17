@@ -17,9 +17,7 @@ export const peopleArea = {
 	header: {
     eyebrow: __("People"),
     icon: "users",
-    description: __(
-        "Retrouvez vos collaborateurs et pilotez les informations essentielles de vos équipes."
-    ),
+    description: __("Find your employees and manage the essential information about your teams."),
     actions: [
         {
             key: "refresh",

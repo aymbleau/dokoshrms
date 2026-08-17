@@ -61,7 +61,7 @@ const quickActions = computed(() => {
 			</h1>
 
 			<p class="mt-1 text-sm text-ink-gray-5">
-				{{ __("Retrouvez ici vos demandes, vos congés, vos dépenses et les informations utiles au quotidien.")
+				{{ __("Find your requests, leave, expenses, and useful everyday information.")
 				}}
 			</p>
 		</div>
