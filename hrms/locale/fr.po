@@ -2507,10 +2507,6 @@ msgstr "Caméra"
 msgid "Campaign Already Launched"
 msgstr "Campagne déjà lancée"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:928
-msgid "Cancel the Payment Entry made against it, correct the advance account to be of type Receivable, and create a new Payment Entry."
-msgstr "Annuler l'Encaissement créé pour celle-ci, corriger le compte d'avance pour qu'il soit de type Créance, et créer un nouvel Encaissement."
-
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:189
 msgid "Cancellation Queued"
 msgstr "Annulation mise en file d'attente"
@@ -2524,6 +2520,31 @@ msgstr "L'annulation du journal de véhicule {0} supprimera le brouillon de note
 #, python-brace-format
 msgid "Cancelling Vehicle Log {0} will update draft Expense Claim {1}.<br><br>Vehicle Expenses rows will be removed. Other expenses will remain.<br><br>Do you want to continue?"
 msgstr "L'annulation du journal de véhicule {0} mettra à jour le brouillon de note de frais {1}.<br><br>Les lignes de frais de véhicule seront supprimées. Les autres frais resteront.<br><br>Souhaitez-vous continuer ?"
+
+#: dokosrh/src/components/recruitment/ScheduleInterviewDialog.vue:202
+#: dokosrh/src/components/recruitment/SendOfferDialog.vue:108
+#: dokosrh/src/data/areas/recruitment.js:384
+#: dokosrh/src/pages/ApplicantDetail.vue:1381
+msgid "Candidate"
+msgstr "Candidat"
+
+#: hrms/hr/doctype/talent_pool/talent_pool.py:36
+msgid "Candidate {0} is already a member of this pool."
+msgstr "Le candidat {0} est déjà membre de ce vivier."
+
+#. Label of the candidates (Table) field in DocType 'Succession Plan'
+#: dokosrh/src/components/recruitment/RecruitmentDashboard.vue:30
+#: hrms/hr/doctype/succession_plan/succession_plan.json
+msgid "Candidates"
+msgstr "Candidats"
+
+#: dokosrh/src/data/kpis/recruitment.js:15
+msgid "Candidates this month"
+msgstr "Candidats ce mois-ci"
+
+#: dokosrh/src/data/areas/recruitment.js:75
+msgid "Candidates to interview"
+msgstr "Candidats à interviewer"
 
 #: dokosrh/src/components/recruitment/ScheduleInterviewDialog.vue:202
 #: dokosrh/src/components/recruitment/SendOfferDialog.vue:108
@@ -4412,16 +4433,6 @@ msgstr "L'avance salarié {0} est en devise {1} et ne peut être réclamée que 
 #, python-brace-format
 msgid "Employee Advance {0} is linked to account {1}, which is not of type Receivable. Please correct the account type before making a payment against it."
 msgstr "L'avance salarié {0} est liée au compte {1}, qui n'est pas de type Créance. Veuillez corriger le type de compte avant de créer un paiement contre celle-ci."
-
-#: hrms/hr/doctype/expense_claim/expense_claim.py:936
-#, python-brace-format
-msgid "Employee Advance {0} is linked to account {1}, which is not of type Receivable. {2}"
-msgstr "L'avance salarié {0} est liée au compte {1}, qui n'est pas de type Créance. {2}"
-
-#: hrms/hr/doctype/expense_claim/expense_claim.py:963
-#, python-brace-format
-msgid "Employee Advance {0}'s payment does not match its Receivable account. This can happen if the account's type was changed after the payment was made. {1}"
-msgstr "Le paiement de l'avance salarié {0} ne correspond pas à son compte de Créance. Cela peut se produire si le type du compte a été modifié après la création du paiement. {1}"
 
 #. Name of a report
 #. Label of a Link in the HR Setup Workspace
@@ -10087,18 +10098,6 @@ msgstr "Besoins couverts"
 msgid "Net"
 msgstr "Net"
 
-#. Label of the net_expense_amount (Currency) field in DocType 'Expense Claim
-#. Detail'
-#: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
-msgid "Net Expense Amount"
-msgstr "Montant des dépenses nettes"
-
-#. Label of the base_net_expense_amount (Currency) field in DocType 'Expense
-#. Claim Detail'
-#: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
-msgid "Net Expense Amount (Company Currency)"
-msgstr "Montant des dépenses nettes (devise de l'entreprise)"
-
 #. Label of the net_pay (Currency) field in DocType 'Salary Slip'
 #. Label of the net_pay (Currency) field in DocType 'Salary Structure'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
@@ -12591,6 +12590,48 @@ msgstr "Veuillez valider les {0} avant de marquer le cycle comme complété"
 #: hrms/templates/emails/training_event.html:13
 msgid "Please update your status for this training event"
 msgstr "Veuillez mettre à jour votre statut pour cet événement de formation"
+
+#: dokosrh/src/components/area/ResourceFormDialog.vue:324
+msgid "Please wait for the file upload to finish."
+msgstr "Veuillez attendre la fin du téléchargement du fichier."
+
+#: dokosrh/src/components/training/TrainingDashboard.vue:344
+msgid "Points d'attention"
+msgstr "Points d'attention"
+
+#: dokosrh/src/data/areas/leaves.js:93
+msgid "Policy"
+msgstr "Politique"
+
+#: dokosrh/src/data/areas/leaves.js:79
+msgid "Policy Assignments"
+msgstr "Affectations de politique"
+
+#: dokosrh/src/data/areas/talent.js:94
+msgid "Pool"
+msgstr "Vivier"
+
+#. Label of the pool_name (Data) field in DocType 'Talent Pool'
+#: hrms/hr/doctype/talent_pool/talent_pool.json
+msgid "Pool Name"
+msgstr "Nom du vivier"
+
+#: dokosrh/src/data/areas/talent.js:75
+msgid "Position"
+msgstr "Poste"
+
+#: dokosrh/src/components/talent/NineBoxTab.vue:80
+msgid "Position employees on the grid from the Talent Reviews tab to populate it."
+msgstr "Positionnez les employés sur la grille depuis l'onglet Revues des talents pour la remplir."
+
+#: dokosrh/src/data/areas/recruitment.js:345
+msgid "Positions"
+msgstr "Postes"
+
+#. Description of a DocType
+#: hrms/hr/doctype/talent_review/talent_review.json
+msgid "Positions an employee on the nine-box grid crossing demonstrated performance with estimated potential."
+msgstr "Positionne un employé sur la grille Nine-Box en croisant les performances démontrées avec le potentiel estimé."
 
 #: dokosrh/src/components/area/ResourceFormDialog.vue:324
 msgid "Please wait for the file upload to finish."
@@ -18021,6 +18062,14 @@ msgstr "Vous n'êtes pas autorisé à approuver les congés sur les Dates Bloqu�
 #: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:366
 msgid "You are not permitted to access the CTC report of another employee."
 msgstr "Vous n'êtes pas autorisé à accéder au rapport CTC d'un autre employé."
+
+#: hrms/api/dokosrh.py:626
+msgid "You are not permitted to change reporting relationships."
+msgstr "Vous n’êtes pas autorisé à modifier les relations hiérarchiques."
+
+#: hrms/api/dokosrh.py:88
+msgid "You are not permitted to view this employee."
+msgstr "Vous n’êtes pas autorisé à consulter cet employé."
 
 #: hrms/api/dokosrh.py:626
 msgid "You are not permitted to change reporting relationships."
