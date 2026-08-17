@@ -11,7 +11,7 @@ generic Frappe document/list resources.
 
 import frappe
 from frappe.query_builder.functions import Count
-from frappe.utils import add_months, cint, flt, getdate, now_datetime, today
+from frappe.utils import add_months, cint, flt, getdate, now_datetime, today, add_days
 
 from hrms.api import (
 	get_attendance_requests,
@@ -1580,6 +1580,28 @@ def _form_field_descriptors(meta, doc=None) -> list[dict]:
 		fields.append(_field_descriptor(df, value, df.fieldname in writable))
 	return fields
 
+def _attach_field_descriptor(meta, doc=None) -> dict | None:
+    """The doctype's Attach field (fieldname, label, reqd), if any.
+
+    Attach fields are excluded from _form_field_descriptors' generic list —
+    they're rendered by the dialog's own uploader, not ProfileFieldControl —
+    so the frontend needs this separately to know the real fieldname to fill.
+    """
+    readable = set(meta.get_permitted_fieldnames(permission_type="read"))
+    writable = set(meta.get_permitted_fieldnames(permission_type="write"))
+    for df in meta.fields:
+        if df.fieldtype != "Attach":
+            continue
+        if df.hidden or df.fieldname not in readable:
+            continue
+        return {
+            "fieldname": df.fieldname,
+            "label": df.label,
+            "reqd": bool(df.reqd),
+            "read_only": df.fieldname not in writable,
+            "value": doc.get(df.fieldname) if doc else None,
+        }
+    return None
 
 def _record_sections(meta, doc) -> list[dict]:
 	"""Readable fields grouped by Tab Break > Section Break, in meta order.
@@ -1954,6 +1976,7 @@ def get_doctype_form_fields(doctype: str, name: str | None = None) -> dict:
 		"docstatus": doc.docstatus if doc else 0,
 		"fields": _form_field_descriptors(meta, doc),
 		"child_tables": _child_table_descriptors(meta, doc),
+  		"attach_field": _attach_field_descriptor(meta, doc),
 	}
 
 
@@ -2102,7 +2125,7 @@ def save_area_doc(
 
 	for fieldname, value in values.items():
 		df = meta.get_field(fieldname)
-		if df and fieldname in writable and df.fieldtype in _EDITABLE_FIELD_TYPES:
+		if df and fieldname in writable and (df.fieldtype in _EDITABLE_FIELD_TYPES or df.fieldtype == "Attach"):
 			doc.set(fieldname, value)
 
 	for table_fieldname, rows in children.items():
@@ -2167,29 +2190,54 @@ def save_single_settings(doctype: str, values: dict | str | None = None) -> dict
 # Recruitment area summary widgets
 # ---------------------------------------------------------------------------
 
-
 @frappe.whitelist()
+@frappe.read_only()
 def get_recruitment_summary() -> dict:
-	"""Number-card figures for the Recruitment area header.
+    """Number-card figures for the Recruitment area header.
 
-	Read-only counts via permission-checked ``frappe.db.count`` (the caller needs
-	read on each doctype; HR roles do). Returns a flat dict the SPA renders as
-	SummaryWidget cards.
-	"""
-	_assert_hr_area()
-	month_start = getdate(today()).replace(day=1)
+    Returns recruitment KPIs used by the SPA SummaryWidget cards.
+    """
+    _assert_hr_area()
 
-	open_openings = frappe.db.count("Job Opening", {"status": "Open"})
-	applicants_this_month = frappe.db.count("Job Applicant", {"creation": [">=", month_start]})
-	open_interviews = frappe.db.count("Interview", {"status": "Pending"})
-	offers_this_month = frappe.db.count("Job Offer", {"creation": [">=", month_start]})
+    month_start = getdate(today()).replace(day=1)
+    next_week = add_days(today(), 7)
 
-	return {
-		"open_openings": open_openings,
-		"applicants_this_month": applicants_this_month,
-		"open_interviews": open_interviews,
-		"offers_this_month": offers_this_month,
-	}
+    open_openings = frappe.db.count(
+        "Job Opening",
+        {
+            "status": "Open"
+        }
+    )
+
+    applicants_this_month = frappe.db.count(
+        "Job Applicant",
+        {
+            "creation": [">=", month_start]
+        }
+    )
+
+    interviews_next_7_days = frappe.db.sql(
+    """
+    SELECT COUNT(DISTINCT job_applicant)
+    FROM `tabInterview`
+    WHERE scheduled_on BETWEEN %s AND %s
+    """,
+    (today(), next_week)
+	)[0][0]
+
+    offers_awaiting_response = frappe.db.count(
+        "Job Offer",
+        {
+            "status": "Awaiting Response"
+        }
+    )
+
+    return {
+        "open_openings": open_openings,
+        "applicants_this_month": applicants_this_month,
+        "interviews_next_7_days": interviews_next_7_days,
+        "offers_awaiting_response": offers_awaiting_response,
+    }
 
 
 @frappe.whitelist()
@@ -2470,69 +2518,575 @@ def _grouped_headcount(fieldname: str, base_filters: dict) -> list[dict]:
 
 @frappe.whitelist()
 def get_my_documents() -> dict:
-	"""The session user's own vault, both sides, plus what is still missing.
+    """Return the session user's document vault and missing mandatory documents."""
 
-	Reads through the ordinary permission stack (no ignore_permissions), so the
-	row-level rules on Employee Document are what decide the contents — including
-	hiding confidential documents from the employee they concern.
+    employee = _session_employee()
+
+    if not employee:
+        return {
+            "employee": None,
+            "documents": [],
+            "missing_employee": [],
+            "missing_employer": [],
+        }
+
+    from hrms.hr.doctype.employee_document.employee_document import (
+        get_missing_mandatory_documents,
+    )
+
+    documents = frappe.get_list(
+        "Employee Document",
+        filters={"employee": employee},
+        fields=[
+            "name",
+            "document_type",
+            "side",
+            "file",
+            "valid_from",
+            "valid_until",
+            "uploaded_by",
+            "creation",
+        ],
+        order_by="side asc, creation desc",
+    )
+
+    missing = get_missing_mandatory_documents(employee)
+
+    missing_employee = [
+        row for row in missing
+        if row.get("side") == "Employee"
+    ]
+
+    missing_employer = [
+        row for row in missing
+        if row.get("side") == "Employer"
+    ]
+
+    return {
+        "employee": employee,
+        "documents": documents,
+        "missing_employee": missing_employee,
+        "missing_employer": missing_employer,
+    }
+
+@frappe.whitelist()
+def get_hr_documents_overview() -> dict:
+	"""Org-wide view of missing mandatory documents, grouped by document type.
+
+	Reuses the same per-employee rule as get_my_documents (get_missing_mandatory_
+	documents) rather than re-deriving mandatory/side logic here — just aggregated
+	the other way round: by document type instead of by employee.
 	"""
-	employee = _session_employee()
-	if not employee:
-		return {"employee": None, "documents": [], "missing": []}
+	_assert_hr_area()
 
 	from hrms.hr.doctype.employee_document.employee_document import (
 		get_missing_mandatory_documents,
 	)
 
-	documents = frappe.get_list(
+	employees = frappe.get_all(
+		"Employee",
+		filters={"status": "Active"},
+		fields=["name", "employee_name", "department", "designation"],
+	)
+
+	by_type = {}
+	for emp in employees:
+		for row in get_missing_mandatory_documents(emp.name):
+			key = (row.get("document_type"), row.get("side"))
+			by_type.setdefault(key, []).append(emp)
+
+	groups = [
+		{
+			"document_type": doc_type,
+			"side": side,
+			"employees": emps,
+		}
+		for (doc_type, side), emps in by_type.items()
+	]
+	# Employee-side gaps (the person owes the document) surface before
+	# Employer-side ones (HR owes it) — that's the actionable-for-HR order.
+	groups.sort(key=lambda g: (g["side"] != "Employee", g["document_type"]))
+
+	return {
+		"employees_total": len(employees),
+		"groups": groups,
+	}
+
+@frappe.whitelist()
+def get_hr_documents() -> dict:
+	_assert_hr_area()
+
+	documents = frappe.get_all(
 		"Employee Document",
-		filters={"employee": employee},
 		fields=[
 			"name",
+			"employee",
+			"employee_name",
 			"document_type",
 			"side",
 			"file",
-			"valid_from",
 			"valid_until",
-			"uploaded_by",
+			"is_confidential",
 			"creation",
-		],
-		order_by="side asc, creation desc",
-	)
+			"modified",
+	],
+	order_by="modified desc",
+	limit_page_length=1000,
+)
 
-	# Only the employee's own side is actionable by them; employer documents are
-	# produced by the company, so listing them as "missing" would be misleading.
-	missing = [row for row in get_missing_mandatory_documents(employee) if row.get("side") == "Employee"]
-
-	return {"employee": employee, "documents": documents, "missing": missing}
+	return {
+		"documents": documents,
+		"total": len(documents),
+}
 
 
 @frappe.whitelist()
+def get_employee_document_type(document_type: str) -> dict:
+    """Return the rules attached to an Employee Document Type."""
+
+    if not document_type:
+        return {}
+
+    if not frappe.db.exists("Employee Document Type", document_type):
+        return {}
+
+    doc = frappe.get_doc("Employee Document Type", document_type)
+
+    return {
+        "name": doc.name,
+        "side": doc.side,
+        "is_mandatory": doc.is_mandatory,
+        "has_expiry": doc.has_expiry,
+        "retention_months": doc.retention_months,
+        "description": doc.description,
+    }
+    
+@frappe.whitelist()
 def get_training_summary() -> dict:
-	"""Number-card figures for the Training area header.
+    """Summary figures for the Training area header."""
 
-	``budget_utilisation`` is averaged across active plans weighted by envelope size,
-	so one small over-spent plan cannot make the whole year look overrun.
-	"""
-	_assert_hr_area()
-	year_start = getdate(today()).replace(month=1, day=1)
+    _assert_hr_area()
 
-	plans = frappe.get_all(
-		"Training Plan",
-		filters={"status": "Active"},
-		fields=["total_budget", "committed_amount", "spent_amount"],
-	)
-	total_budget = sum(flt(plan.total_budget) for plan in plans)
-	consumed = sum(max(flt(plan.committed_amount), flt(plan.spent_amount)) for plan in plans)
+    now = now_datetime()
 
-	return {
-		"open_requests": frappe.db.count("Training Request", {"status": "Open"}),
-		"approved_requests": frappe.db.count("Training Request", {"status": "Approved"}),
-		"events_this_year": frappe.db.count("Training Event", {"start_time": (">=", year_start)}),
-		"budget_utilisation": round((consumed / total_budget) * 100) if total_budget else 0,
-	}
+    # ---------------------------------------------------------
+    # Training requests
+    # ---------------------------------------------------------
 
+    open_requests = frappe.db.count(
+        "Training Request",
+        {"status": "Open"},
+    )
 
+    approved_requests = frappe.db.count(
+        "Training Request",
+        {"status": "Approved"},
+    )
+
+    # ---------------------------------------------------------
+    # Training events this year
+    # ---------------------------------------------------------
+
+    current_year = now.year
+
+    training_events_this_year = frappe.db.count(
+        "Training Event",
+        {
+            "start_time": [
+                "between",
+                [
+                    f"{current_year}-01-01 00:00:00",
+                    f"{current_year}-12-31 23:59:59",
+                ],
+            ],
+        },
+    )
+
+    # ---------------------------------------------------------
+    # Upcoming training events
+    # ---------------------------------------------------------
+
+    upcoming_events = frappe.get_all(
+        "Training Event",
+        filters={
+            "event_status": "Scheduled",
+            "start_time": (">=", now),
+        },
+        fields=["name"],
+    )
+
+    upcoming_event_names = [event.name for event in upcoming_events]
+
+    # ---------------------------------------------------------
+    # Participants on upcoming events
+    # ---------------------------------------------------------
+
+    upcoming_participants = 0
+    mandatory_participants = 0
+
+    if upcoming_event_names:
+        participants = frappe.get_all(
+            "Training Event Employee",
+            filters={
+                "parent": ["in", upcoming_event_names],
+                "parenttype": "Training Event",
+            },
+            fields=["is_mandatory"],
+        )
+
+        upcoming_participants = len(participants)
+
+        mandatory_participants = sum(
+            1
+            for participant in participants
+            if participant.is_mandatory
+        )
+
+    # ---------------------------------------------------------
+    # Result
+    # ---------------------------------------------------------
+
+    return {
+        "open_requests": open_requests,
+        "approved_requests": approved_requests,
+        "upcoming_events": len(upcoming_events),
+        "training_events_this_year": training_events_this_year,
+        "upcoming_participants": upcoming_participants,
+        "mandatory_participants": mandatory_participants,
+    }
+
+@frappe.whitelist()
+def get_training_dashboard() -> dict:
+    """Dashboard data for the Training area."""
+
+    _assert_hr_area()
+
+    now = now_datetime()
+
+    # =========================================================
+    # PROCHAINES SESSIONS
+    # =========================================================
+
+    events = frappe.get_all(
+        "Training Event",
+        filters={
+            "start_time": (">=", now),
+            "event_status": "Scheduled",
+        },
+        fields=[
+            "name",
+            "event_name",
+            "training_program",
+            "event_status",
+            "type",
+            "level",
+            "location",
+            "delivery_mode",
+            "start_time",
+            "end_time",
+            "cost",
+            "has_certificate",
+        ],
+        order_by="start_time asc",
+        limit_page_length=6,
+    )
+
+    upcoming_events = []
+
+    for event in events:
+        participants = frappe.get_all(
+            "Training Event Employee",
+            filters={
+                "parent": event.name,
+                "parenttype": "Training Event",
+            },
+            fields=[
+                "employee",
+                "employee_name",
+                "status",
+                "attendance",
+                "is_mandatory",
+            ],
+            order_by="idx asc",
+        )
+
+        participant_count = len(participants)
+
+        mandatory_participants = [
+            participant
+            for participant in participants
+            if cint(participant.is_mandatory)
+        ]
+
+        upcoming_events.append(
+            {
+                **event,
+                "participants": participants,
+                "participant_count": participant_count,
+                "mandatory_count": len(mandatory_participants),
+            }
+        )
+
+    # =========================================================
+    # DEMANDES À TRAITER
+    # =========================================================
+
+    requests = frappe.get_all(
+        "Training Request",
+        filters={
+            "status": ["in", ["Open", "Approved"]],
+        },
+        fields=[
+            "name",
+            "employee",
+            "employee_name",
+            "department",
+            "request_date",
+            "source",
+            "training_program",
+            "priority",
+            "estimated_cost",
+            "status",
+            "training_need",
+            "justification",
+        ],
+        order_by="request_date desc, creation desc",
+        limit_page_length=8,
+    )
+
+    pending_requests = []
+
+    for request in requests:
+        pending_requests.append(
+            {
+                **request,
+                "action_required": request.status == "Open",
+            }
+        )
+
+    # =========================================================
+    # STATISTIQUES
+    # =========================================================
+
+    upcoming_count = frappe.db.count(
+        "Training Event",
+        {
+            "start_time": (">=", now),
+            "event_status": "Scheduled",
+        },
+    )
+
+    open_requests = frappe.db.count(
+        "Training Request",
+        {
+            "status": "Open",
+        },
+    )
+
+    approved_requests = frappe.db.count(
+        "Training Request",
+        {
+            "status": "Approved",
+        },
+    )
+
+    completed_requests = frappe.db.count(
+        "Training Request",
+        {
+            "status": "Completed",
+        },
+    )
+
+    # =========================================================
+    # FORMATIONS CETTE ANNÉE
+    # =========================================================
+
+    training_events_this_year = frappe.db.count(
+        "Training Event",
+        {
+            "start_time": [
+                "between",
+                [
+                    f"{now.year}-01-01 00:00:00",
+                    f"{now.year}-12-31 23:59:59",
+                ],
+            ],
+        },
+    )
+
+    # =========================================================
+    # BUDGET
+    # =========================================================
+
+    budget_row = frappe.db.get_all(
+        "Training Plan",
+        filters={
+            "status": ["!=", "Cancelled"],
+        },
+        fields=[
+            "total_budget",
+            "committed_amount",
+            "spent_amount",
+            "remaining_budget",
+        ],
+    )
+
+    total_budget = sum(
+        flt(row.total_budget)
+        for row in budget_row
+    )
+
+    committed_amount = sum(
+        flt(row.committed_amount)
+        for row in budget_row
+    )
+
+    spent_amount = sum(
+        flt(row.spent_amount)
+        for row in budget_row
+    )
+
+    remaining_budget = sum(
+        flt(row.remaining_budget)
+        for row in budget_row
+    )
+
+    # =========================================================
+    # PARTICIPANTS DES PROCHAINES SESSIONS
+    # =========================================================
+
+    upcoming_participant_count = sum(
+        event["participant_count"]
+        for event in upcoming_events
+    )
+
+    mandatory_participant_count = sum(
+        event["mandatory_count"]
+        for event in upcoming_events
+    )
+
+    # =========================================================
+    # ALERTES — À SURVEILLER
+    # =========================================================
+
+    alerts = []
+
+    # ---------------------------------------------------------
+    # 1. DEMANDES OUVERTES DEPUIS 5 JOURS OU PLUS
+    # ---------------------------------------------------------
+
+    old_request_cutoff = add_days(now, -5)
+
+    old_requests = frappe.get_all(
+        "Training Request",
+        filters={
+            "status": "Open",
+            "request_date": ("<=", old_request_cutoff.date()),
+        },
+        fields=[
+            "name",
+            "employee_name",
+            "training_program",
+            "request_date",
+            "priority",
+        ],
+        order_by="request_date asc",
+        limit_page_length=20,
+    )
+
+    if old_requests:
+        alerts.append(
+            {
+                "type": "warning",
+                "icon": "clock",
+                "title": f"{len(old_requests)} demande(s) en attente",
+                "description": "Certaines demandes attendent depuis plus de 5 jours.",
+                "count": len(old_requests),
+                "route": "/training/requests",
+            }
+        )
+
+    # ---------------------------------------------------------
+    # 2. SESSIONS SANS PARTICIPANTS
+    # ---------------------------------------------------------
+
+    empty_events = [
+        event
+        for event in upcoming_events
+        if event["participant_count"] == 0
+    ]
+
+    if empty_events:
+        first_empty_event = empty_events[0]
+
+        alerts.append(
+            {
+                "type": "danger",
+                "icon": "user-x",
+                "title": first_empty_event["event_name"],
+                "description": "Aucun participant n'est actuellement inscrit.",
+                "count": len(empty_events),
+                "event": first_empty_event["name"],
+                "route": "/training/events",
+            }
+        )
+
+    # ---------------------------------------------------------
+    # 3. FORMATIONS AVEC PARTICIPANTS OBLIGATOIRES
+    # ---------------------------------------------------------
+
+    mandatory_events = [
+        event
+        for event in upcoming_events
+        if event["mandatory_count"] > 0
+    ]
+
+    if mandatory_events:
+        first_mandatory_event = mandatory_events[0]
+
+        alerts.append(
+            {
+                "type": "info",
+                "icon": "shield",
+                "title": first_mandatory_event["event_name"],
+                "description": (
+                    f"{first_mandatory_event['mandatory_count']} "
+                    "participant(s) obligatoire(s)."
+                ),
+                "count": first_mandatory_event["mandatory_count"],
+                "event": first_mandatory_event["name"],
+                "route": "/training/events",
+            }
+        )
+
+    # =========================================================
+    # RETOUR
+    # =========================================================
+
+    return {
+        "upcoming_events": upcoming_events,
+        "pending_requests": pending_requests,
+
+        "alerts": alerts,
+
+        "stats": {
+            "upcoming_events": upcoming_count,
+            "open_requests": open_requests,
+            "approved_requests": approved_requests,
+            "completed_requests": completed_requests,
+            "training_events_this_year": training_events_this_year,
+            "upcoming_participants": upcoming_participant_count,
+            "mandatory_participants": mandatory_participant_count,
+        },
+
+        "budget": {
+            "total_budget": total_budget,
+            "committed_amount": committed_amount,
+            "spent_amount": spent_amount,
+            "remaining_budget": remaining_budget,
+        },
+    }
+    
 @frappe.whitelist()
 def get_skill_gap(
 	department: str | None = None,
@@ -2639,3 +3193,810 @@ def get_talent_summary() -> dict:
 		"exposed_key_positions": len(get_unprotected_key_positions()),
 		"high_potentials": frappe.db.count("Talent Review", {"is_high_potential": 1}),
 	}
+
+
+@frappe.whitelist()
+def get_onboarding_dashboard():
+	onboardings = frappe.get_all(
+		"Employee Onboarding",
+		fields=[
+			"name", "employee_name", "designation", "department",
+			"boarding_status", "date_of_joining",
+		],
+		order_by="date_of_joining desc",
+	)
+
+	pipeline_counts = {}
+	tasks_pending_total = 0
+
+	for ob in onboardings:
+		activities = frappe.get_all(
+			"Employee Boarding Activity",
+			filters={"parent": ob.name, "task": ["is", "set"]},
+			pluck="task",
+		)
+
+		if not activities:
+			ob["completed_tasks"] = 0
+			ob["total_tasks"] = 0
+		else:
+			statuses = frappe.get_all(
+				"Task", filters={"name": ["in", activities]}, pluck="status"
+			)
+			ob["total_tasks"] = len(statuses)
+			ob["completed_tasks"] = len([s for s in statuses if s == "Completed"])
+			tasks_pending_total += ob["total_tasks"] - ob["completed_tasks"]
+
+		pipeline_counts[ob.boarding_status] = pipeline_counts.get(ob.boarding_status, 0) + 1
+
+	pending_statuses = {"Pending", "In Process"}
+
+	return {
+		"new_joiners": len(onboardings),
+		"pending": len([o for o in onboardings if o.boarding_status in pending_statuses]),
+		"tasks_pending": tasks_pending_total,
+		"completed": len([o for o in onboardings if o.boarding_status == "Completed"]),
+		"pipeline": [{"status": k, "count": v} for k, v in pipeline_counts.items()],
+		"onboardings": onboardings,
+	}
+
+@frappe.whitelist()
+def get_recruitment_pipeline():
+    applicants = frappe.get_all(
+        "Job Applicant",
+        fields=[
+            "name",
+            "applicant_name",
+            "job_title",
+            "status",
+            "email_id",
+            "applicant_rating",
+            "creation",
+            "designation",
+        ],
+        order_by="creation desc",
+    )
+
+    if not applicants:
+        return {"pipeline": []}
+
+    applicant_names = [applicant.name for applicant in applicants]
+
+    # ------------------------------------------------------------------
+    # Job Openings
+    # ------------------------------------------------------------------
+
+    job_opening_names = list(
+        {
+            applicant.job_title
+            for applicant in applicants
+            if applicant.job_title
+        }
+    )
+
+    job_openings = {}
+
+    if job_opening_names:
+        openings = frappe.get_all(
+            "Job Opening",
+            filters={"name": ["in", job_opening_names]},
+            fields=[
+                "name",
+                "job_title",
+                "designation",
+                "department",
+                "location",
+            ],
+        )
+
+        job_openings = {
+            opening.name: opening
+            for opening in openings
+        }
+
+    # ------------------------------------------------------------------
+    # Interviews
+    # ------------------------------------------------------------------
+
+    interview_rows = frappe.get_all(
+        "Interview",
+        filters={
+            "job_applicant": ["in", applicant_names],
+        },
+        fields=[
+            "name",
+            "job_applicant",
+            "interview_type",
+            "status",
+            "scheduled_on",
+            "from_time",
+            "to_time",
+            "designation",
+        ],
+        order_by="scheduled_on asc, from_time asc",
+    )
+
+    interviews_by_applicant = {}
+
+    for interview in interview_rows:
+        interviews_by_applicant.setdefault(
+            interview.job_applicant,
+            [],
+        ).append(interview)
+
+    # ------------------------------------------------------------------
+    # Job Offers
+    # ------------------------------------------------------------------
+
+    offer_rows = frappe.get_all(
+        "Job Offer",
+        filters={
+            "job_applicant": ["in", applicant_names],
+        },
+        fields=[
+            "name",
+            "job_applicant",
+            "status",
+            "offer_date",
+        ],
+        order_by="offer_date desc",
+    )
+
+    offers_by_applicant = {}
+
+    for offer in offer_rows:
+        # Keep the most recent offer only.
+        if offer.job_applicant not in offers_by_applicant:
+            offers_by_applicant[offer.job_applicant] = offer
+
+    # ------------------------------------------------------------------
+    # Employees
+    # ------------------------------------------------------------------
+
+    employee_rows = frappe.get_all(
+        "Employee",
+        filters={
+            "job_applicant": ["in", applicant_names],
+        },
+        fields=[
+            "name",
+            "employee_name",
+            "job_applicant",
+        ],
+    )
+
+    employees_by_applicant = {
+        employee.job_applicant: employee
+        for employee in employee_rows
+    }
+
+    # ------------------------------------------------------------------
+    # Employee Onboarding
+    # ------------------------------------------------------------------
+
+    onboarding_rows = frappe.get_all(
+        "Employee Onboarding",
+        filters={
+            "job_applicant": ["in", applicant_names],
+            "docstatus": ["!=", 2],
+        },
+        fields=[
+            "name",
+            "job_applicant",
+            "employee",
+            "employee_name",
+            "boarding_status",
+            "date_of_joining",
+            "boarding_begins_on",
+        ],
+    )
+
+    onboarding_by_applicant = {
+        onboarding.job_applicant: onboarding
+        for onboarding in onboarding_rows
+    }
+
+    # ------------------------------------------------------------------
+    # Compute recruitment stage
+    # ------------------------------------------------------------------
+
+    def compute_stage(applicant):
+        status = applicant.status
+        applicant_interviews = interviews_by_applicant.get(
+            applicant.name,
+            [],
+        )
+
+        offer = offers_by_applicant.get(applicant.name)
+        onboarding = onboarding_by_applicant.get(applicant.name)
+        employee = employees_by_applicant.get(applicant.name)
+
+        # --------------------------------------------------------------
+        # Terminal / transversal statuses
+        # --------------------------------------------------------------
+
+        if status == "Rejected":
+            return "rejected", False
+
+        if status == "Hold":
+            return "hold", False
+
+        # --------------------------------------------------------------
+        # Initial qualification
+        # --------------------------------------------------------------
+
+        if status in ("Open", "Replied"):
+            return "to_qualify", False
+
+        # --------------------------------------------------------------
+        # Accepted
+        # --------------------------------------------------------------
+
+        if status == "Accepted":
+            if onboarding:
+                return "onboarding", False
+
+            return "offer_accepted", False
+
+        # --------------------------------------------------------------
+        # Shortlisted
+        # --------------------------------------------------------------
+
+        if status == "Shortlisted":
+            # Cancelled interviews do not participate in the calculation.
+            active_interviews = [
+                interview
+                for interview in applicant_interviews
+                if interview.status != "Cancelled"
+            ]
+
+            has_rejected_interview = any(
+                interview.status == "Rejected"
+                for interview in active_interviews
+            )
+
+            # No active interview means that an interview must be scheduled.
+            if not active_interviews:
+                return "interview_to_schedule", has_rejected_interview
+
+            # Any Pending / Under Review means that the interview process
+            # is still active.
+            has_pending_interview = any(
+                interview.status in ("Pending", "Under Review")
+                for interview in active_interviews
+            )
+
+            if has_pending_interview:
+                return "interviews_in_progress", has_rejected_interview
+
+            # At this point there are no Pending / Under Review interviews.
+            #
+            # If all active interviews are Cleared, the candidate is ready
+            # for an offer.
+            all_cleared = all(
+                interview.status == "Cleared"
+                for interview in active_interviews
+            )
+
+            if all_cleared:
+                if offer:
+                    return "offer_sent", has_rejected_interview
+
+                return "ready_for_offer", has_rejected_interview
+
+            # Defensive fallback.
+            #
+            # This protects the pipeline if HRMS introduces another
+            # Interview status later that we do not know about yet.
+            return "interviews_in_progress", has_rejected_interview
+
+        # --------------------------------------------------------------
+        # Unknown status
+        # --------------------------------------------------------------
+
+        return "to_qualify", False
+
+    # ------------------------------------------------------------------
+    # Build pipeline
+    # ------------------------------------------------------------------
+
+    pipeline = {}
+
+    for applicant in applicants:
+        job_opening = job_openings.get(applicant.job_title)
+        offer = offers_by_applicant.get(applicant.name)
+        employee = employees_by_applicant.get(applicant.name)
+        onboarding = onboarding_by_applicant.get(applicant.name)
+
+        stage, has_rejected_interview = compute_stage(applicant)
+
+        applicant["job_opening"] = job_opening
+        applicant["offer"] = offer
+        applicant["employee"] = employee
+        applicant["onboarding"] = onboarding
+
+        applicant["interviews"] = interviews_by_applicant.get(
+            applicant.name,
+            [],
+        )
+
+        applicant["has_rejected_interview"] = has_rejected_interview
+        applicant["recruitment_stage"] = stage
+
+        pipeline.setdefault(stage, []).append(applicant)
+
+    # ------------------------------------------------------------------
+    # Fixed Kanban order
+    # ------------------------------------------------------------------
+
+    stage_order = [
+        "to_qualify",
+        "interview_to_schedule",
+        "interviews_in_progress",
+        "ready_for_offer",
+        "offer_sent",
+        "offer_accepted",
+        "onboarding",
+        "hold",
+        "rejected",
+    ]
+
+    return {
+        "pipeline": [
+            {
+                "status": stage,
+                "applicants": pipeline.get(stage, []),
+            }
+            for stage in stage_order
+            if pipeline.get(stage)
+        ]
+    }
+
+@frappe.whitelist()
+def get_job_openings(
+    filters: dict | None = None,
+    fields: list[str] | None = None,
+    limit_start: int = 0,
+    limit_page_length: int = 20,
+) -> list[dict]:
+    if not filters:
+        filters = {}
+
+    if not fields:
+        fields = [
+            "name",
+            "job_title",
+            "designation",
+            "department",
+            "location",
+            "status",
+            "posted_on",
+            "employment_type",
+            "company",
+        ]
+
+    job_openings = frappe.get_all(
+        "Job Opening",
+        filters=filters,
+        fields=fields,
+        limit_start=limit_start,
+        limit_page_length=limit_page_length,
+        order_by="posted_on desc",
+    )
+
+    if not job_openings:
+        return []
+
+    # Le Job Applicant est lié au Job Opening via son champ `job_title`.
+    # Ici, `job_title` contient donc le nom de l'offre (name),
+    # pas le titre affiché de l'offre.
+    job_opening_names = list(
+        {
+            opening.get("name")
+            for opening in job_openings
+            if opening.get("name")
+        }
+    )
+
+    applicant_counts = {}
+
+    if job_opening_names:
+        rows = frappe.db.sql(
+            """
+            SELECT
+                job_title,
+                COUNT(*) AS applicants_count
+            FROM `tabJob Applicant`
+            WHERE job_title IN %(job_openings)s
+            GROUP BY job_title
+            """,
+            {
+                "job_openings": tuple(job_opening_names),
+            },
+            as_dict=True,
+        )
+
+        applicant_counts = {
+            row["job_title"]: row["applicants_count"]
+            for row in rows
+        }
+
+    for opening in job_openings:
+        opening["applicants_count"] = applicant_counts.get(
+            opening.get("name"),
+            0,
+        )
+
+    return job_openings
+
+
+@frappe.whitelist()
+def get_manager_summary():
+    user = frappe.session.user
+
+    employee = frappe.db.get_value(
+        "Employee",
+        {"user_id": user},
+        ["name", "employee_name", "department"],
+        as_dict=True,
+    )
+
+    if not employee:
+        return {
+            "team_members": 0,
+            "present_today": 0,
+            "on_leave_today": 0,
+            "pending_approvals": 0,
+        }
+
+    team_members = frappe.get_all(
+        "Employee",
+        filters={
+            "reports_to": employee.name,
+            "status": "Active",
+        },
+        pluck="name",
+    )
+
+    return {
+        "team_members": len(team_members),
+        "present_today": 0,
+        "on_leave_today": 0,
+        "pending_approvals": 0,
+    }
+    
+@frappe.whitelist()
+def get_hr_summary():
+    return {
+        "active_employees": frappe.db.count(
+            "Employee",
+            {"status": "Active"},
+        ),
+        "open_applicants": frappe.db.count(
+            "Job Applicant",
+            {
+                "status": [
+                    "not in",
+                    ["Rejected", "Withdrawn", "Accepted"],
+                ],
+            },
+        ),
+        "active_onboardings": frappe.db.count(
+            "Employee Onboarding",
+            {
+                "docstatus": ["!=", 2],
+                "boarding_status": ["!=", "Completed"],
+            },
+        ),
+        "pending_actions": frappe.db.count(
+            "Task",
+            {
+                "status": [
+                    "not in",
+                    ["Completed", "Cancelled"],
+                ],
+            },
+        ),
+        "overdue_actions": frappe.db.count(
+            "Task",
+            {
+                "status": "Overdue",
+            },
+        ),
+    }
+    
+@frappe.whitelist()
+def get_my_training() -> dict:
+    """Return the current employee's training journey."""
+
+    employee = frappe.db.get_value(
+        "Employee",
+        {"user_id": frappe.session.user},
+        ["name", "employee_name"],
+        as_dict=True,
+    )
+
+    if not employee:
+        return {
+            "employee": None,
+            "upcoming": [],
+            "ongoing": [],
+            "completed": [],
+            "stats": {
+                "this_year": 0,
+                "upcoming": 0,
+                "to_evaluate": 0,
+                "catalog": 0,
+            },
+        }
+
+    events = frappe.db.sql(
+        """
+        SELECT
+            te.name,
+            te.event_name,
+            te.training_program,
+            te.event_status,
+            te.has_certificate,
+            te.type,
+            te.level,
+            te.location,
+            te.delivery_mode,
+            te.start_time,
+            te.end_time,
+
+            tee.status AS participant_status,
+            tee.attendance,
+            tee.is_mandatory
+
+        FROM `tabTraining Event` te
+
+        INNER JOIN `tabTraining Event Employee` tee
+            ON tee.parent = te.name
+
+        WHERE tee.employee = %(employee)s
+
+        ORDER BY te.start_time DESC
+        """,
+        {
+            "employee": employee.name,
+        },
+        as_dict=True,
+    )
+
+    now = now_datetime()
+    current_year = now.year
+
+    upcoming = []
+    ongoing = []
+    completed = []
+
+    for event in events:
+        start_time = event.start_time
+        end_time = event.end_time
+
+        # Session à venir
+        if (
+            event.event_status == "Scheduled"
+            and start_time
+            and start_time > now
+        ):
+            upcoming.append(event)
+
+        # Session actuellement en cours
+        elif (
+            event.event_status == "Scheduled"
+            and start_time
+            and end_time
+            and start_time <= now <= end_time
+        ):
+            ongoing.append(event)
+
+        # Session officiellement terminée
+        elif event.event_status == "Completed":
+            completed.append(event)
+
+    this_year_events = [
+        event
+        for event in events
+        if event.start_time
+        and getdate(event.start_time).year == current_year
+    ]
+
+    to_evaluate = [
+        event
+        for event in completed
+        if event.participant_status != "Feedback Submitted"
+    ]
+
+    # Nombre de formations disponibles dans le catalogue
+    catalog = frappe.db.count(
+        "Training Program",
+        {"status": "Scheduled"},
+    )
+
+    return {
+        "employee": employee,
+
+        "upcoming": upcoming,
+
+        "ongoing": ongoing,
+
+        "completed": completed,
+
+        "stats": {
+            "this_year": len(this_year_events),
+            "upcoming": len(upcoming),
+            "to_evaluate": len(to_evaluate),
+            "catalog": catalog,
+        },
+    }
+
+
+@frappe.whitelist()
+def get_training_catalogue(search: str | None = None) -> dict:
+    """Return active training programs with their next scheduled session."""
+
+    filters = {
+        "status": "Scheduled",
+    }
+
+    programs = frappe.get_all(
+        "Training Program",
+        filters=filters,
+        fields=[
+            "name",
+            "training_program",
+            "status",
+            "company",
+            "trainer_name",
+            "trainer_email",
+            "supplier",
+            "description",
+        ],
+        order_by="training_program asc",
+    )
+
+    if search:
+        search = search.strip().lower()
+
+        programs = [
+            program
+            for program in programs
+            if search in (program.training_program or "").lower()
+            or search in (program.description or "").lower()
+            or search in (program.trainer_name or "").lower()
+        ]
+
+    now = now_datetime()
+
+    for program in programs:
+        next_event = frappe.db.sql(
+            """
+            SELECT
+                name,
+                event_name,
+                event_status,
+                type,
+                level,
+                location,
+                delivery_mode,
+                start_time,
+                end_time,
+                has_certificate
+            FROM `tabTraining Event`
+            WHERE
+                training_program = %(training_program)s
+                AND event_status = 'Scheduled'
+                AND start_time >= %(now)s
+            ORDER BY start_time ASC
+            LIMIT 1
+            """,
+            {
+                "training_program": program.name,
+                "now": now,
+            },
+            as_dict=True,
+        )
+
+        program["next_event"] = next_event[0] if next_event else None
+
+    return {
+        "programs": programs,
+    }
+
+@frappe.whitelist()
+def get_training_program_detail(training_program: str) -> dict:
+        """Return the employee-facing details of a training programme."""
+        program = frappe.db.get_value(
+                "Training Program",
+                training_program,
+                [
+                        "name",
+                        "training_program",
+                        "status",
+                        "company",
+                        "trainer_name",
+                        "trainer_email",
+                        "supplier",
+                        "description",
+                ],
+                as_dict=True,
+        )
+
+        if not program:
+                frappe.throw(
+                        frappe._("Training Program {0} not found.").format(training_program)
+                )
+
+        events = frappe.db.sql(
+                """
+                SELECT
+                        name,
+                        event_name,
+                        event_status,
+                        type,
+                        level,
+                        location,
+                        delivery_mode,
+                        start_time,
+                        end_time,
+                        has_certificate
+                FROM `tabTraining Event`
+                WHERE training_program = %(training_program)s
+                  AND event_status = 'Scheduled'
+                  AND start_time >= %(now)s
+                ORDER BY start_time ASC
+                """,
+                {
+                        "training_program": training_program,
+                        "now": now_datetime(),
+                },
+                as_dict=True,
+        )
+
+        return {
+                "program": program,
+                "upcoming_events": events,
+        }
+        
+@frappe.whitelist()
+def request_training(training_program: str) -> str:
+    """Create a training request for the current employee."""
+    employee = _require_employee()
+
+    if not frappe.db.exists("Training Program", training_program):
+        frappe.throw(
+            frappe._("Training Program {0} not found.").format(training_program)
+        )
+
+    company = frappe.db.get_value("Employee", employee, "company")
+
+    # Avoid duplicate active requests for the same programme.
+    existing = frappe.db.exists(
+        "Training Request",
+        {
+            "employee": employee,
+            "training_program": training_program,
+            "status": ("in", ["Open", "Approved", "Planned"]),
+        },
+    )
+
+    if existing:
+        return existing
+
+    request = frappe.get_doc(
+        {
+            "doctype": "Training Request",
+            "employee": employee,
+            "company": company,
+            "source": "Employee",
+            "training_program": training_program,
+            "status": "Open",
+            "priority": "Medium",
+        }
+    )
+
+    request.insert()
+
+    return request.name

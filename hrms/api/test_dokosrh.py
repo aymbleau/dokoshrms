@@ -657,7 +657,12 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 	def test_recruitment_summary_shape(self):
 		frappe.set_user("Administrator")
 		summary = get_recruitment_summary()
-		for key in ("open_openings", "applicants_this_month", "open_interviews", "offers_this_month"):
+		for key in (
+			"open_openings",
+			"applicants_this_month",
+			"interviews_next_7_days",
+			"offers_awaiting_response",
+		):
 			self.assertIn(key, summary)
 			self.assertIsInstance(summary[key], int)
 

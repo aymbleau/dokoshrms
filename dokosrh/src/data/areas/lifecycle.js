@@ -11,7 +11,20 @@ export const lifecycleArea = {
 	icon: "lucide-user-check",
 	routeName: "Lifecycle",
 	basePath: "/lifecycle",
-
+	header: {
+    eyebrow: __("Employee Lifecycle"),
+    icon: "git-branch",
+    description: __(
+        "Suivez les grandes étapes du parcours collaborateur, de l'arrivée au départ."
+    ),
+    actions: [
+        {
+            key: "refresh",
+            label: __("refresh"),
+            icon: "refresh-cw",
+        },
+    ],
+},
 	summary: {
 		resource: lifecycleSummary,
 		widgets: [
@@ -22,6 +35,29 @@ export const lifecycleArea = {
 		],
 	},
 
+	dashboard: {
+		title: __("Employee lifecycle"),
+
+		quickActions: [
+			{
+				label: __("Start onboarding"),
+				action: "create",
+				doctype: "Employee Onboarding",
+			},
+			{
+				label: __("New separation"),
+				action: "create",
+				doctype: "Employee Separation",
+			},
+		],
+
+		widgets: [
+			{
+				type: "onboarding",
+				resource: "hrms.api.dokosrh.get_onboarding_dashboard",
+			},
+		],
+	},
 	tabs: [
 		{
 			name: "onboarding",
@@ -38,6 +74,7 @@ export const lifecycleArea = {
 				orderBy: "creation desc",
 				statusField: "boarding_status",
 				newLabel: __("New onboarding"),
+				getRowRoute: (row) => ({ name: "OnboardingDetail", params: { name: row.name } }), // ← ajout ici
 				columns: [
 					{ key: "employee_name", label: __("Employee") },
 					{ key: "job_applicant", label: __("Applicant") },

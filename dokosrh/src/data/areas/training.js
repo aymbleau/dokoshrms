@@ -1,3 +1,4 @@
+//#dokosrh/src/data/areas/training.js
 // Training area configuration. The chain runs left to right across the tabs:
 // a need is expressed (Requests), taken into a plan with a budget (Plans),
 // scheduled (Events), then assessed (Results, Feedback).
@@ -11,21 +12,93 @@ const trainingSummary = createResource({ url: "hrms.api.dokosrh.get_training_sum
 
 export const trainingArea = {
 	key: "training",
-	label: __("Training"),
 	icon: "lucide-graduation-cap",
 	routeName: "Training",
 	basePath: "/training",
 
-	summary: {
-		resource: trainingSummary,
-		widgets: [
-			{ key: "open_requests", label: __("Needs to review") },
-			{ key: "approved_requests", label: __("Approved, not planned") },
-			{ key: "events_this_year", label: __("Sessions this year") },
-			{ key: "budget_utilisation", label: __("Budget used (%)") },
+	header: {
+		eyebrow: __("Training"),
+		icon: "book-open",
+		actions: [
+			{
+				key: "refresh",
+				label: __("refresh"),
+				icon: "refresh-cw",
+			},
+			{
+				key: "new-request",
+				label: __("new request"),
+				icon: "plus",
+				primary: true,
+			},
 		],
 	},
 
+	summary: {
+		resource: trainingSummary,
+		widgets: [
+			{
+				key: "open_requests",
+				label: __("open requests"),
+				icon: "clipboard",
+				description: __("besoins ouverts"),
+				route: {
+					name: "Training",
+					params: {
+						tab: "requests",
+					},
+					query: {
+						status: "Open",
+					},
+				},
+			},
+			{
+				key: "approved_requests",
+				label: __("approved requests"),
+				icon: "calendar",
+				description: __("besoins approuvés"),
+				route: {
+					name: "Training",
+					params: {
+						tab: "requests",
+					},
+					query: {
+						status: "Approved",
+					},
+				},
+			},
+			{
+				key: "upcoming_events",
+				label: __("upcoming events"),
+				icon: "calendar",
+				description: __("formations planifiées"),
+				route: {
+					name: "Training",
+					params: {
+						tab: "events",
+					},
+					query: {
+						event_status: "Scheduled",
+					},
+				},
+			},
+			{
+				key: "training_events_this_year",
+				label: __("training events this year"),
+				icon: "calendar",
+				description: __("formations prévues cette année"),
+				route: {
+					name: "Training",
+					params: {
+						tab: "events",
+					},
+					query: {
+						year: new Date().getFullYear(),
+					},
+				},
+			},
+		],
+	},
 	tabs: [
 		{
 			name: "requests",

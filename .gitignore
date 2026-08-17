@@ -9,6 +9,7 @@ hrms/docs/current
 node_modules/
 dist/
 __pycache__/
+*.d.ts
 
 # build/
 .vscode
