@@ -23,7 +23,7 @@ export const peopleArea = {
     actions: [
         {
             key: "refresh",
-            label: __("Actualiser"),
+            label: __("refresh"),
             icon: "refresh-cw",
         },
     ],

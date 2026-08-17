@@ -20,7 +20,7 @@ export const lifecycleArea = {
     actions: [
         {
             key: "refresh",
-            label: __("Actualiser"),
+            label: __("refresh"),
             icon: "refresh-cw",
         },
     ],
