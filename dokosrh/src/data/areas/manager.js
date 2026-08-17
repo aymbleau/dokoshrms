@@ -17,7 +17,7 @@ export const managerArea = {
         actions: [
             {
                 key: "refresh",
-                label: __("Actualiser"),
+                label: __("refresh"),
                 icon: "refresh-cw",
             },
         ],

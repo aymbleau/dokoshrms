@@ -224,7 +224,7 @@ const { options } = useUserMenu();
 		<AppSidebarGroup :label="__('Employee Lifecycle')" icon="lucide-refresh-cw" storage-key="lifecycle"
 			route-prefix="/lifecycle">
 			<BSidebarLink :to="{ name: 'Lifecycle' }">
-				{{ __("Lifecycle") }}
+				{{ __("Lifecycle Dashnboard") }}
 			</BSidebarLink>
 
 			<BSidebarLink :to="{

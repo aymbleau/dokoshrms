@@ -52,27 +52,27 @@ const applicant = createResource({
 const applicantStatusOptions = [
     {
         value: "Open",
-        label: _("À qualifier"),
+        label: _("Open"),
     },
     {
         value: "Replied",
-        label: _("Réponse reçue"),
+        label: _("Replied"),
     },
     {
         value: "Shortlisted",
-        label: _("Présélectionné"),
+        label: _("Shortlisted"),
     },
     {
         value: "Rejected",
-        label: _("Refusé"),
+        label: _("Rejected"),
     },
     {
         value: "Hold",
-        label: _("En attente"),
+        label: _("Hold"),
     },
     {
         value: "Accepted",
-        label: _("Accepté"),
+        label: _("Accepted"),
     },
 ];
 

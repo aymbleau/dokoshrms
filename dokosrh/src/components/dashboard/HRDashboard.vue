@@ -292,7 +292,7 @@ watch(
 const kpis = computed(() => [
 
     {
-        label: __("Collaborateurs actifs"),
+        label: __("Active employees"),
         value: employees.data?.length || 0,
         icon: Users,
         route: "/people/employees",
@@ -300,7 +300,7 @@ const kpis = computed(() => [
 
 
     {
-        label: __("Candidatures ouvertes"),
+        label: __("Open applications"),
         value: applicants.data?.length || 0,
         icon: UserPlus,
         route: "/recruitment",
@@ -308,7 +308,7 @@ const kpis = computed(() => [
 
 
     {
-        label: __("Onboardings actifs"),
+        label: __("Active Onboardings"),
         value:
             onboardings.data
                 ?.filter(o => o.boarding_status !== "Completed")
@@ -319,7 +319,7 @@ const kpis = computed(() => [
 
 
     {
-        label: __("Actions RH à traiter"),
+        label: __("HR actions to process"),
         value: onboardingTasks.data?.length || 0,
         icon: ClipboardList,
         route: "/onboarding",
@@ -327,7 +327,7 @@ const kpis = computed(() => [
 
 
     {
-        label: __("Actions en retard"),
+        label: __("Overdue actions"),
         value:
             onboardingTasks.data
                 ?.filter(
