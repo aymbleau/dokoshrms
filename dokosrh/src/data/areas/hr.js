@@ -15,7 +15,7 @@ export const hrArea = {
         eyebrow: __("Human Resources"),
         icon: "users",
         description: __(
-            "Pilotez vos collaborateurs et les principales actions RH."
+            "Manage your employees and key HR activities."
         ),
         actions: [
             {
