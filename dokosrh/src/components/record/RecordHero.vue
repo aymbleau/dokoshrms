@@ -77,7 +77,7 @@ const docstatusTheme = computed(
 				<dt>{{ __("Created") }}</dt>
 				<dd class="font-medium text-ink-gray-7">{{ formatDate(record.creation) }}</dd>
 			</div>
-			<div class="flex gap-1">
+			<div v-if="!view.hero?.hideModified" class="flex gap-1">
 				<dt>{{ __("Last modified") }}</dt>
 				<dd class="font-medium text-ink-gray-7">{{ formatDate(record.modified) }}</dd>
 			</div>
