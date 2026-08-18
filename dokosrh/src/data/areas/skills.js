@@ -58,6 +58,13 @@ export const skillsArea = {
 				],
 				orderBy: "job_title asc",
 				newLabel: __("New job profile"),
+
+				getRowRoute: (row) => ({
+					name: "JobProfileDetail",
+					params: {
+						name: row.name,
+					},
+				}),
 				columns: [
 					{ key: "job_title", label: __("Job Title") },
 					{ key: "designation", label: __("Designation") },

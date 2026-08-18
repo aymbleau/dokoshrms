@@ -1247,6 +1247,7 @@ _EDITABLE_FIELD_TYPES = frozenset(
 		"Date",
 		"Datetime",
 		"Time",
+  		"Rating",
 	}
 )
 
