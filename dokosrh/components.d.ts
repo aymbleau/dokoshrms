@@ -41,7 +41,6 @@ declare module 'vue' {
     HRDashboard: typeof import('./src/components/dashboard/HRDashboard.vue')['default']
     JobOpeningDialog: typeof import('./src/components/recruitment/JobOpeningDialog.vue')['default']
     JobOpeningsBoard: typeof import('./src/components/recruitment/JobOpeningsBoard.vue')['default']
-    JobProfilesTab: typeof import('./src/components/skills/JobProfilesTab.vue')['default']
     KpiCard: typeof import('./src/components/cards/KpiCard.vue')['default']
     LeaveCalendar: typeof import('./src/components/leave/LeaveCalendar.vue')['default']
     LeaveRequestDialog: typeof import('./src/components/leave/LeaveRequestDialog.vue')['default']
