@@ -16,6 +16,7 @@ import {
 } from "lucide-vue-next";
 
 import StatusBadge from "@/components/StatusBadge.vue";
+import RecordComments from "@/components/record/RecordComments.vue";
 import { detailRoute } from "@/utils/recordRoute";
 
 const route = useRoute();
@@ -1104,6 +1105,10 @@ function openInterview(interview) {
 					{{ _("No interviews scheduled yet.") }}
 				</p>
 			</div>
+
+			<!-- Comments -->
+
+			<RecordComments doctype="Job Applicant" :name="applicant.data.name" />
 		</div>
 
 		<!-- Schedule interview dialog -->
