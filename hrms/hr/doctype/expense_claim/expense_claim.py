@@ -734,7 +734,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 			if not advance_details or self.employee != advance_details.employee:
 				frappe.throw(_("Selected employee advance is not of employee {}").format(self.employee))
 
-			validate_employee_advance_currency_and_account(self, d.employee_advance, advance_details)
+			validate_employee_advance_currency_and_account(self, d.employee_advance)
 
 			self.round_floats_in(d)
 			if d.allocated_amount and flt(d.allocated_amount) > flt(
@@ -870,45 +870,13 @@ def get_expense_claim_account(expense_claim_type: str, company: str) -> dict:
 	return {"account": account}
 
 
-def get_tax_template(expense_claim_type, company):
-	return frappe.db.get_value(
-		"Expense Claim Account", {"parent": expense_claim_type, "company": company}, "tax_template"
+def validate_employee_advance_currency_and_account(expense_claim: Document, employee_advance: str) -> None:
+	advance_details = frappe.db.get_value(
+		"Employee Advance",
+		{"name": employee_advance, "employee": expense_claim.employee},
+		["currency", "advance_account"],
+		as_dict=True,
 	)
-
-
-# @dokos
-@frappe.whitelist()
-def get_expense_claim_tax_account(expense_claim_type, company):
-	template = frappe.db.get_value(
-		"Expense Claim Account", {"parent": expense_claim_type, "company": company}, "tax_template"
-	)
-	if not template:
-		frappe.throw(
-			_("Set a default tax template for the {0} {1}").format(
-				frappe.bold(_("Expense Claim Type")),
-				get_link_to_form("Expense Claim Type", expense_claim_type),
-			)
-		)
-
-	doc = frappe.get_cached_doc("Purchase Taxes and Charges Template", template)
-	accounts = [(row.account_head, row.rate) for row in doc.taxes]
-
-	return {"accounts": accounts}
-
-
-# @dokos
-
-
-def validate_employee_advance_currency_and_account(
-	expense_claim: Document, employee_advance: str, advance_details: dict | None = None
-) -> None:
-	if advance_details is None:
-		advance_details = frappe.db.get_value(
-			"Employee Advance",
-			{"name": employee_advance, "employee": expense_claim.employee},
-			["currency", "advance_account", "paid_amount"],
-			as_dict=True,
-		)
 	if not advance_details:
 		return
 
@@ -923,45 +891,12 @@ def validate_employee_advance_currency_and_account(
 			)
 		)
 
-	paid_amount = flt(advance_details.paid_amount)
-	redo_payment_msg = _(
-		"Cancel the Payment Entry made against it, correct the advance account to be of type Receivable, and create a new Payment Entry."
-	)
-
 	account_type = frappe.db.get_value("Account", advance_details.advance_account, "account_type")
 	if account_type != "Receivable":
-		if paid_amount:
-			frappe.throw(
-				_(
-					"Employee Advance {0} is linked to account {1}, which is not of type Receivable. {2}"
-				).format(
-					frappe.bold(employee_advance),
-					frappe.bold(advance_details.advance_account),
-					redo_payment_msg,
-				)
-			)
 		frappe.throw(
 			_(
-				"Employee Advance {0} is linked to account {1}, which is not of type Receivable. Please correct the account type before making a payment against it."
+				"Employee Advance {0} is linked to account {1}, which is not of type Receivable, so it cannot be claimed against an Expense Claim. Please correct the account type or contact your administrator."
 			).format(frappe.bold(employee_advance), frappe.bold(advance_details.advance_account))
-		)
-
-	# the account may have been switched back to Receivable after the payment was made
-	# while it was Payable, that entry is still recorded with a negative amount
-	if paid_amount and not frappe.db.exists(
-		"Advance Payment Ledger Entry",
-		{
-			"against_voucher_type": "Employee Advance",
-			"against_voucher_no": employee_advance,
-			"event": "Submit",
-			"delinked": 0,
-			"amount": (">", 0),
-		},
-	):
-		frappe.throw(
-			_(
-				"Employee Advance {0}'s payment does not match its Receivable account. This can happen if the account's type was changed after the payment was made. {1}"
-			).format(frappe.bold(employee_advance), redo_payment_msg)
 		)
 
 
