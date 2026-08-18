@@ -61,12 +61,10 @@ async function withdraw(leave) {
 <template>
 	<BPage>
 		<BHeader :title="__('Leave')">
-			<template #actions>
-				<Button variant="solid" :disabled="!hasEmployee" @click="showDialog = true">
-					<template #prefix><Plus class="h-4 w-4" /></template>
-					{{ __("Request leave") }}
-				</Button>
-			</template>
+			<Button variant="solid" :disabled="!hasEmployee" @click="showDialog = true">
+				<template #prefix><Plus class="h-4 w-4" /></template>
+				{{ __("Request leave") }}
+			</Button>
 		</BHeader>
 
 		<AppEmptyState

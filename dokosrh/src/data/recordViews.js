@@ -5,7 +5,7 @@
 // record its context.
 //
 // Entry shape (every key optional):
-//   hero      { title, subtitle: [fieldname], status: fieldname }
+//   hero      { title, subtitle: [fieldname], status: fieldname, hideModified: bool }
 //   figures   [{ key, label, from: "field" | "server", type }]
 //               "field"  reads the value out of the loaded document
 //               "server" reads it from get_record_figures (aggregations only)
@@ -437,14 +437,13 @@ recordViews["Job Applicant"] = {
 };
 
 recordViews.Interview = {
-	hero: { subtitle: ["job_applicant", "interview_type"], status: "status" },
+	hero: { subtitle: ["job_applicant", "interview_type"], status: "status", hideModified: true },
 	figures: [
 		{ key: "scheduled_on", label: __("Scheduled"), from: "field", type: "date" },
 		{ key: "from_time", label: __("From"), from: "field" },
 		{ key: "average_rating", label: __("Rating"), from: "field", type: "number" },
 		{ key: "expected_average_rating", label: __("Expected"), from: "field", type: "number" },
 	],
-	sections: { rename: { _main: __("Interview") } },
 	related: [
 		{
 			key: "feedback",

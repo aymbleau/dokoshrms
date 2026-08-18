@@ -15,7 +15,9 @@ import { toast } from "frappe-ui";
 import { ExternalLink } from "lucide-vue-next";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import AppErrorState from "@/components/AppErrorState.vue";
+import InterviewFeedbackPanel from "@/components/interview/InterviewFeedbackPanel.vue";
 import RecordChildTable from "@/components/record/RecordChildTable.vue";
+import RecordComments from "@/components/record/RecordComments.vue";
 import RecordFigures from "@/components/record/RecordFigures.vue";
 import RecordHero from "@/components/record/RecordHero.vue";
 import RecordRelatedPanel from "@/components/record/RecordRelatedPanel.vue";
@@ -39,6 +41,21 @@ const editing = ref(null); // section key currently being edited, or null
 const saving = ref(false);
 const saveError = ref("");
 const sectionsRef = ref(null);
+
+// Doctypes whose right column needs something a generic field/related panel
+// cannot render — e.g. Interview's "submit your feedback" form. Same spirit as
+// EmployeeDetail's BESPOKE_TABS, one level up (per doctype, not per tab).
+const BESPOKE_PANELS = { Interview: InterviewFeedbackPanel };
+const bespokePanel = computed(() => BESPOKE_PANELS[doctype.value] || null);
+
+// Bumped after a bespoke panel changes related data server-side (e.g. a new
+// Interview Feedback), to force the "Feedback" related panel to refetch — it has
+// no reload hook of its own, only a record.name watcher.
+const relatedRefreshToken = ref(0);
+function onBespokePanelRefresh() {
+	recordResource.reload();
+	relatedRefreshToken.value++;
+}
 
 // Every field across every section, flattened — the hero, the figures and the
 // related-panel filters all address fields by name without caring about layout.
@@ -164,19 +181,17 @@ watch(
 <template>
 	<BPage>
 		<BHeader :title="record?.title || __('Record')" :back-to="true">
-			<template #actions>
-				<Button
-					v-if="deskUrl && record && record.docstatus !== 0"
-					as="a"
-					:href="deskUrl"
-					target="_blank"
-					rel="noopener"
-					variant="subtle"
-				>
-					<template #prefix><ExternalLink class="h-4 w-4" /></template>
-					{{ __("Open in desk") }}
-				</Button>
-			</template>
+			<Button
+				v-if="deskUrl && record && record.docstatus !== 0"
+				as="a"
+				:href="deskUrl"
+				target="_blank"
+				rel="noopener"
+				variant="subtle"
+			>
+				<template #prefix><ExternalLink class="h-4 w-4" /></template>
+				{{ __("Open in desk") }}
+			</Button>
 		</BHeader>
 
 		<AppEmptyState
@@ -242,14 +257,24 @@ watch(
 
 				<!-- Its context -->
 				<div class="space-y-4">
+					<component
+						:is="bespokePanel"
+						v-if="bespokePanel"
+						:record="record"
+						:values="values"
+						@refresh="onBespokePanelRefresh"
+					/>
+
 					<RecordRelatedPanel
 						v-for="panel in view.related || []"
-						:key="panel.key"
+						:key="`${panel.key}-${relatedRefreshToken}`"
 						:panel="panel"
 						:record="recordContext"
 					/>
 				</div>
 			</div>
+
+			<RecordComments :doctype="doctype" :name="record.name" />
 		</div>
 	</BPage>
 </template>

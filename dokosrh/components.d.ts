@@ -59,6 +59,7 @@ declare module 'vue' {
     OrgNode: typeof import('./src/components/org/OrgNode.vue')['default']
     ProfileFieldControl: typeof import('./src/components/profile/ProfileFieldControl.vue')['default']
     ProfileSettingsDialog: typeof import('./src/components/profile/ProfileSettingsDialog.vue')['default']
+    RatingInput: typeof import('./src/components/interview/RatingInput.vue')['default']
     RecordChildTable: typeof import('./src/components/record/RecordChildTable.vue')['default']
     RecordFieldView: typeof import('./src/components/record/RecordFieldView.vue')['default']
     RecordFigures: typeof import('./src/components/record/RecordFigures.vue')['default']
