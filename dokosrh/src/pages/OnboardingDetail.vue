@@ -8,6 +8,7 @@
 import { computed, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { createResource, call } from "frappe-ui";
+import DOMPurify from "dompurify";
 import { CheckCircle2, Circle } from "lucide-vue-next";
 import OnboardingProgressRing from "@/components/lifecycle/OnboardingProgressRing.vue";
 
@@ -32,13 +33,12 @@ watch(
 	taskNames,
 	(names) => {
 		if (!names.length) return;
-		taskList
-			.fetch({
-				doctype: "Task",
-				fields: ["name", "subject", "status", "description"],
-				filters: { name: ["in", names] },
-				order_by: "creation asc",
-			});
+		taskList.fetch({
+			doctype: "Task",
+			fields: ["name", "subject", "status", "description"],
+			filters: { name: ["in", names] },
+			order_by: "creation asc",
+		});
 	},
 	{ immediate: true },
 );
@@ -90,6 +90,14 @@ function statusClass(status) {
 function backToOnboarding() {
 	router.push({ name: "Lifecycle", params: { tab: "onboarding" } });
 }
+
+// Task.description is a Text Editor fieldtype (stored HTML). Server-side
+// sanitisation on write isn't guaranteed for every write path (db_set,
+// ignore_xss_filter, imports), so it's sanitised here before rendering —
+// same rationale as RecordFieldView.vue's safeHtml.
+function safeDescription(html) {
+	return DOMPurify.sanitize(String(html ?? ""));
+}
 </script>
 
 <template>
@@ -102,12 +110,17 @@ function backToOnboarding() {
 			</template>
 		</BHeader>
 
-		<div v-if="onboarding.loading && !onboarding.data" class="py-12 text-center text-ink-gray-5">
+		<div
+			v-if="onboarding.loading && !onboarding.data"
+			class="py-12 text-center text-ink-gray-5"
+		>
 			{{ __("Loading…") }}
 		</div>
 
 		<div v-else-if="onboarding.data" data-area="lifecycle" class="space-y-4 p-4">
-			<div class="flex items-center justify-between rounded-xl border border-outline-gray-2 bg-white p-5">
+			<div
+				class="flex items-center justify-between rounded-xl border border-outline-gray-2 bg-white p-5"
+			>
 				<div>
 					<h1 class="text-xl font-semibold text-ink-gray-9">
 						{{ onboarding.data.employee_name }}
@@ -144,21 +157,34 @@ function backToOnboarding() {
 									class="mt-0.5 h-4 w-4 shrink-0 text-green-500"
 									aria-hidden="true"
 								/>
-								<Circle v-else class="mt-0.5 h-4 w-4 shrink-0 text-ink-gray-4" aria-hidden="true" />
+								<Circle
+									v-else
+									class="mt-0.5 h-4 w-4 shrink-0 text-ink-gray-4"
+									aria-hidden="true"
+								/>
 								<div>
-									<p class="font-medium text-ink-gray-9">{{ row.activity_name }}</p>
-									<p class="text-xs text-ink-gray-5">{{ row.taskDoc.subject }}</p>
+									<p class="font-medium text-ink-gray-9">
+										{{ row.activity_name }}
+									</p>
+									<p class="text-xs text-ink-gray-5">
+										{{ row.taskDoc.subject }}
+									</p>
 								</div>
 							</div>
-							<span class="shrink-0 text-sm" :class="statusClass(row.taskDoc.status)">
+							<span
+								class="shrink-0 text-sm"
+								:class="statusClass(row.taskDoc.status)"
+							>
 								{{ row.taskDoc.status }}
 							</span>
 						</div>
 
-						<!-- Plain text: v-html here would trust Task.description unsanitised. -->
-						<p v-if="row.taskDoc.description" class="mt-3 whitespace-pre-line text-sm text-ink-gray-6">
-							{{ row.taskDoc.description }}
-						</p>
+						<!-- eslint-disable-next-line vue/no-v-html -- sanitised via DOMPurify, see safeDescription. -->
+						<div
+							v-if="row.taskDoc.description"
+							class="prose prose-sm mt-3 max-w-none text-sm text-ink-gray-6"
+							v-html="safeDescription(row.taskDoc.description)"
+						/>
 
 						<div class="mt-3 flex justify-end">
 							<Button
@@ -172,7 +198,10 @@ function backToOnboarding() {
 					</li>
 				</ul>
 
-				<p v-if="!checklist.length && !taskList.loading" class="py-6 text-center text-sm text-ink-gray-5">
+				<p
+					v-if="!checklist.length && !taskList.loading"
+					class="py-6 text-center text-sm text-ink-gray-5"
+				>
 					{{ __("No onboarding activities yet.") }}
 				</p>
 			</div>
