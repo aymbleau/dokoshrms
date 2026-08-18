@@ -12,7 +12,7 @@ import AppEmptyState from "@/components/AppEmptyState.vue";
 import ResourceFormDialog from "@/components/area/ResourceFormDialog.vue";
 import { formatDate } from "@/utils/format";
 
-const myDocuments = createResource({ url: "hrms.api.dokosrh.get_my_documents", auto: true, });
+const myDocuments = createResource({ url: "hrms.api.dokosrh.get_my_documents", auto: true });
 const showUpload = ref(false);
 const documents = computed(() => myDocuments.data?.documents || []);
 const missingEmployee = computed(() => myDocuments.data?.missing_employee || []);
@@ -26,36 +26,27 @@ const documentTypeRulesResource = createResource({
 	url: "hrms.api.dokosrh.get_employee_document_type",
 });
 
-
 const documentFieldVisibility = computed(() => {
-	if (!selectedDocumentType.value)
-		return {};
+	if (!selectedDocumentType.value) return {};
 
 	return {
 		side: false,
 		has_expiry: false,
-		valid_until: Boolean(
-			documentTypeRules.value?.has_expiry
-		),
+		valid_until: Boolean(documentTypeRules.value?.has_expiry),
 	};
 });
 
-watch(
-	selectedDocumentType,
-	async (documentType) => {
-		documentTypeRules.value = null;
+watch(selectedDocumentType, async (documentType) => {
+	documentTypeRules.value = null;
 
-		if (!documentType)
-			return;
+	if (!documentType) return;
 
-		await documentTypeRulesResource.fetch({
-			document_type: documentType,
-		});
+	await documentTypeRulesResource.fetch({
+		document_type: documentType,
+	});
 
-		documentTypeRules.value = documentTypeRulesResource.data;
-	}
-);
-
+	documentTypeRules.value = documentTypeRulesResource.data;
+});
 
 function openUpload(documentType) {
 	selectedDocumentType.value = documentType;
@@ -67,23 +58,23 @@ function onFiled() {
 	selectedDocumentType.value = null;
 	myDocuments.reload();
 }
-
 </script>
 
 <template>
 	<BPage>
 		<BHeader :title="__('My Documents')">
-			<template #actions>
-				<Button v-if="employee" variant="solid" @click="showUpload = true">
-					{{ __("Add a document") }}
-				</Button>
-			</template>
+			<Button v-if="employee" variant="solid" @click="showUpload = true">
+				{{ __("Add a document") }}
+			</Button>
 		</BHeader>
 
 		<div class="space-y-4">
-			<AppEmptyState v-if="!myDocuments.loading && !employee" icon="lucide-user-x"
+			<AppEmptyState
+				v-if="!myDocuments.loading && !employee"
+				icon="lucide-user-x"
 				:title="__('No employee record')"
-				:description="__('Your user account is not linked to an employee file yet.')" />
+				:description="__('Your user account is not linked to an employee file yet.')"
+			/>
 
 			<template v-else>
 				<!-- What the employee still owes. Only their own side is listed: employer
@@ -92,8 +83,11 @@ function onFiled() {
 				<!-- Documents que l'employé doit fournir -->
 				<SectionCard v-if="missingEmployee.length" :title="__('Still to provide')">
 					<ul class="divide-y divide-outline-gray-1">
-						<li v-for="row in missingEmployee" :key="row.document_type"
-							class="flex items-center justify-between gap-4 py-3">
+						<li
+							v-for="row in missingEmployee"
+							:key="row.document_type"
+							class="flex items-center justify-between gap-4 py-3"
+						>
 							<div class="min-w-0">
 								<p class="text-sm font-medium text-ink-gray-8">
 									{{ row.document_type }}
@@ -120,8 +114,11 @@ function onFiled() {
 				<!-- Documents que l'employeur doit fournir -->
 				<SectionCard v-if="missingEmployer.length" :title="__('Waiting for my employer')">
 					<ul class="divide-y divide-outline-gray-1">
-						<li v-for="row in missingEmployer" :key="row.document_type"
-							class="flex items-center justify-between gap-4 py-3">
+						<li
+							v-for="row in missingEmployer"
+							:key="row.document_type"
+							class="flex items-center justify-between gap-4 py-3"
+						>
 							<div class="min-w-0">
 								<p class="text-sm font-medium text-ink-gray-8">
 									{{ row.document_type }}
@@ -140,12 +137,20 @@ function onFiled() {
 				</SectionCard>
 
 				<SectionCard :title="__('Documents I provided')">
-					<AppEmptyState v-if="!mine.length" icon="lucide-file-text" :title="__('Nothing filed yet')"
-						:description="__('Add your identity document, proof of address and bank details.')
-							" />
+					<AppEmptyState
+						v-if="!mine.length"
+						icon="lucide-file-text"
+						:title="__('Nothing filed yet')"
+						:description="
+							__('Add your identity document, proof of address and bank details.')
+						"
+					/>
 					<ul v-else class="divide-y divide-outline-gray-1">
-						<li v-for="doc in mine" :key="doc.name"
-							class="flex flex-wrap items-center justify-between gap-2 py-2">
+						<li
+							v-for="doc in mine"
+							:key="doc.name"
+							class="flex flex-wrap items-center justify-between gap-2 py-2"
+						>
 							<div class="min-w-0">
 								<p class="truncate text-sm text-ink-gray-8">
 									{{ doc.document_type }}
@@ -154,9 +159,13 @@ function onFiled() {
 									{{ __("Valid until") }} {{ formatDate(doc.valid_until) }}
 								</p>
 							</div>
-							<a :href="doc.file" target="_blank" rel="noopener"
+							<a
+								:href="doc.file"
+								target="_blank"
+								rel="noopener"
 								class="rounded text-sm text-ink-gray-7 underline focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-								:aria-label="`${__('Open')} ${doc.document_type}`">
+								:aria-label="`${__('Open')} ${doc.document_type}`"
+							>
 								{{ __("Open") }}
 							</a>
 						</li>
@@ -164,12 +173,20 @@ function onFiled() {
 				</SectionCard>
 
 				<SectionCard :title="__('Documents from my employer')">
-					<AppEmptyState v-if="!fromEmployer.length" icon="lucide-lock" :title="__('Nothing here yet')"
-						:description="__('Your contract, certificates and payslips will appear here.')
-							" />
+					<AppEmptyState
+						v-if="!fromEmployer.length"
+						icon="lucide-lock"
+						:title="__('Nothing here yet')"
+						:description="
+							__('Your contract, certificates and payslips will appear here.')
+						"
+					/>
 					<ul v-else class="divide-y divide-outline-gray-1">
-						<li v-for="doc in fromEmployer" :key="doc.name"
-							class="flex flex-wrap items-center justify-between gap-2 py-2">
+						<li
+							v-for="doc in fromEmployer"
+							:key="doc.name"
+							class="flex flex-wrap items-center justify-between gap-2 py-2"
+						>
 							<div class="min-w-0">
 								<p class="truncate text-sm text-ink-gray-8">
 									{{ doc.document_type }}
@@ -178,9 +195,13 @@ function onFiled() {
 									{{ formatDate(doc.creation) }}
 								</p>
 							</div>
-							<a :href="doc.file" target="_blank" rel="noopener"
+							<a
+								:href="doc.file"
+								target="_blank"
+								rel="noopener"
 								class="rounded text-sm text-ink-gray-7 underline focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-								:aria-label="`${__('Open')} ${doc.document_type}`">
+								:aria-label="`${__('Open')} ${doc.document_type}`"
+							>
 								{{ __("Open") }}
 							</a>
 						</li>
@@ -190,28 +211,28 @@ function onFiled() {
 		</div>
 
 		<ResourceFormDialog
-	v-model="showUpload"
-	doctype="Employee Document"
-	:defaults="{
-		employee: employee,
-		document_type: selectedDocumentType,
-	}"
-	:fieldVisibility="{
-		naming_series: false,
-		side: false,
-		has_expiry: false,
-		is_confidential: false,
-		uploaded_by: false,
-		employee_name: false,
-		file: false,
-		valid_until: Boolean(documentTypeRules?.has_expiry),
-	}"
-	:fieldReadOnly="{
-		employee: true,
-		document_type: true,
-		employee_name: true,
-	}"
-	@submitted="onFiled"
-/>
+			v-model="showUpload"
+			doctype="Employee Document"
+			:defaults="{
+				employee: employee,
+				document_type: selectedDocumentType,
+			}"
+			:fieldVisibility="{
+				naming_series: false,
+				side: false,
+				has_expiry: false,
+				is_confidential: false,
+				uploaded_by: false,
+				employee_name: false,
+				file: false,
+				valid_until: Boolean(documentTypeRules?.has_expiry),
+			}"
+			:fieldReadOnly="{
+				employee: true,
+				document_type: true,
+				employee_name: true,
+			}"
+			@submitted="onFiled"
+		/>
 	</BPage>
 </template>

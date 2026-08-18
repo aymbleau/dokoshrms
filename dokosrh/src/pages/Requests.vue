@@ -54,11 +54,9 @@ async function submitRequest() {
 <template>
 	<BPage>
 		<BHeader :title="__('HR Requests')">
-			<template #actions>
-				<Button v-if="available" variant="solid" @click="openNew">
-					{{ __("New request") }}
-				</Button>
-			</template>
+			<Button v-if="available" variant="solid" @click="openNew">
+				{{ __("New request") }}
+			</Button>
 		</BHeader>
 
 		<AppEmptyState
