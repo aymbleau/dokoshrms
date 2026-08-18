@@ -351,8 +351,12 @@ async function save() {
 
 		for (const t of childTables.value) {
 			if (!t.read_only) {
-				children[t.fieldname] =
-					childForms[t.fieldname];
+				children[t.fieldname] = (childForms[t.fieldname] || []).filter(
+					(row) =>
+						Object.values(row).some(
+							(value) => value !== null && value !== undefined && value !== ""
+						)
+				);
 			}
 		}
 
@@ -385,47 +389,30 @@ async function save() {
 
 <template>
 
-	<Dialog
-		v-model="open"
-		:options="{
-			title: dialogTitle,
-			size: '3xl'
-		}"
-	>
+	<Dialog v-model="open" :options="{
+		title: dialogTitle,
+		size: '3xl'
+	}">
 
 		<template #body-content>
 
-			<div
-				v-if="schema.loading"
-				class="py-8 text-center text-ink-gray-5"
-			>
+			<div v-if="schema.loading" class="py-8 text-center text-ink-gray-5">
 				{{ __("Loading…") }}
 			</div>
 
-			<div
-				v-else
-				class="space-y-6"
-			>
+			<div v-else class="space-y-6">
 
 				<!-- Champs du document -->
-				<div
-					class="grid grid-cols-1 gap-4 sm:grid-cols-2"
-				>
+				<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
-					<template
-						v-for="field in displayFields"
-						:key="field.fieldname"
-					>
+					<template v-for="field in displayFields" :key="field.fieldname">
 
 						<!--
 							Le champ Attach est géré par notre
 							uploader ci-dessous.
 						-->
-						<ProfileFieldControl
-							v-if="field.fieldtype !== 'Attach'"
-							:field="field"
-							v-model="form[field.fieldname]"
-						/>
+						<ProfileFieldControl v-if="field.fieldtype !== 'Attach'" :field="field"
+							v-model="form[field.fieldname]" />
 
 					</template>
 
@@ -438,74 +425,48 @@ async function save() {
 					quel que soit son fieldname réel — plus limité à
 					"Employee Document" en dur.
 				-->
-				<div
-					v-if="
-						attachField &&
-						!attachField.read_only &&
-						!readonly
-					"
-					class="space-y-1.5"
-				>
+				<div v-if="
+					attachField &&
+					!attachField.read_only &&
+					!readonly
+				" class="space-y-1.5">
 
-					<label
-						class="block text-p-sm-medium text-ink-gray-7"
-					>
+					<label class="block text-p-sm-medium text-ink-gray-7">
 						{{ attachField.label || __("File") }}
 
-						<span
-							v-if="attachField.reqd"
-							class="text-ink-red-6"
-							aria-hidden="true"
-						>
+						<span v-if="attachField.reqd" class="text-ink-red-6" aria-hidden="true">
 							*
 						</span>
 					</label>
 
 
-					<div
-						class="rounded-lg border border-outline-gray-2 bg-surface-gray-1 p-3"
-					>
+					<div class="rounded-lg border border-outline-gray-2 bg-surface-gray-1 p-3">
 
-						<div
-							class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
-						>
+						<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
 							<div class="min-w-0">
 
-								<p
-									v-if="form._file_name"
-									class="truncate text-sm font-medium text-ink-gray-8"
-								>
+								<p v-if="form._file_name" class="truncate text-sm font-medium text-ink-gray-8">
 									{{ form._file_name }}
 								</p>
 
-								<p
-									v-else
-									class="text-sm font-medium text-ink-gray-8"
-								>
+								<p v-else class="text-sm font-medium text-ink-gray-8">
 									{{ __("No file selected") }}
 								</p>
 
 
-								<p
-									class="text-xs text-ink-gray-5"
-								>
+								<p class="text-xs text-ink-gray-5">
 									{{ __("PDF, image or Word document") }}
 								</p>
 
 
-								<p
-									v-if="fileUploading"
-									class="mt-1 text-xs text-ink-gray-5"
-								>
+								<p v-if="fileUploading" class="mt-1 text-xs text-ink-gray-5">
 									{{ __("Uploading…") }}
 								</p>
 
 
-								<p
-									v-if="form[attachField.fieldname] && !fileUploading"
-									class="mt-1 truncate text-xs text-ink-green-6"
-								>
+								<p v-if="form[attachField.fieldname] && !fileUploading"
+									class="mt-1 truncate text-xs text-ink-green-6">
 									{{ __("File uploaded successfully") }}
 								</p>
 
@@ -517,20 +478,12 @@ async function save() {
 								:class="{
 									'pointer-events-none opacity-50':
 										fileUploading
-								}"
-							>
+								}">
 
-								<input
-									ref="fileInput"
-									type="file"
-									class="sr-only"
-									accept=".pdf,.jpg,.jpeg,.png,.gif,.webp,.doc,.docx"
-									:disabled="
-										fileUploading ||
+								<input ref="fileInput" type="file" class="sr-only"
+									accept=".pdf,.jpg,.jpeg,.png,.gif,.webp,.doc,.docx" :disabled="fileUploading ||
 										readonly
-									"
-									@change="onFileChange"
-								/>
+										" @change="onFileChange" />
 
 								{{ __("Choose file") }}
 
@@ -544,63 +497,37 @@ async function save() {
 
 
 				<!-- Child tables -->
-				<fieldset
-					v-for="table in childTables"
-					:key="table.fieldname"
-					class="rounded-lg border border-outline-gray-2 p-3"
-				>
+				<fieldset v-for="table in childTables" :key="table.fieldname"
+					class="rounded-lg border border-outline-gray-2 p-3">
 
-					<legend
-						class="px-1 text-sm font-semibold text-ink-gray-7"
-					>
+					<legend class="px-1 text-sm font-semibold text-ink-gray-7">
 						{{ table.label }}
 					</legend>
 
 
-					<div
-						v-for="(row, idx) in childForms[table.fieldname]"
-						:key="idx"
-						class="mb-2 flex items-end gap-2"
-					>
+					<div v-for="(row, idx) in childForms[table.fieldname]" :key="idx" class="mb-2 flex items-end gap-2">
 
-						<div
-							class="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-3"
-						>
+						<div class="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-3">
 
-							<ProfileFieldControl
-								v-for="col in table.columns"
-								:key="col.fieldname"
-								:field="
-									readonly
-										? {
-											...col,
-											read_only: true
-										}
-										: col
-								"
-								v-model="row[col.fieldname]"
-							/>
+							<ProfileFieldControl v-for="col in table.columns" :key="col.fieldname" :field="readonly
+									? {
+										...col,
+										read_only: true
+									}
+									: col
+								" v-model="row[col.fieldname]" />
 
 						</div>
 
 
-						<Button
-							v-if="!readonly"
-							variant="ghost"
-							theme="red"
-							@click="removeRow(table, idx)"
-						>
+						<Button v-if="!readonly" variant="ghost" theme="red" @click="removeRow(table, idx)">
 							<Trash2 class="h-4 w-4" />
 						</Button>
 
 					</div>
 
 
-					<Button
-						v-if="!readonly"
-						variant="subtle"
-						@click="addRow(table)"
-					>
+					<Button v-if="!readonly" variant="subtle" @click="addRow(table)">
 
 						<template #prefix>
 							<Plus class="h-4 w-4" />
@@ -629,16 +556,9 @@ async function save() {
 				</Button>
 
 
-				<Button
-					v-if="!readonly"
-					variant="solid"
-					:loading="
-						saveDoc.loading ||
-						fileUploading
-					"
-					:disabled="fileUploading"
-					@click="save"
-				>
+				<Button v-if="!readonly" variant="solid" :loading="saveDoc.loading ||
+					fileUploading
+					" :disabled="fileUploading" @click="save">
 					{{ isEdit ? __("Save") : __("Create") }}
 				</Button>
 

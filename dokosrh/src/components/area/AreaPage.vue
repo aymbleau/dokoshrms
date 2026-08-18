@@ -91,47 +91,42 @@ onMounted(() => {
 });
 
 function handleHeaderAction(action) {
-    if (!action) return;
+	if (!action) return;
 
-    if (action.key === "new-request") {
-        router.push({
-            name: props.area.routeName,
-            params: {
-                tab: "requests",
-            },
-            query: {
-                new: "1",
-            },
-        });
+	if (action.key === "new-request") {
+		router.push({
+			name: props.area.routeName,
+			params: {
+				tab: "requests",
+			},
+			query: {
+				new: "1",
+			},
+		});
 
-        return;
-    }
+		return;
+	}
 
 	if (action.key === "new-opening") {
-    router.push({
-        name: "Recruitment",
-        params: {
-            tab: "openings",
-        },
-        query: {
-            new: "1",
-        },
-    });
-}
+		router.push({
+			name: "Recruitment",
+			params: {
+				tab: "openings",
+			},
+			query: {
+				new: "1",
+			},
+		});
+	}
 }
 </script>
 
 <template>
 	<BPage>
 		<!-- Header + KPI -->
-<AreaHeader
-    :area="area"
-    :summary-items="summaryItems"
-    :loading="!!area.summary?.resource?.loading"
-    :show-back="!isDashboard"
-    @back="router.push({ name: area.routeName })"
-    @refresh="area.summary?.resource?.reload?.()"
-/>
+		<AreaHeader :area="area" :summary-items="summaryItems" :loading="!!area.summary?.resource?.loading"
+			:show-back="!isDashboard" @back="router.push({ name: area.routeName })"
+			@refresh="area.summary?.resource?.reload?.()" />
 
 		<div :data-area="area.key" class="space-y-4">
 			<!-- Dashboard -->
@@ -155,13 +150,12 @@ function handleHeaderAction(action) {
 					name: area.routeName,
 					params: { tab: tab.name },
 				}" :aria-current="activeTab && activeTab.name === tab.name
-							? 'page'
-							: undefined
-						"
-					class="whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+					? 'page'
+					: undefined
+					" class="whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 					:class="activeTab && activeTab.name === tab.name
-							? 'border-[var(--area-ink,theme(colors.ink.gray.9))] text-[var(--area-ink,theme(colors.ink.gray.9))]'
-							: 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'
+						? 'border-[var(--area-ink,theme(colors.ink.gray.9))] text-[var(--area-ink,theme(colors.ink.gray.9))]'
+						: 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'
 						">
 					{{ tab.label }}
 				</router-link>
@@ -169,7 +163,7 @@ function handleHeaderAction(action) {
 
 			<!-- Active tab content -->
 			<component v-if="!isDashboard && activeTab" :is="activeTab.component || ResourceListTab"
-				:config="activeTab.config" v-bind="activeTab.props || {}" />
+				:config="activeTab.config" v-bind="activeTab.props || {}" @submitted="refreshSummary" />
 		</div>
 
 		<SetupDialog v-if="area.setup" v-model="showSetup" :setup="area.setup" />

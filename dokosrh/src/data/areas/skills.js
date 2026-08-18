@@ -17,6 +17,19 @@ export const skillsArea = {
 	routeName: "Skills",
 	basePath: "/skills",
 
+	header: {
+		eyebrow: __("Skills"),
+		icon: "target",
+		description: __("Manage skills, job profiles and skill gaps."),
+		actions: [
+			{
+				key: "refresh",
+				label: __("Refresh"),
+				icon: "refresh-cw",
+			},
+		],
+	},
+
 	summary: {
 		resource: skillsSummary,
 		widgets: [
@@ -39,16 +52,24 @@ export const skillsArea = {
 					"designation",
 					"job_family",
 					"department",
+					"employee_grade",
 					"is_key_position",
+					"is_active",
 				],
 				orderBy: "job_title asc",
 				newLabel: __("New job profile"),
+
+				getRowRoute: (row) => ({
+					name: "JobProfileDetail",
+					params: {
+						name: row.name,
+					},
+				}),
 				columns: [
 					{ key: "job_title", label: __("Job Title") },
-					{ key: "job_family", label: __("Family") },
 					{ key: "designation", label: __("Designation") },
 					{ key: "department", label: __("Department") },
-					{ key: "is_key_position", label: __("Key Position") },
+					{ key: "job_family", label: __("Job Family") },
 				],
 			},
 		},
