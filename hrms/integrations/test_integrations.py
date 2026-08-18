@@ -11,6 +11,8 @@ clear message rather than blowing up on a missing doctype.
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
+from erpnext.setup.doctype.employee.test_employee import make_employee
+
 from hrms.integrations import esignature, helpdesk
 
 
@@ -135,3 +137,26 @@ class TestHelpdeskBridge(FrappeTestCase):
 		for ticket in result["tickets"]:
 			raised_by = frappe.db.get_value("HD Ticket", ticket["name"], "raised_by")
 			self.assertEqual(raised_by, frappe.session.user)
+
+	def test_create_request_as_plain_employee(self):
+		"""HD Ticket's own permissions only grant `create` to agents/customers, not
+		Employee — this is the case ignore_permissions=True exists to cover."""
+		if not helpdesk.is_available():
+			self.skipTest("helpdesk app not installed")
+
+		user = "test_employee_helpdesk@example.com"
+		make_employee(user)
+
+		frappe.set_user(user)
+		try:
+			roles = frappe.get_roles()
+			for role in ("Agent", "HD Customer", "HD Customer Manager", "System Manager"):
+				self.assertNotIn(role, roles)
+
+			ticket_name = helpdesk.create_request("Test subject", "Test details")
+		finally:
+			frappe.set_user("Administrator")
+
+		ticket = frappe.get_doc("HD Ticket", ticket_name)
+		self.assertEqual(ticket.raised_by, user)
+		self.assertTrue(ticket.via_customer_portal)
