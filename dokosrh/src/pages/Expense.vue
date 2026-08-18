@@ -47,12 +47,10 @@ async function withdraw(claim) {
 <template>
 	<BPage>
 		<BHeader :title="__('Expenses')">
-			<template #actions>
-				<Button variant="solid" :disabled="!hasEmployee" @click="showDialog = true">
-					<template #prefix><Plus class="h-4 w-4" /></template>
-					{{ __("New claim") }}
-				</Button>
-			</template>
+			<Button variant="solid" :disabled="!hasEmployee" @click="showDialog = true">
+				<template #prefix><Plus class="h-4 w-4" /></template>
+				{{ __("New claim") }}
+			</Button>
 		</BHeader>
 
 		<AppEmptyState
