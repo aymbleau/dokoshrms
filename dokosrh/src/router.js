@@ -234,6 +234,16 @@ const routes = [
 	},
 
 	{
+		path: "/skills/job-profiles/:name",
+		name: "JobProfileDetail",
+		component: () => import("@/pages/JobProfileDetail.vue"),
+		meta: {
+			title: "Job Profile",
+			requiresHR: true,
+		},
+	},
+
+	{
 		path: "/talent/:tab?",
 		name: "Talent",
 		component: () => import("@/pages/Talent.vue"),
