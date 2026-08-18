@@ -2,7 +2,14 @@
 import { computed, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { createResource, Button } from "frappe-ui";
-import { Calendar, MapPin, ArrowRight, ClipboardCheck, BookOpen } from "lucide-vue-next";
+import {
+	Calendar,
+	MapPin,
+	ArrowRight,
+	ClipboardCheck,
+	BookOpen,
+	ExternalLink,
+} from "lucide-vue-next";
 
 import AreaHeader from "@/components/area/AreaHeader.vue";
 import SectionCard from "@/components/SectionCard.vue";
@@ -42,6 +49,7 @@ const stats = computed(() => data.value.stats || {});
 const upcoming = computed(() => data.value.upcoming || []);
 const ongoing = computed(() => data.value.ongoing || []);
 const completed = computed(() => data.value.completed || []);
+const lmsAvailable = computed(() => data.value.lms_available);
 
 const programs = computed(() => catalogue.data?.programs || []);
 
@@ -359,14 +367,30 @@ onMounted(() => {
 			<!-- ============================================================= -->
 
 			<template v-else-if="currentTab === 'catalog'">
-				<div>
-					<h2 class="text-lg font-semibold text-ink-gray-9">
-						{{ __("Training catalogue") }}
-					</h2>
+				<div class="flex items-start justify-between gap-4">
+					<div>
+						<h2 class="text-lg font-semibold text-ink-gray-9">
+							{{ __("Training catalogue") }}
+						</h2>
 
-					<p class="mt-1 text-sm text-ink-gray-5">
-						{{ __("Discover the training programmes available to you.") }}
-					</p>
+						<p class="mt-1 text-sm text-ink-gray-5">
+							{{ __("Discover the training programmes available to you.") }}
+						</p>
+					</div>
+
+					<Button
+						v-if="lmsAvailable"
+						as="a"
+						href="/lms"
+						target="_blank"
+						rel="noopener"
+						variant="subtle"
+					>
+						<template #prefix>
+							<ExternalLink class="h-4 w-4" />
+						</template>
+						{{ __("Open LMS") }}
+					</Button>
 				</div>
 
 				<div

@@ -21,6 +21,7 @@ from hrms.api import (
 	get_shift_requests,
 	get_shifts,
 )
+from hrms.integrations import lms
 
 
 @frappe.whitelist()
@@ -3024,6 +3025,7 @@ def get_training_dashboard() -> dict:
 		"upcoming_events": upcoming_events,
 		"pending_requests": pending_requests,
 		"alerts": alerts,
+		"lms_available": lms.is_available(),
 		"stats": {
 			"upcoming_events": upcoming_count,
 			"open_requests": open_requests,
@@ -3650,6 +3652,7 @@ def get_my_training() -> dict:
 			"upcoming": [],
 			"ongoing": [],
 			"completed": [],
+			"lms_available": lms.is_available(),
 			"stats": {
 				"this_year": 0,
 				"upcoming": 0,
@@ -3732,6 +3735,7 @@ def get_my_training() -> dict:
 		"upcoming": upcoming,
 		"ongoing": ongoing,
 		"completed": completed,
+		"lms_available": lms.is_available(),
 		"stats": {
 			"this_year": len(this_year_events),
 			"upcoming": len(upcoming),
