@@ -103,11 +103,9 @@ function safeDescription(html) {
 <template>
 	<BPage>
 		<BHeader :title="__('Onboarding')">
-			<template #actions>
-				<Button variant="subtle" @click="backToOnboarding">
-					{{ __("Back to Onboarding") }}
-				</Button>
-			</template>
+			<Button variant="subtle" @click="backToOnboarding">
+				{{ __("Back to Onboarding") }}
+			</Button>
 		</BHeader>
 
 		<div

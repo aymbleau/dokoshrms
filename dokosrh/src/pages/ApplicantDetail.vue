@@ -720,11 +720,9 @@ function openInterview(interview) {
 <template>
 	<BPage>
 		<BHeader :title="_('Applicant')">
-			<template #actions>
-				<Button variant="subtle" @click="backToRecruitment">
-					{{ _("Back to Applicants") }}
-				</Button>
-			</template>
+			<Button variant="subtle" @click="backToRecruitment">
+				{{ _("Back to Applicants") }}
+			</Button>
 		</BHeader>
 
 		<div v-if="applicant.loading && !applicant.data" class="py-12 text-center text-ink-gray-5">

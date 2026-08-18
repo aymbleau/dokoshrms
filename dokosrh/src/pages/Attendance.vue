@@ -60,26 +60,24 @@ async function withdraw(doctype, name) {
 <template>
 	<BPage>
 		<BHeader :title="__('Attendance')">
-			<template #actions>
-				<div class="flex gap-2">
-					<Button
-						v-if="checkinAllowed && hasEmployee"
-						variant="solid"
-						:loading="checkin.loading"
-						@click="punch"
-					>
-						<template #prefix>
-							<LogIn v-if="nextLog === 'IN'" class="h-4 w-4" />
-							<LogOut v-else class="h-4 w-4" />
-						</template>
-						{{ nextLog === "IN" ? __("Check in") : __("Check out") }}
-					</Button>
-					<Button :disabled="!hasEmployee" @click="showDialog = true">
-						<template #prefix><Plus class="h-4 w-4" /></template>
-						{{ __("Request") }}
-					</Button>
-				</div>
-			</template>
+			<div class="flex gap-2">
+				<Button
+					v-if="checkinAllowed && hasEmployee"
+					variant="solid"
+					:loading="checkin.loading"
+					@click="punch"
+				>
+					<template #prefix>
+						<LogIn v-if="nextLog === 'IN'" class="h-4 w-4" />
+						<LogOut v-else class="h-4 w-4" />
+					</template>
+					{{ nextLog === "IN" ? __("Check in") : __("Check out") }}
+				</Button>
+				<Button :disabled="!hasEmployee" @click="showDialog = true">
+					<template #prefix><Plus class="h-4 w-4" /></template>
+					{{ __("Request") }}
+				</Button>
+			</div>
 		</BHeader>
 
 		<AppEmptyState

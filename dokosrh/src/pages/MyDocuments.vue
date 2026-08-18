@@ -63,11 +63,9 @@ function onFiled() {
 <template>
 	<BPage>
 		<BHeader :title="__('My Documents')">
-			<template #actions>
-				<Button v-if="employee" variant="solid" @click="showUpload = true">
-					{{ __("Add a document") }}
-				</Button>
-			</template>
+			<Button v-if="employee" variant="solid" @click="showUpload = true">
+				{{ __("Add a document") }}
+			</Button>
 		</BHeader>
 
 		<div class="space-y-4">

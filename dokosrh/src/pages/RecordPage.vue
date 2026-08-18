@@ -164,19 +164,17 @@ watch(
 <template>
 	<BPage>
 		<BHeader :title="record?.title || __('Record')" :back-to="true">
-			<template #actions>
-				<Button
-					v-if="deskUrl && record && record.docstatus !== 0"
-					as="a"
-					:href="deskUrl"
-					target="_blank"
-					rel="noopener"
-					variant="subtle"
-				>
-					<template #prefix><ExternalLink class="h-4 w-4" /></template>
-					{{ __("Open in desk") }}
-				</Button>
-			</template>
+			<Button
+				v-if="deskUrl && record && record.docstatus !== 0"
+				as="a"
+				:href="deskUrl"
+				target="_blank"
+				rel="noopener"
+				variant="subtle"
+			>
+				<template #prefix><ExternalLink class="h-4 w-4" /></template>
+				{{ __("Open in desk") }}
+			</Button>
 		</BHeader>
 
 		<AppEmptyState
