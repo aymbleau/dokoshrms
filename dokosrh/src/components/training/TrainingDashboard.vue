@@ -29,6 +29,7 @@ const stats = computed(() => data.value.stats || {});
 const upcomingEvents = computed(() => data.value.upcoming_events || []);
 const pendingRequests = computed(() => data.value.pending_requests || []);
 const budget = computed(() => data.value.budget || {});
+const lmsAvailable = computed(() => data.value.lms_available);
 
 const featuredEvent = computed(() => upcomingEvents.value[0] || null);
 
@@ -182,6 +183,25 @@ const openAlert = (alert) => {
 
 <template>
 	<div class="space-y-5 pb-8">
+		<!-- OUVRIR LMS -->
+
+		<div v-if="lmsAvailable" class="flex justify-end">
+			<Button
+				as="a"
+				href="/lms"
+				target="_blank"
+				rel="noopener"
+				appearance="minimal"
+				size="sm"
+			>
+				{{ __("Ouvrir LMS") }}
+
+				<template #suffix>
+					<FeatherIcon name="external-link" class="h-4 w-4" />
+				</template>
+			</Button>
+		</div>
+
 		<!-- ================================================= -->
 		<!-- PROCHAINE SESSION + À SURVEILLER -->
 		<!-- ================================================= -->

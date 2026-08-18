@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Dokos SAS and contributors
 # For license information, please see license.txt
 
-"""Tests for the esignature and helpdesk bridges.
+"""Tests for the esignature, helpdesk and lms bridges.
 
 These modules must behave on a site where the app they bridge to is not installed:
 hrms is installable on its own, so every entry point either no-ops or raises a
@@ -13,7 +13,7 @@ from frappe.tests.utils import FrappeTestCase
 
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
-from hrms.integrations import esignature, helpdesk
+from hrms.integrations import esignature, helpdesk, lms
 
 
 class TestESignatureBridge(FrappeTestCase):
@@ -160,3 +160,9 @@ class TestHelpdeskBridge(FrappeTestCase):
 		ticket = frappe.get_doc("HD Ticket", ticket_name)
 		self.assertEqual(ticket.raised_by, user)
 		self.assertTrue(ticket.via_customer_portal)
+
+
+class TestLmsBridge(FrappeTestCase):
+	def test_availability_tracks_the_doctype(self):
+		expected = bool(frappe.db.exists("DocType", "LMS Course"))
+		self.assertEqual(lms.is_available(), expected)
