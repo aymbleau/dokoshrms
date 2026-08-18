@@ -44,10 +44,20 @@ const quickActions = computed(() => {
 
 <template>
 	<BPage>
+		<BHeader :title="greetingName ? __('Hello, {0}', [greetingName]) : __('Home')" />
+
 		<div class="mb-6">
 			<div class="flex items-center gap-2 text-sm text-ink-gray-5">
-				<span class="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-gray-2">
-					<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+				<span
+					class="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-gray-2"
+				>
+					<svg
+						class="h-4 w-4"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+					>
 						<path d="M20 21a8 8 0 0 0-16 0" />
 						<circle cx="12" cy="7" r="4" />
 					</svg>
@@ -56,13 +66,8 @@ const quickActions = computed(() => {
 				{{ __("My Space") }}
 			</div>
 
-			<h1 class="mt-2 text-2xl font-semibold text-ink-gray-9">
-				{{ greetingName ? __("Hello, {0}", [greetingName]) : __("Home") }}
-			</h1>
-
 			<p class="mt-1 text-sm text-ink-gray-5">
-				{{ __("Find your requests, leave, expenses, and useful everyday information.")
-				}}
+				{{ __("Find your requests, leave, expenses, and useful everyday information.") }}
 			</p>
 		</div>
 
@@ -71,9 +76,13 @@ const quickActions = computed(() => {
 		<template v-else>
 			<!-- Quick actions -->
 			<section class="flex flex-wrap gap-2">
-				<button v-for="action in quickActions" :key="action.label" type="button"
+				<button
+					v-for="action in quickActions"
+					:key="action.label"
+					type="button"
 					class="inline-flex items-center gap-2 rounded-lg border border-outline-gray-2 bg-white px-3.5 py-2 text-sm font-medium text-ink-gray-8 transition hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-					@click="router.push(action.to)">
+					@click="router.push(action.to)"
+				>
 					<component :is="action.icon" class="h-4 w-4 text-ink-gray-5" />
 					{{ action.label }}
 				</button>
@@ -82,28 +91,36 @@ const quickActions = computed(() => {
 			<!-- Team overview (HR/Admin and managers) -->
 			<SectionCard v-if="team?.is_manager_view" :title="__('Team')">
 				<template #actions>
-					<RouterLink :to="{ name: 'Directory' }"
-						class="inline-flex items-center gap-1 text-xs text-ink-gray-5 hover:text-ink-gray-8">
+					<RouterLink
+						:to="{ name: 'Directory' }"
+						class="inline-flex items-center gap-1 text-xs text-ink-gray-5 hover:text-ink-gray-8"
+					>
 						{{ __("View all") }}
 						<ArrowRight class="h-3.5 w-3.5" />
 					</RouterLink>
 				</template>
 
 				<div class="grid grid-cols-3 gap-3">
-					<div class="rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-3 text-center">
+					<div
+						class="rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-3 text-center"
+					>
 						<div class="text-2xl font-semibold text-ink-gray-9">
 							{{ team.headcount }}
 						</div>
 						<div class="text-xs text-ink-gray-5">{{ __("people") }}</div>
 					</div>
-					<div class="rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-3 text-center">
+					<div
+						class="rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-3 text-center"
+					>
 						<div class="text-2xl font-semibold text-ink-gray-9">
 							{{ onLeaveToday.length }}
 						</div>
 						<div class="text-xs text-ink-gray-5">{{ __("off today") }}</div>
 					</div>
-					<RouterLink :to="{ name: 'Approvals' }"
-						class="rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-3 text-center transition hover:bg-surface-gray-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3">
+					<RouterLink
+						:to="{ name: 'Approvals' }"
+						class="rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-3 text-center transition hover:bg-surface-gray-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+					>
 						<div class="text-2xl font-semibold text-ink-gray-9">
 							{{ pendingApprovals }}
 						</div>
@@ -119,8 +136,11 @@ const quickActions = computed(() => {
 						{{ __("No one is off today.") }}
 					</p>
 					<ul v-else class="space-y-2">
-						<li v-for="leave in onLeaveToday" :key="leave.name || leave.employee"
-							class="flex items-center justify-between rounded-lg border border-outline-gray-2 px-3 py-2">
+						<li
+							v-for="leave in onLeaveToday"
+							:key="leave.name || leave.employee"
+							class="flex items-center justify-between rounded-lg border border-outline-gray-2 px-3 py-2"
+						>
 							<span class="truncate text-sm font-medium text-ink-gray-9">
 								{{ leave.employee_name }}
 							</span>
@@ -135,9 +155,11 @@ const quickActions = computed(() => {
 
 			<!-- Pending approvals (managers without the team view, but still approving) -->
 			<SectionCard v-else-if="session.isHR || pendingApprovals">
-				<button type="button"
+				<button
+					type="button"
 					class="flex w-full items-center justify-between rounded-lg text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-					@click="router.push({ name: 'Approvals' })">
+					@click="router.push({ name: 'Approvals' })"
+				>
 					<div class="flex items-center gap-3">
 						<span class="rounded-md bg-orange-50 p-2 text-orange-600">
 							<ClipboardCheck class="h-5 w-5" />
@@ -161,14 +183,24 @@ const quickActions = computed(() => {
 
 			<!-- Leave balances -->
 			<SectionCard :title="__('Leave balance')">
-				<div v-if="dashboard.loading && !leaveBalances.length" class="py-6 text-center text-ink-gray-5">
+				<div
+					v-if="dashboard.loading && !leaveBalances.length"
+					class="py-6 text-center text-ink-gray-5"
+				>
 					{{ __("Loading…") }}
 				</div>
-				<AppEmptyState v-else-if="!leaveBalances.length" icon="lucide-calendar" :title="__('No leave balance')"
-					:description="__('Your leave allocations will appear here.')" />
+				<AppEmptyState
+					v-else-if="!leaveBalances.length"
+					icon="lucide-calendar"
+					:title="__('No leave balance')"
+					:description="__('Your leave allocations will appear here.')"
+				/>
 				<div v-else class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-					<div v-for="[type, bal] in leaveBalances" :key="type"
-						class="rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-4">
+					<div
+						v-for="[type, bal] in leaveBalances"
+						:key="type"
+						class="rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-4"
+					>
 						<div class="truncate text-xs font-medium text-ink-gray-5" :title="type">
 							{{ __(type) }}
 						</div>
@@ -194,15 +226,25 @@ const quickActions = computed(() => {
 			<section class="grid grid-cols-1 gap-4 lg:grid-cols-2">
 				<SectionCard :title="__('Recent leave')">
 					<template #actions>
-						<RouterLink :to="{ name: 'MyLeave' }" class="text-xs text-ink-gray-5 hover:text-ink-gray-8">
+						<RouterLink
+							:to="{ name: 'MyLeave' }"
+							class="text-xs text-ink-gray-5 hover:text-ink-gray-8"
+						>
 							{{ __("View all") }}
 						</RouterLink>
 					</template>
-					<AppEmptyState v-if="!recentLeaves.length" icon="lucide-calendar" :title="__('No leave yet')"
-						:description="__('Your leave requests will appear here.')" />
+					<AppEmptyState
+						v-if="!recentLeaves.length"
+						icon="lucide-calendar"
+						:title="__('No leave yet')"
+						:description="__('Your leave requests will appear here.')"
+					/>
 					<ul v-else class="space-y-2">
-						<li v-for="leave in recentLeaves" :key="leave.name"
-							class="flex items-center justify-between rounded-lg border border-outline-gray-2 px-3 py-2">
+						<li
+							v-for="leave in recentLeaves"
+							:key="leave.name"
+							class="flex items-center justify-between rounded-lg border border-outline-gray-2 px-3 py-2"
+						>
 							<div class="min-w-0">
 								<div class="truncate text-sm font-medium text-ink-gray-9">
 									{{ __(leave.leave_type) }}
@@ -218,15 +260,25 @@ const quickActions = computed(() => {
 
 				<SectionCard :title="__('Recent expenses')">
 					<template #actions>
-						<RouterLink :to="{ name: 'MyExpenses' }" class="text-xs text-ink-gray-5 hover:text-ink-gray-8">
+						<RouterLink
+							:to="{ name: 'MyExpenses' }"
+							class="text-xs text-ink-gray-5 hover:text-ink-gray-8"
+						>
 							{{ __("View all") }}
 						</RouterLink>
 					</template>
-					<AppEmptyState v-if="!recentExpenses.length" icon="lucide-credit-card"
-						:title="__('No expenses yet')" :description="__('Your expense claims will appear here.')" />
+					<AppEmptyState
+						v-if="!recentExpenses.length"
+						icon="lucide-credit-card"
+						:title="__('No expenses yet')"
+						:description="__('Your expense claims will appear here.')"
+					/>
 					<ul v-else class="space-y-2">
-						<li v-for="claim in recentExpenses" :key="claim.name"
-							class="flex items-center justify-between rounded-lg border border-outline-gray-2 px-3 py-2">
+						<li
+							v-for="claim in recentExpenses"
+							:key="claim.name"
+							class="flex items-center justify-between rounded-lg border border-outline-gray-2 px-3 py-2"
+						>
 							<div class="min-w-0">
 								<div class="truncate text-sm font-medium text-ink-gray-9">
 									{{ formatAmount(claim.total_claimed_amount, claim.currency) }}

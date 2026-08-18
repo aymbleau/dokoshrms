@@ -7,6 +7,7 @@ import MonthView from "@/components/roster/MonthView.vue";
 
 <template>
 	<BPage>
+		<BHeader :title="__('Roster')" />
 		<MonthView />
 	</BPage>
 </template>

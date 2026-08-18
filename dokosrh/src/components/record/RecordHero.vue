@@ -11,6 +11,8 @@ const props = defineProps({
 	view: { type: Object, default: () => ({}) },
 	// fieldname -> value across every section, so the hero can read any field.
 	values: { type: Object, default: () => ({}) },
+	// The resolved display title, already shown as the page's <h1> in BHeader.
+	title: { type: String, default: "" },
 });
 
 // Drop any subtitle part that just repeats the title: most doctypes' title_field
@@ -19,7 +21,7 @@ const props = defineProps({
 const subtitle = computed(() =>
 	(props.view.hero?.subtitle || [])
 		.map((fieldname) => props.values[fieldname])
-		.filter((value) => value && String(value) !== String(props.record.title))
+		.filter((value) => value && String(value) !== String(props.title))
 		.join(" · "),
 );
 
@@ -52,9 +54,6 @@ const docstatusTheme = computed(
 				>
 					{{ __(record.doctype) }}
 				</p>
-				<h2 class="mt-0.5 truncate text-lg font-semibold text-ink-gray-9">
-					{{ record.title }}
-				</h2>
 				<p v-if="subtitle" class="mt-0.5 truncate text-sm text-ink-gray-6">
 					{{ subtitle }}
 				</p>

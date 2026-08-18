@@ -4,7 +4,7 @@
 // router-driven tab bar, and the active tab's content.
 import { ref, reactive, computed, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { Dropdown } from "frappe-ui";
+import { Button, Dropdown, FeatherIcon } from "frappe-ui";
 import { Settings, Wrench } from "lucide-vue-next";
 
 import ResourceListTab from "@/components/area/ResourceListTab.vue";
@@ -78,9 +78,7 @@ const summaryItems = computed(() => {
 	}));
 });
 
-const summaryLoading = computed(
-	() => !!props.area.summary?.resource?.loading,
-);
+const summaryLoading = computed(() => !!props.area.summary?.resource?.loading);
 
 function refreshSummary() {
 	props.area.summary?.resource?.reload?.();
@@ -123,54 +121,98 @@ function handleHeaderAction(action) {
 
 <template>
 	<BPage>
-		<!-- Header + KPI -->
-		<AreaHeader :area="area" :summary-items="summaryItems" :loading="!!area.summary?.resource?.loading"
-			:show-back="!isDashboard" @back="router.push({ name: area.routeName })"
-			@refresh="area.summary?.resource?.reload?.()" />
+		<!-- Title + back button + header actions -->
+		<BHeader
+			:title="area.label || area.header?.eyebrow"
+			:back-to="!isDashboard ? { name: area.routeName } : null"
+		>
+			<Button
+				v-for="action in area.header?.actions || []"
+				:key="action.key"
+				:appearance="action.primary ? 'solid' : 'minimal'"
+				@click="action.key === 'refresh' ? refreshSummary() : handleHeaderAction(action)"
+			>
+				<template #prefix>
+					<FeatherIcon v-if="action.icon" :name="action.icon" class="h-4 w-4" />
+				</template>
+
+				{{ action.label }}
+			</Button>
+		</BHeader>
+
+		<!-- Decorative hero card + KPI -->
+		<AreaHeader
+			:area="area"
+			:summary-items="summaryItems"
+			:loading="!!area.summary?.resource?.loading"
+		/>
 
 		<div :data-area="area.key" class="space-y-4">
 			<!-- Dashboard -->
-			<LifecycleDashboard v-if="area.key === 'lifecycle' && isDashboard" :dashboard="area.dashboard" />
+			<LifecycleDashboard
+				v-if="area.key === 'lifecycle' && isDashboard"
+				:dashboard="area.dashboard"
+			/>
 
 			<TrainingDashboard v-if="area.key === 'training' && isDashboard" />
 
 			<HRDashboard v-if="area.key === 'hr' && isDashboard" />
 
-			<AreaDashboard v-if="
-				area.dashboard &&
-				area.key !== 'lifecycle' &&
-				area.key !== 'training' &&
-				isDashboard
-			" :dashboard="area.dashboard" />
+			<AreaDashboard
+				v-if="
+					area.dashboard &&
+					area.key !== 'lifecycle' &&
+					area.key !== 'training' &&
+					isDashboard
+				"
+				:dashboard="area.dashboard"
+			/>
 
 			<!-- Tab bar -->
-			<nav v-if="!isDashboard" class="flex gap-1 overflow-x-auto border-b border-outline-gray-2"
-				:aria-label="area.label">
-				<router-link v-for="tab in tabs" :key="tab.name" :to="{
-					name: area.routeName,
-					params: { tab: tab.name },
-				}" :aria-current="activeTab && activeTab.name === tab.name
-					? 'page'
-					: undefined
-					" class="whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-					:class="activeTab && activeTab.name === tab.name
-						? 'border-[var(--area-ink,theme(colors.ink.gray.9))] text-[var(--area-ink,theme(colors.ink.gray.9))]'
-						: 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'
-						">
+			<nav
+				v-if="!isDashboard"
+				class="flex gap-1 overflow-x-auto border-b border-outline-gray-2"
+				:aria-label="area.label"
+			>
+				<router-link
+					v-for="tab in tabs"
+					:key="tab.name"
+					:to="{
+						name: area.routeName,
+						params: { tab: tab.name },
+					}"
+					:aria-current="activeTab && activeTab.name === tab.name ? 'page' : undefined"
+					class="whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+					:class="
+						activeTab && activeTab.name === tab.name
+							? 'border-[var(--area-ink,theme(colors.ink.gray.9))] text-[var(--area-ink,theme(colors.ink.gray.9))]'
+							: 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'
+					"
+				>
 					{{ tab.label }}
 				</router-link>
 			</nav>
 
 			<!-- Active tab content -->
-			<component v-if="!isDashboard && activeTab" :is="activeTab.component || ResourceListTab"
-				:config="activeTab.config" v-bind="activeTab.props || {}" @submitted="refreshSummary" />
+			<component
+				v-if="!isDashboard && activeTab"
+				:is="activeTab.component || ResourceListTab"
+				:config="activeTab.config"
+				v-bind="activeTab.props || {}"
+				@submitted="refreshSummary"
+			/>
 		</div>
 
 		<SetupDialog v-if="area.setup" v-model="showSetup" :setup="area.setup" />
 
 		<!-- Bespoke tool dialogs -->
 		<template v-for="tool in tools" :key="tool.key">
-			<component :is="tool.dialog" v-if="tool.dialog" v-model="toolOpen[tool.key]" @submitted="refreshSummary" />
+			<component
+				:is="tool.dialog"
+				v-if="tool.dialog"
+				v-model="toolOpen[tool.key]"
+				@submitted="refreshSummary"
+			/>
 		</template>
 	</BPage>
 </template>

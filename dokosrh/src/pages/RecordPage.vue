@@ -71,6 +71,13 @@ const values = computed(() => {
 // plus `name`, so a panel can exclude the record it is displayed on.
 const recordContext = computed(() => ({ ...values.value, name: record.value?.name }));
 
+// The registry can override which field drives the record's display title (e.g.
+// Training Plan uses plan_name, not the doctype's default title_field).
+const heroTitle = computed(() => {
+	const field = view.value.hero?.title;
+	return (field && values.value[field]) || record.value?.title || __("Record");
+});
+
 const sections = computed(() => {
 	const all = record.value?.sections || [];
 	const config = view.value.sections || {};
@@ -180,7 +187,7 @@ watch(
 
 <template>
 	<BPage>
-		<BHeader :title="record?.title || __('Record')" :back-to="true">
+		<BHeader :title="heroTitle" :back-to="true">
 			<Button
 				v-if="deskUrl && record && record.docstatus !== 0"
 				as="a"
@@ -219,7 +226,7 @@ watch(
 		/>
 
 		<div v-else :data-area="areaKey" class="space-y-4">
-			<RecordHero :record="record" :view="view" :values="values" />
+			<RecordHero :record="record" :view="view" :values="values" :title="heroTitle" />
 
 			<RecordFigures
 				:figures="view.figures || []"
