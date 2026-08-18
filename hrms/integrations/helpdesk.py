@@ -127,19 +127,35 @@ def create_request(subject: str, description: str, ticket_type: str | None = Non
 	if not subject or not subject.strip():
 		frappe.throw(_("Describe your request in the subject."), title=_("Subject Required"))
 
+	raised_by = frappe.session.user
 	ticket = frappe.get_doc(
 		{
 			"doctype": "HD Ticket",
 			"subject": subject.strip(),
 			"description": description,
 			"ticket_type": ticket_type,
-			"raised_by": frappe.session.user,
+			"raised_by": raised_by,
+			"owner": raised_by,
 			"agent_group": HR_TEAM_NAME if frappe.db.exists("HD Team", HR_TEAM_NAME) else None,
+			# Matches helpdesk's own creation endpoint: without this, after_insert()
+			# treats the ticket as agent/email-originated and may synchronously send
+			# an acknowledgement email, failing the whole insert on sites without a
+			# configured outgoing Email Account.
+			"via_customer_portal": True,
 		}
 	)
-	# The employee raising a ticket is not expected to hold helpdesk roles; the
-	# endpoint owns the access decision, having pinned raised_by to the session user.
-	ticket.insert(ignore_permissions=True)
+	# The employee raising a ticket is not expected to hold helpdesk roles; the endpoint
+	# owns the access decision, having pinned raised_by/owner to the caller above.
+	# ignore_permissions alone is not enough: helpdesk's after_insert() creates a
+	# Communication from the description, and that Communication's on_update hook saves
+	# the ticket again *without* ignore_permissions (HD Ticket.on_communication_update),
+	# which a plain employee fails. Running the whole insert as Administrator covers
+	# that nested save too.
+	try:
+		frappe.set_user("Administrator")
+		ticket.insert(ignore_permissions=True)
+	finally:
+		frappe.set_user(raised_by)
 
 	return ticket.name
 
