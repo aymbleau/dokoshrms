@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { createResource, Button } from "frappe-ui";
+import { createResource, Button, FeatherIcon } from "frappe-ui";
 import {
 	Calendar,
 	MapPin,
@@ -148,12 +148,22 @@ onMounted(() => {
 <template>
 	<BPage>
 		<div class="space-y-5">
-			<!-- HEADER + KPI -->
+			<!-- TITLE -->
+			<BHeader :title="employeeTrainingArea.label || employeeTrainingArea.header?.eyebrow">
+				<Button appearance="minimal" @click="refresh">
+					<template #prefix>
+						<FeatherIcon name="refresh-cw" class="h-4 w-4" />
+					</template>
+
+					{{ __("refresh") }}
+				</Button>
+			</BHeader>
+
+			<!-- HERO + KPI -->
 			<AreaHeader
 				:area="employeeTrainingArea"
 				:summary-items="summaryItems"
 				:loading="training.loading"
-				@refresh="refresh"
 			/>
 
 			<!-- ============================================================= -->

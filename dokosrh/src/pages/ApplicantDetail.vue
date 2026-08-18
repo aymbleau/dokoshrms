@@ -720,7 +720,7 @@ function openInterview(interview) {
 
 <template>
 	<BPage>
-		<BHeader :title="_('Applicant')">
+		<BHeader :title="applicant.data?.applicant_name || _('Applicant')">
 			<Button variant="subtle" @click="backToRecruitment">
 				{{ _("Back to Applicants") }}
 			</Button>
@@ -743,9 +743,9 @@ function openInterview(interview) {
 						</div>
 
 						<div>
-							<h1 class="text-xl font-semibold text-ink-gray-9">
+							<p class="text-xl font-semibold text-ink-gray-9">
 								{{ applicant.data.applicant_name }}
-							</h1>
+							</p>
 
 							<p class="mt-1 flex items-center gap-1 text-sm text-ink-gray-5">
 								<Mail class="h-3.5 w-3.5" />

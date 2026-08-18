@@ -102,7 +102,7 @@ function safeDescription(html) {
 
 <template>
 	<BPage>
-		<BHeader :title="__('Onboarding')">
+		<BHeader :title="onboarding.data?.employee_name || __('Onboarding')">
 			<Button variant="subtle" @click="backToOnboarding">
 				{{ __("Back to Onboarding") }}
 			</Button>
@@ -120,9 +120,9 @@ function safeDescription(html) {
 				class="flex items-center justify-between rounded-xl border border-outline-gray-2 bg-white p-5"
 			>
 				<div>
-					<h1 class="text-xl font-semibold text-ink-gray-9">
+					<p class="text-xl font-semibold text-ink-gray-9">
 						{{ onboarding.data.employee_name }}
-					</h1>
+					</p>
 					<p class="text-sm text-ink-gray-5">
 						{{ onboarding.data.designation }} · {{ onboarding.data.department }}
 					</p>

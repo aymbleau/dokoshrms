@@ -161,9 +161,9 @@ watch(
 					<BAvatar :label="emp.employee_name" :image="emp.image" size="2xl" />
 					<div class="min-w-0 flex-1">
 						<div class="flex flex-wrap items-center gap-2">
-							<h2 class="truncate text-lg font-semibold text-ink-gray-9">
+							<p class="truncate text-lg font-semibold text-ink-gray-9">
 								{{ emp.employee_name }}
-							</h2>
+							</p>
 							<StatusBadge
 								v-if="emp.status"
 								:status="emp.status"
