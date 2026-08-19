@@ -25,6 +25,12 @@ const props = defineProps({
                 default: "",
         },
 
+        // Multiple prefixes for groups that span several areas.
+        routePrefixes: {
+                type: Array,
+                default: undefined,
+        },
+
         // Section = conteneur visuel qui ne possède pas
         // son propre système d'ouverture/fermeture.
         section: {
@@ -38,11 +44,8 @@ const route = useRoute();
 const STORAGE = `dokosrh-sidebar-group:${props.storageKey}`;
 
 function isActive() {
-        if (!props.routePrefix) {
-                return false;
-        }
-
-        return route.path.startsWith(props.routePrefix);
+        const prefixes = props.routePrefixes || (props.routePrefix ? [props.routePrefix] : []);
+        return prefixes.some((p) => route.path.startsWith(p));
 }
 
 const saved = localStorage.getItem(STORAGE);
