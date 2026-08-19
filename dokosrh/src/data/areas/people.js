@@ -96,10 +96,10 @@ export const peopleArea = {
 			},
 		},
 		{
-	name: "documents",
-	label: __("Documents"),
-	component: PeopleDocuments,
-},
+		name: "documents",
+		label: __("Documents"),
+		component: PeopleDocuments,
+	},
 	],
 
 	setup: {
