@@ -19,3 +19,8 @@ def execute():
 	# so correct the lingering record here. Its label matches the "Expenses" sidebar.
 	if frappe.db.get_value("Desktop Icon", "Expenses", "link_type") == "Workspace":
 		frappe.db.set_value("Desktop Icon", "Expenses", "link_type", "Workspace Sidebar")
+		# frappe.db.set_value bypasses DesktopIcon.on_update, which would normally
+		# evict the cached boot payload for standard icons; do it explicitly so the
+		# desk stops serving the stale "Workspace" link_type after this patch runs.
+		frappe.cache.delete_key("desktop_icons")
+		frappe.cache.delete_key("bootinfo")
