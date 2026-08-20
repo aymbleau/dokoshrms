@@ -799,7 +799,8 @@ class TestExpenseClaim(HRMSTestSuite):
 		self.assertEqual(1, expense_claim.docstatus)
 
 	def test_advance_in_different_currency_excluded_from_claim(self):
-		"""An advance in a currency different from the claim must be excluded (#4402)."""
+		"""An advance in a currency different from the claim must be excluded from the bulk
+		fetch, and raise a clear error on explicit fetch (#4402)."""
 		from hrms.hr.doctype.employee_advance.test_employee_advance import (
 			create_advance_account,
 			make_employee_advance,
@@ -831,9 +832,10 @@ class TestExpenseClaim(HRMSTestSuite):
 			do_not_submit=True,
 		)
 
-		# mismatched-currency advance is excluded from both the bulk and explicit fetch
+		# mismatched-currency advance is excluded from the bulk fetch
 		self.assertEqual(get_advances(claim), [])
-		self.assertEqual(get_advances(claim, advance.name), [])
+		# explicit fetch raises a currency-specific error
+		self.assertRaises(frappe.ValidationError, get_advances, claim, advance.name)
 
 	def test_multicurrency_claim(self):
 		from hrms.hr.doctype.employee_advance.test_employee_advance import (
