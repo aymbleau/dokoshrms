@@ -12,12 +12,12 @@
 import { computed, ref, watch, onBeforeUnmount, onMounted } from "vue";
 import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
 import { toast } from "frappe-ui";
-import { ExternalLink } from "lucide-vue-next";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import AppErrorState from "@/components/AppErrorState.vue";
 import EmployeeSkillsTab from "@/components/employee/EmployeeSkillsTab.vue";
 import InterviewFeedbackPanel from "@/components/interview/InterviewFeedbackPanel.vue";
 import RecordChildTable from "@/components/record/RecordChildTable.vue";
+import RecordActivitySidebar from "@/components/record/RecordActivitySidebar.vue";
 import RecordComments from "@/components/record/RecordComments.vue";
 import RecordFigures from "@/components/record/RecordFigures.vue";
 import RecordHero from "@/components/record/RecordHero.vue";
@@ -195,15 +195,11 @@ watch(
 	<BPage>
 		<BHeader :title="heroTitle" :back-to="true">
 			<Button
-				v-if="deskUrl && record && record.docstatus !== 0"
-				as="a"
-				:href="deskUrl"
-				target="_blank"
-				rel="noopener"
-				variant="subtle"
+				v-if="deskUrl"
+				:link="deskUrl"
+				variant="solid"
 			>
-				<template #prefix><ExternalLink class="h-4 w-4" /></template>
-				{{ __("Open in desk") }}
+				{{ __("Modifier") }}
 			</Button>
 		</BHeader>
 
@@ -249,12 +245,18 @@ watch(
 				:loading="recordResource.loading"
 			/>
 
-			<component
-				:is="bespokePage"
-				v-if="bespokePage"
-				:record="record"
-				:values="values"
-			/>
+			<!-- Bespoke page: main content + activity sidebar -->
+			<div v-if="bespokePage" class="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_300px]">
+				<div class="space-y-4">
+					<component
+						:is="bespokePage"
+						:record="record"
+						:values="values"
+					/>
+					<RecordComments :doctype="doctype" :name="record.name" />
+				</div>
+				<RecordActivitySidebar :doctype="doctype" :name="record.name" />
+			</div>
 
 			<template v-else>
 				<div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -301,9 +303,9 @@ watch(
 						/>
 					</div>
 				</div>
-			</template>
 
-			<RecordComments :doctype="doctype" :name="record.name" />
+				<RecordComments :doctype="doctype" :name="record.name" />
+			</template>
 		</div>
 	</BPage>
 </template>
