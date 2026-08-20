@@ -272,10 +272,11 @@ watch(
 						:record="record"
 						:values="values"
 						:desk-url="deskUrl"
+						@refresh="onBespokePanelRefresh"
 					/>
 					<RecordComments :doctype="doctype" :name="record.name" />
 				</div>
-				<RecordActivitySidebar :doctype="doctype" :name="record.name" />
+				<RecordActivitySidebar v-if="doctype !== 'Interview'" :doctype="doctype" :name="record.name" />
 			</div>
 
 			<template v-else>

@@ -1,10 +1,24 @@
 <script setup>
 import { computed, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import { createListResource, createResource, toast } from "frappe-ui";
-import { BAvatar } from "dokos-ui";
-import { ArrowLeft, Check, Circle, ExternalLink } from "lucide-vue-next";
-import SectionCard from "@/components/SectionCard.vue";
+import {
+	createListResource,
+	createResource,
+	Dialog,
+	Dropdown,
+	call,
+	toast,
+} from "frappe-ui";
+import {
+	ArrowLeft,
+	Check,
+	Circle,
+	ExternalLink,
+	Calendar,
+	MoreVertical,
+	Pencil,
+	Star,
+} from "lucide-vue-next";
 import StatusBadge from "@/components/StatusBadge.vue";
 import RatingInput from "@/components/interview/RatingInput.vue";
 import { session } from "@/data/session";
@@ -23,7 +37,11 @@ const router = useRouter();
 const RATING_SCALE = 5;
 
 const interviewName = computed(() => props.record?.name);
-const isCancelled = computed(() => props.record?.docstatus === 2);
+const isCancelled = computed(
+	() =>
+		props.record?.docstatus === 2 ||
+		props.values?.status === "Cancelled",
+);
 
 const candidateResource = createListResource({
 	doctype: "Job Applicant",
@@ -38,8 +56,15 @@ const candidateEmail = computed(() => candidate.value?.email_id || "");
 const initials = computed(() => {
 	const name = candidateName.value;
 	if (!name) return "";
-	return name.split(" ").map((p) => p[0]).join("").toUpperCase().slice(0, 2);
+	return name
+		.split(" ")
+		.map((p) => p[0])
+		.join("")
+		.toUpperCase()
+		.slice(0, 2);
 });
+
+const isHR = computed(() => session.isHR);
 
 const feedbacksResource = createResource({
 	url: "hrms.hr.doctype.interview.interview.get_feedback",
@@ -103,7 +128,7 @@ const isApplicable = computed(() =>
 );
 const alreadySubmitted = computed(() => (myFeedbackResource.data || []).length > 0);
 const showFeedbackForm = computed(
-	() => !isCancelled.value && isApplicable.value && !alreadySubmitted.value,
+	() => !isCancelled.value && isApplicable.value && (!alreadySubmitted.value || editMode.value),
 );
 
 const avgRatingRaw = computed(() => Number(props.values?.average_rating) || 0);
@@ -119,12 +144,12 @@ const deltaText = computed(() => {
 	const d = delta.value;
 	if (d === null) return "";
 	const sign = d >= 0 ? "+" : "";
-	return `${sign}${d.toFixed(1)} ${__("vs expected")}`;
+	return `${sign}${d.toFixed(1)} ${__("above expected")}`;
 });
-const deltaClass = computed(() => {
+const deltaTheme = computed(() => {
 	const d = delta.value;
-	if (d === null) return "text-ink-gray-5";
-	return d >= 0 ? "text-ink-green-3" : "text-ink-red-4";
+	if (d === null) return "gray";
+	return d >= 0 ? "green" : "red";
 });
 
 const interviewers = computed(() => {
@@ -136,6 +161,7 @@ const interviewers = computed(() => {
 	return detailRows.map((row) => {
 		const fb = feedbackMap.get(row.interviewer);
 		return {
+			id: row.name,
 			user: row.interviewer,
 			reviewer_name: fb?.reviewer_name || row.interviewer,
 			reviewer_designation: fb?.reviewer_designation || "",
@@ -147,19 +173,150 @@ const interviewers = computed(() => {
 	});
 });
 
+const assignedUsers = computed(() => interviewers.value.map((iv) => iv.user));
+
+const showAddDialog = ref(false);
+const newInterviewer = ref("");
+const editMode = ref(false);
+const addInterviewerResource = createResource({ url: "frappe.client.insert" });
+
+async function addInterviewer() {
+	if (!newInterviewer.value) return;
+	if (assignedUsers.value.includes(newInterviewer.value)) {
+		toast.error(__("This user is already assigned as an interviewer"));
+		return;
+	}
+	try {
+		await addInterviewerResource.submit({
+			doc: {
+				doctype: "Interview Detail",
+				parent: interviewName.value,
+				parenttype: "Interview",
+				parentfield: "interview_details",
+				interviewer: newInterviewer.value,
+			},
+		});
+		toast.success(__("Interviewer added"));
+		newInterviewer.value = "";
+		showAddDialog.value = false;
+		loadAll();
+		emit("refresh");
+	} catch {
+		toast.error(errorMessage(addInterviewerResource.error) || __("Could not add interviewer"));
+	}
+}
+
+async function removeInterviewer(iv) {
+	if (iv.submitted) {
+		if (!window.confirm(__("This interviewer has already submitted feedback. Removing them will not delete the feedback. Continue?"))) return;
+	} else {
+		if (!window.confirm(__("Remove this interviewer?"))) return;
+	}
+	try {
+		await call("frappe.client.delete", {
+			doctype: "Interview Detail",
+			name: iv.id,
+		});
+		toast.success(__("Interviewer removed"));
+		loadAll();
+		emit("refresh");
+	} catch (e) {
+		toast.error(errorMessage(e) || __("Could not remove interviewer"));
+	}
+}
+
+const cancelResource = createResource({ url: "frappe.client.cancel" });
+
+async function cancelInterview() {
+	if (!window.confirm(__("Are you sure you want to cancel this interview?"))) return;
+	try {
+		await cancelResource.submit({
+			doctype: "Interview",
+			name: interviewName.value,
+		});
+		toast.success(__("Interview cancelled"));
+		loadAll();
+		emit("refresh");
+	} catch {
+		toast.error(errorMessage(cancelResource.error) || __("Could not cancel interview"));
+	}
+}
+
+async function startEditFeedback() {
+	const fb = myFeedbackResource.data?.[0];
+	if (!fb) return;
+
+	if (!window.confirm(__("This will cancel your current feedback so you can submit a revised version. Continue?"))) return;
+
+	try {
+		const doc = await call("frappe.client.get", {
+			doctype: "Interview Feedback",
+			name: fb.name,
+		});
+
+		await call("frappe.client.cancel", {
+			doctype: "Interview Feedback",
+			name: fb.name,
+		});
+		toast.success(__("Previous feedback cancelled"));
+
+		result.value = doc.result || "";
+		feedbackText.value = doc.feedback || "";
+
+		const skillMap = new Map();
+		for (const sa of doc.skill_assessment || []) {
+			skillMap.set(sa.skill, sa.rating);
+		}
+		skills.value = skills.value.map((s) => ({
+			...s,
+			rating: skillMap.get(s.skill) || 0,
+		}));
+
+		editMode.value = true;
+		scrollToFeedback();
+		emit("refresh");
+	} catch (e) {
+		toast.error(errorMessage(e) || __("Could not edit feedback"));
+	}
+}
+
+const headerActions = computed(() => {
+	const actions = [];
+	if (props.deskUrl) {
+		actions.push({
+			label: __("Edit interview"),
+			icon: "lucide-pencil",
+			onClick: () => window.open(props.deskUrl, "_blank"),
+		});
+	}
+	if (isHR.value && !isCancelled.value) {
+		actions.push({
+			label: __("Cancel interview"),
+			icon: "lucide-x",
+			onClick: cancelInterview,
+		});
+	}
+	return actions;
+});
+
+const contextLine = computed(() => {
+	const parts = [];
+	if (props.values.designation) parts.push(props.values.designation);
+	if (props.values.interview_type) parts.push(props.values.interview_type);
+	return parts.join(" \u00b7 ");
+});
+
 const allRounds = computed(() => {
 	const seen = new Set();
 	const rounds = [];
 	const currentName = interviewName.value;
 
-	// Other rounds from the API — exclude the current interview by name
 	for (const r of otherRoundsResource.data || []) {
 		if (r.name === currentName || seen.has(r.name)) continue;
 		seen.add(r.name);
 		rounds.push({ ...r, isCurrent: false });
 	}
 
-	// Always include the current interview
 	rounds.push({
 		name: currentName,
 		interview_type: props.values?.interview_type || "",
@@ -205,16 +362,17 @@ const submitFeedback = createResource({
 async function submit() {
 	try {
 		await submitFeedback.submit({
-			data: {
+			data: JSON.stringify({
 				skill_set: skills.value.map(({ skill, rating }) => ({ skill, rating })),
 				feedback: feedbackText.value,
 				result: result.value,
-			},
+			}),
 			interview_name: interviewName.value,
 			interviewer: session.user?.name,
 			job_applicant: props.values?.job_applicant,
 		});
-		toast.success(__("Feedback submitted"));
+		toast.success(editMode.value ? __("Feedback updated") : __("Feedback submitted"));
+		editMode.value = false;
 		result.value = "";
 		feedbackText.value = "";
 		loadAll();
@@ -224,6 +382,9 @@ async function submit() {
 	}
 }
 
+function scrollToFeedback() {
+	document.getElementById("feedback-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 function computeDuration(from, to) {
 	if (!from || !to) return "";
@@ -243,354 +404,508 @@ const duration = computed(() =>
 
 function initialsOf(name) {
 	if (!name) return "";
-	return name.split(" ").map((p) => p[0]).join("").toUpperCase().slice(0, 2);
+	return name
+		.split(" ")
+		.map((p) => p[0])
+		.join("")
+		.toUpperCase()
+		.slice(0, 2);
 }
 </script>
 
 <template>
 	<div class="space-y-4">
-		<!-- Header -->
-		<div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-			<div class="flex items-start gap-3">
-				<Button variant="ghost" size="sm" class="mt-0.5 shrink-0" @click="router.back()">
-					<template #prefix>
-						<ArrowLeft class="h-4 w-4" />
-					</template>
-				</Button>
-				<div>
-					<div class="flex flex-wrap items-center gap-2">
-						<router-link
-							v-if="values.job_applicant"
-							:to="recordRoute('Job Applicant', values.job_applicant)"
-							class="text-lg font-semibold text-ink-gray-9 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-						>
-							{{ candidateName || __("Candidate") }}
-						</router-link>
-						<h2 v-else class="text-lg font-semibold text-ink-gray-9">
-							{{ candidateName || __("Candidate") }}
-						</h2>
-						<StatusBadge :status="values.status" doctype="Interview" />
-					</div>
-					<div class="mt-1 flex flex-wrap items-center gap-2 text-sm text-ink-gray-6">
-						<span v-if="values.designation">{{ values.designation }}</span>
-						<span v-if="values.job_opening" class="text-ink-gray-4">&middot;</span>
-						<router-link
-							v-if="values.job_opening"
-							:to="recordRoute('Job Opening', values.job_opening)"
-							class="text-ink-blue-5 underline decoration-ink-gray-3 underline-offset-2 hover:decoration-ink-blue-5"
-						>
-							{{ values.job_opening }}
-						</router-link>
-						<span v-if="values.interview_type" class="text-ink-gray-4">&middot;</span>
-						<span v-if="values.interview_type">{{ values.interview_type }}</span>
+		<!-- Back link -->
+		<button
+			type="button"
+			class="inline-flex items-center gap-1 text-sm text-ink-gray-5 hover:text-ink-gray-7"
+			@click="router.back()"
+		>
+			<ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
+			{{ __("Interviews") }}
+		</button>
+
+		<!-- Main card -->
+		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
+			<!-- Card header -->
+			<div class="flex items-start justify-between gap-4 border-b border-outline-gray-2 p-4 sm:p-5">
+				<div class="flex items-start gap-3">
+					<BAvatar :label="initials || '?'" size="lg" />
+					<div>
+						<div class="flex flex-wrap items-center gap-2">
+							<router-link
+								v-if="values.job_applicant"
+								:to="recordRoute('Job Applicant', values.job_applicant)"
+								class="text-lg font-medium text-ink-gray-9 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+							>
+								{{ candidateName || __("Candidate") }}
+							</router-link>
+							<h2 v-else class="text-lg font-medium text-ink-gray-9">
+								{{ candidateName || __("Candidate") }}
+							</h2>
+						</div>
+						<p v-if="contextLine" class="mt-1 text-sm text-ink-gray-5">
+							{{ contextLine }}
+						</p>
+						<div class="mt-2">
+							<StatusBadge :status="values.status" doctype="Interview" />
+						</div>
 					</div>
 				</div>
+				<div class="flex shrink-0 items-center gap-2">
+					<Button
+						v-if="showFeedbackForm"
+						variant="solid"
+						size="sm"
+						@click="scrollToFeedback"
+					>
+						{{ editMode ? __("Edit feedback") : __("Submit feedback") }}
+					</Button>
+					<Dropdown v-if="headerActions.length" :options="headerActions">
+						<button
+							type="button"
+							class="flex h-8 w-8 items-center justify-center rounded-lg text-ink-gray-5 hover:bg-surface-gray-2"
+							:aria-label="__('More actions')"
+						>
+							<MoreVertical class="h-4 w-4" />
+						</button>
+					</Dropdown>
+				</div>
 			</div>
-			<Button
-				v-if="deskUrl"
-				:link="deskUrl"
-				variant="solid"
-				size="sm"
-				class="shrink-0"
-			>
-				{{ __("Modifier") }}
-			</Button>
-		</div>
 
-		<!-- Mobile CTA -->
-		<div v-if="showFeedbackForm" class="lg:hidden">
-			<Button variant="solid" class="w-full" @click="showFeedbackForm = true">
-				{{ __("Submit feedback") }}
-			</Button>
-		</div>
+			<!-- Two-column body -->
+			<div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_240px]">
+				<!-- Main content -->
+				<div>
+					<!-- Evaluation -->
+					<div class="border-b border-outline-gray-2 p-4 sm:p-5">
+						<h4 class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+							{{ __("Evaluation") }}
+						</h4>
 
-		<!-- Main grid -->
-		<div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-			<!-- Left column -->
-			<div class="space-y-4">
-				<!-- Evaluation -->
-				<SectionCard :title="__('Evaluation')">
-					<div v-if="!hasFeedbacks && !feedbacksResource.loading" class="text-sm text-ink-gray-5">
-						{{ __("Evaluation available after the first feedback") }}
-					</div>
-					<div v-else-if="feedbacksResource.loading" class="text-sm text-ink-gray-5">
-						{{ __("Loading…") }}
-					</div>
-					<template v-else>
-						<div class="flex items-baseline gap-3">
-							<span class="text-3xl font-bold tabular-nums text-ink-gray-9">
-								{{ avgRating.toFixed(1) }}
-							</span>
-							<span class="text-sm text-ink-gray-5">/ {{ RATING_SCALE }}</span>
-							<span v-if="delta !== null" :class="['ml-2 text-sm font-medium', deltaClass]">
-								{{ deltaText }}
-							</span>
-						</div>
-						<p v-if="feedbacks.length" class="mt-1 text-xs text-ink-gray-5">
-							{{
-								feedbacks.length === 1
-									? __("1 feedback submitted")
-									: __("({0}) feedbacks submitted", [feedbacks.length])
-							}}
-						</p>
-
-						<div v-if="skillRatings.length" class="mt-4 space-y-3">
-							<div v-for="sr in skillRatings" :key="sr.skill" class="flex items-center gap-3">
-								<span class="w-32 shrink-0 truncate text-sm text-ink-gray-7">
-									{{ sr.skill }}
-								</span>
-								<div class="h-1.5 min-w-0 flex-1 rounded bg-surface-gray-3">
-									<div
-										class="h-1.5 rounded bg-ink-blue-4"
-										:style="{ width: `${(sr.rating) * 100}%` }"
-									/>
-								</div>
-								<span class="w-10 shrink-0 text-right text-sm tabular-nums text-ink-gray-6">
-									{{ (sr.rating * RATING_SCALE).toFixed(1) }}
-								</span>
-							</div>
-						</div>
-					</template>
-				</SectionCard>
-
-				<!-- Feedbacks / Interviewers -->
-				<SectionCard :title="__('Feedbacks / Interviewers')">
-					<div v-if="!interviewers.length" class="text-sm text-ink-gray-5">
-						{{ __("No interviewers assigned") }}
-					</div>
-					<div v-else class="divide-y divide-outline-gray-2">
 						<div
-							v-for="iv in interviewers"
-							:key="iv.user"
-							class="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
+							v-if="!hasFeedbacks && !feedbacksResource.loading"
+							class="text-sm text-ink-gray-5"
 						>
-							<BAvatar :label="initialsOf(iv.reviewer_name)" size="md" />
-							<div class="min-w-0 flex-1">
-								<div class="flex flex-wrap items-center gap-2">
-									<span class="text-sm font-medium text-ink-gray-9">
-										{{ iv.reviewer_name }}
+							{{ __("Evaluation available after the first feedback") }}
+						</div>
+						<div v-else-if="feedbacksResource.loading" class="text-sm text-ink-gray-5">
+							{{ __("Loading\u2026") }}
+						</div>
+						<template v-else>
+							<div class="flex flex-wrap items-end gap-4">
+								<div>
+									<span class="text-3xl font-medium tabular-nums text-ink-gray-9">
+										{{ avgRating.toFixed(1) }}
 									</span>
-									<span v-if="iv.reviewer_designation" class="text-xs text-ink-gray-5">
-										{{ iv.reviewer_designation }}
-									</span>
+									<span class="text-base text-ink-gray-4"> / {{ RATING_SCALE }}</span>
 								</div>
-								<div class="mt-1 flex flex-wrap items-center gap-2">
-									<BBadge
-										v-if="iv.submitted"
-										theme="green"
-										variant="subtle"
-									>
-										{{ __("Feedback submitted") }}
-									</BBadge>
-									<BBadge v-else theme="orange" variant="subtle">
-										{{ __("Pending") }}
-									</BBadge>
-									<BBadge
-										v-if="iv.result"
-										:theme="iv.result === 'Cleared' ? 'green' : 'red'"
-										variant="subtle"
-									>
-										{{ __(iv.result) }}
-									</BBadge>
-								</div>
-								<p
-									v-if="iv.submitted && iv.total_score"
-									class="mt-1 text-sm font-medium tabular-nums text-ink-gray-8"
-								>
-									{{ iv.total_score.toFixed(1) }} / {{ RATING_SCALE }}
+								<p v-if="expectedAvg" class="text-sm text-ink-gray-5">
+									{{ __("Expected {0} / {1}", [expectedAvg.toFixed(1), RATING_SCALE]) }}
 								</p>
-								<p v-if="iv.feedback" class="mt-1 text-sm text-ink-gray-6">
-									"{{ iv.feedback }}"
-								</p>
+								<BBadge v-if="delta !== null" :theme="deltaTheme" variant="subtle">
+									{{ deltaText }}
+								</BBadge>
 							</div>
-						</div>
-					</div>
-				</SectionCard>
 
-				<!-- Feedback form -->
-				<SectionCard v-if="showFeedbackForm" :title="__('Submit your feedback')">
-					<div v-if="skillSetResource.loading" class="text-sm text-ink-gray-5">
-						{{ __("Loading…") }}
-					</div>
-					<p v-else class="space-y-3">
-						<div
-							v-for="row in skills"
-							:key="row.skill"
-							class="flex items-center justify-between gap-3"
-						>
-							<span class="text-sm text-ink-gray-8">{{ row.skill }}</span>
-							<RatingInput v-model="row.rating" />
-						</div>
-						<FormControl
-							v-model="result"
-							type="select"
-							:label="__('Result')"
-							:options="[
-								{ label: '', value: '' },
-								{ label: __('Cleared'), value: 'Cleared' },
-								{ label: __('Rejected'), value: 'Rejected' },
-							]"
-							required
-						/>
-						<FormControl v-model="feedbackText" type="textarea" :label="__('Feedback')" />
-						<Button
-							variant="solid"
-							:loading="submitFeedback.loading"
-							:disabled="!canSubmit"
-							@click="submit"
-						>
-							{{ __("Submit feedback") }}
-						</Button>
-					</p>
-				</SectionCard>
+							<p v-if="feedbacks.length" class="mt-2 text-xs text-ink-gray-5">
+								{{
+									feedbacks.length === 1
+										? __("1 feedback submitted")
+										: __("({0}) feedbacks submitted", [feedbacks.length])
+								}}
+							</p>
 
-				<!-- Stepper -->
-				<SectionCard v-if="allRounds.length > 1" :title="__('Interview rounds')">
-					<!-- Desktop -->
-					<div class="hidden sm:flex sm:items-start sm:gap-0">
-						<template v-for="(round, idx) in allRounds" :key="round.name">
-							<div class="flex flex-col items-center text-center">
+							<div v-if="skillRatings.length" class="mt-4 space-y-2.5">
 								<div
-									class="flex h-8 w-8 items-center justify-center rounded-full border-2 text-xs font-semibold"
-									:class="
-										round.isCurrent
-											? 'border-ink-blue-5 bg-ink-blue-5 text-ink-blue-5'
-											: round.status === 'Cleared'
-												? 'border-ink-green-3 bg-ink-green-3 text-white'
-												: round.status === 'Rejected'
-													? 'border-ink-red-4 bg-ink-red-4 text-white'
-													: 'border-ink-gray-3 bg-white text-ink-gray-5'
-									"
+									v-for="sr in skillRatings"
+									:key="sr.skill"
+									class="grid grid-cols-[100px_minmax(0,1fr)_36px] items-center gap-2"
 								>
-									<Check
-										v-if="!round.isCurrent && (round.status === 'Cleared' || round.status === 'Rejected')"
-										class="h-4 w-4"
-									/>
-									<Circle v-else-if="round.isCurrent" class="h-4 w-4" />
-									<span v-else>{{ idx + 1 }}</span>
+									<span class="truncate text-sm text-ink-gray-6">
+										{{ sr.skill }}
+									</span>
+									<div class="h-1.5 min-w-0 rounded-full bg-surface-gray-3">
+										<div
+											class="h-1.5 rounded-full bg-ink-blue-4"
+											:style="{ width: `${sr.rating * 100}%` }"
+										/>
+									</div>
+									<span class="text-right text-xs tabular-nums text-ink-gray-5">
+										{{ (sr.rating * RATING_SCALE).toFixed(1) }}
+									</span>
 								</div>
-								<p class="mt-1.5 max-w-[100px] text-xs font-medium text-ink-gray-8">
-									{{ round.interview_type || __("Round {0}", [idx + 1]) }}
-								</p>
-								<p
-									v-if="!round.isCurrent && round.average_rating && round.average_rating > 0"
-									class="mt-0.5 text-xs tabular-nums text-ink-gray-5"
-								>
-									{{ (round.average_rating * RATING_SCALE).toFixed(1) }} / {{ RATING_SCALE }}
-								</p>
-								<p v-else-if="!round.isCurrent" class="mt-0.5 text-xs text-ink-gray-4">
-									{{ round.status || __("Pending") }}
-								</p>
 							</div>
-							<div
-								v-if="idx < allRounds.length - 1"
-								class="mx-1 mt-4 h-0.5 w-8 bg-ink-gray-3 sm:w-12"
-							/>
 						</template>
 					</div>
-					<!-- Mobile -->
-					<div class="space-y-3 sm:hidden">
+
+					<!-- Interviewers & Feedback -->
+					<div class="border-b border-outline-gray-2 p-4 sm:p-5">
+						<div class="mb-3 flex items-center justify-between">
+							<h4 class="text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+								{{ __("Interviewers & Feedback") }}
+							</h4>
+							<Button
+								v-if="isHR && !isCancelled"
+								variant="ghost"
+								size="xs"
+								@click="showAddDialog = true"
+							>
+								+ {{ __("Add interviewer") }}
+							</Button>
+						</div>
+
+						<div v-if="!interviewers.length" class="text-sm text-ink-gray-5">
+							{{ __("No interviewers assigned") }}
+						</div>
+
+						<div v-else class="space-y-0 divide-y divide-outline-gray-2">
+							<div
+								v-for="iv in interviewers"
+								:key="iv.user"
+								class="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
+							>
+								<BAvatar :label="initialsOf(iv.reviewer_name)" size="md" />
+								<div class="min-w-0 flex-1">
+									<div class="flex flex-wrap items-center justify-between gap-2">
+										<div>
+											<span class="text-sm font-medium text-ink-gray-9">
+												{{ iv.reviewer_name }}
+											</span>
+											<span
+												v-if="iv.reviewer_designation"
+												class="ml-1.5 text-xs text-ink-gray-5"
+											>
+												{{ iv.reviewer_designation }}
+											</span>
+										</div>
+										<div class="flex items-center gap-2">
+											<span
+												v-if="iv.submitted && iv.total_score"
+												class="inline-flex items-center gap-1 text-sm tabular-nums"
+											>
+												<Star
+													class="h-3.5 w-3.5 fill-amber-400 text-amber-400"
+													aria-hidden="true"
+												/>
+												{{ iv.total_score.toFixed(1) }}
+											</span>
+											<BBadge v-if="iv.submitted" theme="green" variant="subtle">
+												{{ iv.result || __("Submitted") }}
+											</BBadge>
+											<span v-else class="text-xs text-ink-gray-4">
+												{{ __("Pending") }}
+											</span>
+											<button
+												v-if="iv.submitted && iv.user === session.user?.name && !isCancelled && !editMode"
+												type="button"
+												class="rounded p-0.5 text-ink-gray-4 hover:bg-surface-gray-2 hover:text-ink-gray-7"
+												:aria-label="__('Edit feedback')"
+												@click="startEditFeedback"
+											>
+												<Pencil class="h-3.5 w-3.5" />
+											</button>
+											<button
+												v-if="isHR && !isCancelled"
+												type="button"
+												class="rounded p-0.5 text-ink-gray-4 hover:bg-red-50 hover:text-red-500"
+												:aria-label="__('Remove interviewer')"
+												@click="removeInterviewer(iv)"
+											>
+												&times;
+											</button>
+										</div>
+									</div>
+									<p v-if="iv.feedback" class="mt-1 text-sm text-ink-gray-6">
+										"{{ iv.feedback }}"
+									</p>
+								</div>
+							</div>
+						</div>
+
+						<!-- Feedback form -->
 						<div
-							v-for="(round, idx) in allRounds"
-							:key="round.name"
-							class="flex items-start gap-3"
+							v-if="showFeedbackForm"
+							id="feedback-form"
+							class="mt-4 rounded-lg border border-outline-gray-2 bg-surface-gray-1 p-4"
 						>
-							<div class="flex flex-col items-center">
+						<h5 class="mb-3 text-sm font-medium text-ink-gray-8">
+							{{ editMode ? __("Edit your feedback") : __("Submit your feedback") }}
+						</h5>
+							<div v-if="skillSetResource.loading" class="text-sm text-ink-gray-5">
+								{{ __("Loading\u2026") }}
+							</div>
+							<div v-else class="space-y-3">
 								<div
-									class="flex h-7 w-7 items-center justify-center rounded-full border-2 text-xs font-semibold"
-									:class="
-										round.isCurrent
-											? 'border-ink-blue-5 bg-ink-blue-5 text-ink-blue-5'
-											: round.status === 'Cleared'
+									v-for="row in skills"
+									:key="row.skill"
+									class="flex items-center justify-between gap-3"
+								>
+									<span class="text-sm text-ink-gray-8">{{ row.skill }}</span>
+									<RatingInput v-model="row.rating" />
+								</div>
+								<FormControl
+									v-model="result"
+									type="select"
+									:label="__('Result')"
+									:options="[
+										{ label: '', value: '' },
+										{ label: __('Cleared'), value: 'Cleared' },
+										{ label: __('Rejected'), value: 'Rejected' },
+									]"
+									required
+								/>
+								<FormControl v-model="feedbackText" type="textarea" :label="__('Feedback')" />
+								<Button
+									variant="solid"
+									:loading="submitFeedback.loading"
+									:disabled="!canSubmit"
+									@click="submit"
+								>
+									{{ editMode ? __("Update feedback") : __("Submit feedback") }}
+								</Button>
+							</div>
+						</div>
+					</div>
+
+					<!-- Stepper -->
+					<div v-if="allRounds.length > 1" class="p-4 sm:p-5">
+						<h4 class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+							{{ __("Interview rounds") }}
+						</h4>
+						<!-- Desktop -->
+						<div class="hidden sm:flex sm:items-start sm:gap-0">
+							<template v-for="(round, idx) in allRounds" :key="round.name">
+								<router-link
+									v-if="!round.isCurrent"
+									:to="recordRoute('Interview', round.name)"
+									class="flex flex-col items-center text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								>
+									<div
+										class="flex h-8 w-8 items-center justify-center rounded-full border-2 text-xs font-semibold transition-colors hover:opacity-80"
+										:class="
+											round.status === 'Cleared'
 												? 'border-ink-green-3 bg-ink-green-3 text-white'
 												: round.status === 'Rejected'
 													? 'border-ink-red-4 bg-ink-red-4 text-white'
 													: 'border-ink-gray-3 bg-white text-ink-gray-5'
-									"
-								>
-									<Check
-										v-if="!round.isCurrent && (round.status === 'Cleared' || round.status === 'Rejected')"
-										class="h-3.5 w-3.5"
-									/>
-									<span v-else>{{ idx + 1 }}</span>
+										"
+									>
+										<Check
+											v-if="round.status === 'Cleared' || round.status === 'Rejected'"
+											class="h-4 w-4"
+										/>
+										<span v-else>{{ idx + 1 }}</span>
+									</div>
+									<p class="mt-1.5 max-w-[100px] text-xs font-medium text-ink-blue-5 hover:underline">
+										{{ round.interview_type || __("Round {0}", [idx + 1]) }}
+									</p>
+									<p
+										v-if="round.average_rating && round.average_rating > 0"
+										class="mt-0.5 text-xs tabular-nums text-ink-gray-5"
+									>
+										{{ (round.average_rating * RATING_SCALE).toFixed(1) }} / {{ RATING_SCALE }}
+									</p>
+									<p v-else class="mt-0.5 text-xs text-ink-gray-4">
+										{{ round.status || __("Pending") }}
+									</p>
+								</router-link>
+								<div v-else class="flex flex-col items-center text-center">
+									<div
+										class="flex h-8 w-8 items-center justify-center rounded-full border-2 text-xs font-semibold border-ink-blue-5 bg-ink-blue-5 text-ink-blue-5"
+									>
+										<Circle class="h-4 w-4" />
+									</div>
+									<p class="mt-1.5 max-w-[100px] text-xs font-medium text-ink-gray-8">
+										{{ round.interview_type || __("Round {0}", [idx + 1]) }}
+									</p>
+									<p class="mt-0.5 text-xs font-medium text-ink-blue-5">
+										{{ __("Current") }}
+									</p>
 								</div>
 								<div
 									v-if="idx < allRounds.length - 1"
-									class="w-0.5 flex-1 bg-ink-gray-3"
+									class="mx-1 mt-4 h-0.5 w-8 bg-ink-gray-3 sm:w-12"
 								/>
-							</div>
-							<div class="min-w-0 flex-1 pb-2">
-								<p
-									class="text-sm font-medium"
-									:class="round.isCurrent ? 'text-ink-gray-9' : 'text-ink-gray-7'"
-								>
-									{{ round.interview_type || __("Round {0}", [idx + 1]) }}
-								</p>
-								<p
-									v-if="!round.isCurrent && round.average_rating && round.average_rating > 0"
-									class="text-xs tabular-nums text-ink-gray-5"
-								>
-									{{ (round.average_rating * RATING_SCALE).toFixed(1) }} / {{ RATING_SCALE }}
-								</p>
-								<p v-else-if="!round.isCurrent" class="text-xs text-ink-gray-4">
-									{{ round.status || __("Pending") }}
-								</p>
-								<p v-if="round.isCurrent" class="text-xs text-ink-blue-5">
-									{{ __("Current") }}
-								</p>
+							</template>
+						</div>
+						<!-- Mobile -->
+						<div class="space-y-3 sm:hidden">
+							<div
+								v-for="(round, idx) in allRounds"
+								:key="round.name"
+								class="flex items-start gap-3"
+							>
+								<div class="flex flex-col items-center">
+									<div
+										class="flex h-7 w-7 items-center justify-center rounded-full border-2 text-xs font-semibold"
+										:class="
+											round.isCurrent
+												? 'border-ink-blue-5 bg-ink-blue-5 text-ink-blue-5'
+												: round.status === 'Cleared'
+													? 'border-ink-green-3 bg-ink-green-3 text-white'
+													: round.status === 'Rejected'
+														? 'border-ink-red-4 bg-ink-red-4 text-white'
+														: 'border-ink-gray-3 bg-white text-ink-gray-5'
+										"
+									>
+										<Check
+											v-if="!round.isCurrent && (round.status === 'Cleared' || round.status === 'Rejected')"
+											class="h-3.5 w-3.5"
+										/>
+										<span v-else>{{ idx + 1 }}</span>
+									</div>
+									<div
+										v-if="idx < allRounds.length - 1"
+										class="w-0.5 flex-1 bg-ink-gray-3"
+									/>
+								</div>
+								<div class="min-w-0 flex-1 pb-2">
+									<router-link
+										v-if="!round.isCurrent"
+										:to="recordRoute('Interview', round.name)"
+										class="text-sm font-medium text-ink-blue-5 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+									>
+										{{ round.interview_type || __("Round {0}", [idx + 1]) }}
+									</router-link>
+									<p v-else class="text-sm font-medium text-ink-gray-9">
+										{{ round.interview_type || __("Round {0}", [idx + 1]) }}
+									</p>
+									<p
+										v-if="!round.isCurrent && round.average_rating && round.average_rating > 0"
+										class="text-xs tabular-nums text-ink-gray-5"
+									>
+										{{ (round.average_rating * RATING_SCALE).toFixed(1) }} / {{ RATING_SCALE }}
+									</p>
+									<p v-else-if="!round.isCurrent" class="text-xs text-ink-gray-4">
+										{{ round.status || __("Pending") }}
+									</p>
+									<p v-if="round.isCurrent" class="text-xs text-ink-blue-5">
+										{{ __("Current") }}
+									</p>
+								</div>
 							</div>
 						</div>
 					</div>
-				</SectionCard>
+				</div>
 
-				<!-- Summary -->
-				<SectionCard
-					v-if="values.interview_summary"
-					:title="__('Summary')"
-				>
-					<p class="whitespace-pre-line text-sm text-ink-gray-6">
-						{{ values.interview_summary }}
-					</p>
-				</SectionCard>
-			</div>
+				<!-- Sidebar -->
+				<div class="border-l border-outline-gray-2 bg-surface-gray-1 p-4 sm:p-5">
+					<div class="space-y-5">
+						<!-- Details -->
+						<div>
+							<h4 class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+								{{ __("Details") }}
+							</h4>
+							<div class="space-y-3">
+								<div v-if="values.scheduled_on">
+									<p class="text-[10px] uppercase text-ink-gray-4">{{ __("Date") }}</p>
+									<p class="text-sm text-ink-gray-8">{{ formatDate(values.scheduled_on) }}</p>
+								</div>
+								<div v-if="values.from_time && values.to_time">
+									<p class="text-[10px] uppercase text-ink-gray-4">{{ __("Schedule") }}</p>
+									<p class="text-sm text-ink-gray-8">
+										{{ values.from_time }} &ndash; {{ values.to_time }}
+										<span v-if="duration" class="text-ink-gray-4">({{ duration }})</span>
+									</p>
+								</div>
+								<div v-if="values.job_opening">
+									<p class="text-[10px] uppercase text-ink-gray-4">{{ __("Application") }}</p>
+									<router-link
+										:to="recordRoute('Job Opening', values.job_opening)"
+										class="inline-flex items-center gap-1 text-sm text-ink-blue-5 hover:underline"
+									>
+										{{ values.job_opening }}
+										<ExternalLink class="h-3 w-3" aria-hidden="true" />
+									</router-link>
+								</div>
+								<div v-if="candidateEmail">
+									<p class="text-[10px] uppercase text-ink-gray-4">{{ __("Email") }}</p>
+									<p class="text-sm text-ink-gray-8">{{ candidateEmail }}</p>
+								</div>
+							</div>
+						</div>
 
-			<!-- Right column: sidebar context -->
-			<div class="space-y-4">
-				<SectionCard :title="__('Logistics')">
-					<div class="space-y-3 text-sm">
-						<div v-if="values.scheduled_on" class="flex items-center gap-2">
-							<span class="text-ink-gray-5">{{ __("Date") }}</span>
-							<span class="text-ink-gray-8">{{ formatDate(values.scheduled_on) }}</span>
+						<!-- Documents -->
+						<div v-if="values.job_applicant">
+							<h4 class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+								{{ __("Documents") }}
+							</h4>
+							<div class="space-y-2">
+								<a
+									v-if="values.resume_link"
+									:href="values.resume_link"
+									target="_blank"
+									rel="noopener"
+									class="inline-flex items-center gap-1 text-sm text-ink-blue-5 hover:underline"
+								>
+									{{ __("View CV") }}
+									<ExternalLink class="h-3 w-3" aria-hidden="true" />
+								</a>
+								<router-link
+									:to="{ name: 'ApplicantDetail', params: { name: values.job_applicant } }"
+									class="inline-flex items-center gap-1 text-sm text-ink-blue-5 hover:underline"
+								>
+									{{ __("All documents") }}
+									<ExternalLink class="h-3 w-3" aria-hidden="true" />
+								</router-link>
+							</div>
 						</div>
-						<div v-if="values.from_time && values.to_time" class="flex items-center gap-2">
-							<span class="text-ink-gray-5">{{ __("Time") }}</span>
-							<span class="text-ink-gray-8">{{ values.from_time }} &ndash; {{ values.to_time }}</span>
+
+						<!-- Actions -->
+						<div v-if="deskUrl">
+							<h4 class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+								{{ __("Actions") }}
+							</h4>
+							<div class="space-y-2">
+								<Button
+									:link="deskUrl"
+									variant="subtle"
+									class="w-full"
+									size="sm"
+								>
+									{{ __("Edit interview") }}
+								</Button>
+								<Button
+									:link="deskUrl"
+									variant="ghost"
+									class="w-full"
+									size="sm"
+								>
+									<Calendar class="h-3.5 w-3.5" />
+									{{ __("Reschedule") }}
+								</Button>
+							</div>
 						</div>
-						<div v-if="duration" class="flex items-center gap-2">
-							<span class="text-ink-gray-5">{{ __("Duration") }}</span>
-							<span class="text-ink-gray-8">{{ duration }}</span>
-						</div>
-						<div v-if="values.designation" class="flex items-center gap-2">
-							<span class="text-ink-gray-5">{{ __("Position") }}</span>
-							<span class="text-ink-gray-8">{{ values.designation }}</span>
-						</div>
-						<div v-if="candidateEmail" class="flex items-center gap-2">
-							<span class="text-ink-gray-5">{{ __("Email") }}</span>
-							<span class="text-ink-gray-8">{{ candidateEmail }}</span>
-						</div>
-						<a
-							v-if="values.resume_link"
-							:href="values.resume_link"
-							target="_blank"
-							rel="noopener"
-							class="inline-flex items-center gap-1 text-sm text-ink-blue-5 underline decoration-ink-gray-3 underline-offset-2 hover:decoration-ink-blue-5"
-						>
-							<ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
-							{{ __("View CV") }}
-						</a>
 					</div>
-				</SectionCard>
+				</div>
 			</div>
 		</div>
+
+		<!-- Add Interviewer Dialog -->
+		<Dialog v-model="showAddDialog" :options="{ title: __('Add interviewer') }">
+			<template #body-content>
+				<BFrappeLink
+					v-model="newInterviewer"
+					doctype="User"
+					:label="__('Select interviewer')"
+				/>
+			</template>
+			<template #actions>
+				<div class="flex justify-end gap-2">
+					<Button @click="showAddDialog = false">
+						{{ __("Cancel") }}
+					</Button>
+					<Button
+						variant="solid"
+						:loading="addInterviewerResource.loading"
+						:disabled="!newInterviewer"
+						@click="addInterviewer"
+					>
+						{{ __("Add") }}
+					</Button>
+				</div>
+			</template>
+		</Dialog>
 	</div>
 </template>
