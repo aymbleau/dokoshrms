@@ -72,6 +72,15 @@ Employee Self Service
 - The user type is deprecated in dokos (removed by remove_employee_self_service). The upstream
   patch add_leave_type_permission_for_ess must no-op when no user relies on it, instead of
   re-saving every Custom DocPerm of the ESS role  -> HERE (TestEssPatchSkippedWithoutEssUsers)
+
+Expense Claim
+- ExpenseClaim.set_expense_account() populates the fork-only per-expense-type tax_template
+  via the module-level get_tax_template() helper, and expense_claim.js's "Grand total with
+  tax included" call pulls the tax accounts through the whitelisted
+  get_expense_claim_tax_account() API. Both are dropped wholesale by a port that mirrors
+  upstream's expense_claim.py while their call sites survive (MR !2623 backporting commit
+  41357569a3), producing a NameError on every Expense Claim validate and a dangling frappe.call
+  target  -> HERE (TestExpenseClaimTaxTemplateDokos)
 """
 
 import os
@@ -521,3 +530,51 @@ class TestEssPatchSkippedWithoutEssUsers(FrappeTestCase):
 			add_leave_type_permission_for_ess.execute()
 
 		get_doc.assert_called_once_with("User Type", "Employee Self Service")
+
+
+class TestExpenseClaimTaxTemplateDokos(FrappeTestCase):
+	"""@dokos: Expense Claims carry a fork-only per-expense-type tax_template (not present
+	upstream). set_expense_account() populates it via the module-level get_tax_template()
+	helper, and the Desk form pulls the resulting tax accounts through the whitelisted
+	get_expense_claim_tax_account() API (expense_claim.js's "Grand total with tax included"
+	frappe.call). A port that mirrors upstream's expense_claim.py can delete both wholesale
+	while their call sites survive: set_expense_account() still calls get_tax_template()
+	(NameError on every Expense Claim validate) and expense_claim.js still calls
+	get_expense_claim_tax_account over frappe.call (dangling method, silent failure on the
+	Desk form whenever the company changes)."""
+
+	def test_get_tax_template_helper_exists(self):
+		from hrms.hr.doctype.expense_claim import expense_claim
+
+		self.assertTrue(
+			callable(getattr(expense_claim, "get_tax_template", None)),
+			"get_tax_template was dropped — ExpenseClaim.set_expense_account calls it unguarded",
+		)
+
+	def test_set_expense_account_calls_get_tax_template(self):
+		from hrms.hr.doctype.expense_claim import expense_claim
+
+		doc = frappe.new_doc("Expense Claim")
+		doc.append("expenses", {"expense_type": "_Test Expense Type", "amount": 100})
+
+		with (
+			patch.object(expense_claim, "get_expense_claim_account", return_value={"account": "Cash - _TC"}),
+			patch.object(expense_claim, "get_tax_template") as mock_tax_template,
+		):
+			doc.set_expense_account()
+
+		mock_tax_template.assert_called_once()
+
+	def test_get_expense_claim_tax_account_is_whitelisted(self):
+		from hrms.hr.doctype.expense_claim import expense_claim
+
+		fn = getattr(expense_claim, "get_expense_claim_tax_account", None)
+		self.assertTrue(
+			callable(fn),
+			"get_expense_claim_tax_account was dropped — expense_claim.js's frappe.call target is dangling",
+		)
+		self.assertIn(
+			fn,
+			frappe.whitelisted,
+			"get_expense_claim_tax_account lost @frappe.whitelist() — the Desk frappe.call would 403",
+		)
