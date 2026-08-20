@@ -58,6 +58,10 @@ const BUCKET_OF_STATUS = {
 	Absent: "negative",
 	Invalid: "negative",
 	Expired: "negative",
+	// Settled favourably — review/evaluation context
+	Cleared: "positive",
+	// Under review — in flight, awaiting outcome
+	"Under Review": "info",
 	// Neither good nor bad — a state, not an outcome
 	"On Leave": "info",
 	Holiday: "neutral",
