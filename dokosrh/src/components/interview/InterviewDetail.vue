@@ -14,7 +14,6 @@ import {
 	Check,
 	Circle,
 	ExternalLink,
-	Calendar,
 	MoreVertical,
 	Pencil,
 	Star,
@@ -242,6 +241,109 @@ async function cancelInterview() {
 	}
 }
 
+// --- Edit Interview ---
+const showEditDialog = ref(false);
+const editForm = ref({ interview_type: "", interview_summary: "" });
+const saveEditResource = createResource({ url: "frappe.client.set_value" });
+
+function openEditDialog() {
+	editForm.value = {
+		interview_type: props.values?.interview_type || "",
+		interview_summary: props.values?.interview_summary || "",
+	};
+	showEditDialog.value = true;
+}
+
+async function saveEdit() {
+	if (!editForm.value.interview_type) {
+		toast.error(__("Interview type is required"));
+		return;
+	}
+	try {
+		await saveEditResource.submit({
+			doctype: "Interview",
+			name: interviewName.value,
+			fieldname: {
+				interview_type: editForm.value.interview_type,
+				interview_summary: editForm.value.interview_summary,
+			},
+		});
+		toast.success(__("Interview updated"));
+		showEditDialog.value = false;
+		emit("refresh");
+	} catch {
+		toast.error(errorMessage(saveEditResource.error) || __("Could not update interview"));
+	}
+}
+
+// --- Reschedule ---
+const showRescheduleDialog = ref(false);
+const rescheduleForm = ref({ scheduled_on: "", from_time: "", to_time: "" });
+const rescheduleResource = createResource({ url: "frappe.client.run_doc_method" });
+
+function openRescheduleDialog() {
+	rescheduleForm.value = {
+		scheduled_on: props.values?.scheduled_on || "",
+		from_time: props.values?.from_time?.slice(0, 5) || "09:00",
+		to_time: props.values?.to_time?.slice(0, 5) || "10:00",
+	};
+	showRescheduleDialog.value = true;
+}
+
+async function saveReschedule() {
+	try {
+		await rescheduleResource.submit({
+			dt: "Interview",
+			dn: interviewName.value,
+			method: "reschedule_interview",
+			args: {
+				scheduled_on: rescheduleForm.value.scheduled_on,
+				from_time: `${rescheduleForm.value.from_time}:00`,
+				to_time: `${rescheduleForm.value.to_time}:00`,
+			},
+		});
+		toast.success(__("Interview rescheduled"));
+		showRescheduleDialog.value = false;
+		loadAll();
+		emit("refresh");
+	} catch {
+		toast.error(errorMessage(rescheduleResource.error) || __("Could not reschedule interview"));
+	}
+}
+
+// --- Change Status ---
+const showStatusDialog = ref(false);
+const newStatus = ref("");
+const statusOptions = computed(() => [
+	{ label: __("Pending"), value: "Pending" },
+	{ label: __("Under Review"), value: "Under Review" },
+	{ label: __("Cleared"), value: "Cleared" },
+	{ label: __("Rejected"), value: "Rejected" },
+	{ label: __("Cancelled"), value: "Cancelled" },
+]);
+const saveStatusResource = createResource({ url: "frappe.client.set_value" });
+
+function openStatusDialog() {
+	newStatus.value = props.values?.status || "";
+	showStatusDialog.value = true;
+}
+
+async function saveStatus() {
+	try {
+		await saveStatusResource.submit({
+			doctype: "Interview",
+			name: interviewName.value,
+			fieldname: { status: newStatus.value },
+		});
+		toast.success(__("Status updated"));
+		showStatusDialog.value = false;
+		loadAll();
+		emit("refresh");
+	} catch {
+		toast.error(errorMessage(saveStatusResource.error) || __("Could not update status"));
+	}
+}
+
 async function startEditFeedback() {
 	const fb = myFeedbackResource.data?.[0];
 	if (!fb) return;
@@ -282,18 +384,33 @@ async function startEditFeedback() {
 
 const headerActions = computed(() => {
 	const actions = [];
-	if (props.deskUrl) {
+	if (isHR.value && !isCancelled.value) {
 		actions.push({
 			label: __("Edit interview"),
 			icon: "lucide-pencil",
-			onClick: () => window.open(props.deskUrl, "_blank"),
+			onClick: openEditDialog,
 		});
-	}
-	if (isHR.value && !isCancelled.value) {
+		actions.push({
+			label: __("Reschedule interview"),
+			icon: "lucide-calendar",
+			onClick: openRescheduleDialog,
+		});
+		actions.push({
+			label: __("Change status"),
+			icon: "lucide-repeat",
+			onClick: openStatusDialog,
+		});
 		actions.push({
 			label: __("Cancel interview"),
 			icon: "lucide-x",
 			onClick: cancelInterview,
+		});
+	}
+	if (props.deskUrl) {
+		actions.push({
+			label: __("Open in Desk"),
+			icon: "lucide-external-link",
+			onClick: () => window.open(props.deskUrl, "_blank"),
 		});
 	}
 	return actions;
@@ -537,6 +654,14 @@ function initialsOf(name) {
 								</div>
 							</div>
 						</template>
+					</div>
+
+					<!-- Summary -->
+					<div v-if="values.interview_summary" class="border-b border-outline-gray-2 p-4 sm:p-5">
+						<h4 class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+							{{ __("Summary") }}
+						</h4>
+						<p class="whitespace-pre-wrap text-sm text-ink-gray-8">{{ values.interview_summary }}</p>
 					</div>
 
 					<!-- Interviewers & Feedback -->
@@ -852,32 +977,7 @@ function initialsOf(name) {
 							</div>
 						</div>
 
-						<!-- Actions -->
-						<div v-if="deskUrl">
-							<h4 class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5">
-								{{ __("Actions") }}
-							</h4>
-							<div class="space-y-2">
-								<Button
-									:link="deskUrl"
-									variant="subtle"
-									class="w-full"
-									size="sm"
-								>
-									{{ __("Edit interview") }}
-								</Button>
-								<Button
-									:link="deskUrl"
-									variant="ghost"
-									class="w-full"
-									size="sm"
-								>
-									<Calendar class="h-3.5 w-3.5" />
-									{{ __("Reschedule") }}
-								</Button>
-							</div>
 						</div>
-					</div>
 				</div>
 			</div>
 		</div>
@@ -903,6 +1003,109 @@ function initialsOf(name) {
 						@click="addInterviewer"
 					>
 						{{ __("Add") }}
+					</Button>
+				</div>
+			</template>
+		</Dialog>
+
+		<!-- Edit Interview Dialog -->
+		<Dialog v-model="showEditDialog" :options="{ title: __('Edit interview') }">
+			<template #body-content>
+				<div class="space-y-4">
+					<BFrappeLink
+						v-model="editForm.interview_type"
+						doctype="Interview Type"
+						:label="__('Interview type')"
+					/>
+					<FormControl
+						v-model="editForm.interview_summary"
+						type="textarea"
+						:label="__('Summary')"
+					/>
+				</div>
+			</template>
+			<template #actions>
+				<div class="flex justify-end gap-2">
+					<Button @click="showEditDialog = false">
+						{{ __("Cancel") }}
+					</Button>
+					<Button
+						variant="solid"
+						:loading="saveEditResource.loading"
+						@click="saveEdit"
+					>
+						{{ __("Save changes") }}
+					</Button>
+				</div>
+			</template>
+		</Dialog>
+
+		<!-- Reschedule Interview Dialog -->
+		<Dialog v-model="showRescheduleDialog" :options="{ title: __('Reschedule interview') }">
+			<template #body-content>
+				<div class="space-y-4">
+					<FormControl
+						v-model="rescheduleForm.scheduled_on"
+						type="date"
+						:label="__('Date')"
+					/>
+					<div class="grid grid-cols-2 gap-3">
+						<FormControl
+							v-model="rescheduleForm.from_time"
+							type="time"
+							:label="__('From')"
+						/>
+						<FormControl
+							v-model="rescheduleForm.to_time"
+							type="time"
+							:label="__('To')"
+						/>
+					</div>
+				</div>
+			</template>
+			<template #actions>
+				<div class="flex justify-end gap-2">
+					<Button @click="showRescheduleDialog = false">
+						{{ __("Cancel") }}
+					</Button>
+					<Button
+						variant="solid"
+						:loading="rescheduleResource.loading"
+						@click="saveReschedule"
+					>
+						{{ __("Save changes") }}
+					</Button>
+				</div>
+			</template>
+		</Dialog>
+
+		<!-- Change Status Dialog -->
+		<Dialog v-model="showStatusDialog" :options="{ title: __('Change interview status') }">
+			<template #body-content>
+				<div class="space-y-4">
+					<div>
+						<p class="mb-1 text-sm text-ink-gray-5">{{ __("Current status") }}</p>
+						<StatusBadge :status="values.status" doctype="Interview" />
+					</div>
+					<FormControl
+						v-model="newStatus"
+						type="select"
+						:label="__('New status')"
+						:options="statusOptions"
+					/>
+				</div>
+			</template>
+			<template #actions>
+				<div class="flex justify-end gap-2">
+					<Button @click="showStatusDialog = false">
+						{{ __("Cancel") }}
+					</Button>
+					<Button
+						variant="solid"
+						:loading="saveStatusResource.loading"
+						@click="saveStatus"
+					>
+						{{ __("Save") }}
 					</Button>
 				</div>
 			</template>
