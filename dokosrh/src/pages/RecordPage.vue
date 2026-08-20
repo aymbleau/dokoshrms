@@ -11,11 +11,11 @@
 // token simple. Creation is NOT here — it stays in a dialog on the list.
 import { computed, ref, watch, onBeforeUnmount, onMounted } from "vue";
 import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
-import { toast } from "frappe-ui";
+import { createListResource, toast } from "frappe-ui";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import AppErrorState from "@/components/AppErrorState.vue";
 import EmployeeSkillsTab from "@/components/employee/EmployeeSkillsTab.vue";
-import InterviewFeedbackPanel from "@/components/interview/InterviewFeedbackPanel.vue";
+import InterviewDetail from "@/components/interview/InterviewDetail.vue";
 import RecordChildTable from "@/components/record/RecordChildTable.vue";
 import RecordActivitySidebar from "@/components/record/RecordActivitySidebar.vue";
 import RecordComments from "@/components/record/RecordComments.vue";
@@ -44,14 +44,17 @@ const saveError = ref("");
 const sectionsRef = ref(null);
 
 // Doctypes whose right column needs something a generic field/related panel
-// cannot render — e.g. Interview's "submit your feedback" form. Same spirit as
-// EmployeeDetail's BESPOKE_TABS, one level up (per doctype, not per tab).
-const BESPOKE_PANELS = { Interview: InterviewFeedbackPanel };
+// cannot render.  Same spirit as EmployeeDetail's BESPOKE_TABS, one level up
+// (per doctype, not per tab).  Interview now uses BESPOKE_PAGES instead.
+const BESPOKE_PANELS = {};
 const bespokePanel = computed(() => BESPOKE_PANELS[doctype.value] || null);
 
 // Doctypes whose entire page is replaced by a bespoke component rather than
 // the default hero + sections + child-tables + related layout.
-const BESPOKE_PAGES = { "Employee Skill Map": EmployeeSkillsTab };
+const BESPOKE_PAGES = {
+	"Employee Skill Map": EmployeeSkillsTab,
+	Interview: InterviewDetail,
+};
 const bespokePage = computed(() => BESPOKE_PAGES[doctype.value] || null);
 
 // Bumped after a bespoke panel changes related data server-side (e.g. a new
@@ -62,6 +65,17 @@ function onBespokePanelRefresh() {
 	recordResource.reload();
 	relatedRefreshToken.value++;
 }
+
+// Interview doctype's title_field is `job_applicant` (a Link), which resolves to
+// the email address used as the Job Applicant's name.  We fetch the human name
+// (applicant_name) to use as the hero title instead.
+const interviewCandidate = createListResource({
+	doctype: "Job Applicant",
+	fields: ["applicant_name"],
+	filters: { name: record.value?.job_applicant || "" },
+	auto: !!record.value?.job_applicant,
+	pageLength: 1,
+});
 
 // Every field across every section, flattened — the hero, the figures and the
 // related-panel filters all address fields by name without caring about layout.
@@ -81,7 +95,12 @@ const recordContext = computed(() => ({ ...values.value, name: record.value?.nam
 // Training Plan uses plan_name, not the doctype's default title_field).
 const heroTitle = computed(() => {
 	const field = view.value.hero?.title;
-	return (field && values.value[field]) || record.value?.title || __("Record");
+	if (field && values.value[field]) return values.value[field];
+	// For Interview: use the candidate's full name instead of the email
+	if (doctype.value === "Interview" && interviewCandidate.data?.[0]?.applicant_name) {
+		return interviewCandidate.data[0].applicant_name;
+	}
+	return record.value?.title || __("Record");
 });
 
 const sections = computed(() => {
@@ -193,7 +212,7 @@ watch(
 
 <template>
 	<BPage>
-		<BHeader :title="heroTitle" :back-to="true">
+		<BHeader v-if="doctype !== 'Interview'" :title="heroTitle" :back-to="true">
 			<Button
 				v-if="deskUrl"
 				:link="deskUrl"
@@ -252,6 +271,7 @@ watch(
 						:is="bespokePage"
 						:record="record"
 						:values="values"
+						:desk-url="deskUrl"
 					/>
 					<RecordComments :doctype="doctype" :name="record.name" />
 				</div>
