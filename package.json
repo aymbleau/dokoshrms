@@ -18,7 +18,7 @@
   "frappe-ui"
  ],
  "scripts": {
-  "postinstall": "yarn install-pwa-deps && yarn install-roster-deps",
+  "postinstall": "if [ \"$HRMS_SKIP_FRONTEND_INSTALL\" != \"true\" ]; then yarn install-pwa-deps && yarn install-roster-deps; fi",
   "install-pwa-deps": "cd frontend && yarn install --check-files",
   "install-roster-deps": "cd roster && yarn install --check-files",
   "dev-pwa": "cd frontend && yarn dev",
