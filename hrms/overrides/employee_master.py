@@ -134,18 +134,39 @@ def get_timeline_data(doctype: str, name: str) -> dict:
 
 	Attendance = frappe.qb.DocType("Attendance")
 	timeline_data = dict(
-		frappe.qb.from_(Attendance)
-		.select(UnixTimestamp(Attendance.attendance_date), Count("*"))
-		.where(Attendance.employee == name)
-		.where(Attendance.docstatus == 1)  # @dokos: draft/cancelled attendance must not feed the heatmap
-		.where(Attendance.attendance_date > (CurDate() - Interval(years=1)))
-		.where(Attendance.status.isin(["Present", "Half Day"]))
-		.groupby(Attendance.attendance_date)
-		.run()
+		(
+			frappe.qb.from_(Attendance)
+			.select(
+				UnixTimestamp(Attendance.attendance_date),
+				Count("*"),
+			)
+			.where(
+				(Attendance.employee == name)
+				& (Attendance.docstatus == 1)
+				& (Attendance.attendance_date > (CurDate() - Interval(years=1)))
+				& (Attendance.status.isin(["Present", "Half Day"]))
+			)
+			.groupby(Attendance.attendance_date)
+		).run()
 	)
 
 	out["timeline_data"] = timeline_data
 	return out
+
+
+@frappe.whitelist()
+def get_assignable_masters(company: str) -> dict[str, bool]:
+	"""Return whether a submitted master exists for each gated Employee assignment action"""
+	masters = {
+		"Leave Policy": {"docstatus": 1},
+		"Salary Structure": {"docstatus": 1, "is_active": "Yes", "company": company},
+		"Shift Schedule": {"docstatus": 1},
+	}
+
+	return {
+		doctype: bool(frappe.get_list(doctype, filters=filters, limit=1, pluck="name"))
+		for doctype, filters in masters.items()
+	}
 
 
 @frappe.whitelist()

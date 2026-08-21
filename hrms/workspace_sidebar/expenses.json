@@ -3,7 +3,7 @@
  "creation": "2025-10-26 21:53:46.574309",
  "docstatus": 0,
  "doctype": "Workspace Sidebar",
- "header_icon": "expenses",
+ "header_icon": "receipt-text",
  "idx": 0,
  "items": [
   {
@@ -38,6 +38,18 @@
    "keep_closed": 0,
    "label": "Employee Advance",
    "link_to": "Employee Advance",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "receipt",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Expense",
+   "link_to": "Expense",
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link"

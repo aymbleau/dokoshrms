@@ -306,9 +306,13 @@ frappe.ui.form.on("Expense Claim", {
 		var from_currency = frm.doc.currency;
 		var company_currency = erpnext.get_currency(frm.doc.company);
 		// expenses table
-		frm.set_currency_labels(["amount", "sanctioned_amount"], from_currency, "expenses");
 		frm.set_currency_labels(
-			["base_amount", "base_sanctioned_amount"],
+			["amount", "sanctioned_amount", "net_expense_amount"],
+			from_currency,
+			"expenses",
+		);
+		frm.set_currency_labels(
+			["base_amount", "base_sanctioned_amount", "base_net_expense_amount"],
 			company_currency,
 			"expenses",
 		);
@@ -716,15 +720,17 @@ frappe.ui.form.on("Expense Claim Advance", {
 						set_in_company_currency(frm, child, ["allocated_amount"]);
 						refresh_field("advances");
 					} else {
-						frm.doc.advances = [];
+						remove_invalid_advance_row(frm, cdt, cdn);
 						frappe.validated = false;
-						refresh_field("advances");
 						frappe.throw(
 							__("Selected employee advance is not of employee {0}", [
 								frm.doc.employee,
 							]),
 						);
 					}
+				},
+				error: function () {
+					remove_invalid_advance_row(frm, cdt, cdn);
 				},
 			});
 		}
@@ -780,4 +786,15 @@ async function set_in_company_currency(frm, doc, fields, exchange_rate = frm.doc
 			precision("base_" + f, doc),
 		);
 	});
+}
+
+function remove_invalid_advance_row(frm, cdt, cdn) {
+	const grid_row = frm.fields_dict.advances.grid.grid_rows_by_docname[cdn];
+	if (grid_row) {
+		grid_row.remove();
+	} else {
+		console.error("expense_claim: could not find grid row to remove for cdn", cdn);
+		frappe.model.set_value(cdt, cdn, "employee_advance", "");
+		refresh_field("advances");
+	}
 }

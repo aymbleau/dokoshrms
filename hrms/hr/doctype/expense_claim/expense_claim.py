@@ -2,6 +2,8 @@
 # License: GNU General Public License v3. See license.txt
 
 
+from itertools import groupby
+
 import frappe
 from frappe import _
 from frappe.model.document import Document
@@ -15,7 +17,7 @@ from erpnext.accounts.doctype.repost_accounting_ledger.repost_accounting_ledger 
 	validate_docs_for_voucher_types,
 )
 from erpnext.accounts.doctype.sales_invoice.sales_invoice import get_bank_cash_account
-from erpnext.accounts.general_ledger import make_gl_entries
+from erpnext.accounts.general_ledger import make_gl_entries, make_reverse_gl_entries
 from erpnext.accounts.utils import (
 	create_gain_loss_journal,
 	unlink_ref_doc_from_payment_entries,
@@ -282,13 +284,43 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		return projects
 
 	def make_gl_entries(self, cancel=False):
+		if cancel:  # @dokos
+			self.reverse_gl_entries()
+			return
+
 		if flt(self.total_sanctioned_amount) > 0:
 			expense_gl_entries = self.get_expense_gl_entries()  # @dokos
-			make_gl_entries(expense_gl_entries, cancel)  # @dokos
+			make_gl_entries(expense_gl_entries)  # @dokos
 
 			if self.is_paid and self.grand_total:  # @dokos
 				bank_gl_entries = self.get_bank_gl_entries()  # @dokos
-				make_gl_entries(bank_gl_entries, cancel)  # @dokos
+				make_gl_entries(bank_gl_entries)  # @dokos
+
+	def reverse_gl_entries(self):  # @dokos
+		"""Reverse what was actually posted, not what the current code would post today.
+
+		Rebuilding the map on cancellation makes the reversal reflect the posting logic in
+		force *now*, so any change between submission and cancellation yields a reversal that
+		does not mirror its original. That is how the cancellation of an expense claim carrying
+		included VAT ended up 8.16 EUR out of balance.
+
+		Reverse one accounting entry number at a time so each source voucher keeps its own
+		reversal voucher instead of the whole claim collapsing into a single one.
+		"""
+		gl_entry = frappe.qb.DocType("GL Entry")
+		gl_entries = (
+			frappe.qb.from_(gl_entry)
+			.select("*")
+			.where(gl_entry.voucher_type == self.doctype)
+			.where(gl_entry.voucher_no == self.name)
+			.where(gl_entry.is_cancelled == 0)
+			.orderby(gl_entry.accounting_entry_number)
+			.orderby(gl_entry.creation)
+			.for_update()
+		).run(as_dict=1)
+
+		for _number, entries in groupby(gl_entries, key=lambda entry: entry.accounting_entry_number):
+			make_reverse_gl_entries(gl_entries=list(entries))
 
 	def get_gl_entries(self):  # @dokos for retro-compatibility
 		return self.get_expense_gl_entries()
@@ -322,13 +354,22 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 		# expense entries
 		for data in self.expenses:
+			# @dokos: when the tax is included in the sanctioned amount, the expense account
+			# takes the net and the tax accounts take the rest (see add_tax_gl_entries).
+			# Debiting the gross here would double-count the tax and unbalance the entry.
+			# net_expense_amount is initialised to the sanctioned amount in calculate_taxes,
+			# so it only differs when an included tax applies; the fallback covers documents
+			# submitted before the field existed.
+			net_amount = flt(data.net_expense_amount) or flt(data.sanctioned_amount)
+			base_net_amount = flt(data.base_net_expense_amount) or flt(data.base_sanctioned_amount)
+
 			gl_entry.append(
 				self.get_gl_dict(
 					{
 						"account": data.default_account,
-						"debit": data.base_sanctioned_amount,
-						"debit_in_account_currency": data.sanctioned_amount,
-						"debit_in_transaction_currency": data.sanctioned_amount,
+						"debit": base_net_amount,
+						"debit_in_account_currency": net_amount,
+						"debit_in_transaction_currency": net_amount,
 						"against": self.employee,
 						"cost_center": data.cost_center or self.cost_center,
 						"project": data.project or self.project,
@@ -562,6 +603,17 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		else:
 			self.auto_set_taxes()
 
+		# @dokos: the net amount is what gets debited to the expense account when the tax is
+		# included in the sanctioned amount, so it needs its company-currency counterpart.
+		for d in self.expenses:
+			self.set_base_fields_amount(d, ["net_expense_amount"])
+
+		# @dokos: add_tax_gl_entries debits base_tax_amount, which auto_set_taxes never set --
+		# the tax lines posted as zero and the entry went out of balance by the whole tax.
+		# calculate_manual_taxes already does this; doing it here covers both paths.
+		for tax in self.taxes:
+			self.set_base_fields_amount(tax, ["tax_amount", "total"])
+
 		self.round_floats_in(self, ["total_taxes_and_charges"])
 
 		if self.set_taxes_manually and self.tax_included:
@@ -673,9 +725,16 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		precision = self.precision("total_advance_amount")
 
 		for d in self.get("advances"):
-			advance_employee = frappe.db.get_value("Employee Advance", d.employee_advance, "employee")
-			if self.employee != advance_employee:
+			advance_details = frappe.db.get_value(
+				"Employee Advance",
+				d.employee_advance,
+				["employee", "currency", "advance_account", "paid_amount"],
+				as_dict=True,
+			)
+			if not advance_details or self.employee != advance_details.employee:
 				frappe.throw(_("Selected employee advance is not of employee {}").format(self.employee))
+
+			validate_employee_advance_currency_and_account(self, d.employee_advance, advance_details)
 
 			self.round_floats_in(d)
 			if d.allocated_amount and flt(d.allocated_amount) > flt(
@@ -840,6 +899,72 @@ def get_expense_claim_tax_account(expense_claim_type, company):
 # @dokos
 
 
+def validate_employee_advance_currency_and_account(
+	expense_claim: Document, employee_advance: str, advance_details: dict | None = None
+) -> None:
+	if advance_details is None:
+		advance_details = frappe.db.get_value(
+			"Employee Advance",
+			{"name": employee_advance, "employee": expense_claim.employee},
+			["currency", "advance_account", "paid_amount"],
+			as_dict=True,
+		)
+	if not advance_details:
+		return
+
+	if expense_claim.currency and advance_details.currency != expense_claim.currency:
+		frappe.throw(
+			_(
+				"Employee Advance {0} is in currency {1} and can only be claimed in an Expense Claim of the same currency. This Expense Claim is in {2}."
+			).format(
+				frappe.bold(employee_advance),
+				frappe.bold(advance_details.currency),
+				frappe.bold(expense_claim.currency),
+			)
+		)
+
+	paid_amount = flt(advance_details.paid_amount)
+	redo_payment_msg = _(
+		"Cancel the Payment Entry made against it, correct the advance account to be of type Receivable, and create a new Payment Entry."
+	)
+
+	account_type = frappe.db.get_value("Account", advance_details.advance_account, "account_type")
+	if account_type != "Receivable":
+		if paid_amount:
+			frappe.throw(
+				_(
+					"Employee Advance {0} is linked to account {1}, which is not of type Receivable. {2}"
+				).format(
+					frappe.bold(employee_advance),
+					frappe.bold(advance_details.advance_account),
+					redo_payment_msg,
+				)
+			)
+		frappe.throw(
+			_(
+				"Employee Advance {0} is linked to account {1}, which is not of type Receivable. Please correct the account type before making a payment against it."
+			).format(frappe.bold(employee_advance), frappe.bold(advance_details.advance_account))
+		)
+
+	# the account may have been switched back to Receivable after the payment was made
+	# while it was Payable, that entry is still recorded with a negative amount
+	if paid_amount and not frappe.db.exists(
+		"Advance Payment Ledger Entry",
+		{
+			"against_voucher_type": "Employee Advance",
+			"against_voucher_no": employee_advance,
+			"event": "Submit",
+			"delinked": 0,
+			"amount": (">", 0),
+		},
+	):
+		frappe.throw(
+			_(
+				"Employee Advance {0}'s payment does not match its Receivable account. This can happen if the account's type was changed after the payment was made. {1}"
+			).format(frappe.bold(employee_advance), redo_payment_msg)
+		)
+
+
 @frappe.whitelist()
 def get_advances(expense_claim: str | dict | Document, advance_id: str | None = None):
 	import json
@@ -870,12 +995,12 @@ def get_advances(expense_claim: str | dict | Document, advance_id: str | None = 
 			& (advance.paid_amount > 0)
 			& (advance.status.notin(["Claimed", "Returned", "Partly Claimed and Returned"]))
 		)
+		# advance can only be adjusted in its own currency
+		if expense_claim_doc.currency:
+			query = query.where(advance.currency == expense_claim_doc.currency)
 	else:
 		query = query.where((advance.name == advance_id) & (advance.employee == expense_claim_doc.employee))
-
-	# advance can only be adjusted in its own currency
-	if expense_claim_doc.currency:
-		query = query.where(advance.currency == expense_claim_doc.currency)
+		validate_employee_advance_currency_and_account(expense_claim_doc, advance_id)
 
 	advances = query.run(as_dict=True)
 

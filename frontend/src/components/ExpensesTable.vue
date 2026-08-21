@@ -199,7 +199,13 @@ const expensesTableFields = createResource({
 	url: "hrms.api.get_doctype_fields",
 	params: { doctype: "Expense Claim Detail" },
 	transform(data) {
-		const excludeFields = ["description_sb", "amounts_sb", "base_amount", "base_sanctioned_amount"]
+		const excludeFields = [
+			"description_sb",
+			"amounts_sb",
+			"base_amount",
+			"base_sanctioned_amount",
+			"base_net_expense_amount",
+		]
 		return data.filter((field) => !excludeFields.includes(field.fieldname))
 	},
 })

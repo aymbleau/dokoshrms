@@ -8,6 +8,11 @@ hrms.patches.dokos.v5_0.flatten_workspaces
 # @dokos
 
 [post_model_sync]
+# @dokos
+# must stay first: repairs Custom DocPerm / DocPerm / DocShare before any patch below
+# saves one of those documents
+hrms.patches.dokos.v5_0.sync_permission_type_columns
+# @dokos
 hrms.patches.post_install.set_payroll_entry_status
 hrms.patches.v1_0.rearrange_employee_fields
 hrms.patches.v1_0.setup_customizations_for_france #2023-12-16
@@ -53,6 +58,8 @@ hrms.patches.v16_0.add_default_hr_role_permissions #2026-05-28
 hrms.patches.v16_0.set_reference_fields_in_expense_claim_advance
 hrms.patches.v16_0.update_partially_paid_employee_advance_status
 hrms.patches.v16_0.delete_upload_attendance_doctype #2026-07-16
+hrms.patches.v16_0.set_leave_approver_name_in_leave_application #2026-08-05
+hrms.patches.v16_0.set_job_applicant_kanban_column_indicators #2026-08-12
 
 #@dokos
 hrms.patches.v1_0.hide_payroll_module_for_france
