@@ -568,8 +568,10 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 		names = {f["fieldname"] for f in result["fields"]}
 		# Editable fields present; layout/table fields excluded.
 		self.assertIn("job_title", names)
-		self.assertIn("status", names)
+		self.assertIn("designation", names)
 		self.assertNotIn("description", names)  # Text Editor is not an editable type
+		# status is hidden:1 (toggled via the desk Close/Reopen button, not typed in directly).
+		self.assertNotIn("status", names)
 
 	def test_form_fields_seeds_values_for_edit(self):
 		frappe.set_user("Administrator")
@@ -601,11 +603,11 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 		self.assertEqual(result["doctype"], "Job Opening")
 		names = {f["fieldname"] for f in result["fields"]}
 		self.assertIn("job_title", names)
-		self.assertIn("status", names)
 		# A Text Editor: excluded from the form schema, filterable here.
 		self.assertIn("description", names)
-		# Layout breaks and child tables are never queryable.
+		# Layout breaks, child tables and hidden fields are never queryable.
 		self.assertNotIn("section_break_6", names)
+		self.assertNotIn("status", names)
 		for field in result["fields"]:
 			self.assertNotIn(field["fieldtype"], ("Section Break", "Column Break", "Tab Break", "Table"))
 
