@@ -2521,10 +2521,12 @@ msgstr "L'annulation du journal de véhicule {0} supprimera le brouillon de note
 msgid "Cancelling Vehicle Log {0} will update draft Expense Claim {1}.<br><br>Vehicle Expenses rows will be removed. Other expenses will remain.<br><br>Do you want to continue?"
 msgstr "L'annulation du journal de véhicule {0} mettra à jour le brouillon de note de frais {1}.<br><br>Les lignes de frais de véhicule seront supprimées. Les autres frais resteront.<br><br>Souhaitez-vous continuer ?"
 
+#: dokosrh/src/components/interview/InterviewDetail.vue:558
+#: dokosrh/src/components/interview/InterviewDetail.vue:561
 #: dokosrh/src/components/recruitment/ScheduleInterviewDialog.vue:202
 #: dokosrh/src/components/recruitment/SendOfferDialog.vue:108
 #: dokosrh/src/data/areas/recruitment.js:384
-#: dokosrh/src/pages/ApplicantDetail.vue:1381
+#: dokosrh/src/pages/ApplicantDetail.vue:1127
 msgid "Candidate"
 msgstr "Candidat"
 
@@ -4193,10 +4195,6 @@ msgstr "Échéance proche"
 msgctxt "HRMS Scan"
 msgid "Duplicate"
 msgstr ""
-
-#: hrms/hr/doctype/job_applicant/job_applicant.py:93
-msgid "Duplicate Application"
-msgstr "Double candidature"
 
 #: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.py:57
 msgid "Duplicate Assignment"
@@ -12831,48 +12829,6 @@ msgstr "Postes"
 msgid "Positions an employee on the nine-box grid crossing demonstrated performance with estimated potential."
 msgstr "Positionne un employé sur la grille Nine-Box en croisant les performances démontrées avec le potentiel estimé."
 
-#: dokosrh/src/components/area/ResourceFormDialog.vue:324
-msgid "Please wait for the file upload to finish."
-msgstr "Veuillez attendre la fin du téléchargement du fichier."
-
-#: dokosrh/src/components/training/TrainingDashboard.vue:344
-msgid "Points d'attention"
-msgstr "Points d'attention"
-
-#: dokosrh/src/data/areas/leaves.js:93
-msgid "Policy"
-msgstr "Politique"
-
-#: dokosrh/src/data/areas/leaves.js:79
-msgid "Policy Assignments"
-msgstr "Affectations de politique"
-
-#: dokosrh/src/data/areas/talent.js:94
-msgid "Pool"
-msgstr "Vivier"
-
-#. Label of the pool_name (Data) field in DocType 'Talent Pool'
-#: hrms/hr/doctype/talent_pool/talent_pool.json
-msgid "Pool Name"
-msgstr "Nom du vivier"
-
-#: dokosrh/src/data/areas/talent.js:75
-msgid "Position"
-msgstr "Poste"
-
-#: dokosrh/src/components/talent/NineBoxTab.vue:80
-msgid "Position employees on the grid from the Talent Reviews tab to populate it."
-msgstr "Positionnez les employés sur la grille depuis l'onglet Revues des talents pour la remplir."
-
-#: dokosrh/src/data/areas/recruitment.js:345
-msgid "Positions"
-msgstr "Postes"
-
-#. Description of a DocType
-#: hrms/hr/doctype/talent_review/talent_review.json
-msgid "Positions an employee on the nine-box grid crossing demonstrated performance with estimated potential."
-msgstr "Positionne un employé sur la grille Nine-Box en croisant les performances démontrées avec le potentiel estimé."
-
 #: dokosrh/src/data/areas/attendance.js:175
 msgid "Posted"
 msgstr "Publié"
@@ -14742,6 +14698,10 @@ msgstr "Sélectionnez un type d'entretien"
 #: hrms/hr/doctype/attendance_request/attendance_request.json
 msgid "Select if any of the days selected for request are holidays"
 msgstr "Sélectionner si l'un des jours sélectionnés pour la demande sont des jours fériés"
+
+#: dokosrh/src/components/interview/InterviewDetail.vue:991
+msgid "Select interviewer"
+msgstr "Sélectionner un intervieweur"
 
 #: dokosrh/src/components/interview/InterviewDetail.vue:991
 msgid "Select interviewer"
@@ -18362,11 +18322,11 @@ msgstr "Vous n'êtes pas autorisé à approuver les congés sur les Dates Bloqu�
 msgid "You are not permitted to access the CTC report of another employee."
 msgstr "Vous n'êtes pas autorisé à accéder au rapport CTC d'un autre employé."
 
-#: hrms/api/dokosrh.py:626
+#: hrms/api/dokosrh.py:627
 msgid "You are not permitted to change reporting relationships."
 msgstr "Vous n’êtes pas autorisé à modifier les relations hiérarchiques."
 
-#: hrms/api/dokosrh.py:88
+#: hrms/api/dokosrh.py:89
 msgid "You are not permitted to view this employee."
 msgstr "Vous n’êtes pas autorisé à consulter cet employé."
 
