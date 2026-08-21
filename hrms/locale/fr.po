@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-08-07 03:10+0000\n"
+"POT-Creation-Date: 2026-08-21 03:11+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -395,8 +395,8 @@ msgstr "<table class='table table-bordered'><tr><th>{0}</th><th>{1}</th></tr>"
 msgid "A Job Requisition already exists for {0} requested by {1} for the same department.<br> Do you want to continue?"
 msgstr "Une demande d'emploi existe déjà pour {0} demandée par {1} pour le même département.<br> Voulez-vous continuer ?"
 
-#: hrms/controllers/employee_reminders.py:123
-#: hrms/controllers/employee_reminders.py:216
+#: hrms/controllers/employee_reminders.py:125
+#: hrms/controllers/employee_reminders.py:210
 msgid "A friendly reminder of an important date for our team."
 msgstr "Aujourd'hui est un jour important pour toute notre équipe."
 
@@ -428,7 +428,7 @@ msgstr "Abrév."
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.json
 #: hrms/hr/doctype/training_event_employee/training_event_employee.json
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:793
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:833
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Absent"
 msgstr "Absent"
@@ -2084,15 +2084,6 @@ msgstr "Décompte de présence"
 msgid "Attendance Date"
 msgstr "Date de Présence"
 
-#. Label of the att_fr_date (Date) field in DocType 'Upload Attendance'
-#: hrms/hr/doctype/upload_attendance/upload_attendance.json
-msgid "Attendance From Date"
-msgstr "Date de début des présences"
-
-#: hrms/hr/doctype/upload_attendance/upload_attendance.js:20
-msgid "Attendance From Date and Attendance To Date is mandatory"
-msgstr "La Date de Présence Depuis et la Date de Présence Jusqu'à sont obligatoires"
-
 #: hrms/hr/report/shift_attendance/shift_attendance.py:126
 msgid "Attendance ID"
 msgstr "ID de présence"
@@ -2126,11 +2117,6 @@ msgstr "Historique des demandes de présence"
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Attendance Settings"
 msgstr "Paramètres des présences"
-
-#. Label of the att_to_date (Date) field in DocType 'Upload Attendance'
-#: hrms/hr/doctype/upload_attendance/upload_attendance.json
-msgid "Attendance To Date"
-msgstr "Date de fin des présences"
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:189
 #: hrms/hr/doctype/attendance_request/attendance_request.py:208
@@ -2404,7 +2390,7 @@ msgstr "Démarrer les enregistrements entrants avant le début du quart (en minu
 msgid "Beginner"
 msgstr "Débutant"
 
-#: hrms/controllers/employee_reminders.py:75
+#: hrms/controllers/employee_reminders.py:77
 msgid "Below is the list of upcoming holidays for you:"
 msgstr "Liste des congés à venir pour vous:"
 
@@ -2485,11 +2471,11 @@ msgstr "Heures facturées (B)"
 msgid "Bimonthly"
 msgstr "Bimensuel"
 
-#: hrms/controllers/employee_reminders.py:134
+#: hrms/controllers/employee_reminders.py:136
 msgid "Birthday Reminder"
 msgstr "Rappel d'anniversaire"
 
-#: hrms/controllers/employee_reminders.py:141
+#: hrms/controllers/employee_reminders.py:143
 msgid "Birthday Reminder 🎂"
 msgstr "Rappel d'anniversaire 🎂"
 
@@ -2575,9 +2561,9 @@ msgstr "La date de paiement du bonus ne peut pas être une date passée"
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:167
 #: hrms/hr/report/employee_analytics/employee_analytics.py:33
 #: hrms/hr/report/employee_birthday/employee_birthday.py:29
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:110
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:117
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.js:32
-#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:68
+#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:67
 #: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
@@ -2702,6 +2688,10 @@ msgstr "Campagne"
 #: hrms/hr/page/resource_planning_view/resource_planning_view.py:574
 msgid "Cancel"
 msgstr "Annuler"
+
+#: hrms/hr/doctype/expense_claim/expense_claim.py:928
+msgid "Cancel the Payment Entry made against it, correct the advance account to be of type Receivable, and create a new Payment Entry."
+msgstr "Annuler l'Encaissement créé pour celle-ci, corriger le compte d'avance pour qu'il soit de type Créance, et créer un nouvel Encaissement."
 
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:189
 msgid "Cancellation Queued"
@@ -3279,13 +3269,13 @@ msgstr "Commission"
 #: hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.js:34
 #: hrms/hr/report/leave_ledger/leave_ledger.js:46
 #: hrms/hr/report/leave_ledger/leave_ledger.py:103
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:88
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:95
 #: hrms/hr/report/project_profitability/project_profitability.js:9
 #: hrms/hr/report/recruitment_analytics/recruitment_analytics.js:9
 #: hrms/hr/report/shift_attendance/shift_attendance.js:40
 #: hrms/hr/report/shift_attendance/shift_attendance.py:107
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.js:8
-#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:54
+#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:53
 #: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/payroll/doctype/additional_salary/additional_salary.json
 #: hrms/payroll/doctype/arrear/arrear.json
@@ -4087,7 +4077,7 @@ msgstr "Date"
 msgid "Date Range"
 msgstr "Plage de dates"
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:187
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:194
 msgid "Date Range Exceeded"
 msgstr "Plage de dates dépassée"
 
@@ -4467,11 +4457,11 @@ msgstr "Tournée de livraison"
 #: hrms/hr/report/employee_leave_balance_summary/employee_leave_balance_summary.py:27
 #: hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.js:28
 #: hrms/hr/report/leave_ledger/leave_ledger.js:54
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:96
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:103
 #: hrms/hr/report/shift_attendance/shift_attendance.js:34
 #: hrms/hr/report/shift_attendance/shift_attendance.py:100
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.js:19
-#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:61
+#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:60
 #: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/payroll/doctype/additional_salary/additional_salary.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
@@ -4888,12 +4878,6 @@ msgstr "National"
 #: frontend/src/views/salary_slip/Detail.vue:39
 msgid "Download PDF"
 msgstr "Télécharger le PDF"
-
-#. Label of the download_template (Section Break) field in DocType 'Upload
-#. Attendance'
-#: hrms/hr/doctype/upload_attendance/upload_attendance.json
-msgid "Download Template"
-msgstr "Télécharger le modèle"
 
 #. Option for the 'Status' (Select) field in DocType 'Employee Advance'
 #. Option for the 'Status' (Select) field in DocType 'Expense'
@@ -5348,7 +5332,7 @@ msgstr "Envoi des fiches de paie à l'employé par email en fonction de l'email 
 #: hrms/hr/report/shift_attendance/shift_attendance.js:22
 #: hrms/hr/report/shift_attendance/shift_attendance.py:25
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.js:38
-#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:28
+#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:27
 #: hrms/hr/report/vehicle_expenses/vehicle_expenses.js:57
 #: hrms/hr/report/vehicle_expenses/vehicle_expenses.py:56
 #: hrms/hr/workspace/hr_setup/hr_setup.json
@@ -5438,6 +5422,26 @@ msgstr "Le remboursement de l'avance salariée est programmé via un Salaire Add
 #, python-brace-format
 msgid "Employee Advance {0} has {1} available for return. {2} has already been scheduled for deduction in {3}."
 msgstr "L'avance salariée {0} dispose de {1} disponibles pour remboursement. {2} a déjà été programmé(e) pour déduction dans {3}."
+
+#: hrms/hr/doctype/expense_claim/expense_claim.py:918
+#, python-brace-format
+msgid "Employee Advance {0} is in currency {1} and can only be claimed in an Expense Claim of the same currency. This Expense Claim is in {2}."
+msgstr "L'avance salarié {0} est en devise {1} et ne peut être réclamée que dans une Note de Frais de la même devise. Cette Note de Frais est en {2}."
+
+#: hrms/hr/doctype/expense_claim/expense_claim.py:945
+#, python-brace-format
+msgid "Employee Advance {0} is linked to account {1}, which is not of type Receivable. Please correct the account type before making a payment against it."
+msgstr "L'avance salarié {0} est liée au compte {1}, qui n'est pas de type Créance. Veuillez corriger le type de compte avant de créer un paiement contre celle-ci."
+
+#: hrms/hr/doctype/expense_claim/expense_claim.py:936
+#, python-brace-format
+msgid "Employee Advance {0} is linked to account {1}, which is not of type Receivable. {2}"
+msgstr "L'avance salarié {0} est liée au compte {1}, qui n'est pas de type Créance. {2}"
+
+#: hrms/hr/doctype/expense_claim/expense_claim.py:963
+#, python-brace-format
+msgid "Employee Advance {0}'s payment does not match its Receivable account. This can happen if the account's type was changed after the payment was made. {1}"
+msgstr "Le paiement de l'avance salarié {0} ne correspond pas à son compte de Créance. Cela peut se produire si le type du compte a été modifié après la création du paiement. {1}"
 
 #: frontend/src/views/employee_advance/List.vue:5
 #: hrms/overrides/company.py:161
@@ -5843,7 +5847,7 @@ msgstr "Prêt employé"
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:139
 #: hrms/hr/report/project_profitability/project_profitability.py:145
 #: hrms/hr/report/shift_attendance/shift_attendance.py:34
-#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:35
+#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:34
 #: hrms/payroll/doctype/additional_salary/additional_salary.json
 #: hrms/payroll/doctype/arrear/arrear.json
 #: hrms/payroll/doctype/employee_benefit_application/employee_benefit_application.json
@@ -6619,10 +6623,6 @@ msgstr "Erreur dans la formule ou la condition"
 msgid "Error in formula or condition: {0} in Income Tax Slab"
 msgstr "Erreur dans la formule ou la condition: {0} dans la tranche d'impôts sur les revenus"
 
-#: hrms/hr/doctype/upload_attendance/upload_attendance.js:57
-msgid "Error in some rows"
-msgstr "Erreurs dans certaines lignes"
-
 #: frontend/src/components/FormView.vue:569
 #, python-brace-format
 msgid "Error updating {0}"
@@ -6715,11 +6715,11 @@ msgstr "Tous les enregistrements entrants et sortants valides"
 msgid "Every Week"
 msgstr "Toutes les semaines"
 
-#: hrms/controllers/employee_reminders.py:218
+#: hrms/controllers/employee_reminders.py:212
 msgid "Everyone, let’s congratulate them on their work anniversary!"
 msgstr "Joyeux anniversaire de travail !"
 
-#: hrms/controllers/employee_reminders.py:125
+#: hrms/controllers/employee_reminders.py:127
 #, python-brace-format
 msgid "Everyone, let’s congratulate {0} on their birthday."
 msgstr "Joyeux-anniversaire {0}."
@@ -7003,7 +7003,7 @@ msgstr "Approbateur obligatoire pour les notes de frais"
 #: hrms/hr/doctype/expense/expense.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 #: hrms/hr/doctype/vehicle_log/vehicle_log.js:17
-#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:41
+#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:40
 #: hrms/hr/workspace/expenses/expenses.json
 #: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/public/js/erpnext/delivery_trip.js:8
@@ -7036,8 +7036,8 @@ msgstr "Récapitulatif des notes de frais"
 #. Label of the expense_type (Data) field in DocType 'Expense Claim Type'
 #. Label of a Link in the Expenses Workspace
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/doctype/expense_claim/expense_claim.py:858
-#: hrms/hr/doctype/expense_claim/expense_claim.py:881
+#: hrms/hr/doctype/expense_claim/expense_claim.py:865
+#: hrms/hr/doctype/expense_claim/expense_claim.py:888
 #: hrms/hr/doctype/expense_claim/expense_claim_list.js:5
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/expense_claim_type/expense_claim_type.json
@@ -7909,11 +7909,6 @@ msgstr "Obtenir les demandes de recrutement"
 msgid "Get Pending Expenses"
 msgstr "Récupérer les dépenses en attente"
 
-#. Label of the get_template (Button) field in DocType 'Upload Attendance'
-#: hrms/hr/doctype/upload_attendance/upload_attendance.json
-msgid "Get Template"
-msgstr "Obtenir un modèle"
-
 #: frontend/src/components/InstallPrompt.vue:8
 msgid "Get the app on your device for easy access & a better experience!"
 msgstr "Installez l'application sur votre mobile pour un accès rapide & une meilleure expérience !"
@@ -8130,7 +8125,7 @@ msgid "Group"
 msgstr "Groupe"
 
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.js:74
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:116
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:123
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.js:51
 msgid "Group By"
 msgstr "Regrouper par"
@@ -8236,7 +8231,6 @@ msgstr "Paramètres RH et Paie"
 #: hrms/hr/doctype/training_feedback/training_feedback.json
 #: hrms/hr/doctype/training_program/training_program.json
 #: hrms/hr/doctype/training_result/training_result.json
-#: hrms/hr/doctype/upload_attendance/upload_attendance.json
 #: hrms/payroll/doctype/additional_salary/additional_salary.json
 #: hrms/payroll/doctype/arrear/arrear.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
@@ -8353,7 +8347,6 @@ msgstr "Configuration RH"
 #: hrms/hr/doctype/training_feedback/training_feedback.json
 #: hrms/hr/doctype/training_program/training_program.json
 #: hrms/hr/doctype/training_result/training_result.json
-#: hrms/hr/doctype/upload_attendance/upload_attendance.json
 #: hrms/payroll/doctype/additional_salary/additional_salary.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/payroll/doctype/employee_benefit_application/employee_benefit_application.json
@@ -8489,7 +8482,7 @@ msgstr "Bonjour"
 msgid "Help"
 msgstr "Aide"
 
-#: hrms/controllers/employee_reminders.py:72
+#: hrms/controllers/employee_reminders.py:74
 #, python-brace-format
 msgid "Hey {}! This email is to remind you about the upcoming holidays."
 msgstr "Bonjour {} ! Voici un rappel des dates de vos congés à venir."
@@ -8594,11 +8587,11 @@ msgid "Holidays in this month"
 msgstr "Jours fériés ce mois-ci"
 
 # | msgid "Exits (This Month)"
-#: hrms/controllers/employee_reminders.py:65
+#: hrms/controllers/employee_reminders.py:67
 msgid "Holidays this Month."
 msgstr "Jours fériés du mois"
 
-#: hrms/controllers/employee_reminders.py:65
+#: hrms/controllers/employee_reminders.py:67
 msgid "Holidays this Week."
 msgstr "Jours fériés de la semaine."
 
@@ -8865,27 +8858,6 @@ msgstr "Si défini, l'ouverture de poste sera fermée automatiquement après cet
 msgid "If you are using loans in salary slips, please install the {0} app from Frappe Cloud Marketplace or GitHub to continue using loan integration with payroll."
 msgstr "Si vous utilisez les prêts dans les fiches de paie, veuillez installer l'application {0} depuis la Marketplace Frappe Cloud ou Github pour continuer à utiliser l'intégration des prêts avec la paie."
 
-# | msgid "Import Attendance"
-#. Label of the upload_attendance_data (Section Break) field in DocType 'Upload
-#. Attendance'
-#: hrms/hr/doctype/upload_attendance/upload_attendance.json
-msgid "Import Attendance"
-msgstr "Importer les présences"
-
-#. Label of the import_log (HTML) field in DocType 'Upload Attendance'
-#: hrms/hr/doctype/upload_attendance/upload_attendance.json
-msgid "Import Log"
-msgstr "Journal d'importation"
-
-#: hrms/hr/doctype/upload_attendance/upload_attendance.js:67
-msgid "Import Successful"
-msgstr "Importation réussie"
-
-#: hrms/hr/doctype/upload_attendance/upload_attendance.js:50
-#, python-brace-format
-msgid "Importing {0} of {1}"
-msgstr "Importation de {0} sur {1}"
-
 #. Option for the 'Boarding Status' (Select) field in DocType 'Employee
 #. Onboarding'
 #. Option for the 'Status' (Select) field in DocType 'Employee Referral'
@@ -8949,7 +8921,7 @@ msgstr "Montant des avantages"
 msgid "Incentives"
 msgstr "Primes"
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:122
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:129
 msgid "Include Company Descendants"
 msgstr "Inclure les descendants de la société"
 
@@ -9279,12 +9251,12 @@ msgstr "Type d'entretien"
 msgid "Interview Type Name"
 msgstr "Nom du type d'entretien"
 
-#: hrms/hr/doctype/job_applicant/job_applicant.py:180
+#: hrms/hr/doctype/job_applicant/job_applicant.py:188
 #, python-brace-format
 msgid "Interview Type {0} is only applicable for Designation {1}"
 msgstr "Le type d'entretien {0} ne s'applique qu'au poste {1}"
 
-#: hrms/hr/doctype/job_applicant/job_applicant.py:144
+#: hrms/hr/doctype/job_applicant/job_applicant.py:152
 #, python-brace-format
 msgid "Interview Type {0} is only applicable for the Designation {1}"
 msgstr "Le type d'entretien {0} est uniquement applicable pour le poste {1}"
@@ -9410,7 +9382,7 @@ msgstr "Heures de poste invalides"
 msgid "Invalid employee filter: {0}"
 msgstr "Filtre employé invalide : {0}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:1109
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1182
 msgid "Invalid parameters provided. Please pass the required arguments."
 msgstr "Paramètres invalides fournis. Veuillez transmettre les arguments requis."
 
@@ -9997,7 +9969,7 @@ msgstr "Latitude: {0}°"
 #. DocType 'Payroll Settings'
 #. Default value of the payroll_based_on (Select) field in DocType 'Payroll
 #. Settings'
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:795
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:835
 #: hrms/overrides/dashboard_overrides.py:12
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Leave"
@@ -11880,7 +11852,7 @@ msgid "Not Permitted"
 msgstr "Non permis"
 
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:87
-#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:138
+#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:137
 msgid "Not Set"
 msgstr "Non défini"
 
@@ -12320,7 +12292,7 @@ msgid "Outgoing Salary"
 msgstr "Salaire sortant"
 
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:210
-#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:87
+#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:86
 msgid "Outstanding Amount"
 msgstr "Montant en suspens"
 
@@ -12554,7 +12526,7 @@ msgstr "Payé"
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:189
-#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:81
+#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:80
 #: hrms/payroll/doctype/gratuity/gratuity.json
 msgid "Paid Amount"
 msgstr "Montant payé"
@@ -13232,10 +13204,6 @@ msgstr "Veuillez d'abord sélectionner une société."
 msgid "Please select a company."
 msgstr "Veuillez sélectionner une société."
 
-#: hrms/hr/doctype/upload_attendance/upload_attendance.py:192
-msgid "Please select a csv file"
-msgstr "Veuillez sélectionner un fichier csv"
-
 #: hrms/hr/doctype/attendance/attendance.py:421
 msgid "Please select a date."
 msgstr "Veuillez sélectionner une date."
@@ -13334,7 +13302,7 @@ msgstr "Veuillez définir la base de calcul de la paie dans les paramètres de p
 msgid "Please set Relieving Date for employee: {0}"
 msgstr "Veuillez définir la date de départ de l'employé: {0}"
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:186
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:193
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:56
 msgid "Please set a date range less than 90 days."
 msgstr "Veuillez définir une plage de dates inférieure à 90 jours."
@@ -13425,10 +13393,6 @@ msgstr "Veuillez définir {0}."
 msgid "Please setup Employee Naming System in Human Resource > HR Settings"
 msgstr "Veuillez définir un système de nommage des employés via Ressources Humaines > Paramètres RH"
 
-#: hrms/hr/doctype/upload_attendance/upload_attendance.py:179
-msgid "Please setup numbering series for Attendance via Setup > Numbering Series"
-msgstr "Veuillez définir un masque de numérotation pour les présences via Paramètres > Masque de numérotation"
-
 #: hrms/hr/doctype/interview/interview.py:227
 msgid "Please specify the job applicant to be updated."
 msgstr "Veuillez choisir le candidat à mettre à jour."
@@ -13474,7 +13438,7 @@ msgstr "Posté le"
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
 #: hrms/hr/doctype/overtime_slip/overtime_slip.json
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:180
-#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:48
+#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:47
 #: hrms/payroll/doctype/employee_benefit_ledger/employee_benefit_ledger.json
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
@@ -13514,7 +13478,7 @@ msgstr "Zone préférée pour l'hébergement"
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.json
 #: hrms/hr/doctype/training_event_employee/training_event_employee.json
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:794
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:834
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Present"
 msgstr "Présent"
@@ -14710,12 +14674,12 @@ msgstr "Ligne #{0}: La composante {1} a les options {2} et {3} activées."
 msgid "Row #{0}: Timesheet amount will overwrite the Earning component amount for the Salary Component {1}"
 msgstr "Ligne #{0}: Le montant de la feuille de temps écrasera le montant de la composante de revenus pour la composante de salaire {1}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:1078
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1151
 #, python-brace-format
 msgid "Row No {0}: Amount cannot be greater than the Outstanding Amount against Expense Claim {1}. Outstanding Amount is {2}"
 msgstr "Ligne #{0}: Le montant ne peut pas être supérieur au montant restant dû pour la note de frais {1}. Le montant restant dû est {2}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:737
+#: hrms/hr/doctype/expense_claim/expense_claim.py:744
 #, python-brace-format
 msgid "Row {0}# Allocated amount {1} cannot be greater than unclaimed amount {2}"
 msgstr "La ligne {0} # Montant alloué {1} ne peut pas être supérieure au montant non réclamé {2}"
@@ -15189,7 +15153,7 @@ msgstr "Sanctionné"
 #. Label of the sanctioned_amount (Currency) field in DocType 'Expense Claim
 #. Detail'
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
-#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:75
+#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:74
 msgid "Sanctioned Amount"
 msgstr "Montant approuvé"
 
@@ -15199,7 +15163,7 @@ msgstr "Montant approuvé"
 msgid "Sanctioned Amount (Company Currency)"
 msgstr "Montant sanctionné (Devise de la société)"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:761
+#: hrms/hr/doctype/expense_claim/expense_claim.py:768
 #, python-brace-format
 msgid "Sanctioned Amount cannot be greater than Claim Amount in Row {0}."
 msgstr "Le Montant Approuvé ne peut pas être supérieur au Montant Réclamé à la ligne {0}."
@@ -15453,12 +15417,12 @@ msgstr "Sélectionnez l'approbateur de congé, c'est à dire a personne qui appr
 msgid "Select {0}"
 msgstr "Sélectionner {0}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.js:727
+#: hrms/hr/doctype/expense_claim/expense_claim.js:726
 #, python-brace-format
 msgid "Selected employee advance is not of employee {0}"
 msgstr "L'avance sur salaire sélectionnée n'appartient pas à l'employé {0}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:730
+#: hrms/hr/doctype/expense_claim/expense_claim.py:735
 #, python-brace-format
 msgid "Selected employee advance is not of employee {}"
 msgstr "L'avance sur salaire sélectionnée n'appartient pas à l'employé {}"
@@ -15678,7 +15642,7 @@ msgid "Set Relieving Date for Employee: {0}"
 msgstr "Définir la date de départ de l'employé : {0}"
 
 # | msgid "Set the default account for the {0} {1}"
-#: hrms/hr/doctype/expense_claim/expense_claim.py:880
+#: hrms/hr/doctype/expense_claim/expense_claim.py:887
 #, python-brace-format
 msgid "Set a default tax template for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
@@ -15708,7 +15672,7 @@ msgstr "Définissez des filtres optionnels pour récupérer la liste des employ�
 msgid "Set taxes manually"
 msgstr "Ajouter les taxes manuellement"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:857
+#: hrms/hr/doctype/expense_claim/expense_claim.py:864
 #, python-brace-format
 msgid "Set the default account for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
@@ -16403,6 +16367,7 @@ msgstr "Composante statistique"
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.js:37
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:216
 #: hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.py:41
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:88
 #: hrms/hr/report/shift_attendance/shift_attendance.py:52
 #: hrms/payroll/doctype/gratuity/gratuity.json
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
@@ -16580,7 +16545,7 @@ msgstr "Somme des tranches précédentes"
 msgid "Sum of benefit amounts {0} exceeds maximum limit of {1}"
 msgstr "La somme des montants d'avantages {0} dépasse la limite maximale de {1}"
 
-#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:128
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:135
 msgid "Summarized View"
 msgstr "Vue aggrégée"
 
@@ -17337,10 +17302,6 @@ msgstr "Jusqu'au"
 msgid "To Date cannot be before From Date"
 msgstr "La date de fin ne peut être antérieure à la date de début"
 
-#: hrms/hr/doctype/upload_attendance/upload_attendance.py:42
-msgid "To Date should be greater than From Date"
-msgstr "La date de fin doit être supérieure à la date de début"
-
 #. Label of the to_time (Time) field in DocType 'Interview'
 #: hrms/hr/doctype/interview/interview.json
 #: hrms/hr/doctype/job_applicant/job_applicant.js:175
@@ -17406,17 +17367,17 @@ msgstr "La date de fin ne peut être antérieure à la date de début"
 msgid "Today"
 msgstr "Aujourd'hui"
 
-#: hrms/controllers/employee_reminders.py:122
+#: hrms/controllers/employee_reminders.py:124
 #, python-brace-format
 msgid "Today is {0}'s birthday 🎉"
 msgstr "Aujourd'hui c'est l'anniversaire de {0} 🎉"
 
-#: hrms/controllers/employee_reminders.py:261
+#: hrms/controllers/employee_reminders.py:255
 #, python-brace-format
 msgid "Today {0} at our Company! 🎉"
 msgstr "Aujourd'hui c'est l'anniversaire de {0} ! 🎉"
 
-#: hrms/controllers/employee_reminders.py:241
+#: hrms/controllers/employee_reminders.py:235
 #, python-brace-format
 msgid "Today {0} completed {1} {2} at our Company! 🎉"
 msgstr "Aujourd'hui, {0} a accompli {1} {2} dans notre entreprise ! 🎉"
@@ -17425,7 +17386,7 @@ msgstr "Aujourd'hui, {0} a accompli {1} {2} dans notre entreprise ! 🎉"
 #: hrms/hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
 #: hrms/hr/report/daily_work_summary_replies/daily_work_summary_replies.py:29
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:122
-#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:152
+#: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:151
 #: hrms/payroll/report/provident_fund_deductions/provident_fund_deductions.py:54
 #: hrms/payroll/report/salary_payments_based_on_payment_mode/salary_payments_based_on_payment_mode.py:41
 msgid "Total"
@@ -17790,7 +17751,7 @@ msgstr "Total des taxes et charges (devise de la société)"
 msgid "Total Working Hours"
 msgstr "Total des heures travaillées"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:755
+#: hrms/hr/doctype/expense_claim/expense_claim.py:762
 msgid "Total advance amount cannot be greater than total sanctioned amount"
 msgstr "Le montant total de l'avance ne peut être supérieur au montant total approuvé"
 
@@ -18309,7 +18270,7 @@ msgstr "Congés non utilisés"
 msgid "Upcoming Holidays"
 msgstr "Jours fériés à venir"
 
-#: hrms/controllers/employee_reminders.py:69
+#: hrms/controllers/employee_reminders.py:71
 msgid "Upcoming Holidays Reminder"
 msgstr "Rappel de jours fériés à venir"
 
@@ -18388,19 +18349,6 @@ msgstr "Le statut de l'offre d'emploi {0} à été mise à jour à {2} pour le c
 #, python-brace-format
 msgid "Updated the status of linked Job Applicant {0} to {1}"
 msgstr "Le statut du candidat associé à été modifié de {0} à {1}"
-
-#. Name of a DocType
-#. Label of a Link in the Shift & Attendance Workspace
-#: hrms/hr/doctype/upload_attendance/upload_attendance.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
-msgid "Upload Attendance"
-msgstr "Outil de chargement de présences"
-
-# | msgid "Upload HTML"
-#. Label of the upload_html (HTML) field in DocType 'Upload Attendance'
-#: hrms/hr/doctype/upload_attendance/upload_attendance.json
-msgid "Upload HTML"
-msgstr "HTML de chargement"
 
 #. Label of the receipt_html (HTML) field in DocType 'Expense'
 #: hrms/hr/doctype/expense/expense.json
@@ -18767,8 +18715,8 @@ msgid "Work Anniversaries "
 msgstr "Anniversaires de travail"
 
 # | msgid "Work Anniversaries "
-#: hrms/controllers/employee_reminders.py:278
-#: hrms/controllers/employee_reminders.py:285
+#: hrms/controllers/employee_reminders.py:272
+#: hrms/controllers/employee_reminders.py:279
 msgid "Work Anniversary Reminder"
 msgstr "Rappel d'anniversaire de travail"
 
@@ -19216,17 +19164,17 @@ msgstr "à <b>{0}</b>"
 msgid "via Salary Component sync"
 msgstr "via la synchronisations des types de salaire"
 
-#: hrms/controllers/employee_reminders.py:265
+#: hrms/controllers/employee_reminders.py:259
 msgid "year"
 msgstr "an"
 
-#: hrms/controllers/employee_reminders.py:265
+#: hrms/controllers/employee_reminders.py:259
 msgid "years"
 msgstr "ans"
 
-#: hrms/controllers/employee_reminders.py:120
+#: hrms/controllers/employee_reminders.py:122
+#: hrms/controllers/employee_reminders.py:248
 #: hrms/controllers/employee_reminders.py:254
-#: hrms/controllers/employee_reminders.py:260
 #, python-brace-format
 msgid "{0} & {1}"
 msgstr "{0} & {1}"
@@ -19312,7 +19260,7 @@ msgctxt "Leave Type"
 msgid "{0} balance"
 msgstr "Solde de {0}"
 
-#: hrms/controllers/employee_reminders.py:253
+#: hrms/controllers/employee_reminders.py:247
 #, python-brace-format
 msgid "{0} completed {1} {2}"
 msgstr "{0} a accompli {1} {2}"
