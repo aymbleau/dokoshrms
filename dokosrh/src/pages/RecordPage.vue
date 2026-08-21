@@ -12,11 +12,12 @@
 import { computed, ref, watch, onBeforeUnmount, onMounted } from "vue";
 import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
 import { toast } from "frappe-ui";
-import { ExternalLink } from "lucide-vue-next";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import AppErrorState from "@/components/AppErrorState.vue";
+import EmployeeSkillsTab from "@/components/employee/EmployeeSkillsTab.vue";
 import InterviewFeedbackPanel from "@/components/interview/InterviewFeedbackPanel.vue";
 import RecordChildTable from "@/components/record/RecordChildTable.vue";
+import RecordActivitySidebar from "@/components/record/RecordActivitySidebar.vue";
 import RecordComments from "@/components/record/RecordComments.vue";
 import RecordFigures from "@/components/record/RecordFigures.vue";
 import RecordHero from "@/components/record/RecordHero.vue";
@@ -47,6 +48,11 @@ const sectionsRef = ref(null);
 // EmployeeDetail's BESPOKE_TABS, one level up (per doctype, not per tab).
 const BESPOKE_PANELS = { Interview: InterviewFeedbackPanel };
 const bespokePanel = computed(() => BESPOKE_PANELS[doctype.value] || null);
+
+// Doctypes whose entire page is replaced by a bespoke component rather than
+// the default hero + sections + child-tables + related layout.
+const BESPOKE_PAGES = { "Employee Skill Map": EmployeeSkillsTab };
+const bespokePage = computed(() => BESPOKE_PAGES[doctype.value] || null);
 
 // Bumped after a bespoke panel changes related data server-side (e.g. a new
 // Interview Feedback), to force the "Feedback" related panel to refetch — it has
@@ -189,15 +195,11 @@ watch(
 	<BPage>
 		<BHeader :title="heroTitle" :back-to="true">
 			<Button
-				v-if="deskUrl && record && record.docstatus !== 0"
-				as="a"
-				:href="deskUrl"
-				target="_blank"
-				rel="noopener"
-				variant="subtle"
+				v-if="deskUrl"
+				:link="deskUrl"
+				variant="solid"
 			>
-				<template #prefix><ExternalLink class="h-4 w-4" /></template>
-				{{ __("Open in desk") }}
+				{{ __("Modifier") }}
 			</Button>
 		</BHeader>
 
@@ -226,9 +228,16 @@ watch(
 		/>
 
 		<div v-else :data-area="areaKey" class="space-y-4">
-			<RecordHero :record="record" :view="view" :values="values" :title="heroTitle" />
+			<RecordHero
+				v-if="!bespokePage"
+				:record="record"
+				:view="view"
+				:values="values"
+				:title="heroTitle"
+			/>
 
 			<RecordFigures
+				v-if="!bespokePage"
 				:figures="view.figures || []"
 				:values="values"
 				:server-figures="recordFigures.data || {}"
@@ -236,52 +245,67 @@ watch(
 				:loading="recordResource.loading"
 			/>
 
-			<div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
-				<!-- The document itself -->
-				<div class="space-y-4 lg:col-span-2">
-					<RecordSections
-						ref="sectionsRef"
-						:sections="sections"
-						:record="values"
-						:status-field="view.hero?.status || ''"
-						:editable="canEdit"
-						:editing="editing"
-						:saving="saving"
-						:error="saveError"
-						:columns="1"
-						@edit="startEdit"
-						@cancel="cancelEdit"
-						@save="onSectionSave"
-					/>
-
-					<RecordChildTable
-						v-for="table in record.child_tables"
-						:key="table.fieldname"
-						:table="table"
-						:record="values"
-					/>
-				</div>
-
-				<!-- Its context -->
+			<!-- Bespoke page: main content + activity sidebar -->
+			<div v-if="bespokePage" class="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_300px]">
 				<div class="space-y-4">
 					<component
-						:is="bespokePanel"
-						v-if="bespokePanel"
+						:is="bespokePage"
 						:record="record"
 						:values="values"
-						@refresh="onBespokePanelRefresh"
 					/>
-
-					<RecordRelatedPanel
-						v-for="panel in view.related || []"
-						:key="`${panel.key}-${relatedRefreshToken}`"
-						:panel="panel"
-						:record="recordContext"
-					/>
+					<RecordComments :doctype="doctype" :name="record.name" />
 				</div>
+				<RecordActivitySidebar :doctype="doctype" :name="record.name" />
 			</div>
 
-			<RecordComments :doctype="doctype" :name="record.name" />
+			<template v-else>
+				<div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+					<!-- The document itself -->
+					<div class="space-y-4 lg:col-span-2">
+						<RecordSections
+							ref="sectionsRef"
+							:sections="sections"
+							:record="values"
+							:status-field="view.hero?.status || ''"
+							:editable="canEdit"
+							:editing="editing"
+							:saving="saving"
+							:error="saveError"
+							:columns="1"
+							@edit="startEdit"
+							@cancel="cancelEdit"
+							@save="onSectionSave"
+						/>
+
+						<RecordChildTable
+							v-for="table in record.child_tables"
+							:key="table.fieldname"
+							:table="table"
+							:record="values"
+						/>
+					</div>
+
+					<!-- Its context -->
+					<div class="space-y-4">
+						<component
+							:is="bespokePanel"
+							v-if="bespokePanel"
+							:record="record"
+							:values="values"
+							@refresh="onBespokePanelRefresh"
+						/>
+
+						<RecordRelatedPanel
+							v-for="panel in view.related || []"
+							:key="`${panel.key}-${relatedRefreshToken}`"
+							:panel="panel"
+							:record="recordContext"
+						/>
+					</div>
+				</div>
+
+				<RecordComments :doctype="doctype" :name="record.name" />
+			</template>
 		</div>
 	</BPage>
 </template>
