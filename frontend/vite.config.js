@@ -27,6 +27,8 @@ export default defineConfig({
 				name: "Dokos HR",
 				short_name: "Dokos HR",
 				start_url: "/hrms",
+				scope: "/hrms",
+				id: "/hrms",
 				description: "Everyday HR & Payroll operations at your fingertips",
 				theme_color: "#ffffff",
 				icons: [

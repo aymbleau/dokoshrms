@@ -93,9 +93,6 @@ class JobApplicant(Document):
 						title=_("Duplicate Application"),
 					)
 
-		# @dokos: Job Applicant Source fixtures are installed translated (hrms/setup.py), so the
-		# record name is language-dependent — never hardcode the english label. Same guarded
-		# lookup as Employee Referral -> create_job_applicant.
 		if frappe.flags.in_web_form and not self.source:
 			if frappe.db.exists("Job Applicant Source", _("Website Listing")):
 				self.source = _("Website Listing")
@@ -109,7 +106,9 @@ class JobApplicant(Document):
 
 
 KANBAN_COLUMNS = [
-	{"column_name": "Open"},
+	{
+		"column_name": "Open",
+	},
 	{"column_name": "Replied", "indicator": "Orange"},
 	{"column_name": "Shortlisted", "indicator": "Blue"},
 	{"column_name": "Accepted", "indicator": "Green"},

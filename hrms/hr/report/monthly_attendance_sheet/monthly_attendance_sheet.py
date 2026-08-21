@@ -587,7 +587,7 @@ def get_attendance_status_for_summarized_view(
 	}
 
 
-def get_attendance_summary_and_days(employee: str, filters: Filters) -> tuple[dict, list]:
+def get_attendance_summary_and_days(employee: str, filters: Filters) -> tuple[dict, set[date]]:
 	Attendance = frappe.qb.DocType("Attendance")
 
 	present_case = (
@@ -658,6 +658,8 @@ def get_attendance_summary_and_days(employee: str, filters: Filters) -> tuple[di
 		)
 	).run(as_dict=True)
 
+	# full dates, not day-of-month: a "Date Range" filter can span a month boundary, where two
+	# distinct dates share a day-of-month and one would mask the other (e.g. 05-07 hiding 05-08)
 	days = (
 		frappe.qb.from_(Attendance)
 		.select(Attendance.attendance_date)
@@ -670,7 +672,7 @@ def get_attendance_summary_and_days(employee: str, filters: Filters) -> tuple[di
 		)
 	).run(pluck=True)
 
-	return summary[0], days
+	return summary[0], {getdate(d) for d in days}
 
 
 def get_attendance_status_for_detailed_view(
