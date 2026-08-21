@@ -367,7 +367,7 @@ function onDrop(toStatus) {
         "readonly"
     ) {
         moveError.value = __(
-            "{0} passe automatiquement dans cette colonne, on ne peut pas l'y déplacer manuellement.",
+            "{0} moves into this column automatically and cannot be moved manually.",
             [applicant.applicant_name],
         );
 

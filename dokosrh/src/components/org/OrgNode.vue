@@ -11,6 +11,7 @@ import { useRouter } from "vue-router";
 import { BAvatar } from "dokos-ui";
 import { ChevronDown, ChevronRight } from "lucide-vue-next";
 import { makeOrgChildren } from "@/data/directory";
+import { recordRoute } from "@/utils/recordRoute";
 
 const props = defineProps({
 	node: { type: Object, required: true },
@@ -28,7 +29,7 @@ const isDragging = computed(() => org?.draggingId?.value === props.node.id);
 const isDropTarget = ref(false);
 
 function openEmployee() {
-	router.push({ name: "EmployeeDetail", params: { employee: props.node.id } });
+	router.push(recordRoute("Employee", props.node.id));
 }
 
 function toggle() {

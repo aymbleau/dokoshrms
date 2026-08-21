@@ -5,6 +5,7 @@
 import { createResource } from "frappe-ui";
 import EmployeeDialog from "@/components/people/EmployeeDialog.vue";
 import PeopleDocuments from "@/pages/PeopleDocuments.vue";
+import { recordRoute } from "@/utils/recordRoute";
 
 const peopleSummary = createResource({ url: "hrms.api.dokosrh.get_people_summary" });
 
@@ -59,7 +60,7 @@ export const peopleArea = {
 				statusField: "status",
 				newLabel: __("New employee"),
 				dialog: EmployeeDialog,
-				getRowRoute: (row) => ({ name: "EmployeeDetail", params: { employee: row.name } }),
+				getRowRoute: (row) => recordRoute("Employee", row.name),
 				columns: [
 					{ key: "employee_name", label: __("Name") },
 					{ key: "designation", label: __("Designation") },

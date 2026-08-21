@@ -12,7 +12,7 @@ export const managerArea = {
         eyebrow: __("Team Management"),
         icon: "users",
         description: __(
-            "Pilotez votre équipe, suivez les absences et gérez les actions à traiter."
+            "Manage your team, track time off and handle pending actions."
         ),
         actions: [
             {

@@ -43,7 +43,7 @@ export const recruitmentArea = {
 				key: "open_openings",
 				label: __("Open openings"),
 				icon: "briefcase",
-				description: __("postes ouverts"),
+				description: __("open openings"),
 
 				route: {
 					name: "Recruitment",
@@ -60,7 +60,7 @@ export const recruitmentArea = {
 				key: "applicants_this_month",
 				label: __("Applicants this month"),
 				icon: "user-plus",
-				description: __("candidatures ce mois-ci"),
+				description: __("applications this month"),
 
 				route: {
 					name: "Recruitment",
@@ -74,7 +74,7 @@ export const recruitmentArea = {
 				key: "interviews_next_7_days",
 				label: __("Candidates to interview"),
 				icon: "calendar",
-				description: __("entretiens à venir"),
+				description: __("upcoming interviews"),
 
 				route: {
 					name: "Recruitment",
@@ -91,7 +91,7 @@ export const recruitmentArea = {
 				key: "offers_awaiting_response",
 				label: __("Offers awaiting response"),
 				icon: "file",
-				description: __("offres en attente"),
+				description: __("offers awaiting response"),
 
 				route: {
 					name: "Recruitment",

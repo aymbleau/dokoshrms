@@ -41,7 +41,7 @@ export const trainingArea = {
 				key: "open_requests",
 				label: __("open requests"),
 				icon: "clipboard",
-				description: __("besoins ouverts"),
+				description: __("open requests"),
 				route: {
 					name: "Training",
 					params: {
@@ -56,7 +56,7 @@ export const trainingArea = {
 				key: "approved_requests",
 				label: __("approved requests"),
 				icon: "calendar",
-				description: __("besoins approuvés"),
+				description: __("approved requests"),
 				route: {
 					name: "Training",
 					params: {
@@ -71,7 +71,7 @@ export const trainingArea = {
 				key: "upcoming_events",
 				label: __("upcoming events"),
 				icon: "calendar",
-				description: __("formations planifiées"),
+				description: __("scheduled trainings"),
 				route: {
 					name: "Training",
 					params: {
@@ -86,7 +86,7 @@ export const trainingArea = {
 				key: "training_events_this_year",
 				label: __("training events this year"),
 				icon: "calendar",
-				description: __("formations prévues cette année"),
+				description: __("trainings planned this year"),
 				route: {
 					name: "Training",
 					params: {
