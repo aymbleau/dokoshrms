@@ -11,12 +11,11 @@
 // token simple. Creation is NOT here — it stays in a dialog on the list.
 import { computed, ref, watch, onBeforeUnmount, onMounted } from "vue";
 import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
-import { createListResource, toast } from "frappe-ui";
+import { toast } from "frappe-ui";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import AppErrorState from "@/components/AppErrorState.vue";
-import EmployeeDetail from "@/components/employee/EmployeeDetail.vue";
 import EmployeeSkillsTab from "@/components/employee/EmployeeSkillsTab.vue";
-import InterviewDetail from "@/components/interview/InterviewDetail.vue";
+import InterviewFeedbackPanel from "@/components/interview/InterviewFeedbackPanel.vue";
 import RecordChildTable from "@/components/record/RecordChildTable.vue";
 import RecordActivitySidebar from "@/components/record/RecordActivitySidebar.vue";
 import RecordComments from "@/components/record/RecordComments.vue";
@@ -52,18 +51,8 @@ const bespokePanel = computed(() => BESPOKE_PANELS[doctype.value] || null);
 
 // Doctypes whose entire page is replaced by a bespoke component rather than
 // the default hero + sections + child-tables + related layout.
-const BESPOKE_PAGES = {
-	Employee: EmployeeDetail,
-	"Employee Skill Map": EmployeeSkillsTab,
-	Interview: InterviewDetail,
-};
+const BESPOKE_PAGES = { "Employee Skill Map": EmployeeSkillsTab };
 const bespokePage = computed(() => BESPOKE_PAGES[doctype.value] || null);
-
-// Bespoke pages that render their own richer sidebar inside the page keep the
-// generic comments+versions column out, along with the grid column it lives in.
-const usesGenericActivity = computed(
-	() => doctype.value !== "Interview" && doctype.value !== "Employee",
-);
 
 // Bumped after a bespoke panel changes related data server-side (e.g. a new
 // Interview Feedback), to force the "Feedback" related panel to refetch — it has
@@ -226,7 +215,7 @@ watch(
 				:link="deskUrl"
 				variant="solid"
 			>
-				{{ __("Edit") }}
+				{{ __("Modifier") }}
 			</Button>
 		</BHeader>
 
@@ -273,22 +262,16 @@ watch(
 			/>
 
 			<!-- Bespoke page: main content + activity sidebar -->
-			<div
-				v-if="bespokePage"
-				class="grid grid-cols-1 gap-4"
-				:class="usesGenericActivity ? 'lg:grid-cols-[1fr_300px]' : ''"
-			>
+			<div v-if="bespokePage" class="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_300px]">
 				<div class="space-y-4">
 					<component
 						:is="bespokePage"
 						:record="record"
 						:values="values"
-						:desk-url="deskUrl"
-						@refresh="onBespokePanelRefresh"
 					/>
 					<RecordComments :doctype="doctype" :name="record.name" />
 				</div>
-				<RecordActivitySidebar v-if="usesGenericActivity" :doctype="doctype" :name="record.name" />
+				<RecordActivitySidebar :doctype="doctype" :name="record.name" />
 			</div>
 
 			<template v-else>

@@ -99,7 +99,7 @@ const timeline = computed(() => {
 <template>
 	<aside class="rounded-lg border border-outline-gray-2 bg-surface-white p-4">
 		<h3 class="mb-3 text-xs font-semibold uppercase tracking-wide text-ink-gray-5">
-			{{ __("Activity") }}
+			{{ __("Activité") }}
 		</h3>
 
 		<div
@@ -109,7 +109,7 @@ const timeline = computed(() => {
 			{{ __("Loading…") }}
 		</div>
 		<p v-else-if="!timeline.length" class="text-xs text-ink-gray-4">
-			{{ __("No activity yet") }}
+			{{ __("Aucune activité") }}
 		</p>
 
 		<ul v-else class="space-y-3">
@@ -119,7 +119,7 @@ const timeline = computed(() => {
 					<p class="text-xs text-ink-gray-7">
 						<span class="font-medium">{{ item.owner }}</span>
 						<template v-if="item.type === 'comment'">
-							{{ __("commented") }}
+							{{ __("a commenté") }}
 						</template>
 						<template v-else>
 							{{ item.content }}
