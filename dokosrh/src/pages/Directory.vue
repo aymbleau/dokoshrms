@@ -9,6 +9,7 @@ import { allEmployees } from "@/data/directory";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import SectionCard from "@/components/SectionCard.vue";
 import OrgChart from "@/components/org/OrgChart.vue";
+import { recordRoute } from "@/utils/recordRoute";
 
 const router = useRouter();
 const query = ref("");
@@ -26,7 +27,7 @@ const employees = computed(() => {
 });
 
 function openEmployee(name) {
-	router.push({ name: "EmployeeDetail", params: { employee: name } });
+	router.push(recordRoute("Employee", name));
 }
 </script>
 
