@@ -111,9 +111,9 @@ const priorityTheme = (priority) => {
 const priorityLabel = (priority) => {
 	return (
 		{
-			High: __("Haute"),
-			Medium: __("Normale"),
-			Low: __("Faible"),
+			High: __("High"),
+			Medium: __("Medium"),
+			Low: __("Low"),
 		}[priority] || priority
 	);
 };
@@ -194,7 +194,7 @@ const openAlert = (alert) => {
 				appearance="minimal"
 				size="sm"
 			>
-				{{ __("Ouvrir LMS") }}
+				{{ __("Open LMS") }}
 
 				<template #suffix>
 					<FeatherIcon name="external-link" class="h-4 w-4" />
@@ -220,7 +220,7 @@ const openAlert = (alert) => {
 							<p
 								class="text-xs font-semibold uppercase tracking-wider text-blue-600"
 							>
-								{{ __("Prochaine session") }}
+								{{ __("Next session") }}
 							</p>
 
 							<h2 class="mt-1 text-xl font-semibold text-gray-900">
@@ -275,7 +275,7 @@ const openAlert = (alert) => {
 
 									<div>
 										<p class="text-xs text-gray-400">
-											{{ __("Horaire") }}
+											{{ __("Time") }}
 										</p>
 
 										<p class="text-sm font-medium text-gray-900">
@@ -296,11 +296,11 @@ const openAlert = (alert) => {
 
 									<div class="min-w-0">
 										<p class="text-xs text-gray-400">
-											{{ __("Lieu") }}
+											{{ __("Location") }}
 										</p>
 
 										<p class="truncate text-sm font-medium text-gray-900">
-											{{ featuredEvent.location || __("À définir") }}
+											{{ featuredEvent.location || __("Not set") }}
 										</p>
 									</div>
 								</div>
@@ -344,7 +344,7 @@ const openAlert = (alert) => {
 								>
 									<FeatherIcon name="award" class="h-4 w-4" />
 
-									{{ __("Certificat") }}
+									{{ __("Certificate") }}
 								</div>
 							</div>
 
@@ -354,7 +354,7 @@ const openAlert = (alert) => {
 									size="sm"
 									@click.stop="openTrainingEvent(featuredEvent)"
 								>
-									{{ __("Voir les inscrits") }}
+									{{ __("View attendees") }}
 
 									<template #suffix>
 										<FeatherIcon name="arrow-right" class="h-4 w-4" />
@@ -371,11 +371,11 @@ const openAlert = (alert) => {
 			<Card class="overflow-hidden !rounded-2xl">
 				<div class="border-b border-gray-100 px-5 py-4">
 					<p class="text-xs font-semibold uppercase tracking-wider text-orange-600">
-						{{ __("À surveiller") }}
+						{{ __("Watchlist") }}
 					</p>
 
 					<h2 class="mt-1 text-lg font-semibold text-gray-900">
-						{{ __("Points d'attention") }}
+						{{ __("Points of attention") }}
 					</h2>
 				</div>
 
@@ -390,11 +390,11 @@ const openAlert = (alert) => {
 						<div class="min-w-0 flex-1">
 							<p class="text-sm font-medium text-gray-900">
 								{{ stats.open_requests || 0 }}
-								{{ __("demandes en attente") }}
+								{{ __("pending requests") }}
 							</p>
 
 							<p class="mt-1 text-xs text-gray-500">
-								{{ __("Nécessitent une action RH") }}
+								{{ __("Require HR action") }}
 							</p>
 						</div>
 					</div>
@@ -409,11 +409,11 @@ const openAlert = (alert) => {
 					<div class="min-w-0 flex-1">
 						<p class="text-sm font-medium text-gray-900">
 							{{ stats.mandatory_participants || 0 }}
-							{{ __("participants obligatoires") }}
+							{{ __("mandatory participants") }}
 						</p>
 
 						<p class="mt-1 text-xs text-gray-500">
-							{{ __("Sur les prochaines sessions") }}
+							{{ __("On upcoming sessions") }}
 						</p>
 					</div>
 				</div>
@@ -448,16 +448,16 @@ const openAlert = (alert) => {
 			>
 				<div>
 					<p class="text-xs font-semibold uppercase tracking-wider text-orange-600">
-						{{ __("À planifier") }}
+						{{ __("To schedule") }}
 					</p>
 
 					<h2 class="mt-1 text-lg font-semibold text-gray-900">
-						{{ __("Demandes nécessitant une action") }}
+						{{ __("Requests requiring action") }}
 					</h2>
 				</div>
 
 				<Button appearance="minimal" size="sm">
-					{{ __("Voir toutes les demandes") }}
+					{{ __("View all requests") }}
 
 					<template #suffix>
 						<FeatherIcon name="arrow-right" class="h-4 w-4" />
@@ -504,7 +504,7 @@ const openAlert = (alert) => {
 				v-else
 				class="flex min-h-32 items-center justify-center px-5 text-sm text-gray-500"
 			>
-				{{ __("Aucune demande à planifier.") }}
+				{{ __("No requests to schedule.") }}
 			</div>
 		</Card>
 
@@ -518,11 +518,11 @@ const openAlert = (alert) => {
 			<Card class="overflow-hidden !rounded-2xl">
 				<div class="border-b border-gray-100 px-5 py-4">
 					<p class="text-xs font-semibold uppercase tracking-wider text-gray-400">
-						{{ __("Planning") }}
+						{{ __("Schedule") }}
 					</p>
 
 					<h2 class="mt-1 text-lg font-semibold text-gray-900">
-						{{ __("Prochaines sessions") }}
+						{{ __("Upcoming sessions") }}
 					</h2>
 				</div>
 
@@ -570,7 +570,7 @@ const openAlert = (alert) => {
 					v-else
 					class="flex min-h-32 items-center justify-center text-sm text-gray-500"
 				>
-					{{ __("Aucune session à venir.") }}
+					{{ __("No upcoming sessions.") }}
 				</div>
 			</Card>
 
@@ -579,7 +579,7 @@ const openAlert = (alert) => {
 			<Card class="overflow-hidden !rounded-2xl">
 				<div class="border-b border-gray-100 px-5 py-4">
 					<p class="text-xs font-semibold uppercase tracking-wider text-gray-400">
-						{{ __("Budget formation") }}
+						{{ __("Training budget") }}
 					</p>
 
 					<h2 class="mt-1 text-lg font-semibold text-gray-900">
@@ -595,7 +595,7 @@ const openAlert = (alert) => {
 							</p>
 
 							<p class="mt-1 text-xs text-gray-500">
-								{{ __("du budget consommé") }}
+								{{ __("of budget consumed") }}
 							</p>
 						</div>
 
@@ -614,7 +614,7 @@ const openAlert = (alert) => {
 					<div class="mt-5 grid grid-cols-3 gap-4">
 						<div>
 							<p class="text-xs text-gray-400">
-								{{ __("Consommé") }}
+								{{ __("Consumed") }}
 							</p>
 
 							<p class="mt-1 text-sm font-semibold text-gray-900">
@@ -624,7 +624,7 @@ const openAlert = (alert) => {
 
 						<div>
 							<p class="text-xs text-gray-400">
-								{{ __("Engagé") }}
+								{{ __("Committed") }}
 							</p>
 
 							<p class="mt-1 text-sm font-semibold text-gray-900">
@@ -634,7 +634,7 @@ const openAlert = (alert) => {
 
 						<div>
 							<p class="text-xs text-gray-400">
-								{{ __("Restant") }}
+								{{ __("Remaining") }}
 							</p>
 
 							<p class="mt-1 text-sm font-semibold text-gray-900">

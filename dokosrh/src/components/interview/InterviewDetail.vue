@@ -607,7 +607,7 @@ function initialsOf(name) {
 							{{ __("Evaluation available after the first feedback") }}
 						</div>
 						<div v-else-if="feedbacksResource.loading" class="text-sm text-ink-gray-5">
-							{{ __("Loading\u2026") }}
+								{{ __("Loading…") }}
 						</div>
 						<template v-else>
 							<div class="flex flex-wrap items-end gap-4">
@@ -758,7 +758,7 @@ function initialsOf(name) {
 							{{ editMode ? __("Edit your feedback") : __("Submit your feedback") }}
 						</h5>
 							<div v-if="skillSetResource.loading" class="text-sm text-ink-gray-5">
-								{{ __("Loading\u2026") }}
+							{{ __("Loading…") }}
 							</div>
 							<div v-else class="space-y-3">
 								<div

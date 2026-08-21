@@ -15,7 +15,7 @@ export const lifecycleArea = {
     eyebrow: __("Employee Lifecycle"),
     icon: "git-branch",
     description: __(
-        "Suivez les grandes étapes du parcours collaborateur, de l'arrivée au départ."
+        "Follow the key steps of the employee journey, from onboarding to exit."
     ),
     actions: [
         {
