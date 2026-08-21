@@ -6,6 +6,9 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "summary_tab",
+  "interview_summary",
+  "details_tab",
   "interview_details_section",
   "interview_type",
   "job_applicant",
@@ -19,12 +22,11 @@
   "to_time",
   "section_break_hqvh",
   "interview_details",
+  "ratings_tab",
   "ratings_section",
   "expected_average_rating",
   "column_break_12",
   "average_rating",
-  "section_break_13",
-  "interview_summary",
   "reminded",
   "amended_from",
   "feedback_tab",
@@ -64,6 +66,21 @@
    "label": "Ratings"
   },
   {
+   "fieldname": "summary_tab",
+   "fieldtype": "Tab Break",
+   "label": "Summary"
+  },
+  {
+   "fieldname": "details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "ratings_tab",
+   "fieldtype": "Tab Break",
+   "label": "Ratings"
+  },
+  {
    "allow_on_submit": 1,
    "fieldname": "average_rating",
    "fieldtype": "Rating",
@@ -98,12 +115,6 @@
    "fieldtype": "Rating",
    "label": "Expected Average Rating",
    "read_only": 1
-  },
-  {
-   "collapsible": 1,
-   "fieldname": "section_break_13",
-   "fieldtype": "Section Break",
-   "label": "Interview Summary"
   },
   {
    "fieldname": "column_break_12",

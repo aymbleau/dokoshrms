@@ -25,9 +25,16 @@
   "section_break_9",
   "course",
   "location",
+  "delivery_mode",
   "column_break_12",
   "start_time",
   "end_time",
+  "section_cost",
+  "training_plan",
+  "currency",
+  "column_break_cost",
+  "cost",
+  "cost_center",
   "section_break_15",
   "introduction",
   "section_break_18",
@@ -142,8 +149,54 @@
    "reqd": 1
   },
   {
+   "default": "On-site",
+   "description": "How the session is delivered.",
+   "fieldname": "delivery_mode",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Delivery Mode",
+   "options": "On-site\nRemote\nE-learning"
+  },
+  {
    "fieldname": "column_break_12",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_cost",
+   "fieldtype": "Section Break",
+   "label": "Cost"
+  },
+  {
+   "description": "Development plan this session is charged against.",
+   "fieldname": "training_plan",
+   "fieldtype": "Link",
+   "label": "Training Plan",
+   "options": "Training Plan"
+  },
+  {
+   "fetch_from": "company.default_currency",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_cost",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cost",
+   "fieldtype": "Currency",
+   "label": "Cost",
+   "options": "currency"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
   },
   {
    "fieldname": "start_time",

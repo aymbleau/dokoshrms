@@ -1,0 +1,93 @@
+/* Pure-CSS organizational chart (boxes-and-connectors). Global on purpose: the
+   connector selectors span the whole nested ul/li tree, which scoped styles
+   (per-component data-attrs) cannot reach across the recursive OrgNode tree. */
+
+.org-tree,
+.org-tree ul {
+	display: flex;
+	justify-content: center;
+}
+
+.org-tree ul {
+	position: relative;
+	padding-top: 20px;
+}
+
+.org-tree li {
+	list-style: none;
+	position: relative;
+	padding: 20px 8px 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+/* Horizontal connectors between siblings. */
+.org-tree li::before,
+.org-tree li::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 50%;
+	width: 50%;
+	height: 20px;
+	border-top: 2px solid #d1d5db; /* gray-300 */
+}
+
+.org-tree li::after {
+	right: auto;
+	left: 50%;
+	border-left: 2px solid #d1d5db;
+}
+
+/* A lone child needs no horizontal connector, just the vertical drop. */
+.org-tree li:only-child::before,
+.org-tree li:only-child::after {
+	display: none;
+}
+
+/* Trim the outer halves of the first/last siblings and round the corners. */
+.org-tree li:first-child::before,
+.org-tree li:last-child::after {
+	border: 0 none;
+}
+
+.org-tree li:last-child::before {
+	border-right: 2px solid #d1d5db;
+	border-radius: 0 5px 0 0;
+}
+
+.org-tree li:first-child::after {
+	border-radius: 5px 0 0 0;
+}
+
+/* Vertical drop from a parent card down to its children's row. */
+.org-tree ul::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 50%;
+	border-left: 2px solid #d1d5db;
+	width: 0;
+	height: 20px;
+}
+
+/* Drag-and-drop (HR/Admin editing) feedback. */
+.org-card--dragging {
+	opacity: 0.4;
+}
+
+.org-card--drop {
+	border-color: #6b7280; /* gray-500 */
+	box-shadow: 0 0 0 2px #6b7280;
+}
+
+/* Root level is a forest: no connectors above the top nodes. */
+.org-tree > li {
+	padding-top: 0;
+}
+
+.org-tree > li::before,
+.org-tree > li::after {
+	display: none;
+}

@@ -173,7 +173,10 @@ class LeavePolicyAssignment(Document):
 			from_date=self.effective_from,
 			to_date=self.effective_to,
 			new_leaves_allocated=new_leaves_allocated,
-			leave_period=self.leave_period if self.assignment_based_on == "Leave Policy" else "",
+			# @dokos: was `self.assignment_based_on == "Leave Policy"` — never a valid value
+			# (the Select offers "" / "Leave Period" / "Joining Date"), so leave_period was
+			# never stamped and Leave Period was effectively dead on every allocation.
+			leave_period=self.leave_period if self.assignment_based_on == "Leave Period" else "",
 			leave_policy_assignment=self.name,
 			leave_policy=self.leave_policy,
 			carry_forward=carry_forward,

@@ -88,6 +88,16 @@ website_generators = ["Job Opening"]
 website_route_rules = [
 	{"from_route": "/hrms/<path:app_path>", "to_route": "hrms"},
 	{"from_route": "/hr/<path:app_path>", "to_route": "roster"},
+	{"from_route": "/dokosrh", "to_route": "dokosrh"},
+	{"from_route": "/dokosrh/<path:app_path>", "to_route": "dokosrh"},
+]
+
+# Send the legacy standalone roster URL to the roster view now hosted inside the
+# /dokosrh frontend. The old roster SPA (www/roster.*, public/roster) is kept in
+# place; only the entry URL is redirected.
+website_redirects = [
+	{"source": "/hr/roster", "target": "/dokosrh/roster"},
+	{"source": r"/hr/roster/(.*)", "target": "/dokosrh/roster"},
 ]
 # Jinja
 # ----------
@@ -147,13 +157,17 @@ before_app_uninstall = "hrms.setup.before_app_uninstall"
 # -----------
 # Permissions evaluated in scripted ways
 
-# permission_query_conditions = {
-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
-#
-# has_permission = {
-# 	"Event": "frappe.desk.doctype.event.event.has_permission",
-# }
+# The employee document vault is scoped per row, not per role: an employee sees
+# their own file only, and confidential documents are HR-Manager-only. Both hooks
+# are needed — the query condition covers list views and reports, has_permission
+# covers direct access to a single record.
+permission_query_conditions = {
+	"Employee Document": "hrms.hr.doctype.employee_document.employee_document.get_permission_query_conditions",
+}
+
+has_permission = {
+	"Employee Document": "hrms.hr.doctype.employee_document.employee_document.has_permission",
+}
 
 has_upload_permission = {"Employee": "erpnext.setup.doctype.employee.employee.has_upload_permission"}
 
@@ -282,6 +296,7 @@ scheduler_events = {
 		"hrms.hr.doctype.interview.interview.send_daily_feedback_reminder",
 		"hrms.hr.doctype.shift_assignment.shift_assignment.mark_expired_shift_assignments_as_inactive",
 		"hrms.hr.doctype.job_opening.job_opening.close_expired_job_openings",
+		"hrms.hr.doctype.employee_document.employee_document.notify_expiring_documents",
 		"hrms.telemetry.capture_daily_attendance_pulse",
 	],
 	"daily_long": [
