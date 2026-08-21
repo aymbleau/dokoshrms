@@ -11,11 +11,11 @@
 // token simple. Creation is NOT here — it stays in a dialog on the list.
 import { computed, ref, watch, onBeforeUnmount, onMounted } from "vue";
 import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
-import { toast } from "frappe-ui";
+import { createListResource, toast } from "frappe-ui";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import AppErrorState from "@/components/AppErrorState.vue";
 import EmployeeSkillsTab from "@/components/employee/EmployeeSkillsTab.vue";
-import InterviewFeedbackPanel from "@/components/interview/InterviewFeedbackPanel.vue";
+import InterviewDetail from "@/components/interview/InterviewDetail.vue";
 import RecordChildTable from "@/components/record/RecordChildTable.vue";
 import RecordActivitySidebar from "@/components/record/RecordActivitySidebar.vue";
 import RecordComments from "@/components/record/RecordComments.vue";
@@ -44,14 +44,17 @@ const saveError = ref("");
 const sectionsRef = ref(null);
 
 // Doctypes whose right column needs something a generic field/related panel
-// cannot render.  One level up from per-tab customisation (per doctype).
-// Interview now uses BESPOKE_PAGES instead.
+// cannot render.  Same spirit as EmployeeDetail's BESPOKE_TABS, one level up
+// (per doctype, not per tab).  Interview now uses BESPOKE_PAGES instead.
 const BESPOKE_PANELS = {};
 const bespokePanel = computed(() => BESPOKE_PANELS[doctype.value] || null);
 
 // Doctypes whose entire page is replaced by a bespoke component rather than
 // the default hero + sections + child-tables + related layout.
-const BESPOKE_PAGES = { "Employee Skill Map": EmployeeSkillsTab };
+const BESPOKE_PAGES = {
+	"Employee Skill Map": EmployeeSkillsTab,
+	Interview: InterviewDetail,
+};
 const bespokePage = computed(() => BESPOKE_PAGES[doctype.value] || null);
 
 // Bumped after a bespoke panel changes related data server-side (e.g. a new
@@ -209,7 +212,7 @@ watch(
 
 <template>
 	<BPage>
-		<BHeader v-if="doctype !== 'Interview' && doctype !== 'Employee'" :title="heroTitle" :back-to="true">
+		<BHeader v-if="doctype !== 'Interview'" :title="heroTitle" :back-to="true">
 			<Button
 				v-if="deskUrl"
 				:link="deskUrl"
@@ -268,10 +271,12 @@ watch(
 						:is="bespokePage"
 						:record="record"
 						:values="values"
+						:desk-url="deskUrl"
+						@refresh="onBespokePanelRefresh"
 					/>
 					<RecordComments :doctype="doctype" :name="record.name" />
 				</div>
-				<RecordActivitySidebar :doctype="doctype" :name="record.name" />
+				<RecordActivitySidebar v-if="doctype !== 'Interview'" :doctype="doctype" :name="record.name" />
 			</div>
 
 			<template v-else>
