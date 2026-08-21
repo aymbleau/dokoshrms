@@ -14,6 +14,7 @@ import {
 } from "lucide-vue-next";
 
 import ResourceFormDialog from "@/components/area/ResourceFormDialog.vue";
+import { recordRoute } from "@/utils/recordRoute";
 
 const props = defineProps({
 	dashboard: {
@@ -254,13 +255,7 @@ function applyKpiFilter(filter) {
 /* -------------------------------------------------------------------------- */
 
 function openEmployee(employee) {
-	router.push({
-		name: "EmployeeDetail",
-		params: {
-			employee: employee.name,
-			tab: "documents",
-		},
-	});
+	router.push(recordRoute("Employee", employee.name));
 }
 
 /* -------------------------------------------------------------------------- */

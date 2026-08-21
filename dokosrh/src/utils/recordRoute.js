@@ -14,6 +14,8 @@
 //   - Payroll doctypes    -> out of scope for /dokosrh (not used in France)
 
 export const RECORD_DOCTYPES = [
+	// People
+	"Employee",
 	// Leaves
 	"Leave Application",
 	"Leave Allocation",
@@ -98,7 +100,9 @@ export function recordRoute(doctype, name) {
 // file. Routing it through the generic page instead would be a worse screen and a
 // second URL for the same thing.
 const DETAIL_ROUTES = {
-	Employee: (name) => ({ name: "EmployeeDetail", params: { employee: name } }),
+	// Employee now uses the BESPOKE_PAGE in RecordPage.vue (/r/employee/:name).
+	// Keep the old /directory route for backwards compatibility.
+	// Employee: handled by hasRecordPage below via RECORD_DOCTYPES.
 };
 
 /** True when this doctype can be opened at all — bespoke page or generic. */

@@ -2,6 +2,7 @@ import { computed } from "vue";
 import { openProfileSettings } from "@/data/profileSettings";
 import { toggleTheme } from "@/data/theme";
 import { logout, session } from "@/data/session";
+import { recordRoute } from "@/utils/recordRoute";
 
 // Opens the Dokos documentation in a new tab.
 function openHelp() {
@@ -23,7 +24,7 @@ export function useUserMenu() {
 				// resolved yet): the entry stays visible but inert, rather than
 				// pointing at the Employee file with an empty param.
 				...(employee
-					? { route: { name: "EmployeeDetail", params: { employee } } }
+					? { route: recordRoute("Employee", employee) }
 					: { disabled: true }),
 			},
 			{
