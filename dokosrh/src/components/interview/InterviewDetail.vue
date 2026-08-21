@@ -644,7 +644,7 @@ function initialsOf(name) {
 									</span>
 									<div class="h-1.5 min-w-0 rounded-full bg-surface-gray-3">
 										<div
-											class="h-1.5 rounded-full bg-ink-blue-4"
+											class="h-1.5 rounded-full bg-surface-blue-7"
 											:style="{ width: `${sr.rating * 100}%` }"
 										/>
 									</div>
@@ -810,10 +810,10 @@ function initialsOf(name) {
 										class="flex h-8 w-8 items-center justify-center rounded-full border-2 text-xs font-semibold transition-colors hover:opacity-80"
 										:class="
 											round.status === 'Cleared'
-												? 'border-ink-green-3 bg-ink-green-3 text-white'
+												? 'border-transparent bg-surface-green-7 text-white'
 												: round.status === 'Rejected'
-													? 'border-ink-red-4 bg-ink-red-4 text-white'
-													: 'border-ink-gray-3 bg-white text-ink-gray-5'
+													? 'border-transparent bg-surface-red-7 text-white'
+													: 'border-outline-gray-3 bg-white text-ink-gray-5'
 										"
 									>
 										<Check
@@ -837,7 +837,7 @@ function initialsOf(name) {
 								</router-link>
 								<div v-else class="flex flex-col items-center text-center">
 									<div
-										class="flex h-8 w-8 items-center justify-center rounded-full border-2 text-xs font-semibold border-ink-blue-5 bg-ink-blue-5 text-ink-blue-5"
+										class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-transparent bg-surface-blue-7 text-white text-xs font-semibold"
 									>
 										<Circle class="h-4 w-4" />
 									</div>
@@ -850,7 +850,7 @@ function initialsOf(name) {
 								</div>
 								<div
 									v-if="idx < allRounds.length - 1"
-									class="mx-1 mt-4 h-0.5 w-8 bg-ink-gray-3 sm:w-12"
+									class="mx-1 mt-4 h-0.5 w-8 bg-surface-gray-3 sm:w-12"
 								/>
 							</template>
 						</div>
@@ -866,12 +866,12 @@ function initialsOf(name) {
 										class="flex h-7 w-7 items-center justify-center rounded-full border-2 text-xs font-semibold"
 										:class="
 											round.isCurrent
-												? 'border-ink-blue-5 bg-ink-blue-5 text-ink-blue-5'
+												? 'border-transparent bg-surface-blue-7 text-white'
 												: round.status === 'Cleared'
-													? 'border-ink-green-3 bg-ink-green-3 text-white'
+													? 'border-transparent bg-surface-green-7 text-white'
 													: round.status === 'Rejected'
-														? 'border-ink-red-4 bg-ink-red-4 text-white'
-														: 'border-ink-gray-3 bg-white text-ink-gray-5'
+														? 'border-transparent bg-surface-red-7 text-white'
+														: 'border-outline-gray-3 bg-white text-ink-gray-5'
 										"
 									>
 										<Check
@@ -882,7 +882,7 @@ function initialsOf(name) {
 									</div>
 									<div
 										v-if="idx < allRounds.length - 1"
-										class="w-0.5 flex-1 bg-ink-gray-3"
+										class="w-0.5 flex-1 bg-surface-gray-3"
 									/>
 								</div>
 								<div class="min-w-0 flex-1 pb-2">
