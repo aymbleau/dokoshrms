@@ -117,7 +117,7 @@ function onOpeningSubmitted() {
 
                     <span
                         v-if="activeTab === tab.value"
-                        class="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-ink-gray-9"
+                        class="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-surface-gray-9"
                     />
                 </button>
             </nav>

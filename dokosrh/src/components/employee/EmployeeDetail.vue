@@ -464,7 +464,7 @@ async function saveStatus() {
 									</span>
 									<div class="h-1.5 min-w-0 rounded-full bg-surface-gray-3">
 										<div
-											class="h-1.5 rounded-full bg-ink-blue-4"
+											class="h-1.5 rounded-full bg-surface-blue-7"
 											:style="{ width: `${Number(skill.proficiency || 0) * 100}%` }"
 										/>
 									</div>
