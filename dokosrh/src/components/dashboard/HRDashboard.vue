@@ -377,7 +377,7 @@ async function refresh() {
 
                     <h3 class="font-semibold">
 
-                        {{ __("Dernières candidatures") }}
+                        {{ __("Latest job applications") }}
 
                     </h3>
 
@@ -421,7 +421,7 @@ async function refresh() {
 
                     <h3 class="font-semibold">
 
-                        {{ __("Onboardings actifs") }}
+                        {{ __("Active onboardings") }}
 
                     </h3>
 
@@ -466,7 +466,7 @@ async function refresh() {
 
                     <h3 class="font-semibold">
 
-                        {{ __("Actions RH prioritaires") }}
+                        {{ __("Priority HR actions") }}
 
                     </h3>
 

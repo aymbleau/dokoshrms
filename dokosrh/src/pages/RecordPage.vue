@@ -226,7 +226,7 @@ watch(
 				:link="deskUrl"
 				variant="solid"
 			>
-				{{ __("Modifier") }}
+				{{ __("Edit") }}
 			</Button>
 		</BHeader>
 

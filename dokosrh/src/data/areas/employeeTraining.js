@@ -13,7 +13,7 @@ export const employeeTrainingArea = {
         eyebrow: __("My Training"),
         icon: "book-open",
         description: __(
-            "Suivez votre parcours de formation et développez vos compétences."
+            "Follow your training journey and develop your skills."
         ),
     },
 
@@ -25,7 +25,7 @@ export const employeeTrainingArea = {
                 key: "this_year",
                 label: __("This year"),
                 icon: "calendar",
-                description: __("formations cette année"),
+                description: __("trainings this year"),
                 route: {
                     name: "MyTraining",
                     params: {
@@ -37,7 +37,7 @@ export const employeeTrainingArea = {
                 key: "upcoming",
                 label: __("Upcoming"),
                 icon: "calendar",
-                description: __("formations à venir"),
+                description: __("upcoming trainings"),
                 route: {
                     name: "MyTraining",
                     params: {
@@ -49,7 +49,7 @@ export const employeeTrainingArea = {
                 key: "to_evaluate",
                 label: __("To evaluate"),
                 icon: "clipboard",
-                description: __("évaluations en attente"),
+                description: __("pending evaluations"),
                 route: {
                     name: "MyTraining",
                     params: {
@@ -61,7 +61,7 @@ export const employeeTrainingArea = {
                 key: "catalog",
                 label: __("Catalogue"),
                 icon: "book-open",
-                description: __("formations disponibles"),
+                description: __("available trainings"),
                 route: {
                     name: "MyTraining",
                     params: {
