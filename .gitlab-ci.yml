@@ -36,6 +36,10 @@ tests:
   variables:
     MYSQL_DATABASE: "test_dodock"
     MYSQL_ROOT_PASSWORD: "test_dodock"
+    # frontend/roster are Vite SPAs never built in this job (bench build only
+    # bundles frappe/hrms legacy assets); their yarn installs alone use ~800MB
+    # and were filling the shared runner's disk (ENOSPC) across parallel shards.
+    HRMS_SKIP_FRONTEND_INSTALL: "true"
 
   before_script:
     - bench init . --ignore-exist --no-backups --skip-redis-config-generation --skip-assets --frappe-branch $BASE_BRANCH
