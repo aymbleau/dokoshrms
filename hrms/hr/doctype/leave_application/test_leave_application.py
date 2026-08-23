@@ -506,25 +506,30 @@ class TestLeaveApplication(HRMSTestSuite):
 		# allocate leave covering today so the applications aren't rejected for
 		# being outside the allocation period
 		date = getdate()
+		employee = get_employee().name
 		make_allocation_record(
-			employee=get_employee().name,
+			employee=employee,
 			leave_type="_Test Leave Type",
 			from_date=get_year_start(date),
 			to_date=get_year_ending(date),
 		)
 
-		# full day leave on today (half_day_date stays NULL)
+		# a half day leave can't land on a holiday, so pick the closest date to
+		# today that isn't one (today itself may be a weekly off)
+		date = self.get_non_holiday_date(employee, date)
+
+		# full day leave on that day (half_day_date stays NULL)
 		application = self.get_application(self.leave_application)
-		application.from_date = application.to_date = nowdate()
+		application.from_date = application.to_date = date
 		application.insert()
 
 		# half day leave on the same day must overlap regardless of the date:
 		# a NULL half_day_date on the existing full day leave coerces to today via
 		# getdate(None), so the date must not be the only thing distinguishing them
 		application = self.get_application(self.leave_application)
-		application.from_date = application.to_date = nowdate()
+		application.from_date = application.to_date = date
 		application.half_day = 1
-		application.half_day_date = nowdate()
+		application.half_day_date = date
 
 		self.assertRaises(OverlapError, application.insert)
 
