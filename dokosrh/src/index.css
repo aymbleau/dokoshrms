@@ -1,0 +1,151 @@
+@import "frappe-ui/style.css";
+@import "dokos-ui/src/style.css";
+
+html,
+body,
+#app {
+	height: 100%;
+}
+
+/*
+ * Base text colour.
+ *
+ * Nothing in frappe-ui's or dokos-ui's reset sets one, so any element without an
+ * explicit `text-*` class inherits the user-agent default — pure black. That is
+ * invisible-by-luck on a white page and unreadable in dark mode: the clearest
+ * casualty was dokos-ui's BHeader <h1> (`.BHeader1.text-title-1` sets a size and
+ * weight but no colour), which rendered black-on-dark-grey on every page.
+ *
+ * Set it once so unstyled text follows the theme instead of every component
+ * having to remember a text-ink-* class. Applied through the utility rather than
+ * a hand-written var(): the runtime variable is `--ink-gray-9`, not the
+ * `--text-ink-gray-9` the preset source suggests, and @apply resolves whichever
+ * one the build actually emits.
+ */
+body {
+	@apply text-ink-gray-9;
+}
+
+/*
+ * Area hues.
+ *
+ * Each HR area carries a pastel identity so a page announces where you are
+ * before you read its title. A `data-area` attribute on any wrapper tints every
+ * descendant that opts in via these three custom properties:
+ *
+ *   --area-tint   card / band background   (the pastel)
+ *   --area-line   border on those surfaces
+ *   --area-ink    label text on them
+ *
+ * Custom properties rather than Tailwind classes because the area is only known
+ * at runtime and Tailwind's JIT cannot see a built-up `bg-${hue}-50`. Consumers
+ * always pass a fallback — `bg-[var(--area-tint,theme(colors.white))]` — so a
+ * screen with no area still renders as the plain white card it was.
+ *
+ * The palette is frappe-ui's, not stock Tailwind: it ships exactly twelve hues
+ * (gray blue green red orange yellow teal violet cyan amber pink purple), which
+ * is why there is no indigo/sky/emerald here. `red` is deliberately NOT used by
+ * any area, so red always means a negative status and nothing else.
+ *
+ * These are decoration only. Meaning lives in data/statusColors.js, which is
+ * never tinted by the area.
+ */
+[data-area="people"] {
+	--area-tint: theme(colors.blue.100);
+	--area-line: theme(colors.blue.200);
+	--area-ink: theme(colors.blue.700);
+}
+[data-area="leaves"] {
+	--area-tint: theme(colors.cyan.100);
+	--area-line: theme(colors.cyan.200);
+	--area-ink: theme(colors.cyan.700);
+}
+[data-area="attendance-admin"] {
+	--area-tint: theme(colors.teal.100);
+	--area-line: theme(colors.teal.200);
+	--area-ink: theme(colors.teal.700);
+}
+[data-area="expenses-admin"] {
+	--area-tint: theme(colors.amber.100);
+	--area-line: theme(colors.amber.200);
+	--area-ink: theme(colors.amber.700);
+}
+[data-area="recruitment"] {
+	--area-tint: theme(colors.violet.100);
+	--area-line: theme(colors.violet.200);
+	--area-ink: theme(colors.violet.700);
+}
+[data-area="lifecycle"] {
+	--area-tint: theme(colors.yellow.100);
+	--area-line: theme(colors.yellow.200);
+	--area-ink: theme(colors.yellow.700);
+}
+[data-area="performance"] {
+	--area-tint: theme(colors.pink.100);
+	--area-line: theme(colors.pink.200);
+	--area-ink: theme(colors.pink.700);
+}
+[data-area="skills"] {
+	--area-tint: theme(colors.green.100);
+	--area-line: theme(colors.green.200);
+	--area-ink: theme(colors.green.700);
+}
+[data-area="talent"] {
+	--area-tint: theme(colors.purple.100);
+	--area-line: theme(colors.purple.200);
+	--area-ink: theme(colors.purple.700);
+}
+[data-area="training"] {
+	--area-tint: theme(colors.orange.100);
+	--area-line: theme(colors.orange.200);
+	--area-ink: theme(colors.orange.700);
+}
+[data-area="analytics"] {
+	--area-tint: theme(colors.gray.100);
+	--area-line: theme(colors.gray.300);
+	--area-ink: theme(colors.gray.700);
+}
+
+/*
+ * Dark theme: a 50-level pastel turns to mud on a dark surface, so invert the
+ * relationship — a deep, desaturated tint with light ink, derived from each
+ * area's own ink colour. `data-theme` is set on <html> by data/theme.js before
+ * mount, so this never flashes.
+ */
+[data-theme="dark"] [data-area] {
+	--area-tint: color-mix(in srgb, var(--area-ink) 14%, theme(colors.gray.900));
+	--area-line: color-mix(in srgb, var(--area-ink) 32%, theme(colors.gray.900));
+}
+[data-theme="dark"] [data-area="people"] {
+	--area-ink: theme(colors.blue.300);
+}
+[data-theme="dark"] [data-area="leaves"] {
+	--area-ink: theme(colors.cyan.300);
+}
+[data-theme="dark"] [data-area="attendance-admin"] {
+	--area-ink: theme(colors.teal.300);
+}
+[data-theme="dark"] [data-area="expenses-admin"] {
+	--area-ink: theme(colors.amber.300);
+}
+[data-theme="dark"] [data-area="recruitment"] {
+	--area-ink: theme(colors.violet.300);
+}
+[data-theme="dark"] [data-area="lifecycle"] {
+	--area-ink: theme(colors.yellow.300);
+}
+[data-theme="dark"] [data-area="performance"] {
+	--area-ink: theme(colors.pink.300);
+}
+[data-theme="dark"] [data-area="skills"] {
+	--area-ink: theme(colors.green.300);
+}
+[data-theme="dark"] [data-area="talent"] {
+	--area-ink: theme(colors.purple.300);
+}
+[data-theme="dark"] [data-area="training"] {
+	--area-ink: theme(colors.orange.300);
+}
+[data-theme="dark"] [data-area="analytics"] {
+	--area-ink: theme(colors.gray.300);
+}

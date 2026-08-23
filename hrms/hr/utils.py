@@ -13,6 +13,7 @@ from frappe.query_builder.functions import Count, Sum
 from frappe.utils import (
 	add_days,
 	add_months,
+	cint,
 	comma_and,
 	cstr,
 	flt,
@@ -352,6 +353,19 @@ def generate_leave_encashment():
 		)
 
 		create_leave_encashment(leave_allocation=leave_allocation)
+
+
+def allocate_leaves_from_contracts_enabled() -> bool:
+	"""Whether HR Settings enables allocating leaves from employment contracts.
+
+	The flag is a France regional custom field on HR Settings; on sites where the
+	regional setup never ran it is absent, so treat a missing field as disabled
+	rather than letting frappe.db.get_single_value raise a "field does not exist".
+	"""
+	if not frappe.get_meta("HR Settings").has_field("allocate_leaves_from_contracts"):
+		return False
+
+	return bool(cint(frappe.db.get_single_value("HR Settings", "allocate_leaves_from_contracts")))
 
 
 @erpnext.allow_regional

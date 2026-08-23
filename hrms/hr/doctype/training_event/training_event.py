@@ -24,7 +24,11 @@ class TrainingEvent(Document):
 		amended_from: DF.Link | None
 		company: DF.Link | None
 		contact_number: DF.Data | None
+		cost: DF.Currency
+		cost_center: DF.Link | None
 		course: DF.Data | None
+		currency: DF.Link | None
+		delivery_mode: DF.Literal["On-site", "Remote", "E-learning"]
 		employee_emails: DF.SmallText | None
 		employees: DF.Table[TrainingEventEmployee]
 		end_time: DF.Datetime
@@ -38,6 +42,7 @@ class TrainingEvent(Document):
 		supplier: DF.Link | None
 		trainer_email: DF.Data | None
 		trainer_name: DF.Data | None
+		training_plan: DF.Link | None
 		training_program: DF.Link | None
 		type: DF.Literal["Seminar", "Theory", "Workshop", "Conference", "Exam", "Internet", "Self-Study"]
 	# end: auto-generated types

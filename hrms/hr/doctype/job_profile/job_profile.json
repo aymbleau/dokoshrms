@@ -1,0 +1,164 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:job_title",
+ "creation": "2026-07-28 09:00:00.000000",
+ "description": "Reference definition of a job: its mission, the grade it sits at and the skills it requires. Employees are linked to one, which is what makes skill gap analysis and succession planning possible.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "job_title",
+  "designation",
+  "job_family",
+  "column_break_details",
+  "department",
+  "employee_grade",
+  "is_key_position",
+  "is_active",
+  "section_mission",
+  "mission",
+  "section_skills",
+  "required_skills"
+ ],
+ "fields": [
+  {
+   "fieldname": "job_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Job Title",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "description": "Designation held by employees on this job.",
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Designation",
+   "options": "Designation"
+  },
+  {
+   "description": "Group of related jobs, e.g. Engineering, Finance, Sales.",
+   "fieldname": "job_family",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Job Family"
+  },
+  {
+   "fieldname": "column_break_details",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "employee_grade",
+   "fieldtype": "Link",
+   "label": "Employee Grade",
+   "options": "Employee Grade"
+  },
+  {
+   "default": "0",
+   "description": "Key positions are the ones a succession plan is expected for.",
+   "fieldname": "is_key_position",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Key Position"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "fieldname": "section_mission",
+   "fieldtype": "Section Break",
+   "label": "Mission"
+  },
+  {
+   "fieldname": "mission",
+   "fieldtype": "Text Editor",
+   "label": "Mission and Responsibilities"
+  },
+  {
+   "fieldname": "section_skills",
+   "fieldtype": "Section Break",
+   "label": "Required Skills"
+  },
+  {
+   "description": "Skills expected on this job, each with the level required. This is what an employee's declared skills are compared against.",
+   "fieldname": "required_skills",
+   "fieldtype": "Table",
+   "label": "Required Skills",
+   "options": "Job Profile Skill"
+  }
+ ],
+ "links": [
+  {
+   "link_doctype": "Succession Plan",
+   "link_fieldname": "job_profile"
+  }
+ ],
+ "modified": "2026-07-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Job Profile",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Employee"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "designation,job_family,department",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "job_title",
+ "track_changes": 1
+}

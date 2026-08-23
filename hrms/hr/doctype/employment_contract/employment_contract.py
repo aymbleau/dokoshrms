@@ -4,9 +4,9 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import flt, cint
+from frappe.utils import flt
 
-from hrms.hr.utils import allocate_earned_leaves
+from hrms.hr.utils import allocate_earned_leaves, allocate_leaves_from_contracts_enabled
 
 
 class EmploymentContract(Document):
@@ -25,7 +25,7 @@ class EmploymentContract(Document):
 
 	@frappe.whitelist()
 	def update_leaves(self):
-		if not cint(frappe.db.get_single_value("HR Settings", "allocate_leaves_from_contracts")):
+		if not allocate_leaves_from_contracts_enabled():
 			frappe.throw(_("Please allow leaves allocation from contracts in HR Settings"))
 
 		allocate_earned_leaves(contract=self.name)

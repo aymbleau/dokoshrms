@@ -33,7 +33,6 @@
    "type": "Card Break"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Salary Component",
@@ -44,7 +43,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Salary Structure",
@@ -55,7 +53,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Income Tax Slab",
@@ -66,7 +63,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Payroll Period",
@@ -77,7 +73,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Incentives",
@@ -86,7 +81,6 @@
    "type": "Card Break"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Additional Salary",
@@ -97,7 +91,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Employee Incentive",
@@ -119,7 +112,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Payroll Reports",
@@ -139,7 +131,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 1,
    "label": "Bank Remittance",
@@ -150,7 +141,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 1,
    "label": "Salary Payments Based On Payment Mode",
@@ -161,7 +151,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 1,
    "label": "Salary Payments via ECS",
@@ -172,7 +161,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 1,
    "label": "Income Tax Computation",
@@ -183,7 +171,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Deduction Reports",
@@ -192,7 +179,6 @@
    "type": "Card Break"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 1,
    "label": "Provident Fund Deductions",
@@ -203,7 +189,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 1,
    "label": "Professional Tax Deductions",
@@ -225,7 +210,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Accounting",
@@ -234,7 +218,6 @@
    "type": "Card Break"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Chart of Accounts",
@@ -256,7 +239,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Payment Entry",
@@ -278,7 +260,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Accounts Settings",
@@ -300,7 +281,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Currency",
@@ -320,7 +300,6 @@
    "type": "Card Break"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 1,
    "label": "General Ledger",
@@ -342,7 +321,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 1,
    "label": "Accounts Receivable",
@@ -353,7 +331,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Payroll",
@@ -363,7 +340,6 @@
    "type": "Card Break"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Salary Structure Assignment",
@@ -374,7 +350,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Bulk Salary Structure Assignment",
@@ -395,7 +370,6 @@
    "type": "Link"
   },
   {
-   "columns": 0,
    "hidden": 0,
    "is_query_report": 0,
    "label": "Payroll Entry",
@@ -416,7 +390,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-03-13 00:00:00.000000",
+ "modified": "2026-08-11 15:13:53.803768",
  "modified_by": "Administrator",
  "module": "Payroll",
  "name": "Payroll",

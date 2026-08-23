@@ -303,7 +303,11 @@ class LeaveAllocation(Document):
 		max_leaves_allowed = frappe.db.get_value("Leave Type", self.leave_type, "max_leaves_allowed")
 		if max_leaves_allowed and self.total_leaves_allocated > max_leaves_allowed:
 			self.total_leaves_allocated = max_leaves_allowed
-			self.unused_leaves = max_leaves_allowed - flt(self.new_leaves_allocated)
+			# It is the carry-forward that gets truncated, never the newly allocated leaves.
+			# @dokos: clamp at 0 — when new_leaves_allocated alone already exceeds the cap the
+			# subtraction went negative, which then propagated to the previous allocation's
+			# carry_forwarded_leaves_count and to the CF ledger entry as a negative balance.
+			self.unused_leaves = max(flt(max_leaves_allowed) - flt(self.new_leaves_allocated), 0)
 
 	def set_carry_forwarded_leaves_in_previous_allocation(self, on_cancel=False):
 		"""Set carry forwarded leaves in previous allocation"""

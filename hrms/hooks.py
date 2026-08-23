@@ -87,6 +87,16 @@ website_generators = ["Job Opening"]
 website_route_rules = [
 	{"from_route": "/hrms/<path:app_path>", "to_route": "hrms"},
 	{"from_route": "/hr/<path:app_path>", "to_route": "roster"},
+	{"from_route": "/dokosrh", "to_route": "dokosrh"},
+	{"from_route": "/dokosrh/<path:app_path>", "to_route": "dokosrh"},
+]
+
+# Send the legacy standalone roster URL to the roster view now hosted inside the
+# /dokosrh frontend. The old roster SPA (www/roster.*, public/roster) is kept in
+# place; only the entry URL is redirected.
+website_redirects = [
+	{"source": "/hr/roster", "target": "/dokosrh/roster"},
+	{"source": r"/hr/roster/(.*)", "target": "/dokosrh/roster"},
 ]
 # Jinja
 # ----------
@@ -112,6 +122,12 @@ setup_wizard_complete = "hrms.subscription_utils.update_erpnext_access"
 
 before_uninstall = "hrms.uninstall.before_uninstall"
 # after_uninstall = "hrms.uninstall.after_uninstall"
+
+# Disable / Enable
+# ----------------
+
+before_disable = "hrms.setup.before_disable"
+after_enable = "hrms.setup.after_enable"
 
 # Integration Setup
 # ------------------
@@ -140,13 +156,17 @@ before_app_uninstall = "hrms.setup.before_app_uninstall"
 # -----------
 # Permissions evaluated in scripted ways
 
-# permission_query_conditions = {
-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
-#
-# has_permission = {
-# 	"Event": "frappe.desk.doctype.event.event.has_permission",
-# }
+# The employee document vault is scoped per row, not per role: an employee sees
+# their own file only, and confidential documents are HR-Manager-only. Both hooks
+# are needed — the query condition covers list views and reports, has_permission
+# covers direct access to a single record.
+permission_query_conditions = {
+	"Employee Document": "hrms.hr.doctype.employee_document.employee_document.get_permission_query_conditions",
+}
+
+has_permission = {
+	"Employee Document": "hrms.hr.doctype.employee_document.employee_document.has_permission",
+}
 
 has_upload_permission = {"Employee": "erpnext.setup.doctype.employee.employee.has_upload_permission"}
 
@@ -239,6 +259,10 @@ doc_events = {
 	"Attendance Request": {"on_submit": "hrms.telemetry.on_attendance_request_submit"},
 	"Shift Request": {"on_submit": "hrms.telemetry.on_shift_request_submit"},
 	"Employee Checkin": {"after_insert": "hrms.telemetry.on_employee_checkin"},
+	"Payroll Entry": {"on_submit": "hrms.telemetry.on_payroll_entry_submit"},
+	"Job Offer": {"on_submit": "hrms.telemetry.on_job_offer_submit"},
+	"Appraisal": {"on_submit": "hrms.telemetry.on_appraisal_submit"},
+	"Interview": {"on_submit": "hrms.telemetry.on_interview_submit"},
 	# ---- Activation telemetry: post-install setup funnel (first-time milestones) ----
 	"Shift Type": {"after_insert": "hrms.telemetry.on_milestone_insert"},
 	"Leave Type": {"after_insert": "hrms.telemetry.on_milestone_insert"},
@@ -247,7 +271,6 @@ doc_events = {
 	"Appraisal Cycle": {"after_insert": "hrms.telemetry.on_milestone_insert"},
 	"Employee Onboarding": {"after_insert": "hrms.telemetry.on_milestone_insert"},
 	"Salary Slip": {"on_submit": "hrms.telemetry.on_milestone_submit"},
-	"Payroll Entry": {"on_submit": "hrms.telemetry.on_milestone_submit"},
 }
 
 # Scheduled Tasks
@@ -272,6 +295,7 @@ scheduler_events = {
 		"hrms.hr.doctype.interview.interview.send_daily_feedback_reminder",
 		"hrms.hr.doctype.shift_assignment.shift_assignment.mark_expired_shift_assignments_as_inactive",
 		"hrms.hr.doctype.job_opening.job_opening.close_expired_job_openings",
+		"hrms.hr.doctype.employee_document.employee_document.notify_expiring_documents",
 		"hrms.telemetry.capture_daily_attendance_pulse",
 	],
 	"daily_long": [

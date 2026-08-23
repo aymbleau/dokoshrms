@@ -9,6 +9,7 @@ hrms/docs/current
 node_modules/
 dist/
 __pycache__/
+*.d.ts
 
 # build/
 .vscode
@@ -20,6 +21,8 @@ hrms/public/frontend
 hrms/www/hrms.html
 hrms/public/roster
 hrms/www/roster.html
+hrms/public/dokosrh
+hrms/www/dokosrh.html
 hrms/locale/main.pot
 
 # Translations
