@@ -124,6 +124,8 @@ import hrms.hr.doctype.department_approver.department_approver as department_app
 import hrms.hr.doctype.job_applicant.job_applicant as job_applicant
 import hrms.hr.doctype.leave_application.leave_application as leave_application
 import hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry as leave_ledger_entry
+import hrms.hr.report.vehicle_expenses.vehicle_expenses as vehicle_expenses
+import hrms.overrides.employee_master as employee_master
 import hrms.patches.dokos.v5_0.sync_permission_type_columns as sync_permission_type_columns
 import hrms.patches.v15_0.add_leave_type_permission_for_ess as add_leave_type_permission_for_ess
 
