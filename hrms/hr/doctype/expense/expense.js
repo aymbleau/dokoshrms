@@ -26,15 +26,15 @@ frappe.ui.form.on("Expense", {
 				frappe.model.open_mapped_doc({
 					method: "hrms.hr.doctype.expense.expense.make_expense_claim",
 					frm: frm,
-					freeze_message: __("Creating Expense Claim ...")
-				})
-			})
+					freeze_message: __("Creating Expense Claim ..."),
+				});
+			});
 		}
 
 		frm.trigger("show_file_preview");
 
 		if (!frm.doc.employee && frappe.boot.user.employee) {
-			frm.set_value("employee", frappe.boot.user.employee)
+			frm.set_value("employee", frappe.boot.user.employee);
 		}
 
 		frm.trigger("recalc");
@@ -94,8 +94,10 @@ frappe.ui.form.on("Expense", {
 			$preview = $(`<div class="img_preview">
 				<img
 					class="img-responsive"
+					style="max-width:100%; max-height:512px; height:auto; object-fit:contain; cursor:pointer;"
 					src="${frappe.utils.escape_html(file_url)}"
 					onerror="${frm.toggle_display("receipt_preview", false)}"
+					onclick="window.open(this.src)"
 				/>
 			</div>`);
 		} else if (frappe.utils.is_video_file(file_url)) {
@@ -139,22 +141,31 @@ frappe.ui.form.on("Expense", {
 	},
 
 	async calculate_total(frm) {
-		frm.doc.expense_details.map(d => {
+		frm.doc.expense_details.map((d) => {
 			tax_rate = (d.tax_rate || 0) / 100.0;
 			net_amount = d.amount / (1 + tax_rate) || 0.0;
 			tax_amount = (d.amount / (1 + tax_rate)) * tax_rate || 0.0;
-			frappe.model.set_value(d.doctype, d.name, "net_amount", net_amount)
-			frappe.model.set_value(d.doctype, d.name, "tax_amount", tax_amount)
-		})
+			frappe.model.set_value(d.doctype, d.name, "net_amount", net_amount);
+			frappe.model.set_value(d.doctype, d.name, "tax_amount", tax_amount);
+		});
 
-		frm.set_value("grand_total", frm.doc.expense_details.reduce((acc, row) => acc + row.amount, 0)); // TTC
-		frm.set_value("net_amount", frm.doc.expense_details.reduce((acc, row) => acc + row.net_amount, 0)); // TTC
-		frm.set_value("tax_amount", frm.doc.expense_details.reduce((acc, row) => acc + row.tax_amount, 0)); // TTC
+		frm.set_value(
+			"grand_total",
+			frm.doc.expense_details.reduce((acc, row) => acc + row.amount, 0),
+		); // TTC
+		frm.set_value(
+			"net_amount",
+			frm.doc.expense_details.reduce((acc, row) => acc + row.net_amount, 0),
+		); // TTC
+		frm.set_value(
+			"tax_amount",
+			frm.doc.expense_details.reduce((acc, row) => acc + row.tax_amount, 0),
+		); // TTC
 	},
 
 	company(frm) {
 		erpnext.accounts.dimensions.update_dimension(frm, frm.doctype);
-	}
+	},
 });
 
 async function get_vat_rate(frm, expense_type) {
