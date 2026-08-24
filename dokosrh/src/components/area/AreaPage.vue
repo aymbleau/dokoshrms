@@ -126,18 +126,20 @@ function handleHeaderAction(action) {
 			:title="area.label || area.header?.eyebrow"
 			:back-to="!isDashboard ? { name: area.routeName } : null"
 		>
-			<Button
-				v-for="action in area.header?.actions || []"
-				:key="action.key"
-				:appearance="action.primary ? 'solid' : 'minimal'"
-				@click="action.key === 'refresh' ? refreshSummary() : handleHeaderAction(action)"
-			>
-				<template #prefix>
-					<FeatherIcon v-if="action.icon" :name="action.icon" class="h-4 w-4" />
-				</template>
+			<div class="flex items-center flex-wrap gap-2">
+				<Button
+					v-for="action in area.header?.actions || []"
+					:key="action.key"
+					:appearance="action.primary ? 'solid' : 'minimal'"
+					@click="action.key === 'refresh' ? refreshSummary() : handleHeaderAction(action)"
+				>
+					<template #prefix>
+						<FeatherIcon v-if="action.icon" :name="action.icon" class="h-4 w-4" />
+					</template>
 
-				{{ action.label }}
-			</Button>
+					{{ action.label }}
+				</Button>
+			</div>
 		</BHeader>
 
 		<!-- Decorative hero card + KPI -->

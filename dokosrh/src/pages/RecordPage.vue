@@ -17,6 +17,8 @@ import AppErrorState from "@/components/AppErrorState.vue";
 import EmployeeDetail from "@/components/employee/EmployeeDetail.vue";
 import EmployeeSkillsTab from "@/components/employee/EmployeeSkillsTab.vue";
 import InterviewDetail from "@/components/interview/InterviewDetail.vue";
+import TrainingEventDetail from "@/components/training/TrainingEventDetail.vue";
+import TrainingRequestDetail from "@/components/training/TrainingRequestDetail.vue";
 import RecordChildTable from "@/components/record/RecordChildTable.vue";
 import RecordActivitySidebar from "@/components/record/RecordActivitySidebar.vue";
 import RecordComments from "@/components/record/RecordComments.vue";
@@ -56,14 +58,15 @@ const BESPOKE_PAGES = {
 	Employee: EmployeeDetail,
 	"Employee Skill Map": EmployeeSkillsTab,
 	Interview: InterviewDetail,
+	"Training Request": TrainingRequestDetail,
+	"Training Event": TrainingEventDetail,
 };
 const bespokePage = computed(() => BESPOKE_PAGES[doctype.value] || null);
 
 // Bespoke pages that render their own richer sidebar inside the page keep the
 // generic comments+versions column out, along with the grid column it lives in.
-const usesGenericActivity = computed(
-	() => doctype.value !== "Interview" && doctype.value !== "Employee",
-);
+const BESPOKE_WITH_OWN_SIDEBAR = ["Employee", "Interview", "Training Request", "Training Event"];
+const usesGenericActivity = computed(() => !BESPOKE_WITH_OWN_SIDEBAR.includes(doctype.value));
 
 // Bumped after a bespoke panel changes related data server-side (e.g. a new
 // Interview Feedback), to force the "Feedback" related panel to refetch — it has
@@ -220,7 +223,7 @@ watch(
 
 <template>
 	<BPage>
-		<BHeader v-if="doctype !== 'Interview' && doctype !== 'Employee'" :title="heroTitle" :back-to="true">
+		<BHeader v-if="usesGenericActivity" :title="heroTitle" :back-to="true">
 			<Button
 				v-if="deskUrl"
 				:link="deskUrl"

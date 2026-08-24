@@ -10,6 +10,7 @@ generic Frappe document/list resources.
 """
 
 import frappe
+from erpnext.setup.utils import get_exchange_rate
 from frappe.query_builder.functions import Count
 from frappe.utils import add_days, add_months, cint, flt, getdate, now_datetime, today
 
@@ -176,11 +177,20 @@ def create_expense_claim(
 	if isinstance(expenses, str):
 		expenses = frappe.parse_json(expenses)
 
+	# currency/exchange_rate are mandatory on Expense Claim but only filled by the
+	# Desk form (fetch_from + set_exchange_rate JS). Replicate both server-side:
+	# the claim currency is the employee's salary currency and the rate defaults
+	# to 1 against the company currency.
+	company_currency = frappe.db.get_value("Company", company, "default_currency")
+	currency = frappe.db.get_value("Employee", employee, "salary_currency") or company_currency
+
 	doc = frappe.get_doc(
 		{
 			"doctype": "Expense Claim",
 			"employee": employee,
 			"company": company,
+			"currency": currency,
+			"exchange_rate": get_exchange_rate(currency, company_currency),
 			"posting_date": today(),
 			"expense_approver": expense_approver,
 			"cost_center": cost_center,
