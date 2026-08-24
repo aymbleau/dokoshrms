@@ -3,7 +3,18 @@
 // Driven by hrms.api.dokosrh.get_dashboard.
 import { computed } from "vue";
 import { useRouter } from "vue-router";
-import { Plus, Calendar, CreditCard, ClipboardCheck, ArrowRight } from "lucide-vue-next";
+import { createResource } from "frappe-ui";
+import {
+	Plus,
+	Calendar,
+	CreditCard,
+	ClipboardCheck,
+	ClipboardList,
+	BookOpen,
+	Monitor,
+	MapPin,
+	ArrowRight,
+} from "lucide-vue-next";
 import { session } from "@/data/session";
 import { dashboard } from "@/data/dashboard";
 import { formatDate, formatDateRange, formatNumber, formatAmount } from "@/utils/format";
@@ -30,10 +41,32 @@ const pendingApprovals = computed(() => data.value.pending_approvals_count || 0)
 const team = computed(() => data.value.team);
 const onLeaveToday = computed(() => team.value?.on_leave_today || []);
 
+// The employee's training journey powers the "Your actions" and "Upcoming"
+// sections. Same endpoint as My Training, so the counts can never disagree.
+const myTraining = createResource({
+	url: "hrms.api.dokosrh.get_my_training",
+	auto: true,
+});
+
+const trainingStats = computed(() => myTraining.data?.stats || {});
+
+const toEvaluateCount = computed(() => trainingStats.value.to_evaluate || 0);
+
+// get_my_training orders events newest-first; a chronological "Upcoming" reads
+// better, and capping at three keeps it a teaser rather than a list page.
+const upcomingTrainings = computed(() =>
+	[...(myTraining.data?.upcoming || [])]
+		.filter((event) => event.start_time)
+		.sort((a, b) => new Date(a.start_time) - new Date(b.start_time))
+		.slice(0, 3),
+);
+
 const quickActions = computed(() => {
 	const actions = [
 		{ label: __("Request leave"), icon: Calendar, to: { name: "MyLeave" } },
 		{ label: __("New expense"), icon: CreditCard, to: { name: "MyExpenses" } },
+		{ label: __("My Training"), icon: BookOpen, to: { name: "MyTraining" } },
+		{ label: __("My HR Requests"), icon: ClipboardList, to: { name: "MyRequests" } },
 	];
 	if (session.isHR) {
 		actions.push({ label: __("Open roster"), icon: Plus, to: { name: "Roster" } });
@@ -67,7 +100,7 @@ const quickActions = computed(() => {
 			</div>
 
 			<p class="mt-1 text-sm text-ink-gray-5">
-				{{ __("Find your requests, leave, expenses, and useful everyday information.") }}
+				{{ __("Here's what's happening today") }}
 			</p>
 		</div>
 
@@ -87,6 +120,75 @@ const quickActions = computed(() => {
 					{{ action.label }}
 				</button>
 			</section>
+
+			<!-- Your actions -->
+			<SectionCard v-if="toEvaluateCount" :title="__('Your actions')">
+				<button
+					type="button"
+					class="flex w-full items-center justify-between rounded-lg text-left transition hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+					@click="router.push({ name: 'MyTraining', params: { tab: 'to-evaluate' } })"
+				>
+					<div class="flex items-center gap-3">
+						<span class="rounded-md bg-orange-50 p-2 text-orange-600">
+							<ClipboardCheck class="h-5 w-5" />
+						</span>
+
+						<div>
+							<div class="text-sm font-semibold text-ink-gray-9">
+								{{ __("Training feedback") }}
+							</div>
+
+							<div class="text-xs text-ink-gray-5">
+								{{
+									__("{0} training(s) waiting for your feedback", [toEvaluateCount])
+								}}
+							</div>
+						</div>
+					</div>
+
+					<ArrowRight class="h-4 w-4 text-ink-gray-4" />
+				</button>
+			</SectionCard>
+
+			<!-- Upcoming -->
+			<SectionCard v-if="upcomingTrainings.length" :title="__('Upcoming')">
+				<template #actions>
+					<RouterLink
+						:to="{ name: 'MyTraining', params: { tab: 'upcoming' } }"
+						class="inline-flex items-center gap-1 text-xs text-ink-gray-5 hover:text-ink-gray-8"
+					>
+						{{ __("View all") }}
+						<ArrowRight class="h-3.5 w-3.5" />
+					</RouterLink>
+				</template>
+
+				<ul class="space-y-2">
+					<li
+						v-for="event in upcomingTrainings"
+						:key="event.name"
+						class="flex items-center justify-between gap-3 rounded-lg border border-outline-gray-2 px-3 py-2"
+					>
+						<div class="min-w-0">
+							<div class="truncate text-sm font-medium text-ink-gray-9">
+								{{ event.event_name }}
+							</div>
+
+							<div class="text-xs text-ink-gray-5">
+								{{ formatDate(event.start_time) }}
+							</div>
+						</div>
+
+						<div class="flex shrink-0 items-center gap-1.5 text-xs text-ink-gray-5">
+							<Monitor v-if="event.delivery_mode === 'Online'" class="h-3.5 w-3.5" />
+							<MapPin v-else class="h-3.5 w-3.5" />
+
+							<span class="max-w-[10rem] truncate">
+								{{ event.location || __("Not set") }}
+							</span>
+						</div>
+					</li>
+				</ul>
+			</SectionCard>
 
 			<!-- Team overview (HR/Admin and managers) -->
 			<SectionCard v-if="team?.is_manager_view" :title="__('Team')">
