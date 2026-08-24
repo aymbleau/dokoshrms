@@ -247,14 +247,28 @@ async function addParticipant() {
 
 const submitResource = createResource({ url: "frappe.client.submit" });
 
+const submitting = ref(false);
+
 async function submitEvent() {
 	if (!window.confirm(__("Submit this training event? It will become read-only."))) return;
+	submitting.value = true;
 	try {
-		await submitResource.submit({ doc: { doctype: "Training Event", name: eventName.value } });
+		// frappe.client.submit rebuilds the doc from the payload and compares its
+		// `modified` against the database, so the COMPLETE document must be sent:
+		// a bare {doctype, name} payload yields modified=None and always trips
+		// TimestampMismatchError. Fetching right before submitting keeps Frappe's
+		// optimistic-concurrency check meaningful (a real concurrent write still fails).
+		const fullDoc = await call("frappe.client.get", {
+			doctype: "Training Event",
+			name: eventName.value,
+		});
+		await submitResource.submit({ doc: fullDoc });
 		toast.success(__("Event submitted"));
 		emit("refresh");
 	} catch {
 		toast.error(errorMessage(submitResource.error) || __("Could not submit event"));
+	} finally {
+		submitting.value = false;
 	}
 }
 
@@ -445,7 +459,7 @@ function durationLabel() {
 						v-if="isDraft && canSubmit"
 						variant="solid"
 						size="sm"
-						:loading="submitResource.loading"
+						:loading="submitting"
 						@click="submitEvent"
 					>
 						{{ __("Submit") }}

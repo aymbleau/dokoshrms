@@ -197,6 +197,12 @@ export const trainingArea = {
 				fields: ["name", "training_event", "docstatus"],
 				orderBy: "creation desc",
 				newLabel: __("New result"),
+				// The backend rejects results for non-submitted sessions
+				// ("Training Event must be submitted"), so only offer those.
+				fieldFilters: { training_event: { docstatus: 1 } },
+				fieldHelp: {
+					training_event: __("Only submitted training sessions can have results or feedback."),
+				},
 				columns: [{ key: "training_event", label: __("Session") }],
 			},
 		},
@@ -208,6 +214,10 @@ export const trainingArea = {
 				fields: ["name", "employee_name", "training_event", "course"],
 				orderBy: "creation desc",
 				newLabel: __("New feedback"),
+				fieldFilters: { training_event: { docstatus: 1 } },
+				fieldHelp: {
+					training_event: __("Only submitted training sessions can have results or feedback."),
+				},
 				columns: [
 					{ key: "employee_name", label: __("Employee") },
 					{ key: "training_event", label: __("Session") },
