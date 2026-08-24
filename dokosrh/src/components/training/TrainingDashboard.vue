@@ -38,6 +38,55 @@ const planningEvents = computed(() => upcomingEvents.value.slice(1, 5));
 const planningRequests = computed(() => pendingRequests.value.slice(0, 4));
 
 /* -------------------------------------------------------------------------- */
+/* Navigation                                                                 */
+/* -------------------------------------------------------------------------- */
+
+// Destinations reuse the area's own tab routes — the same pattern the summary
+// widgets in areas/training.js already rely on. No new route is introduced.
+const openTab = (tab, query = {}) => {
+	router.push({ name: "Training", params: { tab }, query });
+};
+
+// One entry per watchlist row; every row leads where its number can be acted on.
+const watchlistItems = computed(() => [
+	{
+		key: "requests",
+		icon: "clock",
+		iconClass: "text-orange-500",
+		value: stats.value.open_requests || 0,
+		label: __("pending requests"),
+		description: __("Require HR action"),
+		route: { name: "Training", params: { tab: "requests" }, query: { status: "Open" } },
+	},
+	{
+		key: "mandatory",
+		icon: "users",
+		iconClass: "text-blue-500",
+		value: stats.value.mandatory_participants || 0,
+		label: __("mandatory participants"),
+		description: __("On upcoming sessions"),
+		route: {
+			name: "Training",
+			params: { tab: "events" },
+			query: { event_status: "Scheduled" },
+		},
+	},
+	{
+		key: "sessions",
+		icon: "calendar",
+		iconClass: "text-gray-500",
+		value: stats.value.upcoming_events || 0,
+		label: __("upcoming sessions"),
+		description: __("Schedule for the coming weeks"),
+		route: {
+			name: "Training",
+			params: { tab: "events" },
+			query: { event_status: "Scheduled" },
+		},
+	},
+]);
+
+/* -------------------------------------------------------------------------- */
 /* Budget                                                                     */
 /* -------------------------------------------------------------------------- */
 
@@ -143,42 +192,6 @@ const openTrainingRequest = (request) => {
 const reload = () => {
 	dashboard.reload();
 };
-
-/* -------------------------------------------------------------------------- */
-/* Alerts                                                                     */
-/* -------------------------------------------------------------------------- */
-
-const alertTheme = (type) => {
-	return (
-		{
-			danger: {
-				icon: "alert-circle",
-				iconClass: "text-red-600 bg-red-50",
-				titleClass: "text-red-900",
-			},
-			warning: {
-				icon: "clock",
-				iconClass: "text-orange-600 bg-orange-50",
-				titleClass: "text-gray-900",
-			},
-			info: {
-				icon: "shield",
-				iconClass: "text-blue-600 bg-blue-50",
-				titleClass: "text-gray-900",
-			},
-		}[type] || {
-			icon: "info",
-			iconClass: "text-gray-600 bg-gray-50",
-			titleClass: "text-gray-900",
-		}
-	);
-};
-
-const openAlert = (alert) => {
-	if (!alert?.route) return;
-
-	window.location.href = `/dokosrh${alert.route}`;
-};
 </script>
 
 <template>
@@ -211,8 +224,13 @@ const openAlert = (alert) => {
 
 			<Card
 				v-if="featuredEvent"
-				class="cursor-pointer overflow-hidden !rounded-2xl transition hover:shadow-md"
+				class="cursor-pointer overflow-hidden !rounded-2xl transition hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+				role="button"
+				tabindex="0"
+				:aria-label="__('Open session {0}', [featuredEvent.event_name])"
 				@click="openTrainingEvent(featuredEvent)"
+				@keydown.enter.prevent="openTrainingEvent(featuredEvent)"
+				@keydown.space.prevent="openTrainingEvent(featuredEvent)"
 			>
 				<div class="border-b border-gray-100 px-5 py-4 sm:px-6">
 					<div class="flex items-center justify-between gap-3">
@@ -380,60 +398,33 @@ const openAlert = (alert) => {
 				</div>
 
 				<div class="divide-y divide-gray-100">
-					<!-- DEMANDES -->
-
-					<div class="flex gap-3 px-5 py-4">
-						<div class="mt-0.5 text-orange-500">
-							<FeatherIcon name="clock" class="h-4 w-4" />
+					<button
+						v-for="item in watchlistItems"
+						:key="item.key"
+						type="button"
+						class="flex w-full gap-3 px-5 py-4 text-left transition hover:bg-gray-50 focus-visible:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+						@click="router.push(item.route)"
+					>
+						<div class="mt-0.5" :class="item.iconClass">
+							<FeatherIcon :name="item.icon" class="h-4 w-4" />
 						</div>
 
 						<div class="min-w-0 flex-1">
 							<p class="text-sm font-medium text-gray-900">
-								{{ stats.open_requests || 0 }}
-								{{ __("pending requests") }}
+								{{ item.value }}
+								{{ item.label }}
 							</p>
 
 							<p class="mt-1 text-xs text-gray-500">
-								{{ __("Require HR action") }}
+								{{ item.description }}
 							</p>
 						</div>
-					</div>
-				</div>
-				<!-- PARTICIPANTS -->
 
-				<div class="flex gap-3 px-5 py-4">
-					<div class="mt-0.5 text-blue-500">
-						<FeatherIcon name="users" class="h-4 w-4" />
-					</div>
-
-					<div class="min-w-0 flex-1">
-						<p class="text-sm font-medium text-gray-900">
-							{{ stats.mandatory_participants || 0 }}
-							{{ __("mandatory participants") }}
-						</p>
-
-						<p class="mt-1 text-xs text-gray-500">
-							{{ __("On upcoming sessions") }}
-						</p>
-					</div>
-				</div>
-
-				<!-- SESSIONS -->
-
-				<div class="flex gap-3 px-5 py-4">
-					<div class="mt-0.5 text-gray-500">
-						<FeatherIcon name="calendar" class="h-4 w-4" />
-					</div>
-					<div class="min-w-0 flex-1">
-						<p class="text-sm font-medium text-gray-900">
-							{{ stats.upcoming_events || 0 }}
-							{{ __("upcoming sessions") }}
-						</p>
-
-						<p class="mt-1 text-xs text-gray-500">
-							{{ __("Schedule for the coming weeks") }}
-						</p>
-					</div>
+						<FeatherIcon
+							name="arrow-right"
+							class="mt-1 h-4 w-4 shrink-0 text-gray-300"
+						/>
+					</button>
 				</div>
 			</Card>
 		</div>
@@ -456,7 +447,7 @@ const openAlert = (alert) => {
 					</h2>
 				</div>
 
-				<Button appearance="minimal" size="sm">
+				<Button appearance="minimal" size="sm" @click="openTab('requests')">
 					{{ __("View all requests") }}
 
 					<template #suffix>
@@ -469,8 +460,12 @@ const openAlert = (alert) => {
 				<div
 					v-for="request in planningRequests"
 					:key="request.name"
-					class="flex cursor-pointer items-center gap-4 px-5 py-4 transition hover:bg-gray-50 sm:px-6"
+					class="flex cursor-pointer items-center gap-4 px-5 py-4 transition hover:bg-gray-50 focus-visible:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 sm:px-6"
+					role="button"
+					tabindex="0"
 					@click="openTrainingRequest(request)"
+					@keydown.enter.prevent="openTrainingRequest(request)"
+					@keydown.space.prevent="openTrainingRequest(request)"
 				>
 					<BAvatar :label="request.employee_name" size="sm" />
 
@@ -527,12 +522,16 @@ const openAlert = (alert) => {
 				</div>
 
 				<div v-if="planningEvents.length" class="divide-y divide-gray-100">
-					<div
-						v-for="event in planningEvents"
-						:key="event.name"
-						class="flex cursor-pointer items-center gap-4 px-5 py-4 transition hover:bg-gray-50"
-						@click="openTrainingEvent(event)"
-					>
+				<div
+					v-for="event in planningEvents"
+					:key="event.name"
+					class="flex cursor-pointer items-center gap-4 px-5 py-4 transition hover:bg-gray-50 focus-visible:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+					role="button"
+					tabindex="0"
+					@click="openTrainingEvent(event)"
+					@keydown.enter.prevent="openTrainingEvent(event)"
+					@keydown.space.prevent="openTrainingEvent(event)"
+				>
 						<div
 							class="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl bg-blue-50"
 						>
@@ -576,7 +575,15 @@ const openAlert = (alert) => {
 
 			<!-- BUDGET -->
 
-			<Card class="overflow-hidden !rounded-2xl">
+			<Card
+				class="cursor-pointer overflow-hidden !rounded-2xl transition hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+				role="button"
+				tabindex="0"
+				:aria-label="__('Open training plans and budgets')"
+				@click="openTab('plans')"
+				@keydown.enter.prevent="openTab('plans')"
+				@keydown.space.prevent="openTab('plans')"
+			>
 				<div class="border-b border-gray-100 px-5 py-4">
 					<p class="text-xs font-semibold uppercase tracking-wider text-gray-400">
 						{{ __("Training budget") }}
@@ -641,6 +648,16 @@ const openAlert = (alert) => {
 								{{ formatAmount(budget.remaining_budget) }}
 							</p>
 						</div>
+					</div>
+
+					<div class="mt-4 flex justify-end border-t border-gray-100 pt-3">
+						<Button appearance="minimal" size="sm" @click.stop="openTab('plans')">
+							{{ __("View plans") }}
+
+							<template #suffix>
+								<FeatherIcon name="arrow-right" class="h-4 w-4" />
+							</template>
+						</Button>
 					</div>
 				</div>
 			</Card>
