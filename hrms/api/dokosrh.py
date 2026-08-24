@@ -10,9 +10,10 @@ generic Frappe document/list resources.
 """
 
 import frappe
-from erpnext.setup.utils import get_exchange_rate
 from frappe.query_builder.functions import Count
 from frappe.utils import add_days, add_months, cint, flt, getdate, now_datetime, today
+
+from erpnext.setup.utils import get_exchange_rate
 
 from hrms.api import (
 	get_attendance_requests,
@@ -1257,7 +1258,7 @@ _EDITABLE_FIELD_TYPES = frozenset(
 		"Date",
 		"Datetime",
 		"Time",
-  		"Rating",
+		"Rating",
 	}
 )
 
@@ -3744,6 +3745,15 @@ def get_my_training() -> dict:
 
 		# Session officiellement terminée
 		elif event.event_status == "Completed":
+			completed.append(event)
+
+		# Session planifiée dont la date est déjà passée mais jamais clôturée manuellement
+		elif (
+			event.event_status == "Scheduled"
+			and start_time
+			and start_time < now
+			and (not end_time or end_time < now)
+		):
 			completed.append(event)
 
 	this_year_events = [
