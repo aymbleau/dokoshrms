@@ -224,6 +224,14 @@ const showDialog = ref(false);
 const editName = ref(null);
 const editReadonly = ref(false);
 
+// Optional per-field overrides from the tab config (link filters, helper text)
+// for the generic create/edit dialog. Only bound when present so bespoke
+// dialogs never receive props they don't declare.
+const dialogExtras = computed(() => ({
+	...(props.config.fieldFilters && { fieldFilters: props.config.fieldFilters }),
+	...(props.config.fieldHelp && { fieldHelp: props.config.fieldHelp }),
+}));
+
 function openNew() {
 	editName.value = null;
 	editReadonly.value = false;
@@ -376,6 +384,6 @@ watch(
 		</div>
 
 		<component :is="dialogComponent" v-model="showDialog" :doctype="config.doctype" :name="editName"
-			:readonly="editReadonly" @submitted="onSubmitted" />
+			:readonly="editReadonly" v-bind="dialogExtras" @submitted="onSubmitted" />
 	</div>
 </template>

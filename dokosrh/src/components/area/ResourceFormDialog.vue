@@ -51,6 +51,18 @@ const props = defineProps({
 		type: Object,
 		default: () => ({}),
 	},
+
+	// Per-fieldname overrides for the generic dialog: link search filters and
+	// helper text rendered under the control (see ProfileFieldControl).
+	fieldFilters: {
+		type: Object,
+		default: null,
+	},
+
+	fieldHelp: {
+		type: Object,
+		default: null,
+	},
 });
 
 
@@ -412,7 +424,9 @@ async function save() {
 							uploader ci-dessous.
 						-->
 						<ProfileFieldControl v-if="field.fieldtype !== 'Attach'" :field="field"
-							v-model="form[field.fieldname]" />
+							v-model="form[field.fieldname]"
+							:filters="fieldFilters?.[field.fieldname]"
+							:description="fieldHelp?.[field.fieldname]" />
 
 					</template>
 
