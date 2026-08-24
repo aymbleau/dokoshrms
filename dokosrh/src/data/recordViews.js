@@ -1070,6 +1070,49 @@ recordViews["Training Event"] = {
 	],
 };
 
+recordViews["Training Feedback"] = {
+	hero: { subtitle: ["employee_name", "event_name"] },
+	figures: [
+		{ key: "trainer_name", label: __("Trainer"), from: "field" },
+		{ key: "department", label: __("Department"), from: "field" },
+	],
+	sections: { rename: { _main: __("Feedback") } },
+	// Both relationships point AT this feedback (Employee.name = employee,
+	// Training Event.name = training_event), so the `link` shorthand — which
+	// matches a field on the related doctype against THIS record's name — does
+	// not apply; filters() expresses each back-reference directly.
+	related: [
+		{
+			key: "employee",
+			label: __("Employee"),
+			doctype: "Employee",
+			filters: (rec) => ({ name: rec.employee || "__none__" }),
+			fields: ["name", "employee_name", "designation", "department"],
+			columns: [
+				{ key: "employee_name", label: __("Employee") },
+				{ key: "designation", label: __("Designation") },
+				{ key: "department", label: __("Department") },
+			],
+			limit: 5,
+		},
+		{
+			key: "session",
+			label: __("Training session"),
+			doctype: "Training Event",
+			filters: (rec) => ({ name: rec.training_event || "__none__" }),
+			fields: ["name", "event_name", "start_time", "training_program", "event_status"],
+			columns: [
+				{ key: "event_name", label: __("Session") },
+				{ key: "training_program", label: __("Programme") },
+				{ key: "start_time", label: __("Starts"), type: "datetime" },
+				{ key: "event_status", label: __("Status") },
+			],
+			statusField: "event_status",
+			limit: 5,
+		},
+	],
+};
+
 export function recordView(doctype) {
 	return recordViews[doctype] || {};
 }
