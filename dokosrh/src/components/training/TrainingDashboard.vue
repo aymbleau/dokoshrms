@@ -90,13 +90,19 @@ const watchlistItems = computed(() => [
 /* Budget                                                                     */
 /* -------------------------------------------------------------------------- */
 
+// Same definition as the server (TrainingPlan.calculate_budget): consumption is
+// whichever of committed and spent is larger — never their sum, which would
+// double-count a delivered line.
 const budgetPercentage = computed(() => {
 	const total = Number(budget.value.total_budget || 0);
-	const spent = Number(budget.value.spent_amount || 0);
+	const consumed = Math.max(
+		Number(budget.value.committed_amount || 0),
+		Number(budget.value.spent_amount || 0),
+	);
 
 	if (!total) return 0;
 
-	return Math.min(Math.round((spent / total) * 100), 100);
+	return Math.round((consumed / total) * 100);
 });
 
 /* -------------------------------------------------------------------------- */
@@ -589,8 +595,10 @@ const reload = () => {
 						{{ __("Training budget") }}
 					</p>
 
+					<!-- The aggregate covers every plan regardless of fiscal year,
+					     so the heading must not claim the current year. -->
 					<h2 class="mt-1 text-lg font-semibold text-gray-900">
-						{{ new Date().getFullYear() }}
+						{{ __("All plans") }}
 					</h2>
 				</div>
 
@@ -614,7 +622,7 @@ const reload = () => {
 					<div class="mt-5 h-3 overflow-hidden rounded-full bg-gray-100">
 						<div
 							class="h-full rounded-full bg-blue-500 transition-all duration-700"
-							:style="{ width: `${budgetPercentage}%` }"
+							:style="{ width: `${Math.min(budgetPercentage, 100)}%` }"
 						></div>
 					</div>
 
