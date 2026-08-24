@@ -19,12 +19,7 @@ import { BAvatar, BBadge } from "dokos-ui";
 import StatusBadge from "@/components/StatusBadge.vue";
 import EmployeeActivitySidebar from "@/components/employee/EmployeeActivitySidebar.vue";
 import LeaveRequestDialog from "@/components/leave/LeaveRequestDialog.vue";
-import {
-	employeeFile,
-	cachedTab,
-	fetchEmployeeFile,
-	fetchEmployeeTab,
-} from "@/data/employeeFile";
+import { employeeFile, cachedTab, fetchEmployeeFile, fetchEmployeeTab } from "@/data/employeeFile";
 import { session } from "@/data/session";
 import { detailRoute, hasDetailPage, recordRoute } from "@/utils/recordRoute";
 import { formatDate, formatDateRange, formatNumber } from "@/utils/format";
@@ -144,7 +139,9 @@ const talentPayload = computed(() => cachedTab(employeeId.value, "talent"));
 const contractPayload = computed(() => cachedTab(employeeId.value, "contract"));
 
 const activityLoading = computed(() =>
-	["skills", "leave", "training", "talent", "contract"].some((key) => tabState[key] === "loading"),
+	["skills", "leave", "training", "talent", "contract"].some(
+		(key) => tabState[key] === "loading",
+	),
 );
 
 // ── Skills ──────────────────────────────────────────────────────────────────
@@ -342,7 +339,9 @@ async function saveStatus() {
 		<!-- Main card -->
 		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
 			<!-- Card header -->
-			<div class="flex items-start justify-between gap-4 border-b border-outline-gray-2 p-4 sm:p-5">
+			<div
+				class="flex items-start justify-between gap-4 border-b border-outline-gray-2 p-4 sm:p-5"
+			>
 				<div class="flex items-start gap-3">
 					<BAvatar :label="initials || '?'" :image="image" size="lg" />
 					<div class="min-w-0">
@@ -361,7 +360,12 @@ async function saveStatus() {
 					</div>
 				</div>
 				<div class="flex shrink-0 items-center gap-2">
-					<Button v-if="isSelf" variant="solid" size="sm" @click="showLeaveDialog = true">
+					<Button
+						v-if="isSelf"
+						variant="solid"
+						size="sm"
+						@click="showLeaveDialog = true"
+					>
 						{{ __("Request leave") }}
 					</Button>
 					<Dropdown v-if="headerActions.length" :options="headerActions">
@@ -382,7 +386,9 @@ async function saveStatus() {
 				<div>
 					<!-- Employment -->
 					<section class="border-b border-outline-gray-2 p-4 sm:p-5">
-						<h4 class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+						<h4
+							class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+						>
 							{{ __("Employment") }}
 						</h4>
 						<dl class="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
@@ -410,8 +416,12 @@ async function saveStatus() {
 								<dd class="mt-0.5 text-sm text-ink-gray-8">{{ company }}</dd>
 							</div>
 							<div v-if="employmentType">
-								<dt class="text-xs text-ink-gray-5">{{ __("Employment Type") }}</dt>
-								<dd class="mt-0.5 text-sm text-ink-gray-8">{{ employmentType }}</dd>
+								<dt class="text-xs text-ink-gray-5">
+									{{ __("Employment Type") }}
+								</dt>
+								<dd class="mt-0.5 text-sm text-ink-gray-8">
+									{{ employmentType }}
+								</dd>
 							</div>
 							<div v-if="grade">
 								<dt class="text-xs text-ink-gray-5">{{ __("Grade") }}</dt>
@@ -422,22 +432,30 @@ async function saveStatus() {
 								<dd class="mt-0.5 text-sm text-ink-gray-8">{{ branch }}</dd>
 							</div>
 							<div v-if="dateOfJoining">
-								<dt class="text-xs text-ink-gray-5">{{ __("Date of Joining") }}</dt>
+								<dt class="text-xs text-ink-gray-5">
+									{{ __("Date of Joining") }}
+								</dt>
 								<dd class="mt-0.5 text-sm text-ink-gray-8">
 									{{ formatDate(dateOfJoining) }}
-									<span v-if="tenure" class="text-ink-gray-4">&middot; {{ tenure }}</span>
+									<span v-if="tenure" class="text-ink-gray-4"
+										>&middot; {{ tenure }}</span
+									>
 								</dd>
 							</div>
 							<div v-if="relievingDate">
 								<dt class="text-xs text-ink-gray-5">{{ __("Relieving Date") }}</dt>
-								<dd class="mt-0.5 text-sm text-ink-gray-8">{{ formatDate(relievingDate) }}</dd>
+								<dd class="mt-0.5 text-sm text-ink-gray-8">
+									{{ formatDate(relievingDate) }}
+								</dd>
 							</div>
 						</dl>
 					</section>
 
 					<!-- Skills -->
 					<section class="border-b border-outline-gray-2 p-4 sm:p-5">
-						<h4 class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+						<h4
+							class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+						>
 							{{ __("Skills") }}
 						</h4>
 						<p v-if="tabPending('skills')" class="text-sm text-ink-gray-5">
@@ -445,7 +463,11 @@ async function saveStatus() {
 						</p>
 						<div v-else-if="tabFailed('skills')" class="text-sm text-ink-gray-5">
 							{{ __("Could not load tab data") }}
-							<button type="button" class="ml-2 underline hover:text-ink-gray-7" @click="retryTab('skills')">
+							<button
+								type="button"
+								class="ml-2 underline hover:text-ink-gray-7"
+								@click="retryTab('skills')"
+							>
 								{{ __("Retry") }}
 							</button>
 						</div>
@@ -459,17 +481,26 @@ async function saveStatus() {
 									:key="skill.skill"
 									class="grid grid-cols-[minmax(0,140px)_minmax(0,1fr)_36px] items-center gap-2"
 								>
-									<span class="truncate text-sm text-ink-gray-6" :title="skill.skill">
+									<span
+										class="truncate text-sm text-ink-gray-6"
+										:title="skill.skill"
+									>
 										{{ skill.skill }}
 									</span>
 									<div class="h-1.5 min-w-0 rounded-full bg-surface-gray-3">
 										<div
 											class="h-1.5 rounded-full bg-surface-blue-7"
-											:style="{ width: `${Number(skill.proficiency || 0) * 100}%` }"
+											:style="{
+												width: `${Number(skill.proficiency || 0) * 100}%`,
+											}"
 										/>
 									</div>
 									<span class="text-right text-xs tabular-nums text-ink-gray-5">
-										{{ (Number(skill.proficiency || 0) * RATING_SCALE).toFixed(1) }}
+										{{
+											(
+												Number(skill.proficiency || 0) * RATING_SCALE
+											).toFixed(1)
+										}}
 									</span>
 								</div>
 							</div>
@@ -486,7 +517,9 @@ async function saveStatus() {
 
 					<!-- Trainings -->
 					<section class="border-b border-outline-gray-2 p-4 sm:p-5">
-						<h4 class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+						<h4
+							class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+						>
 							{{ __("Trainings") }}
 						</h4>
 						<p v-if="tabPending('skills')" class="text-sm text-ink-gray-5">
@@ -509,7 +542,10 @@ async function saveStatus() {
 											<p class="truncate text-sm text-ink-gray-8">
 												{{ row.event_name || row.training }}
 											</p>
-											<p v-if="row.training_date" class="text-xs text-ink-gray-5">
+											<p
+												v-if="row.training_date"
+												class="text-xs text-ink-gray-5"
+											>
 												{{ formatDate(row.training_date) }}
 											</p>
 										</div>
@@ -527,7 +563,9 @@ async function saveStatus() {
 
 					<!-- Leave -->
 					<section class="border-b border-outline-gray-2 p-4 sm:p-5">
-						<h4 class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+						<h4
+							class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+						>
 							{{ __("Leave") }}
 						</h4>
 						<p v-if="tabPending('leave')" class="text-sm text-ink-gray-5">
@@ -535,7 +573,11 @@ async function saveStatus() {
 						</p>
 						<div v-else-if="tabFailed('leave')" class="text-sm text-ink-gray-5">
 							{{ __("Could not load tab data") }}
-							<button type="button" class="ml-2 underline hover:text-ink-gray-7" @click="retryTab('leave')">
+							<button
+								type="button"
+								class="ml-2 underline hover:text-ink-gray-7"
+								@click="retryTab('leave')"
+							>
 								{{ __("Retry") }}
 							</button>
 						</div>
@@ -547,10 +589,15 @@ async function saveStatus() {
 										:key="type"
 										class="rounded-lg border border-outline-gray-2 bg-surface-white p-2.5"
 									>
-										<p class="truncate text-xs text-ink-gray-5" :title="String(type)">
+										<p
+											class="truncate text-xs text-ink-gray-5"
+											:title="String(type)"
+										>
 											{{ __(type) }}
 										</p>
-										<p class="mt-0.5 text-base font-semibold tabular-nums text-ink-gray-9">
+										<p
+											class="mt-0.5 text-base font-semibold tabular-nums text-ink-gray-9"
+										>
 											{{ formatNumber(balance.balance_leaves, 1) }}
 											<span class="text-xs font-normal text-ink-gray-4">
 												/ {{ formatNumber(balance.allocated_leaves, 1) }}
@@ -559,14 +606,19 @@ async function saveStatus() {
 									</div>
 								</div>
 							</template>
-							<ul v-if="recentLeaves.length" class="mt-3 divide-y divide-outline-gray-1">
+							<ul
+								v-if="recentLeaves.length"
+								class="mt-3 divide-y divide-outline-gray-1"
+							>
 								<li v-for="row in recentLeaves" :key="row.name">
 									<router-link
 										:to="recordRoute('Leave Application', row.name)"
 										class="-mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-2 hover:bg-surface-gray-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 									>
 										<div class="min-w-0">
-											<p class="truncate text-sm text-ink-gray-8">{{ __(row.leave_type) }}</p>
+											<p class="truncate text-sm text-ink-gray-8">
+												{{ __(row.leave_type) }}
+											</p>
 											<p class="text-xs text-ink-gray-5">
 												{{ formatDateRange(row.from_date, row.to_date) }}
 											</p>
@@ -590,7 +642,9 @@ async function saveStatus() {
 
 					<!-- Documents -->
 					<section class="p-4 sm:p-5">
-						<h4 class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+						<h4
+							class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+						>
 							{{ __("Documents") }}
 						</h4>
 						<p v-if="tabPending('documents')" class="text-sm text-ink-gray-5">
@@ -598,7 +652,11 @@ async function saveStatus() {
 						</p>
 						<div v-else-if="tabFailed('documents')" class="text-sm text-ink-gray-5">
 							{{ __("Could not load tab data") }}
-							<button type="button" class="ml-2 underline hover:text-ink-gray-7" @click="retryTab('documents')">
+							<button
+								type="button"
+								class="ml-2 underline hover:text-ink-gray-7"
+								@click="retryTab('documents')"
+							>
 								{{ __("Retry") }}
 							</button>
 						</div>
@@ -607,7 +665,7 @@ async function saveStatus() {
 								v-if="missingDocs.length"
 								class="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-outline-amber-2 bg-surface-amber-1 px-3 py-2"
 							>
-								<span class="text-xs font-medium text-ink-amber-3">
+								<span class="text-xs font-medium text-ink-amber-6">
 									{{ __("Still to provide") }}
 								</span>
 								<BBadge
@@ -657,7 +715,9 @@ async function saveStatus() {
 												<p class="text-xs text-ink-gray-5">
 													{{
 														doc.valid_until
-															? __("Valid until {0}", [formatDate(doc.valid_until)])
+															? __("Valid until {0}", [
+																	formatDate(doc.valid_until),
+															  ])
 															: __("No expiry")
 													}}
 												</p>
@@ -676,9 +736,14 @@ async function saveStatus() {
 													target="_blank"
 													rel="noopener"
 													class="rounded p-1 text-ink-gray-5 hover:bg-surface-gray-2 hover:text-ink-gray-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-													:aria-label="__('Open {0}', [doc.document_type])"
+													:aria-label="
+														__('Open {0}', [doc.document_type])
+													"
 												>
-													<ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
+													<ExternalLink
+														class="h-3.5 w-3.5"
+														aria-hidden="true"
+													/>
 												</a>
 											</div>
 										</li>
@@ -706,20 +771,32 @@ async function saveStatus() {
 
 						<!-- Contact -->
 						<div v-if="companyEmail || personalEmail || cellNumber">
-							<h4 class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+							<h4
+								class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+							>
 								{{ __("Contact") }}
 							</h4>
 							<div class="space-y-3">
 								<div v-if="companyEmail">
-									<p class="text-[10px] uppercase text-ink-gray-4">{{ __("Email") }}</p>
-									<p class="truncate text-sm text-ink-gray-8">{{ companyEmail }}</p>
+									<p class="text-[10px] uppercase text-ink-gray-4">
+										{{ __("Email") }}
+									</p>
+									<p class="truncate text-sm text-ink-gray-8">
+										{{ companyEmail }}
+									</p>
 								</div>
 								<div v-if="personalEmail">
-									<p class="text-[10px] uppercase text-ink-gray-4">{{ __("Personal email") }}</p>
-									<p class="truncate text-sm text-ink-gray-8">{{ personalEmail }}</p>
+									<p class="text-[10px] uppercase text-ink-gray-4">
+										{{ __("Personal email") }}
+									</p>
+									<p class="truncate text-sm text-ink-gray-8">
+										{{ personalEmail }}
+									</p>
 								</div>
 								<div v-if="cellNumber">
-									<p class="text-[10px] uppercase text-ink-gray-4">{{ __("Phone") }}</p>
+									<p class="text-[10px] uppercase text-ink-gray-4">
+										{{ __("Phone") }}
+									</p>
 									<p class="text-sm text-ink-gray-8">{{ cellNumber }}</p>
 								</div>
 							</div>
@@ -727,17 +804,26 @@ async function saveStatus() {
 
 						<!-- Manager -->
 						<div v-if="manager">
-							<h4 class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+							<h4
+								class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+							>
 								{{ __("Reports to") }}
 							</h4>
 							<router-link
 								:to="recordRoute('Employee', manager.name)"
 								class="flex items-center gap-2 rounded-lg bg-surface-white p-2 text-sm text-ink-gray-8 hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 							>
-								<BAvatar :label="manager.employee_name" :image="manager.image" size="sm" />
+								<BAvatar
+									:label="manager.employee_name"
+									:image="manager.image"
+									size="sm"
+								/>
 								<div class="min-w-0">
 									<p class="truncate font-medium">{{ manager.employee_name }}</p>
-									<p v-if="manager.designation" class="truncate text-xs text-ink-gray-5">
+									<p
+										v-if="manager.designation"
+										class="truncate text-xs text-ink-gray-5"
+									>
 										{{ manager.designation }}
 									</p>
 								</div>
@@ -746,7 +832,9 @@ async function saveStatus() {
 
 						<!-- Direct reports -->
 						<div v-if="directReports.length">
-							<h4 class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5">
+							<h4
+								class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+							>
 								{{ __("Direct reports") }} ({{ directReports.length }})
 							</h4>
 							<ul class="space-y-1">
@@ -755,7 +843,11 @@ async function saveStatus() {
 										:to="recordRoute('Employee', report.name)"
 										class="flex items-center gap-2 rounded-lg p-2 text-sm text-ink-gray-8 hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 									>
-										<BAvatar :label="report.employee_name" :image="report.image" size="sm" />
+										<BAvatar
+											:label="report.employee_name"
+											:image="report.image"
+											size="sm"
+										/>
 										<span class="truncate">{{ report.employee_name }}</span>
 									</router-link>
 								</li>
@@ -832,7 +924,11 @@ async function saveStatus() {
 					<Button @click="showStatusDialog = false">
 						{{ __("Cancel") }}
 					</Button>
-					<Button variant="solid" :loading="saveStatusResource.loading" @click="saveStatus">
+					<Button
+						variant="solid"
+						:loading="saveStatusResource.loading"
+						@click="saveStatus"
+					>
 						{{ __("Save") }}
 					</Button>
 				</div>
