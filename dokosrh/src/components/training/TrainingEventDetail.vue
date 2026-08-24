@@ -13,6 +13,7 @@ import dayjs from "@/utils/dayjs";
 
 import StatusBadge from "@/components/StatusBadge.vue";
 import { recordRoute } from "@/utils/recordRoute";
+import { formatAmount } from "@/utils/format";
 import { errorMessage } from "@/utils/errors";
 
 const props = defineProps({
@@ -372,6 +373,18 @@ function scheduleLabel() {
 	const days = `${dayjs(start).format("DD MMM YYYY")} · ${dayjs(start).format("HH:mm")}`;
 	return end ? `${days} → ${dayjs(end).format("DD MMM YYYY HH:mm")}` : days;
 }
+
+// Presentation-only derivation of the schedule already shown above it.
+function durationLabel() {
+	const start = props.values.start_time;
+	const end = props.values.end_time;
+	if (!start || !end) return "";
+	const minutes = dayjs(end).diff(dayjs(start), "minute");
+	if (minutes <= 0) return "";
+	const hours = Math.floor(minutes / 60);
+	const rest = minutes % 60;
+	return rest ? `${hours}h${String(rest).padStart(2, "0")}` : `${hours}h`;
+}
 </script>
 
 <template>
@@ -604,7 +617,7 @@ function scheduleLabel() {
 							<div v-if="values.cost != null">
 								<p class="text-[10px] uppercase text-ink-gray-4">{{ __("Cost") }}</p>
 								<p class="text-sm font-medium tabular-nums text-ink-gray-8">
-									{{ values.cost }} {{ values.currency }}
+									{{ formatAmount(values.cost, values.currency) }}
 								</p>
 							</div>
 						</div>
@@ -622,6 +635,10 @@ function scheduleLabel() {
 								<div v-if="scheduleLabel()">
 									<p class="text-[10px] uppercase text-ink-gray-4">{{ __("When") }}</p>
 									<p class="text-sm text-ink-gray-8">{{ scheduleLabel() }}</p>
+								</div>
+								<div v-if="durationLabel()">
+									<p class="text-[10px] uppercase text-ink-gray-4">{{ __("Duration") }}</p>
+									<p class="text-sm text-ink-gray-8">{{ durationLabel() }}</p>
 								</div>
 								<div v-if="values.location">
 									<p class="text-[10px] uppercase text-ink-gray-4">{{ __("Where") }}</p>

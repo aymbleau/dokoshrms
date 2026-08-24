@@ -7,7 +7,7 @@
 import { computed, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { createListResource, createResource, Dialog, Dropdown, toast } from "frappe-ui";
-import { ArrowLeft, ExternalLink, MoreVertical } from "lucide-vue-next";
+import { ArrowLeft, ClipboardCheck, ExternalLink, MoreVertical } from "lucide-vue-next";
 import { BAvatar, BBadge } from "dokos-ui";
 import dayjs from "@/utils/dayjs";
 
@@ -207,6 +207,15 @@ function eventTime(value) {
 							<BBadge v-if="values.priority" theme="gray" variant="subtle">
 								{{ __("Priority: {0}", [__(values.priority)]) }}
 							</BBadge>
+							<!-- Adopted by a plan: makes the Approved → Planned transition legible. -->
+							<router-link
+								v-if="values.training_plan && ['Planned', 'Completed'].includes(values.status)"
+								:to="recordRoute('Training Plan', values.training_plan)"
+								class="inline-flex items-center gap-1 text-xs font-medium text-ink-blue-5 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+							>
+								<ClipboardCheck class="h-3.5 w-3.5" aria-hidden="true" />
+								{{ __("Adopted by training plan {0}", [values.training_plan]) }}
+							</router-link>
 						</div>
 					</div>
 				</div>

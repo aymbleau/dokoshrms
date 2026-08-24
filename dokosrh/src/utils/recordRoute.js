@@ -103,6 +103,10 @@ const DETAIL_ROUTES = {
 	// Employee now uses the BESPOKE_PAGE in RecordPage.vue (/r/employee/:name).
 	// Keep the old /directory route for backwards compatibility.
 	// Employee: handled by hasRecordPage below via RECORD_DOCTYPES.
+	// Training Program is NOT in RECORD_DOCTYPES: it has no generic record page.
+	// It routes to the employee-facing catalogue page instead, so every Link
+	// field pointing at a programme (plan items, requests, events) navigates.
+	"Training Program": (name) => ({ name: "TrainingProgramDetail", params: { name } }),
 };
 
 /** True when this doctype can be opened at all — bespoke page or generic. */
