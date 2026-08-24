@@ -89,5 +89,7 @@ declare module 'vue' {
     StatusBadge: typeof import('./src/components/StatusBadge.vue')['default']
     SummaryWidget: typeof import('./src/components/area/SummaryWidget.vue')['default']
     TrainingDashboard: typeof import('./src/components/training/TrainingDashboard.vue')['default']
+    TrainingEventDetail: typeof import('./src/components/training/TrainingEventDetail.vue')['default']
+    TrainingRequestDetail: typeof import('./src/components/training/TrainingRequestDetail.vue')['default']
   }
 }
