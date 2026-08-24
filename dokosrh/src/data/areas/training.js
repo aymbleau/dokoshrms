@@ -7,6 +7,7 @@
 // LMS app is installed a programme also carries the course learners follow.
 // Summary from get_training_summary.
 import { createResource } from "frappe-ui";
+import TrainingPlansBudgetTab from "@/components/training/TrainingPlansBudgetTab.vue";
 
 const trainingSummary = createResource({ url: "hrms.api.dokosrh.get_training_summary" });
 
@@ -132,33 +133,9 @@ export const trainingArea = {
 		{
 			name: "plans",
 			label: __("Plan & Budget"),
-			config: {
-				doctype: "Training Plan",
-				fields: [
-					"name",
-					"plan_name",
-					"from_date",
-					"to_date",
-					"total_budget",
-					"committed_amount",
-					"spent_amount",
-					"remaining_budget",
-					"status",
-				],
-				orderBy: "from_date desc",
-				statusField: "status",
-				newLabel: __("New development plan"),
-				columns: [
-					{ key: "plan_name", label: __("Plan") },
-					{ key: "from_date", label: __("From"), type: "date" },
-					{ key: "to_date", label: __("To"), type: "date" },
-					{ key: "total_budget", label: __("Budget"), type: "currency" },
-					{ key: "committed_amount", label: __("Committed"), type: "currency" },
-					{ key: "spent_amount", label: __("Spent"), type: "currency" },
-					{ key: "remaining_budget", label: __("Remaining"), type: "currency" },
-					{ key: "status", label: __("Status") },
-				],
-			},
+			// Bespoke card view: budget figures read better as envelopes than as
+			// table columns. Creation stays on the generic ResourceFormDialog.
+			component: TrainingPlansBudgetTab,
 		},
 		{
 			name: "events",
@@ -197,6 +174,12 @@ export const trainingArea = {
 				fields: ["name", "training_event", "docstatus"],
 				orderBy: "creation desc",
 				newLabel: __("New result"),
+				// The backend rejects results for non-submitted sessions
+				// ("Training Event must be submitted"), so only offer those.
+				fieldFilters: { training_event: { docstatus: 1 } },
+				fieldHelp: {
+					training_event: __("Only submitted training sessions can have results or feedback."),
+				},
 				columns: [{ key: "training_event", label: __("Session") }],
 			},
 		},
@@ -208,6 +191,10 @@ export const trainingArea = {
 				fields: ["name", "employee_name", "training_event", "course"],
 				orderBy: "creation desc",
 				newLabel: __("New feedback"),
+				fieldFilters: { training_event: { docstatus: 1 } },
+				fieldHelp: {
+					training_event: __("Only submitted training sessions can have results or feedback."),
+				},
 				columns: [
 					{ key: "employee_name", label: __("Employee") },
 					{ key: "training_event", label: __("Session") },
