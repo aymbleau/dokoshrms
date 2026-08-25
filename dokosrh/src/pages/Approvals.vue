@@ -84,7 +84,7 @@ async function decide(item, approve) {
 						<template #prefix><X class="h-4 w-4" /></template>
 						{{ __("Reject") }}
 					</Button>
-					<Button as="a" :href="item.route" target="_blank" variant="ghost">
+					<Button :link="item.route" variant="ghost">
 						<ExternalLink class="h-4 w-4 text-ink-gray-4" />
 					</Button>
 				</div>
