@@ -205,14 +205,7 @@ const reload = () => {
 		<!-- OUVRIR LMS -->
 
 		<div v-if="lmsAvailable" class="flex justify-end">
-			<Button
-				as="a"
-				href="/lms"
-				target="_blank"
-				rel="noopener"
-				appearance="minimal"
-				size="sm"
-			>
+			<Button link="/lms" variant="subtle" size="sm">
 				{{ __("Open LMS") }}
 
 				<template #suffix>
@@ -528,16 +521,16 @@ const reload = () => {
 				</div>
 
 				<div v-if="planningEvents.length" class="divide-y divide-gray-100">
-				<div
-					v-for="event in planningEvents"
-					:key="event.name"
-					class="flex cursor-pointer items-center gap-4 px-5 py-4 transition hover:bg-gray-50 focus-visible:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
-					role="button"
-					tabindex="0"
-					@click="openTrainingEvent(event)"
-					@keydown.enter.prevent="openTrainingEvent(event)"
-					@keydown.space.prevent="openTrainingEvent(event)"
-				>
+					<div
+						v-for="event in planningEvents"
+						:key="event.name"
+						class="flex cursor-pointer items-center gap-4 px-5 py-4 transition hover:bg-gray-50 focus-visible:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+						role="button"
+						tabindex="0"
+						@click="openTrainingEvent(event)"
+						@keydown.enter.prevent="openTrainingEvent(event)"
+						@keydown.space.prevent="openTrainingEvent(event)"
+					>
 						<div
 							class="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl bg-blue-50"
 						>

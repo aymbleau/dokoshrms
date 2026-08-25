@@ -388,14 +388,7 @@ onMounted(() => {
 						</p>
 					</div>
 
-					<Button
-						v-if="lmsAvailable"
-						as="a"
-						href="/lms"
-						target="_blank"
-						rel="noopener"
-						variant="subtle"
-					>
+					<Button v-if="lmsAvailable" link="/lms" variant="subtle">
 						<template #prefix>
 							<ExternalLink class="h-4 w-4" />
 						</template>
