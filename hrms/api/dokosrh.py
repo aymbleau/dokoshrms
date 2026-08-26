@@ -3706,6 +3706,7 @@ def get_my_training() -> dict:
             te.delivery_mode,
             te.start_time,
             te.end_time,
+            te.docstatus,
 
             tee.status AS participant_status,
             tee.attendance,
@@ -3762,7 +3763,15 @@ def get_my_training() -> dict:
 		event for event in events if event.start_time and getdate(event.start_time).year == current_year
 	]
 
-	to_evaluate = [event for event in completed if event.participant_status != "Feedback Submitted"]
+	# Only SUBMITTED sessions are legally evaluatable: Training Feedback.validate()
+	# rejects feedback on anything else ("Training Event must be submitted"), so a
+	# draft event marked Completed must not surface as an action the employee can
+	# take — otherwise To-evaluate offers a form that can never save.
+	to_evaluate = [
+		event
+		for event in completed
+		if event.participant_status != "Feedback Submitted" and event.docstatus == 1
+	]
 
 	# Nombre de formations disponibles dans le catalogue
 	catalog = frappe.db.count(

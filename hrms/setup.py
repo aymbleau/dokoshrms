@@ -2,7 +2,7 @@ import os
 from collections import defaultdict
 
 import frappe
-from frappe import N_ as _
+from frappe.desk.page.setup_wizard.install_fixtures import _
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 from frappe.desk.page.setup_wizard.setup_wizard import make_records
 from frappe.permissions import add_permission, update_permission_property
