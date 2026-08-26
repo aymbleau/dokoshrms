@@ -34,10 +34,12 @@ from hrms.api.dokosrh import (
 	get_lifecycle_summary,
 	get_list_view_fields,
 	get_nine_box,
+	get_onboarding_dashboard,
 	get_org_children,
 	get_people_summary,
 	get_performance_summary,
 	get_profile_settings,
+	get_recruitment_pipeline,
 	get_record,
 	get_record_figures,
 	get_recruitment_summary,
@@ -873,3 +875,49 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 		frappe.set_user("Administrator")
 		with self.assertRaises(frappe.PermissionError):
 			save_area_doc("User", values={"first_name": "Nope"})
+
+
+class TestDokosRHAreaProtections(FrappeTestCase):
+	"""Verify that HR-area backend endpoints reject non-HR callers."""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		company = _company()
+
+		cls.hr_user = _make_user(f"{PREFIX}area-hr@example.com", ["Employee", "HR User"])
+		cls.emp_user = _make_user(f"{PREFIX}area-emp@example.com", ["Employee"])
+
+		cls.hr_employee = _make_employee(cls.hr_user, company)
+		cls.emp_employee = _make_employee(cls.emp_user, company)
+		frappe.db.commit()  # nosemgrep
+
+	def tearDown(self):
+		frappe.set_user("Administrator")
+
+	# -- get_onboarding_dashboard -------------------------------------------
+
+	def test_onboarding_dashboard_hr(self):
+		frappe.set_user(self.hr_user)
+		result = get_onboarding_dashboard()
+		self.assertIsInstance(result, dict)
+		self.assertIn("onboardings", result)
+		self.assertIn("pipeline", result)
+
+	def test_onboarding_dashboard_employee(self):
+		frappe.set_user(self.emp_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_onboarding_dashboard()
+
+	# -- get_recruitment_pipeline -------------------------------------------
+
+	def test_recruitment_pipeline_hr(self):
+		frappe.set_user(self.hr_user)
+		result = get_recruitment_pipeline()
+		self.assertIsInstance(result, dict)
+		self.assertIn("pipeline", result)
+
+	def test_recruitment_pipeline_employee(self):
+		frappe.set_user(self.emp_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_recruitment_pipeline()
