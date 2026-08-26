@@ -158,6 +158,11 @@ def has_permission(doc, ptype: str = "read", user: str | None = None) -> bool:
 @frappe.whitelist()
 def get_missing_mandatory_documents(employee: str | None = None) -> list[dict]:
 	"""Mandatory document types with nothing filed against them."""
+	if not _is_hr_user():
+		frappe.throw(
+			_("Only HR users can view organisation-wide document compliance."),
+			frappe.PermissionError,
+		)
 	mandatory = frappe.get_all(
 		"Employee Document Type",
 		filters={"is_mandatory": 1},
@@ -302,6 +307,11 @@ def _employee_email(employee: str) -> str | None:
 @frappe.whitelist()
 def get_expiring_documents(within_days: int = EXPIRY_WARNING_DAYS) -> list[dict]:
 	"""Documents whose validity ends soon, or has already ended."""
+	if not _is_hr_user():
+		frappe.throw(
+			_("Only HR users can view organisation-wide document expiry information."),
+			frappe.PermissionError,
+		)
 	return frappe.get_all(
 		"Employee Document",
 		filters={
