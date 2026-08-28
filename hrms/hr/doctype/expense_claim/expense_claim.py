@@ -870,35 +870,6 @@ def get_expense_claim_account(expense_claim_type: str, company: str) -> dict:
 	return {"account": account}
 
 
-def get_tax_template(expense_claim_type, company):
-	return frappe.db.get_value(
-		"Expense Claim Account", {"parent": expense_claim_type, "company": company}, "tax_template"
-	)
-
-
-# @dokos
-@frappe.whitelist()
-def get_expense_claim_tax_account(expense_claim_type, company):
-	template = frappe.db.get_value(
-		"Expense Claim Account", {"parent": expense_claim_type, "company": company}, "tax_template"
-	)
-	if not template:
-		frappe.throw(
-			_("Set a default tax template for the {0} {1}").format(
-				frappe.bold(_("Expense Claim Type")),
-				get_link_to_form("Expense Claim Type", expense_claim_type),
-			)
-		)
-
-	doc = frappe.get_cached_doc("Purchase Taxes and Charges Template", template)
-	accounts = [(row.account_head, row.rate) for row in doc.taxes]
-
-	return {"accounts": accounts}
-
-
-# @dokos
-
-
 def validate_employee_advance_currency_and_account(
 	expense_claim: Document, employee_advance: str, advance_details: dict | None = None
 ) -> None:
