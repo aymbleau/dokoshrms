@@ -81,6 +81,16 @@ Expense Claim
   upstream's expense_claim.py while their call sites survive (MR !2623 backporting commit
   41357569a3), producing a NameError on every Expense Claim validate and a dangling frappe.call
   target  -> HERE (TestExpenseClaimTaxTemplateDokos)
+
+Attendance calendar events (get_events)
+- get_events must not gate on `frappe.db.get_value("Employee", {"user_id": frappe.session.user})`
+  / `if not employee: return []` — dokos disables that upstream restriction because
+  permission filtering is done via the `employees` list built from the query filters (any
+  user permitted to see the records, not only Employee-linked session users, e.g. HR/managers
+  viewing a team calendar). get_events must also add holidays for every employee in that
+  `employees` list, not just the session user's own. A textual port merge (MR !2676 / ft-pr-5088,
+  commit b3144bb28) silently reactivated the gate and collapsed the holiday loop to a single
+  employee  -> HERE (TestAttendanceCalendarEventsDokos)
 """
 
 import os
@@ -578,3 +588,43 @@ class TestExpenseClaimTaxTemplateDokos(FrappeTestCase):
 			frappe.whitelisted,
 			"get_expense_claim_tax_account lost @frappe.whitelist() — the Desk frappe.call would 403",
 		)
+
+
+class TestAttendanceCalendarEventsDokos(FrappeTestCase):
+	"""@dokos: get_events (the Attendance calendar's whitelisted event source) must not
+	restrict results to the session user's own Employee record — dokos disables the
+	upstream "employee = frappe.db.get_value(Employee, {user_id: ...}) / if not employee:
+	return []" gate, because permission filtering is already handled by the `employees`
+	list built from the query filters. get_events must also add holidays for every
+	employee in that list, not just one. ft-pr-5088's textual port merge (commit
+	b3144bb28) reactivated the gate and collapsed the holiday loop to a single employee."""
+
+	def test_get_events_does_not_bail_out_for_non_employee_session_user(self):
+		from hrms.hr.doctype.attendance import attendance
+
+		with (
+			patch.object(attendance.frappe.db, "get_list", return_value=["EMP-A", "EMP-B"]),
+			patch.object(attendance, "add_attendance", return_value=[]) as mock_add_attendance,
+			patch.object(attendance, "add_holidays"),
+		):
+			result = attendance.get_events(start=getdate(), end=getdate())
+
+		# The upstream gate (`if not employee: return []`) would return [] before ever
+		# building the employees list or calling add_attendance.
+		mock_add_attendance.assert_called_once()
+		self.assertEqual(result, [])
+
+	def test_get_events_adds_holidays_for_every_permitted_employee(self):
+		from hrms.hr.doctype.attendance import attendance
+
+		with (
+			patch.object(attendance.frappe.db, "get_list", return_value=["EMP-A", "EMP-B"]),
+			patch.object(attendance, "add_attendance", return_value=[]),
+			patch.object(attendance, "add_holidays") as mock_add_holidays,
+		):
+			attendance.get_events(start=getdate(), end=getdate())
+
+		# The reverted (single-employee) version only calls add_holidays once, for the
+		# session user's own employee, so a team calendar loses every teammate's holidays.
+		called_employees = [call.args[3] for call in mock_add_holidays.call_args_list]
+		self.assertEqual(sorted(called_employees), ["EMP-A", "EMP-B"])

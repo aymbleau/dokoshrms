@@ -303,10 +303,10 @@ def get_events(
 	end: date | str,
 	filters: str | list | None = None,
 	order_by: str | None = None,
-) -> list[dict]:
-	employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user})
-	if not employee:
-		return []
+) -> list[dict]:  # @dokos
+	# employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user}) @dokos: we filter all employees for which the current user has permissions
+	# if not employee:
+	# 	return []
 
 	if isinstance(filters, str):
 		import json
@@ -325,7 +325,9 @@ def get_events(
 
 	filters.append(["attendance_date", "between", [get_datetime(start).date(), get_datetime(end).date()]])
 	attendance_records = add_attendance(filters, order_by)
-	add_holidays(attendance_records, start, end, employee)
+	for employee in employees:  # @dokos: not just the session user's own employee
+		add_holidays(attendance_records, start, end, employee)
+
 	return attendance_records
 
 
