@@ -185,6 +185,13 @@ def process_expired_allocation():
 		)
 	)
 
+	# @dokos: exclude plain allocation entries for carry-forward leave types — their remaining
+	# leaves are carried forward to the next allocation, not expired
+	LeaveType = frappe.qb.DocType("Leave Type")
+	carry_forward_types = (
+		frappe.qb.from_(LeaveType).select(LeaveType.name).where(LeaveType.is_carry_forward == 1)
+	)
+
 	expire_allocation = (
 		frappe.qb.from_(Ledger)
 		.select(
@@ -200,7 +207,12 @@ def process_expired_allocation():
 		.where(
 			ExistsCriterion(inner_query).negate()
 			& (Ledger.transaction_type == "Leave Allocation")
-			& (Ledger.to_date < today())
+			# @dokos: <= (not <) so carry-forward entries expire on the first day of the new period
+			# @dokos: honour frappe.flags.current_date so tests can move the cutoff
+			& (Ledger.to_date <= getdate(frappe.flags.current_date or today()))
+			& (
+				((Ledger.is_carry_forward == 0) & Ledger.leave_type.isin(carry_forward_types)).negate()
+			)  # @dokos
 		)
 	).run(as_dict=1)
 
