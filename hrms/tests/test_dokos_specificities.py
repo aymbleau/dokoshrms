@@ -35,8 +35,13 @@ patches.txt
 - The trailing `#@dokos` block registers fork-only migrations (hide payroll for France,
   expense-structure migration, employee self-service removal, redundant desktop-icon
   cleanup, ...). A port that appends a new upstream patch by rewriting the file tail can
-  drop the whole block (MR !2633 did exactly this), so a fresh dokos install would never
-  run them  -> HERE (TestPatchesTxtDokosBlock)
+  drop the whole block (MR !2633, ft-pr-4948 both did exactly this), so a fresh dokos
+  install would never run them  -> HERE (TestPatchesTxtDokosBlock)
+- `hrms.patches.dokos.v5_0.sync_permission_type_columns` must stay registered *first* in
+  `[post_model_sync]`: it repairs Custom DocPerm / DocPerm / DocShare when a Permission Type
+  column is in the meta but missing from the table, which otherwise breaks every patch below
+  that saves one of those documents  -> HERE (TestPatchesTxtDokosBlock,
+  TestPermissionTypeColumnDriftDokos)
 
 Expense Claim
 - ExpenseClaim.set_expense_account() populates the fork-only per-expense-type tax_template
@@ -83,31 +88,15 @@ hooks.py doc_events
   dokos-only Expense doctype). Both clobbered by the telemetry port ft-pr-4928 rewriting
   the doc_events dict  -> HERE (TestDocEventsHooksDokos)
 
-patches.txt
-- The trailing `#@dokos` block registers fork-only migrations (hide payroll for France,
-  expense-structure migration, employee self-service removal, redundant desktop-icon
-  cleanup, ...). A port that appends a new upstream patch by rewriting the file tail can
-  drop the whole block (ft-pr-4948 deprecating Upload Attendance did exactly this), so a
-  fresh dokos install would never run them  -> HERE (TestPatchesTxtDokosBlock)
-- `hrms.patches.dokos.v5_0.sync_permission_type_columns` must stay registered *first* in
-  `[post_model_sync]`: it repairs Custom DocPerm / DocPerm / DocShare when a Permission Type
-  column is in the meta but missing from the table, which otherwise breaks every patch below
-  that saves one of those documents  -> HERE (TestPatchesTxtDokosBlock,
-  TestPermissionTypeColumnDriftDokos)
-
 Employee Self Service
 - The user type is deprecated in dokos (removed by remove_employee_self_service). The upstream
   patch add_leave_type_permission_for_ess must no-op when no user relies on it, instead of
   re-saving every Custom DocPerm of the ESS role  -> HERE (TestEssPatchSkippedWithoutEssUsers)
 
-Expense Claim
-- ExpenseClaim.set_expense_account() populates the fork-only per-expense-type tax_template
-  via the module-level get_tax_template() helper, and expense_claim.js's "Grand total with
-  tax included" call pulls the tax accounts through the whitelisted
-  get_expense_claim_tax_account() API. Both are dropped wholesale by a port that mirrors
-  upstream's expense_claim.py while their call sites survive (MR !2623 backporting commit
-  41357569a3), producing a NameError on every Expense Claim validate and a dangling frappe.call
-  target  -> HERE (TestExpenseClaimTaxTemplateDokos)
+Job Applicant
+- the web-form default source ("Website Listing") is installed translated (hrms/setup.py,
+  commit f8ce727e5), so it must be looked up and assigned via frappe._() and only if the
+  record exists  -> HERE (TestJobApplicantWebFormSourceDokos)
 """
 
 import os
@@ -128,6 +117,15 @@ import hrms.hr.report.vehicle_expenses.vehicle_expenses as vehicle_expenses
 import hrms.overrides.employee_master as employee_master
 import hrms.patches.dokos.v5_0.sync_permission_type_columns as sync_permission_type_columns
 import hrms.patches.v15_0.add_leave_type_permission_for_ess as add_leave_type_permission_for_ess
+
+
+def _as_date(value):
+	"""Best-effort coercion of a bound SQL parameter to a date, for comparing query values
+	whose driver-level type (str/date/datetime) isn't guaranteed."""
+	try:
+		return getdate(value)
+	except Exception:
+		return None
 
 
 class TestEmployeeAdvanceDokos(FrappeTestCase):
@@ -383,6 +381,17 @@ class TestJobApplicantWebFormSourceDokos(FrappeTestCase):
 			frappe.flags.in_web_form = previous
 		return doc
 
+	def test_source_assigned_when_translated_fixture_exists(self):
+		doc = self._apply_web_form_source({"Website Listing": "Annonce sur le site web"}, exists=True)
+		self.assertEqual(doc.source, "Annonce sur le site web")
+
+	def test_source_left_unset_when_translated_fixture_missing(self):
+		# Upstream's hardcoded `self.source = "Website Listing"` would set this unconditionally,
+		# breaking link validation once the fixture is only installed under its translated name.
+		doc = self._apply_web_form_source({"Website Listing": "Annonce sur le site web"}, exists=False)
+		self.assertIsNone(doc.source)
+
+
 class TestPatchesTxtDokosBlock(FrappeTestCase):
 	"""@dokos: patches.txt carries a trailing ``#@dokos`` block of fork-only migrations.
 	When a port appends a new upstream patch by rewriting the file tail (ft-pr-4948, which
@@ -434,12 +443,18 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 			f"{self.REPAIR_PATCH} must be the first [post_model_sync] patch, got {patches[0]}.",
 		)
 
+	def test_dokos_block_present(self):
+		patches_txt = os.path.join(os.path.dirname(hrms.__file__), "patches.txt")
+		content = open(patches_txt).read()
 
-	def test_web_form_source_skipped_when_record_missing(self):
-		doc = self._apply_web_form_source({"Website Listing": "Annonce sur le site web"}, exists=False)
+		matches = re.findall(r"^#@dokos$", content, flags=re.MULTILINE)
+		self.assertEqual(len(matches), 2, "the #@dokos ... #@dokos block markers must appear exactly twice")
 
-		# Guarded lookup: never write a dangling link.
-		self.assertFalse(doc.source)
+		block = content.split("#@dokos")[1]
+		for patch_module in self.DOKOS_PATCHES:
+			if patch_module == self.REPAIR_PATCH:
+				continue  # registered in [post_model_sync], not the trailing #@dokos block
+			self.assertIn(patch_module, block, f"{patch_module} missing from the #@dokos block")
 
 
 class _SQLCaptureMixin:
@@ -652,32 +667,6 @@ class TestDocEventsHooksDokos(FrappeTestCase):
 		)
 
 
-class TestPatchesTxtDokosBlock(FrappeTestCase):
-	"""@dokos: the trailing `#@dokos` block in patches.txt registers fork-only migrations
-	(hide payroll for France, expense-structure migration, employee self-service removal,
-	redundant desktop-icon cleanup, ...). A port that appends a new upstream patch by
-	rewriting the file tail can drop the whole block (e.g. the job-applicant kanban
-	indicator patch of MR !2633), so a fresh dokos install would never run them."""
-
-	def test_dokos_block_present(self):
-		patches_txt = os.path.join(os.path.dirname(hrms.__file__), "patches.txt")
-		content = open(patches_txt).read()
-
-		matches = re.findall(r"^#@dokos$", content, flags=re.MULTILINE)
-		self.assertEqual(len(matches), 2, "the #@dokos ... #@dokos block markers must appear exactly twice")
-
-		block = content.split("#@dokos")[1]
-		for patch_module in (
-			"hrms.patches.v1_0.hide_payroll_module_for_france",
-			"hrms.patches.v2_0.migrate_expense_structure",
-			"hrms.patches.v2_0.set_cancelled_expenses_status",
-			"hrms.patches.v2_0.migrate_leave_application_bookend_to_real_dates",
-			"hrms.patches.v15_0.remove_employee_self_service",
-			"hrms.patches.v16_0.cleanup_redundant_hr_desktop_icons",
-		):
-			self.assertIn(patch_module, block, f"{patch_module} missing from the #@dokos block")
-
-
 class TestExpenseClaimTaxTemplateDokos(FrappeTestCase):
 	"""@dokos: Expense Claims carry a fork-only per-expense-type tax_template (not present
 	upstream). set_expense_account() populates it via the module-level get_tax_template()
@@ -811,51 +800,3 @@ class TestEssPatchSkippedWithoutEssUsers(FrappeTestCase):
 			add_leave_type_permission_for_ess.execute()
 
 		get_doc.assert_called_once_with("User Type", "Employee Self Service")
-
-
-class TestExpenseClaimTaxTemplateDokos(FrappeTestCase):
-	"""@dokos: Expense Claims carry a fork-only per-expense-type tax_template (not present
-	upstream). set_expense_account() populates it via the module-level get_tax_template()
-	helper, and the Desk form pulls the resulting tax accounts through the whitelisted
-	get_expense_claim_tax_account() API (expense_claim.js's "Grand total with tax included"
-	frappe.call). A port that mirrors upstream's expense_claim.py can delete both wholesale
-	while their call sites survive: set_expense_account() still calls get_tax_template()
-	(NameError on every Expense Claim validate) and expense_claim.js still calls
-	get_expense_claim_tax_account over frappe.call (dangling method, silent failure on the
-	Desk form whenever the company changes)."""
-
-	def test_get_tax_template_helper_exists(self):
-		from hrms.hr.doctype.expense_claim import expense_claim
-
-		self.assertTrue(
-			callable(getattr(expense_claim, "get_tax_template", None)),
-			"get_tax_template was dropped — ExpenseClaim.set_expense_account calls it unguarded",
-		)
-
-	def test_set_expense_account_calls_get_tax_template(self):
-		from hrms.hr.doctype.expense_claim import expense_claim
-
-		doc = frappe.new_doc("Expense Claim")
-		doc.append("expenses", {"expense_type": "_Test Expense Type", "amount": 100})
-
-		with (
-			patch.object(expense_claim, "get_expense_claim_account", return_value={"account": "Cash - _TC"}),
-			patch.object(expense_claim, "get_tax_template") as mock_tax_template,
-		):
-			doc.set_expense_account()
-
-		mock_tax_template.assert_called_once()
-
-	def test_get_expense_claim_tax_account_is_whitelisted(self):
-		from hrms.hr.doctype.expense_claim import expense_claim
-
-		fn = getattr(expense_claim, "get_expense_claim_tax_account", None)
-		self.assertTrue(
-			callable(fn),
-			"get_expense_claim_tax_account was dropped — expense_claim.js's frappe.call target is dangling",
-		)
-		self.assertIn(
-			fn,
-			frappe.whitelisted,
-			"get_expense_claim_tax_account lost @frappe.whitelist() — the Desk frappe.call would 403",
-		)

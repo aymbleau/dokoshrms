@@ -94,6 +94,9 @@ class JobApplicant(Document):
 					)
 
 		if frappe.flags.in_web_form and not self.source:
+			# @dokos: the "Website Listing" Job Applicant Source fixture is installed translated
+			# (hrms/setup.py, commit f8ce727e5), so on a non-english site it may not exist under
+			# the english label. Only assign it if the (translated) record actually exists.
 			if frappe.db.exists("Job Applicant Source", _("Website Listing")):
 				self.source = _("Website Listing")
 
