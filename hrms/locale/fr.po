@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-08-28 03:11+0000\n"
+"POT-Creation-Date: 2026-08-28 04:12+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -23052,24 +23052,24 @@ msgstr "Au montant"
 #: hrms/payroll/report/bank_remittance/bank_remittance.js:22
 #: hrms/payroll/report/salary_register/salary_register.js:16
 msgid "To Date"
-msgstr ""
+msgstr "Jusqu'au"
 
 #: frontend/src/views/attendance/AttendanceRequestForm.vue:93
 #: frontend/src/views/attendance/ShiftRequestForm.vue:90
 #: frontend/src/views/leave/Form.vue:206
 msgid "To Date cannot be before From Date"
-msgstr ""
+msgstr "La date de fin ne peut pas être antérieure à la date de début"
 
 #: hrms/hr/doctype/training_plan/training_plan.py:42
 #: hrms/hr/report/headcount_movements/headcount_movements.py:26
 msgid "To Date cannot be before From Date."
-msgstr ""
+msgstr "La date de fin ne peut pas être antérieure à la date de début."
 
 #. Label of the to_time (Time) field in DocType 'Interview'
 #: hrms/hr/doctype/interview/interview.json
 #: hrms/hr/doctype/job_applicant/job_applicant.js:175
 msgid "To Time"
-msgstr ""
+msgstr "Heure de fin"
 
 # | msgid "Allow User"
 #. Label of the to_user (Link) field in DocType 'PWA Notification'
@@ -23146,7 +23146,7 @@ msgstr "La date de fin ne peut être antérieure à la date de début"
 #: dokosrh/src/utils/listFilters.js:86
 #: hrms/hr/page/resource_planning_view/resource_calendar.js:92
 msgid "Today"
-msgstr ""
+msgstr "Aujourd'hui"
 
 #: hrms/controllers/employee_reminders.py:124
 #, python-brace-format
@@ -23179,13 +23179,13 @@ msgstr "Demain"
 #: hrms/payroll/report/provident_fund_deductions/provident_fund_deductions.py:54
 #: hrms/payroll/report/salary_payments_based_on_payment_mode/salary_payments_based_on_payment_mode.py:41
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #. Label of the base_total (Currency) field in DocType 'Expense Taxes and
 #. Charges'
 #: hrms/hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
 msgid "Total (Company Currency)"
-msgstr ""
+msgstr "Total (Devise de l'entreprise)"
 
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:153
 msgid "Total Absent"
@@ -23235,7 +23235,7 @@ msgstr "Total des congés alloués"
 #: hrms/payroll/doctype/employee_benefit_application/employee_benefit_application.json
 #: hrms/payroll/doctype/gratuity/gratuity.json
 msgid "Total Amount"
-msgstr ""
+msgstr "Montant total"
 
 #. Label of the total_amount_reimbursed (Currency) field in DocType 'Expense
 #. Claim'
@@ -23262,12 +23262,12 @@ msgstr "Coût total de recouvrement des actifs"
 #: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:227
 #: hrms/hr/report/project_profitability/project_profitability.py:197
 msgid "Total Billed Hours"
-msgstr ""
+msgstr "Heures facturées totales"
 
 #. Label of the total_budget (Currency) field in DocType 'Training Plan'
 #: hrms/hr/doctype/training_plan/training_plan.json
 msgid "Total Budget"
-msgstr ""
+msgstr "Budget total"
 
 #. Label of the total_claimed_amount (Currency) field in DocType 'Expense
 #. Claim'
@@ -23382,7 +23382,7 @@ msgstr "Salaire brut"
 
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:155
 msgid "Total Holidays"
-msgstr ""
+msgstr "Total des congés"
 
 #: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:66
 msgid "Total Hours (T)"
@@ -23531,19 +23531,19 @@ msgstr "Total des taxes"
 #. Claim'
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Total Taxes and Charges"
-msgstr ""
+msgstr "Total des taxes et charges"
 
 #. Label of the base_total_taxes_and_charges (Currency) field in DocType
 #. 'Expense Claim'
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Total Taxes and Charges (Company Currency)"
-msgstr ""
+msgstr "Total des taxes et charges (Devise de l'entreprise)"
 
 #. Label of the total_working_hours (Float) field in DocType 'Salary Slip'
 #: hrms/hr/report/shift_attendance/shift_attendance.py:82
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "Total Working Hours"
-msgstr ""
+msgstr "Heures de travail totales"
 
 #: hrms/hr/doctype/expense_claim/expense_claim.py:762
 msgid "Total advance amount cannot be greater than total sanctioned amount"
@@ -23590,7 +23590,7 @@ msgstr "Le total de tous les avantages employé ne peut pas être supérieur au 
 
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:219
 msgid "Total percentage against cost centers should be 100"
-msgstr ""
+msgstr "Le total des pourcentages par centre de coût doit être égal à 100"
 
 # | msgid ""
 # | "Total salary booked against this component for this employee from the "
@@ -23651,7 +23651,7 @@ msgstr "Le nombre total d'heures travaillées ne doit pas être supérieur à la
 #: hrms/payroll/doctype/employee_benefit_application/employee_benefit_application.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "Totals"
-msgstr ""
+msgstr "Totaux"
 
 #. Option for the 'Mode of Travel' (Select) field in DocType 'Travel Itinerary'
 #: hrms/hr/doctype/travel_itinerary/travel_itinerary.json
@@ -23926,7 +23926,7 @@ msgstr "Formations ce mois-ci"
 #. Statement'
 #: hrms/hr/doctype/full_and_final_statement/full_and_final_statement.json
 msgid "Transaction Date"
-msgstr ""
+msgstr "Date de transaction"
 
 #. Label of the transaction_name (Dynamic Link) field in DocType 'Leave Ledger
 #. Entry'
@@ -23934,7 +23934,7 @@ msgstr ""
 #: hrms/hr/report/leave_ledger/leave_ledger.js:72
 #: hrms/hr/report/leave_ledger/leave_ledger.py:78
 msgid "Transaction Name"
-msgstr ""
+msgstr "Nom de la transaction"
 
 #. Label of the transaction_type (Link) field in DocType 'Leave Ledger Entry'
 #. Label of the transaction_type (Select) field in DocType 'Employee Benefit
@@ -23944,11 +23944,11 @@ msgstr ""
 #: hrms/hr/report/leave_ledger/leave_ledger.py:72
 #: hrms/payroll/doctype/employee_benefit_ledger/employee_benefit_ledger.json
 msgid "Transaction Type"
-msgstr ""
+msgstr "Type de transaction"
 
 #: hrms/hr/doctype/leave_period/leave_period_dashboard.py:7
 msgid "Transactions"
-msgstr ""
+msgstr "Transactions"
 
 #. Header text in the Payroll Workspace
 #: hrms/payroll/workspace/payroll/payroll.json
@@ -23963,7 +23963,7 @@ msgstr "Aucune transaction ne peut être créée pour l'employé inactif {0}."
 
 #: dokosrh/src/components/employee/EmployeeActivitySidebar.vue:133
 msgid "Transfer"
-msgstr ""
+msgstr "Transfert"
 
 # | msgid "Transfer Date"
 #. Label of the transfer_date (Date) field in DocType 'Employee Transfer'
@@ -24069,7 +24069,7 @@ msgstr "Mar"
 #: hrms/hr/doctype/employment_contract/employment_contract.json
 #: hrms/hr/doctype/leave_block_list/leave_block_list.js:42
 msgid "Tuesday"
-msgstr ""
+msgstr "Mardi"
 
 #: hrms/hr/report/headcount_movements/headcount_movements.py:43
 #: hrms/hr/report/headcount_movements/headcount_movements.py:159
@@ -24100,7 +24100,7 @@ msgstr "Taux de rotation (%)"
 #: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:253
 #: hrms/payroll/report/salary_payments_via_ecs/salary_payments_via_ecs.js:12
 msgid "Type"
-msgstr ""
+msgstr "Type"
 
 #. Label of the type_of_proof (Data) field in DocType 'Employee Tax Exemption
 #. Proof Submission Detail'
@@ -24244,7 +24244,7 @@ msgstr "Jours non cochés"
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
 #: hrms/payroll/doctype/gratuity/gratuity.json
 msgid "Unpaid"
-msgstr ""
+msgstr "Non payé"
 
 #: hrms/payroll/report/accrued_earnings_report/accrued_earnings_report.py:58
 msgid "Unpaid Accrual"
@@ -24262,7 +24262,7 @@ msgstr "Notes de frais impayées"
 #. Label of the unreconciled_amount (Currency) field in DocType 'Expense Claim'
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Unreconciled Amount"
-msgstr ""
+msgstr "Montant non rapproché"
 
 #. Option for the 'Status' (Select) field in DocType 'Full and Final
 #. Outstanding Statement'
@@ -24306,7 +24306,7 @@ msgstr "À jour"
 #: dokosrh/src/data/areas/employeeTraining.js:38
 #: dokosrh/src/pages/Home.vue:154
 msgid "Upcoming"
-msgstr ""
+msgstr "À venir"
 
 #: frontend/src/components/Holidays.vue:4
 msgid "Upcoming Holidays"
@@ -24342,7 +24342,7 @@ msgstr "Formations à venir"
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:226
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:235
 msgid "Update"
-msgstr ""
+msgstr "Mettre à jour"
 
 #: frontend/src/components/ExpensesTable.vue:123
 msgid "Update Expense"
@@ -24430,7 +24430,7 @@ msgstr "Téléversé par"
 #: frontend/src/components/FormView.vue:124
 #: frontend/src/components/FormView.vue:163
 msgid "Uploading..."
-msgstr ""
+msgstr "Téléchargement en cours..."
 
 #: dokosrh/src/components/area/ResourceFormDialog.vue:478
 #: dokosrh/src/pages/ApplicantDetail.vue:1259
@@ -24450,7 +24450,7 @@ msgstr "Tranche supérieure"
 
 #: hrms/hr/doctype/leave_application/leave_application_calendar_summary.html:10
 msgid "Used"
-msgstr ""
+msgstr "Utilisé"
 
 # | msgid "Used Leave(s)"
 #. Label of the used_leaves (Float) field in DocType 'Salary Slip Leave'
@@ -24472,7 +24472,7 @@ msgstr "Congé(s) utilisé(s)"
 #: hrms/hr/doctype/interviewer/interviewer.json
 #: hrms/hr/report/daily_work_summary_replies/daily_work_summary_replies.py:20
 msgid "User"
-msgstr ""
+msgstr "Utilisateur"
 
 #: dokosrh/src/components/people/EmployeeDialog.vue:102
 msgid "User account"
@@ -24485,7 +24485,7 @@ msgstr "L'utilisateur a refusé la demande de localisation. Veuillez autoriser l
 #. Label of the users (Table) field in DocType 'Daily Work Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "Users"
-msgstr ""
+msgstr "Utilisateurs"
 
 #. Label of the budget_utilisation (Percent) field in DocType 'Training Plan'
 #: hrms/hr/doctype/training_plan/training_plan.json
@@ -24517,7 +24517,7 @@ msgstr "Postes vacants pourvus"
 #. Label of the valid_from (Date) field in DocType 'Employee Document'
 #: hrms/hr/doctype/employee_document/employee_document.json
 msgid "Valid From"
-msgstr ""
+msgstr "Valable à partir du"
 
 #. Label of the valid_until (Date) field in DocType 'Employee Document'
 #: hrms/hr/doctype/employee_document/employee_document.json
@@ -24559,14 +24559,14 @@ msgstr "Validation de la présence de l'employé..."
 #. Document'
 #: hrms/hr/doctype/employee_document/employee_document.json
 msgid "Validity"
-msgstr ""
+msgstr "Validité"
 
 #: dokosrh/src/components/area/ListFilter.vue:76
 #: dokosrh/src/components/area/ListFilter.vue:77
 #: dokosrh/src/components/area/ListFilter.vue:245
 #: dokosrh/src/components/area/ListFilter.vue:253
 msgid "Value"
-msgstr ""
+msgstr "Valeur"
 
 #. Label of the value (Small Text) field in DocType 'Job Offer Term'
 #: hrms/hr/doctype/job_offer_term/job_offer_term.json
@@ -24582,7 +24582,7 @@ msgstr "Valeur manquante"
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:185
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
 msgid "Variable"
-msgstr ""
+msgstr "Variable"
 
 #. Label of the variable_based_on_taxable_salary (Check) field in DocType
 #. 'Salary Component'
@@ -24608,7 +24608,7 @@ msgstr "Végétarien"
 #: hrms/hr/workspace/expenses/expenses.json
 #: hrms/workspace_sidebar/expenses.json
 msgid "Vehicle"
-msgstr ""
+msgstr "Véhicule"
 
 # | msgid "Fuel Expense"
 #. Name of a report
@@ -24676,7 +24676,7 @@ msgstr "Vérifier"
 #: hrms/hr/doctype/expense_claim/expense_claim.js:374
 #: roster/src/views/MonthView.vue:11
 msgid "View"
-msgstr ""
+msgstr "Afficher"
 
 #: frontend/src/components/Holidays.vue:10
 msgid "View All"
@@ -24688,7 +24688,7 @@ msgstr "Voir le CV"
 
 #: hrms/hr/doctype/expense_claim/expense_claim.js:210
 msgid "View Exchange Gain/Loss Journals"
-msgstr ""
+msgstr "Voir les journaux de gain/perte de change"
 
 #: hrms/hr/doctype/appraisal/appraisal.js:56
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.js:22
@@ -24709,7 +24709,7 @@ msgstr "Voir l'historique des congés"
 
 #: hrms/public/js/utils/leave_utils.js:5
 msgid "View Ledger"
-msgstr ""
+msgstr "Voir le grand livre"
 
 #: frontend/src/components/RequestList.vue:27
 #: frontend/src/views/expense_claim/Dashboard.vue:41
@@ -24777,11 +24777,11 @@ msgstr "En attente de réponse"
 
 #: dokosrh/src/components/record/RecordSignature.vue:151
 msgid "Waiting on the signer."
-msgstr ""
+msgstr "En attente de signature."
 
 #: hrms/setup.py:530
 msgid "Walk In"
-msgstr ""
+msgstr "Sur place"
 
 #: hrms/hr/doctype/leave_application/leave_application.py:543
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:235
@@ -24791,7 +24791,7 @@ msgstr ""
 #: hrms/payroll/doctype/salary_structure/salary_structure.py:86
 #: hrms/payroll/doctype/salary_structure/salary_structure.py:166
 msgid "Warning"
-msgstr ""
+msgstr "Avertissement"
 
 #: hrms/hr/doctype/leave_application/leave_application.py:531
 #, python-brace-format
@@ -24842,12 +24842,12 @@ msgstr "Mer"
 #: hrms/hr/doctype/employment_contract/employment_contract.json
 #: hrms/hr/doctype/leave_block_list/leave_block_list.js:47
 msgid "Wednesday"
-msgstr ""
+msgstr "Mercredi"
 
 #: hrms/hr/page/resource_planning_view/resource_calendar.js:86
 #: hrms/hr/page/resource_planning_view/resource_calendar.js:94
 msgid "Week"
-msgstr ""
+msgstr "Semaine"
 
 #. Label of the weekend_multiplier (Float) field in DocType 'Overtime Type'
 #: hrms/hr/doctype/overtime_type/overtime_type.json
@@ -24869,7 +24869,7 @@ msgstr "Multiplicateur de week-end"
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
 #: hrms/payroll/doctype/salary_withholding/salary_withholding.json
 msgid "Weekly"
-msgstr ""
+msgstr "Hebdomadaire"
 
 #. Label of the weekly_working_hours (Float) field in DocType 'Employment
 #. Contract'
@@ -25109,7 +25109,7 @@ msgstr "Jours et heures travaillés"
 #: hrms/payroll/doctype/salary_slip_timesheet/salary_slip_timesheet.json
 #: hrms/setup.py:538
 msgid "Working Hours"
-msgstr ""
+msgstr "Heures de travail"
 
 # | msgid "Working Hours Calculation Based On"
 #. Label of the working_hours_calculation_based_on (Select) field in DocType
@@ -25189,7 +25189,7 @@ msgstr "Mutations annuelles (A/A)"
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:68
 #: hrms/public/js/salary_slip_deductions_report_filters.js:36
 msgid "Year"
-msgstr ""
+msgstr "Année"
 
 # | msgid "Attendance To Date"
 #. Label of the year_to_date (Currency) field in DocType 'Salary Detail'
@@ -25211,7 +25211,7 @@ msgstr "Depuis le début de l'année (Devise société)"
 #: hrms/hr/doctype/leave_type/leave_type.json
 #: hrms/hr/doctype/vehicle_service/vehicle_service.json
 msgid "Yearly"
-msgstr ""
+msgstr "Annuel"
 
 #. Label of the yearly_benefit (Currency) field in DocType 'Employee Benefit
 #. Claim'
@@ -25229,7 +25229,7 @@ msgstr "Avantage annuel"
 #. Option for the 'Roster Color' (Select) field in DocType 'Shift Type'
 #: hrms/hr/doctype/shift_type/shift_type.json
 msgid "Yellow"
-msgstr ""
+msgstr "Jaune"
 
 #. Option for the 'Is Active' (Select) field in DocType 'Salary Structure'
 #. Default value of the is_active (Select) field in DocType 'Salary Structure'
@@ -25242,7 +25242,7 @@ msgstr ""
 #: hrms/hr/doctype/vehicle_log/vehicle_log.js:45
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
 msgid "Yes"
-msgstr ""
+msgstr "Oui"
 
 #: hrms/hr/doctype/hr_settings/hr_settings.py:133
 msgid "Yes, Proceed"
@@ -25564,7 +25564,7 @@ msgstr "jour(s)"
 
 #: hrms/hr/doctype/leave_application/leave_application_dashboard.html:26
 msgid "days"
-msgstr ""
+msgstr "jours"
 
 #: dokosrh/src/utils/listFilters.js:53
 msgid "does not contain"
@@ -25595,7 +25595,7 @@ msgstr "ici"
 
 #: dokosrh/src/utils/listFilters.js:55
 msgid "is"
-msgstr ""
+msgstr "est"
 
 #: dokosrh/src/utils/listFilters.js:63
 msgid "is after"
@@ -26047,7 +26047,7 @@ msgstr "{0} est indiqué plusieurs fois comme successeur."
 #: hrms/hr/report/employee_birthday/employee_birthday.py:17
 #, python-brace-format
 msgid "{0} is mandatory"
-msgstr ""
+msgstr "{0} est obligatoire"
 
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py:90
 #, python-brace-format
@@ -26072,7 +26072,7 @@ msgstr "{0} n'est pas dans la liste des jours fériés facultatifs"
 #: hrms/hr/utils.py:966
 #, python-brace-format
 msgid "{0} is required"
-msgstr ""
+msgstr "{0} est requis"
 
 #: dokosrh/src/components/area/ConfigMasterList.vue:59
 #, python-brace-format
@@ -26144,7 +26144,7 @@ msgstr "{0} enregistrements affichés"
 #: dokosrh/src/components/attendance/AttendanceToolDialog.vue:155
 #, python-brace-format
 msgid "{0} selected"
-msgstr ""
+msgstr "{0} sélectionné"
 
 #: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:239
 #, python-brace-format
@@ -26230,7 +26230,7 @@ msgstr "{0} : Du {0} de type {1}"
 #: hrms/overrides/company.py:51
 #, python-brace-format
 msgid "{0}: {1}"
-msgstr ""
+msgstr "{0} : {1}"
 
 #: frontend/src/components/AttendanceRequestItem.vue:17
 #: frontend/src/components/LeaveRequestItem.vue:16
