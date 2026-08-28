@@ -299,7 +299,10 @@ class Attendance(Document):
 
 @frappe.whitelist()
 def get_events(
-	start: date | str, end: date | str, filters: str | list | None = None, fields: list | None = None
+	start: date | str,
+	end: date | str,
+	filters: str | list | None = None,
+	order_by: str | None = None,
 ) -> list[dict]:  # @dokos
 	# employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user}) @dokos: we filter all employees for which the current user has permissions
 	# if not employee:
@@ -321,14 +324,14 @@ def get_events(
 		employees = [employee_filter[3]] if isinstance(employee_filter[3], str) else employee_filter[3]
 
 	filters.append(["attendance_date", "between", [get_datetime(start).date(), get_datetime(end).date()]])
-	attendance_records = add_attendance(filters)
-	for employee in employees:
-		add_holidays(attendance_records, start, end, employee, fields)
+	attendance_records = add_attendance(filters, order_by)
+	for employee in employees:  # @dokos: not just the session user's own employee
+		add_holidays(attendance_records, start, end, employee)
 
 	return attendance_records
 
 
-def add_attendance(filters):
+def add_attendance(filters, order_by=None):
 	attendance = frappe.get_list(
 		"Attendance",
 		fields=[
@@ -343,6 +346,7 @@ def add_attendance(filters):
 			"company",  # @dokos
 		],
 		filters=filters,
+		order_by=order_by,
 	)
 	for record in attendance:
 		record["title"] = f"{record['employee_name']} : {record['status']}"
