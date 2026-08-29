@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-08-28 03:11+0000\n"
+"POT-Creation-Date: 2026-08-29 03:13+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -578,11 +578,9 @@ msgstr "Le compte {0} n'appartient pas à la société {1}"
 #. Claim'
 #. Label of the accounting_section (Section Break) field in DocType 'Leave
 #. Encashment'
-#. Label of a Card Break in the Payroll Workspace
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
-#: hrms/payroll/workspace/payroll/payroll.json
 msgid "Accounting"
 msgstr "Comptabilité"
 
@@ -598,11 +596,6 @@ msgstr "Comptabilité & Paiements"
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Accounting Details"
 msgstr "Détails comptables"
-
-#. Label of a Link in the Payroll Workspace
-#: hrms/payroll/workspace/payroll/payroll.json
-msgid "Accounting Dimension"
-msgstr "Dimension comptable"
 
 #. Label of the accounting_dimensions_section (Section Break) field in DocType
 #. 'Expense'
@@ -628,7 +621,9 @@ msgstr "Dimension comptable"
 msgid "Accounting Dimensions"
 msgstr "Dimensions comptables"
 
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/workspace_sidebar/expenses.json
 msgid "Accounting Entries"
 msgstr "Écritures comptables"
@@ -636,13 +631,6 @@ msgstr "Écritures comptables"
 #: hrms/hr/doctype/expense_claim/expense_claim.js:340
 msgid "Accounting Ledger"
 msgstr "Grand livre comptable"
-
-#. Label of a Card Break in the Expenses Workspace
-#. Label of a Card Break in the Payroll Workspace
-#: hrms/hr/workspace/expenses/expenses.json
-#: hrms/payroll/workspace/payroll/payroll.json
-msgid "Accounting Reports"
-msgstr "Rapports comptables"
 
 #. Label of the accounts (Table) field in DocType 'Expense Claim Type'
 #. Label of the section_break_5 (Section Break) field in DocType 'Salary
@@ -653,29 +641,21 @@ msgstr "Rapports comptables"
 msgid "Accounts"
 msgstr "Comptes"
 
-#. Label of a Link in the Expenses Workspace
-#. Label of a Link in the Payroll Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/workspace/expenses/expenses.json
-#: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/expenses/sidebar/expenses/expenses.json
+#: hrms/payroll/sidebar/payroll/payroll.json
 #: hrms/workspace_sidebar/expenses.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Accounts Payable"
 msgstr "Comptes fournisseurs"
 
-#. Label of a Link in the Expenses Workspace
-#. Label of a Link in the Payroll Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/workspace/expenses/expenses.json
-#: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/workspace_sidebar/expenses.json
 msgid "Accounts Receivable"
 msgstr "Comptes clients"
-
-#. Label of a Link in the Payroll Workspace
-#: hrms/payroll/workspace/payroll/payroll.json
-msgid "Accounts Settings"
-msgstr "Paramètres des comptes"
 
 # | msgid "Unable to find Salary Component {0}"
 #: hrms/payroll/doctype/salary_component/salary_component.py:105
@@ -736,8 +716,10 @@ msgid "Accrued Benefits"
 msgstr "Avantages accumulés"
 
 #. Name of a report
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/report/accrued_earnings_report/accrued_earnings_report.json
+#: hrms/tax_and_benefits/sidebar/tax_&_benefits/tax_&_benefits.json
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Accrued Earnings Report"
 msgstr "Rapport des gains accumulés"
@@ -875,9 +857,9 @@ msgstr "Activité"
 msgid "Activity Name"
 msgstr "Nom de l'activité"
 
-#. Label of a Link in the Shift & Attendance Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Activity Type"
 msgstr "Type d'activité"
@@ -1070,14 +1052,12 @@ msgid "Additional PF"
 msgstr "Caisse de prévoyance additionnelle"
 
 #. Label of the additional_salary (Link) field in DocType 'Leave Encashment'
-#. Label of a Link in the Expenses Workspace
 #. Name of a DocType
-#. Label of a Link in the Payroll Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
-#: hrms/hr/workspace/expenses/expenses.json
 #: hrms/payroll/doctype/additional_salary/additional_salary.json
-#: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/payroll/sidebar/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Additional Salary"
 msgstr "Salaire additionnel"
@@ -1205,11 +1185,9 @@ msgid "Advanced Filters"
 msgstr "Filtres avancés"
 
 #. Label of the advances (Table) field in DocType 'Expense Claim'
-#. Label of a Card Break in the Expenses Workspace
 #: dokosrh/src/data/areas/expenses.js:52
 #: dokosrh/src/data/sidebar.js:111
 #: hrms/hr/doctype/expense_claim/expense_claim.json
-#: hrms/hr/workspace/expenses/expenses.json
 msgid "Advances"
 msgstr "Avances"
 
@@ -1367,10 +1345,8 @@ msgstr "Allocation des congés..."
 
 #. Label of the section_break_6 (Section Break) field in DocType 'Leave
 #. Allocation'
-#. Label of a Card Break in the Leaves Workspace
 #: dokosrh/src/data/recordViews.js:97
 #: hrms/hr/doctype/leave_allocation/leave_allocation.json
-#: hrms/hr/workspace/leaves/leaves.json
 msgid "Allocation"
 msgstr "Affectation"
 
@@ -1931,9 +1907,7 @@ msgstr "Candidats"
 msgid "Applicants this month"
 msgstr "Candidats ce mois-ci"
 
-#. Label of a Card Break in the Leaves Workspace
 #: dokosrh/src/components/interview/InterviewDetail.vue:938
-#: hrms/hr/workspace/leaves/leaves.json
 msgid "Application"
 msgstr "Demande"
 
@@ -2019,11 +1993,6 @@ msgstr "Demander un week-end"
 msgid "Apply for leave"
 msgstr "Demander un congé"
 
-#. Label of a Card Break in the Recruitment Workspace
-#: hrms/hr/workspace/recruitment/recruitment.json
-msgid "Appointment"
-msgstr "Rendez-vous"
-
 # | msgid "Appointment Date"
 #. Label of the appointment_date (Date) field in DocType 'Appointment Letter'
 #: hrms/hr/doctype/appointment_letter/appointment_letter.json
@@ -2031,10 +2000,10 @@ msgid "Appointment Date"
 msgstr "Date de rendez-vous"
 
 #. Name of a DocType
-#. Label of a Link in the Recruitment Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/appointment_letter/appointment_letter.json
-#: hrms/hr/workspace/recruitment/recruitment.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Appointment Letter"
 msgstr "Promesse d'embauche"
@@ -2042,11 +2011,11 @@ msgstr "Promesse d'embauche"
 #. Label of the appointment_letter_template (Link) field in DocType
 #. 'Appointment Letter'
 #. Name of a DocType
-#. Label of a Link in the Recruitment Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/appointment_letter/appointment_letter.json
 #: hrms/hr/doctype/appointment_letter_template/appointment_letter_template.json
-#: hrms/hr/workspace/recruitment/recruitment.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Appointment Letter Template"
 msgstr "Modèle de promesse d'embauche"
@@ -2064,12 +2033,14 @@ msgstr "Contenu de la promesse d'embauche"
 #. Label of the appraisal (Link) field in DocType 'Employee Performance
 #. Feedback'
 #. Option for the 'Source' (Select) field in DocType 'Training Request'
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: dokosrh/src/data/recordViews.js:640
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json
 #: hrms/hr/doctype/training_request/training_request.json
 #: hrms/hr/report/appraisal_overview/appraisal_overview.py:44
+#: hrms/performance/sidebar/performance/performance.json
 #: hrms/workspace_sidebar/performance.json
 msgid "Appraisal"
 msgstr "Evaluation"
@@ -2080,6 +2051,7 @@ msgstr "Evaluation"
 #. Feedback'
 #. Label of the appraisal_cycle (Link) field in DocType 'Feedback Campaign'
 #. Label of the appraisal_cycle (Link) field in DocType 'Goal'
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
@@ -2090,6 +2062,7 @@ msgstr "Evaluation"
 #: hrms/hr/doctype/goal/goal_tree.js:105
 #: hrms/hr/report/appraisal_overview/appraisal_overview.js:18
 #: hrms/hr/report/appraisal_overview/appraisal_overview.py:37
+#: hrms/performance/sidebar/performance/performance.json
 #: hrms/workspace_sidebar/performance.json
 msgid "Appraisal Cycle"
 msgstr "Cycle d'évaluation"
@@ -2116,11 +2089,13 @@ msgstr "Lien avec l'évaluation"
 
 #. Name of the Dashboard Chart'Appraisal Overview'
 #. Name of a report
+#. Label of a Sidebar Item
 #. Label of a chart in the Performance Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/dashboard_chart/appraisal_overview/appraisal_overview.json
 #: hrms/hr/report/appraisal_overview/appraisal_overview.json
-#: hrms/hr/workspace/performance/performance.json
+#: hrms/performance/sidebar/performance/performance.json
+#: hrms/performance/workspace/performance/performance.json
 #: hrms/workspace_sidebar/performance.json
 msgid "Appraisal Overview"
 msgstr "Vue d'ensemble de l'évaluation"
@@ -2128,10 +2103,12 @@ msgstr "Vue d'ensemble de l'évaluation"
 #. Label of the appraisal_template (Link) field in DocType 'Appraisal'
 #. Name of a DocType
 #. Label of the appraisal_template (Link) field in DocType 'Appraisee'
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/appraisal_template/appraisal_template.json
 #: hrms/hr/doctype/appraisee/appraisee.json
+#: hrms/performance/sidebar/performance/performance.json
 #: hrms/setup.py:155
 #: hrms/workspace_sidebar/performance.json
 msgid "Appraisal Template"
@@ -2182,6 +2159,13 @@ msgstr "L'évaluation {0} n'appartient pas l'employé {1}"
 #: dokosrh/src/data/sidebar.js:138
 msgid "Appraisals"
 msgstr "Évaluations"
+
+#. Name of the Number Card'Appraisals (This Year)'
+#. Label of a number card in the Performance Workspace
+#: hrms/hr/number_card/appraisals_(this_year)/appraisals_(this_year).json
+#: hrms/performance/workspace/performance/performance.json
+msgid "Appraisals (This Year)"
+msgstr "Évaluations (Cette année)"
 
 #. Name of a DocType
 #: hrms/hr/doctype/appraisee/appraisee.json
@@ -2252,7 +2236,9 @@ msgstr "Approuver {0} pour {1}"
 msgid "Approved"
 msgstr "Approuvé"
 
+#. Label of a number card in the Expenses Workspace
 #. Name of the Number Card'Approved Claims (This Month)'
+#: hrms/expenses/workspace/expenses/expenses.json
 #: hrms/hr/number_card/approved_claims_(this_month)/approved_claims_(this_month).json
 msgid "Approved Claims (This Month)"
 msgstr "Remboursements approuvés (ce mois)"
@@ -2533,10 +2519,6 @@ msgstr "Tenté"
 
 #. Name of a DocType
 #. Label of the attendance (Select) field in DocType 'Training Event Employee'
-#. Label of a Card Break in the HR Setup Workspace
-#. Label of a Link in the HR Setup Workspace
-#. Label of a Card Break in the Shift & Attendance Workspace
-#. Label of a Link in the Shift & Attendance Workspace
 #. Option for the 'Calculate Payroll Working Days Based On' (Select) field in
 #. DocType 'Payroll Settings'
 #: dokosrh/src/components/training/TrainingEventDetail.vue:549
@@ -2548,8 +2530,6 @@ msgstr "Tenté"
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/training_event_employee/training_event_employee.json
 #: hrms/hr/notification/training_feedback/training_feedback.html:11
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 #: hrms/overrides/dashboard_overrides.py:10
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 #: hrms/templates/emails/training_event.html:9
@@ -2563,7 +2543,7 @@ msgstr "Calendrier de présence"
 #. Name of the Dashboard Chart'Attendance Count'
 #. Label of a chart in the Shift & Attendance Workspace
 #: hrms/hr/dashboard_chart/attendance_count/attendance_count.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: hrms/shift_and_attendance/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Attendance Count"
 msgstr "Décompte de présence"
 
@@ -2585,14 +2565,12 @@ msgstr "Présence enregistrée"
 
 #. Label of the attendance_request (Link) field in DocType 'Attendance'
 #. Name of a DocType
-#. Label of a Link in the HR Setup Workspace
-#. Label of a Link in the Shift & Attendance Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/attendance/attendance.js:18
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/attendance_request/attendance_request.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Attendance Request"
 msgstr "Demande de validation de présence"
@@ -2675,7 +2653,7 @@ msgstr "Présence enregistrée pour {0} employé(s)"
 msgid "Attendance marked successfully"
 msgstr "Présence enregistrée avec succès"
 
-#: hrms/hr/doctype/attendance/attendance.py:439
+#: hrms/hr/doctype/attendance/attendance.py:443
 msgid "Attendance marked successfully."
 msgstr "Présence marquée avec succès."
 
@@ -2902,9 +2880,7 @@ msgid "Bank Name"
 msgstr "Nom de la banque"
 
 #. Name of a report
-#. Label of a Link in the Payroll Workspace
 #: hrms/payroll/report/bank_remittance/bank_remittance.json
-#: hrms/payroll/workspace/payroll/payroll.json
 msgid "Bank Remittance"
 msgstr "Virement bancaire"
 
@@ -2965,15 +2941,33 @@ msgstr "Avantages"
 msgid "Benefit Amount"
 msgstr "Montant de l'avantage"
 
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
+#: hrms/tax_and_benefits/sidebar/tax_&_benefits/tax_&_benefits.json
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Benefit Application"
 msgstr "Demande d'avantages"
 
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
+#: hrms/tax_and_benefits/sidebar/tax_&_benefits/tax_&_benefits.json
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Benefit Claim"
 msgstr "Demande de remboursement d'avantages"
+
+#. Name of the Dashboard Chart'Benefit Claims'
+#. Label of a chart in the Tax & Benefits Workspace
+#: hrms/payroll/dashboard_chart/benefit_claims/benefit_claims.json
+#: hrms/tax_and_benefits/workspace/tax_&_benefits/tax_&_benefits.json
+msgid "Benefit Claims"
+msgstr "Demandes d'avantages"
+
+#. Name of the Number Card'Benefit Claims (This Month)'
+#. Label of a number card in the Tax & Benefits Workspace
+#: hrms/payroll/number_card/benefit_claims_(this_month)/benefit_claims_(this_month).json
+#: hrms/tax_and_benefits/workspace/tax_&_benefits/tax_&_benefits.json
+msgid "Benefit Claims (This Month)"
+msgstr "Demandes d'avantages (Ce mois)"
 
 #. Label of the employee_benefit_details_section (Section Break) field in
 #. DocType 'Employee Benefit Ledger'
@@ -3000,10 +2994,8 @@ msgstr "Le montant de l'avantage {0} pour le composant de salaire {1} ne doit pa
 #. Benefit Application'
 #. Label of the benefit_type_and_amount (Section Break) field in DocType
 #. 'Employee Benefit Claim'
-#. Label of a Card Break in the Tax & Benefits Workspace
 #: hrms/payroll/doctype/employee_benefit_application/employee_benefit_application.json
 #: hrms/payroll/doctype/employee_benefit_claim/employee_benefit_claim.json
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
 msgid "Benefits"
 msgstr "Avantages"
 
@@ -3112,7 +3104,7 @@ msgstr "Comptabilité pour l'activation ponctuelle par site de télémétrie. Le
 #. Label of the branch (Link) field in DocType 'Employee Attendance Tool'
 #. Label of the branch (Link) field in DocType 'Leave Control Panel'
 #. Label of the branch (Link) field in DocType 'Shift Assignment Tool'
-#. Label of a Link in the HR Setup Workspace
+#. Label of a Sidebar Item
 #. Label of the branch (Link) field in DocType 'Bulk Salary Structure
 #. Assignment'
 #. Label of the branch (Link) field in DocType 'Payroll Entry'
@@ -3133,7 +3125,7 @@ msgstr "Comptabilité pour l'activation ponctuelle par site de télémétrie. Le
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:117
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.js:32
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:68
-#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr_setup/sidebar/hr_setup/hr_setup.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
@@ -3187,19 +3179,17 @@ msgstr "Attribution de politique de congés en masse"
 
 # | msgid "Salary Structure Assignment"
 #. Name of a DocType
-#. Label of a Link in the Payroll Workspace
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/payroll/doctype/salary_structure/salary_structure_list.js:3
-#: hrms/payroll/workspace/payroll/payroll.json
 msgid "Bulk Salary Structure Assignment"
 msgstr "Attribution de grille de salaire en masse"
 
-#: hrms/hr/doctype/attendance/attendance.py:434
+#: hrms/hr/doctype/attendance/attendance.py:438
 #, python-brace-format
 msgid "Bulk attendance marking is already in progress for employee {0}. You can monitor the job status {1}"
 msgstr "Le marquage de présence en masse est déjà en cours pour l'employé {0}. Vous pouvez suivre le statut du traitement {1}"
 
-#: hrms/hr/doctype/attendance/attendance.py:430
+#: hrms/hr/doctype/attendance/attendance.py:434
 #, python-brace-format
 msgid "Bulk attendance marking is queued with a background job. It may take a while. You can monitor the job status {0}"
 msgstr "Le marquage de présence en masse est mis en file d'attente en tâche de fond. Cela peut prendre un moment. Vous pouvez suivre le statut du traitement {0}"
@@ -3651,16 +3641,6 @@ msgstr "Changement de '{0}' à {1}."
 msgid "Changing KRA in this parent goal will align all the child goals to the same KRA, if any."
 msgstr "La modification de l'indicateur dans l'objectif parent va mettre à jour l'indicateur dans tous les objectifs enfant."
 
-#. Label of a Link in the Payroll Workspace
-#: hrms/payroll/workspace/payroll/payroll.json
-msgid "Chart of Accounts"
-msgstr "Plan comptable"
-
-#. Label of a Link in the Payroll Workspace
-#: hrms/payroll/workspace/payroll/payroll.json
-msgid "Chart of Cost Centers"
-msgstr "Plan des centres de coûts"
-
 #: hrms/public/js/utils/index.js:147
 #, python-brace-format
 msgid "Check <a href='/app/error-log?reference_doctype={0}'>{1}</a> for more details"
@@ -3876,8 +3856,6 @@ msgstr "Le montant réclamé de l'employé {0} doit être supérieur à 0"
 msgid "Claimed this year"
 msgstr "Réclamé cette année"
 
-#. Label of a Card Break in the Expenses Workspace
-#: hrms/hr/workspace/expenses/expenses.json
 #: hrms/overrides/dashboard_overrides.py:105
 msgid "Claims"
 msgstr "Demandes"
@@ -4091,7 +4069,7 @@ msgstr "Engagé"
 #. Label of the company (Link) field in DocType 'Training Program'
 #. Label of the company (Link) field in DocType 'Training Request'
 #. Label of the company (Link) field in DocType 'Travel Request'
-#. Label of a Link in the HR Setup Workspace
+#. Label of a Sidebar Item
 #. Label of the company (Link) field in DocType 'Additional Salary'
 #. Label of the company (Link) field in DocType 'Arrear'
 #. Label of the company (Link) field in DocType 'Bulk Salary Structure
@@ -4201,7 +4179,7 @@ msgstr "Engagé"
 #: hrms/hr/report/skill_gap_analysis/skill_gap_analysis.js:8
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.js:8
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:54
-#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr_setup/sidebar/hr_setup/hr_setup.json
 #: hrms/payroll/doctype/additional_salary/additional_salary.json
 #: hrms/payroll/doctype/arrear/arrear.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
@@ -4250,12 +4228,8 @@ msgstr "Compensatoire"
 
 #. Name of a DocType
 #. Label of the compensatory_request (Link) field in DocType 'Leave Allocation'
-#. Label of a Link in the HR Setup Workspace
-#. Label of a Link in the Leaves Workspace
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.json
 #: hrms/hr/doctype/leave_allocation/leave_allocation.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/leaves/leaves.json
 msgid "Compensatory Leave Request"
 msgstr "Demande de congé compensatoire"
 
@@ -4996,7 +4970,6 @@ msgstr "Écart cumulé"
 #. Label of the currency (Link) field in DocType 'Salary Slip'
 #. Label of the currency (Link) field in DocType 'Salary Structure'
 #. Label of the currency (Link) field in DocType 'Salary Structure Assignment'
-#. Label of a Link in the Payroll Workspace
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/employee_grade/employee_grade.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
@@ -5029,7 +5002,6 @@ msgstr "Écart cumulé"
 #: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:291
 #: hrms/payroll/report/salary_register/salary_register.js:26
 #: hrms/payroll/report/salary_register/salary_register.py:258
-#: hrms/payroll/workspace/payroll/payroll.json
 msgid "Currency"
 msgstr "Devise"
 
@@ -5185,24 +5157,17 @@ msgid "Daily"
 msgstr "Quotidien"
 
 #. Name of a DocType
-#. Label of a Card Break in the Tenure Workspace
-#. Label of a Link in the Tenure Workspace
 #: hrms/hr/doctype/daily_work_summary/daily_work_summary.json
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.js:7
-#: hrms/hr/workspace/tenure/tenure.json
 msgid "Daily Work Summary"
 msgstr "Récapitulatif de travail quotidien"
 
 #. Label of the daily_work_summary_group (Link) field in DocType 'Daily Work
 #. Summary'
 #. Name of a DocType
-#. Label of a Link in the HR Setup Workspace
-#. Label of a Link in the Tenure Workspace
 #: hrms/hr/doctype/daily_work_summary/daily_work_summary.json
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 #: hrms/hr/page/team_updates/team_updates.js:12
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/tenure/tenure.json
 msgid "Daily Work Summary Group"
 msgstr "Groupe de récapitulatif quotidien"
 
@@ -5212,17 +5177,20 @@ msgid "Daily Work Summary Group User"
 msgstr "Utilisateur du groupe de récapitulatif quotidien"
 
 #. Name of a report
-#. Label of a Link in the HR Setup Workspace
-#. Label of a Link in the Tenure Workspace
 #: hrms/hr/report/daily_work_summary_replies/daily_work_summary_replies.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/tenure/tenure.json
 msgid "Daily Work Summary Replies"
 msgstr "Récapitulatif des récapitulatifs de travail quotidien"
 
+#. Label of a Sidebar Item
 #. Label of the dashboard_tab (Tab Break) field in DocType 'Expense Claim'
 #. Label of a Workspace Sidebar Item
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
+#: hrms/hr_setup/sidebar/hr_setup/hr_setup.json
+#: hrms/payroll/sidebar/payroll/payroll.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/expenses.json
 #: hrms/workspace_sidebar/hr_setup.json
 #: hrms/workspace_sidebar/payroll.json
@@ -5467,11 +5435,6 @@ msgstr "Déduction"
 msgid "Deduction Arrears"
 msgstr "Arriérés de déduction"
 
-#. Label of a Card Break in the Payroll Workspace
-#: hrms/payroll/workspace/payroll/payroll.json
-msgid "Deduction Reports"
-msgstr "Rapports de déduction"
-
 #: hrms/hr/doctype/employee_advance/employee_advance.js:81
 msgid "Deduction from Salary"
 msgstr "Déduction du salaire"
@@ -5646,7 +5609,7 @@ msgstr "Tour de livraison"
 #. Label of the department (Link) field in DocType 'Training Feedback'
 #. Label of the department (Link) field in DocType 'Training Request'
 #. Label of the department (Link) field in DocType 'Training Result Employee'
-#. Label of a Link in the HR Setup Workspace
+#. Label of a Sidebar Item
 #. Label of the department (Link) field in DocType 'Additional Salary'
 #. Label of the department (Link) field in DocType 'Bulk Salary Structure
 #. Assignment'
@@ -5762,7 +5725,7 @@ msgstr "Tour de livraison"
 #: hrms/hr/report/skill_gap_analysis/skill_gap_analysis.py:56
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.js:19
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:61
-#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr_setup/sidebar/hr_setup/hr_setup.json
 #: hrms/payroll/doctype/additional_salary/additional_salary.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/payroll/doctype/employee_benefit_application/employee_benefit_application.json
@@ -5794,14 +5757,14 @@ msgid "Department Approver"
 msgstr "Approbateur du département"
 
 #. Name of the Dashboard Chart'Department Wise Employee Count'
+#. Label of a chart in the HR Setup Workspace
 #: hrms/hr/dashboard_chart/department_wise_employee_count/department_wise_employee_count.json
+#: hrms/hr_setup/workspace/hr_setup/hr_setup.json
 msgid "Department Wise Employee Count"
 msgstr "Effectif par département"
 
 #. Name of the Dashboard Chart'Department Wise Openings'
-#. Label of a chart in the Recruitment Workspace
 #: hrms/hr/dashboard_chart/department_wise_openings/department_wise_openings.json
-#: hrms/hr/workspace/recruitment/recruitment.json
 msgid "Department Wise Openings"
 msgstr "Ouvertures par département"
 
@@ -5989,7 +5952,7 @@ msgstr "Tout désélectionner"
 #. Label of the designation (Link) field in DocType 'Staffing Plan Detail'
 #. Label of the designation (Link) field in DocType 'Talent Pool'
 #. Label of the designation (Link) field in DocType 'Talent Review'
-#. Label of a Link in the HR Setup Workspace
+#. Label of a Sidebar Item
 #. Label of the designation (Link) field in DocType 'Bulk Salary Structure
 #. Assignment'
 #. Label of the designation (Data) field in DocType 'Gratuity'
@@ -6052,7 +6015,7 @@ msgstr "Tout désélectionner"
 #: hrms/hr/report/headcount_movements/headcount_movements.js:33
 #: hrms/hr/report/recruitment_analytics/recruitment_analytics.py:58
 #: hrms/hr/report/skill_gap_analysis/skill_gap_analysis.js:21
-#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr_setup/sidebar/hr_setup/hr_setup.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/payroll/doctype/gratuity/gratuity.json
 #: hrms/payroll/doctype/payroll_employee_detail/payroll_employee_detail.json
@@ -6407,9 +6370,9 @@ msgstr "Brouillon"
 msgid "Drag a card onto a manager to reassign who they report to."
 msgstr "Faites glisser une carte sur un responsable pour réattribuer le responsable hiérarchique."
 
-#. Label of a Link in the Expenses Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/workspace/expenses/expenses.json
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/workspace_sidebar/expenses.json
 msgid "Driver"
 msgstr "Chauffeur"
@@ -6840,8 +6803,7 @@ msgstr "Employabilité"
 #. Label of the employee (Link) field in DocType 'Training Result Employee'
 #. Label of the employee (Link) field in DocType 'Travel Request'
 #. Label of the employee (Link) field in DocType 'Vehicle Log'
-#. Label of a Card Break in the HR Setup Workspace
-#. Label of a Link in the HR Setup Workspace
+#. Label of a Sidebar Item
 #. Label of the employee (Link) field in DocType 'Additional Salary'
 #. Label of the employee (Link) field in DocType 'Arrear'
 #. Label of the employee (Link) field in DocType 'Employee Benefit Application'
@@ -7020,7 +6982,7 @@ msgstr "Employabilité"
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:28
 #: hrms/hr/report/vehicle_expenses/vehicle_expenses.js:57
 #: hrms/hr/report/vehicle_expenses/vehicle_expenses.py:56
-#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr_setup/sidebar/hr_setup/hr_setup.json
 #: hrms/payroll/doctype/additional_salary/additional_salary.json
 #: hrms/payroll/doctype/arrear/arrear.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:159
@@ -7061,16 +7023,14 @@ msgstr "Employé"
 msgid "Employee A/C Number"
 msgstr "Numéro de compte de l'employé"
 
+#. Label of a Sidebar Item
 #. Name of a DocType
 #. Label of the employee_advance (Link) field in DocType 'Expense Claim
 #. Advance'
-#. Label of a Link in the Expenses Workspace
-#. Label of a Link in the HR Setup Workspace
 #. Label of a Workspace Sidebar Item
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json
-#: hrms/hr/workspace/expenses/expenses.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/workspace_sidebar/expenses.json
 msgid "Employee Advance"
 msgstr "Avance sur salaire"
@@ -7090,11 +7050,7 @@ msgid "Employee Advance Status"
 msgstr "État des avances employés"
 
 #. Name of a report
-#. Label of a Link in the Expenses Workspace
-#. Label of a Link in the HR Setup Workspace
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.json
-#: hrms/hr/workspace/expenses/expenses.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
 msgid "Employee Advance Summary"
 msgstr "Avances aux employés"
 
@@ -7134,29 +7090,25 @@ msgid "Employee Advances"
 msgstr "Avances sur salaires"
 
 #. Name of a report
-#. Label of a Link in the HR Setup Workspace
-#. Label of a Link in the Tenure Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/employee_analytics/employee_analytics.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Employee Analytics"
 msgstr "Analyse des employés"
 
 #. Name of a DocType
-#. Label of a Link in the Shift & Attendance Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Employee Attendance Tool"
 msgstr "Outil de gestion des présences des employés"
 
 #. Name of a DocType
-#. Label of a Link in the Tax & Benefits Workspace
 #: hrms/payroll/doctype/employee_benefit_application/employee_benefit_application.json
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
 msgid "Employee Benefit Application"
 msgstr "Demande d'avantages sociaux"
 
@@ -7166,9 +7118,7 @@ msgid "Employee Benefit Application Detail"
 msgstr "Détail de la demande d'avantages sociaux"
 
 #. Name of a DocType
-#. Label of a Link in the Tax & Benefits Workspace
 #: hrms/payroll/doctype/employee_benefit_claim/employee_benefit_claim.json
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
 msgid "Employee Benefit Claim"
 msgstr "Requête d'avantages sociaux"
 
@@ -7190,12 +7140,10 @@ msgid "Employee Benefits"
 msgstr "Avantages de l'Employé"
 
 #. Name of a report
-#. Label of a Link in the HR Setup Workspace
-#. Label of a Link in the Tenure Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/employee_birthday/employee_birthday.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Employee Birthday"
 msgstr "Anniversaires des employés"
@@ -7206,19 +7154,19 @@ msgid "Employee Boarding Activity"
 msgstr "Activité d'intégration des nouveaux employés"
 
 #. Name of a report
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.json
+#: hrms/payroll/sidebar/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Employee CTC Break-up"
 msgstr "Détail du CTC de l'employé"
 
 #. Name of a DocType
-#. Label of a Link in the HR Setup Workspace
-#. Label of a Link in the Shift & Attendance Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/employee_checkin/employee_checkin.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Employee Checkin"
 msgstr "Enregistrement des employés"
@@ -7299,24 +7247,26 @@ msgid "Employee Exit Settings"
 msgstr "Paramètres de départ des employés"
 
 #. Name of a report
-#. Label of a Link in the HR Setup Workspace
-#. Label of a Link in the Tenure Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/employee_exits/employee_exits.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Employee Exits"
 msgstr "Départs des employés"
 
 #. Name of the Number Card'Employee Exits (This Year)'
+#. Label of a number card in the Tenure Workspace
 #: hrms/hr/number_card/employee_exits_(this_year)/employee_exits_(this_year).json
+#: hrms/tenure/workspace/tenure/tenure.json
 msgid "Employee Exits (This Year)"
 msgstr "Départs d'employés (cette année)"
 
 #. Name of a DocType
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/employee_feedback_criteria/employee_feedback_criteria.json
+#: hrms/performance/sidebar/performance/performance.json
 #: hrms/workspace_sidebar/performance.json
 msgid "Employee Feedback Criteria"
 msgstr "Critères d'évaluation des employés"
@@ -7338,7 +7288,7 @@ msgstr "Notes associées à l'évaluation"
 #. Label of the employee_grade (Link) field in DocType 'Job Profile'
 #. Label of the employee_grade (Link) field in DocType 'Leave Control Panel'
 #. Label of the grade (Link) field in DocType 'Shift Assignment Tool'
-#. Label of a Link in the HR Setup Workspace
+#. Label of a Sidebar Item
 #. Label of the grade (Link) field in DocType 'Bulk Salary Structure
 #. Assignment'
 #. Label of a Workspace Sidebar Item
@@ -7351,7 +7301,7 @@ msgstr "Notes associées à l'évaluation"
 #: hrms/hr/doctype/job_profile/job_profile.json
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr_setup/sidebar/hr_setup/hr_setup.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/workspace_sidebar/hr_setup.json
 msgid "Employee Grade"
@@ -7362,17 +7312,17 @@ msgid "Employee Grades"
 msgstr "Catégories d’employés"
 
 #. Name of a DocType
-#. Label of a Link in the Tenure Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
-#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Employee Grievance"
 msgstr "Griefs des employés"
 
-#. Label of a Link in the HR Setup Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr_setup/sidebar/hr_setup/hr_setup.json
 #: hrms/workspace_sidebar/hr_setup.json
 msgid "Employee Group"
 msgstr "Groupe d'employés"
@@ -7386,15 +7336,15 @@ msgstr "Groupes d’employés"
 msgid "Employee Health Insurance"
 msgstr "Assurance maladie des employés"
 
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Employee Hours Utilization"
 msgstr "Utilisation des heures des employés"
 
 #. Name of a report
-#. Label of a Link in the Shift & Attendance Workspace
 #: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Employee Hours Utilization Based On Timesheet"
 msgstr "Utilisation des heures des employés sur la base des feuilles de temps"
 
@@ -7405,9 +7355,7 @@ msgid "Employee Image"
 msgstr "Image de l'employé"
 
 #. Name of a DocType
-#. Label of a Link in the Payroll Workspace
 #: hrms/payroll/doctype/employee_incentive/employee_incentive.json
-#: hrms/payroll/workspace/payroll/payroll.json
 msgid "Employee Incentive"
 msgstr "Intéressement des employés"
 
@@ -7418,31 +7366,21 @@ msgid "Employee Info"
 msgstr "Informations de l'employé"
 
 #. Name of a report
-#. Label of a Link in the HR Setup Workspace
-#. Label of a Link in the Tenure Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/employee_information/employee_information.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Employee Information"
 msgstr "Informations sur les employés"
 
 #. Name of a report
-#. Label of a Link in the HR Setup Workspace
-#. Label of a Link in the Leaves Workspace
 #: hrms/hr/report/employee_leave_balance/employee_leave_balance.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/leaves/leaves.json
 msgid "Employee Leave Balance"
 msgstr "Solde de congés des employés"
 
 #. Name of a report
-#. Label of a Link in the HR Setup Workspace
-#. Label of a Link in the Leaves Workspace
 #: hrms/hr/report/employee_leave_balance_summary/employee_leave_balance_summary.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/leaves/leaves.json
 msgid "Employee Leave Balance Summary"
 msgstr "Récapitulatif du solde de congés des employés"
 
@@ -7611,10 +7549,10 @@ msgid "Employee Number"
 msgstr "Numéro d'employé"
 
 #. Name of a DocType
-#. Label of a Link in the Tenure Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
-#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Employee Onboarding"
 msgstr "Embauche des employés"
@@ -7622,10 +7560,8 @@ msgstr "Embauche des employés"
 #. Label of the employee_onboarding_template (Link) field in DocType 'Employee
 #. Onboarding'
 #. Name of a DocType
-#. Label of a Link in the Tenure Workspace
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
 #: hrms/hr/doctype/employee_onboarding_template/employee_onboarding_template.json
-#: hrms/hr/workspace/tenure/tenure.json
 msgid "Employee Onboarding Template"
 msgstr "Modèle d'accueil des nouveaux employés"
 
@@ -7641,15 +7577,19 @@ msgstr "Autres revenus de l'employé"
 
 # | msgid "Key Performance Area"
 #. Name of a DocType
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json
+#: hrms/performance/sidebar/performance/performance.json
 #: hrms/workspace_sidebar/performance.json
 msgid "Employee Performance Feedback"
 msgstr "Retour d'évaluation"
 
 #. Name of a DocType
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/employee_promotion/employee_promotion.json
+#: hrms/performance/sidebar/performance/performance.json
 #: hrms/workspace_sidebar/performance.json
 msgid "Employee Promotion"
 msgstr "Promotion des employés"
@@ -7672,14 +7612,14 @@ msgstr "Historique des propriétés des champs de la fiche employé"
 
 #. Name of a DocType
 #. Label of the employee_referral (Link) field in DocType 'Job Applicant'
-#. Label of a Link in the Recruitment Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/employee_referral/employee_referral.json
 #: hrms/hr/doctype/employee_referral/employee_referral.py:88
 #: hrms/hr/doctype/employee_referral/employee_referral.py:89
 #: hrms/hr/doctype/job_applicant/job_applicant.json
 #: hrms/hr/doctype/job_requisition/job_requisition.js:18
-#: hrms/hr/workspace/recruitment/recruitment.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
 #: hrms/setup.py:529
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Employee Referral"
@@ -7716,8 +7656,10 @@ msgid "Employee Retained"
 msgstr "Employé retenu"
 
 #. Name of a DocType
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/employee_separation/employee_separation.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Employee Separation"
 msgstr "Départ des employés"
@@ -7742,10 +7684,10 @@ msgid "Employee Skill"
 msgstr "Compétence de l'employé"
 
 #. Name of a DocType
-#. Label of a Link in the Tenure Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/employee_skill_map/employee_skill_map.json
-#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Employee Skill Map"
 msgstr "Carte de compétence des employés"
@@ -7765,16 +7707,12 @@ msgid "Employee Status"
 msgstr "Statut de l'employé"
 
 #. Name of a DocType
-#. Label of a Link in the Tax & Benefits Workspace
 #: hrms/payroll/doctype/employee_tax_exemption_category/employee_tax_exemption_category.json
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
 msgid "Employee Tax Exemption Category"
 msgstr "Catégorie d'exemption de taxe des employés"
 
 #. Name of a DocType
-#. Label of a Link in the Tax & Benefits Workspace
 #: hrms/payroll/doctype/employee_tax_exemption_declaration/employee_tax_exemption_declaration.json
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
 msgid "Employee Tax Exemption Declaration"
 msgstr "Déclaration d'exemption de taxe"
 
@@ -7784,9 +7722,7 @@ msgid "Employee Tax Exemption Declaration Category"
 msgstr "Catégorie de déclaration d'exemption de taxe"
 
 #. Name of a DocType
-#. Label of a Link in the Tax & Benefits Workspace
 #: hrms/payroll/doctype/employee_tax_exemption_proof_submission/employee_tax_exemption_proof_submission.json
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
 msgid "Employee Tax Exemption Proof Submission"
 msgstr "Soumission d'une preuve d'exemption de taxe"
 
@@ -7796,9 +7732,7 @@ msgid "Employee Tax Exemption Proof Submission Detail"
 msgstr "Détails de la soumission de preuve d'exemption de taxe"
 
 #. Name of a DocType
-#. Label of a Link in the Tax & Benefits Workspace
 #: hrms/payroll/doctype/employee_tax_exemption_sub_category/employee_tax_exemption_sub_category.json
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
 msgid "Employee Tax Exemption Sub Category"
 msgstr "Sous-catégorie d'exemption de taxe"
 
@@ -8002,18 +7936,22 @@ msgid "Employees HTML"
 msgstr "Employés HTML"
 
 #. Name of the Number Card'Employees Joining (This Quarter)'
+#. Label of a number card in the HR Setup Workspace
 #: hrms/hr/number_card/employees_joining_(this_quarter)/employees_joining_(this_quarter).json
+#: hrms/hr_setup/workspace/hr_setup/hr_setup.json
 msgid "Employees Joining (This Quarter)"
 msgstr "Employés recrutés (ce trimestre)"
 
 #. Name of the Number Card'Employees Relieving (This Quarter)'
+#. Label of a number card in the HR Setup Workspace
 #: hrms/hr/number_card/employees_relieving_(this_quarter)/employees_relieving_(this_quarter).json
+#: hrms/hr_setup/workspace/hr_setup/hr_setup.json
 msgid "Employees Relieving (This Quarter)"
 msgstr "Employés quittant (ce trimestre)"
 
-#. Label of a Link in the HR Setup Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/leaves/sidebar/leaves/leaves.json
 #: hrms/workspace_sidebar/leaves.json
 msgid "Employees Working on a Holiday"
 msgstr "Employés travaillant un jour férié"
@@ -8053,16 +7991,6 @@ msgstr "Employés concernés"
 msgid "Employees on Half Day HTML"
 msgstr "HTML Employés en demi-journée"
 
-#. Label of a number card in the Leaves Workspace
-#: hrms/hr/workspace/leaves/leaves.json
-msgid "Employees on leave this month"
-msgstr "Employés en congé ce mois-ci"
-
-#. Label of a number card in the Leaves Workspace
-#: hrms/hr/workspace/leaves/leaves.json
-msgid "Employees on leave today"
-msgstr "Employés en congé aujourd'hui"
-
 #: dokosrh/src/components/people/DocumentComplianceOverview.vue:578
 msgid "Employees still need to provide this document"
 msgstr "Les employés doivent encore fournir ce document"
@@ -8091,11 +8019,7 @@ msgid "Employees without Goals: {0}"
 msgstr "Employés sans objectifs: {0}"
 
 #. Name of a report
-#. Label of a Link in the Leaves Workspace
-#. Label of a Link in the Shift & Attendance Workspace
 #: hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.json
-#: hrms/hr/workspace/leaves/leaves.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Employees working on a holiday"
 msgstr "Employés travaillant un jour férié"
 
@@ -8432,7 +8356,7 @@ msgstr "Erreur"
 msgid "Error Log"
 msgstr "Journal des erreurs"
 
-#. Label of the error_message (Small Text) field in DocType 'Payroll Entry'
+#. Label of the error_message (Text Editor) field in DocType 'Payroll Entry'
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 msgid "Error Message"
 msgstr "Message d'erreur"
@@ -8696,24 +8620,23 @@ msgstr "{0} congés non encaissables ont été exclus pour {1}"
 msgid "Exempted from Income Tax"
 msgstr "Exempt d'impôt sur le revenu"
 
-#. Label of a Card Break in the Tax & Benefits Workspace
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
-msgid "Exemption"
-msgstr "Exemption"
-
 # | msgid "Exemption Category"
 #. Label of the exemption_category (Link) field in DocType 'Employee Tax
 #. Exemption Declaration Category'
 #. Label of the exemption_category (Read Only) field in DocType 'Employee Tax
 #. Exemption Proof Submission Detail'
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/employee_tax_exemption_declaration_category/employee_tax_exemption_declaration_category.json
 #: hrms/payroll/doctype/employee_tax_exemption_proof_submission_detail/employee_tax_exemption_proof_submission_detail.json
+#: hrms/tax_and_benefits/sidebar/tax_&_benefits/tax_&_benefits.json
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Exemption Category"
 msgstr "Catégorie d'exemption"
 
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
+#: hrms/tax_and_benefits/sidebar/tax_&_benefits/tax_&_benefits.json
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Exemption Declaration"
 msgstr "Déclaration d'exonération"
@@ -8733,7 +8656,9 @@ msgstr "Preuves d'exonération fiscale"
 msgid "Exemption Sub Category"
 msgstr "Sous-catégorie d'exemption"
 
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
+#: hrms/tax_and_benefits/sidebar/tax_&_benefits/tax_&_benefits.json
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Exemption Submission Proof"
 msgstr "Justificatif de soumission d'exonération"
@@ -8828,7 +8753,7 @@ msgid "Exit interview"
 msgstr "Entretien de départ"
 
 #. Label of a quick_list in the Tenure Workspace
-#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/tenure/workspace/tenure/tenure.json
 msgid "Exits (This Month)"
 msgstr "Départs (Mois en cours)"
 
@@ -8893,13 +8818,11 @@ msgstr "Attendu {0} / {1}"
 #. 'Expense'
 #. Label of the expense (Link) field in DocType 'Expense Claim Detail'
 #. Label of the expense_amount (Currency) field in DocType 'Vehicle Service'
-#. Label of a Link in the Expenses Workspace
 #. Label of a Workspace Sidebar Item
 #: frontend/src/components/ExpenseDetailsTable.vue:5
 #: hrms/hr/doctype/expense/expense.json
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/vehicle_service/vehicle_service.json
-#: hrms/hr/workspace/expenses/expenses.json
 #: hrms/overrides/dashboard_overrides.py:39
 #: hrms/workspace_sidebar/expenses.json
 msgid "Expense"
@@ -8929,19 +8852,16 @@ msgstr "Approbateur de notes de frais"
 msgid "Expense Approver Mandatory In Expense Claim"
 msgstr "Approbateur obligatoire pour les notes de frais"
 
+#. Label of a Sidebar Item
 #. Group in Expense's connections
 #. Name of a DocType
-#. Label of a Link in the Expenses Workspace
-#. Label of a Card Break in the HR Setup Workspace
-#. Label of a Link in the HR Setup Workspace
 #. Label of a Workspace Sidebar Item
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/doctype/employee_advance/employee_advance.js:52
 #: hrms/hr/doctype/expense/expense.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 #: hrms/hr/doctype/vehicle_log/vehicle_log.js:17
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:41
-#: hrms/hr/workspace/expenses/expenses.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/public/js/erpnext/delivery_trip.js:8
 #: hrms/workspace_sidebar/expenses.json
 msgid "Expense Claim"
@@ -8967,17 +8887,17 @@ msgstr "Détail de la note de frais"
 msgid "Expense Claim Summary"
 msgstr "Récapitulatif des notes de frais"
 
+#. Label of a Sidebar Item
 #. Label of the expense_type (Link) field in DocType 'Expense Claim Detail'
 #. Name of a DocType
 #. Label of the expense_type (Data) field in DocType 'Expense Claim Type'
-#. Label of a Link in the Expenses Workspace
 #. Label of a Workspace Sidebar Item
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/doctype/expense_claim/expense_claim.py:865
 #: hrms/hr/doctype/expense_claim/expense_claim.py:888
 #: hrms/hr/doctype/expense_claim/expense_claim_list.js:5
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/expense_claim_type/expense_claim_type.json
-#: hrms/hr/workspace/expenses/expenses.json
 #: hrms/workspace_sidebar/expenses.json
 msgid "Expense Claim Type"
 msgstr "Type de note de frais"
@@ -8996,18 +8916,20 @@ msgstr "Note de Frais pour Indémnité Kilométrique {0}"
 msgid "Expense Claim {0} already exists for the Vehicle Log"
 msgstr "Note de Frais {0} existe déjà pour l'Indémnité Kilométrique"
 
-#. Name of the Dashboard Chart'Expense Claims'
 #. Label of a chart in the Expenses Workspace
+#. Name of the Dashboard Chart'Expense Claims'
 #: dokosrh/src/data/areas/expenses.js:28
 #: dokosrh/src/data/sidebar.js:110
 #: frontend/src/views/expense_claim/Dashboard.vue:2
+#: hrms/expenses/workspace/expenses/expenses.json
 #: hrms/hr/dashboard_chart/expense_claims/expense_claims.json
 #: hrms/hr/doctype/expense_claim_type/expense_claim_type_list.js:6
-#: hrms/hr/workspace/expenses/expenses.json
 msgid "Expense Claims"
 msgstr "Notes de frais"
 
+#. Label of a number card in the Expenses Workspace
 #. Name of the Number Card'Expense Claims (This Month)'
+#: hrms/expenses/workspace/expenses/expenses.json
 #: hrms/hr/number_card/expense_claims_(this_month)/expense_claims_(this_month).json
 msgid "Expense Claims (This Month)"
 msgstr "Notes de frais (ce mois)"
@@ -9072,9 +8994,10 @@ msgid "Expense claim withdrawn"
 msgstr "Note de frais retirée"
 
 #. Label of a Desktop Icon
+#. Title of a Sidebar
+#. Name of a Workspace
 #. Label of the expenses (Table) field in DocType 'Expense Claim'
 #. Label of the expenses_tab (Tab Break) field in DocType 'HR Settings'
-#. Name of a Workspace
 #. Title of a Workspace Sidebar
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:87
 #: dokosrh/src/data/areas/expenses.js:10
@@ -9084,9 +9007,10 @@ msgstr "Note de frais retirée"
 #: frontend/src/components/BottomTabs.vue:64
 #: frontend/src/components/ExpensesTable.vue:4
 #: hrms/desktop_icon/expenses.json
+#: hrms/expenses/sidebar/expenses/expenses.json
+#: hrms/expenses/workspace/expenses/expenses.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 #: hrms/hr/doctype/hr_settings/hr_settings.json
-#: hrms/hr/workspace/expenses/expenses.json
 #: hrms/workspace_sidebar/expenses.json
 msgid "Expenses"
 msgstr "Dépenses"
@@ -9560,12 +9484,6 @@ msgstr "Exercice Fiscal {0} introuvable"
 msgid "Fixed Hourly Rate"
 msgstr "Taux horaire fixe"
 
-# | msgid "Shift Management"
-#. Label of a Card Break in the Expenses Workspace
-#: hrms/hr/workspace/expenses/expenses.json
-msgid "Fleet Management"
-msgstr "Gestion de flotte"
-
 #. Name of a role
 #: hrms/hr/doctype/vehicle_log/vehicle_log.json
 msgid "Fleet Manager"
@@ -10026,11 +9944,10 @@ msgstr "Ratio de diversité de genre"
 msgid "Gender split"
 msgstr "Répartition par genre"
 
-#. Label of a Link in the Expenses Workspace
-#. Label of a Link in the Payroll Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/workspace/expenses/expenses.json
-#: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/expenses/sidebar/expenses/expenses.json
+#: hrms/payroll/sidebar/payroll/payroll.json
 #: hrms/workspace_sidebar/expenses.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "General Ledger"
@@ -10108,6 +10025,7 @@ msgstr "Page de réinitialisation de mot de passe"
 #. Label of the kra (Small Text) field in DocType 'Appraisal Goal'
 #. Name of a DocType
 #. Label of the goal_name (Data) field in DocType 'Goal'
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: dokosrh/src/data/areas/performance.js:52
 #: dokosrh/src/data/recordViews.js:649
@@ -10117,6 +10035,7 @@ msgstr "Page de réinitialisation de mot de passe"
 #: hrms/hr/doctype/appraisal_goal/appraisal_goal.json
 #: hrms/hr/doctype/goal/goal.json
 #: hrms/hr/doctype/goal/goal_tree.js:45
+#: hrms/performance/sidebar/performance/performance.json
 #: hrms/workspace_sidebar/performance.json
 msgid "Goal"
 msgstr "Objectif"
@@ -10169,6 +10088,13 @@ msgstr "Objectif mis à jour avec succès"
 #: hrms/hr/doctype/appraisal/appraisal.py:171
 msgid "Goals"
 msgstr "Objectifs"
+
+#. Name of the Number Card'Goals In Progress'
+#. Label of a number card in the Performance Workspace
+#: hrms/hr/number_card/goals_in_progress/goals_in_progress.json
+#: hrms/performance/workspace/performance/performance.json
+msgid "Goals In Progress"
+msgstr "Objectifs en cours"
 
 #: dokosrh/src/data/areas/performance.js:19
 msgid "Goals in progress"
@@ -10241,9 +10167,7 @@ msgstr "Tranche de règle de gratification"
 msgid "Green"
 msgstr "Vert"
 
-#. Label of a Card Break in the Tenure Workspace
 #: dokosrh/src/data/recordViews.js:605
-#: hrms/hr/workspace/tenure/tenure.json
 msgid "Grievance"
 msgstr "Grief"
 
@@ -10272,12 +10196,12 @@ msgstr "Détails de la réclamation"
 #. Name of the Dashboard Chart'Grievance Type'
 #. Label of the grievance_type (Link) field in DocType 'Employee Grievance'
 #. Name of a DocType
-#. Label of a Link in the Tenure Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/dashboard_chart/grievance_type/grievance_type.json
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
 #: hrms/hr/doctype/grievance_type/grievance_type.json
-#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Grievance Type"
 msgstr "Type de grief"
@@ -10488,21 +10412,21 @@ msgid "HR Requests"
 msgstr "Demandes RH"
 
 #. Name of a DocType
-#. Label of a Link in the HR Setup Workspace
 #: dokosrh/src/data/areas/people.js:117
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 #: hrms/hr/doctype/leave_application/leave_application.py:219
 #: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:37
 #: hrms/hr/report/project_profitability/project_profitability.py:103
-#: hrms/hr/workspace/hr_setup/hr_setup.json
 msgid "HR Settings"
 msgstr "Paramètres RH"
 
 #. Label of a Desktop Icon
+#. Title of a Sidebar
 #. Name of a Workspace
 #. Title of a Workspace Sidebar
 #: hrms/desktop_icon/hr_setup.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr_setup/sidebar/hr_setup/hr_setup.json
+#: hrms/hr_setup/workspace/hr_setup/hr_setup.json
 #: hrms/workspace_sidebar/hr_setup.json
 msgid "HR Setup"
 msgstr "Configuration RH"
@@ -10835,7 +10759,9 @@ msgstr "Hauts potentiels"
 msgid "Hiring Count"
 msgstr "Décompte des embauches"
 
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Hiring Pipeline"
 msgstr "Pipeline de recrutement"
@@ -10847,7 +10773,9 @@ msgid "Hiring Settings"
 msgstr "Paramètres de recrutement"
 
 #. Name of the Dashboard Chart'Hiring vs Attrition Count'
+#. Label of a chart in the Tenure Workspace
 #: hrms/hr/dashboard_chart/hiring_vs_attrition_count/hiring_vs_attrition_count.json
+#: hrms/tenure/workspace/tenure/tenure.json
 msgid "Hiring vs Attrition Count"
 msgstr "Recrutements vs Départs"
 
@@ -10861,8 +10789,8 @@ msgstr "Maintenir"
 #: dokosrh/src/components/leave/LeaveCalendar.vue:219
 #: dokosrh/src/components/leave/LeaveCalendar.vue:267
 #: dokosrh/src/components/leave/LeaveCalendar.vue:270
-#: hrms/hr/doctype/attendance/attendance.py:363
-#: hrms/hr/doctype/attendance/attendance.py:364
+#: hrms/hr/doctype/attendance/attendance.py:367
+#: hrms/hr/doctype/attendance/attendance.py:368
 #: hrms/hr/doctype/leave_application/leave_application.py:1639
 #: hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.py:46
 msgid "Holiday"
@@ -10873,7 +10801,7 @@ msgstr "Jour férié"
 #. Label of the holiday_list (Link) field in DocType 'Holiday List Assignment'
 #. Label of the holiday_list (Link) field in DocType 'Leave Ledger Entry'
 #. Label of the holiday_list (Link) field in DocType 'Shift Type'
-#. Label of a Link in the Leaves Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: frontend/src/components/Holidays.vue:44
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
@@ -10883,15 +10811,17 @@ msgstr "Jour férié"
 #: hrms/hr/doctype/shift_type/shift_type.json
 #: hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.js:22
 #: hrms/hr/report/leave_ledger/leave_ledger.py:110
-#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/leaves/sidebar/leaves/leaves.json
 #: hrms/public/js/erpnext/employee.js:9
 #: hrms/workspace_sidebar/leaves.json
 msgid "Holiday List"
 msgstr "Liste des jours fériés"
 
 #. Name of a DocType
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
+#: hrms/leaves/sidebar/leaves/leaves.json
 #: hrms/workspace_sidebar/leaves.json
 msgid "Holiday List Assignment"
 msgstr "Attribution de liste de jours fériés"
@@ -10932,7 +10862,7 @@ msgstr "Jours fériés"
 #. Name of the Number Card'Holidays in this month'
 #. Label of a number card in the Leaves Workspace
 #: hrms/hr/number_card/holidays_in_this_month/holidays_in_this_month.json
-#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/leaves/workspace/leaves/leaves.json
 msgid "Holidays in this month"
 msgstr "Jours fériés ce mois-ci"
 
@@ -10945,10 +10875,20 @@ msgstr "Jours fériés du mois"
 msgid "Holidays this Week."
 msgstr "Jours fériés de la semaine."
 
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: dokosrh/src/data/sidebar.js:177
 #: dokosrh/src/pages/Home.vue:80
 #: frontend/src/components/BottomTabs.vue:44
+#: hrms/expenses/sidebar/expenses/expenses.json
+#: hrms/hr_setup/sidebar/hr_setup/hr_setup.json
+#: hrms/leaves/sidebar/leaves/leaves.json
+#: hrms/payroll/sidebar/payroll/payroll.json
+#: hrms/performance/sidebar/performance/performance.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
+#: hrms/tax_and_benefits/sidebar/tax_&_benefits/tax_&_benefits.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/expenses.json
 #: hrms/workspace_sidebar/hr_setup.json
 #: hrms/workspace_sidebar/leaves.json
@@ -11330,8 +11270,6 @@ msgstr "Avantages"
 msgid "Incentive Amount"
 msgstr "Montant des avantages"
 
-#. Label of a Card Break in the Payroll Workspace
-#: hrms/payroll/workspace/payroll/payroll.json
 #: hrms/setup.py:543
 msgid "Incentives"
 msgstr "Incentives"
@@ -11384,12 +11322,10 @@ msgid "Income Tax Component"
 msgstr "Composant de l'impôt sur le revenu"
 
 #. Name of a report
-#. Label of a Link in the Payroll Workspace
-#. Label of a Link in the Tax & Benefits Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/report/income_tax_computation/income_tax_computation.json
-#: hrms/payroll/workspace/payroll/payroll.json
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
+#: hrms/tax_and_benefits/sidebar/tax_&_benefits/tax_&_benefits.json
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Income Tax Computation"
 msgstr "Calcul de l'impôt sur le revenu"
@@ -11402,12 +11338,11 @@ msgid "Income Tax Deducted Till Date"
 msgstr "Taxes déduites à date"
 
 #. Name of a report
-#. Label of a Link in the Payroll Workspace
-#. Label of a Link in the Tax & Benefits Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/report/income_tax_deductions/income_tax_deductions.json
-#: hrms/payroll/workspace/payroll/payroll.json
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
+#: hrms/payroll/sidebar/payroll/payroll.json
+#: hrms/tax_and_benefits/sidebar/tax_&_benefits/tax_&_benefits.json
 #: hrms/workspace_sidebar/payroll.json
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Income Tax Deductions"
@@ -11418,16 +11353,14 @@ msgstr "Déductions de l'impôt sur le revenu"
 #. Name of a DocType
 #. Label of the income_tax_slab (Link) field in DocType 'Salary Structure
 #. Assignment'
-#. Label of a Link in the Payroll Workspace
-#. Label of a Link in the Tax & Benefits Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.json
 #: hrms/payroll/doctype/salary_structure/salary_structure.js:148
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
 #: hrms/payroll/report/income_tax_computation/income_tax_computation.py:639
-#: hrms/payroll/workspace/payroll/payroll.json
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
+#: hrms/tax_and_benefits/sidebar/tax_&_benefits/tax_&_benefits.json
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Income Tax Slab"
 msgstr "Tranche d'impôt sur le revenu"
@@ -11567,12 +11500,12 @@ msgstr "Internet"
 # | msgid "Interviews"
 #. Name of a DocType
 #. Label of the interview (Link) field in DocType 'Interview Feedback'
-#. Label of a Link in the Recruitment Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/interview/interview.json
 #: hrms/hr/doctype/interview_feedback/interview_feedback.json
 #: hrms/hr/doctype/job_applicant/job_applicant_dashboard.html:6
-#: hrms/hr/workspace/recruitment/recruitment.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Interview"
 msgstr "Entretien"
@@ -11595,10 +11528,8 @@ msgid "Interview Document"
 msgstr "Document d'entretien"
 
 #. Name of a DocType
-#. Label of a Link in the Recruitment Workspace
 #: hrms/hr/doctype/interview_feedback/interview_feedback.json
 #: hrms/hr/doctype/interview_feedback/interview_feedback.py:61
-#: hrms/hr/workspace/recruitment/recruitment.json
 msgid "Interview Feedback"
 msgstr "Commentaire"
 
@@ -11672,14 +11603,14 @@ msgstr "Récapitulatif d'entretien"
 #. Label of the interview_type (Link) field in DocType 'Interview'
 #. Label of the interview_type (Link) field in DocType 'Interview Feedback'
 #. Name of a DocType
-#. Label of a Link in the Recruitment Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/interview/interview.json
 #: hrms/hr/doctype/interview_feedback/interview_feedback.json
 #: hrms/hr/doctype/interview_type/interview_type.json
 #: hrms/hr/doctype/job_applicant/job_applicant.js:135
 #: hrms/hr/doctype/job_applicant/job_applicant_dashboard.html:7
-#: hrms/hr/workspace/recruitment/recruitment.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Interview Type"
 msgstr "Type d'entretien"
@@ -11797,19 +11728,17 @@ msgstr "Intervieweurs"
 msgid "Interviewers & Feedback"
 msgstr "Intervieweurs & retours"
 
-#. Label of a Card Break in the Recruitment Workspace
 #: dokosrh/src/components/interview/InterviewDetail.vue:542
 #: dokosrh/src/data/areas/recruitment.js:226
 #: dokosrh/src/data/recordViews.js:352
 #: dokosrh/src/data/recordViews.js:371
 #: dokosrh/src/data/recordViews.js:380
 #: dokosrh/src/data/sidebar.js:69
-#: hrms/hr/workspace/recruitment/recruitment.json
 msgid "Interviews"
 msgstr "Entretiens"
 
 #. Label of a quick_list in the Recruitment Workspace
-#: hrms/hr/workspace/recruitment/recruitment.json
+#: hrms/recruitment/workspace/recruitment/recruitment.json
 msgid "Interviews (This Week)"
 msgstr "Entretiens (Cette semaine)"
 
@@ -12115,7 +12044,7 @@ msgstr "Janvier"
 #. Name of a DocType
 #. Label of the job_applicant (Link) field in DocType 'Job Offer'
 #. Label of the job_applicant (Link) field in DocType 'Talent Pool Member'
-#. Label of a Link in the Recruitment Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/appointment_letter/appointment_letter.json
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
@@ -12125,14 +12054,16 @@ msgstr "Janvier"
 #: hrms/hr/doctype/job_offer/job_offer.json
 #: hrms/hr/doctype/talent_pool_member/talent_pool_member.json
 #: hrms/hr/report/recruitment_analytics/recruitment_analytics.py:38
-#: hrms/hr/workspace/recruitment/recruitment.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
 #: hrms/setup.py:159
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Job Applicant"
 msgstr "Candidature"
 
 #. Name of the Dashboard Chart'Job Applicant Pipeline'
+#. Label of a chart in the Recruitment Workspace
 #: hrms/hr/dashboard_chart/job_applicant_pipeline/job_applicant_pipeline.json
+#: hrms/recruitment/workspace/recruitment/recruitment.json
 msgid "Job Applicant Pipeline"
 msgstr "Pipeline des candidats"
 
@@ -12197,12 +12128,12 @@ msgstr "Famille de métiers"
 
 #. Label of the job_offer (Link) field in DocType 'Employee Onboarding'
 #. Name of a DocType
-#. Label of a Link in the Recruitment Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
 #: hrms/hr/doctype/job_offer/job_offer.json
 #: hrms/hr/report/recruitment_analytics/recruitment_analytics.py:52
-#: hrms/hr/workspace/recruitment/recruitment.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Job Offer"
 msgstr "Proposition de poste"
@@ -12225,9 +12156,11 @@ msgstr "Condition de la proposition de poste"
 # | msgid "Job Offer Term"
 #. Label of the job_offer_term_template (Link) field in DocType 'Job Offer'
 #. Name of a DocType
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/job_offer/job_offer.json
 #: hrms/hr/doctype/job_offer_term_template/job_offer_term_template.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Job Offer Term Template"
 msgstr "Modèle de termes d'offre d'emploi"
@@ -12253,7 +12186,9 @@ msgid "Job Offers"
 msgstr "Propositions d'embauche"
 
 #. Name of the Number Card'Job Offers (This Month)'
+#. Label of a number card in the Recruitment Workspace
 #: hrms/hr/number_card/job_offers_(this_month)/job_offers_(this_month).json
+#: hrms/recruitment/workspace/recruitment/recruitment.json
 msgid "Job Offers (This Month)"
 msgstr "Offres d'emploi (ce mois)"
 
@@ -12261,7 +12196,7 @@ msgstr "Offres d'emploi (ce mois)"
 #. Label of the job_title (Link) field in DocType 'Job Applicant'
 #. Name of a DocType
 #. Label of a field in the job-application Web Form
-#. Label of a Link in the Recruitment Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/interview/interview.json
 #: hrms/hr/doctype/job_applicant/job_applicant.json
@@ -12269,7 +12204,7 @@ msgstr "Offres d'emploi (ce mois)"
 #: hrms/hr/doctype/job_requisition/job_requisition.js:54
 #: hrms/hr/report/recruitment_analytics/recruitment_analytics.py:31
 #: hrms/hr/web_form/job_application/job_application.json
-#: hrms/hr/workspace/recruitment/recruitment.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Job Opening"
 msgstr "Offre d'emploi"
@@ -12280,17 +12215,21 @@ msgstr "Demande d'ouverture de poste associée"
 
 #. Label of the job_opening_template (Link) field in DocType 'Job Opening'
 #. Name of a DocType
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/job_opening/job_opening.json
 #: hrms/hr/doctype/job_opening_template/job_opening_template.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Job Opening Template"
 msgstr "Modèle d'offre d'emploi"
 
 #. Name of the Number Card'Job Openings'
+#. Label of a number card in the Recruitment Workspace
 #: dokosrh/src/data/areas/recruitment.js:130
 #: dokosrh/src/data/sidebar.js:67
 #: hrms/hr/number_card/job_openings/job_openings.json
+#: hrms/recruitment/workspace/recruitment/recruitment.json
 #: hrms/www/jobs/index.html:2
 #: hrms/www/jobs/index.html:5
 msgid "Job Openings"
@@ -12301,7 +12240,9 @@ msgstr "Offres d'emploi"
 msgid "Job Openings for the designation {0} are already open or the hiring is complete as per the Staffing Plan {1}"
 msgstr "Les offres d'emploi pour le poste {0} sont déjà ouvertes et le recrutement est complet d'après le plan de dotation {1}"
 
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Job Portal"
 msgstr "Portail d'emploi"
@@ -12329,11 +12270,11 @@ msgstr "Profils de poste"
 
 #. Label of the job_requisition (Link) field in DocType 'Job Opening'
 #. Name of a DocType
-#. Label of a Link in the Recruitment Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/job_opening/job_opening.json
 #: hrms/hr/doctype/job_requisition/job_requisition.json
-#: hrms/hr/workspace/recruitment/recruitment.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Job Requisition"
 msgstr "Demande d'ouverture de poste"
@@ -12392,11 +12333,6 @@ msgstr "Profils de poste"
 msgid "Job title"
 msgstr "Intitulé du poste"
 
-#. Label of a Card Break in the Recruitment Workspace
-#: hrms/hr/workspace/recruitment/recruitment.json
-msgid "Jobs"
-msgstr "Offres d'emploi"
-
 #: hrms/hr/report/headcount_movements/headcount_movements.py:38
 #: hrms/hr/report/headcount_movements/headcount_movements.py:131
 #: hrms/hr/report/headcount_movements/headcount_movements.py:155
@@ -12432,19 +12368,17 @@ msgstr "Date d'entrée"
 msgid "Joins"
 msgstr "Rejoindre"
 
+#. Label of a Sidebar Item
 #. Option for the 'Reference Type' (Select) field in DocType 'Expense Claim
 #. Advance'
-#. Label of a Link in the Expenses Workspace
 #. Label of the journal_entry (Link) field in DocType 'Salary Slip'
 #. Label of the journal_entry (Link) field in DocType 'Salary Withholding
 #. Cycle'
-#. Label of a Link in the Payroll Workspace
 #. Label of a Workspace Sidebar Item
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json
-#: hrms/hr/workspace/expenses/expenses.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 #: hrms/payroll/doctype/salary_withholding_cycle/salary_withholding_cycle.json
-#: hrms/payroll/workspace/payroll/payroll.json
 #: hrms/workspace_sidebar/expenses.json
 msgid "Journal Entry"
 msgstr "Écriture comptable"
@@ -12474,12 +12408,14 @@ msgstr "Justification"
 #. Goal'
 #. Label of the kra (Link) field in DocType 'Goal'
 #. Name of a DocType
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/appraisal_kra/appraisal_kra.json
 #: hrms/hr/doctype/appraisal_template_goal/appraisal_template_goal.json
 #: hrms/hr/doctype/goal/goal.json
 #: hrms/hr/doctype/goal/goal_tree.js:134
 #: hrms/hr/doctype/kra/kra.json
+#: hrms/performance/sidebar/performance/performance.json
 #: hrms/workspace_sidebar/performance.json
 msgid "KRA"
 msgstr "KRA"
@@ -12520,11 +12456,6 @@ msgstr "Indicateur clé de performance"
 #: hrms/hr/doctype/job_profile/job_profile.json
 msgid "Key Position"
 msgstr "Poste clé"
-
-#. Label of a Card Break in the HR Setup Workspace
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-msgid "Key Reports"
-msgstr "Rapports clés"
 
 # | msgid "Key Responsibility Area"
 #. Description of the 'Goal' (Small Text) field in DocType 'Appraisal Goal'
@@ -12656,7 +12587,9 @@ msgid "Late Entry & Early Exit Settings for Auto Attendance"
 msgstr "Paramètres des arrivées tardives & départs anticipés pour les présences automatiques"
 
 #. Name of the Number Card'Late Entry (This Month)'
+#. Label of a number card in the Shift & Attendance Workspace
 #: hrms/hr/number_card/late_entry_(this_month)/late_entry_(this_month).json
+#: hrms/shift_and_attendance/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Late Entry (This Month)"
 msgstr "Arrivées tardives (ce mois)"
 
@@ -12726,12 +12659,12 @@ msgstr "L'ajustement de congé pour cette allocation existe déjà : {0}. Veuill
 #. Request'
 #. Name of a DocType
 #. Label of the leave_allocation (Link) field in DocType 'Leave Encashment'
-#. Label of a Link in the Leaves Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.json
 #: hrms/hr/doctype/leave_allocation/leave_allocation.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
-#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/leaves/sidebar/leaves/leaves.json
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Allocation"
 msgstr "Allocation de congés"
@@ -12749,14 +12682,12 @@ msgstr "Allocations de congé"
 
 #. Label of the leave_application (Link) field in DocType 'Attendance'
 #. Name of a DocType
-#. Label of a Link in the HR Setup Workspace
-#. Label of a Link in the Leaves Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/leave_application/leave_application.json
 #: hrms/hr/doctype/leave_application/leave_application_email_template.html:26
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/leaves/sidebar/leaves/leaves.json
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Application"
 msgstr "Demande de congés"
@@ -12765,6 +12696,13 @@ msgstr "Demande de congés"
 #, python-brace-format
 msgid "Leave Application period cannot be across two non-consecutive leave allocations {0} and {1}."
 msgstr "La période de demande de congé ne peut pas être comprise entre deux allocations de congé non consécutives {0} et {1}."
+
+#. Name of the Dashboard Chart'Leave Applications by Type'
+#. Label of a chart in the Leaves Workspace
+#: hrms/hr/dashboard_chart/leave_applications_by_type/leave_applications_by_type.json
+#: hrms/leaves/workspace/leaves/leaves.json
+msgid "Leave Applications by Type"
+msgstr "Demandes de congés par type"
 
 #: hrms/setup.py:652
 #: hrms/setup.py:654
@@ -12809,9 +12747,11 @@ msgid "Leave Approver is mandatory"
 msgstr "L'approbateur de départ est obligatoire"
 
 #. Label of the leave_balance (Float) field in DocType 'Leave Encashment'
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: frontend/src/components/LeaveBalance.vue:4
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
+#: hrms/leaves/sidebar/leaves/leaves.json
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Balance"
 msgstr "Solde de congés"
@@ -12821,7 +12761,9 @@ msgstr "Solde de congés"
 msgid "Leave Balance Before Application"
 msgstr "Solde de congés avant demande"
 
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
+#: hrms/leaves/sidebar/leaves/leaves.json
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Balance Summary"
 msgstr "Récapitulatif du solde de congés"
@@ -12831,10 +12773,10 @@ msgid "Leave Balances"
 msgstr "Soldes de congés"
 
 #. Name of a DocType
-#. Label of a Link in the Leaves Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/leave_block_list/leave_block_list.json
-#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/leaves/sidebar/leaves/leaves.json
 #: hrms/setup.py:148
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Block List"
@@ -12879,10 +12821,10 @@ msgid "Leave Blocked"
 msgstr "Laisser Verrouillé"
 
 #. Name of a DocType
-#. Label of a Link in the Leaves Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
-#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/leaves/sidebar/leaves/leaves.json
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Control Panel"
 msgstr "Panneau de configuration des congés"
@@ -12894,10 +12836,10 @@ msgid "Leave Details"
 msgstr "Détails des congés"
 
 #. Name of a DocType
-#. Label of a Link in the Leaves Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
-#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/leaves/sidebar/leaves/leaves.json
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Encashment"
 msgstr "Congés accumulés à encaisser"
@@ -12944,14 +12886,14 @@ msgstr "La date de fin de l'écriture de grand livre de congés doit être aprè
 #. Option for the 'Assignment based on' (Select) field in DocType 'Leave Policy
 #. Assignment'
 #. Label of the leave_period (Link) field in DocType 'Leave Policy Assignment'
-#. Label of a Link in the Leaves Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/leave_allocation/leave_allocation.json
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
 #: hrms/hr/doctype/leave_period/leave_period.json
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
-#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/leaves/sidebar/leaves/leaves.json
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Period"
 msgstr "Période de congé"
@@ -12973,13 +12915,13 @@ msgstr "Politiques de congés"
 #. Label of the leave_policy (Link) field in DocType 'Leave Control Panel'
 #. Name of a DocType
 #. Label of the leave_policy (Link) field in DocType 'Leave Policy Assignment'
-#. Label of a Link in the Leaves Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/leave_allocation/leave_allocation.json
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 #: hrms/hr/doctype/leave_policy/leave_policy.json
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
-#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/leaves/sidebar/leaves/leaves.json
 #: hrms/public/js/erpnext/employee.js:25
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Policy"
@@ -12990,12 +12932,12 @@ msgstr "Politique de congés"
 #. Label of the leave_policy_assignment (Link) field in DocType 'Leave
 #. Allocation'
 #. Name of a DocType
-#. Label of a Link in the Leaves Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/earned_leave_schedule/earned_leave_schedule.json
 #: hrms/hr/doctype/leave_allocation/leave_allocation.json
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
-#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/leaves/sidebar/leaves/leaves.json
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Policy Assignment"
 msgstr "Attribution de politique de congés"
@@ -13053,7 +12995,7 @@ msgstr "Modèle de notification de statut des congés"
 #. Label of the leave_type (Link) field in DocType 'Leave Period Types'
 #. Label of the leave_type (Link) field in DocType 'Leave Policy Detail'
 #. Name of a DocType
-#. Label of a Link in the Leaves Workspace
+#. Label of a Sidebar Item
 #. Label of the leave_type (Link) field in DocType 'Salary Slip Leave'
 #. Label of a Workspace Sidebar Item
 #: frontend/src/views/leave/List.vue:41
@@ -13075,7 +13017,7 @@ msgstr "Modèle de notification de statut des congés"
 #: hrms/hr/report/employee_leave_balance/employee_leave_balance.py:34
 #: hrms/hr/report/leave_ledger/leave_ledger.js:22
 #: hrms/hr/report/leave_ledger/leave_ledger.py:65
-#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/leaves/sidebar/leaves/leaves.json
 #: hrms/payroll/doctype/salary_slip_leave/salary_slip_leave.json
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Type"
@@ -13251,7 +13193,7 @@ msgstr "Départs"
 #. Label of the leaves_tab (Tab Break) field in DocType 'Employment Contract'
 #. Label of the leaves_tab (Tab Break) field in DocType 'HR Settings'
 #. Label of the leaves (Float) field in DocType 'Leave Ledger Entry'
-#. Label of a Card Break in the HR Setup Workspace
+#. Title of a Sidebar
 #. Name of a Workspace
 #. Label of the leave_details_section (Tab Break) field in DocType 'Salary
 #. Slip'
@@ -13265,8 +13207,8 @@ msgstr "Départs"
 #: hrms/hr/doctype/leave_policy/leave_policy_dashboard.py:8
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment_dashboard.py:8
 #: hrms/hr/report/leave_ledger/leave_ledger.py:59
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/leaves/sidebar/leaves/leaves.json
+#: hrms/leaves/workspace/leaves/leaves.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leaves"
@@ -13863,26 +13805,6 @@ msgstr "HTML des Présences Validées"
 msgid "Marking Attendance"
 msgstr "Enregistrement de la présence"
 
-#. Label of a Card Break in the Payroll Workspace
-#: hrms/payroll/workspace/payroll/payroll.json
-msgid "Masters"
-msgstr "Maîtrises"
-
-#. Header text in the Expenses Workspace
-#. Header text in the Leaves Workspace
-#. Header text in the Recruitment Workspace
-#. Header text in the Shift & Attendance Workspace
-#. Header text in the Tenure Workspace
-#. Header text in the Tax & Benefits Workspace
-#: hrms/hr/workspace/expenses/expenses.json
-#: hrms/hr/workspace/leaves/leaves.json
-#: hrms/hr/workspace/recruitment/recruitment.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
-#: hrms/hr/workspace/tenure/tenure.json
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
-msgid "Masters &amp; Reports"
-msgstr "Maîtrises &amp; Rapports"
-
 #. Label of the max_amount_eligible (Currency) field in DocType 'Employee
 #. Benefit Claim'
 #: hrms/payroll/doctype/employee_benefit_claim/employee_benefit_claim.json
@@ -14301,13 +14223,11 @@ msgid "Monthly"
 msgstr "Mensuel"
 
 #. Name of a report
-#. Label of a Link in the HR Setup Workspace
-#. Label of a Link in the Shift & Attendance Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 #: hrms/public/js/templates/employees_with_unmarked_attendance.html:6
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Monthly Attendance Sheet"
 msgstr "Feuille de présence mensuelle"
@@ -14629,12 +14549,14 @@ msgid "New HR request"
 msgstr "Nouvelle demande RH"
 
 #. Label of a quick_list in the Tenure Workspace
-#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/tenure/workspace/tenure/tenure.json
 msgid "New Hires (This Month)"
 msgstr "Nouvelles embauches (Mois en cours)"
 
 #. Name of the Number Card'New Hires (This Year)'
+#. Label of a number card in the Tenure Workspace
 #: hrms/hr/number_card/new_hires_(this_year)/new_hires_(this_year).json
+#: hrms/tenure/workspace/tenure/tenure.json
 msgid "New Hires (This Year)"
 msgstr "Nouvelles embauches (cette année)"
 
@@ -15773,12 +15695,16 @@ msgid "Number Of Positions"
 msgstr "Nombre de postes"
 
 #. Name of the Number Card'Number of Employees on Leave (This Month)'
+#. Label of a number card in the Leaves Workspace
 #: hrms/hr/number_card/number_of_employees_on_leave_(this_month)/number_of_employees_on_leave_(this_month).json
+#: hrms/leaves/workspace/leaves/leaves.json
 msgid "Number of Employees on Leave (This Month)"
 msgstr "Nombre d'employés en congé (ce mois)"
 
 #. Name of the Number Card'Number of Employees on Leave (Today)'
+#. Label of a number card in the Leaves Workspace
 #: hrms/hr/number_card/number_of_employees_on_leave_(today)/number_of_employees_on_leave_(today).json
+#: hrms/leaves/workspace/leaves/leaves.json
 msgid "Number of Employees on Leave (Today)"
 msgstr "Nombre d'employés en congé (aujourd'hui)"
 
@@ -15975,7 +15901,6 @@ msgstr "Sur les prochaines sessions"
 msgid "On-site"
 msgstr "Sur site"
 
-#. Label of a Card Break in the Tenure Workspace
 #: dokosrh/src/components/employee/EmployeeActivitySidebar.vue:109
 #: dokosrh/src/components/recruitment/CandidatePipeline.vue:66
 #: dokosrh/src/components/recruitment/OnboardingBoard.vue:67
@@ -15987,7 +15912,6 @@ msgstr "Sur site"
 #: dokosrh/src/data/sidebar.js:82
 #: dokosrh/src/pages/ApplicantDetail.vue:959
 #: dokosrh/src/pages/OnboardingDetail.vue:105
-#: hrms/hr/workspace/tenure/tenure.json
 msgid "Onboarding"
 msgstr "Intégration"
 
@@ -16017,6 +15941,13 @@ msgstr "Intégrations (ce mois)"
 #: hrms/hr/doctype/employee_document/employee_document.json
 msgid "One document held for an employee, on either the employee's side or the employer's side of the vault."
 msgstr "Un document conservé pour un employé, soit dans l'espace de stockage de l'employé, soit dans celui de l'employeur."
+
+#. Name of the Number Card'Ongoing Appraisal Cycles'
+#. Label of a number card in the Performance Workspace
+#: hrms/hr/number_card/ongoing_appraisal_cycles/ongoing_appraisal_cycles.json
+#: hrms/performance/workspace/performance/performance.json
+msgid "Ongoing Appraisal Cycles"
+msgstr "Cycles d'évaluation en cours"
 
 #: hrms/hr/doctype/shift_request/shift_request.py:121
 msgid "Only Approvers can Approve this Request."
@@ -16288,8 +16219,10 @@ msgstr "Orange"
 msgid "Org chart"
 msgstr "Organigramme"
 
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/page/organizational_chart/organizational_chart.js:154
+#: hrms/hr_setup/sidebar/hr_setup/hr_setup.json
 #: hrms/workspace_sidebar/hr_setup.json
 msgid "Organizational Chart"
 msgstr "Organigramme"
@@ -16307,11 +16240,6 @@ msgstr "Autre"
 #: hrms/hr/doctype/travel_request/travel_request.json
 msgid "Other Details"
 msgstr "Autres détails"
-
-#. Label of a Card Break in the HR Setup Workspace
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-msgid "Other Reports"
-msgstr "Autres rapports"
 
 #. Label of the other_settings_section (Section Break) field in DocType
 #. 'Payroll Settings'
@@ -16435,13 +16363,13 @@ msgstr "Chevauchement d'horaires"
 
 #. Label of the overtime_section (Section Break) field in DocType 'Attendance'
 #. Label of the overtime_section (Section Break) field in DocType 'Shift Type'
-#. Label of a Card Break in the Shift & Attendance Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: dokosrh/src/data/areas/attendance.js:160
 #: dokosrh/src/data/sidebar.js:99
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/shift_type/shift_type.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Overtime"
 msgstr "Heures supplémentaires"
@@ -16478,10 +16406,10 @@ msgid "Overtime Salary Component"
 msgstr "Composant de salaire des heures supplémentaires"
 
 #. Name of a DocType
-#. Label of a Link in the Shift & Attendance Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/overtime_slip/overtime_slip.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Overtime Slip"
 msgstr "Bulletin d'heures supplémentaires"
@@ -16546,7 +16474,7 @@ msgstr "Bulletins d'heures supplémentaires soumis pour {0} employé(s)"
 #. Name of a DocType
 #. Label of the overtime_type (Link) field in DocType 'Shift Assignment'
 #. Label of the overtime_type (Link) field in DocType 'Shift Type'
-#. Label of a Link in the Shift & Attendance Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/employee_checkin/employee_checkin.json
@@ -16554,7 +16482,7 @@ msgstr "Bulletins d'heures supplémentaires soumis pour {0} employé(s)"
 #: hrms/hr/doctype/overtime_type/overtime_type.json
 #: hrms/hr/doctype/shift_assignment/shift_assignment.json
 #: hrms/hr/doctype/shift_type/shift_type.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Overtime Type"
 msgstr "Type d'heures supplémentaires"
@@ -16837,16 +16765,14 @@ msgstr "Dépendance pour les jours de paiement"
 msgid "Payment Days calculations are based on these Payroll Settings"
 msgstr "Veuillez définir la base de calcul de la paie dans les paramètres de paie"
 
+#. Label of a Sidebar Item
 #. Option for the 'Reference Type' (Select) field in DocType 'Expense Claim
 #. Advance'
-#. Label of a Link in the Expenses Workspace
 #. Label of the account (Section Break) field in DocType 'Payroll Entry'
-#. Label of a Link in the Payroll Workspace
 #. Label of a Workspace Sidebar Item
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json
-#: hrms/hr/workspace/expenses/expenses.json
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
-#: hrms/payroll/workspace/payroll/payroll.json
 #: hrms/workspace_sidebar/expenses.json
 msgid "Payment Entry"
 msgstr "Écriture de paiement"
@@ -16887,13 +16813,14 @@ msgstr "Payer le montant non réclamé dans le cycle de paie final"
 # | msgid "Payroll Date"
 #. Label of a Desktop Icon
 #. Label of the payroll (Section Break) field in DocType 'Leave Encashment'
+#. Title of a Sidebar
 #. Name of a Workspace
-#. Label of a Card Break in the Payroll Workspace
 #. Title of a Workspace Sidebar
 #: hrms/desktop_icon/payroll.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
 #: hrms/overrides/dashboard_overrides.py:42
 #: hrms/overrides/dashboard_overrides.py:98
+#: hrms/payroll/sidebar/payroll/payroll.json
 #: hrms/payroll/workspace/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Payroll"
@@ -16949,13 +16876,13 @@ msgstr "Détails de la paie de l'employé"
 #. Label of the payroll_entry (Link) field in DocType 'Overtime Slip'
 #. Name of a DocType
 #. Label of the payroll_entry (Link) field in DocType 'Salary Slip'
-#. Label of a Link in the Payroll Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/overtime_slip/overtime_slip.json
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:61
-#: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/payroll/sidebar/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Payroll Entry"
 msgstr "Bulletin de paie"
@@ -17019,7 +16946,6 @@ msgstr "Compte de paie"
 #. Proof Submission'
 #. Label of the payroll_period (Link) field in DocType 'Payroll Correction'
 #. Name of a DocType
-#. Label of a Link in the Payroll Workspace
 #: frontend/src/views/salary_slip/Dashboard.vue:21
 #: hrms/payroll/doctype/arrear/arrear.json
 #: hrms/payroll/doctype/employee_benefit_application/employee_benefit_application.json
@@ -17031,7 +16957,6 @@ msgstr "Compte de paie"
 #: hrms/payroll/doctype/payroll_period/payroll_period.json
 #: hrms/payroll/report/accrued_earnings_report/accrued_earnings_report.js:62
 #: hrms/payroll/report/income_tax_computation/income_tax_computation.js:18
-#: hrms/payroll/workspace/payroll/payroll.json
 msgid "Payroll Period"
 msgstr "Période de paie"
 
@@ -17047,14 +16972,7 @@ msgstr "Date de la période de paie"
 msgid "Payroll Periods"
 msgstr "Périodes de paie"
 
-#. Label of a Card Break in the Payroll Workspace
-#: hrms/payroll/workspace/payroll/payroll.json
-msgid "Payroll Reports"
-msgstr "Rapports de paie"
-
-#. Label of a Link in the HR Setup Workspace
 #. Name of a DocType
-#: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Payroll Settings"
 msgstr "Paramètres de Paie"
@@ -17220,6 +17138,7 @@ msgstr "Pourcentage (%)"
 
 #. Label of a Desktop Icon
 #. Label of the performance_rating (Select) field in DocType 'Talent Review'
+#. Title of a Sidebar
 #. Name of a Workspace
 #. Title of a Workspace Sidebar
 #: dokosrh/src/components/talent/NineBoxTab.vue:148
@@ -17228,7 +17147,8 @@ msgstr "Pourcentage (%)"
 #: dokosrh/src/data/sidebar.js:133
 #: hrms/desktop_icon/performance.json
 #: hrms/hr/doctype/talent_review/talent_review.json
-#: hrms/hr/workspace/performance/performance.json
+#: hrms/performance/sidebar/performance/performance.json
+#: hrms/performance/workspace/performance/performance.json
 #: hrms/workspace_sidebar/performance.json
 msgid "Performance"
 msgstr "Evaluations"
@@ -17341,7 +17261,9 @@ msgstr "Planifié"
 msgid "Planned number of Positions"
 msgstr "Nombre de postes prévus"
 
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Planning"
 msgstr "Planification"
@@ -17477,7 +17399,7 @@ msgstr "Veuillez sélectionner une société."
 
 #: dokosrh/src/components/recruitment/ScheduleInterviewDialog.vue:122
 #: dokosrh/src/pages/ApplicantDetail.vue:244
-#: hrms/hr/doctype/attendance/attendance.py:421
+#: hrms/hr/doctype/attendance/attendance.py:425
 msgid "Please select a date."
 msgstr "Veuillez sélectionner une date."
 
@@ -17989,10 +17911,10 @@ msgid "Professional Reviews Due"
 msgstr "Entretiens professionnels à venir"
 
 #. Name of a report
-#. Label of a Link in the Payroll Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/report/professional_tax_deductions/professional_tax_deductions.json
-#: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/payroll/sidebar/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Professional Tax Deductions"
 msgstr "Déductions de taxe professionnelle"
@@ -18088,10 +18010,10 @@ msgid "Project"
 msgstr "Projet"
 
 #. Name of a report
-#. Label of a Link in the Shift & Attendance Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/project_profitability/project_profitability.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Project Profitability"
 msgstr "Profitabilité du projet"
@@ -18121,7 +18043,9 @@ msgid "Promotions"
 msgstr "Promotions"
 
 #. Name of the Number Card'Promotions (This Month)'
+#. Label of a number card in the Tenure Workspace
 #: hrms/hr/number_card/promotions_(this_month)/promotions_(this_month).json
+#: hrms/tenure/workspace/tenure/tenure.json
 msgid "Promotions (This Month)"
 msgstr "Promotions (ce mois)"
 
@@ -18154,9 +18078,7 @@ msgid "Provided by the employee"
 msgstr "Fourni par l'employé"
 
 #. Name of a report
-#. Label of a Link in the Payroll Workspace
 #: hrms/payroll/report/provident_fund_deductions/provident_fund_deductions.json
-#: hrms/payroll/workspace/payroll/payroll.json
 msgid "Provident Fund Deductions"
 msgstr "Déductions de prévoyance additionnelle"
 
@@ -18205,14 +18127,14 @@ msgstr "Objet"
 msgid "Purpose & Amount"
 msgstr "Objet & Montant"
 
+#. Label of a Sidebar Item
 #. Name of a DocType
 #. Label of the purpose_of_travel (Data) field in DocType 'Purpose of Travel'
 #. Label of the purpose_of_travel (Link) field in DocType 'Travel Request'
-#. Label of a Link in the Expenses Workspace
 #. Label of a Workspace Sidebar Item
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/doctype/purpose_of_travel/purpose_of_travel.json
 #: hrms/hr/doctype/travel_request/travel_request.json
-#: hrms/hr/workspace/expenses/expenses.json
 #: hrms/workspace_sidebar/expenses.json
 msgid "Purpose of Travel"
 msgstr "Raison du déplacement"
@@ -18510,6 +18432,7 @@ msgstr "Coût de recouvrement"
 # | msgid "Recruitment Analytics"
 #. Label of a Desktop Icon
 #. Label of the recruitment_tab (Tab Break) field in DocType 'HR Settings'
+#. Title of a Sidebar
 #. Name of a Workspace
 #. Title of a Workspace Sidebar
 #: dokosrh/src/data/areas/recruitment.js:21
@@ -18517,18 +18440,17 @@ msgstr "Coût de recouvrement"
 #: dokosrh/src/data/sidebar.js:66
 #: hrms/desktop_icon/recruitment.json
 #: hrms/hr/doctype/hr_settings/hr_settings.json
-#: hrms/hr/workspace/recruitment/recruitment.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
+#: hrms/recruitment/workspace/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Recruitment"
 msgstr "Recrutement"
 
 #. Name of a report
-#. Label of a Link in the HR Setup Workspace
-#. Label of a Link in the Recruitment Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/recruitment_analytics/recruitment_analytics.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/recruitment/recruitment.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Recruitment Analytics"
 msgstr "Analyse des recrutements"
@@ -18766,7 +18688,9 @@ msgstr "Rejeter {0} pour {1}"
 msgid "Rejected"
 msgstr "Rejeté"
 
+#. Label of a number card in the Expenses Workspace
 #. Name of the Number Card'Rejected Claims (This Month)'
+#: hrms/expenses/workspace/expenses/expenses.json
 #: hrms/hr/number_card/rejected_claims_(this_month)/rejected_claims_(this_month).json
 msgid "Rejected Claims (This Month)"
 msgstr "Remboursements rejetés (ce mois)"
@@ -18805,7 +18729,7 @@ msgstr "Libéré"
 #: hrms/hr/report/employee_exits/employee_exits.py:37
 #: hrms/payroll/doctype/salary_withholding/salary_withholding.json
 msgid "Relieving Date"
-msgstr ""
+msgstr "Date de départ"
 
 #. Label of the relieving_date (Date) field in DocType 'Full and Final
 #. Statement'
@@ -18829,7 +18753,7 @@ msgstr "Actualiser"
 #: hrms/hr/doctype/leave_application/leave_application_calendar_summary.html:16
 #: hrms/hr/doctype/training_plan/training_plan.json
 msgid "Remaining"
-msgstr ""
+msgstr "Restant"
 
 # | msgid "Remaining Benefits (Yearly)"
 #. Label of the remaining_benefit (Currency) field in DocType 'Employee Benefit
@@ -18844,14 +18768,14 @@ msgstr "Avantages restants (par année)"
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 #: hrms/hr/doctype/full_and_final_outstanding_statement/full_and_final_outstanding_statement.json
 msgid "Remark"
-msgstr ""
+msgstr "Remarque"
 
 #. Label of the remarks (Text) field in DocType 'Appraisal'
 #. Label of the remarks (Data) field in DocType 'Employee Benefit Ledger'
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/payroll/doctype/employee_benefit_ledger/employee_benefit_ledger.json
 msgid "Remarks"
-msgstr ""
+msgstr "Remarques"
 
 #. Label of the remind_before (Time) field in DocType 'HR Settings'
 #: hrms/hr/doctype/hr_settings/hr_settings.json
@@ -18882,7 +18806,7 @@ msgstr "À distance"
 
 #: frontend/src/views/scan/Form.vue:47
 msgid "Remove"
-msgstr ""
+msgstr "Supprimer"
 
 #. Label of the remove_if_zero_valued (Check) field in DocType 'Salary
 #. Component'
@@ -18918,7 +18842,7 @@ msgstr "Voiture de location"
 
 #: hrms/hr/doctype/goal/goal.js:66
 msgid "Reopen"
-msgstr ""
+msgstr "Rouvrir"
 
 #: hrms/hr/doctype/job_opening/job_opening.js:21
 msgid "Reopen Job Opening"
@@ -18947,7 +18871,7 @@ msgstr "Jours de répétition"
 
 #: frontend/src/components/ExpenseDetailsCamera.vue:82
 msgid "Replace"
-msgstr ""
+msgstr "Remplacer"
 
 #: frontend/src/components/ExpenseDetailsCamera.vue:90
 msgid "Replace with a file"
@@ -18957,7 +18881,7 @@ msgstr "Remplacer par un fichier"
 #: dokosrh/src/pages/ApplicantDetail.vue:55
 #: hrms/hr/doctype/job_applicant/job_applicant.json
 msgid "Replied"
-msgstr ""
+msgstr "Répondu"
 
 #: hrms/hr/report/daily_work_summary_replies/daily_work_summary_replies.py:22
 msgid "Replies"
@@ -18972,22 +18896,19 @@ msgstr "Signalé avant cette date afin que le document puisse être renouvelé �
 msgid "Reporting line updated"
 msgstr "Ligne hiérarchique mise à jour"
 
-#. Label of a Card Break in the Expenses Workspace
-#. Label of a Card Break in the Leaves Workspace
-#. Label of a Card Break in the Recruitment Workspace
-#. Label of a Card Break in the Shift & Attendance Workspace
-#. Label of a Card Break in the Tenure Workspace
-#. Label of a Card Break in the Tax & Benefits Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: dokosrh/src/data/areas/analytics.js:20
 #: dokosrh/src/data/sidebar.js:171
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/doctype/leave_application/leave_application_dashboard.py:8
-#: hrms/hr/workspace/expenses/expenses.json
-#: hrms/hr/workspace/leaves/leaves.json
-#: hrms/hr/workspace/recruitment/recruitment.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
-#: hrms/hr/workspace/tenure/tenure.json
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
+#: hrms/leaves/sidebar/leaves/leaves.json
+#: hrms/payroll/sidebar/payroll/payroll.json
+#: hrms/performance/sidebar/performance/performance.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
+#: hrms/tax_and_benefits/sidebar/tax_&_benefits/tax_&_benefits.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/expenses.json
 #: hrms/workspace_sidebar/leaves.json
 #: hrms/workspace_sidebar/payroll.json
@@ -18997,12 +18918,7 @@ msgstr "Ligne hiérarchique mise à jour"
 #: hrms/workspace_sidebar/tax_&_benefits.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Reports"
-msgstr ""
-
-#. Header text in the HR Setup Workspace
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-msgid "Reports &amp; Masters"
-msgstr ""
+msgstr "Rapports"
 
 #. Label of the reports_to (Link) field in DocType 'Employee Grievance'
 #. Label of the reports_to (Link) field in DocType 'Exit Interview'
@@ -19018,7 +18934,7 @@ msgstr "Responsable hiérarchique"
 #: dokosrh/src/components/employee/EmployeeDetail.vue:883
 #: dokosrh/src/components/people/EmployeeDialog.vue:97
 msgid "Reports to"
-msgstr ""
+msgstr "Rapports à"
 
 #: dokosrh/src/data/recordViews.js:37
 #: dokosrh/src/data/recordViews.js:243
@@ -19090,7 +19006,7 @@ msgstr "Demande {0}"
 
 #: dokosrh/src/data/recordViews.js:986
 msgid "Requested"
-msgstr ""
+msgstr "Demandé"
 
 # | msgid "Requested By"
 #. Label of the requested_by (Link) field in DocType 'Job Requisition'
@@ -19194,7 +19110,7 @@ msgstr "Replanifier l'entretien"
 #: dokosrh/src/components/recruitment/CandidatePipeline.vue:677
 #: dokosrh/src/components/training/TrainingPlansBudgetTab.vue:163
 msgid "Reset"
-msgstr ""
+msgstr "Réinitialiser"
 
 #: frontend/src/views/ForgotPassword.vue:16
 #: frontend/src/views/Login.vue:10
@@ -19205,7 +19121,7 @@ msgstr "Réinitialiser le mot de passe"
 #. Separation'
 #: hrms/hr/doctype/employee_separation/employee_separation.json
 msgid "Resignation Letter Date"
-msgstr ""
+msgstr "Date de lettre de démission"
 
 #: dokosrh/src/data/areas/lifecycle.js:134
 #: dokosrh/src/data/recordViews.js:559
@@ -19215,7 +19131,7 @@ msgstr "Démissionnaire"
 #. Label of the resolution_date (Date) field in DocType 'Employee Grievance'
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
 msgid "Resolution Date"
-msgstr ""
+msgstr "Date de résolution"
 
 #. Label of the resolution_details_section (Section Break) field in DocType
 #. 'Employee Grievance'
@@ -19223,19 +19139,19 @@ msgstr ""
 #. Grievance'
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
 msgid "Resolution Details"
-msgstr ""
+msgstr "Détails de la résolution"
 
 #. Option for the 'Status' (Select) field in DocType 'Employee Grievance'
 #: dokosrh/src/data/recordViews.js:603
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
 #: hrms/hr/doctype/employee_grievance/employee_grievance.py:43
 msgid "Resolved"
-msgstr ""
+msgstr "Résolu"
 
 #. Label of the resolved_by (Link) field in DocType 'Employee Grievance'
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
 msgid "Resolved By"
-msgstr ""
+msgstr "Résolu par"
 
 #: hrms/hr/page/resource_planning_view/resource_planning_view.js:7
 msgid "Resource Planning"
@@ -19283,7 +19199,7 @@ msgstr "Résultats obtenus au cours de la période évaluée."
 #: hrms/hr/doctype/employee_referral/employee_referral.json
 #: hrms/hr/doctype/job_applicant/job_applicant.json
 msgid "Resume"
-msgstr ""
+msgstr "CV"
 
 #. Label of a field in the job-application Web Form
 #: hrms/hr/web_form/job_application/job_application.json
@@ -19318,9 +19234,7 @@ msgid "Retention (months)"
 msgstr "Conservation (mois)"
 
 #. Name of a DocType
-#. Label of a Link in the Payroll Workspace
 #: hrms/payroll/doctype/retention_bonus/retention_bonus.json
-#: hrms/payroll/workspace/payroll/payroll.json
 msgid "Retention Bonus"
 msgstr "Prime de fidélisation"
 
@@ -19339,7 +19253,7 @@ msgstr "Age de la retraite (en Années)"
 #: dokosrh/src/components/recruitment/JobOpeningsBoard.vue:225
 #: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:146
 msgid "Retry"
-msgstr ""
+msgstr "Réessayer"
 
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:499
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:507
@@ -19365,7 +19279,7 @@ msgstr "Nouvelle tentative d'allocations"
 #: hrms/hr/doctype/employee_advance/employee_advance.js:70
 #: hrms/hr/doctype/full_and_final_asset/full_and_final_asset.json
 msgid "Return"
-msgstr ""
+msgstr "Retour"
 
 # | msgid ""
 # | "Row {0}# Allocated amount {1} cannot be greater than unclaimed amount
@@ -19381,7 +19295,7 @@ msgstr "Le montant remboursé ne peut pas être supérieur au montant non récla
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/full_and_final_asset/full_and_final_asset.json
 msgid "Returned"
-msgstr ""
+msgstr "Retourné"
 
 #. Label of the return_amount (Currency) field in DocType 'Employee Advance'
 #. Label of the return_amount (Currency) field in DocType 'Expense Claim
@@ -19390,12 +19304,12 @@ msgstr ""
 #: hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:204
 msgid "Returned Amount"
-msgstr ""
+msgstr "Montant retourné"
 
 #: dokosrh/src/data/recordViews.js:839
 #: dokosrh/src/data/recordViews.js:889
 msgid "Review"
-msgstr ""
+msgstr "Revoir"
 
 #. Label of the review_cycle (Link) field in DocType 'Talent Review'
 #: hrms/hr/doctype/talent_review/talent_review.json
@@ -19405,7 +19319,7 @@ msgstr "Cycle d'évaluation"
 #. Label of the review_date (Date) field in DocType 'Talent Review'
 #: hrms/hr/doctype/talent_review/talent_review.json
 msgid "Review Date"
-msgstr ""
+msgstr "Date de révision"
 
 #: hrms/regional/france/hr/professional_review.py:31
 msgid "Review of the career path since the last interview and the employee's own wishes."
@@ -19457,13 +19371,13 @@ msgstr "Coût total pour l'employeur révisé"
 #. Label of the rgt (Int) field in DocType 'Goal'
 #: hrms/hr/doctype/goal/goal.json
 msgid "Right"
-msgstr ""
+msgstr "Droit"
 
 #: dokosrh/src/data/recordViews.js:787
 #: dokosrh/src/data/recordViews.js:871
 #: dokosrh/src/data/recordViews.js:916
 msgid "Risk"
-msgstr ""
+msgstr "Risque"
 
 #. Label of the risk_of_loss (Select) field in DocType 'Succession Plan'
 #: dokosrh/src/data/areas/talent.js:51
@@ -19487,10 +19401,12 @@ msgstr "Rôle"
 msgid "Role Allowed to Create Backdated Leave Application"
 msgstr "Rôle autorisé à créer des demandes de congés antidatées"
 
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: dokosrh/src/pages/Roster.vue:10
 #: hrms/public/js/utils/index.js:273
 #: hrms/public/js/utils/index.js:294
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 #: roster/src/components/NavBar.vue:9
 msgid "Roster"
@@ -19532,12 +19448,12 @@ msgstr "Étape {0}"
 #. Label of the rounded_total (Currency) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "Rounded Total"
-msgstr ""
+msgstr "Total arrondi"
 
 #. Label of the base_rounded_total (Currency) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "Rounded Total (Company Currency)"
-msgstr ""
+msgstr "Total arrondi (Devise de l'entreprise)"
 
 #. Label of the rounding (Select) field in DocType 'Leave Type'
 #: hrms/hr/doctype/leave_type/leave_type.json
@@ -19548,7 +19464,7 @@ msgstr "Arrondi"
 #. Label of the route (Data) field in DocType 'Job Opening'
 #: hrms/hr/doctype/job_opening/job_opening.json
 msgid "Route"
-msgstr ""
+msgstr "Itinéraire"
 
 #. Description of the 'Application Web Form Route' (Data) field in DocType 'Job
 #. Opening'
@@ -19601,7 +19517,7 @@ msgstr "La ligne {0} # Montant payé ne peut pas être supérieure au montant de
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:211
 #, python-brace-format
 msgid "Row {0}: Cost Center {1} does not belong to Company {2}"
-msgstr ""
+msgstr "Ligne {0} : Le centre de coûts {1} n'appartient pas à l'entreprise {2}"
 
 #: hrms/payroll/doctype/gratuity_rule/gratuity_rule.py:39
 #, python-brace-format
@@ -19642,7 +19558,7 @@ msgstr "Règles"
 #: frontend/src/components/BottomTabs.vue:74
 #: hrms/payroll/doctype/additional_salary/additional_salary.json
 msgid "Salary"
-msgstr ""
+msgstr "Salaire"
 
 #. Label of the salary_component (Link) field in DocType 'Overtime Salary
 #. Component'
@@ -19656,7 +19572,7 @@ msgstr ""
 #. Label of the salary_component (Link) field in DocType 'Retention Bonus'
 #. Name of a DocType
 #. Label of the salary_component (Link) field in DocType 'Salary Structure'
-#. Label of a Link in the Payroll Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/overtime_salary_component/overtime_salary_component.json
 #: hrms/payroll/doctype/additional_salary/additional_salary.json
@@ -19669,7 +19585,7 @@ msgstr ""
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
 #: hrms/payroll/report/accrued_earnings_report/accrued_earnings_report.js:77
 #: hrms/payroll/report/accrued_earnings_report/accrued_earnings_report.py:33
-#: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/payroll/sidebar/payroll/payroll.json
 #: hrms/public/js/utils/payroll_utils.js:23
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Component"
@@ -19724,7 +19640,7 @@ msgstr "Le composant de salaire {0} doit être de type 'Gain' pour être utilis�
 #. Label of the salary_currency (Link) field in DocType 'Employee Promotion'
 #: hrms/hr/doctype/employee_promotion/employee_promotion.json
 msgid "Salary Currency"
-msgstr ""
+msgstr "Devise du salaire"
 
 #. Name of a DocType
 #: hrms/payroll/doctype/salary_detail/salary_detail.json
@@ -19757,16 +19673,12 @@ msgid "Salary Paid Per"
 msgstr "Salaire payé par"
 
 #. Name of a report
-#. Label of a Link in the Payroll Workspace
 #: hrms/payroll/report/salary_payments_based_on_payment_mode/salary_payments_based_on_payment_mode.json
-#: hrms/payroll/workspace/payroll/payroll.json
 msgid "Salary Payments Based On Payment Mode"
 msgstr "Paiements des salaires sur la base du mode de paiement"
 
 #. Name of a report
-#. Label of a Link in the Payroll Workspace
 #: hrms/payroll/report/salary_payments_via_ecs/salary_payments_via_ecs.json
-#: hrms/payroll/workspace/payroll/payroll.json
 msgid "Salary Payments via ECS"
 msgstr "Paiements des salaires via ECS"
 
@@ -19775,10 +19687,10 @@ msgid "Salary Range"
 msgstr "Tranche de salaire"
 
 #. Name of a report
-#. Label of a Link in the Payroll Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/report/salary_register/salary_register.json
-#: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/payroll/sidebar/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Register"
 msgstr "Registre des salaires"
@@ -19789,14 +19701,14 @@ msgstr "Registre des salaires"
 #. Label of the column_break_rnoq (Section Break) field in DocType 'Payroll
 #. Settings'
 #. Name of a DocType
-#. Label of a Link in the Payroll Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/leave_application/leave_application.json
 #: hrms/hr/doctype/overtime_slip/overtime_slip.json
 #: hrms/payroll/doctype/employee_benefit_ledger/employee_benefit_ledger.json
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
-#: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/payroll/sidebar/payroll/payroll.json
 #: hrms/setup.py:168
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Slip"
@@ -19911,7 +19823,7 @@ msgstr "Fiches de paie validées pour la période du {0} au {1}"
 #. Name of a DocType
 #. Label of the salary_structure (Link) field in DocType 'Salary Structure
 #. Assignment'
-#. Label of a Link in the Payroll Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/arrear/arrear.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
@@ -19919,19 +19831,19 @@ msgstr "Fiches de paie validées pour la période du {0} au {1}"
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/payroll/sidebar/payroll/payroll.json
 #: hrms/public/js/erpnext/employee.js:40
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Structure"
 msgstr "Structure salariale"
 
 #. Name of a DocType
-#. Label of a Link in the Payroll Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.js:8
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
 #: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.js:51
-#: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/payroll/sidebar/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Structure Assignment"
 msgstr "Attribution de la grile de salaire"
@@ -19981,11 +19893,11 @@ msgstr "Les structures ont été mises à jour avec succès"
 
 #. Label of the salary_withholding (Link) field in DocType 'Salary Slip'
 #. Name of a DocType
-#. Label of a Link in the Payroll Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 #: hrms/payroll/doctype/salary_withholding/salary_withholding.json
-#: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/payroll/sidebar/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Withholding"
 msgstr "Prélèvement à la source sur salaire"
@@ -20036,17 +19948,17 @@ msgstr "Les emails contenant les fiches de paie ont été mis en attente avant e
 
 #: hrms/hr/report/project_profitability/project_profitability.py:148
 msgid "Sales Invoice"
-msgstr ""
+msgstr "Facture de vente"
 
 #: hrms/hr/doctype/expense_claim_type/expense_claim_type.py:38
 msgid "Same Company is entered more than once"
-msgstr ""
+msgstr "La même entreprise est saisie plus d'une fois"
 
 #: dokosrh/src/data/recordViews.js:124
 #: frontend/src/components/ExpenseItems.vue:23
 #: frontend/src/components/ExpensesTable.vue:42
 msgid "Sanctioned"
-msgstr ""
+msgstr "Sanctionné"
 
 # | msgid "Sanctioned Amount Limit"
 #. Label of the sanctioned_amount (Currency) field in DocType 'Expense Claim
@@ -20085,7 +19997,7 @@ msgstr "Sam"
 #: hrms/hr/doctype/employment_contract/employment_contract.json
 #: hrms/hr/doctype/leave_block_list/leave_block_list.js:62
 msgid "Saturday"
-msgstr ""
+msgstr "Samedi"
 
 #: dokosrh/src/components/area/ResourceFormDialog.vue:576
 #: dokosrh/src/components/area/SetupDialog.vue:152
@@ -20099,7 +20011,7 @@ msgstr ""
 #: hrms/hr/doctype/leave_application/leave_application.js:307
 #: hrms/public/js/erpnext/employee.js:118
 msgid "Save"
-msgstr ""
+msgstr "Enregistrer"
 
 #: dokosrh/src/components/employee/EmployeeDetail.vue:900
 #: dokosrh/src/components/interview/InterviewDetail.vue:1037
@@ -20116,13 +20028,13 @@ msgstr "Enregistrer le statut"
 #: dokosrh/src/components/employee/EmployeeOverviewTab.vue:44
 #: dokosrh/src/pages/RecordPage.vue:190
 msgid "Saved"
-msgstr ""
+msgstr "Enregistré"
 
 #: dokosrh/src/components/interview/InterviewDetail.vue:931
 #: dokosrh/src/components/training/TrainingDashboard.vue:515
 #: hrms/hr/doctype/job_applicant/job_applicant.js:190
 msgid "Schedule"
-msgstr ""
+msgstr "Planifier"
 
 #: hrms/hr/doctype/job_applicant/job_applicant.js:71
 #: hrms/hr/doctype/job_applicant/job_applicant.js:132
@@ -20162,7 +20074,7 @@ msgstr "Planifier un entretien"
 #: hrms/hr/doctype/training_plan_item/training_plan_item.json
 #: hrms/hr/doctype/training_program/training_program.json
 msgid "Scheduled"
-msgstr ""
+msgstr "Planifié"
 
 #. Label of the scheduled_on (Date) field in DocType 'Interview'
 #: hrms/hr/doctype/interview/interview.json
@@ -20187,7 +20099,7 @@ msgstr "Planificateur"
 #: dokosrh/src/data/recordViews.js:742
 #: hrms/hr/doctype/appraisal_goal/appraisal_goal.json
 msgid "Score"
-msgstr ""
+msgstr "Score"
 
 #. Label of the score_earned (Float) field in DocType 'Appraisal Goal'
 #: hrms/hr/doctype/appraisal_goal/appraisal_goal.json
@@ -20267,7 +20179,7 @@ msgstr "Voir le détail du CTC"
 
 #: hrms/hr/doctype/expense_claim/expense_claim.js:171
 msgid "Select"
-msgstr ""
+msgstr "Sélectionner"
 
 #: frontend/src/components/TimeSheetSubmitDialog.vue:19
 msgid "Select All"
@@ -20280,7 +20192,7 @@ msgstr "Sélectionner les composants applicables pour le type d'heures suppléme
 #: hrms/public/js/hierarchy_chart/hierarchy_chart_desktop.js:76
 #: hrms/public/js/hierarchy_chart/hierarchy_chart_mobile.js:71
 msgid "Select Company"
-msgstr ""
+msgstr "Sélectionner l'entreprise"
 
 #. Label of the select_employees_section (Section Break) field in DocType
 #. 'Employee Attendance Tool'
@@ -20296,7 +20208,7 @@ msgstr ""
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 msgid "Select Employees"
-msgstr ""
+msgstr "Sélectionner les employés"
 
 #: hrms/hr/doctype/interview/interview.js:210
 msgid "Select Interview Type First"
@@ -20349,7 +20261,7 @@ msgstr "Sélectionner les utilisateurs"
 
 #: dokosrh/src/components/attendance/AttendanceToolDialog.vue:123
 msgid "Select all"
-msgstr ""
+msgstr "Tout sélectionner"
 
 #: hrms/hr/doctype/expense_claim/expense_claim.js:692
 msgid "Select an employee to get the employee advance."
@@ -20492,7 +20404,7 @@ msgstr "Séminaire"
 #: dokosrh/src/components/record/RecordSignature.vue:136
 #: dokosrh/src/pages/Requests.vue:160
 msgid "Send"
-msgstr ""
+msgstr "Envoyer"
 
 # | msgid "Send Emails At"
 #. Label of the send_emails_at (Select) field in DocType 'Daily Work Summary
@@ -20537,7 +20449,7 @@ msgstr "Envoyez une demande aux RH pour participer."
 
 #: dokosrh/src/components/record/RecordSignature.vue:95
 msgid "Send for signature"
-msgstr ""
+msgstr "Envoyer pour signature"
 
 #: dokosrh/src/components/recruitment/SendOfferDialog.vue:92
 #: dokosrh/src/components/recruitment/SendOfferDialog.vue:175
@@ -20550,7 +20462,7 @@ msgstr "Envoyer l'offre"
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Sender"
-msgstr ""
+msgstr "Expéditeur"
 
 #. Label of the sender_copy (Link) field in DocType 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
@@ -20573,7 +20485,7 @@ msgstr "L'envoi a échoué à cause des adresses email manquantes pour les emplo
 #. Option for the 'Status' (Select) field in DocType 'Daily Work Summary'
 #: hrms/hr/doctype/daily_work_summary/daily_work_summary.json
 msgid "Sent"
-msgstr ""
+msgstr "Envoyé"
 
 #: hrms/hr/doctype/exit_interview/exit_interview.py:166
 #, python-brace-format
@@ -20657,12 +20569,12 @@ msgstr "Septembre"
 #: hrms/hr/doctype/vehicle_log/vehicle_log.json
 #: hrms/payroll/doctype/additional_salary/additional_salary.json
 msgid "Series"
-msgstr ""
+msgstr "Série"
 
 #. Option for the 'Type' (Select) field in DocType 'Vehicle Service'
 #: hrms/hr/doctype/vehicle_service/vehicle_service.json
 msgid "Service"
-msgstr ""
+msgstr "Service"
 
 # | msgid "Service Details"
 #. Label of the service_details (Section Break) field in DocType 'Vehicle Log'
@@ -20677,14 +20589,14 @@ msgstr "Dépenses de service"
 
 #: hrms/hr/report/vehicle_expenses/vehicle_expenses.py:164
 msgid "Service Expenses"
-msgstr ""
+msgstr "Dépenses de service"
 
 #. Label of the service_item (Link) field in DocType 'Vehicle Service'
 #. Label of the service_item (Data) field in DocType 'Vehicle Service Item'
 #: hrms/hr/doctype/vehicle_service/vehicle_service.json
 #: hrms/hr/doctype/vehicle_service_item/vehicle_service_item.json
 msgid "Service Item"
-msgstr ""
+msgstr "Article de service"
 
 #: dokosrh/src/data/areas/training.js:159
 #: dokosrh/src/data/areas/training.js:183
@@ -20804,16 +20716,22 @@ msgstr "À définir lorsque cette demande est intégrée à un plan de développ
 msgid "Set {0} for selected employees"
 msgstr "Définir {0} pour les employés sélectionnés"
 
+#. Label of a Sidebar Item
 #. Label of the settings_section (Section Break) field in DocType 'Appraisal
 #. Cycle'
-#. Label of a Card Break in the HR Setup Workspace
 #. Label of a Workspace Sidebar Item
 #: dokosrh/src/data/userMenu.js:31
 #: frontend/src/views/AppSettings.vue:17
 #: frontend/src/views/Notifications.vue:38
 #: frontend/src/views/Profile.vue:86
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/hr_setup/sidebar/hr_setup/hr_setup.json
+#: hrms/leaves/sidebar/leaves/leaves.json
+#: hrms/payroll/sidebar/payroll/payroll.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/expenses.json
 #: hrms/workspace_sidebar/hr_setup.json
 #: hrms/workspace_sidebar/leaves.json
@@ -20822,7 +20740,7 @@ msgstr "Définir {0} pour les employés sélectionnés"
 #: hrms/workspace_sidebar/shift_&_attendance.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Settings"
-msgstr ""
+msgstr "Paramètres"
 
 #: hrms/hr/doctype/exit_interview/exit_interview.py:159
 msgid "Settings Missing"
@@ -20844,15 +20762,21 @@ msgstr "Régler toutes les créances et toutes les dettes avant de valider"
 #. Outstanding Statement'
 #: hrms/hr/doctype/full_and_final_outstanding_statement/full_and_final_outstanding_statement.json
 msgid "Settled"
-msgstr ""
+msgstr "Règlé"
 
-#. Label of a Card Break in the HR Setup Workspace
-#. Label of a Card Break in the Leaves Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: dokosrh/src/components/area/SetupDialog.vue:71
 #: dokosrh/src/components/area/SetupDialog.vue:83
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/hr/workspace/leaves/leaves.json
+#: hrms/expenses/sidebar/expenses/expenses.json
+#: hrms/hr_setup/sidebar/hr_setup/hr_setup.json
+#: hrms/leaves/sidebar/leaves/leaves.json
+#: hrms/payroll/sidebar/payroll/payroll.json
+#: hrms/performance/sidebar/performance/performance.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
+#: hrms/tax_and_benefits/sidebar/tax_&_benefits/tax_&_benefits.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/expenses.json
 #: hrms/workspace_sidebar/hr_setup.json
 #: hrms/workspace_sidebar/leaves.json
@@ -20863,7 +20787,7 @@ msgstr ""
 #: hrms/workspace_sidebar/tax_&_benefits.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Setup"
-msgstr ""
+msgstr "Configuration"
 
 #: dokosrh/src/components/area/SetupDialog.vue:80
 msgid "Setup sections"
@@ -20902,14 +20826,16 @@ msgstr "Document partagé avec l'utilisateur {0} avec la permission 'Soumettre'"
 #: hrms/overrides/dashboard_overrides.py:38
 #: hrms/public/js/erpnext/employee.js:47
 msgid "Shift"
-msgstr ""
+msgstr "Poste"
 
 #. Label of a Desktop Icon
+#. Title of a Sidebar
 #. Name of a Workspace
 #. Title of a Workspace Sidebar
 #: dokosrh/src/data/areas/attendance.js:11
 #: hrms/desktop_icon/shift_&_attendance.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
+#: hrms/shift_and_attendance/workspace/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Shift & Attendance"
 msgstr "Quarts & Présences"
@@ -20940,10 +20866,8 @@ msgid "Shift Actual Start Time"
 msgstr "Heure de début réelle du quart"
 
 #. Name of a DocType
-#. Label of a Link in the Shift & Attendance Workspace
 #: dokosrh/src/components/roster/MonthView.vue:20
 #: hrms/hr/doctype/shift_assignment/shift_assignment.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 #: roster/src/views/MonthView.vue:20
 msgid "Shift Assignment"
 msgstr "Affectation de quart"
@@ -20964,9 +20888,7 @@ msgid "Shift Assignment History"
 msgstr "Historique d'affectation de poste"
 
 #. Name of a DocType
-#. Label of a Link in the Shift & Attendance Workspace
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 #: hrms/public/js/utils/index.js:261
 #: hrms/public/js/utils/index.js:283
 msgid "Shift Assignment Tool"
@@ -20992,10 +20914,10 @@ msgid "Shift Assignments created for the schedule between {0} and {1} via backgr
 msgstr "Affectations de poste créées pour le planning entre {0} et {1} via une tâche en arrière-plan"
 
 #. Name of a report
-#. Label of a Link in the Shift & Attendance Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/shift_attendance/shift_attendance.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Shift Attendance"
 msgstr "Présence aux quarts"
@@ -21024,13 +20946,13 @@ msgstr "Heure de fin du quart"
 #. Name of a DocType
 #. Label of the shift_location (Link) field in DocType 'Shift Schedule
 #. Assignment'
-#. Label of a Link in the Shift & Attendance Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/shift_assignment/shift_assignment.json
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: hrms/hr/doctype/shift_location/shift_location.json
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Shift Location"
 msgstr "Emplacement de poste"
@@ -21041,12 +20963,12 @@ msgstr "Lieux de travail"
 
 #. Label of the shift_request (Link) field in DocType 'Shift Assignment'
 #. Name of a DocType
-#. Label of a Link in the Shift & Attendance Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/shift_assignment/shift_assignment.json
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.js:227
 #: hrms/hr/doctype/shift_request/shift_request.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Shift Request"
 msgstr "Demande de quart"
@@ -21083,13 +21005,13 @@ msgstr "Les demandes de quart démarrant après cette date seront exclues."
 #. Name of a DocType
 #. Label of the shift_schedule (Link) field in DocType 'Shift Schedule
 #. Assignment'
-#. Label of a Link in the Shift & Attendance Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: hrms/hr/doctype/shift_schedule/shift_schedule.json
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 #: hrms/public/js/erpnext/employee.js:53
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Shift Schedule"
 msgstr "Planning de poste"
@@ -21097,11 +21019,9 @@ msgstr "Planning de poste"
 #. Label of the shift_schedule_assignment (Link) field in DocType 'Shift
 #. Assignment'
 #. Name of a DocType
-#. Label of a Link in the Shift & Attendance Workspace
 #: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:295
 #: hrms/hr/doctype/shift_assignment/shift_assignment.json
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 #: roster/src/components/ShiftAssignmentDialog.vue:279
 msgid "Shift Schedule Assignment"
 msgstr "Affectation de planning de poste"
@@ -21148,7 +21068,7 @@ msgstr "Outils de poste"
 #. Label of the shift_type (Link) field in DocType 'Shift Request'
 #. Label of the shift_type (Link) field in DocType 'Shift Schedule'
 #. Name of a DocType
-#. Label of a Link in the Shift & Attendance Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: frontend/src/views/attendance/ShiftAssignmentList.vue:24
 #: frontend/src/views/attendance/ShiftRequestList.vue:42
@@ -21161,7 +21081,7 @@ msgstr "Outils de poste"
 #: hrms/hr/page/resource_planning_view/resource_calendar.js:34
 #: hrms/hr/page/resource_planning_view/resource_calendar.js:177
 #: hrms/hr/report/shift_attendance/shift_attendance.js:28
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Shift Type"
 msgstr "Type de quart"
@@ -21204,9 +21124,7 @@ msgstr "Demandes de changement d'horaires"
 msgid "Shift type"
 msgstr "Type d'horaire"
 
-#. Label of a Card Break in the Shift & Attendance Workspace
 #: dokosrh/src/data/sidebar.js:97
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Shifts"
 msgstr "Postes"
 
@@ -21274,11 +21192,11 @@ msgstr "Partie"
 
 #: dokosrh/src/components/record/RecordSignature.vue:102
 msgid "Signer email"
-msgstr ""
+msgstr "Email du signataire"
 
 #: dokosrh/src/components/record/RecordSignature.vue:112
 msgid "Signer name"
-msgstr ""
+msgstr "Nom du signataire"
 
 #: hrms/hr/doctype/leave_policy/leave_policy.js:9
 #: hrms/payroll/doctype/salary_structure/salary_structure.js:126
@@ -21424,14 +21342,14 @@ msgstr "Une erreur s'est produite"
 #: hrms/hr/doctype/training_request/training_request.json
 #: hrms/payroll/doctype/employee_other_income/employee_other_income.json
 msgid "Source"
-msgstr ""
+msgstr "Source"
 
 #. Label of the source_name (Link) field in DocType 'Job Applicant'
 #. Label of the source_name (Data) field in DocType 'Job Applicant Source'
 #: hrms/hr/doctype/job_applicant/job_applicant.json
 #: hrms/hr/doctype/job_applicant_source/job_applicant_source.json
 msgid "Source Name"
-msgstr ""
+msgstr "Nom de la source"
 
 #: hrms/api/roster.py:149
 msgid "Source and target shifts cannot be the same"
@@ -21442,7 +21360,7 @@ msgstr "Les quarts source et cible ne peuvent pas être les mêmes"
 #: dokosrh/src/data/recordViews.js:935
 #: hrms/hr/doctype/training_plan/training_plan.json
 msgid "Spent"
-msgstr ""
+msgstr "Dépensé"
 
 #. Label of the sponsored_amount (Currency) field in DocType 'Travel Request
 #. Costing'
@@ -21458,12 +21376,12 @@ msgstr "Détails des effectifs"
 
 #. Label of the staffing_plan (Link) field in DocType 'Job Opening'
 #. Name of a DocType
-#. Label of a Link in the Recruitment Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/job_opening/job_opening.json
 #: hrms/hr/doctype/staffing_plan/staffing_plan.json
 #: hrms/hr/report/recruitment_analytics/recruitment_analytics.py:24
-#: hrms/hr/workspace/recruitment/recruitment.json
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Staffing Plan"
 msgstr "Plan de dotation"
@@ -21510,7 +21428,7 @@ msgstr "Heures de travail par défaut"
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.js:51
 #: hrms/hr/doctype/attendance/attendance_list.js:53
 msgid "Start"
-msgstr ""
+msgstr "Démarrer"
 
 #. Label of the start_date (Date) field in DocType 'Appraisal'
 #. Label of the start_date (Date) field in DocType 'Appraisal Cycle'
@@ -21543,7 +21461,7 @@ msgstr ""
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 #: hrms/payroll/report/salary_register/salary_register.py:167
 msgid "Start Date"
-msgstr ""
+msgstr "Date de début"
 
 #. Label of the start_time (Time) field in DocType 'Shift Type'
 #. Label of the start_time (Datetime) field in DocType 'Training Event'
@@ -21553,7 +21471,7 @@ msgstr ""
 #: hrms/hr/notification/training_scheduled/training_scheduled.html:33
 #: hrms/templates/emails/training_event.html:7
 msgid "Start Time"
-msgstr ""
+msgstr "Heure de début"
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1908
 #, python-brace-format
@@ -21594,7 +21512,7 @@ msgstr "L'heure de début et l'heure de fin ne peuvent pas être identiques."
 #: dokosrh/src/data/recordViews.js:1039
 #: dokosrh/src/data/recordViews.js:1107
 msgid "Starts"
-msgstr ""
+msgstr "Débute"
 
 # | msgid "Statistical Component"
 #. Label of the statistical_component (Check) field in DocType 'Salary
@@ -21754,7 +21672,7 @@ msgstr "Composante statistique"
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 #: hrms/payroll/doctype/salary_withholding/salary_withholding.json
 msgid "Status"
-msgstr ""
+msgstr "Statut"
 
 #. Label of the half_day_status (Select) field in DocType 'Attendance'
 #. Label of the half_day_status (Select) field in DocType 'Employee Attendance
@@ -21826,7 +21744,7 @@ msgstr "Sous-objectifs"
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
 msgid "Subject"
-msgstr ""
+msgstr "Sujet"
 
 #: hrms/integrations/helpdesk.py:128
 msgid "Subject Required"
@@ -21859,7 +21777,7 @@ msgstr "La validation de l'{0} n'est pas autorisé avant la {1}"
 #: hrms/public/js/performance/performance_feedback.js:99
 #: roster/src/components/ShiftAssignmentDialog.vue:237
 msgid "Submit"
-msgstr ""
+msgstr "Valider"
 
 # | msgid "Add Feedback"
 #: hrms/hr/doctype/interview/interview.js:58
@@ -21946,7 +21864,7 @@ msgstr "Soumettre votre retour"
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "Submitted"
-msgstr ""
+msgstr "Validé"
 
 #. Label of the submitted_via_payroll_entry (Check) field in DocType 'Overtime
 #. Slip'
@@ -21989,7 +21907,7 @@ msgstr "Les filiales ont déjà prévu {1} postes vacants pour un budget de {2}.
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1667
 #: hrms/public/js/utils/index.js:139
 msgid "Success"
-msgstr ""
+msgstr "Succès"
 
 #: hrms/hr/utils.py:999
 #: hrms/public/js/utils/index.js:160
@@ -22060,7 +21978,7 @@ msgstr "Vue aggrégée"
 #: dokosrh/src/components/interview/InterviewDetail.vue:1023
 #: hrms/hr/doctype/interview/interview.json
 msgid "Summary"
-msgstr ""
+msgstr "Résumé"
 
 #: dokosrh/src/components/roster/MonthViewTable.vue:517
 #: roster/src/components/MonthViewTable.vue:515
@@ -22074,7 +21992,7 @@ msgstr "Dim"
 #: hrms/hr/doctype/employment_contract/employment_contract.json
 #: hrms/hr/doctype/leave_block_list/leave_block_list.js:67
 msgid "Sunday"
-msgstr ""
+msgstr "Dimanche"
 
 #. Label of the supplier (Link) field in DocType 'Training Event'
 #. Label of the supplier (Link) field in DocType 'Training Program'
@@ -22085,12 +22003,12 @@ msgstr ""
 #: hrms/hr/doctype/training_program/training_program.json
 #: hrms/hr/doctype/vehicle_log/vehicle_log.json
 msgid "Supplier"
-msgstr ""
+msgstr "Fournisseur"
 
 #: dokosrh/src/components/employee/EmployeeDetail.vue:300
 #: hrms/hr/report/employee_leave_balance/employee_leave_balance.js:56
 msgid "Suspended"
-msgstr ""
+msgstr "Suspendu"
 
 #: hrms/hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js:42
 #: hrms/hr/report/leave_ledger/leave_ledger.js:40
@@ -22198,7 +22116,7 @@ msgstr "Erreur de syntaxe dans la condition: {0} dans la tranche d'impôts sur l
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
 #: hrms/payroll/doctype/salary_withholding/salary_withholding.json
 msgid "System Manager"
-msgstr ""
+msgstr "Responsable système"
 
 # | msgid "Mark as Completed"
 #. Option for the 'Work Experience Calculation Method' (Select) field in
@@ -22262,17 +22180,17 @@ msgstr "Tapez sur"
 #: hrms/hr/doctype/employee_separation/employee_separation.js:31
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Task"
-msgstr ""
+msgstr "Tâche"
 
 #. Label of the task_weight (Float) field in DocType 'Employee Boarding
 #. Activity'
 #: hrms/hr/doctype/employee_boarding_activity/employee_boarding_activity.json
 msgid "Task Weight"
-msgstr ""
+msgstr "Poids de la tâche"
 
 #: dokosrh/src/pages/ApplicantDetail.vue:1003
 msgid "Tasks"
-msgstr ""
+msgstr "Tâches"
 
 #: dokosrh/src/components/lifecycle/LifecycleDashboard.vue:157
 msgid "Tasks pending"
@@ -22280,10 +22198,12 @@ msgstr "Tâches en attente"
 
 # | msgid "Benefits"
 #. Label of a Desktop Icon
+#. Title of a Sidebar
 #. Name of a Workspace
 #. Title of a Workspace Sidebar
 #: hrms/desktop_icon/tax_&_benefits.json
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
+#: hrms/tax_and_benefits/sidebar/tax_&_benefits/tax_&_benefits.json
+#: hrms/tax_and_benefits/workspace/tax_&_benefits/tax_&_benefits.json
 #: hrms/workspace_sidebar/tax_&_benefits.json
 msgid "Tax & Benefits"
 msgstr "Taxes & Avantages"
@@ -22291,7 +22211,7 @@ msgstr "Taxes & Avantages"
 #. Label of the tax_amount (Currency) field in DocType 'Expense Tax Row'
 #: hrms/hr/doctype/expense_tax_row/expense_tax_row.json
 msgid "Tax Amount"
-msgstr ""
+msgstr "Montant de la taxe"
 
 #. Label of the tax_deducted_till_date (Currency) field in DocType 'Salary
 #. Structure Assignment'
@@ -22323,24 +22243,26 @@ msgstr "Déclaration d'exemption fiscale"
 msgid "Tax Exemption Proofs"
 msgstr "Preuves d'exonération fiscale"
 
+#. Name of the Number Card'Tax Exemption Proofs (This Year)'
+#. Label of a number card in the Tax & Benefits Workspace
+#: hrms/payroll/number_card/tax_exemption_proofs_(this_year)/tax_exemption_proofs_(this_year).json
+#: hrms/tax_and_benefits/workspace/tax_&_benefits/tax_&_benefits.json
+msgid "Tax Exemption Proofs (This Year)"
+msgstr "Justificatifs d'exonération fiscale (cette année)"
+
 #. Label of the tax_rate (Percent) field in DocType 'Expense Tax Row'
 #: frontend/src/components/ExpenseDetailsTable.vue:7
 #: frontend/src/components/ExpenseDetailsTable.vue:24
 #: hrms/hr/doctype/expense_tax_row/expense_tax_row.json
 msgid "Tax Rate"
-msgstr ""
-
-#. Label of a Card Break in the Tax & Benefits Workspace
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
-msgid "Tax Setup"
-msgstr "Paramètres des taxes"
+msgstr "Taux de taxe"
 
 #. Label of the tax_template (Link) field in DocType 'Expense Claim Account'
 #. Label of the tax_template (Link) field in DocType 'Expense Claim Detail'
 #: hrms/hr/doctype/expense_claim_account/expense_claim_account.json
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 msgid "Tax Template"
-msgstr ""
+msgstr "Modèle de taxe"
 
 #. Label of the tax_included (Check) field in DocType 'Expense Claim'
 #: hrms/hr/doctype/expense_claim/expense_claim.json
@@ -22406,7 +22328,7 @@ msgstr "Taxi"
 #: dokosrh/src/data/sidebar.js:35
 #: dokosrh/src/pages/Home.vue:194
 msgid "Team"
-msgstr ""
+msgstr "Équipe"
 
 #: frontend/src/views/employee_advance/List.vue:19
 msgid "Team Advances"
@@ -22436,20 +22358,22 @@ msgstr "Mises à Jour de l'Équipe"
 #. Template'
 #: hrms/hr/doctype/appointment_letter_template/appointment_letter_template.json
 msgid "Template Name"
-msgstr ""
+msgstr "Nom du modèle"
 
 #. Label of the template_title (Data) field in DocType 'Job Opening Template'
 #: hrms/hr/doctype/job_opening_template/job_opening_template.json
 msgid "Template Title"
-msgstr ""
+msgstr "Titre du modèle"
 
 #. Label of a Desktop Icon
 #. Label of the tenure_tab (Tab Break) field in DocType 'HR Settings'
+#. Title of a Sidebar
 #. Name of a Workspace
 #. Title of a Workspace Sidebar
 #: hrms/desktop_icon/tenure.json
 #: hrms/hr/doctype/hr_settings/hr_settings.json
-#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/tenure/sidebar/tenure/tenure.json
+#: hrms/tenure/workspace/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Tenure"
 msgstr "Ancienneté"
@@ -22459,12 +22383,12 @@ msgstr "Ancienneté"
 #: hrms/hr/doctype/appointment_letter/appointment_letter.json
 #: hrms/hr/doctype/appointment_letter_template/appointment_letter_template.json
 msgid "Terms"
-msgstr ""
+msgstr "Conditions"
 
 #. Label of the terms (Text Editor) field in DocType 'Job Offer'
 #: hrms/hr/doctype/job_offer/job_offer.json
 msgid "Terms and Conditions"
-msgstr ""
+msgstr "Conditions générales"
 
 #: hrms/templates/emails/training_event.html:20
 msgid "Thank you"
@@ -22680,19 +22604,19 @@ msgstr "Ces congés sont des jours fériées autorisés par la société. Cepend
 
 #: dokosrh/src/utils/listFilters.js:90
 msgid "This Month"
-msgstr ""
+msgstr "Ce mois-ci"
 
 #: dokosrh/src/utils/listFilters.js:91
 msgid "This Quarter"
-msgstr ""
+msgstr "Ce trimestre"
 
 #: dokosrh/src/utils/listFilters.js:89
 msgid "This Week"
-msgstr ""
+msgstr "Cette semaine"
 
 #: dokosrh/src/utils/listFilters.js:92
 msgid "This Year"
-msgstr ""
+msgstr "Cette année"
 
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.js:130
 msgid "This action will prevent making changes to the linked appraisal feedback/goals."
@@ -22784,7 +22708,7 @@ msgstr "Ce type d'absence n'a pas besoin d'allocation pour être sélectionnée.
 #: hrms/www/dokosrh.py:25
 #: hrms/www/hrms.py:20
 msgid "This method is only meant for developer mode"
-msgstr ""
+msgstr "Cette méthode est uniquement destinée au mode développeur"
 
 #: dokosrh/src/pages/RecordPage.vue:257
 msgid "This record could not be loaded."
@@ -22851,7 +22775,7 @@ msgstr "Jeu"
 #: hrms/hr/doctype/employment_contract/employment_contract.json
 #: hrms/hr/doctype/leave_block_list/leave_block_list.js:52
 msgid "Thursday"
-msgstr ""
+msgstr "Jeudi"
 
 #. Description of the 'Review Cycle' (Link) field in DocType 'Talent Review'
 #: hrms/hr/doctype/talent_review/talent_review.json
@@ -22859,14 +22783,12 @@ msgid "Ties this review to an appraisal campaign so positions can be compared ye
 msgstr "Lie cette évaluation à une campagne d'évaluation afin de pouvoir comparer les postes d'une année sur l'autre."
 
 #. Label of the time (Datetime) field in DocType 'Employee Checkin'
-#. Label of a Card Break in the Shift & Attendance Workspace
 #: dokosrh/src/components/training/TrainingDashboard.vue:295
 #: dokosrh/src/data/areas/attendance.js:84
 #: dokosrh/src/data/recordViews.js:226
 #: frontend/src/components/BottomTabs.vue:69
 #: hrms/hr/doctype/employee_checkin/employee_checkin.json
 #: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:178
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Time"
 msgstr ""
 
@@ -22928,10 +22850,10 @@ msgctxt "HRMS Scan"
 msgid "Timer started"
 msgstr "Minuteur démarré"
 
-#. Label of a Link in the Shift & Attendance Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/report/project_profitability/project_profitability.py:155
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+#: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Timesheet"
 msgstr ""
@@ -23200,7 +23122,9 @@ msgid "Total Absent"
 msgstr "Total des absences"
 
 #. Name of the Number Card'Total Absent (This Month)'
+#. Label of a number card in the Shift & Attendance Workspace
 #: hrms/hr/number_card/total_absent_(this_month)/total_absent_(this_month).json
+#: hrms/shift_and_attendance/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Total Absent (This Month)"
 msgstr "Total des absences (ce mois)"
 
@@ -23256,7 +23180,9 @@ msgid "Total Amount cannot be zero"
 msgstr "Le montant total ne peut être égale à zéro"
 
 #. Name of the Number Card'Total Applicants (This month)'
+#. Label of a number card in the Recruitment Workspace
 #: hrms/hr/number_card/total_applicants_(this_month)/total_applicants_(this_month).json
+#: hrms/recruitment/workspace/recruitment/recruitment.json
 msgid "Total Applicants (This month)"
 msgstr "Total des candidats (ce mois)"
 
@@ -23301,7 +23227,9 @@ msgid "Total Days Without Pay"
 msgstr "Total de jours sans salaire"
 
 #. Name of the Number Card'Total Declaration Submitted'
+#. Label of a number card in the Tax & Benefits Workspace
 #: hrms/payroll/number_card/total_declaration_submitted/total_declaration_submitted.json
+#: hrms/tax_and_benefits/workspace/tax_&_benefits/tax_&_benefits.json
 msgid "Total Declaration Submitted"
 msgstr "Total des déclarations soumises"
 
@@ -23340,7 +23268,9 @@ msgid "Total Earnings"
 msgstr "Revenus totaux"
 
 #. Name of the Number Card'Total Employees'
+#. Label of a number card in the HR Setup Workspace
 #: hrms/hr/number_card/total_employees/total_employees.json
+#: hrms/hr_setup/workspace/hr_setup/hr_setup.json
 msgid "Total Employees"
 msgstr "Total des employés"
 
@@ -23397,7 +23327,9 @@ msgid "Total Hours (T)"
 msgstr "Heures totales (T)"
 
 #. Name of the Number Card'Total Incentive Given(Last month)'
+#. Label of a number card in the Payroll Workspace
 #: hrms/payroll/number_card/total_incentive_given(last_month)/total_incentive_given(last_month).json
+#: hrms/payroll/workspace/payroll/payroll.json
 msgid "Total Incentive Given(Last month)"
 msgstr "Total des primes accordées (mois dernier)"
 
@@ -23453,7 +23385,9 @@ msgid "Total Non-Billed Hours"
 msgstr "Total des heures non facturées"
 
 #. Name of the Number Card'Total Outgoing Salary(Last month)'
+#. Label of a number card in the Payroll Workspace
 #: hrms/payroll/number_card/total_outgoing_salary(last_month)/total_outgoing_salary(last_month).json
+#: hrms/payroll/workspace/payroll/payroll.json
 msgid "Total Outgoing Salary(Last month)"
 msgstr "Total des salaires versés (mois dernier)"
 
@@ -23483,7 +23417,9 @@ msgid "Total Present"
 msgstr "Total des Présents"
 
 #. Name of the Number Card'Total Present (This Month)'
+#. Label of a number card in the Shift & Attendance Workspace
 #: hrms/hr/number_card/total_present_(this_month)/total_present_(this_month).json
+#: hrms/shift_and_attendance/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Total Present (This Month)"
 msgstr "Total des présences (ce mois)"
 
@@ -23503,7 +23439,9 @@ msgid "Total Resignations"
 msgstr "Démissions totales"
 
 #. Name of the Number Card'Total Salary Structure'
+#. Label of a number card in the Payroll Workspace
 #: hrms/payroll/number_card/total_salary_structure/total_salary_structure.json
+#: hrms/payroll/workspace/payroll/payroll.json
 msgid "Total Salary Structure"
 msgstr "Total des structures salariales"
 
@@ -23691,12 +23629,10 @@ msgid "Trainer Name"
 msgstr "Nom du formateur"
 
 #. Label of the training (Link) field in DocType 'Employee Training'
-#. Label of a Card Break in the Tenure Workspace
 #: dokosrh/src/data/areas/training.js:21
 #: dokosrh/src/data/sidebar.js:119
 #: dokosrh/src/data/sidebar.js:124
 #: hrms/hr/doctype/employee_training/employee_training.json
-#: hrms/hr/workspace/tenure/tenure.json
 #: hrms/overrides/dashboard_overrides.py:57
 #: hrms/regional/france/hr/professional_review.py:33
 msgid "Training"
@@ -23712,7 +23648,7 @@ msgstr "Date de la formation"
 #. Label of the training_event (Link) field in DocType 'Training Feedback'
 #. Label of the training_event (Link) field in DocType 'Training Plan Item'
 #. Label of the training_event (Link) field in DocType 'Training Result'
-#. Label of a Link in the Tenure Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/training_event/training_event.json
 #: hrms/hr/doctype/training_feedback/training_feedback.json
@@ -23721,8 +23657,8 @@ msgstr "Date de la formation"
 #: hrms/hr/doctype/training_result/training_result.json
 #: hrms/hr/doctype/training_result/training_result.py:32
 #: hrms/hr/notification/training_feedback/training_feedback.html:1
-#: hrms/hr/workspace/tenure/tenure.json
 #: hrms/templates/emails/training_event.html:1
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Training Event"
 msgstr "Évènement de Formation"
@@ -23742,11 +23678,11 @@ msgid "Training Events"
 msgstr "Événements de formation"
 
 #. Name of a DocType
-#. Label of a Link in the Tenure Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/training_event/training_event.js:16
 #: hrms/hr/doctype/training_feedback/training_feedback.json
-#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Training Feedback"
 msgstr "Retour d'Expérience sur la Formation"
@@ -23783,13 +23719,13 @@ msgstr "Plans de formation"
 #. Name of a DocType
 #. Label of the training_program (Data) field in DocType 'Training Program'
 #. Label of the training_program (Link) field in DocType 'Training Request'
-#. Label of a Link in the Tenure Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/training_event/training_event.json
 #: hrms/hr/doctype/training_plan_item/training_plan_item.json
 #: hrms/hr/doctype/training_program/training_program.json
 #: hrms/hr/doctype/training_request/training_request.json
-#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Training Program"
 msgstr "Programme de formation"
@@ -23820,11 +23756,11 @@ msgid "Training Request"
 msgstr "Demande de formation"
 
 #. Name of a DocType
-#. Label of a Link in the Tenure Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/training_event/training_event.js:10
 #: hrms/hr/doctype/training_result/training_result.json
-#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/tenure/sidebar/tenure/tenure.json
 #: hrms/workspace_sidebar/tenure.json
 msgid "Training Result"
 msgstr "Résultat de la Formation"
@@ -23922,7 +23858,7 @@ msgid "Trainings (This Month)"
 msgstr "Formations (ce mois)"
 
 #. Label of a quick_list in the Tenure Workspace
-#: hrms/hr/workspace/tenure/tenure.json
+#: hrms/tenure/workspace/tenure/tenure.json
 msgid "Trainings (This Week)"
 msgstr "Formations (Cette semaine)"
 
@@ -23958,11 +23894,6 @@ msgstr ""
 msgid "Transactions"
 msgstr ""
 
-#. Header text in the Payroll Workspace
-#: hrms/payroll/workspace/payroll/payroll.json
-msgid "Transactions &amp; Reports"
-msgstr "Transactions &amp; Rapports"
-
 # | msgid "Sanctioned Amount cannot be greater than Claim Amount in Row {0}."
 #: hrms/hr/utils.py:845
 #, python-brace-format
@@ -23988,10 +23919,10 @@ msgstr "Transferts"
 msgid "Transfers (This Month)"
 msgstr "Mutations (ce mois)"
 
-#. Label of a Card Break in the Expenses Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: dokosrh/src/data/sidebar.js:112
-#: hrms/hr/workspace/expenses/expenses.json
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/regional/france/hr/expense_types.py:10
 #: hrms/setup.py:465
 #: hrms/workspace_sidebar/expenses.json
@@ -24025,13 +23956,11 @@ msgstr "Financement du déplacement"
 msgid "Travel Itinerary"
 msgstr "Itinéraire du déplacement"
 
+#. Label of a Sidebar Item
 #. Name of a DocType
-#. Label of a Link in the Expenses Workspace
-#. Label of a Link in the HR Setup Workspace
 #. Label of a Workspace Sidebar Item
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/doctype/travel_request/travel_request.json
-#: hrms/hr/workspace/expenses/expenses.json
-#: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/workspace_sidebar/expenses.json
 msgid "Travel Request"
 msgstr "Demande de déplacement"
@@ -24257,11 +24186,11 @@ msgstr ""
 msgid "Unpaid Accrual"
 msgstr "Accumulation non payée"
 
+#. Label of a Sidebar Item
 #. Name of a report
-#. Label of a Link in the Expenses Workspace
 #. Label of a Workspace Sidebar Item
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.json
-#: hrms/hr/workspace/expenses/expenses.json
 #: hrms/workspace_sidebar/expenses.json
 msgid "Unpaid Expense Claim"
 msgstr "Notes de frais impayées"
@@ -24607,37 +24536,37 @@ msgstr "Variable basée sur le salaire imposable"
 msgid "Vegetarian"
 msgstr "Végétarien"
 
-#. Label of a Link in the Expenses Workspace
+#. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: dokosrh/src/data/areas/expenses.js:105
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/report/vehicle_expenses/vehicle_expenses.js:51
 #: hrms/hr/report/vehicle_expenses/vehicle_expenses.py:28
-#: hrms/hr/workspace/expenses/expenses.json
 #: hrms/workspace_sidebar/expenses.json
 msgid "Vehicle"
 msgstr ""
 
 # | msgid "Fuel Expense"
+#. Label of a Sidebar Item
 #. Name of a report
-#. Label of a Link in the Expenses Workspace
 #. Label of a Workspace Sidebar Item
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/doctype/vehicle_log/vehicle_log.py:55
 #: hrms/hr/doctype/vehicle_log/vehicle_log.py:93
 #: hrms/hr/doctype/vehicle_log/vehicle_log.py:135
 #: hrms/hr/report/vehicle_expenses/vehicle_expenses.json
-#: hrms/hr/workspace/expenses/expenses.json
 #: hrms/workspace_sidebar/expenses.json
 msgid "Vehicle Expenses"
 msgstr "Dépenses de véhicules"
 
+#. Label of a Sidebar Item
 #. Label of the vehicle_log (Link) field in DocType 'Expense Claim'
 #. Name of a DocType
-#. Label of a Link in the Expenses Workspace
 #. Label of a Workspace Sidebar Item
+#: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 #: hrms/hr/doctype/vehicle_log/vehicle_log.json
 #: hrms/hr/report/vehicle_expenses/vehicle_expenses.py:38
-#: hrms/hr/workspace/expenses/expenses.json
 #: hrms/workspace_sidebar/expenses.json
 msgid "Vehicle Log"
 msgstr "Journal du véhicule"
@@ -24652,9 +24581,7 @@ msgid "Vehicle Service"
 msgstr "Entretien du Véhicule"
 
 #. Name of a DocType
-#. Label of a Link in the Expenses Workspace
 #: hrms/hr/doctype/vehicle_service_item/vehicle_service_item.json
-#: hrms/hr/workspace/expenses/expenses.json
 msgid "Vehicle Service Item"
 msgstr "Service associé à un véhicule"
 
