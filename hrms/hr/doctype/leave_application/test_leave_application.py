@@ -513,23 +513,36 @@ class TestLeaveApplication(HRMSTestSuite):
 			to_date=get_year_ending(date),
 		)
 
+		# this test needs real "today" (see the comment below), which can land on the
+		# weekly off day: swap in a holiday-free list so validate_half_day_date doesn't
+		# reject the half day application before the overlap check it's here to exercise.
+		# Created as Administrator (before switching to the employee) since it requires
+		# create permission on Holiday List.
+		no_holiday_list = make_holiday_list(
+			list_name="_Test No Holiday List for Overlap Test",
+			from_date=get_year_start(date),
+			to_date=get_year_ending(date),
+			add_weekly_offs=False,
+		)
+
 		add_role("test@example.com", "Employee")
 		frappe.set_user("test@example.com")
 
-		# full day leave on today (half_day_date stays NULL)
-		application = self.get_application(self.leave_application)
-		application.from_date = application.to_date = nowdate()
-		application.insert()
+		with assign_holiday_list(no_holiday_list, "_Test Company"):
+			# full day leave on today (half_day_date stays NULL)
+			application = self.get_application(self.leave_application)
+			application.from_date = application.to_date = nowdate()
+			application.insert()
 
-		# half day leave on the same day must overlap regardless of the date:
-		# a NULL half_day_date on the existing full day leave coerces to today via
-		# getdate(None), so the date must not be the only thing distinguishing them
-		application = self.get_application(self.leave_application)
-		application.from_date = application.to_date = nowdate()
-		application.half_day = 1
-		application.half_day_date = nowdate()
+			# half day leave on the same day must overlap regardless of the date:
+			# a NULL half_day_date on the existing full day leave coerces to today via
+			# getdate(None), so the date must not be the only thing distinguishing them
+			application = self.get_application(self.leave_application)
+			application.from_date = application.to_date = nowdate()
+			application.half_day = 1
+			application.half_day_date = nowdate()
 
-		self.assertRaises(OverlapError, application.insert)
+			self.assertRaises(OverlapError, application.insert)
 
 	@assign_holiday_list("Salary Slip Test Holiday List", "_Test Company")
 	def test_optional_leave(self):
