@@ -39,10 +39,20 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		frappe.db.delete("Employee Checkin")
 		frappe.db.set_single_value("HR Settings", "allow_geolocation_tracking", 0)
 
-	def get_test_date(self, employee):
+	def get_test_date(self, employee, shift=None):
 		date = getdate()
 		while is_holiday(employee, date):
 			date = add_days(date, 1)
+
+		# shift.last_sync_of_checkin defaults to "now + 1 day": if the holiday skip above
+		# pushed the test date forward and/or the shift ends late in the day, that default
+		# can fall before the shift's actual end, silently excluding today's checkins from
+		# get_employee_checkins() and making mark_absent_for_half_day_dates mark it Absent
+		# instead. Widen it so it always covers the full test date.
+		if shift and getdate(shift.last_sync_of_checkin) <= date:
+			shift.last_sync_of_checkin = datetime.combine(add_days(date, 1), get_time("00:00:00"))
+			shift.save()
+
 		return date
 
 	def test_geolocation_tracking(self):
@@ -673,7 +683,7 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		shift = setup_shift_type(working_hours_threshold_for_half_day=3)
 		emp = make_employee("testhalfday@example.com", company="_Test Company", default_shift=shift.name)
 		employee = frappe.get_doc("Employee", emp)
-		date = self.get_test_date(emp)
+		date = self.get_test_date(emp, shift)
 		# create attendance from leave
 		leave_type = create_leave_type(leave_type_name="_Test Half Day", include_holidays=0)
 		create_leave_allocation(
@@ -726,7 +736,7 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		shift = setup_shift_type(working_hours_threshold_for_half_day=1)
 		emp = make_employee("testhalfday2@example.com", company="_Test Company", default_shift=shift.name)
 		employee = frappe.get_doc("Employee", emp)
-		date = self.get_test_date(emp)
+		date = self.get_test_date(emp, shift)
 		# create attendance from leave
 		leave_type = create_leave_type(leave_type_name="_Test Half Day", include_holidays=0)
 		create_leave_allocation(
@@ -778,7 +788,7 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		)
 		emp = make_employee("testhalfday3@example.com", company="_Test Company", default_shift=shift.name)
 		employee = frappe.get_doc("Employee", emp)
-		date = self.get_test_date(emp)
+		date = self.get_test_date(emp, shift)
 		# create attendance from leave
 		leave_type = create_leave_type(leave_type_name="_Test Half Day", include_holidays=0)
 		create_leave_allocation(
@@ -836,7 +846,7 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		)
 		emp = make_employee("testhalfday4@example.com", company="_Test Company", default_shift=shift.name)
 		employee = frappe.get_doc("Employee", emp)
-		date = self.get_test_date(emp)
+		date = self.get_test_date(emp, shift)
 		# create attendance from leave
 		leave_type = create_leave_type(leave_type_name="_Test Half Day", include_holidays=0)
 		create_leave_allocation(
