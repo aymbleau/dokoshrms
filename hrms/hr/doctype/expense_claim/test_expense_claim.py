@@ -293,8 +293,8 @@ class TestExpenseClaim(HRMSTestSuite):
 			payable_account, 1000, 1000, "_Test Company", "Travel Expenses - _TC", do_not_submit=True
 		)
 
-		# validate_advance_account_type normally blocks a Payable account; ignored here to
-		# simulate one whose type was reclassified after the advance was already submitted
+		# bypasses validate_advance_account_type, simulating an account that was
+		# set to Payable after the advance was submitted
 		advance = make_employee_advance(
 			claim.employee, args={"advance_account": payable_advance_account}, do_not_submit=True
 		)
@@ -369,7 +369,6 @@ class TestExpenseClaim(HRMSTestSuite):
 		advance.submit()
 		make_payment_entry(advance)
 
-		# simulates a row added without going through get_advances(), e.g. a direct API call
 		claim.append(
 			"advances",
 			{
