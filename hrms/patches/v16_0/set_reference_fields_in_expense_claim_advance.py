@@ -8,11 +8,6 @@ def execute():
 
 	ExpenseClaimAdvance = frappe.qb.DocType("Expense Claim Advance")
 
-	if not frappe.db.has_column("Expense Claim Advance", "payment_entry"):
-		return
-
-	ExpenseClaimAdvance = frappe.qb.DocType("Expense Claim Advance")
-
 	(
 		frappe.qb.update(ExpenseClaimAdvance)
 		.set(ExpenseClaimAdvance.reference_name, ExpenseClaimAdvance.payment_entry)
