@@ -2,8 +2,8 @@ import os
 from collections import defaultdict
 
 import frappe
-from frappe.desk.page.setup_wizard.install_fixtures import _
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+from frappe.desk.page.setup_wizard.install_fixtures import _
 from frappe.desk.page.setup_wizard.setup_wizard import make_records
 from frappe.permissions import add_permission, update_permission_property
 
@@ -311,6 +311,14 @@ def get_custom_fields():
 				"label": "Job Applicant",
 				"options": "Job Applicant",
 				"insert_after": "employment_details",
+			},
+			{
+				"fieldname": "job_offer",
+				"fieldtype": "Link",
+				"label": _("Job Offer"),
+				"options": "Job Offer",
+				"insert_after": "job_applicant",
+				"read_only": 1,
 			},
 			{
 				"fieldname": "grade",
