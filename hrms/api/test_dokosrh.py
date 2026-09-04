@@ -18,9 +18,6 @@ from hrms.api.dokosrh import (
 	_AREA_FORM_DOCTYPES,
 	_FILE_PANELS,
 	_RECORD_FIGURES,
-	_assert_can_view_employee,
-	_sees_all_employees,
-	_visible_employee_names,
 	get_attendance_summary,
 	get_dashboard,
 	get_doctype_form_fields,
@@ -49,6 +46,12 @@ from hrms.api.dokosrh import (
 	save_profile_settings,
 	save_single_settings,
 	set_reports_to,
+)
+
+from hrms.api.security_utils import (
+	_assert_can_view_employee,
+	_sees_all_employees,
+	_visible_employee_names,
 )
 from hrms.tests.test_utils import create_company
 
