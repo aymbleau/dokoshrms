@@ -287,8 +287,12 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 		"hrms.patches.v2_0.migrate_expense_structure",
 		"hrms.patches.v2_0.set_cancelled_expenses_status",
 		"hrms.patches.v2_0.migrate_leave_application_bookend_to_real_dates",
+		"hrms.patches.v2_0.remove_stale_france_property_setters",
 		"hrms.patches.v15_0.remove_employee_self_service",
 		"hrms.patches.v16_0.cleanup_redundant_hr_desktop_icons",
+		"hrms.patches.v16_0.create_job_profile_field_in_employee_master",
+		"hrms.patches.v16_0.setup_training_plan_fields",
+		"hrms.patches.v16_0.create_employee_document_types",
 		"hrms.patches.dokos.v5_0.sync_permission_type_columns",
 	)
 
@@ -719,9 +723,7 @@ class TestReferenceDetailsIgnorePermissionsDokos(FrappeTestCase):
 		try:
 			with (
 				patch.object(employee_payment_entry.frappe, "has_permission") as mock_has_permission,
-				patch.object(
-					employee_payment_entry.frappe, "get_doc", return_value=self._gratuity_ref_doc()
-				),
+				patch.object(employee_payment_entry.frappe, "get_doc", return_value=self._gratuity_ref_doc()),
 			):
 				result = employee_payment_entry.get_reference_details_for_employee(
 					"Gratuity", "GRT-GUARD-TEST", "EUR"
@@ -740,9 +742,7 @@ class TestReferenceDetailsIgnorePermissionsDokos(FrappeTestCase):
 		try:
 			with (
 				patch.object(employee_payment_entry.frappe, "has_permission") as mock_has_permission,
-				patch.object(
-					employee_payment_entry.frappe, "get_doc", return_value=self._gratuity_ref_doc()
-				),
+				patch.object(employee_payment_entry.frappe, "get_doc", return_value=self._gratuity_ref_doc()),
 			):
 				employee_payment_entry.get_reference_details_for_employee("Gratuity", "GRT-GUARD-TEST", "EUR")
 		finally:
