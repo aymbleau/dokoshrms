@@ -23,6 +23,25 @@ from hrms.api import (
 	get_shift_requests,
 	get_shifts,
 )
+from hrms.api.security_utils import (
+	_FULL_ACCESS_ROLES,
+	_APPROVAL_FIELDS,
+	_APPROVER_FIELDS,
+	_OWN_REQUEST_DOCTYPES,
+	_APPROVABLE_DOCTYPES,
+	_AREA_FORM_DOCTYPES,
+	_AREA_SINGLE_DOCTYPES,
+	_RECORD_EXTRA_GUARDS,
+	_session_employee,
+	_require_employee,
+	_sees_all_employees,
+	_visible_employee_names,
+	_assert_can_view_employee,
+	_assert_can_approve,
+	_assert_area_doctype,
+	_assert_hr_area,
+	_assert_record_access,
+)
 from hrms.integrations import lms
 
 
@@ -30,67 +49,6 @@ from hrms.integrations import lms
 def get_translations() -> dict:
 	"""Return translated UI messages for the Dokos RH SPA."""
 	return frappe.translate.get_translations_from_apps(frappe.local.lang, ["frappe", "erpnext", "hrms"])
-
-
-def _session_employee() -> str | None:
-	"""Active Employee linked to the session user, or None."""
-	return frappe.db.get_value("Employee", {"user_id": frappe.session.user, "status": "Active"}, "name")
-
-
-def _require_employee() -> str:
-	employee = _session_employee()
-	if not employee:
-		frappe.throw(
-			frappe._("No Employee is linked to your user account. Ask an administrator to set one up."),
-			title=frappe._("Action unavailable"),
-		)
-	return employee
-
-
-# ---------------------------------------------------------------------------
-# Employee visibility
-#
-# Administrator and HR roles see every employee. Anyone else sees their own
-# Employee plus the whole reports_to subtree below them (the people they manage,
-# recursively). The dokosrh employee endpoints own this access control: they
-# compute the visible set here, then query with ignore_permissions=True.
-# ---------------------------------------------------------------------------
-
-# Roles that see every employee, regardless of hierarchy. Mirrors the SPA's
-# session.isHR (HR_ROLES in dokosrh/src/data/session.js).
-_FULL_ACCESS_ROLES = ("HR Manager", "HR User")
-
-
-def _sees_all_employees() -> bool:
-	if frappe.session.user == "Administrator":
-		return True
-	return any(role in _FULL_ACCESS_ROLES for role in frappe.get_roles())
-
-
-def _visible_employee_names() -> list[str] | None:
-	"""Employees the session user may see in dokosrh.
-
-	Returns ``None`` to mean "no restriction" (Administrator / HR). Otherwise the
-	session employee plus its whole ``reports_to`` subtree (NestedSet
-	descendants). A user without an Employee record (and not HR) sees nobody.
-	"""
-	if _sees_all_employees():
-		return None
-	employee = _session_employee()
-	if not employee:
-		return []
-	from frappe.utils.nestedset import get_descendants_of
-
-	return [employee, *get_descendants_of("Employee", employee)]
-
-
-def _assert_can_view_employee(employee: str) -> None:
-	visible = _visible_employee_names()
-	if visible is not None and employee not in visible:
-		frappe.throw(
-			frappe._("You are not permitted to view this employee."),
-			frappe.PermissionError,
-		)
 
 
 # ---------------------------------------------------------------------------
@@ -101,31 +59,6 @@ def _assert_can_view_employee(employee: str) -> None:
 # That is exactly what hrms.api.get_filters(for_approval=True) matches, so the
 # create / approve / reject helpers below stay consistent with the inbox query.
 # ---------------------------------------------------------------------------
-
-# doctype -> (status field, approved value, rejected value). Doctypes absent
-# from this map (e.g. Attendance Request) have no decision field: approving just
-# submits them.
-_APPROVAL_FIELDS = {
-	"Leave Application": ("status", "Approved", "Rejected"),
-	"Expense Claim": ("approval_status", "Approved", "Rejected"),
-	"Shift Request": ("status", "Approved", "Rejected"),
-}
-
-# doctype -> field holding the assigned approver's User. Used to authorise the
-# caller before they can act on a request.
-_APPROVER_FIELDS = {
-	"Leave Application": "leave_approver",
-	"Expense Claim": "expense_approver",
-	"Shift Request": "approver",
-}
-
-_OWN_REQUEST_DOCTYPES = (
-	"Leave Application",
-	"Expense Claim",
-	"Shift Request",
-	"Attendance Request",
-	"Employee Advance",
-)
 
 
 @frappe.whitelist()
@@ -319,30 +252,6 @@ def create_attendance_request(
 	)
 	doc.insert()
 	return doc.name
-
-
-def _assert_can_approve(doc) -> None:
-	"""Authorise the caller to decide this request.
-
-	Allowed if they are the request's assigned approver, or hold the HR Manager
-	role (HR can act on behalf). This must not rely on the approvals-inbox query
-	(client-side / filtered) — the endpoint is callable directly with any name.
-	"""
-	user = frappe.session.user
-	approver_field = _APPROVER_FIELDS.get(doc.doctype)
-	if approver_field and doc.get(approver_field) == user:
-		return
-	if "HR Manager" in frappe.get_roles(user):
-		return
-	frappe.throw(
-		frappe._("Only the assigned approver may decide this request."),
-		frappe.PermissionError,
-	)
-
-
-# Doctypes the approvals inbox can act on (decision-field doctypes + the
-# approver-submits-only Attendance Request).
-_APPROVABLE_DOCTYPES = (*_APPROVAL_FIELDS.keys(), "Attendance Request")
 
 
 def _decide_request(doctype: str, name: str, approve: bool) -> str:
@@ -1428,150 +1337,6 @@ def save_profile_settings(user_values: dict | None = None, employee_values: dict
 # must be in an explicit HRMS allow-list (no arbitrary-doctype introspection),
 # AND the caller must hold the matching Frappe permission. They never use
 # ignore_permissions.
-# ---------------------------------------------------------------------------
-
-# DocTypes whose create/edit form schema the area pages may request. Explicit on
-# purpose: a curated HR/Recruitment set, never a wildcard. New areas extend this.
-_AREA_FORM_DOCTYPES = frozenset(
-	{
-		# Recruitment
-		"Staffing Plan",
-		"Job Requisition",
-		"Job Opening",
-		"Job Applicant",
-		"Job Offer",
-		"Interview",
-		"Interview Feedback",
-		"Employee Referral",
-		"Appointment Letter",
-		# Recruitment config masters (Setup dialog)
-		"Interview Type",
-		"Interview Round",
-		"Job Applicant Source",
-		"Appointment Letter Template",
-		"Job Offer Term Template",
-		# Leaves
-		"Leave Application",
-		"Leave Allocation",
-		"Leave Policy Assignment",
-		"Compensatory Leave Request",
-		"Leave Encashment",
-		"Holiday List",
-		# Leaves config masters (Setup dialog)
-		"Leave Type",
-		"Leave Period",
-		"Leave Policy",
-		"Leave Block List",
-		# Shift & Attendance
-		"Attendance",
-		"Attendance Request",
-		"Employee Checkin",
-		"Shift Assignment",
-		"Shift Request",
-		"Timesheet",
-		"Overtime Slip",
-		# Shift & Attendance config masters (Setup dialog)
-		"Shift Type",
-		"Shift Location",
-		"Activity Type",
-		"Overtime Type",
-		# People (HR Setup)
-		"Employee",
-		"Department",
-		"Designation",
-		# People config masters (Setup dialog)
-		"Employee Group",
-		"Employee Grade",
-		"Branch",
-		"Employment Type",
-		"Identification Document Type",
-		"Employment Contract",
-		# People — employee document vault
-		"Employee Document",
-		"Employee Document Type",
-		# Expenses
-		"Expense Claim",
-		"Employee Advance",
-		"Travel Request",
-		"Vehicle Log",
-		# Expenses config masters (Setup dialog)
-		"Expense Claim Type",
-		"Purpose of Travel",
-		"Vehicle Service Item",
-		# Lifecycle (Tenure)
-		"Employee Onboarding",
-		"Employee Transfer",
-		"Employee Promotion",
-		"Employee Separation",
-		"Exit Interview",
-		"Employee Grievance",
-		"Training Event",
-		# Lifecycle config masters (Setup dialog)
-		"Employee Onboarding Template",
-		"Employee Separation Template",
-		"Grievance Type",
-		"Employment Contract Type",
-		"Training Program",
-		# Performance
-		"Appraisal",
-		"Goal",
-		"Employee Performance Feedback",
-		# Performance config masters (Setup dialog)
-		"Appraisal Cycle",
-		"Appraisal Template",
-		"KRA",
-		"Employee Feedback Criteria",
-		# Performance — 360 campaigns
-		"Feedback Campaign",
-		# Skills
-		"Employee Skill Map",
-		"Job Profile",
-		# Skills config masters (Setup dialog)
-		"Skill",
-		"Skill Category",
-		"Skill Proficiency Level",
-		# Talent (career & succession)
-		"Succession Plan",
-		"Talent Review",
-		"Talent Pool",
-		# Training
-		"Training Request",
-		"Training Plan",
-		"Training Result",
-		"Training Feedback",
-	}
-)
-
-# Single (issingle) settings doctypes editable from an area Setup gear.
-_AREA_SINGLE_DOCTYPES = frozenset(
-	{
-		"HR Settings",
-	}
-)
-
-
-def _assert_area_doctype(doctype: str, allowed: frozenset, perm: str, doc: str | None = None) -> None:
-	"""Gate a doctype-parameterised area endpoint: allow-list + Frappe permission.
-
-	When ``doc`` is given the permission is checked against that specific record so
-	User-Permission restrictions are honoured (guards the IDOR surface of reading an
-	individual document's field values).
-	"""
-	if doctype not in allowed:
-		frappe.throw(
-			frappe._("{0} is not available here.").format(doctype),
-			frappe.PermissionError,
-		)
-	if not frappe.has_permission(doctype, ptype=perm, doc=doc):
-		raise frappe.PermissionError
-
-
-def _assert_hr_area() -> None:
-	"""Gate the HR-only area summary endpoints (mirrors the SPA's requiresHR routes)."""
-	if not _sees_all_employees():
-		raise frappe.PermissionError
-
-
 def _form_field_descriptors(meta, doc=None) -> list[dict]:
 	"""Editable, non-hidden scalar form fields for a create/edit dialog, in order.
 
@@ -1692,21 +1457,6 @@ def _record_title(meta, doc) -> str:
 # DocTypes needing a row-level check beyond frappe.has_permission before a record
 # page may read or write them.
 #
-# Employee is the load-bearing entry: it IS in _AREA_FORM_DOCTYPES, but the
-# dokosrh visibility rule (self + reports_to subtree) lives in
-# _visible_employee_names(), NOT in Frappe permissions. Without this guard a
-# manager holding Employee read permission could pull any employee's full record
-# through get_record, bypassing the boundary the Employee file enforces.
-_RECORD_EXTRA_GUARDS = {"Employee": _assert_can_view_employee}
-
-
-def _assert_record_access(doctype: str, name: str, perm: str) -> None:
-	"""Allow-list + Frappe permission + any row-level guard, for a record page."""
-	_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, perm, doc=name)
-	if guard := _RECORD_EXTRA_GUARDS.get(doctype):
-		guard(name)
-
-
 @frappe.whitelist()
 def get_record(doctype: str, name: str) -> dict:
 	"""Full read projection of one allow-listed document, for a record page.
