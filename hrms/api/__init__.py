@@ -414,7 +414,7 @@ def get_leave_balance_map(employee: str | None = None) -> dict[str, dict[str, fl
 	if employee:
 		# An explicit employee may be another person's record: authorise the
 		# caller against their visibility (self + managed subtree; all for HR/Admin).
-		from hrms.api.dokosrh import _assert_can_view_employee
+		from hrms.api.security_utils import _assert_can_view_employee
 
 		_assert_can_view_employee(employee)
 	else:
