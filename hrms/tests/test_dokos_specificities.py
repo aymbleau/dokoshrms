@@ -52,9 +52,12 @@ Upload Attendance
 
 hooks.py doc_events
 - Task.after_delete -> employee_boarding_controller.update_task (boarding status refresh
-  on task deletion) and File.on_trash -> expense.on_file_deletion (Expense receipt cleanup,
-  dokos-only Expense doctype). Both clobbered by the telemetry port ft-pr-4928 rewriting
-  the doc_events dict  -> HERE (TestDocEventsHooksDokos)
+  on task deletion), File.on_trash -> expense.on_file_deletion (Expense receipt cleanup,
+  dokos-only Expense doctype) and Company.on_update ->
+  company.sync_default_holiday_list_assignment (creates the dokos-only Holiday List
+  Assignment for a company's default holiday list). Clobbered by the telemetry port
+  ft-pr-4928 rewriting the doc_events dict, and by ft-pr-4912 replacing the Company entry
+  with upstream's set_expense_claim_type_accounts  -> HERE (TestDocEventsHooksDokos)
 
 patches.txt
 - The trailing `#@dokos` block registers fork-only migrations (hide payroll for France,
@@ -249,6 +252,11 @@ class TestDocEventsHooksDokos(FrappeTestCase):
 	     refreshes the employee boarding status (commit 88151bc4d).
 	  2. File.on_trash -> expense.on_file_deletion, so deleting the receipt File of a
 	     (dokos-only) Expense clears its receipt/amount/expense_type (commit 162931b37).
+	  3. Company.on_update -> company.sync_default_holiday_list_assignment, so setting a
+	     company's default holiday list creates the matching (dokos-only) Holiday List
+	     Assignment (commit c0b9826b1). ft-pr-4912 *replaced* this entry with upstream's
+	     new set_expense_claim_type_accounts instead of appending it, leaving the function
+	     defined but unwired.
 	Hooks are string-wired, so a drop is silent: nothing crashes, the behaviour just
 	stops happening. Guard the wiring itself."""
 
@@ -271,6 +279,16 @@ class TestDocEventsHooksDokos(FrappeTestCase):
 		self.assertIn(
 			"hrms.hr.doctype.expense.expense.on_file_deletion",
 			self._handlers(hooks.doc_events, "File", "on_trash"),
+		)
+
+	def test_company_on_update_syncs_default_holiday_list_assignment(self):
+		from hrms import hooks
+
+		self.assertIn(
+			"hrms.overrides.company.sync_default_holiday_list_assignment",
+			self._handlers(hooks.doc_events, "Company", "on_update"),
+			"Company.on_update no longer syncs the default Holiday List Assignment — "
+			"an upstream port replaced the dokos entry instead of appending to it.",
 		)
 
 
