@@ -97,6 +97,19 @@ Job Applicant
 - the web-form default source ("Website Listing") is installed translated (hrms/setup.py,
   commit f8ce727e5), so it must be looked up and assigned via frappe._() and only if the
   record exists  -> HERE (TestJobApplicantWebFormSourceDokos)
+
+PWA frontend translations (frontend/src)
+- translationsPlugin.js exports the bare `__` once, at the end of the module. The fork added
+  that export before upstream did (PR #5224 adds an identical one right after
+  makeTranslationFunction()); replaying the upstream hunk yields two `export const __`
+  declarations and rollup refuses to build the whole PWA
+  -> HERE (TestPwaTranslationBindingDokos) + inline // @dokos in
+  frontend/src/plugins/translationsPlugin.js
+- `__()` is only auto-injected into *templates* (app.config.globalProperties). A port that
+  wraps a string living in a <script setup> block or a plain .js module without also adding
+  `inject("$translate")` / `import { __ }` compiles fine and throws ReferenceError the moment
+  the code path runs (PR #5224 did this in expense_claim/List.vue and salary_slip/Detail.vue)
+  -> HERE (TestPwaTranslationBindingDokos)
 """
 
 import os
@@ -800,3 +813,92 @@ class TestEssPatchSkippedWithoutEssUsers(FrappeTestCase):
 			add_leave_type_permission_for_ess.execute()
 
 		get_doc.assert_called_once_with("User Type", "Employee Self Service")
+
+
+class TestPwaTranslationBindingDokos(FrappeTestCase):
+	"""@dokos: the PWA translation helper is a fork/upstream divergence hotspot.
+
+	Two failure shapes, both introduced by porting frappe/hrms PR #5224 (MR !2726):
+
+	1. The fork already exported the bare ``__`` from ``translationsPlugin.js`` — at the end
+	   of the module — so that plain ``.js`` helpers (``utils/*``) can translate outside a Vue
+	   setup scope. Upstream later added the same export right after
+	   ``makeTranslationFunction()``. Replaying that hunk leaves two ``export const __``
+	   declarations, and rollup fails the *entire* ``bench build --app hrms``.
+
+	2. ``__`` is installed on ``app.config.globalProperties``, which resolves it in
+	   **templates only**. Wrapping a string that lives in a ``<script setup>`` block (or in a
+	   plain ``.js`` module) without also binding ``__`` there — ``inject("$translate")`` for
+	   components, ``import { __ } from "@/plugins/translationsPlugin"`` for modules — builds
+	   cleanly and raises ``ReferenceError: __ is not defined`` when the path runs.
+
+	Neither is reachable from a Python code path, so scan the sources.
+	"""
+
+	SKIPPED_DIRS: ClassVar[set] = {"node_modules", "dist", "__pycache__"}
+	SCRIPT_BLOCK = re.compile(r"<script\b[^>]*>(.*?)</script>", re.DOTALL)
+	# `__(` not preceded by an identifier char, `.` or `$` (skips foo.__(), frappe.__() ...)
+	TRANSLATE_CALL = re.compile(r"(?<![\w.$])__\s*\(")
+	LINE_COMMENT = re.compile(r"//.*")
+	BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
+	BINDING = re.compile(
+		r"""inject\(\s*["']\$translate["']\s*\)"""  # component convention
+		r"""|from\s+["'][^"']*translationsPlugin["']"""  # plain-module convention
+		r"""|\b(?:const|let|var|function)\s+__\b"""  # locally defined
+	)
+
+	@property
+	def frontend_src(self) -> str:
+		app_root = os.path.dirname(os.path.dirname(os.path.abspath(hrms.__file__)))
+		return os.path.join(app_root, "frontend", "src")
+
+	def _iter_sources(self):
+		for dirpath, dirnames, filenames in os.walk(self.frontend_src):
+			dirnames[:] = [d for d in dirnames if d not in self.SKIPPED_DIRS]
+			for filename in sorted(filenames):
+				if not filename.endswith((".vue", ".js", ".ts")):
+					continue
+				path = os.path.join(dirpath, filename)
+				try:
+					with open(path, encoding="utf-8") as f:
+						yield os.path.relpath(path, self.frontend_src), f.read()
+				except (OSError, UnicodeDecodeError):
+					continue
+
+	def test_translations_plugin_exports_dunder_once(self):
+		path = os.path.join(self.frontend_src, "plugins", "translationsPlugin.js")
+		with open(path, encoding="utf-8") as f:
+			source = f.read()
+
+		exports = re.findall(r"^export\s+const\s+__\b", source, re.MULTILINE)
+		self.assertEqual(
+			len(exports),
+			1,
+			"translationsPlugin.js must declare `export const __` exactly once — "
+			f"found {len(exports)}; duplicate declarations break `bench build --app hrms`",
+		)
+
+	def test_dunder_is_bound_wherever_it_is_called_from_script_scope(self):
+		offenders = []
+
+		for relpath, source in self._iter_sources():
+			if relpath.endswith(".vue"):
+				blocks = self.SCRIPT_BLOCK.findall(source)
+			else:
+				blocks = [source]
+
+			for block in blocks:
+				code = self.LINE_COMMENT.sub("", self.BLOCK_COMMENT.sub("", block))
+				if not self.TRANSLATE_CALL.search(code):
+					continue
+				if not self.BINDING.search(block):
+					offenders.append(relpath)
+					break
+
+		self.assertEqual(
+			offenders,
+			[],
+			"`__()` called from script scope without binding it there "
+			'(inject("$translate") or import { __ } from "@/plugins/translationsPlugin"): '
+			+ ", ".join(offenders),
+		)

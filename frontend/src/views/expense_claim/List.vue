@@ -2,7 +2,7 @@
 	<ion-page>
 		<ListView
 			doctype="Expense Claim"
-			:pageTitle="('Claim History')"
+			:pageTitle="__('Claim History')"
 			:tabButtons="TAB_BUTTONS"
 			:fields="EXPENSE_CLAIM_FIELDS"
 			groupBy="`tabExpense Claim`.name"
@@ -12,8 +12,11 @@
 </template>
 
 <script setup>
+import { inject } from "vue"
 import { IonPage } from "@ionic/vue"
 import ListView from "@/components/ListView.vue"
+
+const __ = inject("$translate")
 
 
 const TAB_BUTTONS = ["My Claims", "Team Claims"] // __("My Claims"), __("Team Claims")
@@ -36,27 +39,27 @@ const FILTER_CONFIG = [
 	{
 		fieldname: "approval_status",
 		fieldtype: "Select",
-		label: "Approval Status",
+		label: __("Approval Status"),
 		options: ["Draft", "Approved", "Rejected"],
 	},
 	{
 		fieldname: "status",
 		fieldtype: "Select",
-		label: "Status",
+		label: __("Status"),
 		options: ["Draft", "Paid", "Unpaid", "Rejected", "Submitted", "Cancelled"],
 	},
 	{
 		fieldname: "employee",
 		fieldtype: "Link",
-		label: "Employee",
+		label: __("Employee"),
 		options: "Employee",
 	},
 	{
 		fieldname: "department",
 		fieldtype: "Link",
-		label: "Department",
+		label: __("Department"),
 		options: "Department",
 	},
-	{ fieldname: "posting_date", fieldtype: "Date", label: "Posting Date" },
+	{ fieldname: "posting_date", fieldtype: "Date", label: __("Posting Date") },
 ]
 </script>

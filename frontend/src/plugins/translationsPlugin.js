@@ -77,4 +77,8 @@ export const translationsPlugin = {
 	},
 }
 
+// @dokos: the fork already exports the bare translate function here so that plain .js
+// modules (utils/*, stores) can call __() outside a Vue setup scope. Upstream adds the
+// same export right after makeTranslationFunction() — do not re-add it there, the two
+// declarations collide and break the rollup build.
 export const __ = translate
