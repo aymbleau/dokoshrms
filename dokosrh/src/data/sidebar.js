@@ -14,21 +14,18 @@
 // ---------------------------------------------------------------------------
 
 export function getSidebarSections() {
-	// Self-service
-	const selfServiceGroup = {
-		label: __("My Space"),
-		icon: "lucide-user",
-		storageKey: "my-space",
-		routePrefixes: ["/leave", "/attendance", "/expenses", "/documents", "/requests", "/my-training"],
-		items: [
-			{ route: { name: "MyLeave" }, label: __("My Leave") },
-			{ route: { name: "MyAttendance" }, label: __("My Time") },
-			{ route: { name: "MyExpenses" }, label: __("My Expenses") },
-			{ route: { name: "MyDocuments" }, label: __("My Documents") },
-			{ route: { name: "MyRequests" }, label: __("My HR Requests") },
-			{ route: { name: "MyTraining" }, label: __("My Training") },
-		],
-	};
+// Self-service
+ 	const selfServiceGroup = {
+ 		label: __("My Space"),
+ 		icon: "lucide-user",
+ 		storageKey: "my-space",
+ 		routePrefixes: ["/leave", "/documents", "/my-training"],
+ 		items: [
+ 			{ route: { name: "MyLeave" }, label: __("My Leave") },
+ 			{ route: { name: "MyDocuments" }, label: __("My Documents") },
+ 			{ route: { name: "MyTraining" }, label: __("My Training") },
+ 		],
+ 	};
 
 	// Team
 	const teamGroup = {
@@ -71,19 +68,18 @@ export function getSidebarSections() {
 		],
 	};
 
-	// Lifecycle
-	const lifecycleGroup = {
-		label: __("Employee Lifecycle"),
-		icon: "lucide-refresh-cw",
-		storageKey: "lifecycle",
-		routePrefix: "/lifecycle",
-		items: [
-			{ route: { name: "Lifecycle" }, label: __("Lifecycle Dashboard") },
-			{ route: { name: "Lifecycle", params: { tab: "onboarding" } }, label: __("Onboarding") },
-			{ route: { name: "Lifecycle", params: { tab: "separations" } }, label: __("Separations") },
-			{ route: { name: "Lifecycle", params: { tab: "grievances" } }, label: __("Grievances") },
-		],
-	};
+// Lifecycle
+ 	const lifecycleGroup = {
+ 		label: __("Employee Lifecycle"),
+ 		icon: "lucide-refresh-cw",
+ 		storageKey: "lifecycle",
+ 		routePrefix: "/lifecycle",
+ 		items: [
+ 			{ route: { name: "Lifecycle" }, label: __("Lifecycle Dashboard") },
+ 			{ route: { name: "Lifecycle", params: { tab: "onboarding" } }, label: __("Onboarding") },
+ 			{ route: { name: "Lifecycle", params: { tab: "separations" } }, label: __("Separations") },
+ 		],
+ 	};
 
 	// Time & Absence
 	const timeAbsenceGroup = {
@@ -100,19 +96,18 @@ export function getSidebarSections() {
 		],
 	};
 
-	// Expenses
-	const expensesGroup = {
-		label: __("Expenses"),
-		icon: "lucide-credit-card",
-		storageKey: "expenses",
-		routePrefix: "/expenses-admin",
-		items: [
-			{ route: { name: "ExpensesAdmin", params: { tab: "claims" } }, label: __("Expense Claims") },
-			{ route: { name: "ExpensesAdmin", params: { tab: "advances" } }, label: __("Advances") },
-			{ route: { name: "ExpensesAdmin", params: { tab: "travel" } }, label: __("Travel") },
-			{ route: { name: "ExpensesAdmin", params: { tab: "vehicle-logs" } }, label: __("Vehicles") },
-		],
-	};
+// Expenses (V0.9: hidden from sidebar)
+//  	const expensesGroup = {
+//  		label: __("Expenses"),
+//  		icon: "lucide-credit-card",
+//  		storageKey: "expenses",
+//  		routePrefix: "/expenses-admin",
+//  		items: [
+//  			{ route: { name: "ExpensesAdmin", params: { tab: "advances" } }, label: __("Advances") },
+//  			{ route: { name: "ExpensesAdmin", params: { tab: "travel" } }, label: __("Travel") },
+//  			{ route: { name: "ExpensesAdmin", params: { tab: "vehicle-logs" } }, label: __("Vehicles") },
+//  		],
+//  	};
 
 	// Training
 	const trainingGroup = {
@@ -141,26 +136,14 @@ export function getSidebarSections() {
 		],
 	};
 
-	// Skills (standalone link — no group, no chevron)
-	const skillsLink = {
-		route: { name: "Skills", params: { tab: "job-profiles" } },
-		label: __("Skills"),
-		icon: "lucide-target",
-	};
+// Skills (standalone link — no group, no chevron)
+ 	const skillsLink = {
+ 		route: { name: "Skills", params: { tab: "job-profiles" } },
+ 		label: __("Skills"),
+ 		icon: "lucide-target",
+ 	};
 
-	// Talent
-	const talentGroup = {
-		label: __("Talent"),
-		icon: "lucide-star",
-		storageKey: "talent",
-		routePrefix: "/talent",
-		items: [
-			{ route: { name: "Talent", params: { tab: "succession" } }, label: __("Succession") },
-			{ route: { name: "Talent", params: { tab: "pools" } }, label: __("Talent Pools") },
-		],
-	};
-
-	// Analytics
+ 	// Analytics
 	const analyticsGroup = {
 		label: __("Analytics"),
 		icon: "lucide-bar-chart-3",
@@ -172,45 +155,43 @@ export function getSidebarSections() {
 		],
 	};
 
-	return [
-		// ── Standalone ──────────────────────────────────────────────────
-		{ route: { name: "Home" }, label: __("Home"), icon: "lucide-home" },
+return [
+ 		// ── Standalone ──────────────────────────────────────────────────
+ 		{ route: { name: "Home" }, label: __("Home"), icon: "lucide-home" },
 
-		// ── Self-service ────────────────────────────────────────────────
-		selfServiceGroup,
+ 		// ── Self-service ────────────────────────────────────────────────
+ 		selfServiceGroup,
 
-		// ── Team ────────────────────────────────────────────────────────
-		teamGroup,
+ 		// ── Team ────────────────────────────────────────────────────────
+ 		teamGroup,
 
-		// ── HR section (visible to HR users only) ───────────────────────
-		{
-			section: true,
-			label: __("HR"),
-			icon: "lucide-briefcase-business",
-			storageKey: "hr",
-			visible: (session) => session.isHR,
-			groups: [
-				{
-					route: { name: "HR" },
-					label: __("HR Dashboard"),
-					icon: "lucide-layout-dashboard",
-				},
-				peopleGroup,
-				{
-					route: { name: "PeopleDocuments" },
-					label: __("Documents"),
-					icon: "lucide-folder-open",
-				},
-				recruitmentGroup,
-				lifecycleGroup,
-				timeAbsenceGroup,
-				trainingGroup,
-				performanceGroup,
-				skillsLink,
-				talentGroup,
-				expensesGroup,
-				analyticsGroup,
-			],
-		},
-	];
+ 		// ── HR section (visible to HR users only) ───────────────────────
+ 		{
+ 			section: true,
+ 			label: __("HR"),
+ 			icon: "lucide-briefcase-business",
+ 			storageKey: "hr",
+ 			visible: (session) => session.isHR,
+groups: [
+  				{
+  					route: { name: "HR" },
+  					label: __("HR Dashboard"),
+  					icon: "lucide-layout-dashboard",
+  				},
+  				peopleGroup,
+  				{
+  					route: { name: "PeopleDocuments" },
+  					label: __("Documents"),
+  					icon: "lucide-folder-open",
+  				},
+  				recruitmentGroup,
+  				lifecycleGroup,
+  				timeAbsenceGroup,
+  				trainingGroup,
+  				performanceGroup,
+  				skillsLink,
+  				analyticsGroup,
+  			],
+ 		},
+ 	];
 }
