@@ -81,6 +81,9 @@ const routes = [
 		path: "/people/documents",
 		name: "PeopleDocuments",
 		component: () => import("@/pages/PeopleDocuments.vue"),
+		meta: {
+			requiresHR: true,
+		},
 	},
 
 	{

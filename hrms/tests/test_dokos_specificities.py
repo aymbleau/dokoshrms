@@ -902,3 +902,64 @@ class TestPwaTranslationBindingDokos(FrappeTestCase):
 			'(inject("$translate") or import { __ } from "@/plugins/translationsPlugin"): '
 			+ ", ".join(offenders),
 		)
+
+	def test_get_reference_details_for_employee_skips_check_when_ignore_permissions_is_set(self):
+		from hrms.overrides import employee_payment_entry
+
+		previous = frappe.flags.ignore_permissions
+		frappe.flags.ignore_permissions = True
+		try:
+			with (
+				patch.object(employee_payment_entry.frappe, "has_permission") as mock_has_permission,
+				patch.object(employee_payment_entry.frappe, "get_doc", return_value=self._gratuity_ref_doc()),
+			):
+				result = employee_payment_entry.get_reference_details_for_employee(
+					"Gratuity", "GRT-GUARD-TEST", "EUR"
+				)
+		finally:
+			frappe.flags.ignore_permissions = previous
+
+		mock_has_permission.assert_not_called()
+		self.assertEqual(result.outstanding_amount, 100)
+
+	def test_get_reference_details_for_employee_enforces_check_by_default(self):
+		from hrms.overrides import employee_payment_entry
+
+		previous = frappe.flags.ignore_permissions
+		frappe.flags.ignore_permissions = False
+		try:
+			with (
+				patch.object(employee_payment_entry.frappe, "has_permission") as mock_has_permission,
+				patch.object(employee_payment_entry.frappe, "get_doc", return_value=self._gratuity_ref_doc()),
+			):
+				employee_payment_entry.get_reference_details_for_employee("Gratuity", "GRT-GUARD-TEST", "EUR")
+		finally:
+			frappe.flags.ignore_permissions = previous
+
+		mock_has_permission.assert_called_once_with("Gratuity", "read", "GRT-GUARD-TEST", throw=True)
+
+
+class TestPeopleDocumentsRouteRequiresHR(FrappeTestCase):
+	"""@dokos: SEC-020 - The `/people/documents` route must be protected by `requiresHR: true`
+	so that only users with HR roles (HR User, HR Manager) can access it. A port or refactor
+	that removes the guard would silently expose the administrative People Documents surface
+	to regular Employee users."""
+
+	def test_people_documents_route_has_requires_hr(self):
+		router_path = os.path.join(
+			os.path.dirname(hrms.__file__), "..", "dokosrh", "src", "router.js"
+		)
+		with open(router_path, encoding="utf-8") as f:
+			content = f.read()
+
+		# Find the PeopleDocuments route definition
+		# It should have meta: { requiresHR: true }
+		import re
+
+		# Pattern to match the PeopleDocuments route with requiresHR
+		pattern = r'path:\s*"/people/documents"[\s\S]*?name:\s*"PeopleDocuments"[\s\S]*?meta:\s*\{[\s\S]*?requiresHR:\s*true'
+		match = re.search(pattern, content)
+		self.assertIsNotNone(
+			match,
+			"Route /people/documents must have meta: { requiresHR: true } to protect it from non-HR users",
+		)
