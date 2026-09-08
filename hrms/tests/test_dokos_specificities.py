@@ -30,6 +30,10 @@ Employee dashboard (overrides/dashboard_overrides.py)
 Package metadata
 - hrms.__version__ stays on the fork's 3.x line; upstream release-bump commits carry a 16.x
   version that must not be replayed onto the fork  -> HERE (TestForkVersionLineDokos)
+- DocType JSON `modified` timestamps must never travel backwards. Replaying an upstream merge
+  commit taken from a branch older than the fork's tree (MR !2728) rewrites the fork's DocType
+  definition with a stale snapshot; the rolled-back timestamp is the only visible symptom and
+  carries no `@dokos` marker  -> HERE (TestDocTypeJsonModifiedFloorDokos)
 
 patches.txt
 - The trailing `#@dokos` block registers fork-only migrations (hide payroll for France,
@@ -99,6 +103,7 @@ Job Applicant
   record exists  -> HERE (TestJobApplicantWebFormSourceDokos)
 """
 
+import json
 import os
 import re
 from typing import ClassVar
@@ -106,7 +111,7 @@ from unittest.mock import patch
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
-from frappe.utils import getdate
+from frappe.utils import get_datetime, getdate
 
 import hrms
 import hrms.hr.doctype.department_approver.department_approver as department_approver
@@ -263,6 +268,39 @@ class TestForkVersionLineDokos(FrappeTestCase):
 		self.assertNotEqual(
 			major, "16", f"hrms.__version__ was clobbered with an upstream version: {hrms.__version__}"
 		)
+
+
+class TestDocTypeJsonModifiedFloorDokos(FrappeTestCase):
+	"""@dokos: a port that replays an upstream *merge* commit taken from a branch older than
+	the fork's tree (MR !2728 merged frappe/hrms version-16 into version-16-hotfix) rewrites
+	DocType JSON files with their stale upstream copy. When the only surviving difference is the
+	``modified`` timestamp the diff looks harmless, but it is the visible symptom of a stale
+	snapshot being written over the fork's file — the same replay that carries a field or
+	permission regression carries no ``@dokos`` marker to warn about it.
+
+	Guard that the timestamps never travel backwards: a legitimate edit always bumps ``modified``
+	forward, so a floor only ever fires on a rollback. Add an entry here whenever a port is caught
+	rolling one back."""
+
+	# doctype json path (relative to the hrms package) -> the fork's last known `modified` value.
+	MODIFIED_FLOORS: ClassVar[dict] = {
+		"payroll/doctype/payroll_entry/payroll_entry.json": "2026-09-01 21:42:50.393703",
+	}
+
+	def test_doctype_json_modified_never_rolls_back(self):
+		package_root = os.path.dirname(hrms.__file__)
+
+		for relative_path, floor in self.MODIFIED_FLOORS.items():
+			path = os.path.join(package_root, relative_path)
+			with open(path, encoding="utf-8") as f:
+				modified = json.load(f)["modified"]
+
+			self.assertGreaterEqual(
+				get_datetime(modified),
+				get_datetime(floor),
+				f"{relative_path}: `modified` rolled back to {modified} (below the fork floor {floor}) — "
+				"an upstream snapshot was replayed over the fork's DocType definition.",
+			)
 
 
 class TestProcessExpiredAllocationDokos(FrappeTestCase):

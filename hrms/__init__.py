@@ -3,7 +3,11 @@ import inspect
 
 import frappe
 
-__version__ = "16.17.1"
+# @dokos: dokos/hrms versions on its own 3.x line, independent of upstream frappe/hrms.
+# Never replay an upstream "chore(release): Bumped to Version 16.x" commit here — it breaks
+# version gating, `bench version` and Dokos Cloud release-group resolution.
+# Guarded by hrms.tests.test_dokos_specificities.TestForkVersionLineDokos.
+__version__ = "3.14.1"
 
 
 def refetch_resource(cache_key: str | list, user=None):
