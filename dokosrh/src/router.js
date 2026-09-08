@@ -123,16 +123,6 @@ const routes = [
 	},
 
 	{
-		path: "/onboarding/:name",
-		name: "OnboardingDetails",
-		component: () => import("@/pages/OnboardingDetail.vue"),
-		meta: {
-			title: "Onboarding",
-			requiresHR: true,
-		},
-	},
-
-	{
 		path: "/recruitment/applicants/:name",
 		name: "ApplicantDetail",
 		component: () => import("@/pages/ApplicantDetail.vue"),
