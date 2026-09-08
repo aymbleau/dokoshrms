@@ -14,6 +14,11 @@
 <script setup>
 import { IonPage } from "@ionic/vue"
 import ListView from "@/components/ListView.vue"
+// @dokos: `__` is only exposed to *templates* (app.config.globalProperties in
+// translationsPlugin.install); a <script setup> block must import or inject it.
+// Upstream PR frappe/hrms#5222 wrapped the strings below without adding this
+// import — keep it, or the view dies with `ReferenceError: __ is not defined`.
+import { __ } from "@/plugins/translationsPlugin"
 
 
 const TAB_BUTTONS = ["My Claims", "Team Claims"] // __("My Claims"), __("Team Claims")

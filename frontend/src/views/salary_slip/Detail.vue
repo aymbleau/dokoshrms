@@ -54,6 +54,11 @@ import FormView from "@/components/FormView.vue"
 import SalaryDetailTable from "@/components/SalaryDetailTable.vue"
 
 import { getCompanyCurrency } from "@/data/currencies"
+// @dokos: `__` is only exposed to *templates* (app.config.globalProperties in
+// translationsPlugin.install); a <script setup> block must import or inject it.
+// Upstream PR frappe/hrms#5222 wrapped the strings below without adding this
+// import — keep it, or the view dies with `ReferenceError: __ is not defined`.
+import { __ } from "@/plugins/translationsPlugin"
 
 const props = defineProps({
 	id: {
