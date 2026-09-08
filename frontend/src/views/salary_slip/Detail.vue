@@ -45,7 +45,7 @@
 </template>
 
 <script setup>
-import { ref, watch } from "vue"
+import { inject, ref, watch } from "vue"
 import { IonPage, IonContent } from "@ionic/vue"
 
 import { createResource, ErrorMessage } from "frappe-ui"
@@ -61,6 +61,8 @@ const props = defineProps({
 		required: true,
 	},
 })
+
+const __ = inject("$translate")
 
 const downloadError = ref("")
 const loading = ref(false)
