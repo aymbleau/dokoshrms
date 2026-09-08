@@ -767,3 +767,29 @@ class TestReferenceDetailsIgnorePermissionsDokos(FrappeTestCase):
 			frappe.flags.ignore_permissions = previous
 
 		mock_has_permission.assert_called_once_with("Gratuity", "read", "GRT-GUARD-TEST", throw=True)
+
+
+class TestPeopleDocumentsRouteRequiresHR(FrappeTestCase):
+	"""@dokos: SEC-020 - The `/people/documents` route must be protected by `requiresHR: true`
+	so that only users with HR roles (HR User, HR Manager) can access it. A port or refactor
+	that removes the guard would silently expose the administrative People Documents surface
+	to regular Employee users."""
+
+	def test_people_documents_route_has_requires_hr(self):
+		router_path = os.path.join(
+			os.path.dirname(hrms.__file__), "..", "dokosrh", "src", "router.js"
+		)
+		with open(router_path, encoding="utf-8") as f:
+			content = f.read()
+
+		# Find the PeopleDocuments route definition
+		# It should have meta: { requiresHR: true }
+		import re
+
+		# Pattern to match the PeopleDocuments route with requiresHR
+		pattern = r'path:\s*"/people/documents"[\s\S]*?name:\s*"PeopleDocuments"[\s\S]*?meta:\s*\{[\s\S]*?requiresHR:\s*true'
+		match = re.search(pattern, content)
+		self.assertIsNotNone(
+			match,
+			"Route /people/documents must have meta: { requiresHR: true } to protect it from non-HR users",
+		)
