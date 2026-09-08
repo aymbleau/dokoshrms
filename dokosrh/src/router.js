@@ -30,6 +30,7 @@ const routes = [
 	},
 
 	{
+		// V0.9: Hidden from sidebar ("Ma présence") — kept for direct access
 		path: "/attendance",
 		name: "MyAttendance",
 		component: () => import("@/pages/Attendance.vue"),
@@ -37,6 +38,7 @@ const routes = [
 	},
 
 	{
+		// V0.9: Hidden from sidebar ("Mes Dépenses") — kept for direct access
 		path: "/expenses",
 		name: "MyExpenses",
 		component: () => import("@/pages/Expense.vue"),
@@ -44,6 +46,7 @@ const routes = [
 	},
 
 	{
+		// V0.9: Hidden from sidebar ("Mes demandes RH") — kept for direct access
 		path: "/requests",
 		name: "MyRequests",
 		component: () => import("@/pages/Requests.vue"),
@@ -243,15 +246,16 @@ const routes = [
 		},
 	},
 
-	{
-		path: "/talent/:tab?",
-		name: "Talent",
-		component: () => import("@/pages/Talent.vue"),
-		meta: {
-			title: "Career & Succession",
-			requiresHR: true,
-		},
-	},
+	// V0.9: Hidden from sidebar ("Talents") — kept for direct access
+// 	{
+// 		path: "/talent/:tab?",
+// 		name: "Talent",
+// 		component: () => import("@/pages/Talent.vue"),
+// 		meta: {
+// 			title: "Career & Succession",
+// 			requiresHR: true,
+// 		},
+// 	},
 
 	{
 		path: "/analytics/:tab?",
