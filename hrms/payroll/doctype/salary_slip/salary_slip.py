@@ -56,7 +56,6 @@ from hrms.payroll.doctype.salary_slip.salary_slip_loan_utils import (
 from hrms.payroll.utils import (
 	COMPONENT_EVAL_GLOBALS,
 	COMPONENT_PARENTFIELDS,
-	SALARY_COMPONENT_VALUES,
 	_safe_eval,
 	get_component_eval_context,
 	throw_error_message,

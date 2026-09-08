@@ -164,7 +164,7 @@ def make_employee(source_name: str, target_doc: str | Document | None = None) ->
 	)
 
 
-@frappe.whitelist(methods=["POST"])
+@frappe.whitelist()
 def create_kanban_board(board_name: str) -> dict:
 	frappe.has_permission("Job Applicant", throw=True)
 
