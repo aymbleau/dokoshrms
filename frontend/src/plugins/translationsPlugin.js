@@ -64,6 +64,7 @@ function makeTranslationFunction() {
 }
 
 const { translate, load } = makeTranslationFunction();
+export const __ = translate;
 
 export const translationsPlugin = {
 	async isReady() {
@@ -76,5 +77,3 @@ export const translationsPlugin = {
 		app.provide("$translate", __);
 	},
 }
-
-export const __ = translate

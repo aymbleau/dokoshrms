@@ -104,6 +104,19 @@ Payment Entry override (employee_payment_entry.py)
   PaymentRequest.create_payment_entry settling a portal gateway payment as the Customer user,
   who reaches their own Sales Order via has_website_permission, not the desk permission this
   checks  -> HERE (TestReferenceDetailsIgnorePermissionsDokos)
+
+Frontend translation helper (Vue)
+- `__` reaches templates only, via app.config.globalProperties in
+  translationsPlugin.install; a <script setup> block must import it from
+  @/plugins/translationsPlugin or inject("$translate"). Upstream PR frappe/hrms#5222
+  (ft-pr-5222 / MR !2725) wrapped script-block strings in expense_claim/List.vue and
+  salary_slip/Detail.vue without the import -> ReferenceError at setup time
+  -> HERE (TestFrontendTranslationBindingDokos) + inline // @dokos in those two files
+- translationsPlugin.js must export `__` exactly once. The fork had `export const __` at
+  the bottom of the file since ft-pr-2416; the same PR added it again next to the
+  destructure, and the duplicate top-level declaration aborts the vite build
+  ("Identifier \"__\" has already been declared"), failing `bench build --app hrms` and
+  every CI job before any test runs  -> HERE (TestFrontendTranslationBindingDokos)
 """
 
 import os
@@ -776,9 +789,7 @@ class TestPeopleDocumentsRouteRequiresHR(FrappeTestCase):
 	to regular Employee users."""
 
 	def test_people_documents_route_has_requires_hr(self):
-		router_path = os.path.join(
-			os.path.dirname(hrms.__file__), "..", "dokosrh", "src", "router.js"
-		)
+		router_path = os.path.join(os.path.dirname(hrms.__file__), "..", "dokosrh", "src", "router.js")
 		with open(router_path, encoding="utf-8") as f:
 			content = f.read()
 
@@ -792,4 +803,84 @@ class TestPeopleDocumentsRouteRequiresHR(FrappeTestCase):
 		self.assertIsNotNone(
 			match,
 			"Route /people/documents must have meta: { requiresHR: true } to protect it from non-HR users",
+		)
+
+
+class TestFrontendTranslationBindingDokos(FrappeTestCase):
+	"""@dokos: in the hrms Vue frontend, ``__`` is only exposed to *templates* —
+	``translationsPlugin.install`` sets ``app.config.globalProperties.__``, which a
+	``<script setup>`` block never sees. A script block must therefore ``inject("$translate")``
+	or ``import { __ } from "@/plugins/translationsPlugin"``.
+
+	Upstream PR frappe/hrms#5222 ("wrap strings in translation function", ported as
+	ft-pr-5222 / MR !2725) wrapped strings inside the script blocks of
+	``views/expense_claim/List.vue`` and ``views/salary_slip/Detail.vue`` without adding
+	the import. ``FILTER_CONFIG`` is built at setup time, so the Expense Claim list dies on
+	mount with ``ReferenceError: __ is not defined``; the Salary Slip case only fires on the
+	PDF-download error path. Neither is visible to a Python test suite or to the bundler,
+	so guard the invariant statically over the whole frontend tree.
+	"""
+
+	# `__(` not preceded by a word char, `$` or a `.` (so `props.__(`/`i18n.__(` don't count).
+	CALL_RE = re.compile(r"(?<![\w$.])__\(")
+	BINDING_RE = re.compile(r"(?:const|let|var)\s+__\s*=|import\s*\{[^}]*\b__\b[^}]*\}\s*from")
+	SCRIPT_RE = re.compile(r"<script[^>]*>(.*?)</script>", re.S)
+	COMMENT_RE = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
+
+	@staticmethod
+	def _frontend_src():
+		# hrms/tests/ -> hrms/ -> <app root>/frontend/src
+		return os.path.join(os.path.dirname(os.path.dirname(hrms.__file__)), "frontend", "src")
+
+	@classmethod
+	def _script_bodies(cls):
+		"""Yield (path, script source) for every .vue script block and every .js/.ts module."""
+		root = cls._frontend_src()
+		for dirpath, _dirnames, filenames in os.walk(root):
+			for filename in sorted(filenames):
+				if not filename.endswith((".vue", ".js", ".ts")):
+					continue
+				path = os.path.join(dirpath, filename)
+				with open(path, encoding="utf-8") as f:
+					text = f.read()
+				if filename.endswith(".vue"):
+					for match in cls.SCRIPT_RE.finditer(text):
+						yield path, match.group(1)
+				else:
+					yield path, text
+
+	def test_every_script_block_translation_call_has_a_binding(self):
+		root = self._frontend_src()
+		self.assertTrue(os.path.isdir(root), f"frontend sources not found at {root}")
+
+		unbound = set()
+		for path, body in self._script_bodies():
+			# Comments carry `__("...")` markers for the POT extractor; they bind nothing.
+			code = self.COMMENT_RE.sub("", body)
+			if self.CALL_RE.search(code) and not self.BINDING_RE.search(code):
+				unbound.add(os.path.relpath(path, root))
+
+		self.assertEqual(
+			unbound,
+			set(),
+			"these frontend script blocks call __() with no binding in scope — they will raise "
+			f"ReferenceError at runtime: {sorted(unbound)}. Add "
+			'`import { __ } from "@/plugins/translationsPlugin"` or `inject("$translate")`.',
+		)
+
+	def test_translations_plugin_exports_the_helper_exactly_once(self):
+		"""A second `export const __` (upstream added one while the fork already had it at the
+		bottom of the file) is a duplicate top-level declaration: rollup aborts the whole
+		frontend build with `Identifier "__" has already been declared`, so `bench build --app
+		hrms` — and every CI job that runs it — fails before a single test executes."""
+		path = os.path.join(self._frontend_src(), "plugins", "translationsPlugin.js")
+		with open(path, encoding="utf-8") as f:
+			source = f.read()
+
+		exports = re.findall(r"^export\s+(?:const|let|var)\s+__\b", source, re.M)
+		self.assertEqual(
+			len(exports),
+			1,
+			f"translationsPlugin.js declares `export const __` {len(exports)} time(s); exactly one "
+			"is required (0 breaks every `import { __ }` call site, 2+ breaks the vite build).",
 		)

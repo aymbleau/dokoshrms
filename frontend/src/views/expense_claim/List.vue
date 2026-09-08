@@ -2,7 +2,7 @@
 	<ion-page>
 		<ListView
 			doctype="Expense Claim"
-			:pageTitle="('Claim History')"
+			:pageTitle="__('Claim History')"
 			:tabButtons="TAB_BUTTONS"
 			:fields="EXPENSE_CLAIM_FIELDS"
 			groupBy="`tabExpense Claim`.name"
@@ -14,6 +14,11 @@
 <script setup>
 import { IonPage } from "@ionic/vue"
 import ListView from "@/components/ListView.vue"
+// @dokos: `__` is only exposed to *templates* (app.config.globalProperties in
+// translationsPlugin.install); a <script setup> block must import or inject it.
+// Upstream PR frappe/hrms#5222 wrapped the strings below without adding this
+// import — keep it, or the view dies with `ReferenceError: __ is not defined`.
+import { __ } from "@/plugins/translationsPlugin"
 
 
 const TAB_BUTTONS = ["My Claims", "Team Claims"] // __("My Claims"), __("Team Claims")
@@ -36,27 +41,27 @@ const FILTER_CONFIG = [
 	{
 		fieldname: "approval_status",
 		fieldtype: "Select",
-		label: "Approval Status",
+		label: __("Approval Status"),
 		options: ["Draft", "Approved", "Rejected"],
 	},
 	{
 		fieldname: "status",
 		fieldtype: "Select",
-		label: "Status",
+		label: __("Status"),
 		options: ["Draft", "Paid", "Unpaid", "Rejected", "Submitted", "Cancelled"],
 	},
 	{
 		fieldname: "employee",
 		fieldtype: "Link",
-		label: "Employee",
+		label: __("Employee"),
 		options: "Employee",
 	},
 	{
 		fieldname: "department",
 		fieldtype: "Link",
-		label: "Department",
+		label: __("Department"),
 		options: "Department",
 	},
-	{ fieldname: "posting_date", fieldtype: "Date", label: "Posting Date" },
+	{ fieldname: "posting_date", fieldtype: "Date", label: __("Posting Date") },
 ]
 </script>
