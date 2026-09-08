@@ -793,3 +793,265 @@ class TestPeopleDocumentsRouteRequiresHR(FrappeTestCase):
 			match,
 			"Route /people/documents must have meta: { requiresHR: true } to protect it from non-HR users",
 		)
+
+
+class TestRecordPageHROnlyGuard(FrappeTestCase):
+	"""@dokos: SEC-024 - The generic `/r/:slug/:name` route must protect HR-only doctypes
+	via a runtime guard in RecordPage.vue, NOT a global `requiresHR` on the route.
+	This ensures Employee self-service doctypes remain accessible while HR-only
+	doctypes (Recruitment, Lifecycle admin, Performance, Talent, etc.) are blocked
+	for non-HR users."""
+
+	def test_route_r_slug_name_has_no_global_requires_hr(self):
+		router_path = os.path.join(
+			os.path.dirname(hrms.__file__), "..", "dokosrh", "src", "router.js"
+		)
+		with open(router_path, encoding="utf-8") as f:
+			content = f.read()
+
+		import re
+
+		# The route should NOT have requiresHR: true in its meta.
+		# Extract the meta object for the Record route and verify it lacks requiresHR.
+		meta_match = re.search(
+			r'path:\s*"/r/:slug/:name"[\s\S]*?name:\s*"Record"[\s\S]*?meta:\s*\{([\s\S]*?)\},',
+			content,
+		)
+		self.assertIsNotNone(meta_match, "Could not find Record route meta object")
+		meta_content = meta_match.group(1)
+		self.assertNotIn(
+			"requiresHR",
+			meta_content,
+			"Route /r/:slug/:name must NOT have global meta.requiresHR — protection is per-doctype in RecordPage",
+		)
+
+	def test_isHROnlyDoctype_function_exists(self):
+		"""The helper isHROnlyDoctype must exist and be exported from recordRoute.js"""
+		utils_path = os.path.join(
+			os.path.dirname(hrms.__file__), "..", "dokosrh", "src", "utils", "recordRoute.js"
+		)
+		with open(utils_path, encoding="utf-8") as f:
+			content = f.read()
+
+		self.assertIn(
+			"export function isHROnlyDoctype",
+			content,
+			"isHROnlyDoctype function must be exported from recordRoute.js",
+		)
+
+	def test_isHROnlyDoctype_uses_explicit_hr_only_list(self):
+		"""isHROnlyDoctype must use an explicit HR_ONLY_DOCTYPES set, not a derived one."""
+		utils_path = os.path.join(
+			os.path.dirname(hrms.__file__), "..", "dokosrh", "src", "utils", "recordRoute.js"
+		)
+		with open(utils_path, encoding="utf-8") as f:
+			content = f.read()
+
+		# Must have explicit HR_ONLY_DOCTYPES constant
+		self.assertIn(
+			"const HR_ONLY_DOCTYPES",
+			content,
+			"Must have explicit HR_ONLY_DOCTYPES constant",
+		)
+
+		# isHROnlyDoctype must reference HR_ONLY_DOCTYPES
+		self.assertIn(
+			"HR_ONLY_DOCTYPES.has(doctype)",
+			content,
+			"isHROnlyDoctype must check HR_ONLY_DOCTYPES.has(doctype)",
+		)
+
+		# Must NOT use SELF_SERVICE_DOCTYPES for the HR-only check
+		self.assertNotIn(
+			"SELF_SERVICE_DOCTYPES.has(doctype)",
+			content,
+			"isHROnlyDoctype must not derive HR-only from SELF_SERVICE_DOCTYPES",
+		)
+
+	def test_HR_only_doctypes_explicitly_listed(self):
+		"""Verify the explicit HR_ONLY_DOCTYPES list."""
+		utils_path = os.path.join(
+			os.path.dirname(hrms.__file__), "..", "dokosrh", "src", "utils", "recordRoute.js"
+		)
+		with open(utils_path, encoding="utf-8") as f:
+			content = f.read()
+
+		# DocTypes that MUST be in HR_ONLY_DOCTYPES (explicitly HR-only)
+		hr_only = [
+			# Recruitment
+			"Job Requisition",
+			"Job Opening",
+			"Job Applicant",
+			"Interview",
+			"Interview Feedback",
+			"Job Offer",
+			"Employee Referral",
+			"Staffing Plan",
+			"Appointment Letter",
+			# Lifecycle (HR/admin only)
+			"Employee Grievance",
+			# Performance
+			"Appraisal",
+			"Goal",
+			"Employee Performance Feedback",
+			"Feedback Campaign",
+			# Skills
+			"Job Profile",
+			# Talent
+			"Succession Plan",
+			"Talent Pool",
+			# Leaves (configuration)
+			"Holiday List",
+			"Leave Policy Assignment",
+			# Shift & Attendance (admin)
+			"Shift Assignment",
+			"Vehicle Log",
+		]
+		for dt in hr_only:
+			self.assertIn(
+				f'"{dt}"',
+				content,
+				f"HR-only doctype {dt} must be in HR_ONLY_DOCTYPES",
+			)
+
+		# DocTypes that MUST NOT be in HR_ONLY_DOCTYPES (Employee-accessible via RecordPage)
+		# These have legitimate Employee access paths (activity sidebar, Employee detail links, etc.)
+		employee_accessible = [
+			# Lifecycle - accessible via EmployeeActivitySidebar
+			"Employee Onboarding",
+			"Employee Transfer",
+			"Employee Promotion",
+			"Employee Separation",
+			"Exit Interview",
+			# Talent
+			"Talent Review",
+			# People - accessible via EmployeeDetail/EmployeeDialog links
+			"Department",
+			"Designation",
+			"Employment Contract",
+			# Existing self-service doctypes (also not in HR_ONLY_DOCTYPES)
+			"Leave Application",
+			"Leave Allocation",
+			"Compensatory Leave Request",
+			"Leave Encashment",
+			"Attendance",
+			"Attendance Request",
+			"Employee Checkin",
+			"Shift Request",
+			"Timesheet",
+			"Overtime Slip",
+			"Expense Claim",
+			"Employee Advance",
+			"Travel Request",
+			"Employee Document",
+			"Training Request",
+			"Training Plan",
+			"Training Event",
+			"Training Result",
+			"Training Feedback",
+			"Employee",
+			"Employee Skill Map",
+		]
+		for dt in employee_accessible:
+			# These should be in RECORD_DOCTYPES but NOT in HR_ONLY_DOCTYPES
+			self.assertIn(
+				f'"{dt}"',
+				content,
+				f"DocType {dt} must be in RECORD_DOCTYPES",
+			)
+			# Verify they're not in HR_ONLY_DOCTYPES by checking the Set content
+			# We check that the HR_ONLY_DOCTYPES set definition doesn't contain them
+			hr_only_section = self._extract_hr_only_section(content)
+			self.assertNotIn(
+				f'"{dt}"',
+				hr_only_section,
+				f"DocType {dt} must NOT be in HR_ONLY_DOCTYPES (Employee-accessible)",
+			)
+
+	def _extract_hr_only_section(self, content):
+		"""Extract the HR_ONLY_DOCTYPES set content for verification."""
+		start = content.find("const HR_ONLY_DOCTYPES = new Set([")
+		if start == -1:
+			return ""
+		# Find the matching closing bracket
+		bracket_count = 0
+		for i, ch in enumerate(content[start:], start=start):
+			if ch == "[":
+				bracket_count += 1
+			elif ch == "]":
+				bracket_count -= 1
+				if bracket_count == 0:
+					return content[start:i+1]
+		return ""
+
+	def test_self_service_doctypes_still_listed(self):
+		"""Legacy SELF_SERVICE_DOCTYPES should remain for reference/backwards compatibility."""
+		utils_path = os.path.join(
+			os.path.dirname(hrms.__file__), "..", "dokosrh", "src", "utils", "recordRoute.js"
+		)
+		with open(utils_path, encoding="utf-8") as f:
+			content = f.read()
+
+		self_service = [
+			"Leave Application",
+			"Leave Allocation",
+			"Compensatory Leave Request",
+			"Leave Encashment",
+			"Attendance",
+			"Attendance Request",
+			"Employee Checkin",
+			"Shift Request",
+			"Timesheet",
+			"Overtime Slip",
+			"Expense Claim",
+			"Employee Advance",
+			"Travel Request",
+			"Employee Document",
+			"Training Request",
+			"Training Plan",
+			"Training Event",
+			"Training Result",
+			"Training Feedback",
+			"Employee",
+			"Employee Skill Map",
+		]
+		for dt in self_service:
+			self.assertIn(
+				f'"{dt}"',
+				content,
+				f"Self-service doctype {dt} must still be listed",
+			)
+
+	def test_RecordPage_has_HR_guard_logic(self):
+		"""RecordPage.vue must contain the HR-only guard that redirects non-HR users."""
+		page_path = os.path.join(
+			os.path.dirname(hrms.__file__), "..", "dokosrh", "src", "pages", "RecordPage.vue"
+		)
+		with open(page_path, encoding="utf-8") as f:
+			content = f.read()
+
+		# Check for the import
+		self.assertIn(
+			"isHROnlyDoctype",
+			content,
+			"RecordPage must import isHROnlyDoctype from recordRoute",
+		)
+
+		# Check for the session import
+		self.assertIn(
+			"from \"@/data/session\"",
+			content,
+			"RecordPage must import session from @/data/session",
+		)
+
+		# Check for the guard logic (watch on doctype with redirect)
+		self.assertIn(
+			"isHROnlyDoctype(dt) && !session.isHR",
+			content,
+			"RecordPage must have the HR-only guard logic",
+		)
+		self.assertIn(
+			"router.replace({ name: \"Home\" })",
+			content,
+			"RecordPage must redirect non-HR users to Home",
+		)

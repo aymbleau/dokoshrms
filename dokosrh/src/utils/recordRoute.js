@@ -1,17 +1,17 @@
 // Which doctypes have a dedicated record page, and how to route to one.
 //
-// The rule across /dokosrh is: creation happens in a dialog, navigation goes to a
-// page. This list is what flips a list row (and a Link field value) from "open the
-// edit dialog" to "go to /r/<slug>/<name>". Growing it is how a phase ships more
-// record pages — ResourceListTab reads it, so no per-tab config change is needed.
-//
-// The URL carries a SLUG, not the raw doctype: "/r/Leave Application/HR-LAP-0001"
-// percent-encodes to something chat clients mangle, and the slug is stable anyway.
-//
-// Deliberately absent:
-//   - Employee            -> has its own richer page at /directory/:employee
-//   - config masters      -> edited inline in the area Setup gear, never a page
-//   - Payroll doctypes    -> out of scope for /dokosrh (not used in France)
+ // The rule across /dokosrh is: creation happens in a dialog, navigation goes to a
+ // page. This list is what flips a list row (and a Link field value) from "open the
+ // edit dialog" to "go to /r/<slug>/<name>". Growing it is how a phase ships more
+ // record pages — ResourceListTab reads it, so no per-tab config change is needed.
+ //
+ // The URL carries a SLUG, not the raw doctype: "/r/Leave Application/HR-LAP-0001"
+ // percent-encodes to something chat clients mangle, and the slug is stable anyway.
+ //
+ // Deliberately absent:
+ //   - Employee            -> has its own richer page at /directory/:employee
+ //   - config masters      -> edited inline in the area Setup gear, never a page
+ //   - Payroll doctypes    -> out of scope for /dokosrh (not used in France)
 
 export const RECORD_DOCTYPES = [
 	// People
@@ -119,3 +119,91 @@ export function detailRoute(doctype, name) {
 	const bespoke = DETAIL_ROUTES[doctype];
 	return bespoke ? bespoke(name) : recordRoute(doctype, name);
 }
+
+/**
+ * Explicit list of DocTypes that are HR-only (restricted to HR User / HR Manager / Administrator).
+ *
+ * This list is MAINTAINED EXPLICITLY to avoid regressions when new DocTypes are added to
+ * RECORD_DOCTYPES. A DocType is HR-only if it has no legitimate Employee self-service
+ * access path (no dedicated route, no link from Employee-facing pages, no activity feed entry).
+ *
+ * DO NOT infer HR-only status from absence in a self-service list — use this explicit set.
+ */
+const HR_ONLY_DOCTYPES = new Set([
+	// Recruitment
+	"Job Requisition",
+	"Job Opening",
+	"Job Applicant",
+	"Interview",
+	"Interview Feedback",
+	"Job Offer",
+	"Employee Referral",
+	"Staffing Plan",
+	"Appointment Letter",
+	// Lifecycle (HR/admin only)
+	"Employee Grievance",
+	// Performance
+	"Appraisal",
+	"Goal",
+	"Employee Performance Feedback",
+	"Feedback Campaign",
+	// Skills
+	"Job Profile",
+	// Talent
+	"Succession Plan",
+	"Talent Pool",
+	// Leaves (configuration)
+	"Holiday List",
+	"Leave Policy Assignment",
+	// Shift & Attendance (admin)
+	"Shift Assignment",
+	"Vehicle Log",
+	// People (configuration)
+	// Note: Department, Designation, Employment Contract are accessible to Employee
+	// via their own Employee record (EmployeeDetail/EmployeeActivitySidebar).
+]);
+
+/**
+ * Returns true if the doctype is HR-only (explicitly listed in HR_ONLY_DOCTYPES).
+ * These doctypes should be protected by the HR guard on the generic RecordPage.
+ */
+export function isHROnlyDoctype(doctype) {
+	if (!doctype) return false;
+	if (!hasRecordPage(doctype)) return false;
+	return HR_ONLY_DOCTYPES.has(doctype);
+}
+
+/**
+ * DocTypes that are accessible to Employees via self-service routes.
+ * Kept for reference and backwards compatibility.
+ * The authoritative HR-only list is HR_ONLY_DOCTYPES.
+ */
+const SELF_SERVICE_DOCTYPES = new Set([
+	// Leaves (self-service: /leave)
+	"Leave Application",
+	"Leave Allocation",
+	"Compensatory Leave Request",
+	"Leave Encashment",
+	// Attendance (self-service: /attendance)
+	"Attendance",
+	"Attendance Request",
+	"Employee Checkin",
+	"Shift Request",
+	"Timesheet",
+	"Overtime Slip",
+	// Expenses (self-service: /expenses)
+	"Expense Claim",
+	"Employee Advance",
+	"Travel Request",
+	// Documents (self-service: /documents)
+	"Employee Document",
+	// Training (self-service: /my-training)
+	"Training Request",
+	"Training Plan",
+	"Training Event",
+	"Training Result",
+	"Training Feedback",
+	// Employee (self-service: /directory/:employee)
+	"Employee",
+	"Employee Skill Map",
+]);

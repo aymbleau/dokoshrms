@@ -29,7 +29,8 @@ import RecordSections from "@/components/record/RecordSections.vue";
 import { fetchRecord, recordFigures, recordResource, saveRecord } from "@/data/record";
 import { areaOfDoctype } from "@/data/palette";
 import { recordView } from "@/data/recordViews";
-import { doctypeFromSlug } from "@/utils/recordRoute";
+import { doctypeFromSlug, isHROnlyDoctype } from "@/utils/recordRoute";
+import { session } from "@/data/session";
 import { errorMessage } from "@/utils/errors";
 
 const route = useRoute();
@@ -40,6 +41,18 @@ const name = computed(() => route.params.name);
 const record = computed(() => recordResource.data || null);
 const view = computed(() => (doctype.value ? recordView(doctype.value) : {}));
 const areaKey = computed(() => (doctype.value ? areaOfDoctype[doctype.value] || null : null));
+
+// SEC-024: Protect HR-only doctypes on the generic RecordPage.
+// If the resolved doctype is HR-only and the user is not HR, redirect to Home.
+watch(
+	() => doctype.value,
+	(dt) => {
+		if (dt && isHROnlyDoctype(dt) && !session.isHR) {
+			router.replace({ name: "Home" });
+		}
+	},
+	{ immediate: true },
+);
 
 const editing = ref(null); // section key currently being edited, or null
 const saving = ref(false);
