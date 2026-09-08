@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-09-05 03:15+0000\n"
+"POT-Creation-Date: 2026-09-08 03:11+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -570,7 +570,7 @@ msgid "Account type should be set {0} for payroll payable account {1}, please se
 msgstr "Le type de compte doit être défini à {0} pour le compte de paie à payer {1}, veuillez le définir et réessayer"
 
 # | msgid "Appraisal {0} does not belong to Employee {1}"
-#: hrms/overrides/company.py:172
+#: hrms/overrides/company.py:224
 #, python-brace-format
 msgid "Account {0} does not belong to company: {1}"
 msgstr "Le compte {0} n'appartient pas à la société: {1}"
@@ -636,7 +636,7 @@ msgstr "Dimensions comptables"
 msgid "Accounting Entries"
 msgstr "Écritures comptables"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.js:340
+#: hrms/hr/doctype/expense_claim/expense_claim.js:388
 msgid "Accounting Ledger"
 msgstr "Grand livre comptable"
 
@@ -769,8 +769,9 @@ msgstr "Action non disponible"
 #: hrms/hr/doctype/job_requisition/job_requisition.js:46
 #: hrms/hr/doctype/job_requisition/job_requisition.js:78
 #: hrms/hr/doctype/job_requisition/job_requisition.js:81
-#: hrms/hr/doctype/leave_allocation/leave_allocation.js:48
-#: hrms/hr/doctype/leave_allocation/leave_allocation.js:101
+#: hrms/hr/doctype/leave_allocation/leave_allocation.js:49
+#: hrms/hr/doctype/leave_allocation/leave_allocation.js:102
+#: hrms/hr/doctype/leave_policy/leave_policy.js:10
 #: hrms/payroll/doctype/salary_structure/salary_structure.js:165
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:86
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:93
@@ -1095,7 +1096,7 @@ msgstr "Salaire additionnel: {0} existe déjà pour la composante de salaire: {1
 msgid "Address of Organizer"
 msgstr "Adresse de l'organisateur"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.js:51
+#: hrms/hr/doctype/leave_allocation/leave_allocation.js:52
 msgid "Adjust Allocation"
 msgstr "Ajuster l'allocation"
 
@@ -1220,7 +1221,7 @@ msgstr "Tout"
 msgid "All Consecutive Shifts"
 msgstr "Tous les shifts consécutifs"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:549
+#: hrms/hr/doctype/expense_claim/expense_claim.py:550
 #, python-brace-format
 msgid "All Exchange Gain/Loss amount of {0} has been booked through {1}"
 msgstr "Tout le montant de gain/perte de change de {0} a été comptabilisé via {1}"
@@ -1369,11 +1370,11 @@ msgstr "Date d'allocation"
 msgid "Allocation Details"
 msgstr "Détails de l'allocation"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.js:119
+#: hrms/hr/doctype/leave_allocation/leave_allocation.js:120
 msgid "Allocation Expired!"
 msgstr "Allocation expirée!"
 
-#: hrms/hr/doctype/leave_adjustment/leave_adjustment.py:86
+#: hrms/hr/doctype/leave_adjustment/leave_adjustment.py:87
 #, python-brace-format
 msgid "Allocation is greater than the maximum allowed {0} for leave type {1}"
 msgstr "L'allocation est supérieure au maximum autorisé {0} pour le type de congé {1}"
@@ -1480,6 +1481,12 @@ msgstr "Autoriser les enregistrements sortants après la fin du quart (en minute
 #: hrms/payroll/doctype/salary_component/salary_component.json
 msgid "Allow claim for full benefit amount"
 msgstr "Autoriser la demande pour le montant total de l'avantage"
+
+#. Description of the 'Enable Multi-Currency Expense Claims' (Check) field in
+#. DocType 'HR Settings'
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgid "Allow expense claims to be raised in a currency other than the company currency"
+msgstr "Permettre la création de notes de frais dans une devise autre que la devise de l'entreprise"
 
 # | msgid ""
 # | "Allow the following users to approve Leave Applications for block days."
@@ -1644,7 +1651,7 @@ msgstr "Modifié depuis"
 #: dokosrh/src/data/recordViews.js:152
 #: frontend/src/components/ExpenseDetailsTable.vue:6
 #: frontend/src/components/ExpenseDetailsTable.vue:23
-#: hrms/hr/doctype/expense_claim/expense_claim.js:148
+#: hrms/hr/doctype/expense_claim/expense_claim.js:159
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
 #: hrms/hr/doctype/full_and_final_outstanding_statement/full_and_final_outstanding_statement.json
@@ -2202,7 +2209,7 @@ msgstr "Approbation"
 msgid "Approval Status"
 msgstr "Statut d'approbation"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:213
+#: hrms/hr/doctype/expense_claim/expense_claim.py:214
 msgid "Approval Status must be 'Approved' or 'Rejected'"
 msgstr "Le Statut d'Approbation doit être 'Approuvé' ou 'Rejeté'"
 
@@ -2382,6 +2389,10 @@ msgstr "Coût de récupération de l'actif pour {0}:{1}"
 msgid "Assets Allocated"
 msgstr "Actifs immobilisés alloués"
 
+#: hrms/hr/doctype/leave_policy/leave_policy.js:19
+msgid "Assign Leave Policy to Employees"
+msgstr "Attribuer une politique de congés aux employés"
+
 # | msgid "Salary Structure Employee"
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:283
 #, python-brace-format
@@ -2415,6 +2426,10 @@ msgstr "Attribuer une politique"
 msgid "Assign shift"
 msgstr "Attribuer un poste"
 
+#: hrms/hr/doctype/leave_policy/leave_policy.js:8
+msgid "Assign to Employees"
+msgstr "Attribuer aux employés"
+
 #. Label of the assigned_to (Dynamic Link) field in DocType 'Holiday List
 #. Assignment'
 #: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
@@ -2424,6 +2439,10 @@ msgstr "Assigné à"
 #: dokosrh/src/components/attendance/AttendanceCalendar.vue:236
 msgid "Assigned shift"
 msgstr "Poste attribué"
+
+#: hrms/hr/doctype/leave_policy/leave_policy.js:84
+msgid "Assigning Leave Policy to employees…"
+msgstr "Attribution d'une politique de congés aux employés…"
 
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:298
 msgid "Assigning Salary Structure"
@@ -2446,9 +2465,17 @@ msgstr "Assignation en cours..."
 msgid "Assignment"
 msgstr "Affectation"
 
+#: hrms/hr/doctype/leave_policy/leave_policy.js:23
+msgid "Assignment Based On"
+msgstr "Affectation basée sur"
+
 #: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:108
 msgid "Assignment Date: "
 msgstr "Date d'affectation : "
+
+#: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:561
+msgid "Assignment Failed"
+msgstr "Échec de l'affectation"
 
 #. Label of the from_date (Date) field in DocType 'Holiday List Assignment'
 #: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
@@ -2877,7 +2904,7 @@ msgstr "Numéro de compte bancaire"
 msgid "Bank Details"
 msgstr "Coordonnées bancaires"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.js:365
+#: hrms/hr/doctype/expense_claim/expense_claim.js:413
 msgid "Bank Entries"
 msgstr "Écritures de trésorerie"
 
@@ -3172,10 +3199,6 @@ msgstr "Budget diminué du montant le plus élevé entre les dépenses engagées
 msgid "Budget utilization"
 msgstr "Utilisation du budget"
 
-#: hrms/hr/doctype/leave_policy/leave_policy.js:19
-msgid "Bulk Assignment"
-msgstr "Assignation en masse"
-
 #: hrms/payroll/doctype/salary_structure/salary_structure.js:137
 msgid "Bulk Assignments"
 msgstr "Affectations en masse"
@@ -3334,7 +3357,7 @@ msgstr "Annuler la session"
 msgid "Cancel interview"
 msgstr "Annuler l'entretien"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:928
+#: hrms/hr/doctype/expense_claim/expense_claim.py:938
 msgid "Cancel the Payment Entry made against it, correct the advance account to be of type Receivable, and create a new Payment Entry."
 msgstr "Annuler l'Encaissement créé pour celle-ci, corriger le compte d'avance pour qu'il soit de type Créance, puis créer un nouvel Encaissement."
 
@@ -3547,6 +3570,7 @@ msgstr "Reporté"
 #. Label of the carry_forward_section (Section Break) field in DocType 'Leave
 #. Type'
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
+#: hrms/hr/doctype/leave_policy/leave_policy.js:51
 #: hrms/hr/doctype/leave_type/leave_type.json
 msgid "Carry Forward"
 msgstr "Report"
@@ -3702,7 +3726,7 @@ msgstr "Cochez cette option si vous souhaitez que les jours fériés pendant les
 msgid "Check this option to allow encashment for this type of leaves."
 msgstr "Cochez cette case pour permettre l'encaissement de ce type de congés."
 
-#: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:545
+#: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:553
 #: hrms/hr/utils.py:985
 #, python-brace-format
 msgid "Check {0} for more details"
@@ -4058,6 +4082,7 @@ msgstr "Engagé"
 #. Label of the company (Link) field in DocType 'Job Offer'
 #. Label of the company (Link) field in DocType 'Job Opening'
 #. Label of the company (Link) field in DocType 'Job Requisition'
+#. Label of the company (Link) field in DocType 'Leave Adjustment'
 #. Label of the company (Link) field in DocType 'Leave Allocation'
 #. Label of the company (Link) field in DocType 'Leave Application'
 #. Label of the company (Link) field in DocType 'Leave Block List'
@@ -4140,6 +4165,7 @@ msgstr "Engagé"
 #: hrms/hr/doctype/job_offer/job_offer.json
 #: hrms/hr/doctype/job_opening/job_opening.json
 #: hrms/hr/doctype/job_requisition/job_requisition.json
+#: hrms/hr/doctype/leave_adjustment/leave_adjustment.json
 #: hrms/hr/doctype/leave_allocation/leave_allocation.json
 #: hrms/hr/doctype/leave_application/leave_application.json
 #: hrms/hr/doctype/leave_block_list/leave_block_list.json
@@ -4522,9 +4548,9 @@ msgstr "Coût"
 #. Label of the cost_center (Link) field in DocType 'Gratuity'
 #. Label of the cost_center (Link) field in DocType 'Payroll Entry'
 #: hrms/hr/doctype/expense/expense.json
-#: hrms/hr/doctype/expense_claim/expense_claim.js:154
+#: hrms/hr/doctype/expense_claim/expense_claim.js:165
 #: hrms/hr/doctype/expense_claim/expense_claim.json
-#: hrms/hr/doctype/expense_claim/expense_claim.py:560
+#: hrms/hr/doctype/expense_claim/expense_claim.py:561
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
@@ -4757,11 +4783,8 @@ msgstr "Lettre de motivation"
 #: hrms/hr/doctype/employee_advance/employee_advance.js:85
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.js:51
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.js:53
-#: hrms/hr/doctype/expense_claim/expense_claim.js:122
+#: hrms/hr/doctype/expense_claim/expense_claim.js:133
 #: hrms/hr/doctype/leave_encashment/leave_encashment.js:73
-#: hrms/hr/doctype/leave_policy/leave_policy.js:15
-#: hrms/hr/doctype/leave_policy/leave_policy.js:27
-#: hrms/hr/doctype/leave_policy/leave_policy.js:30
 #: hrms/hr/doctype/vehicle_log/vehicle_log.js:21
 #: hrms/hr/doctype/vehicle_log/vehicle_log.js:23
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.js:16
@@ -5247,7 +5270,7 @@ msgstr "Tableau de bord"
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
 #: hrms/hr/doctype/employee_referral/employee_referral.json
 #: hrms/hr/doctype/exit_interview/exit_interview.json
-#: hrms/hr/doctype/expense_claim/expense_claim.js:142
+#: hrms/hr/doctype/expense_claim/expense_claim.js:153
 #: hrms/hr/doctype/full_and_final_asset/full_and_final_asset.json
 #: hrms/hr/doctype/job_applicant/job_applicant_dashboard.html:8
 #: hrms/hr/doctype/overtime_details/overtime_details.json
@@ -5497,7 +5520,7 @@ msgstr "Compte d'avance employé par défaut"
 msgid "Default Expense Claim Payable Account"
 msgstr "Compte de dettes par défaut pour les notes de frais"
 
-#: hrms/overrides/company.py:181
+#: hrms/overrides/company.py:233
 #: hrms/setup.py:146
 msgid "Default Payroll Payable Account"
 msgstr "Compte de paie par défaut"
@@ -5792,7 +5815,7 @@ msgstr "Notes de frais par département"
 msgid "Department wise Timesheet Hours"
 msgstr "Heures de feuilles de temps par département"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:164
+#: hrms/hr/doctype/expense_claim/expense_claim.py:165
 #, python-brace-format
 msgid "Department {0} does not belong to company: {1}"
 msgstr "Le département {0} n'appartient pas à la société : {1}"
@@ -6439,7 +6462,7 @@ msgstr "Demande en double détectée"
 msgid "Duplicate Entry"
 msgstr "Entrée en double"
 
-#: hrms/hr/doctype/leave_adjustment/leave_adjustment.py:66
+#: hrms/hr/doctype/leave_adjustment/leave_adjustment.py:67
 msgid "Duplicate Leave Adjustment"
 msgstr "Ajustement de congé en double"
 
@@ -6680,12 +6703,14 @@ msgstr "Modifier {0}"
 # | msgid "Effective from"
 #. Label of the effective_from (Date) field in DocType 'Leave Policy
 #. Assignment'
+#: hrms/hr/doctype/leave_policy/leave_policy.js:39
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
 msgid "Effective From"
 msgstr "Effectif à partir du"
 
 # | msgid "Effective To"
 #. Label of the effective_to (Date) field in DocType 'Leave Policy Assignment'
+#: hrms/hr/doctype/leave_policy/leave_policy.js:45
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
 msgid "Effective To"
 msgstr "Effectif jusqu'au"
@@ -7073,22 +7098,22 @@ msgstr "Le remboursement de l'avance salariée est programmé via un Salaire Add
 msgid "Employee Advance {0} has {1} available for return. {2} has already been scheduled for deduction in {3}."
 msgstr "L'avance salariée {0} dispose de {1} disponible pour remboursement. {2} a déjà été programmé(e) pour déduction dans {3}."
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:918
+#: hrms/hr/doctype/expense_claim/expense_claim.py:928
 #, python-brace-format
 msgid "Employee Advance {0} is in currency {1} and can only be claimed in an Expense Claim of the same currency. This Expense Claim is in {2}."
 msgstr "L'avance employeur {0} est en devise {1} et ne peut être réclamée que dans une Note de Frais de la même devise. Cette Note de Frais est en {2}."
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:945
+#: hrms/hr/doctype/expense_claim/expense_claim.py:955
 #, python-brace-format
 msgid "Employee Advance {0} is linked to account {1}, which is not of type Receivable. Please correct the account type before making a payment against it."
 msgstr "L'avance employeur {0} est liée au compte {1}, qui n'est pas de type Créance. Veuillez corriger le type de compte avant de créer un paiement pour celle-ci."
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:936
+#: hrms/hr/doctype/expense_claim/expense_claim.py:946
 #, python-brace-format
 msgid "Employee Advance {0} is linked to account {1}, which is not of type Receivable. {2}"
 msgstr "L'avance employeur {0} est liée au compte {1}, qui n'est pas de type Créance. {2}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:963
+#: hrms/hr/doctype/expense_claim/expense_claim.py:973
 #, python-brace-format
 msgid "Employee Advance {0}'s payment does not match its Receivable account. This can happen if the account's type was changed after the payment was made. {1}"
 msgstr "Le paiement de l'avance employeur {0} ne correspond pas à son compte de Créance. Cela peut se produire si le type du compte a été modifié après la création du paiement. {1}"
@@ -8004,7 +8029,7 @@ msgstr "HTML Employés en demi-journée"
 msgid "Employees still need to provide this document"
 msgstr "Les employés doivent encore fournir ce document"
 
-#: hrms/hr/doctype/hr_settings/hr_settings.py:129
+#: hrms/hr/doctype/hr_settings/hr_settings.py:130
 #, python-brace-format
 msgid "Employees will miss holiday reminders from {} until {}. <br> Do you want to proceed with this change?"
 msgstr "Les employés ne recevront pas les rappels des Fêtes de {} à {}. <br> Voulez-vous procéder à ce changement?"
@@ -8148,6 +8173,12 @@ msgstr "Autoriser l'enregistrement des départs anticipés"
 #: hrms/hr/doctype/shift_type/shift_type.json
 msgid "Enable Late Entry Marking"
 msgstr "Autoriser un délai supplémentaire pour les enregistrement d'entrées"
+
+#. Label of the enable_multi_currency_expense_claim (Check) field in DocType
+#. 'HR Settings'
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgid "Enable Multi-Currency Expense Claims"
+msgstr "Activer les notes de frais multi-devises"
 
 #: frontend/src/views/AppSettings.vue:50
 msgid "Enable Push Notifications"
@@ -8308,7 +8339,7 @@ msgstr "L'heure de fin ne peut pas être avant l'heure de début"
 msgid "Ends"
 msgstr "Se termine"
 
-#: hrms/hr/doctype/leave_adjustment/leave_adjustment.py:74
+#: hrms/hr/doctype/leave_adjustment/leave_adjustment.py:75
 msgid "Enter a non-zero value to adjust."
 msgstr "Entrez une valeur non nulle pour ajuster."
 
@@ -8322,7 +8353,7 @@ msgstr "Entrez les heures travaillées standards pour un jour de travail normal.
 msgid "Enter the number of Leave Without Pay (LWP) days you want to reverse. This value cannot exceed the total LWP days recorded for the selected month"
 msgstr "Entrez le nombre de jours de congé sans solde (CSS) que vous souhaitez inverser. Cette valeur ne peut pas dépasser le total des jours CSS enregistrés pour le mois sélectionné"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.js:261
+#: hrms/hr/doctype/leave_allocation/leave_allocation.js:262
 msgid "Enter the number of leaves you want to allocate for the period."
 msgstr "Entrez le nombre de jours de congés que vous souhaitez allouer à la période."
 
@@ -8361,7 +8392,7 @@ msgstr "Entrez un·e {0}"
 msgid "Error"
 msgstr "Erreur"
 
-#: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:547
+#: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:555
 #: hrms/hr/utils.py:987
 msgid "Error Log"
 msgstr "Journal des erreurs"
@@ -8903,8 +8934,8 @@ msgstr "Récapitulatif des notes de frais"
 #. Label of the expense_type (Data) field in DocType 'Expense Claim Type'
 #. Label of a Workspace Sidebar Item
 #: hrms/expenses/sidebar/expenses/expenses.json
-#: hrms/hr/doctype/expense_claim/expense_claim.py:865
-#: hrms/hr/doctype/expense_claim/expense_claim.py:888
+#: hrms/hr/doctype/expense_claim/expense_claim.py:875
+#: hrms/hr/doctype/expense_claim/expense_claim.py:898
 #: hrms/hr/doctype/expense_claim/expense_claim_list.js:5
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/expense_claim_type/expense_claim_type.json
@@ -8934,6 +8965,8 @@ msgstr "Note de Frais {0} existe déjà pour l'Indémnité Kilométrique"
 #: hrms/expenses/workspace/expenses/expenses.json
 #: hrms/hr/dashboard_chart/expense_claims/expense_claims.json
 #: hrms/hr/doctype/expense_claim_type/expense_claim_type_list.js:6
+#: hrms/overrides/company.py:188
+#: hrms/overrides/company.py:207
 msgid "Expense Claims"
 msgstr "Notes de frais"
 
@@ -9046,7 +9079,7 @@ msgstr "Configuration des notes de frais"
 msgid "Expert"
 msgstr "Expert"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.js:42
+#: hrms/hr/doctype/leave_allocation/leave_allocation.js:43
 msgid "Expire Allocation"
 msgstr "Faire expirer l'allocation"
 
@@ -9127,7 +9160,7 @@ msgstr "Echec de la création/validation de {0} pour les employés:"
 msgid "Failed to delete defaults for country {0}."
 msgstr "Echec de la suppression des valeurs par défaut pour le pays {0}/"
 
-#: hrms/api/__init__.py:907
+#: hrms/api/__init__.py:911
 #, python-brace-format
 msgid "Failed to download PDF: {0}"
 msgstr "Échec du téléchargement du PDF : {0}"
@@ -9149,10 +9182,6 @@ msgstr "La notification de re-planification d'entretien n'a pas pu être envoyé
 #, python-brace-format
 msgid "Failed to setup defaults for country {0}."
 msgstr "Echec de la configuration des valeurs par défaut pour le pays {0}"
-
-#: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:542
-msgid "Failed to submit some leave policy assignments:"
-msgstr "Echec lors de la validation de certaines attribution de politiques de congés:"
 
 #: frontend/src/views/ChangePassword.vue:94
 msgid "Failed to update password"
@@ -10006,7 +10035,7 @@ msgstr "Obtenir les employés"
 msgid "Get Job Requisitions"
 msgstr "Obtenir les demandes de recrutement"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.js:134
+#: hrms/hr/doctype/expense_claim/expense_claim.js:145
 msgid "Get Pending Expenses"
 msgstr "Récupérer les dépenses en attente"
 
@@ -11448,6 +11477,10 @@ msgstr "Évaluations des talents du titulaire"
 msgid "Indicates the number of leaves that cannot be encashed from the leave balance. E.g. with a leave balance of 10 and 4 Non-Encashable Leaves, you can encash 6, while the remaining 4 can be carried forward or expired"
 msgstr "Indique le nombre de congés qui peuvent être encaissés sur le solde de congés. Ex. avec un solde de congés de 10 et 4 non encaissables, vous pouvez en encaisser 6, pendant que les 4 restants peuvent être reportés pour expirer"
 
+#: hrms/overrides/company.py:194
+msgid "Indirect Expenses"
+msgstr "Charges indirectes"
+
 #: frontend/src/components/ExpenseDetailsTable.vue:25
 msgid "Insert"
 msgstr "Insérer"
@@ -11863,7 +11896,7 @@ msgstr "Type de pointage invalide."
 msgid "Invalid employee filter: {0}"
 msgstr "Filtre employé invalide : {0}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:1182
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1197
 msgid "Invalid parameters provided. Please pass the required arguments."
 msgstr "Paramètres invalides fournis. Veuillez transmettre les arguments requis."
 
@@ -12680,7 +12713,7 @@ msgstr "Congés & Présence"
 msgid "Leave Adjustment"
 msgstr "Ajustement de congé"
 
-#: hrms/hr/doctype/leave_adjustment/leave_adjustment.py:68
+#: hrms/hr/doctype/leave_adjustment/leave_adjustment.py:69
 #, python-brace-format
 msgid "Leave Adjustment for this allocation already exists: {0}. Please amend existing adjustment."
 msgstr "L'ajustement de congé pour cette allocation existe déjà : {0}. Veuillez modifier l'ajustement existant."
@@ -12922,6 +12955,7 @@ msgstr "La date de fin de l'écriture de grand livre de congés doit être aprè
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
 #: hrms/hr/doctype/leave_period/leave_period.json
+#: hrms/hr/doctype/leave_policy/leave_policy.js:29
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
 #: hrms/leaves/sidebar/leaves/leaves.json
 #: hrms/workspace_sidebar/leaves.json
@@ -12987,6 +13021,16 @@ msgstr "Détail de la politique de congés"
 #: hrms/hr/doctype/leave_policy/leave_policy.json
 msgid "Leave Policy Details"
 msgstr "Détails de la politique de congés"
+
+#. Label of the title (Data) field in DocType 'Leave Policy'
+#: hrms/hr/doctype/leave_policy/leave_policy.json
+msgid "Leave Policy Name"
+msgstr "Nom de la politique de congés"
+
+#: hrms/hr/doctype/leave_policy/leave_policy.js:90
+#, python-brace-format
+msgid "Leave Policy assigned to {0} employee(s)"
+msgstr "Politique de congés attribuée à {0} employé(s)"
 
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:84
 #, python-brace-format
@@ -13174,6 +13218,10 @@ msgstr "Congé pour jour férié facultatif"
 msgid "Leave of type {0} cannot be longer than {1}."
 msgstr "Les Congés de type {0} ne peuvent pas être plus long que {1}"
 
+#: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:550
+msgid "Leave policy could not be assigned to the following employees:"
+msgstr "La politique de congés n'a pas pu être attribuée aux employés suivants :"
+
 #: dokosrh/src/components/employee/EmployeeActivitySidebar.vue:47
 msgid "Leave request"
 msgstr "Demande de congé"
@@ -13234,7 +13282,6 @@ msgstr "Départs"
 #: hrms/hr/doctype/employment_contract/employment_contract.json
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 #: hrms/hr/doctype/leave_ledger_entry/leave_ledger_entry.json
-#: hrms/hr/doctype/leave_policy/leave_policy_dashboard.py:8
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment_dashboard.py:8
 #: hrms/hr/report/leave_ledger/leave_ledger.py:59
 #: hrms/leaves/sidebar/leaves/leaves.json
@@ -14174,7 +14221,7 @@ msgstr "Mode de paiement"
 msgid "Mode of Travel"
 msgstr "Mode de déplacement"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:566
+#: hrms/hr/doctype/expense_claim/expense_claim.py:567
 msgid "Mode of payment is required to make a payment"
 msgstr "Mode de paiement est requis pour effectuer un paiement"
 
@@ -16723,8 +16770,8 @@ msgstr "Multiplicateurs de taux de rémunération"
 #. Label of the pay_via_payment_entry (Check) field in DocType 'Leave
 #. Encashment'
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
-msgid "Pay Via Payment Entry"
-msgstr "Payer via écriture de paiement"
+msgid "Pay via Payment Entry"
+msgstr "Payer via une écriture de paiement"
 
 #. Label of the pay_via_salary_slip (Check) field in DocType 'Gratuity'
 #: hrms/payroll/doctype/gratuity/gratuity.json
@@ -16752,7 +16799,7 @@ msgstr "Comptes fournisseurs"
 
 #. Group in Leave Encashment's connections
 #: hrms/hr/doctype/employee_advance/employee_advance.js:38
-#: hrms/hr/doctype/expense_claim/expense_claim.js:118
+#: hrms/hr/doctype/expense_claim/expense_claim.js:129
 #: hrms/hr/doctype/expense_claim/expense_claim_dashboard.py:9
 #: hrms/hr/doctype/leave_encashment/leave_encashment.js:69
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
@@ -17427,6 +17474,10 @@ msgstr "Veuillez sélectionner les types de quart et les dates d'affectation."
 msgid "Please select a Company"
 msgstr "Veuillez sélectionner une Société"
 
+#: hrms/hr/doctype/leave_policy/leave_policy.js:58
+msgid "Please select a Leave Period."
+msgstr "Veuillez sélectionner une période de congés."
+
 #: hrms/public/js/hierarchy_chart/hierarchy_chart_mobile.js:240
 msgid "Please select a company first"
 msgstr "Veuillez d'abord sélectionner une société"
@@ -17544,6 +17595,10 @@ msgstr "Veuilez définir des composant de base et HRA pour la société {0}"
 msgid "Please set Earning Component for Leave type: {0}."
 msgstr "Veuillez définir une composante de salaire pour le type de congés: {0}."
 
+#: hrms/hr/doctype/leave_policy/leave_policy.js:65
+msgid "Please set Effective From and Effective To dates."
+msgstr "Veuillez définir les dates de Validité de (Début) et Validité de (Fin)."
+
 #: hrms/hr/doctype/leave_application/leave_application_calendar.js:494
 #, python-brace-format
 msgid "Please set Leave Approver for the Employee: {0}"
@@ -17596,7 +17651,7 @@ msgstr "Veuillez définir le compte d'avance {0} ou dans {1}"
 msgid "Please set the Appraisal Template for all the {0} or select the template in the Employees table below."
 msgstr "Veuillez définir un modèle d'évaluation pour tous les {0} ou sélectionnez un modèle pour les employés dans la table ci-dessous."
 
-#: hrms/hr/doctype/expense_claim/expense_claim.js:637
+#: hrms/hr/doctype/expense_claim/expense_claim.js:713
 msgid "Please set the Company"
 msgstr "Veuillez définir la Société"
 
@@ -17915,7 +17970,7 @@ msgstr "Traiter la demande"
 msgid "Process Shift Requests"
 msgstr "Traiter les demandes de quart"
 
-#. Description of the 'Pay Via Payment Entry' (Check) field in DocType 'Leave
+#. Description of the 'Pay via Payment Entry' (Check) field in DocType 'Leave
 #. Encashment'
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
 msgid "Process leave encashment via a separate Payment Entry instead of Salary Slip"
@@ -18042,7 +18097,7 @@ msgstr "Progression vers l'obtention d'une qualification, d'une certification ou
 #: hrms/hr/doctype/employee_separation/employee_separation.js:24
 #: hrms/hr/doctype/employee_separation/employee_separation.json
 #: hrms/hr/doctype/expense/expense.json
-#: hrms/hr/doctype/expense_claim/expense_claim.js:160
+#: hrms/hr/doctype/expense_claim/expense_claim.js:171
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
@@ -18527,7 +18582,7 @@ msgstr "Réduire"
 msgid "Reducing maximum leaves allowed after allocation may cause scheduler to allocate incorrect number of earned leaves. Proceed with caution."
 msgstr "Réduire les congés maximum autorisés après allocation peut amener le planificateur à allouer un nombre incorrect de congés acquis. Procédez avec prudence."
 
-#: hrms/hr/doctype/leave_adjustment/leave_adjustment.py:101
+#: hrms/hr/doctype/leave_adjustment/leave_adjustment.py:102
 #, python-brace-format
 msgid "Reduction is more than {0}'s available leave balance {1} for leave type {2}"
 msgstr "La réduction est supérieure au solde de congés disponible de {0} {1} pour le type de congé {2}"
@@ -19311,11 +19366,11 @@ msgstr "Échec de la nouvelle tentative"
 msgid "Retry Failed Allocations"
 msgstr "Réessayer les allocations échouées"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.js:191
+#: hrms/hr/doctype/leave_allocation/leave_allocation.js:192
 msgid "Retry Successful"
 msgstr "Nouvelle tentative réussie"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.js:188
+#: hrms/hr/doctype/leave_allocation/leave_allocation.js:189
 msgid "Retrying allocations"
 msgstr "Nouvelle tentative d'allocations"
 
@@ -19532,12 +19587,12 @@ msgstr "Ligne #{0}: La composante {1} a les options {2} et {3} activées."
 msgid "Row #{0}: Timesheet amount will overwrite the Earning component amount for the Salary Component {1}"
 msgstr "Ligne #{0}: Le montant de la feuille de temps écrasera le montant de la composante de revenus pour la composante de salaire {1}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:1151
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1166
 #, python-brace-format
 msgid "Row No {0}: Amount cannot be greater than the Outstanding Amount against Expense Claim {1}. Outstanding Amount is {2}"
 msgstr "Ligne #{0}: Le montant ne peut pas être supérieur au montant restant dû pour la note de frais {1}. Le montant restant dû est {2}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:744
+#: hrms/hr/doctype/expense_claim/expense_claim.py:754
 #, python-brace-format
 msgid "Row {0}# Allocated amount {1} cannot be greater than unclaimed amount {2}"
 msgstr "La ligne {0} # Montant alloué {1} ne peut pas être supérieure au montant non réclamé {2}"
@@ -19587,7 +19642,7 @@ msgstr "Ligne {0}: Le montant payé {1} est supérieur au au montant accumulé r
 msgid "Row {0}: {1}"
 msgstr "Ligne {0}: {1}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:559
+#: hrms/hr/doctype/expense_claim/expense_claim.py:560
 #, python-brace-format
 msgid "Row {0}: {1} is required in the expenses table to book an expense claim."
 msgstr "Ligne {0}: {1} est obligatoire dans la table des dépenses pour comptabiliser une note de frais"
@@ -20019,7 +20074,7 @@ msgstr "Montant approuvé"
 msgid "Sanctioned Amount (Company Currency)"
 msgstr "Montant sanctionné (Devise de la société)"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:768
+#: hrms/hr/doctype/expense_claim/expense_claim.py:778
 #, python-brace-format
 msgid "Sanctioned Amount cannot be greater than Claim Amount in Row {0}."
 msgstr "Le Montant Approuvé ne peut pas être supérieur au Montant Réclamé à la ligne {0}."
@@ -20222,7 +20277,7 @@ msgstr "Sections"
 msgid "See CTC Break-up"
 msgstr "Voir le détail du CTC"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.js:171
+#: hrms/hr/doctype/expense_claim/expense_claim.js:182
 msgid "Select"
 msgstr "Sélectionner"
 
@@ -20308,7 +20363,7 @@ msgstr "Sélectionner les utilisateurs"
 msgid "Select all"
 msgstr "Tout sélectionner"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.js:692
+#: hrms/hr/doctype/expense_claim/expense_claim.js:768
 msgid "Select an employee to get the employee advance."
 msgstr "Sélectionnez un employé pour obtenir l'avance versée."
 
@@ -20334,7 +20389,7 @@ msgstr "Sélectionner un intervieweur"
 msgid "Select requisitions"
 msgstr "Sélectionnez les demandes d'ouverture de poste"
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.js:239
+#: hrms/hr/doctype/leave_allocation/leave_allocation.js:240
 msgid "Select the Employee for which you want to allocate leaves."
 msgstr "Sélectionnez l'employé pour lequel vous souhaitez allouer ce congé."
 
@@ -20343,15 +20398,15 @@ msgstr "Sélectionnez l'employé pour lequel vous souhaitez allouer ce congé."
 msgid "Select the Employee."
 msgstr "Sélectionner les employés."
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.js:244
+#: hrms/hr/doctype/leave_allocation/leave_allocation.js:245
 msgid "Select the Leave Type like Sick leave, Privilege Leave, Casual Leave, etc."
 msgstr "Sélectionnez le type de congé comme congé maladie, congé payé, RTT, etc..."
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.js:256
+#: hrms/hr/doctype/leave_allocation/leave_allocation.js:257
 msgid "Select the date after which this Leave Allocation will expire."
 msgstr "Sélectionnez la date après laquelle cette allocation de congés expirera."
 
-#: hrms/hr/doctype/leave_allocation/leave_allocation.js:251
+#: hrms/hr/doctype/leave_allocation/leave_allocation.js:252
 msgid "Select the date from which this Leave Allocation will be valid."
 msgstr "Sélectionnez la date à partir de laquelle cette allocation de congés sera valide."
 
@@ -20396,12 +20451,12 @@ msgstr "Sélectionnez l'approbateur de congé, c'est à dire a personne qui appr
 msgid "Select {0}"
 msgstr "Sélectionner {0}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.js:726
+#: hrms/hr/doctype/expense_claim/expense_claim.js:802
 #, python-brace-format
 msgid "Selected employee advance is not of employee {0}"
 msgstr "L'avance sur salaire sélectionnée n'appartient pas à l'employé {0}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:735
+#: hrms/hr/doctype/expense_claim/expense_claim.py:745
 #, python-brace-format
 msgid "Selected employee advance is not of employee {}"
 msgstr "L'avance sur salaire sélectionnée n'appartient pas à l'employé {}"
@@ -20437,7 +20492,7 @@ msgstr "Auto-évaluation"
 msgid "Self-Study"
 msgstr "Auto-formation"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:178
+#: hrms/hr/doctype/expense_claim/expense_claim.py:179
 msgid "Self-approval for Expense Claims is not allowed"
 msgstr "L'auto-approbation des notes de frais n'est pas autorisée"
 
@@ -20696,7 +20751,7 @@ msgid "Set a Training Program or describe the Training Need."
 msgstr "Sélectionnez un programme de formation ou décrivez le besoin de formation."
 
 # | msgid "Set the default account for the {0} {1}"
-#: hrms/hr/doctype/expense_claim/expense_claim.py:887
+#: hrms/hr/doctype/expense_claim/expense_claim.py:897
 #, python-brace-format
 msgid "Set a default tax template for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
@@ -20732,7 +20787,7 @@ msgstr "Définissez des filtres optionnels pour récupérer la liste des employ�
 msgid "Set taxes manually"
 msgstr "Ajouter les taxes manuellement"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:864
+#: hrms/hr/doctype/expense_claim/expense_claim.py:874
 #, python-brace-format
 msgid "Set the default account for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
@@ -21248,7 +21303,6 @@ msgstr "Email du signataire"
 msgid "Signer name"
 msgstr "Nom du signataire"
 
-#: hrms/hr/doctype/leave_policy/leave_policy.js:9
 #: hrms/payroll/doctype/salary_structure/salary_structure.js:126
 msgid "Single Assignment"
 msgstr "Affectation unique"
@@ -21805,10 +21859,6 @@ msgstr "Sujet requis"
 #: hrms/payroll/doctype/employee_tax_exemption_proof_submission/employee_tax_exemption_proof_submission.json
 msgid "Submission Date"
 msgstr "Date de soumission"
-
-#: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:553
-msgid "Submission Failed"
-msgstr "La validation a échoué"
 
 #: hrms/hr/doctype/interview_feedback/interview_feedback.py:60
 #, python-brace-format
@@ -22454,7 +22504,7 @@ msgstr "Merci d'avoir postulé."
 msgid "The amount exceeds the available balance for Employee Advance {0}. Available amount for return: {1}."
 msgstr "Le montant dépasse le solde disponible pour l'avance salariée {0}. Montant disponible pour remboursement : {1}."
 
-#: hrms/overrides/company.py:180
+#: hrms/overrides/company.py:232
 #, python-brace-format
 msgid "The currency of {0} should be same as the company's default currency. Please select another account."
 msgstr "La devise du {0} doit être identique à la devise par défaut de la société. Veuillez sélectionner un autre compte."
@@ -22944,7 +22994,6 @@ msgstr "Calendrier"
 #. Label of the title (Data) field in DocType 'Job Offer Term Template'
 #. Label of the title (Data) field in DocType 'KRA'
 #. Label of the title (Data) field in DocType 'Leave Period'
-#. Label of the title (Data) field in DocType 'Leave Policy'
 #: dokosrh/src/data/areas/recruitment.js:153
 #: hrms/hr/doctype/appointment_letter_content/appointment_letter_content.json
 #: hrms/hr/doctype/employee_onboarding_template/employee_onboarding_template.json
@@ -22952,7 +23001,6 @@ msgstr "Calendrier"
 #: hrms/hr/doctype/job_offer_term_template/job_offer_term_template.json
 #: hrms/hr/doctype/kra/kra.json
 #: hrms/hr/doctype/leave_period/leave_period.json
-#: hrms/hr/doctype/leave_policy/leave_policy.json
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:141
 msgid "Title"
 msgstr "Titre"
@@ -23541,7 +23589,7 @@ msgstr "Total des taxes et charges (Devise de la société)"
 msgid "Total Working Hours"
 msgstr "Heures de travail totales"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:762
+#: hrms/hr/doctype/expense_claim/expense_claim.py:772
 msgid "Total advance amount cannot be greater than total sanctioned amount"
 msgstr "Le montant total de l'avance ne peut être supérieur au montant total approuvé"
 
@@ -24655,9 +24703,9 @@ msgstr "Vérifier"
 #: hrms/hr/doctype/employee_separation/employee_separation.js:19
 #: hrms/hr/doctype/employee_separation/employee_separation.js:28
 #: hrms/hr/doctype/employee_separation/employee_separation.js:35
-#: hrms/hr/doctype/expense_claim/expense_claim.js:217
-#: hrms/hr/doctype/expense_claim/expense_claim.js:352
-#: hrms/hr/doctype/expense_claim/expense_claim.js:374
+#: hrms/hr/doctype/expense_claim/expense_claim.js:228
+#: hrms/hr/doctype/expense_claim/expense_claim.js:400
+#: hrms/hr/doctype/expense_claim/expense_claim.js:422
 #: roster/src/views/MonthView.vue:11
 msgid "View"
 msgstr "Vue"
@@ -24670,7 +24718,7 @@ msgstr "Voir tout"
 msgid "View CV"
 msgstr "Voir le CV"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.js:210
+#: hrms/hr/doctype/expense_claim/expense_claim.js:221
 msgid "View Exchange Gain/Loss Journals"
 msgstr "Voir les journaux de gain/perte de change"
 
@@ -24686,6 +24734,10 @@ msgstr "Voir l'offre d'emploi"
 #: hrms/hr/doctype/leave_application/leave_application_email_template.html:120
 msgid "View Leave Application"
 msgstr "Voir la demande de congé"
+
+#: hrms/public/js/utils/leave_utils.js:20
+msgid "View Leave Balance"
+msgstr "Voir le solde des congés"
 
 #: frontend/src/components/LeaveBalance.vue:14
 msgid "View Leave History"
@@ -25238,7 +25290,7 @@ msgstr "Jaune"
 msgid "Yes"
 msgstr "Oui"
 
-#: hrms/hr/doctype/hr_settings/hr_settings.py:133
+#: hrms/hr/doctype/hr_settings/hr_settings.py:134
 msgid "Yes, Proceed"
 msgstr "Oui, continuer"
 
@@ -25297,11 +25349,11 @@ msgstr "Vous ne pouvez planifier que jusqu'à {0} postes ouverts et un budget de
 msgid "You can only submit Leave Encashment for a valid encashment amount"
 msgstr "Vous pouvez uniquement valider un encaissement de congé pour un montant d'encaissement valide"
 
-#: hrms/api/__init__.py:973
+#: hrms/api/__init__.py:977
 msgid "You can only submit your own timesheets."
 msgstr "Vous ne pouvez soumettre que vos propres feuilles de temps."
 
-#: hrms/api/__init__.py:857
+#: hrms/api/__init__.py:861
 msgid "You can only upload JPG, PNG, PDF, TXT or Microsoft documents."
 msgstr "Vous ne pouvez télécharger que des documents JPG, PNG, PDF, TXT ou des documents Microsoft."
 
