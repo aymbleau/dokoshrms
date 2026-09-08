@@ -789,9 +789,7 @@ class TestPeopleDocumentsRouteRequiresHR(FrappeTestCase):
 	to regular Employee users."""
 
 	def test_people_documents_route_has_requires_hr(self):
-		router_path = os.path.join(
-			os.path.dirname(hrms.__file__), "..", "dokosrh", "src", "router.js"
-		)
+		router_path = os.path.join(os.path.dirname(hrms.__file__), "..", "dokosrh", "src", "router.js")
 		with open(router_path, encoding="utf-8") as f:
 			content = f.read()
 
