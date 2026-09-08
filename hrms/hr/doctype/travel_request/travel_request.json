@@ -234,20 +234,36 @@
  "name": "Travel Request",
  "naming_rule": "Expression (old style)",
  "owner": "Administrator",
- "permissions": [
-  {
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "System Manager",
-   "share": 1,
-   "write": 1
-  }
- ],
+"permissions": [
+   {
+    "create": 1,
+    "read": 1,
+    "write": 1,
+    "submit": 1,
+    "cancel": 1,
+    "role": "HR User"
+   },
+   {
+    "create": 1,
+    "read": 1,
+    "write": 1,
+    "submit": 1,
+    "cancel": 1,
+    "role": "HR Manager"
+   },
+   {
+    "create": 1,
+    "delete": 1,
+    "email": 1,
+    "export": 1,
+    "print": 1,
+    "read": 1,
+    "report": 1,
+    "role": "System Manager",
+    "share": 1,
+    "write": 1
+   }
+  ],
  "search_fields": "employee_name",
  "sort_field": "creation",
  "sort_order": "DESC",
