@@ -109,6 +109,13 @@ Generated DocType annotations
   conflict hunks land, so "take upstream's class body" deletes it silently (MR !2744 ate the
   HR Settings and Leave Adjustment blocks)  -> HERE (TestGeneratedDocTypeAnnotationsDokos)
 
+DocType JSON `field_order`
+- `field_order` is a flat list git merges line-by-line, so a field the fork moved and the port
+  also moved is kept *twice* by a clean 3-way merge. Meta.sort_fields does not dedupe: the
+  duplicate breaks its `len(field_order) == len(fields)` fast path and the field is then
+  appended twice, rendering twice on the form (MR !2744 duplicated Leave Control Panel's
+  fork-added `company`)  -> HERE (TestDocTypeFieldOrderIntegrityDokos)
+
 DocType JSON `modified` stamps
 - fork JSONs carry stamps newer than upstream's; taking an upstream file wholesale rolls the
   stamp backwards, and frappe.modules.import_file falls back to that stamp whenever it has no
@@ -666,6 +673,68 @@ class TestNoConflictMarkersDokos(FrappeTestCase):
 
 		self.assertEqual(
 			offenders, [], "unresolved merge-conflict markers committed at: " + ", ".join(offenders)
+		)
+
+
+class TestDocTypeFieldOrderIntegrityDokos(FrappeTestCase):
+	"""@dokos: a DocType JSON's `field_order` is a flat list that git merges line-by-line with
+	no idea it is a *set*. When the fork moved a field and the upstream port moved the same
+	field somewhere else, a clean (unconflicted!) 3-way merge keeps *both* lines — MR !2744
+	did exactly that to Leave Control Panel, whose fork-added `company` field ended up listed
+	once after `dates_based_on` (fork position) and once after `leave_period` (upstream's
+	form cleanup).
+
+	This is silent: nothing warns, and `frappe.model.meta.Meta.sort_fields` does not dedupe.
+	It only takes its `len(field_order) == len(self.fields)` fast path when the counts match,
+	which a duplicate breaks; it then falls through to `_update_fields_based_on_order()`, which
+	walks `field_order` and appends `self._fields[fieldname]` per entry — so the duplicated
+	DocField is appended twice and the field renders twice on the form. Leave Control Panel is
+	the fork's bulk leave-assignment entry point (leave_policy.js routes "Bulk Assignment"
+	there), so the double-render lands on a fork path.
+
+	Only *duplicates* are asserted: a `field_order` entry with no matching field definition is
+	dropped by sort_fields' `if fieldname in self._fields` filter and cannot double-render.
+
+	Guard the whole tree: this is a merge artifact, not a Leave Control Panel bug."""
+
+	def test_no_doctype_json_has_a_duplicated_field(self):
+		import json
+
+		app_root = os.path.dirname(os.path.dirname(os.path.abspath(hrms.__file__)))
+		offenders = []
+
+		for dirpath, dirnames, filenames in os.walk(app_root):
+			dirnames[:] = [d for d in dirnames if d not in {".git", "node_modules", "__pycache__"}]
+			if os.sep + "doctype" + os.sep not in dirpath + os.sep:
+				continue
+			for filename in filenames:
+				if not filename.endswith(".json"):
+					continue
+				path = os.path.join(dirpath, filename)
+				try:
+					with open(path, encoding="utf-8") as f:
+						data = json.load(f)
+				except (OSError, ValueError):
+					continue
+				if not isinstance(data, dict) or data.get("doctype") != "DocType":
+					continue
+
+				relpath = os.path.relpath(path, app_root)
+				field_order = data.get("field_order") or []
+				fieldnames = [f.get("fieldname") for f in data.get("fields") or []]
+
+				for label, names in (("field_order", field_order), ("fields", fieldnames)):
+					seen = set()
+					for name in names:
+						if name in seen:
+							offenders.append(f"{relpath}: {label} lists {name!r} twice")
+						seen.add(name)
+
+		self.assertEqual(
+			offenders,
+			[],
+			"DocType JSON field list corrupted by a line-wise merge (the field renders twice): "
+			+ "; ".join(offenders),
 		)
 
 
