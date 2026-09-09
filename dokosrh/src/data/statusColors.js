@@ -52,6 +52,9 @@ const BUCKET_OF_STATUS = {
 	"Half Day": "pending",
 	Unpaid: "pending",
 	"Partly Paid": "pending",
+	// @dokos: Expense Claim / Employee Advance say "Partially Paid"; ERPNext invoices
+	// say "Partly Paid". Both spellings must map, or the badge falls back to gray.
+	"Partially Paid": "pending",
 	// Settled unfavourably
 	Rejected: "negative",
 	Cancelled: "negative",

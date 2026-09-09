@@ -48,7 +48,7 @@ const FILTER_CONFIG = [
 		fieldname: "status",
 		fieldtype: "Select",
 		label: __("Status"),
-		options: ["Draft", "Paid", "Unpaid", "Rejected", "Submitted", "Cancelled"],
+		options: ["Draft", "Paid", "Partially Paid", "Unpaid", "Rejected", "Submitted", "Cancelled"],
 	},
 	{
 		fieldname: "employee",
