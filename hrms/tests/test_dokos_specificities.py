@@ -12,6 +12,13 @@ or "inline // @dokos in <path>" for JS/Vue/HTML behaviour that has no Python tes
 Employee Advance
 - repay_unclaimed_amount_from_salary -> "Paid" status (not "Partially Paid")  -> HERE (TestEmployeeAdvanceDokos)
 
+Expense Claim
+- /dokosrh renders status badges through the fork-only semantic map
+  dokosrh/src/data/statusColors.js; a status value an upstream port adds to the Select
+  (ft-pr-5071 added "Partially Paid") is not in BUCKET_OF_STATUS and degrades to a silent
+  gray badge  -> HERE (TestDokosRHStatusVocabularyDokos)
+  + inline // @dokos in dokosrh/src/data/statusColors.js
+
 Leave Application
 - get_number_of_leave_days routes through the regional hook (FR jours ouvrables/ouvrés
   bookend counting) instead of a naive date_diff  -> HERE (TestLeaveDaysRegionalHookDokos)
@@ -119,8 +126,10 @@ Frontend translation helper (Vue)
   every CI job before any test runs  -> HERE (TestFrontendTranslationBindingDokos)
 """
 
+import json
 import os
 import re
+import typing
 from unittest.mock import patch
 
 import frappe
@@ -884,3 +893,61 @@ class TestFrontendTranslationBindingDokos(FrappeTestCase):
 			f"translationsPlugin.js declares `export const __` {len(exports)} time(s); exactly one "
 			"is required (0 breaks every `import { __ }` call site, 2+ breaks the vite build).",
 		)
+
+
+class TestDokosRHStatusVocabularyDokos(FrappeTestCase):
+	"""@dokos: /dokosrh renders every status badge through the fork-only semantic map
+	``dokosrh/src/data/statusColors.js``. A status missing from ``BUCKET_OF_STATUS`` falls
+	back to a silent gray "neutral" badge — the exact regression that file was written to
+	end (its header names Expense Claim's Unpaid/Partly Paid).
+
+	An upstream port that adds a *new* value to a status Select never touches that map, so
+	the badge degrades without any test going red: frappe/hrms#5071 (ported as ft-pr-5071 /
+	MR !2743) added "Partially Paid" to Expense Claim and left it gray. Guard that the map
+	covers the full status vocabulary of the doctypes /dokosrh shows through StatusBadge.
+	"""
+
+	# doctype -> the Select field whose values reach StatusBadge (dokosrh/src/data/areas/*).
+	STATUS_FIELDS: typing.ClassVar[dict] = {("hr", "expense_claim"): "status"}
+
+	@staticmethod
+	def _known_statuses():
+		"""The keys of BUCKET_OF_STATUS in the fork-only status colour map."""
+		path = os.path.join(
+			os.path.dirname(os.path.dirname(hrms.__file__)), "dokosrh", "src", "data", "statusColors.js"
+		)
+		with open(path, encoding="utf-8") as f:
+			source = f.read()
+
+		block = re.search(r"const BUCKET_OF_STATUS = \{(.*?)\n\};", source, re.S)
+		assert block, f"BUCKET_OF_STATUS not found in {path} — the status colour map was renamed."
+		# Keys are either bare identifiers or quoted strings: `Paid: "positive",`.
+		return {
+			match.group(1) or match.group(2)
+			for match in re.finditer(r'^\t(?:"([^"]+)"|(\w+))\s*:', block.group(1), re.M)
+		}
+
+	@classmethod
+	def _select_options(cls, module, doctype, fieldname):
+		path = os.path.join(os.path.dirname(hrms.__file__), module, "doctype", doctype, f"{doctype}.json")
+		with open(path, encoding="utf-8") as f:
+			meta = json.load(f)
+
+		for field in meta["fields"]:
+			if field.get("fieldname") == fieldname:
+				return [option for option in field["options"].split("\n") if option]
+
+		raise AssertionError(f"{doctype}.json has no `{fieldname}` field")
+
+	def test_status_colour_map_covers_every_status_option(self):
+		known = self._known_statuses()
+
+		for (module, doctype), fieldname in self.STATUS_FIELDS.items():
+			for status in self._select_options(module, doctype, fieldname):
+				self.assertIn(
+					status,
+					known,
+					f'"{status}" ({doctype}.{fieldname}) is missing from BUCKET_OF_STATUS in '
+					"dokosrh/src/data/statusColors.js — /dokosrh will render it as a gray "
+					"neutral badge instead of its semantic colour.",
+				)
