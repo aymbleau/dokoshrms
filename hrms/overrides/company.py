@@ -98,7 +98,7 @@ def read_data_file(file_path):
 		return "{}"
 
 
-def sync_default_holiday_list_assignment(doc, method=None):
+def sync_default_holiday_list_assignment(doc, method=None):  # @dokos
 	"""Create a Holiday List Assignment for the company when default_holiday_list is set."""
 	if not doc.default_holiday_list:
 		return
