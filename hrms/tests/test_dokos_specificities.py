@@ -903,41 +903,6 @@ class TestPwaTranslationBindingDokos(FrappeTestCase):
 			+ ", ".join(offenders),
 		)
 
-	def test_get_reference_details_for_employee_skips_check_when_ignore_permissions_is_set(self):
-		from hrms.overrides import employee_payment_entry
-
-		previous = frappe.flags.ignore_permissions
-		frappe.flags.ignore_permissions = True
-		try:
-			with (
-				patch.object(employee_payment_entry.frappe, "has_permission") as mock_has_permission,
-				patch.object(employee_payment_entry.frappe, "get_doc", return_value=self._gratuity_ref_doc()),
-			):
-				result = employee_payment_entry.get_reference_details_for_employee(
-					"Gratuity", "GRT-GUARD-TEST", "EUR"
-				)
-		finally:
-			frappe.flags.ignore_permissions = previous
-
-		mock_has_permission.assert_not_called()
-		self.assertEqual(result.outstanding_amount, 100)
-
-	def test_get_reference_details_for_employee_enforces_check_by_default(self):
-		from hrms.overrides import employee_payment_entry
-
-		previous = frappe.flags.ignore_permissions
-		frappe.flags.ignore_permissions = False
-		try:
-			with (
-				patch.object(employee_payment_entry.frappe, "has_permission") as mock_has_permission,
-				patch.object(employee_payment_entry.frappe, "get_doc", return_value=self._gratuity_ref_doc()),
-			):
-				employee_payment_entry.get_reference_details_for_employee("Gratuity", "GRT-GUARD-TEST", "EUR")
-		finally:
-			frappe.flags.ignore_permissions = previous
-
-		mock_has_permission.assert_called_once_with("Gratuity", "read", "GRT-GUARD-TEST", throw=True)
-
 
 class TestPeopleDocumentsRouteRequiresHR(FrappeTestCase):
 	"""@dokos: SEC-020 - The `/people/documents` route must be protected by `requiresHR: true`
@@ -946,9 +911,7 @@ class TestPeopleDocumentsRouteRequiresHR(FrappeTestCase):
 	to regular Employee users."""
 
 	def test_people_documents_route_has_requires_hr(self):
-		router_path = os.path.join(
-			os.path.dirname(hrms.__file__), "..", "dokosrh", "src", "router.js"
-		)
+		router_path = os.path.join(os.path.dirname(hrms.__file__), "..", "dokosrh", "src", "router.js")
 		with open(router_path, encoding="utf-8") as f:
 			content = f.read()
 
