@@ -395,6 +395,9 @@ override_doctype_dashboards = {
 
 ignore_links_on_delete = ["PWA Notification"]
 
+# @dokos: unpaid employee advances as a cash flow forecast source
+cash_flow_forecast_providers = ["hrms.hr.cash_flow.get_providers"]
+
 # User Data Protection
 # --------------------
 
