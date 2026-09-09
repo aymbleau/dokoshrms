@@ -35,8 +35,8 @@ patches.txt
 - The trailing `#@dokos` block registers fork-only migrations (hide payroll for France,
   expense-structure migration, employee self-service removal, redundant desktop-icon
   cleanup, ...). A port that appends a new upstream patch by rewriting the file tail can
-  drop the whole block (MR !2633, ft-pr-4948 both did exactly this), so a fresh dokos
-  install would never run them  -> HERE (TestPatchesTxtDokosBlock)
+  drop the whole block (MR !2633, ft-pr-4948 and MR !2744 all did exactly this), so a fresh
+  dokos install would never run them  -> HERE (TestPatchesTxtDokosBlock)
 - `hrms.patches.dokos.v5_0.sync_permission_type_columns` must stay registered *first* in
   `[post_model_sync]`: it repairs Custom DocPerm / DocPerm / DocShare when a Permission Type
   column is in the meta but missing from the table, which otherwise breaks every patch below
@@ -83,6 +83,11 @@ Upload Attendance
   re-created upload_attendance.py)  -> HERE (TestUploadAttendanceStaysDeleted)
 
 hooks.py doc_events
+- Company.on_update -> overrides.company.sync_default_holiday_list_assignment, which turns
+  Company.default_holiday_list into a submitted (fork-only) Holiday List Assignment. Upstream's
+  Company.on_update list has no such entry, so a port that appends its own handler to upstream's
+  list *replaces* the fork one (MR !2744 swapped it for set_expense_claim_type_accounts)
+  -> HERE (TestCompanyHolidayListAssignmentHookDokos)
 - Task.after_delete -> employee_boarding_controller.update_task (boarding status refresh
   on task deletion) and File.on_trash -> expense.on_file_deletion (Expense receipt cleanup,
   dokos-only Expense doctype). Both clobbered by the telemetry port ft-pr-4928 rewriting
@@ -97,6 +102,26 @@ Job Applicant
 - the web-form default source ("Website Listing") is installed translated (hrms/setup.py,
   commit f8ce727e5), so it must be looked up and assigned via frappe._() and only if the
   record exists  -> HERE (TestJobApplicantWebFormSourceDokos)
+
+Generated DocType annotations
+- the fork generates the ``# begin: auto-generated types`` DF block for ~170 controllers where
+  upstream ships ~7. The block sits at the top of the class body, right where a backport's
+  conflict hunks land, so "take upstream's class body" deletes it silently (MR !2744 ate the
+  HR Settings and Leave Adjustment blocks)  -> HERE (TestGeneratedDocTypeAnnotationsDokos)
+
+DocType JSON `field_order`
+- `field_order` is a flat list git merges line-by-line, so a field the fork moved and the port
+  also moved is kept *twice* by a clean 3-way merge. Meta.sort_fields does not dedupe: the
+  duplicate breaks its `len(field_order) == len(fields)` fast path and the field is then
+  appended twice, rendering twice on the form (MR !2744 duplicated Leave Control Panel's
+  fork-added `company`)  -> HERE (TestDocTypeFieldOrderIntegrityDokos)
+
+DocType JSON `modified` stamps
+- fork JSONs carry stamps newer than upstream's; taking an upstream file wholesale rolls the
+  stamp backwards, and frappe.modules.import_file falls back to that stamp whenever it has no
+  stored content hash, so the port's own changes can be skipped at migrate time (MR !2744 rolled
+  Leave Encashment and Leave Control Panel back from 2026-08-06 to 2026-07-16)
+  -> HERE (TestDocTypeJsonModifiedNotRolledBackDokos)
 
 PWA frontend translations (frontend/src)
 - translationsPlugin.js exports the bare `__` once, at the end of the module. The fork added
@@ -418,8 +443,12 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 		"hrms.patches.v2_0.migrate_expense_structure",
 		"hrms.patches.v2_0.set_cancelled_expenses_status",
 		"hrms.patches.v2_0.migrate_leave_application_bookend_to_real_dates",
+		"hrms.patches.v2_0.remove_stale_france_property_setters",
 		"hrms.patches.v15_0.remove_employee_self_service",
 		"hrms.patches.v16_0.cleanup_redundant_hr_desktop_icons",
+		"hrms.patches.v16_0.create_job_profile_field_in_employee_master",
+		"hrms.patches.v16_0.setup_training_plan_fields",
+		"hrms.patches.v16_0.create_employee_document_types",
 		"hrms.patches.dokos.v5_0.sync_permission_type_columns",
 	)
 
@@ -644,6 +673,68 @@ class TestNoConflictMarkersDokos(FrappeTestCase):
 
 		self.assertEqual(
 			offenders, [], "unresolved merge-conflict markers committed at: " + ", ".join(offenders)
+		)
+
+
+class TestDocTypeFieldOrderIntegrityDokos(FrappeTestCase):
+	"""@dokos: a DocType JSON's `field_order` is a flat list that git merges line-by-line with
+	no idea it is a *set*. When the fork moved a field and the upstream port moved the same
+	field somewhere else, a clean (unconflicted!) 3-way merge keeps *both* lines — MR !2744
+	did exactly that to Leave Control Panel, whose fork-added `company` field ended up listed
+	once after `dates_based_on` (fork position) and once after `leave_period` (upstream's
+	form cleanup).
+
+	This is silent: nothing warns, and `frappe.model.meta.Meta.sort_fields` does not dedupe.
+	It only takes its `len(field_order) == len(self.fields)` fast path when the counts match,
+	which a duplicate breaks; it then falls through to `_update_fields_based_on_order()`, which
+	walks `field_order` and appends `self._fields[fieldname]` per entry — so the duplicated
+	DocField is appended twice and the field renders twice on the form. Leave Control Panel is
+	the fork's bulk leave-assignment entry point (leave_policy.js routes "Bulk Assignment"
+	there), so the double-render lands on a fork path.
+
+	Only *duplicates* are asserted: a `field_order` entry with no matching field definition is
+	dropped by sort_fields' `if fieldname in self._fields` filter and cannot double-render.
+
+	Guard the whole tree: this is a merge artifact, not a Leave Control Panel bug."""
+
+	def test_no_doctype_json_has_a_duplicated_field(self):
+		import json
+
+		app_root = os.path.dirname(os.path.dirname(os.path.abspath(hrms.__file__)))
+		offenders = []
+
+		for dirpath, dirnames, filenames in os.walk(app_root):
+			dirnames[:] = [d for d in dirnames if d not in {".git", "node_modules", "__pycache__"}]
+			if os.sep + "doctype" + os.sep not in dirpath + os.sep:
+				continue
+			for filename in filenames:
+				if not filename.endswith(".json"):
+					continue
+				path = os.path.join(dirpath, filename)
+				try:
+					with open(path, encoding="utf-8") as f:
+						data = json.load(f)
+				except (OSError, ValueError):
+					continue
+				if not isinstance(data, dict) or data.get("doctype") != "DocType":
+					continue
+
+				relpath = os.path.relpath(path, app_root)
+				field_order = data.get("field_order") or []
+				fieldnames = [f.get("fieldname") for f in data.get("fields") or []]
+
+				for label, names in (("field_order", field_order), ("fields", fieldnames)):
+					seen = set()
+					for name in names:
+						if name in seen:
+							offenders.append(f"{relpath}: {label} lists {name!r} twice")
+						seen.add(name)
+
+		self.assertEqual(
+			offenders,
+			[],
+			"DocType JSON field list corrupted by a line-wise merge (the field renders twice): "
+			+ "; ".join(offenders),
 		)
 
 
@@ -925,4 +1016,172 @@ class TestPeopleDocumentsRouteRequiresHR(FrappeTestCase):
 		self.assertIsNotNone(
 			match,
 			"Route /people/documents must have meta: { requiresHR: true } to protect it from non-HR users",
+		)
+
+
+class TestCompanyHolidayListAssignmentHookDokos(FrappeTestCase):
+	"""@dokos: Holiday List Assignment is a fork-only doctype, and
+	`Company.on_update -> hrms.overrides.company.sync_default_holiday_list_assignment` is what
+	turns a Company's `default_holiday_list` into an actual (submitted) assignment covering the
+	holiday list's date range.
+
+	Upstream's `Company.on_update` list has only make_company_fixtures / set_default_hr_accounts.
+	A port that *appends* to upstream's list and then reconciles against the fork's file ends up
+	replacing the fork entry instead of adding to it — MR !2744 (backport of frappe/hrms#5219)
+	swapped sync_default_holiday_list_assignment for the new
+	set_expense_claim_type_accounts. Hooks are string-wired, so the drop is silent: the function
+	stays defined, nothing raises, companies simply stop getting their holiday assignment."""
+
+	@staticmethod
+	def _handlers(doc_events, doctype, event):
+		handlers = doc_events.get(doctype, {}).get(event, [])
+		return [handlers] if isinstance(handlers, str) else list(handlers)
+
+	def test_company_on_update_syncs_default_holiday_list_assignment(self):
+		from hrms import hooks
+
+		self.assertIn(
+			"hrms.overrides.company.sync_default_holiday_list_assignment",
+			self._handlers(hooks.doc_events, "Company", "on_update"),
+			"Company.on_update no longer syncs the default Holiday List Assignment — "
+			"the dokos hook was replaced instead of appended to.",
+		)
+
+	def test_handler_is_still_defined(self):
+		from hrms.overrides import company
+
+		self.assertTrue(
+			callable(getattr(company, "sync_default_holiday_list_assignment", None)),
+			"sync_default_holiday_list_assignment was dropped from hrms/overrides/company.py",
+		)
+
+
+class TestGeneratedDocTypeAnnotationsDokos(FrappeTestCase):
+	"""@dokos: unlike upstream hrms (which ships the `begin: auto-generated types` block in a
+	handful of controllers only), the fork generates DF annotations for essentially every
+	controller — they are what makes `frappe.types.DF` typing usable across the app.
+
+	Those blocks sit at the very top of the class body, exactly where a backport's conflict
+	hunks land, so "resolve the conflict by taking upstream's class body" silently deletes
+	them: MR !2744 dropped the blocks of HR Settings and Leave Adjustment that way. Nothing
+	breaks at runtime, which is why it survives review — the annotations just stop existing.
+
+	Guard the fork-wide invariant (annotated controllers stay annotated) rather than a
+	hand-maintained list, so the next port that eats a different block is caught too."""
+
+	MARKER = "# begin: auto-generated types"
+
+	# Controllers whose DocType JSON this port touched — the ones a conflict hunk can reach.
+	CONTROLLERS: ClassVar = (
+		"hr/doctype/hr_settings/hr_settings.py",
+		"hr/doctype/leave_adjustment/leave_adjustment.py",
+		"hr/doctype/expense_claim/expense_claim.py",
+	)
+
+	# Upstream hrms ships ~7 annotated controllers; the fork ships ~170. Anything close to
+	# the upstream count means a port replayed upstream's tree over the fork's.
+	MIN_ANNOTATED_CONTROLLERS = 150
+
+	@staticmethod
+	def _app_path(*parts):
+		return os.path.join(os.path.dirname(hrms.__file__), *parts)
+
+	def test_annotated_controllers_keep_their_block(self):
+		missing = [
+			path
+			for path in self.CONTROLLERS
+			if self.MARKER not in open(self._app_path(*path.split("/")), encoding="utf-8").read()
+		]
+
+		self.assertEqual(
+			missing,
+			[],
+			"auto-generated DF types block dropped from: " + ", ".join(missing),
+		)
+
+	def test_fork_wide_annotation_coverage(self):
+		count = 0
+		for root, _dirs, files in os.walk(os.path.dirname(hrms.__file__)):
+			for name in files:
+				if not name.endswith(".py"):
+					continue
+				with open(os.path.join(root, name), encoding="utf-8") as f:
+					if self.MARKER in f.read():
+						count += 1
+
+		self.assertGreaterEqual(
+			count,
+			self.MIN_ANNOTATED_CONTROLLERS,
+			f"only {count} controllers carry the auto-generated DF types block — the fork ships "
+			"them nearly everywhere, so a large drop means upstream's tree was replayed over it.",
+		)
+
+
+class TestDocTypeJsonModifiedNotRolledBackDokos(FrappeTestCase):
+	"""@dokos: a DocType JSON's `modified` stamp is the fallback the framework falls back on
+	when it has no stored content hash for the file (`frappe.modules.import_file`). The fork's
+	JSONs carry stamps *newer* than upstream's, so a port that takes upstream's file wholesale
+	rolls the stamp backwards and the changes it just brought in can be skipped at migrate time
+	on exactly the sites that lack the hash. MR !2744 did this to Leave Encashment and Leave
+	Control Panel (2026-08-06 -> 2026-07-16).
+
+	Guard the invariant against the branch point rather than against hard-coded dates."""
+
+	@staticmethod
+	def _git(*args):
+		import subprocess
+
+		repo = os.path.dirname(os.path.dirname(hrms.__file__))
+		return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True)
+
+	@staticmethod
+	def _modified(raw):
+		import json
+
+		try:
+			data = json.loads(raw)
+		except ValueError:
+			return None
+		return data.get("modified") if isinstance(data, dict) else None
+
+	@classmethod
+	def _stamp_at(cls, ref, path):
+		blob = cls._git("show", f"{ref}:{path}")
+		return None if blob.returncode else cls._modified(blob.stdout)
+
+	@classmethod
+	def _stamp_on_disk(cls, path):
+		"""Read the working tree, not HEAD, so the guard is red *before* the fix is committed."""
+		full = os.path.join(os.path.dirname(os.path.dirname(hrms.__file__)), path)
+		if not os.path.exists(full):
+			return None
+		with open(full, encoding="utf-8") as f:
+			return cls._modified(f.read())
+
+	def test_no_doctype_json_modified_stamp_went_backwards(self):
+		base = self._git("merge-base", "HEAD", "upstream/v5-dev")
+		if base.returncode:
+			base = self._git("merge-base", "HEAD", "origin/v5-dev")
+		if base.returncode:
+			self.skipTest("no v5-dev remote-tracking branch to compare against")
+		base = base.stdout.strip()
+
+		changed = self._git("diff", "--name-only", base)
+		if changed.returncode:
+			self.skipTest("not a git checkout")
+
+		regressed = []
+		for path in changed.stdout.splitlines():
+			if not path.endswith(".json") or "/doctype/" not in path:
+				continue
+			before = self._stamp_at(base, path)
+			after = self._stamp_on_disk(path)
+			if before and after and after < before:
+				regressed.append(f"{path}: {before} -> {after}")
+
+		self.assertEqual(
+			regressed,
+			[],
+			"DocType JSON `modified` stamp rolled backwards (upstream file taken wholesale): "
+			+ "; ".join(regressed),
 		)
