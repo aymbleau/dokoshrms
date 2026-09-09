@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-09-08 03:11+0000\n"
+"POT-Creation-Date: 2026-09-09 03:12+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -1195,7 +1195,6 @@ msgstr "Filtres avancés"
 
 #. Label of the advances (Table) field in DocType 'Expense Claim'
 #: dokosrh/src/data/areas/expenses.js:52
-#: dokosrh/src/data/sidebar.js:111
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Advances"
 msgstr "Avances"
@@ -1393,7 +1392,7 @@ msgid "Allocation was skipped due to maximum leave allocation limit set in leave
 msgstr "L'allocation a été ignorée en raison de la limite maximale d'allocation de congés définie dans le type de congé. Veuillez augmenter la limite et réessayer l'allocation échouée."
 
 #: dokosrh/src/data/areas/leaves.js:55
-#: dokosrh/src/data/sidebar.js:95
+#: dokosrh/src/data/sidebar.js:91
 msgid "Allocations"
 msgstr "Affectations"
 
@@ -1743,12 +1742,16 @@ msgstr "Un enregistrement de présence est lié à ce pointage. Veuillez annuler
 msgid "An employee cannot report to themselves."
 msgstr "Un employé ne peut pas être son propre responsable."
 
+#: frontend/src/views/Profile.vue:287
+msgid "An error occurred while attempting to log out!"
+msgstr "Une erreur est survenue lors de la tentative de déconnexion !"
+
 #: hrms/public/js/utils/index.js:217
 msgid "An unknown error occurred while fetching your geolocation"
 msgstr "Une erreur inconnue est survenue lors de la récupération de votre géolocalisation"
 
 #: dokosrh/src/data/areas/analytics.js:13
-#: dokosrh/src/data/sidebar.js:165
+#: dokosrh/src/data/sidebar.js:148
 msgid "Analytics"
 msgstr "Analytique"
 
@@ -1948,7 +1951,7 @@ msgid "Application status"
 msgstr "Statut Candidature"
 
 #: dokosrh/src/data/areas/leaves.js:28
-#: dokosrh/src/data/sidebar.js:68
+#: dokosrh/src/data/sidebar.js:65
 msgid "Applications"
 msgstr "Candidatures"
 
@@ -2171,7 +2174,7 @@ msgid "Appraisal {0} does not belong to Employee {1}"
 msgstr "L'évaluation {0} n'appartient pas l'employé {1}"
 
 #: dokosrh/src/data/areas/performance.js:28
-#: dokosrh/src/data/sidebar.js:138
+#: dokosrh/src/data/sidebar.js:133
 msgid "Appraisals"
 msgstr "Évaluations"
 
@@ -2205,6 +2208,7 @@ msgid "Approval"
 msgstr "Approbation"
 
 #. Label of the approval_status (Select) field in DocType 'Expense Claim'
+#: frontend/src/views/expense_claim/List.vue:44
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Approval Status"
 msgstr "Statut d'approbation"
@@ -2559,9 +2563,10 @@ msgstr "Tenté"
 #: dokosrh/src/components/training/TrainingEventDetail.vue:549
 #: dokosrh/src/data/areas/attendance.js:43
 #: dokosrh/src/data/recordViews.js:216
-#: dokosrh/src/data/sidebar.js:96
+#: dokosrh/src/data/sidebar.js:92
 #: dokosrh/src/pages/Attendance.vue:62
 #: frontend/src/components/BottomTabs.vue:49
+#: frontend/src/views/attendance/Dashboard.vue:2
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/training_event_employee/training_event_employee.json
 #: hrms/hr/notification/training_feedback/training_feedback.html:11
@@ -3020,7 +3025,7 @@ msgstr "Le montant de l'avantage du composant {0} dépasse {1}"
 msgid "Benefit amount of component {0} should be greater than 0"
 msgstr "Le montant de l'avantage du composant {0} doit être supérieur à 0"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.py:513
+#: hrms/payroll/doctype/salary_structure/salary_structure.py:514
 #, python-brace-format
 msgid "Benefit amount {0} for Salary Component {1} should not be greater than maximum benefit amount {2} set in {3}"
 msgstr "Le montant de l'avantage {0} pour le composant de salaire {1} ne doit pas être supérieur au montant maximum de l'avantage {2} défini dans {3}"
@@ -3845,6 +3850,10 @@ msgstr "Réclamation"
 #: hrms/payroll/doctype/employee_benefit_claim/employee_benefit_claim.json
 msgid "Claim Benefit For"
 msgstr "Demander des avantages sociaux pour"
+
+#: frontend/src/views/expense_claim/List.vue:5
+msgid "Claim History"
+msgstr "Historique des réclamations"
 
 #: frontend/src/views/Home.vue:53
 #: frontend/src/views/expense_claim/Dashboard.vue:17
@@ -5689,6 +5698,7 @@ msgstr "Tour de livraison"
 #: dokosrh/src/pages/JobProfileDetail.vue:186
 #: frontend/src/views/attendance/ShiftRequestList.vue:54
 #: frontend/src/views/employee_advance/List.vue:60
+#: frontend/src/views/expense_claim/List.vue:62
 #: frontend/src/views/leave/List.vue:53
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
@@ -5828,7 +5838,7 @@ msgstr "Département: {0}"
 
 #: dokosrh/src/data/areas/people.js:34
 #: dokosrh/src/data/areas/people.js:75
-#: dokosrh/src/data/sidebar.js:54
+#: dokosrh/src/data/sidebar.js:51
 msgid "Departments"
 msgstr "Departements"
 
@@ -6179,7 +6189,7 @@ msgstr "Diplôme"
 msgid "Direct reports"
 msgstr "Subordonnés directs"
 
-#: dokosrh/src/data/sidebar.js:42
+#: dokosrh/src/data/sidebar.js:39
 #: dokosrh/src/pages/Directory.vue:36
 msgid "Directory"
 msgstr "Organigramme"
@@ -6306,7 +6316,7 @@ msgstr "L'{0} du document a échouée"
 #: dokosrh/src/components/employee/EmployeeDetail.vue:648
 #: dokosrh/src/components/interview/InterviewDetail.vue:957
 #: dokosrh/src/data/areas/people.js:101
-#: dokosrh/src/data/sidebar.js:201
+#: dokosrh/src/data/sidebar.js:184
 #: dokosrh/src/pages/ApplicantDetail.vue:856
 msgid "Documents"
 msgstr "Documents"
@@ -6348,6 +6358,10 @@ msgstr "Dokos RH"
 #: hrms/hr/doctype/travel_request/travel_request.json
 msgid "Domestic"
 msgstr "National"
+
+#: frontend/src/utils/commonUtils.js:24
+msgid "Download Failed"
+msgstr "Échec du téléchargement"
 
 #: frontend/src/components/FormView.vue:45
 #: frontend/src/views/salary_slip/Detail.vue:39
@@ -6912,6 +6926,7 @@ msgstr "Employabilité"
 #: dokosrh/src/pages/ApplicantDetail.vue:967
 #: frontend/src/views/attendance/ShiftRequestList.vue:48
 #: frontend/src/views/employee_advance/List.vue:54
+#: frontend/src/views/expense_claim/List.vue:56
 #: frontend/src/views/leave/List.vue:47
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
@@ -7419,7 +7434,7 @@ msgid "Employee Leave Balance Summary"
 msgstr "Récapitulatif du solde de congés des employés"
 
 #: dokosrh/src/data/areas/lifecycle.js:15
-#: dokosrh/src/data/sidebar.js:76
+#: dokosrh/src/data/sidebar.js:73
 msgid "Employee Lifecycle"
 msgstr "Cycle de vie employé·es"
 
@@ -7947,7 +7962,7 @@ msgstr "Employé : {0} doit avoir accompli au moins {1} ans pour bénéficier de
 #. Label of the employees_tab (Tab Break) field in DocType 'Payroll Entry'
 #: dokosrh/src/components/employee/EmployeeDetail.vue:336
 #: dokosrh/src/data/areas/people.js:48
-#: dokosrh/src/data/sidebar.js:53
+#: dokosrh/src/data/sidebar.js:50
 #: frontend/src/components/TimeSheetStackColumns.vue:52
 #: hrms/hr/dashboard_chart_source/employees_by_age/employees_by_age.py:42
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
@@ -8311,7 +8326,7 @@ msgstr "Fin"
 msgid "End Date"
 msgstr "Date de fin"
 
-#: frontend/src/views/attendance/ShiftAssignmentForm.vue:75
+#: frontend/src/views/attendance/ShiftAssignmentForm.vue:76
 msgid "End Date cannot be before Start Date"
 msgstr "La date de fin ne peut pas être avant la date de début"
 
@@ -8379,7 +8394,8 @@ msgstr "Entrez un·e {0}"
 #: frontend/src/components/FormView.vue:568
 #: frontend/src/components/FormView.vue:590
 #: frontend/src/components/RequestActionSheet.vue:326
-#: frontend/src/utils/commonUtils.js:45
+#: frontend/src/utils/commonUtils.js:46
+#: frontend/src/utils/dialogs.js:4
 #: frontend/src/views/AppSettings.vue:129
 #: frontend/src/views/AppSettings.vue:151
 #: frontend/src/views/AppSettings.vue:162
@@ -8412,7 +8428,8 @@ msgstr "Erreur lors de la création de {0}"
 msgid "Error deleting {0}"
 msgstr "Erreur lors de la suppression de {0}"
 
-#: frontend/src/utils/commonUtils.js:46
+#: frontend/src/utils/commonUtils.js:25
+#: frontend/src/utils/commonUtils.js:47
 msgid "Error downloading PDF"
 msgstr "Erreur de téléchargement du PDF"
 
@@ -8960,7 +8977,6 @@ msgstr "Note de Frais {0} existe déjà pour l'Indémnité Kilométrique"
 #. Label of a chart in the Expenses Workspace
 #. Name of the Dashboard Chart'Expense Claims'
 #: dokosrh/src/data/areas/expenses.js:28
-#: dokosrh/src/data/sidebar.js:110
 #: frontend/src/views/expense_claim/Dashboard.vue:2
 #: hrms/expenses/workspace/expenses/expenses.json
 #: hrms/hr/dashboard_chart/expense_claims/expense_claims.json
@@ -9044,7 +9060,6 @@ msgstr "Note de frais retirée"
 #. Title of a Workspace Sidebar
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:87
 #: dokosrh/src/data/areas/expenses.js:10
-#: dokosrh/src/data/sidebar.js:105
 #: dokosrh/src/pages/Expense.vue:49
 #: frontend/src/components/BottomTabs.vue:59
 #: frontend/src/components/BottomTabs.vue:64
@@ -9160,6 +9175,10 @@ msgstr "Echec de la création/validation de {0} pour les employés:"
 msgid "Failed to delete defaults for country {0}."
 msgstr "Echec de la suppression des valeurs par défaut pour le pays {0}/"
 
+#: frontend/src/views/salary_slip/Detail.vue:151
+msgid "Failed to download PDF"
+msgstr "Échec du téléchargement du PDF"
+
 #: hrms/api/__init__.py:911
 #, python-brace-format
 msgid "Failed to download PDF: {0}"
@@ -9242,7 +9261,7 @@ msgstr "Février"
 #: dokosrh/src/data/recordViews.js:450
 #: dokosrh/src/data/recordViews.js:1059
 #: dokosrh/src/data/recordViews.js:1079
-#: dokosrh/src/data/sidebar.js:140
+#: dokosrh/src/data/sidebar.js:135
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json
 #: hrms/hr/doctype/feedback_reviewer/feedback_reviewer.json
@@ -9933,7 +9952,7 @@ msgstr "Temps Plein"
 msgid "Fully Sponsored"
 msgstr "Entièrement commandité"
 
-#: dokosrh/src/data/sidebar.js:55
+#: dokosrh/src/data/sidebar.js:52
 msgid "Functions"
 msgstr "Fonctions"
 
@@ -10127,7 +10146,7 @@ msgstr "Objectif mis à jour avec succès"
 
 #. Label of the goals (Table) field in DocType 'Appraisal'
 #: dokosrh/src/data/areas/performance.js:44
-#: dokosrh/src/data/sidebar.js:139
+#: dokosrh/src/data/sidebar.js:134
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/appraisal/appraisal.py:171
 msgid "Goals"
@@ -10255,7 +10274,6 @@ msgid "Grievance Types"
 msgstr "Types de griefs"
 
 #: dokosrh/src/data/areas/lifecycle.js:158
-#: dokosrh/src/data/sidebar.js:84
 msgid "Grievances"
 msgstr "Griefs"
 
@@ -10321,7 +10339,7 @@ msgstr "Groupe de métiers similaires, par exemple Ingénierie, Finance, Ventes.
 
 # | msgid "HRMS"
 #: dokosrh/src/data/areas/hr.js:9
-#: dokosrh/src/data/sidebar.js:188
+#: dokosrh/src/data/sidebar.js:171
 #: hrms/setup.py:169
 msgid "HR"
 msgstr "RH"
@@ -10335,7 +10353,7 @@ msgstr "RH et Paie"
 msgid "HR & Payroll Settings"
 msgstr "Paramètres RH et Paie"
 
-#: dokosrh/src/data/sidebar.js:195
+#: dokosrh/src/data/sidebar.js:178
 msgid "HR Dashboard"
 msgstr "Tableau de bord RH"
 
@@ -10423,6 +10441,7 @@ msgstr "Tableau de bord RH"
 #: hrms/hr/doctype/training_program/training_program.json
 #: hrms/hr/doctype/training_request/training_request.json
 #: hrms/hr/doctype/training_result/training_result.json
+#: hrms/hr/doctype/travel_request/travel_request.json
 #: hrms/payroll/doctype/additional_salary/additional_salary.json
 #: hrms/payroll/doctype/arrear/arrear.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
@@ -10559,6 +10578,7 @@ msgstr "Jalon de télémétrie RH"
 #: hrms/hr/doctype/training_program/training_program.json
 #: hrms/hr/doctype/training_request/training_request.json
 #: hrms/hr/doctype/training_result/training_result.json
+#: hrms/hr/doctype/travel_request/travel_request.json
 #: hrms/payroll/doctype/additional_salary/additional_salary.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/payroll/doctype/employee_benefit_application/employee_benefit_application.json
@@ -10693,7 +10713,7 @@ msgstr "A une date d’expiration"
 
 #: dokosrh/src/components/analytics/HeadcountTab.vue:51
 #: dokosrh/src/data/areas/analytics.js:19
-#: dokosrh/src/data/sidebar.js:170
+#: dokosrh/src/data/sidebar.js:153
 #: hrms/hr/report/headcount_movements/headcount_movements.py:154
 msgid "Headcount"
 msgstr "Effectif"
@@ -10921,7 +10941,7 @@ msgstr "Jours fériés de la semaine."
 
 #. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
-#: dokosrh/src/data/sidebar.js:177
+#: dokosrh/src/data/sidebar.js:160
 #: dokosrh/src/pages/Home.vue:80
 #: frontend/src/components/BottomTabs.vue:44
 #: hrms/expenses/sidebar/expenses/expenses.json
@@ -10974,7 +10994,7 @@ msgstr "Taux horaire"
 #: dokosrh/src/data/areas/attendance.js:178
 #: dokosrh/src/data/recordViews.js:212
 #: dokosrh/src/data/recordViews.js:281
-#: dokosrh/src/data/sidebar.js:98
+#: dokosrh/src/data/sidebar.js:94
 #: hrms/hr/doctype/training_result_employee/training_result_employee.json
 #: hrms/hr/page/resource_planning_view/resource_calendar.js:188
 #: hrms/hr/page/resource_planning_view/resource_calendar.js:189
@@ -11785,7 +11805,7 @@ msgstr "Intervieweurs & retours"
 #: dokosrh/src/data/recordViews.js:352
 #: dokosrh/src/data/recordViews.js:371
 #: dokosrh/src/data/recordViews.js:380
-#: dokosrh/src/data/sidebar.js:69
+#: dokosrh/src/data/sidebar.js:66
 msgid "Interviews"
 msgstr "Entretiens"
 
@@ -11837,7 +11857,7 @@ msgstr "Salaire additionnel invalide"
 msgid "Invalid Arrear Component"
 msgstr "Composant d'arriérés invalide"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.py:528
+#: hrms/payroll/doctype/salary_structure/salary_structure.py:529
 msgid "Invalid Benefit Amounts"
 msgstr "Montants d'avantages invalides"
 
@@ -12240,7 +12260,7 @@ msgid "Job Offer {0} already exists for {1}"
 msgstr "L'Offre d'emploi {0} existe déjà pour {1}"
 
 #: dokosrh/src/data/areas/recruitment.js:273
-#: dokosrh/src/data/sidebar.js:70
+#: dokosrh/src/data/sidebar.js:67
 msgid "Job Offers"
 msgstr "Propositions d'embauche"
 
@@ -12286,7 +12306,7 @@ msgstr "Modèle d'offre d'emploi"
 #. Name of the Number Card'Job Openings'
 #. Label of a number card in the Recruitment Workspace
 #: dokosrh/src/data/areas/recruitment.js:130
-#: dokosrh/src/data/sidebar.js:67
+#: dokosrh/src/data/sidebar.js:64
 #: hrms/hr/number_card/job_openings/job_openings.json
 #: hrms/recruitment/workspace/recruitment/recruitment.json
 #: hrms/www/jobs/index.html:2
@@ -13402,7 +13422,7 @@ msgstr "Plaque d'immatriculation"
 msgid "Lifecycle"
 msgstr "Cycle de vie"
 
-#: dokosrh/src/data/sidebar.js:81
+#: dokosrh/src/data/sidebar.js:78
 msgid "Lifecycle Dashboard"
 msgstr "Tableau de bord du cycle de vie"
 
@@ -13612,6 +13632,11 @@ msgstr "Type d'enregistrement"
 msgid "Log Type is required for check-ins falling in the shift: {0}."
 msgstr "Le type de journal est obligatoire pour les enregistrements entrants du quart: {0}"
 
+#: frontend/src/components/EmployeeCheckinItem.vue:6
+#, python-brace-format
+msgid "Log Type: {0}"
+msgstr "Type de journal : {0}"
+
 #: dokosrh/src/data/userMenu.js:37
 msgid "Log out"
 msgstr "Se déconnecter"
@@ -13716,7 +13741,7 @@ msgid "Manager"
 msgstr "Responsable"
 
 #: dokosrh/src/components/dashboard/ManagerDashboard.vue:104
-#: dokosrh/src/data/sidebar.js:40
+#: dokosrh/src/data/sidebar.js:37
 msgid "Manager Dashboard"
 msgstr "Tableau de bord manager"
 
@@ -14377,20 +14402,15 @@ msgstr "Mon compte"
 msgid "My Advances"
 msgstr "Mes avances"
 
-#: frontend/src/views/expense_claim/List.vue:19
+#: frontend/src/views/expense_claim/List.vue:24
 msgid "My Claims"
 msgstr "Mes demandes"
 
-#: dokosrh/src/data/sidebar.js:27
+#: dokosrh/src/data/sidebar.js:25
 #: dokosrh/src/pages/MyDocuments.vue:65
 msgid "My Documents"
 msgstr "Mes Documents"
 
-#: dokosrh/src/data/sidebar.js:26
-msgid "My Expenses"
-msgstr "Mes Dépenses"
-
-#: dokosrh/src/data/sidebar.js:28
 #: dokosrh/src/pages/Home.vue:69
 msgid "My HR Requests"
 msgstr "Mes Demandes RH"
@@ -14417,17 +14437,13 @@ msgstr "Mes demandes"
 msgid "My Space"
 msgstr "Mon Espace"
 
-#: dokosrh/src/data/sidebar.js:41
+#: dokosrh/src/data/sidebar.js:38
 msgid "My Team"
 msgstr "Mon Equipe"
 
-#: dokosrh/src/data/sidebar.js:25
-msgid "My Time"
-msgstr "Ma Présence"
-
 #: dokosrh/src/data/areas/employeeTraining.js:9
 #: dokosrh/src/data/areas/employeeTraining.js:13
-#: dokosrh/src/data/sidebar.js:29
+#: dokosrh/src/data/sidebar.js:26
 #: dokosrh/src/pages/Home.vue:68
 msgid "My Training"
 msgstr "Mes Formations"
@@ -15991,7 +16007,7 @@ msgstr "Sur site"
 #: dokosrh/src/data/recordViews.js:425
 #: dokosrh/src/data/recordViews.js:509
 #: dokosrh/src/data/recordViews.js:535
-#: dokosrh/src/data/sidebar.js:82
+#: dokosrh/src/data/sidebar.js:79
 #: dokosrh/src/pages/ApplicantDetail.vue:959
 #: dokosrh/src/pages/OnboardingDetail.vue:105
 msgid "Onboarding"
@@ -16448,7 +16464,7 @@ msgstr "Chevauchement d'horaires"
 #. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: dokosrh/src/data/areas/attendance.js:160
-#: dokosrh/src/data/sidebar.js:99
+#: dokosrh/src/data/sidebar.js:95
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/shift_type/shift_type.json
 #: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
@@ -17182,7 +17198,7 @@ msgstr "Demandes en attente"
 #: dokosrh/src/data/areas/people.js:14
 #: dokosrh/src/data/areas/people.js:19
 #: dokosrh/src/data/areas/people.js:40
-#: dokosrh/src/data/sidebar.js:48
+#: dokosrh/src/data/sidebar.js:45
 msgid "People"
 msgstr "Employés"
 
@@ -17227,7 +17243,7 @@ msgstr "Pourcentage (%)"
 #: dokosrh/src/components/talent/NineBoxTab.vue:148
 #: dokosrh/src/data/areas/performance.js:10
 #: dokosrh/src/data/recordViews.js:885
-#: dokosrh/src/data/sidebar.js:133
+#: dokosrh/src/data/sidebar.js:128
 #: hrms/desktop_icon/performance.json
 #: hrms/hr/doctype/talent_review/talent_review.json
 #: hrms/performance/sidebar/performance/performance.json
@@ -17786,6 +17802,7 @@ msgstr "Date de publication"
 #. Label of the posting_date (Date) field in DocType 'Salary Slip'
 #. Label of the posting_date (Date) field in DocType 'Salary Withholding'
 #: frontend/src/views/employee_advance/List.vue:63
+#: frontend/src/views/expense_claim/List.vue:65
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 #: hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json
@@ -18535,8 +18552,8 @@ msgstr "Coût de recouvrement"
 #. Name of a Workspace
 #. Title of a Workspace Sidebar
 #: dokosrh/src/data/areas/recruitment.js:21
-#: dokosrh/src/data/sidebar.js:61
-#: dokosrh/src/data/sidebar.js:66
+#: dokosrh/src/data/sidebar.js:58
+#: dokosrh/src/data/sidebar.js:63
 #: hrms/desktop_icon/recruitment.json
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 #: hrms/public/js/setup_wizard.js:101
@@ -18999,7 +19016,7 @@ msgstr "Ligne hiérarchique mise à jour"
 #. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: dokosrh/src/data/areas/analytics.js:20
-#: dokosrh/src/data/sidebar.js:171
+#: dokosrh/src/data/sidebar.js:154
 #: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/doctype/leave_application/leave_application_dashboard.py:8
 #: hrms/leaves/sidebar/leaves/leaves.json
@@ -19722,7 +19739,7 @@ msgstr "Type de composante salariale"
 msgid "Salary Component for timesheet based payroll."
 msgstr "Composante de paie pour la rémunération basée sur la feuille de temps"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.py:501
+#: hrms/payroll/doctype/salary_structure/salary_structure.py:502
 #, python-brace-format
 msgid "Salary Component {0} cannot be selected more than once in Employee Benefits"
 msgstr "Le composant de salaire {0} ne peut pas être sélectionné plus d'une fois dans les avantages employés"
@@ -20624,7 +20641,7 @@ msgid "Separation Templates"
 msgstr "Modèles de départ"
 
 #: dokosrh/src/data/areas/lifecycle.js:119
-#: dokosrh/src/data/sidebar.js:83
+#: dokosrh/src/data/sidebar.js:80
 msgid "Separations"
 msgstr "Départs"
 
@@ -21090,6 +21107,10 @@ msgstr "Approbateur de demande de poste"
 msgid "Shift Request Filters"
 msgstr "Filtres pour les demande de quart"
 
+#: frontend/src/views/attendance/ShiftRequestList.vue:5
+msgid "Shift Request History"
+msgstr "Historique des demandes de vacation"
+
 #: dokosrh/src/data/areas/attendance.js:117
 msgid "Shift Requests"
 msgstr "Demandes de changement d'horaires"
@@ -21228,7 +21249,7 @@ msgstr "Demandes de changement d'horaires"
 msgid "Shift type"
 msgstr "Type d'horaire"
 
-#: dokosrh/src/data/sidebar.js:97
+#: dokosrh/src/data/sidebar.js:93
 msgid "Shifts"
 msgstr "Postes"
 
@@ -21396,7 +21417,7 @@ msgstr "La compétence {0} est renseignée plusieurs fois dans les compétences 
 #: dokosrh/src/data/areas/skills.js:15
 #: dokosrh/src/data/areas/skills.js:21
 #: dokosrh/src/data/areas/skills.js:100
-#: dokosrh/src/data/sidebar.js:147
+#: dokosrh/src/data/sidebar.js:142
 #: hrms/hr/doctype/employee_skill_map/employee_skill_map.json
 #: hrms/setup.py:157
 msgid "Skills"
@@ -21724,6 +21745,7 @@ msgstr "Composante statistique"
 #: dokosrh/src/data/recordViews.js:1108
 #: frontend/src/views/attendance/ShiftRequestList.vue:36
 #: frontend/src/views/employee_advance/List.vue:48
+#: frontend/src/views/expense_claim/List.vue:50
 #: frontend/src/views/leave/List.vue:35
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
 #: hrms/hr/doctype/attendance/attendance.json
@@ -22015,10 +22037,6 @@ msgstr "Succès"
 msgid "Successfully created {0} for employees:"
 msgstr "{0} créé·e avec succès pour pour les employés:"
 
-#: dokosrh/src/data/sidebar.js:158
-msgid "Succession"
-msgstr "Gestion des successions"
-
 #. Name of a DocType
 #: hrms/hr/doctype/succession_candidate/succession_candidate.json
 msgid "Succession Candidate"
@@ -22233,10 +22251,6 @@ msgstr "Pris"
 msgid "Taken this year"
 msgstr "Pris cette année"
 
-#: dokosrh/src/data/sidebar.js:153
-msgid "Talent"
-msgstr "Talents"
-
 #. Name of a DocType
 #: hrms/hr/doctype/talent_pool/talent_pool.json
 msgid "Talent Pool"
@@ -22248,7 +22262,6 @@ msgid "Talent Pool Member"
 msgstr "Membre du vivier de talents"
 
 #: dokosrh/src/data/areas/talent.js:87
-#: dokosrh/src/data/sidebar.js:159
 msgid "Talent Pools"
 msgstr "Viviers de talents"
 
@@ -22425,7 +22438,7 @@ msgid "Taxi"
 msgstr "Taxi"
 
 #: dokosrh/src/components/dashboard/ManagerDashboard.vue:51
-#: dokosrh/src/data/sidebar.js:35
+#: dokosrh/src/data/sidebar.js:32
 #: dokosrh/src/pages/Home.vue:194
 msgid "Team"
 msgstr "Équipe"
@@ -22434,7 +22447,7 @@ msgstr "Équipe"
 msgid "Team Advances"
 msgstr "Avances de l'équipe"
 
-#: frontend/src/views/expense_claim/List.vue:19
+#: frontend/src/views/expense_claim/List.vue:24
 msgid "Team Claims"
 msgstr "Demandes de l'équipe"
 
@@ -22892,7 +22905,7 @@ msgstr "Lie cette évaluation à une campagne d'évaluation afin de pouvoir comp
 msgid "Time"
 msgstr "Temps"
 
-#: dokosrh/src/data/sidebar.js:90
+#: dokosrh/src/data/sidebar.js:86
 msgid "Time & Absence"
 msgstr "Temps et absences"
 
@@ -23083,7 +23096,7 @@ msgid "To Date"
 msgstr "Date de fin"
 
 #: frontend/src/views/attendance/AttendanceRequestForm.vue:93
-#: frontend/src/views/attendance/ShiftRequestForm.vue:90
+#: frontend/src/views/attendance/ShiftRequestForm.vue:91
 #: frontend/src/views/leave/Form.vue:206
 msgid "To Date cannot be before From Date"
 msgstr "La date de fin ne peut pas être antérieure à la date de début"
@@ -23627,7 +23640,7 @@ msgstr "Le total des congés alloués ne peut pas dépasser l'allocation annuell
 msgid "Total leaves allocated is mandatory for Leave Type {0}"
 msgstr "Le nombre total de congés alloués est obligatoire pour le type de congé {0}"
 
-#: hrms/payroll/doctype/salary_structure/salary_structure.py:525
+#: hrms/payroll/doctype/salary_structure/salary_structure.py:526
 #, python-brace-format
 msgid "Total of all employee benefits cannot be greater that Max Benefits Amount {0}"
 msgstr "Le total de tous les avantages employé ne peut pas être supérieur au montant maximum des avantages {0}"
@@ -23728,8 +23741,8 @@ msgstr "Nom du formateur"
 
 #. Label of the training (Link) field in DocType 'Employee Training'
 #: dokosrh/src/data/areas/training.js:21
+#: dokosrh/src/data/sidebar.js:114
 #: dokosrh/src/data/sidebar.js:119
-#: dokosrh/src/data/sidebar.js:124
 #: hrms/hr/doctype/employee_training/employee_training.json
 #: hrms/overrides/dashboard_overrides.py:57
 #: hrms/regional/france/hr/professional_review.py:33
@@ -23790,7 +23803,7 @@ msgstr "Retour d'Expérience sur la Formation"
 msgid "Training Need"
 msgstr "Besoin de formation"
 
-#: dokosrh/src/data/sidebar.js:125
+#: dokosrh/src/data/sidebar.js:120
 msgid "Training Needs"
 msgstr "Besoins de formation"
 
@@ -23808,7 +23821,7 @@ msgstr "Plan de formation"
 msgid "Training Plan Item"
 msgstr "Ligne du plan de formation"
 
-#: dokosrh/src/data/sidebar.js:126
+#: dokosrh/src/data/sidebar.js:121
 msgid "Training Plans"
 msgstr "Plans de formation"
 
@@ -23868,7 +23881,7 @@ msgstr "Résultat de la Formation"
 msgid "Training Result Employee"
 msgstr "Résultat de la Formation – Employé"
 
-#: dokosrh/src/data/sidebar.js:127
+#: dokosrh/src/data/sidebar.js:122
 msgid "Training Sessions"
 msgstr "Sessions de formation"
 
@@ -24019,7 +24032,6 @@ msgstr "Mutations (ce mois)"
 
 #. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
-#: dokosrh/src/data/sidebar.js:112
 #: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/regional/france/hr/expense_types.py:10
 #: hrms/setup.py:476
@@ -24157,6 +24169,10 @@ msgstr "Impossible de charger les détails d'allocation de congés pour le momen
 #: dokosrh/src/components/recruitment/OnboardingBoard.vue:87
 msgid "Unable to load onboarding."
 msgstr "Impossible de charger les intégrations."
+
+#: frontend/src/components/CheckInPanel.vue:139
+msgid "Unable to retrieve your location"
+msgstr "Impossible de récupérer votre position"
 
 #: dokosrh/src/pages/ApplicantDetail.vue:297
 msgid "Unable to schedule the interview."
@@ -24687,10 +24703,6 @@ msgstr "Service associé à un véhicule"
 msgid "Vehicle Service Items"
 msgstr "Services associés aux véhicules"
 
-#: dokosrh/src/data/sidebar.js:113
-msgid "Vehicles"
-msgstr "Véhicules"
-
 #: frontend/src/views/Login.vue:123
 msgid "Verify"
 msgstr "Vérifier"
@@ -24717,6 +24729,10 @@ msgstr "Voir tout"
 #: dokosrh/src/components/interview/InterviewDetail.vue:967
 msgid "View CV"
 msgstr "Voir le CV"
+
+#: frontend/src/utils/pushNotifications.js:25
+msgid "View Details"
+msgstr "Voir les détails"
 
 #: hrms/hr/doctype/expense_claim/expense_claim.js:221
 msgid "View Exchange Gain/Loss Journals"
@@ -24747,6 +24763,7 @@ msgstr "Voir l'historique des congés"
 msgid "View Ledger"
 msgstr "Voir le grand livre"
 
+#: frontend/src/components/CheckInPanel.vue:12
 #: frontend/src/components/RequestList.vue:27
 #: frontend/src/views/expense_claim/Dashboard.vue:41
 msgid "View List"
@@ -25629,6 +25646,14 @@ msgstr "échéance le"
 #: hrms/hr/doctype/daily_work_summary_group_user/daily_work_summary_group_user.json
 msgid "email"
 msgstr "e-mail"
+
+#: frontend/src/components/FormView.vue:656
+msgid "field is mandatory"
+msgstr "ce champ est obligatoire"
+
+#: frontend/src/components/FormView.vue:656
+msgid "fields are mandatory"
+msgstr "ces champs sont obligatoires"
 
 #: hrms/public/js/templates/employees_with_unmarked_attendance.html:6
 msgid "for details."
