@@ -37,6 +37,12 @@ patches.txt
   cleanup, ...). A port that appends a new upstream patch by rewriting the file tail can
   drop the whole block (MR !2633, ft-pr-4948 and MR !2744 all did exactly this), so a fresh
   dokos install would never run them  -> HERE (TestPatchesTxtDokosBlock)
+- Every entry must resolve to an importable module: a conflict resolution that keeps the
+  "ours" side of a patches.txt hunk can drag in a patch line whose module only exists on
+  another, unmerged branch (ft-pr-5236 pulled in
+  `v16_0.enable_multi_currency_expense_claim_for_existing_users`, which at the time lived
+  only on the unmerged ft-pr-5219), and `bench migrate` then dies on the first site
+  -> HERE (TestPatchesTxtDokosBlock)
 - `hrms.patches.dokos.v5_0.sync_permission_type_columns` must stay registered *first* in
   `[post_model_sync]`: it repairs Custom DocPerm / DocPerm / DocShare when a Permission Type
   column is in the meta but missing from the table, which otherwise breaks every patch below
@@ -137,6 +143,7 @@ PWA frontend translations (frontend/src)
   -> HERE (TestPwaTranslationBindingDokos)
 """
 
+import importlib.util
 import os
 import re
 from typing import ClassVar
@@ -484,6 +491,21 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 			self.REPAIR_PATCH,
 			f"{self.REPAIR_PATCH} must be the first [post_model_sync] patch, got {patches[0]}.",
 		)
+
+	def test_every_patch_entry_is_importable(self):
+		"""@dokos: a patches.txt entry whose module does not exist kills `bench migrate` on
+		every site. Conflict resolutions on the file tail (where the #@dokos block lives) are
+		the usual source: ft-pr-5236 kept the "ours" side of a hunk and dragged in
+		v16_0.enable_multi_currency_expense_claim_for_existing_users, a patch that only exists
+		on the unmerged ft-pr-5219 branch."""
+		for entry in self._entries():
+			if not entry or entry.startswith("[") or entry.startswith("execute:"):
+				continue
+
+			self.assertIsNotNone(
+				importlib.util.find_spec(entry),
+				f"patches.txt registers {entry}, but that module does not exist.",
+			)
 
 	def test_dokos_block_present(self):
 		patches_txt = os.path.join(os.path.dirname(hrms.__file__), "patches.txt")
