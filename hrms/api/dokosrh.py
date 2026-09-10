@@ -3341,31 +3341,23 @@ def get_job_openings(
 
 @frappe.whitelist()
 def get_manager_summary():
-	user = frappe.session.user
+	employee = _require_employee()
 
-	employee = frappe.db.get_value(
-		"Employee",
-		{"user_id": user},
-		["name", "employee_name", "department"],
-		as_dict=True,
-	)
+	visible = _visible_employee_names()
+	if visible is not None:
+		team_members = [e for e in visible if e != employee]
+	else:
+		team_members = frappe.get_all(
+			"Employee",
+			filters={"status": "Active", "name": ["!=", employee]},
+			pluck="name",
+		)
 
-	if not employee:
-		return {
-			"team_members": 0,
-			"present_today": 0,
-			"on_leave_today": 0,
-			"pending_approvals": 0,
-		}
-
-	team_members = frappe.get_all(
-		"Employee",
-		filters={
-			"reports_to": employee.name,
-			"status": "Active",
-		},
-		pluck="name",
-	)
+	if not team_members:
+		frappe.throw(
+			frappe._("You are not a manager. No team members report to you."),
+			frappe.PermissionError,
+		)
 
 	return {
 		"team_members": len(team_members),
@@ -3377,6 +3369,8 @@ def get_manager_summary():
 
 @frappe.whitelist()
 def get_hr_summary():
+	_assert_hr_area()
+
 	return {
 		"active_employees": frappe.db.count(
 			"Employee",
@@ -3420,27 +3414,7 @@ def get_hr_summary():
 def get_my_training() -> dict:
 	"""Return the current employee's training journey."""
 
-	employee = frappe.db.get_value(
-		"Employee",
-		{"user_id": frappe.session.user},
-		["name", "employee_name"],
-		as_dict=True,
-	)
-
-	if not employee:
-		return {
-			"employee": None,
-			"upcoming": [],
-			"ongoing": [],
-			"completed": [],
-			"lms_available": lms.is_available(),
-			"stats": {
-				"this_year": 0,
-				"upcoming": 0,
-				"to_evaluate": 0,
-				"catalog": 0,
-			},
-		}
+	employee = _require_employee()
 
 	events = frappe.db.sql(
 		"""
@@ -3472,7 +3446,7 @@ def get_my_training() -> dict:
         ORDER BY te.start_time DESC
         """,
 		{
-			"employee": employee.name,
+			"employee": employee,
 		},
 		as_dict=True,
 	)
@@ -3529,8 +3503,12 @@ def get_my_training() -> dict:
 		{"status": "Scheduled"},
 	)
 
+	employee_doc = frappe.db.get_value(
+		"Employee", employee, ["name", "employee_name"], as_dict=True
+	)
+
 	return {
-		"employee": employee,
+		"employee": employee_doc,
 		"upcoming": upcoming,
 		"ongoing": ongoing,
 		"completed": completed,
