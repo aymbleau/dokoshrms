@@ -383,9 +383,12 @@ class ShiftType(Document):
 		# wait `absent_buffer_days` days after the shift ends before auto-marking absent, to leave
 		# room for manual attendance records; 0 marks absent the same day, right after the shift ends
 		buffer_days = cint(self.absent_buffer_days)
-		prev_shift = get_employee_shift(
-			employee, last_shift_time - timedelta(days=buffer_days), True, "reverse"
-		)
+		ref_time = last_shift_time - timedelta(days=buffer_days)
+		prev_shift = get_employee_shift(employee, ref_time, True, "reverse")
+		if prev_shift and prev_shift.shift_type.name != self.name:
+			# an overlapping assignment may have won resolution; prefer this shift if also scheduled then
+			prev_shift = self.get_scheduled_shift_at(employee, ref_time) or prev_shift
+
 		if prev_shift and prev_shift.shift_type.name == self.name:
 			end_date = (
 				min(prev_shift.start_datetime.date(), relieving_date)
