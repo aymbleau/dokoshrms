@@ -14,7 +14,12 @@ from frappe.utils.nestedset import get_descendants_of
 
 # Roles that see every employee, regardless of hierarchy. Mirrors the SPA's
 # session.isHR (HR_ROLES in dokosrh/src/data/session.js).
-_FULL_ACCESS_ROLES = ("HR Manager", "HR User")
+# Exported as HR_ROLES for use by frontend (via get_current_user_info) and
+# other backend modules (e.g. employee_document).
+HR_ROLES = ("HR Manager", "HR User")
+
+# Backward compatibility alias for existing imports
+_FULL_ACCESS_ROLES = HR_ROLES
 
 
 def _session_employee() -> str | None:
@@ -28,6 +33,7 @@ def _require_employee() -> str:
 	if not employee:
 		frappe.throw(
 			frappe._("No Employee is linked to your user account. Ask an administrator to set one up."),
+			frappe.PermissionError,
 			title=frappe._("Action unavailable"),
 		)
 	return employee
@@ -37,7 +43,7 @@ def _sees_all_employees() -> bool:
 	"""Whether the session user sees all employees (Administrator / HR Manager / HR User)."""
 	if frappe.session.user == "Administrator":
 		return True
-	return any(role in _FULL_ACCESS_ROLES for role in frappe.get_roles())
+	return any(role in HR_ROLES for role in frappe.get_roles())
 
 
 def _visible_employee_names() -> list[str] | None:

@@ -3343,14 +3343,15 @@ def get_job_openings(
 def get_manager_summary():
 	employee = _require_employee()
 
-	team_members = frappe.get_all(
-		"Employee",
-		filters={
-			"reports_to": employee,
-			"status": "Active",
-		},
-		pluck="name",
-	)
+	visible = _visible_employee_names()
+	if visible is not None:
+		team_members = [e for e in visible if e != employee]
+	else:
+		team_members = frappe.get_all(
+			"Employee",
+			filters={"status": "Active", "name": ["!=", employee]},
+			pluck="name",
+		)
 
 	if not team_members:
 		frappe.throw(
