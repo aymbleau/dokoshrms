@@ -6,6 +6,29 @@
 This module centralizes the core security primitives used across HRMS API modules
 to avoid circular dependencies and duplication. It contains only the fundamental
 access-control helpers — not domain-specific business logic.
+
+ARCHITECTURAL DECISION — Manager Authorization Model (Option A)
+===============================================================
+
+The explicit Frappe role "Manager" is the SOLE source of authority for accessing
+Manager features (endpoints, routes, UI surfaces).
+
+Employee.reports_to hierarchy serves ONLY to determine:
+- organizational structure
+- team membership (who reports to whom)
+- visible employee scope (subtree for drill-down)
+- data displayed in Manager features
+
+It is NEVER an authorization mechanism.
+
+Implications:
+- An Employee with subordinates but NO "Manager" role has NO Manager permissions.
+- A user WITH "Manager" role but ZERO subordinates HAS Manager permissions.
+- "HR Manager" does NOT imply "Manager" (and vice versa).
+- An HR team lead holds BOTH "Manager" AND "HR Manager" explicitly.
+- No automatic derivation from reports_to, subordinate count, or visible employees.
+
+This separation is intentional and must be preserved.
 """
 
 import frappe
@@ -20,6 +43,10 @@ HR_ROLES = ("HR Manager", "HR User")
 
 # Backward compatibility alias for existing imports
 _FULL_ACCESS_ROLES = HR_ROLES
+
+# Explicit Manager role — the ONLY authorization source for Manager features.
+# See module docstring for the architectural decision (Option A).
+MANAGER_ROLE = "Manager"
 
 
 def _session_employee() -> str | None:
@@ -44,6 +71,29 @@ def _sees_all_employees() -> bool:
 	if frappe.session.user == "Administrator":
 		return True
 	return any(role in HR_ROLES for role in frappe.get_roles())
+
+
+def _is_manager() -> bool:
+	"""Whether the session user holds the explicit Manager role.
+
+	This is the SOLE authorization check for Manager features.
+	Hierarchy (reports_to, subordinates) is NEVER used for authorization.
+	"""
+	return MANAGER_ROLE in frappe.get_roles()
+
+
+def _assert_is_manager() -> None:
+	"""Gate Manager-only endpoints: raise PermissionError if caller lacks Manager role.
+
+	This must be used by all Manager endpoints (get_manager_summary, etc.)
+	and must NOT depend on hierarchy or team size.
+	"""
+	if not _is_manager():
+		frappe.throw(
+			frappe._("Manager role is required to access this resource."),
+			frappe.PermissionError,
+			title=frappe._("Manager access required"),
+		)
 
 
 def _visible_employee_names() -> list[str] | None:
