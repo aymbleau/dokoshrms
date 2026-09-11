@@ -27,14 +27,19 @@ from hrms.api.dokosrh import (
 	get_expenses_summary,
 	get_hr_analytics,
 	get_hr_reports,
+	get_hr_summary,
 	get_leaves_summary,
 	get_lifecycle_summary,
 	get_list_view_fields,
+	get_manager_summary,
+	get_my_training,
 	get_nine_box,
+	get_onboarding_dashboard,
 	get_org_children,
 	get_people_summary,
 	get_performance_summary,
 	get_profile_settings,
+	get_recruitment_pipeline,
 	get_record,
 	get_record_figures,
 	get_recruitment_summary,
@@ -459,6 +464,47 @@ class TestDokosRHVisibility(FrappeTestCase):
 		frappe.set_user(self.rep2_user)
 		self.assertIsNone(get_dashboard()["team"])
 
+	# -- get_manager_summary --------------------------------------------------
+
+	def test_get_manager_summary_no_employee(self):
+		"""User without linked Employee must get PermissionError."""
+		user = _make_user(f"{PREFIX}noemp@example.com", ["Employee"])
+		frappe.set_user(user)
+		with self.assertRaises(frappe.PermissionError):
+			get_manager_summary()
+
+	def test_get_manager_summary_non_manager(self):
+		"""Employee without reports_to (leaf) must get PermissionError."""
+		frappe.set_user(self.rep2_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_manager_summary()
+
+	def test_get_manager_summary_manager(self):
+		"""Manager gets team member count."""
+		frappe.set_user(self.mgr_user)
+		result = get_manager_summary()
+		self.assertEqual(result["team_members"], 2)  # rep1 and rep2
+
+	# -- get_my_training ------------------------------------------------------
+
+	def test_get_my_training_no_employee(self):
+		"""User without linked Employee must get PermissionError."""
+		user = _make_user(f"{PREFIX}noemp2@example.com", ["Employee"])
+		frappe.set_user(user)
+		with self.assertRaises(frappe.PermissionError):
+			get_my_training()
+
+	def test_get_my_training_with_employee(self):
+		"""Employee gets their training journey (empty if no trainings)."""
+		frappe.set_user(self.mgr_user)
+		result = get_my_training()
+		self.assertIsNotNone(result["employee"])
+		self.assertEqual(result["employee"]["name"], self.mgr)
+		self.assertIn("upcoming", result)
+		self.assertIn("ongoing", result)
+		self.assertIn("completed", result)
+		self.assertIn("stats", result)
+
 	# -- set_reports_to (org-chart drag-and-drop) ---------------------------
 
 	def test_set_reports_to_by_hr(self):
@@ -876,3 +922,68 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 		frappe.set_user("Administrator")
 		with self.assertRaises(frappe.PermissionError):
 			save_area_doc("User", values={"first_name": "Nope"})
+
+
+class TestDokosRHAreaProtections(FrappeTestCase):
+	"""Verify that HR-area backend endpoints reject non-HR callers."""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		company = _company()
+
+		cls.hr_user = _make_user(f"{PREFIX}area-hr@example.com", ["Employee", "HR User"])
+		cls.emp_user = _make_user(f"{PREFIX}area-emp@example.com", ["Employee"])
+
+		cls.hr_employee = _make_employee(cls.hr_user, company)
+		cls.emp_employee = _make_employee(cls.emp_user, company)
+		frappe.db.commit()  # nosemgrep
+
+	def tearDown(self):
+		frappe.set_user("Administrator")
+
+	# -- get_onboarding_dashboard -------------------------------------------
+
+	def test_onboarding_dashboard_hr(self):
+		frappe.set_user(self.hr_user)
+		result = get_onboarding_dashboard()
+		self.assertIsInstance(result, dict)
+		self.assertIn("onboardings", result)
+		self.assertIn("pipeline", result)
+
+	def test_onboarding_dashboard_employee(self):
+		frappe.set_user(self.emp_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_onboarding_dashboard()
+
+	# -- get_recruitment_pipeline -------------------------------------------
+
+	def test_recruitment_pipeline_hr(self):
+		frappe.set_user(self.hr_user)
+		result = get_recruitment_pipeline()
+		self.assertIsInstance(result, dict)
+		self.assertIn("pipeline", result)
+
+	def test_recruitment_pipeline_employee(self):
+		frappe.set_user(self.emp_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_recruitment_pipeline()
+
+	# -- get_hr_summary -------------------------------------------------------
+
+	def test_hr_summary_employee(self):
+		"""Plain Employee must get PermissionError."""
+		frappe.set_user(self.emp_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_hr_summary()
+
+	def test_hr_summary_hr_user(self):
+		"""HR User gets HR summary."""
+		frappe.set_user(self.hr_user)
+		result = get_hr_summary()
+		self.assertIn("active_employees", result)
+		self.assertIn("open_applicants", result)
+		self.assertIn("active_onboardings", result)
+		self.assertIn("pending_actions", result)
+		self.assertIn("overdue_actions", result)
+		self.assertIsInstance(result["active_employees"], int)
