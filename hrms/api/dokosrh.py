@@ -2933,6 +2933,7 @@ def get_talent_summary() -> dict:
 
 @frappe.whitelist()
 def get_onboarding_dashboard():
+	_assert_hr_area()
 	onboardings = frappe.get_all(
 		"Employee Onboarding",
 		fields=[
@@ -2981,6 +2982,7 @@ def get_onboarding_dashboard():
 
 @frappe.whitelist()
 def get_recruitment_pipeline():
+	_assert_hr_area()
 	applicants = frappe.get_all(
 		"Job Applicant",
 		fields=[
