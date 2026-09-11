@@ -46,8 +46,6 @@ export const employeeResource = createResource({
 	onError,
 });
 
-const HR_ROLES = ["HR Manager", "HR User"];
-
 // Optional chaining throughout: when a fetch fails (dead session) `data` stays null,
 // and a bare `.data.message` throws while rendering — blanking the page instead of
 // letting the redirect or an error state show.
@@ -58,11 +56,13 @@ export const session = reactive({
 	// Anyone with an HR role — and Administrator — gets the admin/approval surfaces.
 	// Mirrors the backend _sees_all_employees(), which special-cases Administrator;
 	// without this an admin without an explicit HR role sees none of the HR areas.
+	// HR roles are provided by the backend via get_current_user_info().hr_roles.
 	isHR: computed(() => {
 		const data = userResource.data?.message;
 		if (!data) return false;
 		if (data.name === "Administrator") return true;
-		return (data.roles || []).some((r) => HR_ROLES.includes(r));
+		const hrRoles = data.hr_roles || ["HR Manager", "HR User"];
+		return (data.roles || []).some((r) => hrRoles.includes(r));
 	}),
 });
 
