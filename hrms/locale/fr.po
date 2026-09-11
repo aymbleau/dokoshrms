@@ -7,15 +7,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-09-10 03:11+0000\n"
+"POT-Creation-Date: 2026-09-11 03:23+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
-"Language-Team: contact@frappe.io\n"
 "Language: fr\n"
+"Language-Team: contact@frappe.io\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
 #. Description of the 'Arrear Start Date' (Date) field in DocType 'Arrear'
@@ -2842,11 +2842,11 @@ msgstr "Note moyenne des compétences reconnues"
 msgid "Avg Feedback Score"
 msgstr "Score moyen lié aux commentaires"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:218
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:230
 msgid "Avg Utilization"
 msgstr "Usage moyen"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:224
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:236
 msgid "Avg Utilization (Billed Only)"
 msgstr "Usage moyen (Facturé uniquement)"
 
@@ -3034,7 +3034,7 @@ msgstr "Avantages"
 msgid "Bill Amount"
 msgstr "Montant facturé"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:249
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:261
 msgid "Billed Hours"
 msgstr "Heures facturées"
 
@@ -7930,7 +7930,7 @@ msgstr "Les enregistrements de l'employé sont créés en utilisant l'option sé
 msgid "Employee updated"
 msgstr "Employé mis à jour"
 
-#: hrms/hr/doctype/shift_type/shift_type.py:326
+#: hrms/hr/doctype/shift_type/shift_type.py:331
 msgid "Employee was marked Absent due to missing Employee Checkins."
 msgstr "L'employé a été marqué absent parce qu'il n'a pas effectué de contrôles."
 
@@ -7938,7 +7938,7 @@ msgstr "L'employé a été marqué absent parce qu'il n'a pas effectué de contr
 msgid "Employee was marked Absent for not meeting the working hours threshold."
 msgstr "L'employé a été marqué absent parce qu'il n'a pas atteint le seuil d'heures de travail."
 
-#: hrms/hr/doctype/shift_type/shift_type.py:461
+#: hrms/hr/doctype/shift_type/shift_type.py:476
 msgid "Employee was marked Absent for other half due to missing Employee Checkins."
 msgstr "L'employé a été marqué absent pour l'autre moitié en raison de pointages manquants."
 
@@ -11960,8 +11960,8 @@ msgstr "Période invalide"
 msgid "Invalid Reviewer"
 msgstr "Évaluateur invalide"
 
-#: hrms/hr/doctype/shift_type/shift_type.py:87
-#: hrms/hr/doctype/shift_type/shift_type.py:96
+#: hrms/hr/doctype/shift_type/shift_type.py:92
+#: hrms/hr/doctype/shift_type/shift_type.py:101
 msgid "Invalid Shift Times"
 msgstr "Heures de poste invalides"
 
@@ -13910,7 +13910,7 @@ msgstr "Enregistrer la présence comme {0} pour {1} aux dates sélectionnées ?"
 msgid "Mark attendance based on 'Employee Checkin' for Employees assigned to this shift."
 msgstr "Enregistrer les présences sur la base des 'Enregistrements des employés' pour les employés affectés à ce quart."
 
-#: hrms/hr/doctype/shift_type/shift_type.py:136
+#: hrms/hr/doctype/shift_type/shift_type.py:141
 msgid "Mark attendance for existing check-in/out logs before changing shift settings"
 msgstr "Marquer la présence pour les journaux de pointage existants avant de modifier les paramètres de poste"
 
@@ -15623,7 +15623,7 @@ msgstr "Sans produits laitiers"
 msgid "Non Taxable Earnings"
 msgstr "Revenus non taxables"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:250
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:262
 msgid "Non-Billed Hours"
 msgstr "Heures non facturées"
 
@@ -17492,7 +17492,7 @@ msgstr "Veuillez remplir Employé, Date de publication et Société avant de ré
 msgid "Please link this employee to a user to make an assignment."
 msgstr "Veuillez lier cet employé à un utilisateur pour faire une attribution"
 
-#: hrms/hr/doctype/shift_type/shift_type.py:97
+#: hrms/hr/doctype/shift_type/shift_type.py:102
 #, python-brace-format
 msgid "Please reduce {0} to avoid shift time overlapping with itself"
 msgstr "Veuillez réduire {0} pour éviter le chevauchement du temps de poste avec lui-même"
@@ -21674,7 +21674,7 @@ msgstr "Date de début: {0}"
 msgid "Start onboarding"
 msgstr "Démarrer l'onboarding"
 
-#: hrms/hr/doctype/shift_type/shift_type.py:88
+#: hrms/hr/doctype/shift_type/shift_type.py:93
 msgid "Start time and end time cannot be same."
 msgstr "L'heure de début et l'heure de fin ne peuvent pas être identiques."
 
@@ -23355,7 +23355,7 @@ msgstr "Total des candidats (ce mois)"
 msgid "Total Asset Recovery Cost"
 msgstr "Coût total de recouvrement des actifs"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:227
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:239
 #: hrms/hr/report/project_profitability/project_profitability.py:197
 msgid "Total Billed Hours"
 msgstr "Heures facturées totales"
@@ -23536,7 +23536,7 @@ msgstr "Remboursement total du prêt"
 msgid "Total Net Pay"
 msgstr "Salaire net total"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:228
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:240
 msgid "Total Non-Billed Hours"
 msgstr "Total des heures non facturées"
 
@@ -24299,7 +24299,7 @@ msgstr "Logs non liés"
 msgid "Unmarked Attendance for days"
 msgstr "Présence non enregistrée les jours suivants"
 
-#: hrms/hr/doctype/shift_type/shift_type.py:135
+#: hrms/hr/doctype/shift_type/shift_type.py:140
 msgid "Unmarked Check-in Logs Found"
 msgstr "Journaux de pointage non marqués trouvés"
 
@@ -24380,7 +24380,7 @@ msgstr "Transaction non réglées"
 msgid "Unsubmitted Appraisals"
 msgstr "Evaluation non validées"
 
-#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:251
+#: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:263
 msgid "Untracked Hours"
 msgstr "Heures non suivies"
 
@@ -26383,3 +26383,4 @@ msgstr "{} est invalide. Valeurs acceptées : {}"
 #, python-brace-format
 msgid "{} {} open for this position."
 msgstr "{} {}  ouverts pour ce poste."
+
