@@ -22,8 +22,6 @@ from hrms.api.security_utils import HR_ROLES
 # How far ahead an expiring document is reported, so there is time to renew it.
 EXPIRY_WARNING_DAYS = 60
 
-HR_ROLES = {"HR Manager", "HR User"}
-
 
 class EmployeeDocument(Document):
 	# begin: auto-generated types
@@ -87,7 +85,7 @@ def _session_employee() -> str | None:
 def _is_hr_user() -> bool:
 	if frappe.session.user == "Administrator":
 		return True
-	return bool(HR_ROLES & set(frappe.get_roles()))
+	return bool(set(HR_ROLES) & set(frappe.get_roles()))
 
 
 def _is_hr_manager() -> bool:
