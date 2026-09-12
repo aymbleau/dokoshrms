@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-09-11 03:22+0000\n"
+"POT-Creation-Date: 2026-09-12 03:12+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -7868,7 +7868,7 @@ msgstr "Vue d’ensemble du cycle de vie de l’employé"
 msgid "Employee name"
 msgstr "Nom de l'employé"
 
-#: hrms/api/__init__.py:107
+#: hrms/api/__init__.py:110
 msgid "Employee not found"
 msgstr "Employé introuvable"
 
@@ -9200,7 +9200,7 @@ msgstr "Echec de la suppression des valeurs par défaut pour le pays {0}/"
 msgid "Failed to download PDF"
 msgstr "Échec du téléchargement du PDF"
 
-#: hrms/api/__init__.py:911
+#: hrms/api/__init__.py:914
 #, python-brace-format
 msgid "Failed to download PDF: {0}"
 msgstr "Échec du téléchargement du PDF : {0}"
@@ -13855,7 +13855,7 @@ msgstr "Marquer la présence"
 msgid "Mark Auto Attendance on Holidays"
 msgstr "Enregistrer automatiquement les présences pendant les congés"
 
-#: frontend/src/views/Notifications.vue:49
+#: frontend/src/views/Notifications.vue:52
 msgid "Mark all as read"
 msgstr "Tout marquer comme lu"
 
@@ -15662,7 +15662,7 @@ msgid "Not enough data yet"
 msgstr "Pas encore assez de données"
 
 #: dokosrh/src/components/AppErrorState.vue:23
-#: hrms/api/__init__.py:99
+#: hrms/api/__init__.py:102
 #: hrms/hr/doctype/leave_application/leave_application.py:1801
 msgid "Not permitted"
 msgstr "Non autorisé"
@@ -15773,7 +15773,7 @@ msgstr "Période de Préavis"
 msgid "Notification Template"
 msgstr "Modèle de notification"
 
-#: frontend/src/views/Notifications.vue:17
+#: frontend/src/views/Notifications.vue:13
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -20876,7 +20876,7 @@ msgstr "Définir {0} pour les employés sélectionnés"
 #. Label of a Workspace Sidebar Item
 #: dokosrh/src/data/userMenu.js:31
 #: frontend/src/views/AppSettings.vue:17
-#: frontend/src/views/Notifications.vue:38
+#: frontend/src/views/Notifications.vue:41
 #: frontend/src/views/Profile.vue:86
 #: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
@@ -21297,6 +21297,10 @@ msgstr "Présélectionner"
 msgid "Shortlisted"
 msgstr "Présélectionné"
 
+#: frontend/src/views/Notifications.vue:31
+msgid "Show All"
+msgstr "Afficher tout"
+
 #: hrms/hr/doctype/job_applicant/job_applicant.js:89
 #: hrms/hr/doctype/job_offer/job_offer.js:51
 msgid "Show Employee"
@@ -21317,6 +21321,10 @@ msgstr "Afficher les congés de tous les membres du département dans le calendr
 #: hrms/payroll/doctype/salary_structure/salary_structure.js:210
 msgid "Show Salary Slip"
 msgstr "Afficher la Fiche de Salaire"
+
+#: frontend/src/views/Notifications.vue:31
+msgid "Show Unread"
+msgstr "Afficher les non lus"
 
 #: dokosrh/src/components/analytics/HeadcountTab.vue:129
 msgid "Show employees in"
@@ -25413,11 +25421,11 @@ msgstr "Vous ne pouvez planifier que jusqu'à {0} postes ouverts et un budget de
 msgid "You can only submit Leave Encashment for a valid encashment amount"
 msgstr "Vous pouvez uniquement valider un encaissement de congé pour un montant d'encaissement valide"
 
-#: hrms/api/__init__.py:977
+#: hrms/api/__init__.py:980
 msgid "You can only submit your own timesheets."
 msgstr "Vous ne pouvez soumettre que vos propres feuilles de temps."
 
-#: hrms/api/__init__.py:861
+#: hrms/api/__init__.py:864
 msgid "You can only upload JPG, PNG, PDF, TXT or Microsoft documents."
 msgstr "Vous ne pouvez télécharger que des documents JPG, PNG, PDF, TXT ou des documents Microsoft."
 
@@ -25455,7 +25463,7 @@ msgstr "Vous n'avez aucun collaborateur direct"
 msgid "You have no leaves allocated"
 msgstr "Aucun congé ne vous a été alloué"
 
-#: frontend/src/views/Notifications.vue:91
+#: frontend/src/views/Notifications.vue:94
 msgid "You have no notifications"
 msgstr "Vous n'avez aucune notification"
 
@@ -25466,6 +25474,10 @@ msgstr "Vous n’avez aucune évaluation de formation en attente."
 #: frontend/src/components/RequestList.vue:31
 msgid "You have no requests"
 msgstr "Vous n'avez aucune demande"
+
+#: frontend/src/views/Notifications.vue:94
+msgid "You have no unread notifications"
+msgstr "Vous n'avez aucune notification non lue"
 
 #: frontend/src/components/Holidays.vue:32
 msgid "You have no upcoming holidays"
@@ -26037,7 +26049,7 @@ msgstr "{0} Ligne #{1}: La formule est définie mais {2} est désactivé pour la
 msgid "{0} Row #{1}: {2} needs to be enabled for the formula to be considered."
 msgstr "{0} Ligne #{1}: {2} doit être activé pour que la formule soit prise en considération."
 
-#: frontend/src/views/Notifications.vue:27
+#: frontend/src/views/Notifications.vue:23
 #, python-brace-format
 msgid "{0} Unread"
 msgstr "{0} non lu(s)"
