@@ -3345,22 +3345,15 @@ def get_manager_summary():
 	"""Manager dashboard summary.
 
 	Authorization: explicit Manager role only (Option A).
-	Scope: team members via reports_to hierarchy (self + descendants, minus self).
+	Scope: team members via reports_to hierarchy (descendants only, self excluded).
 	A Manager with zero subordinates gets a valid response with team_members=0.
 	"""
 	_assert_is_manager()
 	employee = _require_employee()
 
-	visible = _visible_employee_names()
-	if visible is not None:
-		team_members = [e for e in visible if e != employee]
-	else:
-		# HR/Admin case (shouldn't happen due to _assert_is_manager, but safe fallback)
-		team_members = frappe.get_all(
-			"Employee",
-			filters={"status": "Active", "name": ["!=", employee]},
-			pluck="name",
-		)
+	# Manager scope is purely the reports_to subtree (descendants), NOT the HR visibility model.
+	# HR roles do not expand Manager scope.
+	team_members = get_descendants_of("Employee", employee)
 
 	return {
 		"team_members": len(team_members),
