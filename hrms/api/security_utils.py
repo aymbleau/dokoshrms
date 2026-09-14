@@ -6,6 +6,29 @@
 This module centralizes the core security primitives used across HRMS API modules
 to avoid circular dependencies and duplication. It contains only the fundamental
 access-control helpers — not domain-specific business logic.
+
+ARCHITECTURAL DECISION — Manager Authorization Model (Option A)
+===============================================================
+
+The explicit Frappe role "Manager" is the SOLE source of authority for accessing
+Manager features (endpoints, routes, UI surfaces).
+
+Employee.reports_to hierarchy serves ONLY to determine:
+- organizational structure
+- team membership (who reports to whom)
+- visible employee scope (subtree for drill-down)
+- data displayed in Manager features
+
+It is NEVER an authorization mechanism.
+
+Implications:
+- An Employee with subordinates but NO "Manager" role has NO Manager permissions.
+- A user WITH "Manager" role but ZERO subordinates HAS Manager permissions.
+- "HR Manager" does NOT imply "Manager" (and vice versa).
+- An HR team lead holds BOTH "Manager" AND "HR Manager" explicitly.
+- No automatic derivation from reports_to, subordinate count, or visible employees.
+
+This separation is intentional and must be preserved.
 """
 
 import frappe
@@ -21,10 +44,15 @@ HR_ROLES = ("HR Manager", "HR User")
 # Backward compatibility alias for existing imports
 _FULL_ACCESS_ROLES = HR_ROLES
 
+# Explicit Manager role — the ONLY authorization source for Manager features.
+# See module docstring for the architectural decision (Option A).
+MANAGER_ROLE = "Manager"
 
-def _session_employee() -> str | None:
-	"""Active Employee linked to the session user, or None."""
-	return frappe.db.get_value("Employee", {"user_id": frappe.session.user, "status": "Active"}, "name")
+
+def _session_employee(user: str | None = None) -> str | None:
+	"""Active Employee linked to the given user (or session user), or None."""
+	user = user or frappe.session.user
+	return frappe.db.get_value("Employee", {"user_id": user, "status": "Active"}, "name")
 
 
 def _require_employee() -> str:
@@ -39,23 +67,48 @@ def _require_employee() -> str:
 	return employee
 
 
-def _sees_all_employees() -> bool:
-	"""Whether the session user sees all employees (Administrator / HR Manager / HR User)."""
-	if frappe.session.user == "Administrator":
+def _sees_all_employees(user: str | None = None) -> bool:
+	"""Whether the given user (or session user) sees all employees (Administrator / HR Manager / HR User)."""
+	user = user or frappe.session.user
+	if user == "Administrator":
 		return True
-	return any(role in HR_ROLES for role in frappe.get_roles())
+	return any(role in HR_ROLES for role in frappe.get_roles(user))
 
 
-def _visible_employee_names() -> list[str] | None:
-	"""Employees the session user may see in HRMS.
+def _is_manager(user: str | None = None) -> bool:
+	"""Whether the given user (or session user) holds the explicit Manager role.
+
+	This is the SOLE authorization check for Manager features.
+	Hierarchy (reports_to, subordinates) is NEVER used for authorization.
+	"""
+	user = user or frappe.session.user
+	return MANAGER_ROLE in frappe.get_roles(user)
+
+
+def _assert_is_manager() -> None:
+	"""Gate Manager-only endpoints: raise PermissionError if caller lacks Manager role.
+
+	This must be used by all Manager endpoints (get_manager_summary, etc.)
+	and must NOT depend on hierarchy or team size.
+	"""
+	if not _is_manager():
+		frappe.throw(
+			frappe._("Manager role is required to access this resource."),
+			frappe.PermissionError,
+			title=frappe._("Manager access required"),
+		)
+
+
+def _visible_employee_names(user: str | None = None) -> list[str] | None:
+	"""Employees the given user (or session user) may see in HRMS.
 
 	Returns ``None`` to mean "no restriction" (Administrator / HR). Otherwise the
-	session employee plus its whole ``reports_to`` subtree (NestedSet
+	user's employee plus its whole ``reports_to`` subtree (NestedSet
 	descendants). A user without an Employee record (and not HR) sees nobody.
 	"""
-	if _sees_all_employees():
+	if _sees_all_employees(user):
 		return None
-	employee = _session_employee()
+	employee = _session_employee(user)
 	if not employee:
 		return []
 	return [employee, *get_descendants_of("Employee", employee)]

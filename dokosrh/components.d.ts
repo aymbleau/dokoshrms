@@ -73,6 +73,7 @@ declare module 'vue' {
     RecordRelatedPanel: typeof import('./src/components/record/RecordRelatedPanel.vue')['default']
     RecordSection: typeof import('./src/components/record/RecordSection.vue')['default']
     RecordSections: typeof import('./src/components/record/RecordSections.vue')['default']
+    RecordSignature: typeof import('./src/components/record/RecordSignature.vue')['default']
     RecruitmentDashboard: typeof import('./src/components/recruitment/RecruitmentDashboard.vue')['default']
     ReportsTab: typeof import('./src/components/analytics/ReportsTab.vue')['default']
     ResourceFormDialog: typeof import('./src/components/area/ResourceFormDialog.vue')['default']
@@ -90,6 +91,7 @@ declare module 'vue' {
     SummaryWidget: typeof import('./src/components/area/SummaryWidget.vue')['default']
     TrainingDashboard: typeof import('./src/components/training/TrainingDashboard.vue')['default']
     TrainingEventDetail: typeof import('./src/components/training/TrainingEventDetail.vue')['default']
+    TrainingPlansBudgetTab: typeof import('./src/components/training/TrainingPlansBudgetTab.vue')['default']
     TrainingRequestDetail: typeof import('./src/components/training/TrainingRequestDetail.vue')['default']
   }
 }

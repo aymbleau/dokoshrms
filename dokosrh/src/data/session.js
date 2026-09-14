@@ -64,6 +64,15 @@ export const session = reactive({
 		if (data.name === "Administrator") return true;
 		return (data.roles || []).some((r) => HR_ROLES.includes(r));
 	}),
+
+	// Explicit Manager role is the SOLE authorization for Manager features.
+	// Hierarchy (reports_to, subordinates) is NEVER used for authorization.
+	// See security_utils.py module docstring for the architectural decision (Option A).
+	isManager: computed(() => {
+		const data = userResource.data?.message;
+		if (!data) return false;
+		return (data.roles || []).includes("Manager");
+	}),
 });
 
 export function hasRole(role) {

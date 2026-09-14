@@ -164,3 +164,9 @@ def create_job_applicant(**args):
 
 def get_email_by_subject(subject: str) -> str | None:
 	return frappe.db.exists("Email Queue", {"message": ("like", f"%{subject}%")})
+
+
+def ensure_manager_role():
+	"""Ensure the Manager role exists for tests that need it."""
+	if not frappe.db.exists("Role", "Manager"):
+		frappe.get_doc({"doctype": "Role", "role_name": "Manager"}).insert(ignore_permissions=True)

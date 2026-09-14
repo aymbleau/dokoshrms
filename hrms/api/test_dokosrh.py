@@ -58,7 +58,7 @@ from hrms.api.security_utils import (
 	_sees_all_employees,
 	_visible_employee_names,
 )
-from hrms.tests.test_utils import create_company
+from hrms.tests.test_utils import create_company, ensure_manager_role
 
 PREFIX = "dokosrh-test-"
 
@@ -151,20 +151,24 @@ class TestDokosRHVisibility(FrappeTestCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
+		ensure_manager_role()
 		company = _company()
 
 		# A non-HR management chain: mgr -> rep1 -> rep2, plus an unrelated leaf.
-		cls.mgr_user = _make_user(f"{PREFIX}mgr@example.com", ["Employee"])
+		# mgr_user now has "Manager" role to test role-based authorization (Option A)
+		cls.mgr_user = _make_user(f"{PREFIX}mgr@example.com", ["Employee", "Manager"])
 		cls.rep1_user = _make_user(f"{PREFIX}rep1@example.com", ["Employee"])
 		cls.rep2_user = _make_user(f"{PREFIX}rep2@example.com", ["Employee"])
 		cls.other_user = _make_user(f"{PREFIX}other@example.com", ["Employee"])
 		cls.hr_user = _make_user(f"{PREFIX}hr@example.com", ["Employee", "HR User"])
+		cls.hr_manager_user = _make_user(f"{PREFIX}hrmgr@example.com", ["Employee", "HR Manager"])
 
 		cls.mgr = _make_employee(cls.mgr_user, company)
 		cls.rep1 = _make_employee(cls.rep1_user, company, reports_to=cls.mgr)
 		cls.rep2 = _make_employee(cls.rep2_user, company, reports_to=cls.rep1)
 		cls.other = _make_employee(cls.other_user, company)
 		cls.hr = _make_employee(cls.hr_user, company)
+		cls.hr_manager = _make_employee(cls.hr_manager_user, company)
 		frappe.db.commit()  # nosemgrep
 
 	def tearDown(self):
@@ -473,17 +477,58 @@ class TestDokosRHVisibility(FrappeTestCase):
 		with self.assertRaises(frappe.PermissionError):
 			get_manager_summary()
 
-	def test_get_manager_summary_non_manager(self):
-		"""Employee without reports_to (leaf) must get PermissionError."""
+	def test_get_manager_summary_employee_without_manager_role(self):
+		"""Employee without Manager role must get PermissionError (even with subordinates)."""
+		# rep1 has a subordinate (rep2) but NO Manager role
+		frappe.set_user(self.rep1_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_manager_summary()
+
+	def test_get_manager_summary_leaf_without_manager_role(self):
+		"""Leaf employee without Manager role must get PermissionError."""
 		frappe.set_user(self.rep2_user)
 		with self.assertRaises(frappe.PermissionError):
 			get_manager_summary()
 
-	def test_get_manager_summary_manager(self):
-		"""Manager gets team member count."""
+	def test_get_manager_summary_manager_with_team(self):
+		"""Manager with team gets team member count."""
 		frappe.set_user(self.mgr_user)
 		result = get_manager_summary()
 		self.assertEqual(result["team_members"], 2)  # rep1 and rep2
+
+	def test_get_manager_summary_manager_without_team(self):
+		"""Manager with ZERO subordinates gets valid response (team_members=0)."""
+		# Create a Manager user with Employee but no reports_to pointing to them
+		lonely_mgr_user = _make_user(f"{PREFIX}lonely_mgr@example.com", ["Employee", "Manager"])
+		lonely_mgr = _make_employee(lonely_mgr_user, _company())
+		frappe.db.commit()
+		frappe.set_user(lonely_mgr_user)
+		result = get_manager_summary()
+		self.assertEqual(result["team_members"], 0)
+		self.assertIn("present_today", result)
+		self.assertIn("on_leave_today", result)
+		self.assertIn("pending_approvals", result)
+
+	def test_get_manager_summary_hr_user_without_manager_role(self):
+		"""HR User without Manager role must get PermissionError."""
+		frappe.set_user(self.hr_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_manager_summary()
+
+	def test_get_manager_summary_hr_manager_without_manager_role(self):
+		"""HR Manager without Manager role must get PermissionError."""
+		frappe.set_user(self.hr_manager_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_manager_summary()
+
+	def test_get_manager_summary_manager_plus_hr_manager(self):
+		"""User with BOTH Manager and HR Manager roles gets access."""
+		dual_user = _make_user(f"{PREFIX}dual@example.com", ["Employee", "Manager", "HR Manager"])
+		dual_emp = _make_employee(dual_user, _company())
+		frappe.db.commit()
+		frappe.set_user(dual_user)
+		result = get_manager_summary()
+		self.assertEqual(result["team_members"], 0)
 
 	# -- get_my_training ------------------------------------------------------
 

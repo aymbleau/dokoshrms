@@ -1,0 +1,171 @@
+# Copyright (c) 2026, Dokos SAS and contributors
+# For license information, please see license.txt
+
+"""Permission Query Conditions for organizational DocTypes (Department, Company).
+
+These functions implement the visibility rules for Department and Company
+list views and reports, aligned with the HRMS security model:
+
+- HR roles (HR Manager, HR User) and Administrator see everything.
+- Manager role sees departments/companies within their organizational scope.
+- Employee sees only their own department/company.
+- No implicit privileges: roles are explicit, hierarchy determines scope only.
+"""
+
+import frappe
+
+from hrms.api.security_utils import HR_ROLES, MANAGER_ROLE, _sees_all_employees, _visible_employee_names, _session_employee
+
+
+def _get_user_employee(user: str) -> str | None:
+	"""Get the Employee linked to a user, if any."""
+	return frappe.db.get_value("Employee", {"user_id": user, "status": "Active"}, "name")
+
+
+def _get_user_companies(user: str) -> list[str]:
+	"""Get companies accessible to the user via their Employee record."""
+	employee = _get_user_employee(user)
+	if not employee:
+		return []
+	company = frappe.db.get_value("Employee", employee, "company")
+	return [company] if company else []
+
+
+def _get_user_departments(user: str) -> list[str]:
+	"""Get departments accessible to the user via their Employee record."""
+	employee = _get_user_employee(user)
+	if not employee:
+		return []
+	department = frappe.db.get_value("Employee", employee, "department")
+	return [department] if department else []
+
+
+def _get_manager_department_scope(user: str) -> list[str]:
+	"""Get all departments in the manager's organizational scope (self + subtree).
+
+	Uses the same visibility logic as _visible_employee_names but extracts
+	departments from the visible employees.
+	"""
+	visible_employees = _visible_employee_names(user)
+	if visible_employees is None:
+		# HR/Admin sees all
+		return []
+
+	if not visible_employees:
+		return []
+
+	# Get unique departments from visible employees
+	departments = frappe.get_all(
+		"Employee",
+		filters={"name": ["in", visible_employees], "department": ["!=", ""]},
+		pluck="department",
+	)
+	return list(set(departments))
+
+
+def _get_manager_company_scope(user: str) -> list[str]:
+	"""Get all companies in the manager's organizational scope."""
+	visible_employees = _visible_employee_names(user)
+	if visible_employees is None:
+		return []
+
+	if not visible_employees:
+		return []
+
+	companies = frappe.get_all(
+		"Employee",
+		filters={"name": ["in", visible_employees], "company": ["!=", ""]},
+		pluck="company",
+	)
+	return list(set(companies))
+
+
+def get_department_permission_query_conditions(user: str | None = None) -> str:
+	"""Permission Query Condition for Department.
+
+	Visibility rules:
+	- Administrator / HR Manager / HR User: all departments (no restriction)
+	- Manager: departments in their organizational scope (self + reports_to subtree)
+	- Employee: their own department only
+	- No Employee record / no department: no access (1=0)
+
+	Uses NestedSet lft/rgt for subtree inclusion when Manager has a department.
+	"""
+	user = user or frappe.session.user
+
+	if user == "Administrator":
+		return ""
+
+	roles = set(frappe.get_roles(user))
+
+	# HR roles see everything
+	if roles & set(HR_ROLES):
+		return ""
+
+	# Manager role: departments in organizational scope
+	if MANAGER_ROLE in roles:
+		departments = _get_manager_department_scope(user)
+		if not departments:
+			return "1 = 0"
+
+		# Use NestedSet to include sub-departments
+		dept_details = frappe.get_all(
+			"Department",
+			filters={"name": ["in", departments]},
+			fields=["name", "lft", "rgt"],
+		)
+
+		if not dept_details:
+			return "1 = 0"
+
+		# Build OR condition for each department's subtree
+		conditions = []
+		for dept in dept_details:
+			conditions.append(
+				f"(`tabDepartment`.`lft` >= {dept.lft} AND `tabDepartment`.`rgt` <= {dept.rgt})"
+			)
+
+		return "(" + " OR ".join(conditions) + ")"
+
+	# Regular employee: only their own department
+	departments = _get_user_departments(user)
+	if not departments:
+		return "1 = 0"
+
+	return f"`tabDepartment`.`name` = {frappe.db.escape(departments[0])}"
+
+
+def get_company_permission_query_conditions(user: str | None = None) -> str:
+	"""Permission Query Condition for Company.
+
+	Visibility rules:
+	- Administrator / HR Manager / HR User: all companies (no restriction)
+	- Manager: companies in their organizational scope (via visible employees)
+	- Employee: their own company only
+	- No Employee record / no company: no access (1=0)
+	"""
+	user = user or frappe.session.user
+
+	if user == "Administrator":
+		return ""
+
+	roles = set(frappe.get_roles(user))
+
+	# HR roles see everything
+	if roles & set(HR_ROLES):
+		return ""
+
+	# Manager role: companies in organizational scope
+	if MANAGER_ROLE in roles:
+		companies = _get_manager_company_scope(user)
+		if not companies:
+			return "1 = 0"
+		escaped = [frappe.db.escape(c) for c in companies]
+		return f"`tabCompany`.`name` IN ({', '.join(escaped)})"
+
+	# Regular employee: only their own company
+	companies = _get_user_companies(user)
+	if not companies:
+		return "1 = 0"
+
+	return f"`tabCompany`.`name` = {frappe.db.escape(companies[0])}"
