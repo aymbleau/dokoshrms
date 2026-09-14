@@ -167,6 +167,8 @@ before_app_uninstall = "hrms.setup.before_app_uninstall"
 # covers direct access to a single record.
 permission_query_conditions = {
 	"Employee Document": "hrms.hr.doctype.employee_document.employee_document.get_permission_query_conditions",
+	"Department": "hrms.api.permissions.get_department_permission_query_conditions",
+	"Company": "hrms.api.permissions.get_company_permission_query_conditions",
 }
 
 has_permission = {

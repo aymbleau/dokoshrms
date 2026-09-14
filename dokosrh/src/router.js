@@ -14,7 +14,7 @@ const routes = [
 		component: () => import("@/components/dashboard/ManagerDashboard.vue"),
 		meta: {
 			title: "Manager Dashboard",
-			// requiresManager: true,
+			requiresManager: true,
 		},
 	},
 
@@ -326,12 +326,12 @@ router.beforeEach((to, from, next) => {
 // -----------------------------------------------------------------------------
 
 router.beforeEach(async (to) => {
-	if (!userResource.fetched) {
-		try {
-			await userResource.promise;
-		} catch {
-			// Fall through to the session check below.
-		}
+	// Always await the latest user fetch to avoid stale IndexedDB cache
+	// (frappe-ui caches per-origin, not per-user, and never clears on logout).
+	try {
+		await userResource.promise;
+	} catch {
+		// Fall through to the session check below.
 	}
 
 	if (!session.user || session.user.name === "Guest") {
@@ -344,6 +344,27 @@ router.beforeEach(async (to) => {
 	}
 
 	return session.isHR ? true : { name: "Home" };
+});
+
+router.beforeEach(async (to) => {
+	// Always await the latest user fetch to avoid stale IndexedDB cache
+	// (frappe-ui caches per-origin, not per-user, and never clears on logout).
+	try {
+		await userResource.promise;
+	} catch {
+		// Fall through to the session check below.
+	}
+
+	if (!session.user || session.user.name === "Guest") {
+		redirectToLogin("/dokosrh" + to.fullPath);
+		return false;
+	}
+
+	if (!to.meta?.requiresManager) {
+		return true;
+	}
+
+	return session.isManager ? true : { name: "Home" };
 });
 
 export default router;
