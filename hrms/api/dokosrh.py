@@ -12,6 +12,7 @@ generic Frappe document/list resources.
 import frappe
 from frappe.query_builder.functions import Count
 from frappe.utils import add_days, add_months, cint, flt, getdate, now_datetime, today
+from frappe.utils.nestedset import get_descendants_of
 
 from erpnext.setup.utils import get_exchange_rate
 
