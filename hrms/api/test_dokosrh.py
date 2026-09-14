@@ -58,7 +58,7 @@ from hrms.api.security_utils import (
 	_sees_all_employees,
 	_visible_employee_names,
 )
-from hrms.tests.test_utils import create_company
+from hrms.tests.test_utils import create_company, ensure_manager_role
 
 PREFIX = "dokosrh-test-"
 
@@ -151,6 +151,7 @@ class TestDokosRHVisibility(FrappeTestCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
+		ensure_manager_role()
 		company = _company()
 
 		# A non-HR management chain: mgr -> rep1 -> rep2, plus an unrelated leaf.

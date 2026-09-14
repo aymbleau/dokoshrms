@@ -10,13 +10,14 @@ from hrms.api.permissions import (
 	get_company_permission_query_conditions,
 	get_department_permission_query_conditions,
 )
-from hrms.tests.test_utils import create_company
+from hrms.tests.test_utils import create_company, ensure_manager_role
 
 
 class TestDepartmentCompanyPQC(FrappeTestCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
+		ensure_manager_role()
 		cls.company = create_company("PQC Test Company").name
 
 		# Create department tree
