@@ -14,7 +14,7 @@ list views and reports, aligned with the HRMS security model:
 
 import frappe
 
-from hrms.api.security_utils import HR_ROLES, MANAGER_ROLE, _sees_all_employees, _visible_employee_names
+from hrms.api.security_utils import HR_ROLES, MANAGER_ROLE, _sees_all_employees, _visible_employee_names, _session_employee
 
 
 def _get_user_employee(user: str) -> str | None:
@@ -46,7 +46,7 @@ def _get_manager_department_scope(user: str) -> list[str]:
 	Uses the same visibility logic as _visible_employee_names but extracts
 	departments from the visible employees.
 	"""
-	visible_employees = _visible_employee_names()
+	visible_employees = _visible_employee_names(user)
 	if visible_employees is None:
 		# HR/Admin sees all
 		return []
@@ -65,7 +65,7 @@ def _get_manager_department_scope(user: str) -> list[str]:
 
 def _get_manager_company_scope(user: str) -> list[str]:
 	"""Get all companies in the manager's organizational scope."""
-	visible_employees = _visible_employee_names()
+	visible_employees = _visible_employee_names(user)
 	if visible_employees is None:
 		return []
 
