@@ -141,6 +141,16 @@ PWA frontend translations (frontend/src)
   `inject("$translate")` / `import { __ }` compiles fine and throws ReferenceError the moment
   the code path runs (PR #5224 did this in expense_claim/List.vue and salary_slip/Detail.vue)
   -> HERE (TestPwaTranslationBindingDokos)
+
+Payment Entry override (employee_payment_entry.py)
+- get_payment_reference_details and get_reference_details_for_employee must skip
+  frappe.has_permission when frappe.flags.ignore_permissions is set, exactly as the erpnext
+  get_reference_details they sit alongside (70da7f2bd48). EmployeePaymentEntry replaces the
+  Payment Entry class site-wide (not just for employee payments), so an unconditional check
+  here breaks every payment booked server-side on the payer's behalf — e.g.
+  PaymentRequest.create_payment_entry settling a portal gateway payment as the Customer user,
+  who reaches their own Sales Order via has_website_permission, not the desk permission this
+  checks  -> HERE (TestReferenceDetailsIgnorePermissionsDokos)
 """
 
 import importlib.util
@@ -1207,3 +1217,110 @@ class TestDocTypeJsonModifiedNotRolledBackDokos(FrappeTestCase):
 			"DocType JSON `modified` stamp rolled backwards (upstream file taken wholesale): "
 			+ "; ".join(regressed),
 		)
+
+
+class TestReferenceDetailsIgnorePermissionsDokos(FrappeTestCase):
+	"""@dokos: get_payment_reference_details and get_reference_details_for_employee must skip
+	frappe.has_permission when frappe.flags.ignore_permissions is set, mirroring the guard
+	erpnext's own get_reference_details carries (70da7f2bd48). PaymentRequest.create_payment_entry
+	sets that flag while booking a payment on the payer's behalf, and EmployeePaymentEntry
+	replaces the Payment Entry class site-wide, so every payment (not just employee ones) is
+	routed through this dispatcher. A portal Customer reaches their own Sales Order through
+	has_website_permission, not the desk frappe.has_permission this checks, so an unconditional
+	check throws PermissionError even on the payer's own document — reintroducing this (e.g. by
+	copying the still-unconditional upstream frappe/hrms version) silently breaks gateway
+	settlement (Payment Entry + Sales Invoice creation) for every portal payer."""
+
+	REFERENCE_DOCTYPE = "Sales Order"
+	REFERENCE_NAME = "SO-GUARD-TEST"
+
+	def test_get_payment_reference_details_skips_check_when_ignore_permissions_is_set(self):
+		from hrms.overrides import employee_payment_entry
+
+		previous = frappe.flags.ignore_permissions
+		frappe.flags.ignore_permissions = True
+		try:
+			with (
+				patch.object(employee_payment_entry.frappe, "has_permission") as mock_has_permission,
+				patch.object(
+					employee_payment_entry, "get_reference_details", return_value={}
+				) as mock_get_reference_details,
+			):
+				employee_payment_entry.get_payment_reference_details(
+					self.REFERENCE_DOCTYPE, self.REFERENCE_NAME, "EUR", "Customer", "_Test Customer"
+				)
+		finally:
+			frappe.flags.ignore_permissions = previous
+
+		# The broken (unconditional) version calls has_permission regardless of the flag and
+		# throws PermissionError for a payer with no desk read on their own Sales Order.
+		mock_has_permission.assert_not_called()
+		mock_get_reference_details.assert_called_once()
+
+	def test_get_payment_reference_details_enforces_check_by_default(self):
+		from hrms.overrides import employee_payment_entry
+
+		previous = frappe.flags.ignore_permissions
+		frappe.flags.ignore_permissions = False
+		try:
+			with (
+				patch.object(employee_payment_entry.frappe, "has_permission") as mock_has_permission,
+				patch.object(employee_payment_entry, "get_reference_details", return_value={}),
+			):
+				employee_payment_entry.get_payment_reference_details(
+					self.REFERENCE_DOCTYPE, self.REFERENCE_NAME, "EUR", "Customer", "_Test Customer"
+				)
+		finally:
+			frappe.flags.ignore_permissions = previous
+
+		# Control: the guard must not swallow the check for ordinary (non-system) callers.
+		mock_has_permission.assert_called_once_with(
+			self.REFERENCE_DOCTYPE, "read", self.REFERENCE_NAME, throw=True
+		)
+
+	@staticmethod
+	def _gratuity_ref_doc():
+		return frappe._dict(
+			doctype="Gratuity",
+			amount=100,
+			paid_amount=0,
+			company_currency="EUR",
+			company="_Test Company",
+			# stated so the helper never reaches for a live exchange rate
+			conversion_rate=1,
+		)
+
+	def test_get_reference_details_for_employee_skips_check_when_ignore_permissions_is_set(self):
+		from hrms.overrides import employee_payment_entry
+
+		previous = frappe.flags.ignore_permissions
+		frappe.flags.ignore_permissions = True
+		try:
+			with (
+				patch.object(employee_payment_entry.frappe, "has_permission") as mock_has_permission,
+				patch.object(employee_payment_entry.frappe, "get_doc", return_value=self._gratuity_ref_doc()),
+			):
+				result = employee_payment_entry.get_reference_details_for_employee(
+					"Gratuity", "GRT-GUARD-TEST", "EUR"
+				)
+		finally:
+			frappe.flags.ignore_permissions = previous
+
+		mock_has_permission.assert_not_called()
+		self.assertEqual(result.outstanding_amount, 100)
+
+	def test_get_reference_details_for_employee_enforces_check_by_default(self):
+		from hrms.overrides import employee_payment_entry
+
+		previous = frappe.flags.ignore_permissions
+		frappe.flags.ignore_permissions = False
+		try:
+			with (
+				patch.object(employee_payment_entry.frappe, "has_permission") as mock_has_permission,
+				patch.object(employee_payment_entry.frappe, "get_doc", return_value=self._gratuity_ref_doc()),
+			):
+				employee_payment_entry.get_reference_details_for_employee("Gratuity", "GRT-GUARD-TEST", "EUR")
+		finally:
+			frappe.flags.ignore_permissions = previous
+
+		mock_has_permission.assert_called_once_with("Gratuity", "read", "GRT-GUARD-TEST", throw=True)

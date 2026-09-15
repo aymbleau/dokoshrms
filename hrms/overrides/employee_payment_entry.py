@@ -247,7 +247,12 @@ def get_payment_reference_details(
 	party_type: str | None = None,
 	party: str | None = None,
 ):
-	frappe.has_permission(reference_doctype, "read", reference_name, throw=True)
+	# @dokos: mirrors the guard in erpnext's get_reference_details. Server-side callers that book a
+	# payment on behalf of a payer — PaymentRequest.create_payment_entry, reached from the portal
+	# checkout as the Customer user — set this flag. A portal payer reaches their own order through
+	# has_website_permission, not the desk gate this asks, so the check fails even on their own doc.
+	if not frappe.flags.ignore_permissions:
+		frappe.has_permission(reference_doctype, "read", reference_name, throw=True)
 	if reference_doctype in ("Expense Claim", "Employee Advance", "Gratuity", "Leave Encashment"):
 		return get_reference_details_for_employee(reference_doctype, reference_name, party_account_currency)
 	else:
@@ -264,7 +269,8 @@ def get_reference_details_for_employee(
 	Returns payment reference details for employee related doctypes:
 	Employee Advance, Expense Claim, Gratuity, Leave Encashment
 	"""
-	frappe.has_permission(reference_doctype, "read", reference_name, throw=True)
+	if not frappe.flags.ignore_permissions:
+		frappe.has_permission(reference_doctype, "read", reference_name, throw=True)
 	total_amount = outstanding_amount = exchange_rate = None
 
 	ref_doc = frappe.get_doc(reference_doctype, reference_name)
