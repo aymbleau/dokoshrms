@@ -2065,6 +2065,8 @@
  "Manage your team, track time off and handle pending actions.": "Pilotez votre équipe, suivez les absences et gérez les actions à traiter.",
  "Manager": "Responsable",
  "Manager Dashboard": "Tableau de bord manager",
+ "Manager access required": "Accès manager requis",
+ "Manager role is required to access this resource.": "Le rôle Manager est requis pour accéder à cette ressource.",
  "Manager {0} does not exist.": "Le manager {0} n’existe pas.",
  "Mandatory": "Obligatoire",
  "Mandatory Benefit Application": "Demande d'avantage obligatoire",
