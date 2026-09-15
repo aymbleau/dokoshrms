@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-09-12 03:12+0000\n"
+"POT-Creation-Date: 2026-09-15 03:11+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -764,7 +764,7 @@ msgstr "Action à la validation"
 msgid "Action required"
 msgstr "Action requise"
 
-#: hrms/api/security_utils.py:37
+#: hrms/api/security_utils.py:65
 msgid "Action unavailable"
 msgstr "Action non disponible"
 
@@ -1397,7 +1397,7 @@ msgid "Allocation was skipped due to maximum leave allocation limit set in leave
 msgstr "L'allocation a été ignorée en raison de la limite maximale d'allocation de congés définie dans le type de congé. Veuillez augmenter la limite et réessayer l'allocation échouée."
 
 #: dokosrh/src/data/areas/leaves.js:55
-#: dokosrh/src/data/sidebar.js:91
+#: dokosrh/src/data/sidebar.js:99
 msgid "Allocations"
 msgstr "Affectations"
 
@@ -1743,7 +1743,7 @@ msgstr "Un document d'arriérés existe déjà pour l'employé {0} avec la struc
 msgid "An attendance record is linked to this checkin. Please cancel the attendance before modifying time."
 msgstr "Un enregistrement de présence est lié à ce pointage. Veuillez annuler la présence avant de modifier l'heure."
 
-#: hrms/api/dokosrh.py:553
+#: hrms/api/dokosrh.py:555
 msgid "An employee cannot report to themselves."
 msgstr "Un employé ne peut pas être son propre responsable."
 
@@ -1756,7 +1756,7 @@ msgid "An unknown error occurred while fetching your geolocation"
 msgstr "Une erreur inconnue est survenue lors de la récupération de votre géolocalisation"
 
 #: dokosrh/src/data/areas/analytics.js:13
-#: dokosrh/src/data/sidebar.js:148
+#: dokosrh/src/data/sidebar.js:156
 msgid "Analytics"
 msgstr "Analytique"
 
@@ -1956,7 +1956,7 @@ msgid "Application status"
 msgstr "Statut Candidature"
 
 #: dokosrh/src/data/areas/leaves.js:28
-#: dokosrh/src/data/sidebar.js:65
+#: dokosrh/src/data/sidebar.js:73
 msgid "Applications"
 msgstr "Candidatures"
 
@@ -2179,7 +2179,7 @@ msgid "Appraisal {0} does not belong to Employee {1}"
 msgstr "L'évaluation {0} n'appartient pas l'employé {1}"
 
 #: dokosrh/src/data/areas/performance.js:28
-#: dokosrh/src/data/sidebar.js:133
+#: dokosrh/src/data/sidebar.js:141
 msgid "Appraisals"
 msgstr "Évaluations"
 
@@ -2568,7 +2568,7 @@ msgstr "Tenté"
 #: dokosrh/src/components/training/TrainingEventDetail.vue:549
 #: dokosrh/src/data/areas/attendance.js:43
 #: dokosrh/src/data/recordViews.js:216
-#: dokosrh/src/data/sidebar.js:92
+#: dokosrh/src/data/sidebar.js:100
 #: dokosrh/src/pages/Attendance.vue:62
 #: frontend/src/components/BottomTabs.vue:49
 #: frontend/src/views/attendance/Dashboard.vue:2
@@ -3467,7 +3467,7 @@ msgstr "Candidats à interviewer"
 msgid "Cannot Modify Time"
 msgstr "Impossible de modifier l'heure"
 
-#: hrms/api/dokosrh.py:259
+#: hrms/api/dokosrh.py:261
 #, python-brace-format
 msgid "Cannot action {0}."
 msgstr "Impossible de traiter {0}."
@@ -3540,7 +3540,7 @@ msgstr "Il n'est pas possible de créer ou modifier des transactions liées à u
 msgid "Cannot find active Leave Period"
 msgstr "Impossible de trouver une période de congés active"
 
-#: hrms/api/dokosrh.py:566
+#: hrms/api/dokosrh.py:568
 #, python-brace-format
 msgid "Cannot make {0} report to one of its own reports."
 msgstr "Impossible de définir {0} comme responsable de l’un de ses propres subordonnés."
@@ -3564,7 +3564,7 @@ msgstr "Il n'est pas possible de mettre à jour l'allocation pour {0} après sa 
 msgid "Cannot update status of Goal groups"
 msgstr "Il n'est pas possible de mettre à jour le statut des groupes d'objectifs"
 
-#: hrms/api/dokosrh.py:156
+#: hrms/api/dokosrh.py:158
 #, python-brace-format
 msgid "Cannot withdraw {0}."
 msgstr "Impossible de retirer {0}."
@@ -3768,7 +3768,7 @@ msgstr "Date d'arrivée"
 msgid "Check-in failed"
 msgstr "Échec du pointage d’arrivée"
 
-#: hrms/api/dokosrh.py:206
+#: hrms/api/dokosrh.py:208
 msgid "Check-in is not enabled."
 msgstr "Le pointage n’est pas activé."
 
@@ -5854,7 +5854,7 @@ msgstr "Département: {0}"
 
 #: dokosrh/src/data/areas/people.js:34
 #: dokosrh/src/data/areas/people.js:75
-#: dokosrh/src/data/sidebar.js:51
+#: dokosrh/src/data/sidebar.js:59
 msgid "Departments"
 msgstr "Departements"
 
@@ -6143,7 +6143,7 @@ msgstr "Postes"
 #: dokosrh/src/components/training/TrainingEventDetail.vue:646
 #: dokosrh/src/components/training/TrainingRequestDetail.vue:371
 #: dokosrh/src/pages/Requests.vue:147
-#: hrms/api/dokosrh.py:1253
+#: hrms/api/dokosrh.py:1255
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/expense/expense.json
 #: hrms/hr/doctype/interview/interview.json
@@ -6205,7 +6205,7 @@ msgstr "Diplôme"
 msgid "Direct reports"
 msgstr "Subordonnés directs"
 
-#: dokosrh/src/data/sidebar.js:39
+#: dokosrh/src/data/sidebar.js:45
 #: dokosrh/src/pages/Directory.vue:36
 msgid "Directory"
 msgstr "Organigramme"
@@ -6332,7 +6332,7 @@ msgstr "L'{0} du document a échouée"
 #: dokosrh/src/components/employee/EmployeeDetail.vue:648
 #: dokosrh/src/components/interview/InterviewDetail.vue:957
 #: dokosrh/src/data/areas/people.js:101
-#: dokosrh/src/data/sidebar.js:184
+#: dokosrh/src/data/sidebar.js:192
 #: dokosrh/src/pages/ApplicantDetail.vue:856
 msgid "Documents"
 msgstr "Documents"
@@ -7450,7 +7450,7 @@ msgid "Employee Leave Balance Summary"
 msgstr "Récapitulatif du solde de congés des employés"
 
 #: dokosrh/src/data/areas/lifecycle.js:15
-#: dokosrh/src/data/sidebar.js:73
+#: dokosrh/src/data/sidebar.js:81
 msgid "Employee Lifecycle"
 msgstr "Cycle de vie employé·es"
 
@@ -7978,7 +7978,7 @@ msgstr "Employé : {0} doit avoir accompli au moins {1} ans pour bénéficier de
 #. Label of the employees_tab (Tab Break) field in DocType 'Payroll Entry'
 #: dokosrh/src/components/employee/EmployeeDetail.vue:336
 #: dokosrh/src/data/areas/people.js:48
-#: dokosrh/src/data/sidebar.js:50
+#: dokosrh/src/data/sidebar.js:58
 #: frontend/src/components/TimeSheetStackColumns.vue:52
 #: hrms/hr/dashboard_chart_source/employees_by_age/employees_by_age.py:42
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
@@ -9282,7 +9282,7 @@ msgstr "Février"
 #: dokosrh/src/data/recordViews.js:450
 #: dokosrh/src/data/recordViews.js:1059
 #: dokosrh/src/data/recordViews.js:1079
-#: dokosrh/src/data/sidebar.js:135
+#: dokosrh/src/data/sidebar.js:143
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json
 #: hrms/hr/doctype/feedback_reviewer/feedback_reviewer.json
@@ -9973,7 +9973,7 @@ msgstr "Temps Plein"
 msgid "Fully Sponsored"
 msgstr "Entièrement commandité"
 
-#: dokosrh/src/data/sidebar.js:52
+#: dokosrh/src/data/sidebar.js:60
 msgid "Functions"
 msgstr "Fonctions"
 
@@ -10167,7 +10167,7 @@ msgstr "Objectif mis à jour avec succès"
 
 #. Label of the goals (Table) field in DocType 'Appraisal'
 #: dokosrh/src/data/areas/performance.js:44
-#: dokosrh/src/data/sidebar.js:134
+#: dokosrh/src/data/sidebar.js:142
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/appraisal/appraisal.py:171
 msgid "Goals"
@@ -10360,7 +10360,7 @@ msgstr "Groupe de métiers similaires, par exemple Ingénierie, Finance, Ventes.
 
 # | msgid "HRMS"
 #: dokosrh/src/data/areas/hr.js:9
-#: dokosrh/src/data/sidebar.js:171
+#: dokosrh/src/data/sidebar.js:179
 #: hrms/setup.py:169
 msgid "HR"
 msgstr "RH"
@@ -10374,7 +10374,7 @@ msgstr "RH et Paie"
 msgid "HR & Payroll Settings"
 msgstr "Paramètres RH et Paie"
 
-#: dokosrh/src/data/sidebar.js:178
+#: dokosrh/src/data/sidebar.js:186
 msgid "HR Dashboard"
 msgstr "Tableau de bord RH"
 
@@ -10734,7 +10734,7 @@ msgstr "A une date d’expiration"
 
 #: dokosrh/src/components/analytics/HeadcountTab.vue:51
 #: dokosrh/src/data/areas/analytics.js:19
-#: dokosrh/src/data/sidebar.js:153
+#: dokosrh/src/data/sidebar.js:161
 #: hrms/hr/report/headcount_movements/headcount_movements.py:154
 msgid "Headcount"
 msgstr "Effectif"
@@ -10962,7 +10962,7 @@ msgstr "Jours fériés de la semaine."
 
 #. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
-#: dokosrh/src/data/sidebar.js:160
+#: dokosrh/src/data/sidebar.js:168
 #: dokosrh/src/pages/Home.vue:80
 #: frontend/src/components/BottomTabs.vue:44
 #: hrms/expenses/sidebar/expenses/expenses.json
@@ -11015,7 +11015,7 @@ msgstr "Taux horaire"
 #: dokosrh/src/data/areas/attendance.js:178
 #: dokosrh/src/data/recordViews.js:212
 #: dokosrh/src/data/recordViews.js:281
-#: dokosrh/src/data/sidebar.js:94
+#: dokosrh/src/data/sidebar.js:102
 #: hrms/hr/doctype/training_result_employee/training_result_employee.json
 #: hrms/hr/page/resource_planning_view/resource_calendar.js:188
 #: hrms/hr/page/resource_planning_view/resource_calendar.js:189
@@ -11826,7 +11826,7 @@ msgstr "Intervieweurs & retours"
 #: dokosrh/src/data/recordViews.js:352
 #: dokosrh/src/data/recordViews.js:371
 #: dokosrh/src/data/recordViews.js:380
-#: dokosrh/src/data/sidebar.js:66
+#: dokosrh/src/data/sidebar.js:74
 msgid "Interviews"
 msgstr "Entretiens"
 
@@ -11928,7 +11928,7 @@ msgstr "Successeur invalide"
 msgid "Invalid Validity Period"
 msgstr "Période de validité invalide"
 
-#: hrms/api/dokosrh.py:208
+#: hrms/api/dokosrh.py:210
 msgid "Invalid check-in type."
 msgstr "Type de pointage invalide."
 
@@ -12281,7 +12281,7 @@ msgid "Job Offer {0} already exists for {1}"
 msgstr "L'Offre d'emploi {0} existe déjà pour {1}"
 
 #: dokosrh/src/data/areas/recruitment.js:273
-#: dokosrh/src/data/sidebar.js:67
+#: dokosrh/src/data/sidebar.js:75
 msgid "Job Offers"
 msgstr "Propositions d'embauche"
 
@@ -12327,7 +12327,7 @@ msgstr "Modèle d'offre d'emploi"
 #. Name of the Number Card'Job Openings'
 #. Label of a number card in the Recruitment Workspace
 #: dokosrh/src/data/areas/recruitment.js:130
-#: dokosrh/src/data/sidebar.js:64
+#: dokosrh/src/data/sidebar.js:72
 #: hrms/hr/number_card/job_openings/job_openings.json
 #: hrms/recruitment/workspace/recruitment/recruitment.json
 #: hrms/www/jobs/index.html:2
@@ -13443,7 +13443,7 @@ msgstr "Plaque d'immatriculation"
 msgid "Lifecycle"
 msgstr "Cycle de vie"
 
-#: dokosrh/src/data/sidebar.js:78
+#: dokosrh/src/data/sidebar.js:86
 msgid "Lifecycle Dashboard"
 msgstr "Tableau de bord du cycle de vie"
 
@@ -13762,11 +13762,19 @@ msgid "Manager"
 msgstr "Responsable"
 
 #: dokosrh/src/components/dashboard/ManagerDashboard.vue:104
-#: dokosrh/src/data/sidebar.js:37
+#: dokosrh/src/data/sidebar.js:43
 msgid "Manager Dashboard"
 msgstr "Tableau de bord manager"
 
-#: hrms/api/dokosrh.py:561
+#: hrms/api/security_utils.py:98
+msgid "Manager access required"
+msgstr "Accès manager requis"
+
+#: hrms/api/security_utils.py:96
+msgid "Manager role is required to access this resource."
+msgstr "Le rôle Manager est requis pour accéder à cette ressource."
+
+#: hrms/api/dokosrh.py:563
 #, python-brace-format
 msgid "Manager {0} does not exist."
 msgstr "Le manager {0} n’existe pas."
@@ -14431,7 +14439,7 @@ msgstr "Mes avances"
 msgid "My Claims"
 msgstr "Mes demandes"
 
-#: dokosrh/src/data/sidebar.js:25
+#: dokosrh/src/data/sidebar.js:27
 #: dokosrh/src/pages/MyDocuments.vue:65
 msgid "My Documents"
 msgstr "Mes Documents"
@@ -14440,7 +14448,7 @@ msgstr "Mes Documents"
 msgid "My HR Requests"
 msgstr "Mes Demandes RH"
 
-#: dokosrh/src/data/sidebar.js:24
+#: dokosrh/src/data/sidebar.js:26
 msgid "My Leave"
 msgstr "Mes congés"
 
@@ -14457,18 +14465,18 @@ msgstr "Mon Profil"
 msgid "My Requests"
 msgstr "Mes demandes"
 
-#: dokosrh/src/data/sidebar.js:19
+#: dokosrh/src/data/sidebar.js:21
 #: dokosrh/src/pages/Home.vue:99
 msgid "My Space"
 msgstr "Mon Espace"
 
-#: dokosrh/src/data/sidebar.js:38
+#: dokosrh/src/data/sidebar.js:44
 msgid "My Team"
 msgstr "Mon Equipe"
 
 #: dokosrh/src/data/areas/employeeTraining.js:9
 #: dokosrh/src/data/areas/employeeTraining.js:13
-#: dokosrh/src/data/sidebar.js:26
+#: dokosrh/src/data/sidebar.js:28
 #: dokosrh/src/pages/Home.vue:68
 msgid "My Training"
 msgstr "Mes Formations"
@@ -15033,7 +15041,7 @@ msgstr "Aucun employé trouvé"
 msgid "No Employee found for the given employee field value. '{}': {}"
 msgstr "Aucun employé trouvé pour les valeurs de champs suivantes. '{}' : {}"
 
-#: hrms/api/security_utils.py:35
+#: hrms/api/security_utils.py:63
 msgid "No Employee is linked to your user account. Ask an administrator to set one up."
 msgstr "Aucun employé n'est associé à votre compte utilisateur. Demandez à un administrateur de configurer cette association."
 
@@ -15669,7 +15677,7 @@ msgstr "Non autorisé"
 
 #: dokosrh/src/components/training/TrainingDashboard.vue:320
 #: dokosrh/src/pages/Home.vue:186
-#: hrms/api/dokosrh.py:2280
+#: hrms/api/dokosrh.py:2282
 msgid "Not set"
 msgstr "Non défini"
 
@@ -16038,7 +16046,7 @@ msgstr "Sur site"
 #: dokosrh/src/data/recordViews.js:425
 #: dokosrh/src/data/recordViews.js:509
 #: dokosrh/src/data/recordViews.js:535
-#: dokosrh/src/data/sidebar.js:79
+#: dokosrh/src/data/sidebar.js:87
 #: dokosrh/src/pages/ApplicantDetail.vue:959
 #: dokosrh/src/pages/OnboardingDetail.vue:105
 msgid "Onboarding"
@@ -16147,7 +16155,7 @@ msgstr "Seuls les interviewers peuvent valider des retours"
 msgid "Only submitted training sessions can have results or feedback."
 msgstr "Seules les sessions de formation soumises peuvent avoir des résultats ou des retours."
 
-#: hrms/api/security_utils.py:123
+#: hrms/api/security_utils.py:176
 msgid "Only the assigned approver may decide this request."
 msgstr "Seul l'approbateur désigné peut statuer sur cette demande."
 
@@ -16495,7 +16503,7 @@ msgstr "Chevauchement d'horaires"
 #. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: dokosrh/src/data/areas/attendance.js:160
-#: dokosrh/src/data/sidebar.js:95
+#: dokosrh/src/data/sidebar.js:103
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/shift_type/shift_type.json
 #: hrms/shift_and_attendance/sidebar/shift_&_attendance/shift_&_attendance.json
@@ -17231,7 +17239,7 @@ msgstr "Demandes en attente"
 #: dokosrh/src/data/areas/people.js:14
 #: dokosrh/src/data/areas/people.js:19
 #: dokosrh/src/data/areas/people.js:40
-#: dokosrh/src/data/sidebar.js:45
+#: dokosrh/src/data/sidebar.js:53
 msgid "People"
 msgstr "Employés"
 
@@ -17276,7 +17284,7 @@ msgstr "Pourcentage (%)"
 #: dokosrh/src/components/talent/NineBoxTab.vue:148
 #: dokosrh/src/data/areas/performance.js:10
 #: dokosrh/src/data/recordViews.js:885
-#: dokosrh/src/data/sidebar.js:128
+#: dokosrh/src/data/sidebar.js:136
 #: hrms/desktop_icon/performance.json
 #: hrms/hr/doctype/talent_review/talent_review.json
 #: hrms/performance/sidebar/performance/performance.json
@@ -18585,8 +18593,8 @@ msgstr "Coût de recouvrement"
 #. Name of a Workspace
 #. Title of a Workspace Sidebar
 #: dokosrh/src/data/areas/recruitment.js:21
-#: dokosrh/src/data/sidebar.js:58
-#: dokosrh/src/data/sidebar.js:63
+#: dokosrh/src/data/sidebar.js:66
+#: dokosrh/src/data/sidebar.js:71
 #: hrms/desktop_icon/recruitment.json
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 #: hrms/public/js/setup_wizard.js:101
@@ -19049,7 +19057,7 @@ msgstr "Ligne hiérarchique mise à jour"
 #. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: dokosrh/src/data/areas/analytics.js:20
-#: dokosrh/src/data/sidebar.js:154
+#: dokosrh/src/data/sidebar.js:162
 #: hrms/expenses/sidebar/expenses/expenses.json
 #: hrms/hr/doctype/leave_application/leave_application_dashboard.py:8
 #: hrms/leaves/sidebar/leaves/leaves.json
@@ -20674,7 +20682,7 @@ msgid "Separation Templates"
 msgstr "Modèles de départ"
 
 #: dokosrh/src/data/areas/lifecycle.js:119
-#: dokosrh/src/data/sidebar.js:80
+#: dokosrh/src/data/sidebar.js:88
 msgid "Separations"
 msgstr "Départs"
 
@@ -21282,7 +21290,7 @@ msgstr "Demandes de changement d'horaires"
 msgid "Shift type"
 msgstr "Type d'horaire"
 
-#: dokosrh/src/data/sidebar.js:93
+#: dokosrh/src/data/sidebar.js:101
 msgid "Shifts"
 msgstr "Postes"
 
@@ -21458,7 +21466,7 @@ msgstr "La compétence {0} est renseignée plusieurs fois dans les compétences 
 #: dokosrh/src/data/areas/skills.js:15
 #: dokosrh/src/data/areas/skills.js:21
 #: dokosrh/src/data/areas/skills.js:100
-#: dokosrh/src/data/sidebar.js:142
+#: dokosrh/src/data/sidebar.js:150
 #: hrms/hr/doctype/employee_skill_map/employee_skill_map.json
 #: hrms/setup.py:157
 msgid "Skills"
@@ -22479,7 +22487,7 @@ msgid "Taxi"
 msgstr "Taxi"
 
 #: dokosrh/src/components/dashboard/ManagerDashboard.vue:51
-#: dokosrh/src/data/sidebar.js:32
+#: dokosrh/src/data/sidebar.js:35
 #: dokosrh/src/pages/Home.vue:194
 msgid "Team"
 msgstr "Équipe"
@@ -22845,7 +22853,7 @@ msgstr "Ce champ vous permet de définir un nombre maximum de congés consécuti
 msgid "This field allows you to set the maximum number of leaves that can be allocated annually for this Leave Type while creating the Leave Policy"
 msgstr "Ce champ vous permet de définir un nombre maximum de congés alloué annuellement pour ce type de congés lors de la création de la politique de congés"
 
-#: hrms/api/dokosrh.py:1114
+#: hrms/api/dokosrh.py:1116
 msgid "This information is visible to HR only."
 msgstr "Cette information est visible uniquement par les RH."
 
@@ -22878,7 +22886,7 @@ msgstr "Cette méthode est uniquement destinée au mode développeur"
 msgid "This record could not be loaded."
 msgstr "Impossible de charger cet enregistrement."
 
-#: hrms/api/dokosrh.py:1887
+#: hrms/api/dokosrh.py:1889
 msgid "This record was changed by someone else. Reload the page and try again."
 msgstr "Cet enregistrement a été modifié par quelqu'un d'autre. Rechargez la page et réessayez."
 
@@ -22956,7 +22964,7 @@ msgstr "Lie cette évaluation à une campagne d'évaluation afin de pouvoir comp
 msgid "Time"
 msgstr "Temps"
 
-#: dokosrh/src/data/sidebar.js:86
+#: dokosrh/src/data/sidebar.js:94
 msgid "Time & Absence"
 msgstr "Temps et absences"
 
@@ -23792,8 +23800,8 @@ msgstr "Nom du formateur"
 
 #. Label of the training (Link) field in DocType 'Employee Training'
 #: dokosrh/src/data/areas/training.js:21
-#: dokosrh/src/data/sidebar.js:114
-#: dokosrh/src/data/sidebar.js:119
+#: dokosrh/src/data/sidebar.js:122
+#: dokosrh/src/data/sidebar.js:127
 #: hrms/hr/doctype/employee_training/employee_training.json
 #: hrms/overrides/dashboard_overrides.py:57
 #: hrms/regional/france/hr/professional_review.py:33
@@ -23854,7 +23862,7 @@ msgstr "Retour d'Expérience sur la Formation"
 msgid "Training Need"
 msgstr "Besoin de formation"
 
-#: dokosrh/src/data/sidebar.js:120
+#: dokosrh/src/data/sidebar.js:128
 msgid "Training Needs"
 msgstr "Besoins de formation"
 
@@ -23872,7 +23880,7 @@ msgstr "Plan de formation"
 msgid "Training Plan Item"
 msgstr "Ligne du plan de formation"
 
-#: dokosrh/src/data/sidebar.js:121
+#: dokosrh/src/data/sidebar.js:129
 msgid "Training Plans"
 msgstr "Plans de formation"
 
@@ -23892,8 +23900,8 @@ msgstr "Plans de formation"
 msgid "Training Program"
 msgstr "Programme de formation"
 
-#: hrms/api/dokosrh.py:3618
-#: hrms/api/dokosrh.py:3658
+#: hrms/api/dokosrh.py:3615
+#: hrms/api/dokosrh.py:3655
 #, python-brace-format
 msgid "Training Program {0} not found."
 msgstr "Le programme de formation {0} est introuvable."
@@ -23932,7 +23940,7 @@ msgstr "Résultat de la Formation"
 msgid "Training Result Employee"
 msgstr "Résultat de la Formation – Employé"
 
-#: dokosrh/src/data/sidebar.js:122
+#: dokosrh/src/data/sidebar.js:130
 msgid "Training Sessions"
 msgstr "Sessions de formation"
 
@@ -24279,7 +24287,7 @@ msgstr "Comprend les bases et travaille sous supervision."
 msgid "Unknown record type"
 msgstr "Type d'enregistrement inconnu"
 
-#: hrms/api/dokosrh.py:1112
+#: hrms/api/dokosrh.py:1114
 msgid "Unknown tab."
 msgstr "Onglet inconnu"
 
@@ -24565,7 +24573,7 @@ msgstr "Congé(s) utilisé(s)"
 #. Label of the user (Data) field in DocType 'Goal'
 #. Label of the user (Link) field in DocType 'Interviewer'
 #: dokosrh/src/components/profile/ProfileSettingsDialog.vue:27
-#: hrms/api/dokosrh.py:1280
+#: hrms/api/dokosrh.py:1282
 #: hrms/hr/doctype/daily_work_summary_group_user/daily_work_summary_group_user.json
 #: hrms/hr/doctype/employee_boarding_activity/employee_boarding_activity.json
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json
@@ -25371,10 +25379,6 @@ msgstr "Hier"
 msgid "You already submitted feedback for this interview."
 msgstr "Vous avez déjà soumis un retour pour cet entretien."
 
-#: hrms/api/dokosrh.py:3358
-msgid "You are not a manager. No team members report to you."
-msgstr "Vous n'êtes pas un·e manager. Aucun membre d'équipe ne vous est rattaché."
-
 #: dokosrh/src/components/AppErrorState.vue:28
 msgid "You are not allowed to view this."
 msgstr "Vous n’êtes pas autorisé à consulter ceci."
@@ -25387,11 +25391,11 @@ msgstr "Vous n'êtes pas autorisé à approuver les congés sur les Dates Bloqu�
 msgid "You are not permitted to access the CTC report of another employee."
 msgstr "Vous n'êtes pas autorisé(e) à accéder au rapport CTC d'un autre employé."
 
-#: hrms/api/dokosrh.py:547
+#: hrms/api/dokosrh.py:549
 msgid "You are not permitted to change reporting relationships."
 msgstr "Vous n’êtes pas autorisé à modifier les relations hiérarchiques."
 
-#: hrms/api/security_utils.py:72
+#: hrms/api/security_utils.py:125
 msgid "You are not permitted to view this employee."
 msgstr "Vous n’êtes pas autorisé à consulter cet employé."
 
@@ -25429,7 +25433,7 @@ msgstr "Vous ne pouvez soumettre que vos propres feuilles de temps."
 msgid "You can only upload JPG, PNG, PDF, TXT or Microsoft documents."
 msgstr "Vous ne pouvez télécharger que des documents JPG, PNG, PDF, TXT ou des documents Microsoft."
 
-#: hrms/api/dokosrh.py:161
+#: hrms/api/dokosrh.py:163
 msgid "You can only withdraw your own requests."
 msgstr "Vous pouvez uniquement retirer vos propres demandes."
 
@@ -25799,7 +25803,7 @@ msgstr "élément(s)"
 msgid "johndoe@mail.com"
 msgstr "johndoe@mail.com"
 
-#: hrms/api/dokosrh.py:889
+#: hrms/api/dokosrh.py:891
 msgid "label"
 msgstr "libellé"
 
@@ -26203,7 +26207,7 @@ msgstr "{0} n'est pas un jour férié."
 msgid "{0} is not allowed to submit Interview Feedback for the Interview: {1}"
 msgstr "{0} n'est pas autorisé à valider le retour d'entretien pour l'entretien: {1}"
 
-#: hrms/api/security_utils.py:258
+#: hrms/api/security_utils.py:311
 #, python-brace-format
 msgid "{0} is not available here."
 msgstr "{0} n'est pas disponible ici."
