@@ -6,6 +6,8 @@ from frappe.model.document import Document
 
 
 class SalaryComponentAccount(Document):
+<<<<<<< HEAD
+=======
 	# begin: auto-generated types
 	# This code is auto-generated. Do not modify anything in this block.
 
@@ -16,9 +18,11 @@ class SalaryComponentAccount(Document):
 
 		account: DF.Link | None
 		company: DF.Link | None
+		liability_account: DF.Link | None
 		parent: DF.Data
 		parentfield: DF.Data
 		parenttype: DF.Data
 	# end: auto-generated types
 
+>>>>>>> 833b252 (feat: pass separate Journal Entry for employer contributions)
 	pass
