@@ -3147,6 +3147,7 @@
  "Row {0}: Paid amount {1} is greater than pending accrued amount {2} against loan {3}": "Ligne {0}: Le montant payé {1} est supérieur au au montant accumulé restant {2} pour le prêt {3}",
  "Row {0}: {1}": "Ligne {0}: {1}",
  "Row {0}: {1} is required in the expenses table to book an expense claim.": "Ligne {0}: {1} est obligatoire dans la table des dépenses pour comptabiliser une note de frais",
+ "Row {0}: {1}, {2} and {3} are required against advance {4}.": "Ligne {0}: {1}, {2} et {3} sont requis pour l'avance {4}.",
  "Rules": "Règles",
  "Salary": "Salaire",
  "Salary Component": "Composante salarial",
