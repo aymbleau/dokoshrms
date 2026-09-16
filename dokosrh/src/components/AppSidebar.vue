@@ -27,6 +27,17 @@ function isLink(item) {
 	return !!item.route;
 }
 
+// Groups rendered as flat Configuration-style rows (no chevron, no nesting).
+// "My Space" keeps its collapsible grouped layout, so it is excluded.
+function isFlatGroup(item) {
+	return isGroup(item) && item.storageKey !== "my-space";
+}
+
+// The flat category row navigates to the category's first destination.
+function primaryRoute(item) {
+	return item.items?.[0]?.route;
+}
+
 // Sections whose `visible` predicate returns false are filtered out.
 // getSidebarSections() must be called at render time (not import time) because
 // it invokes __() which is only available after the translation plugin runs.
@@ -59,41 +70,9 @@ const visibleSections = computed(() =>
 
 	<template v-for="(entry, idx) in visibleSections" :key="idx">
 
-		<!-- ── Standalone link ─────────────────────────────────── -->
-		<BSidebarLink
-			v-if="isLink(entry)"
-			:to="entry.route"
-			:icon="entry.icon"
-		>
-			<span class="max-md:sr-only">
-				{{ entry.label }}
-			</span>
-		</BSidebarLink>
-
-
-		<!-- ── Group (no section wrapper) ──────────────────────── -->
+		<!-- ── Section (visual divider, contains flat rows) ─────── -->
 		<AppSidebarGroup
-			v-else-if="isGroup(entry)"
-			:label="entry.label"
-			:icon="entry.icon"
-			:storage-key="entry.storageKey"
-			:route-prefix="entry.routePrefix"
-			:route-prefixes="entry.routePrefixes"
-		>
-			<BSidebarLink
-				v-for="(item, i) in entry.items"
-				:key="i"
-				:to="item.route"
-				:icon="item.icon"
-			>
-				{{ item.label }}
-			</BSidebarLink>
-		</AppSidebarGroup>
-
-
-		<!-- ── Section (visual divider, contains groups) ───────── -->
-		<AppSidebarGroup
-			v-else-if="isSection(entry)"
+			v-if="isSection(entry)"
 			:label="entry.label"
 			:icon="entry.icon"
 			:storage-key="entry.storageKey"
@@ -110,14 +89,33 @@ const visibleSections = computed(() =>
 					{{ child.label }}
 				</BSidebarLink>
 
-				<!-- Section child: nested group -->
-				<AppSidebarGroup
-					v-else-if="isGroup(child)"
-					:label="child.label"
-					:icon="child.icon"
-					:storage-key="child.storageKey"
-					:route-prefix="child.routePrefix"
-					:route-prefixes="child.routePrefixes"
+				<!-- Section child: flattened group (Configuration-style rows)
+				     — category row first, then each destination as its own row -->
+				<template v-else-if="isFlatGroup(child)">
+					<div class="flex flex-col gap-0.5">
+						<BSidebarLink
+							:to="primaryRoute(child)"
+							:icon="child.icon"
+						>
+							<span class="max-md:sr-only">
+								{{ child.label }}
+							</span>
+						</BSidebarLink>
+						<BSidebarLink
+							v-for="(item, ii) in child.items"
+							:key="ii"
+							:to="item.route"
+							:icon="item.icon"
+						>
+							{{ item.label }}
+						</BSidebarLink>
+					</div>
+				</template>
+
+				<!-- Section child: plain list of destinations, kept flat -->
+				<div
+					v-else-if="child.items"
+					class="flex flex-col gap-0.5"
 				>
 					<BSidebarLink
 						v-for="(item, ii) in child.items"
@@ -127,9 +125,64 @@ const visibleSections = computed(() =>
 					>
 						{{ item.label }}
 					</BSidebarLink>
-				</AppSidebarGroup>
+				</div>
 
 			</template>
+		</AppSidebarGroup>
+
+
+		<!-- ── Standalone link ─────────────────────────────────── -->
+		<BSidebarLink
+			v-else-if="isLink(entry)"
+			:to="entry.route"
+			:icon="entry.icon"
+		>
+			<span class="max-md:sr-only">
+				{{ entry.label }}
+			</span>
+		</BSidebarLink>
+
+
+		<!-- ── Harmonised flat group (already Configuration-style) ─ -->
+		<template v-else-if="isFlatGroup(entry)">
+			<div class="flex flex-col gap-0.5">
+				<BSidebarLink
+					:to="primaryRoute(entry)"
+					:icon="entry.icon"
+				>
+					<span class="max-md:sr-only">
+						{{ entry.label }}
+					</span>
+				</BSidebarLink>
+				<BSidebarLink
+					v-for="(item, i) in entry.items"
+					:key="i"
+					:to="item.route"
+					:icon="item.icon"
+				>
+					{{ item.label }}
+				</BSidebarLink>
+			</div>
+		</template>
+
+
+		<!-- ── My Space group (unchanged collapsible layout) ───── -->
+		<AppSidebarGroup
+			v-else-if="isGroup(entry)"
+			:label="entry.label"
+			:icon="entry.icon"
+			:storage-key="entry.storageKey"
+			:route-prefix="entry.routePrefix"
+			:route-prefixes="entry.routePrefixes"
+		>
+			<BSidebarLink
+				v-for="(item, i) in entry.items"
+				:key="i"
+				:to="item.route"
+				:icon="item.icon"
+			>
+				{{ item.label }}
+			</BSidebarLink>
 		</AppSidebarGroup>
 
 	</template>

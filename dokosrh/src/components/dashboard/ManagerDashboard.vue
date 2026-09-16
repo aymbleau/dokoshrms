@@ -17,6 +17,8 @@ import AppEmptyState from "@/components/AppEmptyState.vue";
 import AppErrorState from "@/components/AppErrorState.vue";
 import SectionCard from "@/components/SectionCard.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
+import AppKpiCard from "@/components/cards/AppKpiCard.vue";
+import AppKpiGrid from "@/components/cards/AppKpiGrid.vue";
 import { session } from "@/data/session";
 import { dashboard } from "@/data/dashboard";
 import { allEmployees } from "@/data/directory";
@@ -111,21 +113,14 @@ const failed = computed(
 
 		<template v-else>
 			<!-- KPIs -->
-			<section v-if="team?.is_manager_view" class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-				<div
+			<AppKpiGrid v-if="team?.is_manager_view" cols="base-1 sm-3 lg-3" gap="3">
+				<AppKpiCard
 					v-for="kpi in kpis"
 					:key="kpi.key"
-					class="rounded-lg border border-outline-gray-2 bg-white p-4"
-				>
-					<div class="text-xs font-medium uppercase tracking-wide text-ink-gray-5">
-						{{ kpi.label }}
-					</div>
-
-					<div class="mt-1 text-3xl font-semibold text-ink-gray-9">
-						{{ kpi.value }}
-					</div>
-				</div>
-			</section>
+					:label="kpi.label"
+					:value="kpi.value"
+				/>
+			</AppKpiGrid>
 
 			<!-- Needs your attention -->
 			<SectionCard :title="__('Needs your attention')">

@@ -11,21 +11,27 @@ export const expensesArea = {
 	icon: "lucide-credit-card",
 	routeName: "ExpensesAdmin",
 	basePath: "/expenses-admin",
+	layout: "internal-sidebar",
 
 	summary: {
+		mode: "hybrid",
 		resource: expensesSummary,
-		widgets: [
-			{ key: "pending_claims", label: __("Pending claims") },
-			{ key: "approved_this_month", label: __("Approved this month") },
-			{ key: "advances_this_month", label: __("Advances this month") },
-			{ key: "travel_pending", label: __("Travel requests pending") },
-		],
+		common: [],
+		tabs: {
+			claims: [
+				{ key: "pending_claims", label: __("Pending claims") },
+				{ key: "approved_this_month", label: __("Approved this month") },
+			],
+			advances: [{ key: "advances_this_month", label: __("Advances this month") }],
+			travel: [{ key: "travel_pending", label: __("Travel requests pending") }],
+		},
 	},
 
 	tabs: [
 		{
 			name: "claims",
 			label: __("Expense Claims"),
+			icon: "lucide-file-text",
 			config: {
 				doctype: "Expense Claim",
 				fields: [
@@ -50,6 +56,7 @@ export const expensesArea = {
 		{
 			name: "advances",
 			label: __("Advances"),
+			icon: "lucide-wallet",
 			config: {
 				doctype: "Employee Advance",
 				fields: [
@@ -74,6 +81,7 @@ export const expensesArea = {
 		{
 			name: "travel",
 			label: __("Travel Requests"),
+			icon: "lucide-calendar-days",
 			config: {
 				doctype: "Travel Request",
 				fields: [
@@ -96,6 +104,7 @@ export const expensesArea = {
 		{
 			name: "vehicle-logs",
 			label: __("Vehicle Logs"),
+			icon: "lucide-wrench",
 			config: {
 				doctype: "Vehicle Log",
 				fields: ["name", "license_plate", "employee", "date", "odometer"],

@@ -11,21 +11,24 @@ export const leavesArea = {
 	icon: "lucide-calendar",
 	routeName: "Leaves",
 	basePath: "/leaves",
+	layout: "internal-sidebar",
 
 	summary: {
+		mode: "hybrid",
 		resource: leavesSummary,
-		widgets: [
-			{ key: "on_leave_today", label: __("On leave today") },
-			{ key: "pending_applications", label: __("Pending applications") },
-			{ key: "allocations_this_month", label: __("Allocations this month") },
-			{ key: "encashments_this_month", label: __("Encashments this month") },
-		],
+		common: [{ key: "on_leave_today", label: __("On leave today") }],
+		tabs: {
+			applications: [{ key: "pending_applications", label: __("Pending applications") }],
+			allocations: [{ key: "allocations_this_month", label: __("Allocations this month") }],
+			encashments: [{ key: "encashments_this_month", label: __("Encashments this month") }],
+		},
 	},
 
 	tabs: [
 		{
 			name: "applications",
 			label: __("Applications"),
+			icon: "lucide-calendar",
 			config: {
 				doctype: "Leave Application",
 				fields: [
@@ -53,6 +56,7 @@ export const leavesArea = {
 		{
 			name: "allocations",
 			label: __("Allocations"),
+			icon: "lucide-check-circle",
 			config: {
 				doctype: "Leave Allocation",
 				fields: [
@@ -77,6 +81,7 @@ export const leavesArea = {
 		{
 			name: "policy-assignments",
 			label: __("Policy Assignments"),
+			icon: "lucide-clipboard",
 			config: {
 				doctype: "Leave Policy Assignment",
 				fields: [
@@ -99,6 +104,7 @@ export const leavesArea = {
 		{
 			name: "comp-requests",
 			label: __("Compensatory"),
+			icon: "lucide-clock",
 			config: {
 				doctype: "Compensatory Leave Request",
 				fields: [
@@ -122,6 +128,7 @@ export const leavesArea = {
 		{
 			name: "encashments",
 			label: __("Encashments"),
+			icon: "lucide-wallet",
 			config: {
 				doctype: "Leave Encashment",
 				fields: ["name", "employee_name", "leave_type", "encashment_amount", "status"],
@@ -139,6 +146,7 @@ export const leavesArea = {
 		{
 			name: "holidays",
 			label: __("Holiday Lists"),
+			icon: "lucide-calendar-days",
 			config: {
 				doctype: "Holiday List",
 				fields: ["name", "holiday_list_name", "from_date", "to_date", "total_holidays"],

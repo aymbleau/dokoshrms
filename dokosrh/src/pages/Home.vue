@@ -22,6 +22,8 @@ import AppEmptyState from "@/components/AppEmptyState.vue";
 import AppErrorState from "@/components/AppErrorState.vue";
 import SectionCard from "@/components/SectionCard.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
+import AppKpiCard from "@/components/cards/AppKpiCard.vue";
+import AppKpiGrid from "@/components/cards/AppKpiGrid.vue";
 
 const router = useRouter();
 
@@ -202,33 +204,24 @@ const quickActions = computed(() => {
 					</RouterLink>
 				</template>
 
-				<div class="grid grid-cols-3 gap-3">
-					<div
-						class="rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-3 text-center"
-					>
-						<div class="text-2xl font-semibold text-ink-gray-9">
-							{{ team.headcount }}
-						</div>
-						<div class="text-xs text-ink-gray-5">{{ __("people") }}</div>
-					</div>
-					<div
-						class="rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-3 text-center"
-					>
-						<div class="text-2xl font-semibold text-ink-gray-9">
-							{{ onLeaveToday.length }}
-						</div>
-						<div class="text-xs text-ink-gray-5">{{ __("off today") }}</div>
-					</div>
-					<RouterLink
-						:to="{ name: 'Approvals' }"
-						class="rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-3 text-center transition hover:bg-surface-gray-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-					>
-						<div class="text-2xl font-semibold text-ink-gray-9">
-							{{ pendingApprovals }}
-						</div>
-						<div class="text-xs text-ink-gray-5">{{ __("approvals") }}</div>
-					</RouterLink>
-				</div>
+				<AppKpiGrid cols="base-1 sm-3 lg-3" gap="3">
+					<AppKpiCard
+						variant="compact"
+						:label="__('people')"
+						:value="team.headcount"
+					/>
+					<AppKpiCard
+						variant="compact"
+						:label="__('off today')"
+						:value="onLeaveToday.length"
+					/>
+					<AppKpiCard
+						variant="compact"
+						:label="__('approvals')"
+						:value="pendingApprovals"
+						route="{ name: 'Approvals' }"
+					/>
+				</AppKpiGrid>
 
 				<div class="mt-4">
 					<h4 class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-gray-5">
@@ -297,23 +290,16 @@ const quickActions = computed(() => {
 					:title="__('No leave balance')"
 					:description="__('Your leave allocations will appear here.')"
 				/>
-				<div v-else class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-					<div
+				<AppKpiGrid v-else cols="base-2 sm-3 lg-4" gap="3">
+					<AppKpiCard
 						v-for="[type, bal] in leaveBalances"
 						:key="type"
-						class="rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-4"
-					>
-						<div class="truncate text-xs font-medium text-ink-gray-5" :title="type">
-							{{ __(type) }}
-						</div>
-						<div class="mt-1 text-2xl font-semibold text-ink-gray-9">
-							{{ formatNumber(bal.balance_leaves, 1) }}
-						</div>
-						<div class="text-xs text-ink-gray-5">
-							{{ __("of {0} allocated", [formatNumber(bal.allocated_leaves, 1)]) }}
-						</div>
-					</div>
-				</div>
+						variant="filled"
+						:label="__(type)"
+						:value="formatNumber(bal.balance_leaves, 1)"
+						:description="__('of {0} allocated', [formatNumber(bal.allocated_leaves, 1)])"
+					/>
+				</AppKpiGrid>
 			</SectionCard>
 
 			<!-- Today's shift -->
