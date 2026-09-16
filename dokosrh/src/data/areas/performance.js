@@ -11,21 +11,25 @@ export const performanceArea = {
 	icon: "lucide-star",
 	routeName: "Performance",
 	basePath: "/performance",
+	layout: "internal-sidebar",
 
 	summary: {
+		mode: "tab",
 		resource: performanceSummary,
-		widgets: [
-			{ key: "active_appraisals", label: __("Active appraisals") },
-			{ key: "goals_in_progress", label: __("Goals in progress") },
-			{ key: "campaigns_in_progress", label: __("360° campaigns running") },
-			{ key: "professional_reviews_overdue", label: __("Professional reviews overdue") },
-		],
+		tabs: {
+			appraisals: [{ key: "active_appraisals", label: __("Active appraisals") }],
+			goals: [{ key: "goals_in_progress", label: __("Goals in progress") }],
+			campaigns: [{ key: "campaigns_in_progress", label: __("360° campaigns running") }],
+			"professional-reviews": [{ key: "professional_reviews_overdue", label: __("Professional reviews overdue") }],
+			feedback: [],
+		},
 	},
 
 	tabs: [
 		{
 			name: "appraisals",
 			label: __("Appraisals"),
+			icon: "lucide-clipboard-check",
 			config: {
 				doctype: "Appraisal",
 				fields: ["name", "employee_name", "appraisal_cycle", "department", "total_score"],
@@ -42,6 +46,7 @@ export const performanceArea = {
 		{
 			name: "goals",
 			label: __("Goals"),
+			icon: "lucide-target",
 			config: {
 				doctype: "Goal",
 				fields: ["name", "goal_name", "employee_name", "progress", "status"],
@@ -57,32 +62,9 @@ export const performanceArea = {
 			},
 		},
 		{
-			name: "feedback",
-			label: __("Feedback"),
-			config: {
-				doctype: "Employee Performance Feedback",
-				fields: [
-					"name",
-					"employee_name",
-					"reviewer",
-					"reviewer_relationship",
-					"feedback_campaign",
-					"total_score",
-				],
-				orderBy: "creation desc",
-				newLabel: __("New feedback"),
-				columns: [
-					{ key: "employee_name", label: __("Employee") },
-					{ key: "reviewer", label: __("Reviewer") },
-					{ key: "reviewer_relationship", label: __("Relationship") },
-					{ key: "feedback_campaign", label: __("Campaign") },
-					{ key: "total_score", label: __("Score"), type: "number" },
-				],
-			},
-		},
-		{
 			name: "campaigns",
 			label: __("360° Campaigns"),
+			icon: "lucide-users",
 			config: {
 				doctype: "Feedback Campaign",
 				fields: [
@@ -110,6 +92,7 @@ export const performanceArea = {
 		{
 			name: "professional-reviews",
 			label: __("Professional Reviews"),
+			icon: "lucide-file-text",
 			config: {
 				doctype: "Appraisal",
 				fields: ["name", "employee_name", "department", "appraisal_cycle", "end_date"],
@@ -121,6 +104,31 @@ export const performanceArea = {
 					{ key: "department", label: __("Department") },
 					{ key: "appraisal_cycle", label: __("Cycle") },
 					{ key: "end_date", label: __("Held On"), type: "date" },
+				],
+			},
+		},
+		{
+			name: "feedback",
+			label: __("Feedback"),
+			icon: "lucide-message-square",
+			config: {
+				doctype: "Employee Performance Feedback",
+				fields: [
+					"name",
+					"employee_name",
+					"reviewer",
+					"reviewer_relationship",
+					"feedback_campaign",
+					"total_score",
+				],
+				orderBy: "creation desc",
+				newLabel: __("New feedback"),
+				columns: [
+					{ key: "employee_name", label: __("Employee") },
+					{ key: "reviewer", label: __("Reviewer") },
+					{ key: "reviewer_relationship", label: __("Relationship") },
+					{ key: "feedback_campaign", label: __("Campaign") },
+					{ key: "total_score", label: __("Score"), type: "number" },
 				],
 			},
 		},
