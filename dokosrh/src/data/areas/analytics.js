@@ -14,9 +14,10 @@ export const analyticsArea = {
 	icon: "lucide-bar-chart-3",
 	routeName: "Analytics",
 	basePath: "/analytics",
+	layout: "internal-sidebar",
 
 	tabs: [
-		{ name: "headcount", label: __("Headcount"), component: HeadcountTab },
-		{ name: "reports", label: __("Reports"), component: ReportsTab },
+		{ name: "headcount", label: __("Headcount"), icon: "lucide-users", component: HeadcountTab },
+		{ name: "reports", label: __("Reports"), icon: "lucide-file-bar-chart", component: ReportsTab },
 	],
 };

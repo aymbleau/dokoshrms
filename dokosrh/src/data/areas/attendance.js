@@ -12,15 +12,19 @@ export const attendanceArea = {
 	icon: "lucide-clock",
 	routeName: "ShiftAttendance",
 	basePath: "/attendance-admin",
+	layout: "internal-sidebar",
 
 	summary: {
+		mode: "hybrid",
 		resource: attendanceSummary,
-		widgets: [
+		common: [
 			{ key: "present_today", label: __("Present today") },
 			{ key: "absent_today", label: __("Absent today") },
-			{ key: "pending_requests", label: __("Pending requests") },
-			{ key: "checkins_today", label: __("Check-ins today") },
 		],
+		tabs: {
+			requests: [{ key: "pending_requests", label: __("Pending requests") }],
+			checkins: [{ key: "checkins_today", label: __("Check-ins today") }],
+		},
 	},
 
 	// Bulk tools: Mark attendance is a native in-app dialog; the CSV/grid-heavy
@@ -41,6 +45,7 @@ export const attendanceArea = {
 		{
 			name: "attendance",
 			label: __("Attendance"),
+			icon: "lucide-calendar",
 			config: {
 				doctype: "Attendance",
 				fields: ["name", "employee_name", "attendance_date", "shift", "status"],
@@ -58,6 +63,7 @@ export const attendanceArea = {
 		{
 			name: "requests",
 			label: __("Requests"),
+			icon: "lucide-file-question",
 			config: {
 				doctype: "Attendance Request",
 				fields: ["name", "employee_name", "from_date", "to_date", "reason"],
@@ -74,6 +80,7 @@ export const attendanceArea = {
 		{
 			name: "checkins",
 			label: __("Check-ins"),
+			icon: "lucide-clock",
 			config: {
 				doctype: "Employee Checkin",
 				fields: ["name", "employee_name", "time", "log_type", "shift"],
@@ -90,6 +97,7 @@ export const attendanceArea = {
 		{
 			name: "shift-assignments",
 			label: __("Shift Assignments"),
+			icon: "lucide-user-check",
 			config: {
 				doctype: "Shift Assignment",
 				fields: [
@@ -115,6 +123,7 @@ export const attendanceArea = {
 		{
 			name: "shift-requests",
 			label: __("Shift Requests"),
+			icon: "lucide-repeat",
 			config: {
 				doctype: "Shift Request",
 				fields: ["name", "employee_name", "shift_type", "from_date", "to_date", "status"],
@@ -133,6 +142,7 @@ export const attendanceArea = {
 		{
 			name: "timesheets",
 			label: __("Timesheets"),
+			icon: "lucide-table",
 			config: {
 				doctype: "Timesheet",
 				fields: [
@@ -158,6 +168,7 @@ export const attendanceArea = {
 		{
 			name: "overtime",
 			label: __("Overtime"),
+			icon: "lucide-alert-circle",
 			config: {
 				doctype: "Overtime Slip",
 				fields: [

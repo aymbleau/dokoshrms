@@ -150,7 +150,11 @@ const routes = [
 	},
 
 	{
-		path: "/recruitment/:tab?",
+		path: "/recruitment",
+		redirect: "/recruitment/openings",
+	},
+	{
+		path: "/recruitment/:tab",
 		name: "Recruitment",
 		component: () => import("@/pages/Recruitment.vue"),
 		meta: {
@@ -160,7 +164,11 @@ const routes = [
 	},
 
 	{
-		path: "/leaves/:tab?",
+		path: "/leaves",
+		redirect: "/leaves/applications",
+	},
+	{
+		path: "/leaves/:tab",
 		name: "Leaves",
 		component: () => import("@/pages/Leaves.vue"),
 		meta: {
@@ -170,7 +178,11 @@ const routes = [
 	},
 
 	{
-		path: "/attendance-admin/:tab?",
+		path: "/attendance-admin",
+		redirect: "/attendance-admin/attendance",
+	},
+	{
+		path: "/attendance-admin/:tab",
 		name: "ShiftAttendance",
 		component: () => import("@/pages/ShiftAttendance.vue"),
 		meta: {
@@ -180,7 +192,11 @@ const routes = [
 	},
 
 	{
-		path: "/people/:tab?",
+		path: "/people",
+		redirect: "/people/employees",
+	},
+	{
+		path: "/people/:tab",
 		name: "People",
 		component: () => import("@/pages/People.vue"),
 		meta: {
@@ -190,7 +206,11 @@ const routes = [
 	},
 
 	{
-		path: "/expenses-admin/:tab?",
+		path: "/expenses-admin",
+		redirect: "/expenses-admin/claims",
+	},
+	{
+		path: "/expenses-admin/:tab",
 		name: "ExpensesAdmin",
 		component: () => import("@/pages/ExpensesAdmin.vue"),
 		meta: {
@@ -200,7 +220,11 @@ const routes = [
 	},
 
 	{
-		path: "/lifecycle/:tab?",
+		path: "/lifecycle",
+		redirect: "/lifecycle/onboarding",
+	},
+	{
+		path: "/lifecycle/:tab",
 		name: "Lifecycle",
 		component: () => import("@/pages/Lifecycle.vue"),
 		meta: {
@@ -265,7 +289,11 @@ const routes = [
 // 	},
 
 	{
-		path: "/analytics/:tab?",
+		path: "/analytics",
+		redirect: "/analytics/headcount",
+	},
+	{
+		path: "/analytics/:tab",
 		name: "Analytics",
 		component: () => import("@/pages/Analytics.vue"),
 		meta: {

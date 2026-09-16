@@ -15,6 +15,7 @@ export const peopleArea = {
 	icon: "lucide-users",
 	routeName: "People",
 	basePath: "/people",
+	layout: "internal-sidebar",
 	header: {
     eyebrow: __("People"),
     icon: "users",
@@ -46,6 +47,7 @@ export const peopleArea = {
 		{
 			name: "employees",
 			label: __("Employees"),
+			icon: "lucide-users",
 			config: {
 				doctype: "Employee",
 				fields: [
@@ -73,6 +75,7 @@ export const peopleArea = {
 		{
 			name: "departments",
 			label: __("Departments"),
+			icon: "lucide-folder",
 			config: {
 				doctype: "Department",
 				fields: ["name", "department_name", "parent_department", "company"],
@@ -88,6 +91,7 @@ export const peopleArea = {
 		{
 			name: "designations",
 			label: __("Designations"),
+			icon: "lucide-user",
 			config: {
 				doctype: "Designation",
 				fields: ["name", "designation_name"],
