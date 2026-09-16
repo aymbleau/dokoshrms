@@ -220,6 +220,16 @@ const routes = [
 	},
 
 	{
+		path: "/hr/configuration",
+		name: "HRConfiguration",
+		component: () => import("@/pages/HRConfiguration.vue"),
+		meta: {
+			title: "Configuration RH",
+			requiresHR: true,
+		},
+	},
+
+	{
 		path: "/skills/:tab?",
 		name: "Skills",
 		component: () => import("@/pages/Skills.vue"),
