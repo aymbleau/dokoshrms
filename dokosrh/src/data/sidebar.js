@@ -118,18 +118,12 @@ export function getSidebarSections() {
 		],
 	};
 
-	// Training
-	const trainingGroup = {
+	// Training (standalone link: the area navigates internally through its own
+	// right-side sidebar, so the global sidebar only exposes the area entry)
+	const trainingLink = {
+		route: { name: "Training" },
 		label: __("Training"),
 		icon: "lucide-graduation-cap",
-		storageKey: "training",
-		routePrefix: "/hr/training",
-		items: [
-			{ route: { name: "Training" }, label: __("Training") },
-			{ route: { name: "Training", params: { tab: "requests" } }, label: __("Training Needs") },
-			{ route: { name: "Training", params: { tab: "plans" } }, label: __("Training Plans") },
-			{ route: { name: "Training", params: { tab: "events" } }, label: __("Training Sessions") },
-		],
 	};
 
 	// Performance
@@ -197,7 +191,7 @@ return [
 				lifecycleGroup,
 				timeAbsenceGroup,
 				expensesGroup,
-				trainingGroup,
+				trainingLink,
 				performanceGroup,
 				skillsLink,
 				analyticsGroup,
