@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-09-15 03:11+0000\n"
+"POT-Creation-Date: 2026-09-16 03:10+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -1134,6 +1134,7 @@ msgstr "Avance"
 #. Label of the advance_account (Link) field in DocType 'Employee Advance'
 #. Label of the advance_account (Link) field in DocType 'Expense Claim Advance'
 #: hrms/hr/doctype/employee_advance/employee_advance.json
+#: hrms/hr/doctype/expense_claim/expense_claim.py:783
 #: hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.js:72
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:154
@@ -3368,7 +3369,7 @@ msgstr "Annuler la session"
 msgid "Cancel interview"
 msgstr "Annuler l'entretien"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:941
+#: hrms/hr/doctype/expense_claim/expense_claim.py:965
 msgid "Cancel the Payment Entry made against it, correct the advance account to be of type Receivable, and create a new Payment Entry."
 msgstr "Annuler l'Encaissement créé pour celle-ci, corriger le compte d'avance pour qu'il soit de type Créance, puis créer un nouvel Encaissement."
 
@@ -7129,22 +7130,22 @@ msgstr "Le remboursement de l'avance salariée est programmé via un Salaire Add
 msgid "Employee Advance {0} has {1} available for return. {2} has already been scheduled for deduction in {3}."
 msgstr "L'avance salariée {0} dispose de {1} disponible pour remboursement. {2} a déjà été programmé(e) pour déduction dans {3}."
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:931
+#: hrms/hr/doctype/expense_claim/expense_claim.py:955
 #, python-brace-format
 msgid "Employee Advance {0} is in currency {1} and can only be claimed in an Expense Claim of the same currency. This Expense Claim is in {2}."
 msgstr "L'avance employeur {0} est en devise {1} et ne peut être réclamée que dans une Note de Frais de la même devise. Cette Note de Frais est en {2}."
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:958
+#: hrms/hr/doctype/expense_claim/expense_claim.py:982
 #, python-brace-format
 msgid "Employee Advance {0} is linked to account {1}, which is not of type Receivable. Please correct the account type before making a payment against it."
 msgstr "L'avance employeur {0} est liée au compte {1}, qui n'est pas de type Créance. Veuillez corriger le type de compte avant de créer un paiement pour celle-ci."
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:949
+#: hrms/hr/doctype/expense_claim/expense_claim.py:973
 #, python-brace-format
 msgid "Employee Advance {0} is linked to account {1}, which is not of type Receivable. {2}"
 msgstr "L'avance employeur {0} est liée au compte {1}, qui n'est pas de type Créance. {2}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:976
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1000
 #, python-brace-format
 msgid "Employee Advance {0}'s payment does not match its Receivable account. This can happen if the account's type was changed after the payment was made. {1}"
 msgstr "Le paiement de l'avance employeur {0} ne correspond pas à son compte de Créance. Cela peut se produire si le type du compte a été modifié après la création du paiement. {1}"
@@ -8972,8 +8973,8 @@ msgstr "Récapitulatif des notes de frais"
 #. Label of the expense_type (Data) field in DocType 'Expense Claim Type'
 #. Label of a Workspace Sidebar Item
 #: hrms/expenses/sidebar/expenses/expenses.json
-#: hrms/hr/doctype/expense_claim/expense_claim.py:878
-#: hrms/hr/doctype/expense_claim/expense_claim.py:901
+#: hrms/hr/doctype/expense_claim/expense_claim.py:902
+#: hrms/hr/doctype/expense_claim/expense_claim.py:925
 #: hrms/hr/doctype/expense_claim/expense_claim_list.js:5
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/expense_claim_type/expense_claim_type.json
@@ -11937,7 +11938,7 @@ msgstr "Type de pointage invalide."
 msgid "Invalid employee filter: {0}"
 msgstr "Filtre employé invalide : {0}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:1200
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1224
 msgid "Invalid parameters provided. Please pass the required arguments."
 msgstr "Paramètres invalides fournis. Veuillez transmettre les arguments requis."
 
@@ -14279,7 +14280,7 @@ msgstr "Mode de paiement"
 msgid "Mode of Travel"
 msgstr "Mode de déplacement"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:570
+#: hrms/hr/doctype/expense_claim/expense_claim.py:573
 msgid "Mode of payment is required to make a payment"
 msgstr "Mode de paiement est requis pour effectuer un paiement"
 
@@ -18695,12 +18696,14 @@ msgstr "Type de document de référence"
 
 #. Label of the reference_name (Dynamic Link) field in DocType 'Expense Claim
 #. Advance'
+#: hrms/hr/doctype/expense_claim/expense_claim.py:785
 #: hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json
 msgid "Reference Name"
 msgstr "Nom de référence"
 
 #. Label of the reference_type (Select) field in DocType 'Expense Claim
 #. Advance'
+#: hrms/hr/doctype/expense_claim/expense_claim.py:784
 #: hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json
 msgid "Reference Type"
 msgstr "Type de référence"
@@ -19645,12 +19648,12 @@ msgstr "Ligne #{0}: La composante {1} a les options {2} et {3} activées."
 msgid "Row #{0}: Timesheet amount will overwrite the Earning component amount for the Salary Component {1}"
 msgstr "Ligne #{0}: Le montant de la feuille de temps écrasera le montant de la composante de revenus pour la composante de salaire {1}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:1169
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1193
 #, python-brace-format
 msgid "Row No {0}: Amount cannot be greater than the Outstanding Amount against Expense Claim {1}. Outstanding Amount is {2}"
 msgstr "Ligne #{0}: Le montant ne peut pas être supérieur au montant restant dû pour la note de frais {1}. Le montant restant dû est {2}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:757
+#: hrms/hr/doctype/expense_claim/expense_claim.py:771
 #, python-brace-format
 msgid "Row {0}# Allocated amount {1} cannot be greater than unclaimed amount {2}"
 msgstr "La ligne {0} # Montant alloué {1} ne peut pas être supérieure au montant non réclamé {2}"
@@ -19704,6 +19707,11 @@ msgstr "Ligne {0}: {1}"
 #, python-brace-format
 msgid "Row {0}: {1} is required in the expenses table to book an expense claim."
 msgstr "Ligne {0}: {1} est obligatoire dans la table des dépenses pour comptabiliser une note de frais"
+
+#: hrms/hr/doctype/expense_claim/expense_claim.py:781
+#, python-brace-format
+msgid "Row {0}: {1}, {2} and {3} are required against advance {4}."
+msgstr "Ligne {0}: {1}, {2} et {3} sont requis pour l'avance {4}."
 
 #. Label of the gratuity_rules_section (Section Break) field in DocType
 #. 'Gratuity Rule'
@@ -20132,7 +20140,7 @@ msgstr "Montant approuvé"
 msgid "Sanctioned Amount (Company Currency)"
 msgstr "Montant sanctionné (Devise de la société)"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:781
+#: hrms/hr/doctype/expense_claim/expense_claim.py:805
 #, python-brace-format
 msgid "Sanctioned Amount cannot be greater than Claim Amount in Row {0}."
 msgstr "Le Montant Approuvé ne peut pas être supérieur au Montant Réclamé à la ligne {0}."
@@ -20514,7 +20522,7 @@ msgstr "Sélectionner {0}"
 msgid "Selected employee advance is not of employee {0}"
 msgstr "L'avance sur salaire sélectionnée n'appartient pas à l'employé {0}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:748
+#: hrms/hr/doctype/expense_claim/expense_claim.py:761
 #, python-brace-format
 msgid "Selected employee advance is not of employee {}"
 msgstr "L'avance sur salaire sélectionnée n'appartient pas à l'employé {}"
@@ -20809,7 +20817,7 @@ msgid "Set a Training Program or describe the Training Need."
 msgstr "Sélectionnez un programme de formation ou décrivez le besoin de formation."
 
 # | msgid "Set the default account for the {0} {1}"
-#: hrms/hr/doctype/expense_claim/expense_claim.py:900
+#: hrms/hr/doctype/expense_claim/expense_claim.py:924
 #, python-brace-format
 msgid "Set a default tax template for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
@@ -20845,7 +20853,7 @@ msgstr "Définissez des filtres optionnels pour récupérer la liste des employ�
 msgid "Set taxes manually"
 msgstr "Ajouter les taxes manuellement"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:877
+#: hrms/hr/doctype/expense_claim/expense_claim.py:901
 #, python-brace-format
 msgid "Set the default account for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
@@ -23661,7 +23669,7 @@ msgstr "Total des taxes et charges (Devise de la société)"
 msgid "Total Working Hours"
 msgstr "Heures de travail totales"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:775
+#: hrms/hr/doctype/expense_claim/expense_claim.py:799
 msgid "Total advance amount cannot be greater than total sanctioned amount"
 msgstr "Le montant total de l'avance ne peut être supérieur au montant total approuvé"
 
