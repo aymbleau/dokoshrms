@@ -104,18 +104,19 @@ export function getSidebarSections() {
 		],
 	};
 
-	// Expenses (V0.9: hidden from sidebar)
-// 	const expensesGroup = {
-// 		label: __("Expenses"),
-// 		icon: "lucide-credit-card",
-// 		storageKey: "expenses",
-// 		routePrefix: "/expenses-admin",
-// 		items: [
-// 			{ route: { name: "ExpensesAdmin", params: { tab: "advances" } }, label: __("Advances") },
-// 			{ route: { name: "ExpensesAdmin", params: { tab: "travel" } }, label: __("Travel") },
-// 			{ route: { name: "ExpensesAdmin", params: { tab: "vehicle-logs" } }, label: __("Vehicles") },
-// 		],
-// 	};
+	// Expenses
+	const expensesGroup = {
+		label: __("Expenses"),
+		icon: "lucide-credit-card",
+		storageKey: "expenses",
+		routePrefix: "/expenses-admin",
+		items: [
+			{ route: { name: "ExpensesAdmin", params: { tab: "claims" } }, label: __("Expense Claims") },
+			{ route: { name: "ExpensesAdmin", params: { tab: "advances" } }, label: __("Advances") },
+			{ route: { name: "ExpensesAdmin", params: { tab: "travel" } }, label: __("Travel") },
+			{ route: { name: "ExpensesAdmin", params: { tab: "vehicle-logs" } }, label: __("Vehicles") },
+		],
+	};
 
 	// Training
 	const trainingGroup = {
@@ -195,10 +196,16 @@ return [
 				recruitmentGroup,
 				lifecycleGroup,
 				timeAbsenceGroup,
+				expensesGroup,
 				trainingGroup,
 				performanceGroup,
 				skillsLink,
 				analyticsGroup,
+				{
+					route: { name: "HRConfiguration" },
+					label: __("Configuration RH"),
+					icon: "lucide-settings",
+				},
 			],
 		},
 	];

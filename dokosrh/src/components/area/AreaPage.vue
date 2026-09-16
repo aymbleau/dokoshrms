@@ -17,6 +17,7 @@ import HRDashboard from "@/components/dashboard/HRDashboard.vue";
 
 const props = defineProps({
 	area: { type: Object, required: true },
+	embedded: { type: Boolean, default: false },
 });
 
 const route = useRoute();
@@ -120,7 +121,7 @@ function handleHeaderAction(action) {
 </script>
 
 <template>
-	<BPage>
+	<component :is="embedded ? 'div' : 'BPage'">
 		<!-- Title + back button + header actions -->
 		<BHeader
 			:title="area.label || area.header?.eyebrow"
@@ -216,5 +217,5 @@ function handleHeaderAction(action) {
 				@submitted="refreshSummary"
 			/>
 		</template>
-	</BPage>
+	</component>
 </template>
