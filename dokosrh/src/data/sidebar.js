@@ -126,17 +126,11 @@ export function getSidebarSections() {
 		icon: "lucide-graduation-cap",
 	};
 
-	// Performance
-	const performanceGroup = {
+	// Performance (standalone link: internal navigation via the right-side sidebar)
+	const performanceLink = {
+		route: { name: "Performance" },
 		label: __("Performance"),
 		icon: "lucide-trending-up",
-		storageKey: "performance",
-		routePrefix: "/performance",
-		items: [
-			{ route: { name: "Performance", params: { tab: "appraisals" } }, label: __("Appraisals") },
-			{ route: { name: "Performance", params: { tab: "goals" } }, label: __("Goals") },
-			{ route: { name: "Performance", params: { tab: "feedback" } }, label: __("Feedback") },
-		],
 	};
 
 	// Skills (standalone link — no group, no chevron)
@@ -192,7 +186,7 @@ return [
 				timeAbsenceGroup,
 				expensesGroup,
 				trainingLink,
-				performanceGroup,
+				performanceLink,
 				skillsLink,
 				analyticsGroup,
 				{
