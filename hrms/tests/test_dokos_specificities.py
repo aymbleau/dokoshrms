@@ -141,6 +141,21 @@ PWA frontend translations (frontend/src)
   `inject("$translate")` / `import { __ }` compiles fine and throws ReferenceError the moment
   the code path runs (PR #5224 did this in expense_claim/List.vue and salary_slip/Detail.vue)
   -> HERE (TestPwaTranslationBindingDokos)
+- expense_claim/List.vue status filter must offer every Expense Claim.status option; the fork
+  added "Partially Paid" (7a56d6597) and upstream v16 release merges that predate it drop it
+  again (MR !2793)  -> HERE (TestExpenseClaimPwaStatusFilterDokos) + inline // @dokos in
+  frontend/src/views/expense_claim/List.vue
+
+Salary Slip print formats
+- the Classic / Compact / Detailed print formats show "Total Loan Repayment" (b7bcf900e). An
+  upstream release merge built before that cherry-pick takes the older format_data wholesale
+  and silently drops the row — and rolls the `modified` stamp back, so print_format JSONs are
+  covered by the stamp guard too (MR !2793)
+  -> HERE (TestSalarySlipPrintFormatLoanRepaymentDokos, TestDocTypeJsonModifiedNotRolledBackDokos)
+
+- salary_slip.py re-exports SALARY_COMPONENT_VALUES (imported by test_salary_slip, and so by
+  every test that builds a holiday list); upstream drops it as unused (MR !2793)
+  -> HERE (TestSalarySlipCacheKeyReExportDokos)
 
 Payment Entry override (employee_payment_entry.py)
 - get_payment_reference_details and get_reference_details_for_employee must skip
@@ -1027,6 +1042,57 @@ class TestPwaTranslationBindingDokos(FrappeTestCase):
 		)
 
 
+class TestExpenseClaimPwaStatusFilterDokos(FrappeTestCase):
+	"""@dokos: the PWA expense-claim list filter hard-codes the status options, so it drifts
+	from the DocType silently. The fork's "Partially Paid" status (7a56d6597) was dropped from
+	the filter by an upstream v16 release merge that predates it (MR !2793)."""
+
+	def test_status_filter_offers_every_doctype_status(self):
+		app_root = os.path.dirname(os.path.dirname(os.path.abspath(hrms.__file__)))
+		path = os.path.join(app_root, "frontend", "src", "views", "expense_claim", "List.vue")
+		with open(path, encoding="utf-8") as f:
+			source = f.read()
+
+		match = re.search(r'fieldname:\s*"status".*?options:\s*\[(.*?)\]', source, re.DOTALL)
+		self.assertIsNotNone(match, "status filter not found in expense_claim/List.vue")
+		offered = re.findall(r'"([^"]+)"', match.group(1))
+
+		expected = frappe.get_meta("Expense Claim").get_field("status").options.split("\n")
+		self.assertEqual(sorted(offered), sorted(o for o in expected if o))
+
+
+class TestSalarySlipPrintFormatLoanRepaymentDokos(FrappeTestCase):
+	"""@dokos: the standard Salary Slip print formats show the loan repayment total
+	(b7bcf900e). An upstream release merge that predates that fix takes the older
+	format_data wholesale and drops the row without any marker to grep for (MR !2793)."""
+
+	FORMATS: ClassVar[tuple] = ("salary_slip_classic", "salary_slip_compact", "salary_slip_detailed")
+
+	def test_print_formats_render_total_loan_repayment(self):
+		import json
+
+		base = os.path.join(os.path.dirname(os.path.abspath(hrms.__file__)), "payroll", "print_format")
+		missing = []
+		for name in self.FORMATS:
+			with open(os.path.join(base, name, f"{name}.json"), encoding="utf-8") as f:
+				if "doc.total_loan_repayment" not in json.load(f)["format_data"]:
+					missing.append(name)
+
+		self.assertEqual(missing, [], "print formats lost the Total Loan Repayment row")
+
+
+class TestSalarySlipCacheKeyReExportDokos(FrappeTestCase):
+	"""@dokos: test_salary_slip imports SALARY_COMPONENT_VALUES from salary_slip, not from
+	payroll.utils. Upstream's release merge drops the (locally unused) re-export, and the
+	ImportError then takes down every test module that reaches test_salary_slip (MR !2793)."""
+
+	def test_salary_slip_re_exports_component_values_cache_key(self):
+		from hrms.payroll.doctype.salary_slip import salary_slip
+		from hrms.payroll.utils import SALARY_COMPONENT_VALUES
+
+		self.assertEqual(getattr(salary_slip, "SALARY_COMPONENT_VALUES", None), SALARY_COMPONENT_VALUES)
+
+
 class TestPeopleDocumentsRouteRequiresHR(FrappeTestCase):
 	"""@dokos: SEC-020 - The `/people/documents` route must be protected by `requiresHR: true`
 	so that only users with HR roles (HR User, HR Manager) can access it. A port or refactor
@@ -1204,7 +1270,8 @@ class TestDocTypeJsonModifiedNotRolledBackDokos(FrappeTestCase):
 
 		regressed = []
 		for path in changed.stdout.splitlines():
-			if not path.endswith(".json") or "/doctype/" not in path:
+			# print formats are synced through the same import_file stamp fallback (MR !2793)
+			if not path.endswith(".json") or not ("/doctype/" in path or "/print_format/" in path):
 				continue
 			before = self._stamp_at(base, path)
 			after = self._stamp_on_disk(path)
