@@ -182,7 +182,8 @@ class TestLeaveDaysRegionalHookDokos(FrappeTestCase):
 	"""@dokos: get_number_of_leave_days must delegate to the regional hook
 	get_regional_number_of_leave_days(), which France overrides to count leave in
 	jours ouvrables / jours ouvrés using bookend dates (hrms/regional/france/hr/utils.py,
-	wired in hooks.py). A port that mirrors upstream (e.g. the permission-check PR #4768)
+	wired in hooks.py). A port that mirrors upstream (e.g. the permission-check PR #4768,
+	then again upstream commit 303c43b1 / MR !2794 adding the leave_application arg)
 	inlines `number_of_days = date_diff(to_date, from_date) + 1` and silently bypasses the
 	regional calculation, breaking FR leave-day counts."""
 

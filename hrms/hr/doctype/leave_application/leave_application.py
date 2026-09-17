@@ -1033,7 +1033,23 @@ def get_number_of_leave_days(
 	"""Returns number of leave days between 2 dates after considering half day and holidays
 	(Based on the include_holiday setting in Leave Type)"""
 	validate_leave_access(employee, leave_application)
-	number_of_days = date_diff(to_date, from_date) + 1
+
+	# @dokos: route through the regional hook first — France overrides
+	# get_regional_number_of_leave_days() to count leave in jours ouvrables/ouvrés
+	# (bookend dates, see hrms/regional/france/hr/utils.py + hooks.py). Without this
+	# call the FR market falls back to the naive date_diff formula. Do NOT inline.
+	number_of_days, has_been_calculated = get_regional_number_of_leave_days(
+		employee,
+		leave_type,
+		from_date,
+		to_date,
+		half_day,
+		half_day_date,
+		holiday_list,
+	)
+
+	if has_been_calculated:
+		return number_of_days
 
 	if cint(half_day) == 1:
 		is_valid_half_day = (
