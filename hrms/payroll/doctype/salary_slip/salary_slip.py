@@ -55,7 +55,6 @@ from hrms.payroll.doctype.salary_slip.salary_slip_loan_utils import (
 from hrms.payroll.utils import (
 	COMPONENT_EVAL_GLOBALS,
 	COMPONENT_PARENTFIELDS,
-	# @dokos: re-exported for test_salary_slip.clear_cache — keep even if unused here (MR !2793)
 	SALARY_COMPONENT_VALUES,
 	_safe_eval,
 	get_component_eval_context,

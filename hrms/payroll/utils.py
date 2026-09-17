@@ -5,8 +5,6 @@ import frappe
 from frappe import _
 from frappe.model import numeric_fieldtypes
 from frappe.model.create_new import get_new_doc
-from frappe.query_builder import DocType
-from frappe.query_builder.functions import Extract
 from frappe.utils import ceil, floor, get_first_day, get_last_day, get_link_to_form, getdate, rounded
 
 
