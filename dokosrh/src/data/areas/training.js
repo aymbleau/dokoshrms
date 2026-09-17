@@ -16,6 +16,7 @@ export const trainingArea = {
 	icon: "lucide-graduation-cap",
 	routeName: "Training",
 	basePath: "/training",
+	layout: "internal-sidebar",
 
 	header: {
 		eyebrow: __("Training"),
@@ -36,8 +37,9 @@ export const trainingArea = {
 	},
 
 	summary: {
+		mode: "hybrid",
 		resource: trainingSummary,
-		widgets: [
+		common: [
 			{
 				key: "open_requests",
 				label: __("open requests"),
@@ -50,21 +52,6 @@ export const trainingArea = {
 					},
 					query: {
 						status: "Open",
-					},
-				},
-			},
-			{
-				key: "approved_requests",
-				label: __("approved requests"),
-				icon: "calendar",
-				description: __("approved requests"),
-				route: {
-					name: "Training",
-					params: {
-						tab: "requests",
-					},
-					query: {
-						status: "Approved",
 					},
 				},
 			},
@@ -83,27 +70,49 @@ export const trainingArea = {
 					},
 				},
 			},
-			{
-				key: "training_events_this_year",
-				label: __("training events this year"),
-				icon: "calendar",
-				description: __("trainings planned this year"),
-				route: {
-					name: "Training",
-					params: {
-						tab: "events",
-					},
-					query: {
-						year: new Date().getFullYear(),
+		],
+		tabs: {
+			requests: [
+				{
+					key: "approved_requests",
+					label: __("approved requests"),
+					icon: "calendar",
+					description: __("approved requests"),
+					route: {
+						name: "Training",
+						params: {
+							tab: "requests",
+						},
+						query: {
+							status: "Approved",
+						},
 					},
 				},
-			},
-		],
+			],
+			events: [
+				{
+					key: "training_events_this_year",
+					label: __("training events this year"),
+					icon: "calendar",
+					description: __("trainings planned this year"),
+					route: {
+						name: "Training",
+						params: {
+							tab: "events",
+						},
+						query: {
+							year: new Date().getFullYear(),
+						},
+					},
+				},
+			],
+		},
 	},
 	tabs: [
 		{
 			name: "requests",
 			label: __("Needs"),
+			icon: "lucide-clipboard",
 			config: {
 				doctype: "Training Request",
 				fields: [
@@ -133,6 +142,7 @@ export const trainingArea = {
 		{
 			name: "plans",
 			label: __("Plan & Budget"),
+			icon: "lucide-wallet",
 			// Bespoke card view: budget figures read better as envelopes than as
 			// table columns. Creation stays on the generic ResourceFormDialog.
 			component: TrainingPlansBudgetTab,
@@ -140,6 +150,7 @@ export const trainingArea = {
 		{
 			name: "events",
 			label: __("Sessions"),
+			icon: "lucide-calendar-days",
 			config: {
 				doctype: "Training Event",
 				fields: [
@@ -169,6 +180,7 @@ export const trainingArea = {
 		{
 			name: "results",
 			label: __("Results"),
+			icon: "lucide-award",
 			config: {
 				doctype: "Training Result",
 				fields: ["name", "training_event", "docstatus"],
@@ -186,6 +198,7 @@ export const trainingArea = {
 		{
 			name: "feedback",
 			label: __("Feedback"),
+			icon: "lucide-message-square",
 			config: {
 				doctype: "Training Feedback",
 				fields: ["name", "employee_name", "training_event", "course"],

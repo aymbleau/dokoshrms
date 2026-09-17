@@ -19,7 +19,8 @@ import {
 } from "lucide-vue-next";
 
 
-import KpiCard from "@/components/cards/KpiCard.vue";
+import AppKpiCard from "@/components/cards/AppKpiCard.vue";
+import AppKpiGrid from "@/components/cards/AppKpiGrid.vue";
 import { useRouter } from "vue-router";
 
 const router = useRouter();
@@ -363,7 +364,12 @@ async function refresh() {
 
 
 <template>
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="space-y-6">
+          <AppKpiGrid cols="base-2 sm-3 lg-5">
+            <AppKpiCard v-for="kpi in kpis" :key="kpi.label" :label="kpi.label" :value="kpi.value" :icon="kpi.icon" :route="kpi.route" />
+          </AppKpiGrid>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
 
             <!-- CANDIDATS -->
@@ -502,5 +508,5 @@ async function refresh() {
 
             </Card>
         </div>
-
+      </div>
 </template>

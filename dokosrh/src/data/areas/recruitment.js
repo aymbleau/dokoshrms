@@ -16,6 +16,7 @@ export const recruitmentArea = {
 	icon: "lucide-users",
 	routeName: "Recruitment",
 	basePath: "/recruitment",
+	layout: "internal-sidebar",
 
 	header: {
 		eyebrow: __("Recruitment"),
@@ -128,6 +129,7 @@ export const recruitmentArea = {
 		{
 			name: "openings",
 			label: __("Job Openings"),
+			icon: "lucide-briefcase-business",
 
 			config: {
 				doctype: "Job Opening",
@@ -176,6 +178,7 @@ export const recruitmentArea = {
 		{
 			name: "applicants",
 			label: __("Applicants"),
+			icon: "lucide-users",
 
 			config: {
 				doctype: "Job Applicant",
@@ -224,6 +227,7 @@ export const recruitmentArea = {
 		{
 			name: "interviews",
 			label: __("Interviews"),
+			icon: "lucide-calendar",
 
 			config: {
 				doctype: "Interview",
@@ -271,6 +275,7 @@ export const recruitmentArea = {
 		{
 			name: "offers",
 			label: __("Job Offers"),
+			icon: "lucide-file-text",
 
 			config: {
 				doctype: "Job Offer",
@@ -313,6 +318,7 @@ export const recruitmentArea = {
 		{
 			name: "requisitions",
 			label: __("Requisitions"),
+			icon: "lucide-clipboard-check",
 
 			config: {
 				doctype: "Job Requisition",
@@ -361,6 +367,7 @@ export const recruitmentArea = {
 		{
 			name: "referrals",
 			label: __("Referrals"),
+			icon: "lucide-user-plus",
 
 			config: {
 				doctype: "Employee Referral",

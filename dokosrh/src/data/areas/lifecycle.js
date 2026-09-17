@@ -11,6 +11,7 @@ export const lifecycleArea = {
 	icon: "lucide-user-check",
 	routeName: "Lifecycle",
 	basePath: "/lifecycle",
+	layout: "internal-sidebar",
 	header: {
     eyebrow: __("Employee Lifecycle"),
     icon: "git-branch",
@@ -26,13 +27,15 @@ export const lifecycleArea = {
     ],
 },
 	summary: {
+		mode: "hybrid",
 		resource: lifecycleSummary,
-		widgets: [
-			{ key: "new_hires_this_year", label: __("New hires this year") },
-			{ key: "separations_this_year", label: __("Separations this year") },
-			{ key: "grievances_open", label: __("Open grievances") },
-			{ key: "trainings_this_month", label: __("Trainings this month") },
-		],
+		common: [],
+		tabs: {
+			onboarding: [{ key: "new_hires_this_year", label: __("New hires this year") }],
+			separations: [{ key: "separations_this_year", label: __("Separations this year") }],
+			grievances: [{ key: "grievances_open", label: __("Open grievances") }],
+			"training-events": [{ key: "trainings_this_month", label: __("Trainings this month") }],
+		},
 	},
 
 	dashboard: {
@@ -62,6 +65,7 @@ export const lifecycleArea = {
 		{
 			name: "onboarding",
 			label: __("Onboarding"),
+			icon: "lucide-user-check",
 			config: {
 				doctype: "Employee Onboarding",
 				fields: [
@@ -86,6 +90,7 @@ export const lifecycleArea = {
 		{
 			name: "transfers",
 			label: __("Transfers"),
+			icon: "lucide-repeat",
 			config: {
 				doctype: "Employee Transfer",
 				fields: ["name", "employee_name", "transfer_date", "company", "new_company"],
@@ -102,6 +107,7 @@ export const lifecycleArea = {
 		{
 			name: "promotions",
 			label: __("Promotions"),
+			icon: "lucide-trending-up",
 			config: {
 				doctype: "Employee Promotion",
 				fields: ["name", "employee_name", "promotion_date", "department"],
@@ -117,6 +123,7 @@ export const lifecycleArea = {
 		{
 			name: "separations",
 			label: __("Separations"),
+			icon: "lucide-user-x",
 			config: {
 				doctype: "Employee Separation",
 				fields: [
@@ -140,6 +147,7 @@ export const lifecycleArea = {
 		{
 			name: "exit-interviews",
 			label: __("Exit Interviews"),
+			icon: "lucide-message-square",
 			config: {
 				doctype: "Exit Interview",
 				fields: ["name", "employee_name", "department", "status"],
@@ -156,6 +164,7 @@ export const lifecycleArea = {
 		{
 			name: "grievances",
 			label: __("Grievances"),
+			icon: "lucide-alert-triangle",
 			config: {
 				doctype: "Employee Grievance",
 				fields: ["name", "employee_name", "subject", "grievance_type", "status"],
@@ -173,6 +182,7 @@ export const lifecycleArea = {
 		{
 			name: "training-events",
 			label: __("Training Events"),
+			icon: "lucide-calendar-days",
 			config: {
 				doctype: "Training Event",
 				fields: ["name", "event_name", "training_program", "start_time", "event_status"],
