@@ -46,6 +46,8 @@ const FILTER_CONFIG = [
 		fieldname: "status",
 		fieldtype: "Select",
 		label: __("Status"),
+		// @dokos: must mirror Expense Claim.status options — "Partially Paid" (7a56d6597) is
+		// dropped by upstream v16 release merges that predate it (MR !2793)
 		options: ["Draft", "Paid", "Partially Paid", "Unpaid", "Rejected", "Submitted", "Cancelled"],
 	},
 	{
