@@ -386,7 +386,33 @@ BootStrapTestData()
 class HRMSTestSuite(ERPNextTestSuite):
 	"""Class for creating HRMS test records"""
 
-	def tearDown(self):
-		frappe.flags.current_date = None
-		frappe.flags.current_datetime = None
-		super().tearDown()
+	pass
+
+
+def make_user(email: str, role: str = "HR Manager") -> str:
+	if not frappe.db.exists("User", email):
+		frappe.get_doc(
+			{
+				"doctype": "User",
+				"email": email,
+				"first_name": email.split("@")[0],
+				"send_welcome_email": 0,
+			}
+		).insert()
+	frappe.get_doc("User", email).add_roles(role)
+	return email
+
+
+def make_company_restricted_user(email: str, company: str, role: str = "HR Manager") -> str:
+	make_user(email, role)
+	if not frappe.db.exists("User Permission", {"user": email, "allow": "Company", "for_value": company}):
+		frappe.get_doc(
+			{
+				"doctype": "User Permission",
+				"user": email,
+				"allow": "Company",
+				"for_value": company,
+				"apply_to_all_doctypes": 1,
+			}
+		).insert()
+	return email
