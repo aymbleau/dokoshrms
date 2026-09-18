@@ -26,6 +26,16 @@ Leave Application
   validate_leave_overlap (France override in hooks.py regional_overrides); a port inlining
   the upstream method body bypasses the FR override (ft-pr-4974 did exactly this)
   -> HERE (TestLeaveOverlapRegionalHookDokos)
+- LeaveApplication.create_leave_ledger_entry's plain (single-allocation) branch books the
+  entry through the module-level create_leave_application_ledger_entry, overridden for
+  France in hooks.py regional_overrides (carry-forward N-1 leaves consumed before N). The
+  holiday-list port ft-pr-5275 (MR !2798) replaced the call with an unused `args` dict, so
+  no ledger entry was booked at all  -> HERE (TestLeaveLedgerEntryRegionalHookDokos)
+- The France leave-day count (regional/france/hr/utils.get_holidays_for_leave_type) relies
+  on the fork-only multi-list helpers hrms.utils.holiday_list.get_holiday_lists_for_employee /
+  get_assigned_holiday_lists. ft-pr-5275 deleted them while this caller (and a module-level
+  import in hrms/hr/utils.py, which made the whole app unimportable) survived
+  -> HERE (TestFranceHolidayListHelpersDokos)
 
 Leave Ledger Entry
 - process_expired_allocation expiry query: (1) `to_date <=` boundary, (2) excludes plain
@@ -206,6 +216,55 @@ class TestLeaveDaysRegionalHookDokos(FrappeTestCase):
 		# ...and when it reports has_been_calculated=True its result is returned verbatim.
 		# The broken (inlined) version never calls the hook and returns date_diff+1 == 5.
 		self.assertEqual(result, regional_result)
+
+
+class TestLeaveLedgerEntryRegionalHookDokos(FrappeTestCase):
+	"""@dokos: when no separate/expiry ledger entries are needed, create_leave_ledger_entry
+	must delegate to the module-level create_leave_application_ledger_entry, which France
+	overrides (hooks.py regional_overrides) to consume carry-forward leaves first. ft-pr-5275
+	(MR !2798) inlined upstream's `args = dict(...)` without the create call: the leave was
+	approved but never debited from the balance."""
+
+	def test_plain_branch_routes_through_regional_ledger_entry(self):
+		doc = frappe.new_doc("Leave Application")
+		doc.update(
+			{
+				"employee": "EMP-TEST",
+				"leave_type": "_Test Dokos Leave Type",
+				"status": "Approved",
+				"from_date": getdate("2026-03-02"),
+				"to_date": getdate("2026-03-03"),
+				"total_leave_days": 2,
+			}
+		)
+		cls = leave_application.LeaveApplication
+		with (
+			patch.object(cls, "get_allocation_based_on_application_dates", return_value=(None, None)),
+			patch.object(cls, "is_separate_ledger_entry_required", return_value=False),
+			patch.object(leave_application, "get_allocation_expiry_for_cf_leaves", return_value=None),
+			patch.object(leave_application, "get_holiday_list_for_employee", return_value="_Test HL"),
+			patch.object(leave_application, "create_leave_application_ledger_entry") as mock_entry,
+		):
+			doc.create_leave_ledger_entry()
+
+		mock_entry.assert_called_once()
+		self.assertEqual(mock_entry.call_args.args[:4], (doc, 2, doc.from_date, doc.to_date))
+
+
+class TestFranceHolidayListHelpersDokos(FrappeTestCase):
+	"""@dokos: the France leave-day count resolves holidays across every holiday list
+	assigned to the employee (or their company) through the fork-only helpers
+	get_holiday_lists_for_employee / get_assigned_holiday_lists. ft-pr-5275 deleted them
+	while get_holidays_for_leave_type (and an import in hrms/hr/utils.py) still used them."""
+
+	def test_get_holidays_for_leave_type_resolves_holiday_lists(self):
+		from hrms.regional.france.hr.utils import get_holidays_for_leave_type
+
+		leave_type = frappe._dict(is_earned_leave=0, calculate_in_business_days=0)
+		# No assignment for an unknown employee: the helper must resolve to "no list", not crash.
+		self.assertEqual(
+			get_holidays_for_leave_type(leave_type, "EMP-DOES-NOT-EXIST", "2026-01-01", "2026-01-31"), []
+		)
 
 
 class TestProcessExpiredAllocationDokos(FrappeTestCase):

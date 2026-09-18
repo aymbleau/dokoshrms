@@ -302,6 +302,41 @@ def get_assigned_holiday_list(assigned_to: str, as_on=None, as_dict: bool = Fals
 	return assignment.holiday_list
 
 
+# @dokos: used by the France leave-day count (regional/france/hr/utils.get_holidays_for_leave_type)
+def get_holiday_lists_for_employee(  # @dokos
+	employee: str, raise_exception: bool = True, from_date=None, to_date=None
+) -> list:
+	holiday_lists = get_assigned_holiday_lists(employee, from_date, to_date)
+
+	if not holiday_lists:
+		company = frappe.db.get_value("Employee", employee, "company")
+		holiday_lists = get_assigned_holiday_lists(company, from_date, to_date)
+
+	if not holiday_lists and raise_exception:
+		frappe.throw(
+			_("Please assign Holiday List for Employee {0} or their company {1}").format(employee, company)
+		)
+	return holiday_lists
+
+
+def get_assigned_holiday_lists(assigned_to: str, from_date=None, end_date=None) -> list:  # @dokos
+	from_date = frappe.utils.getdate(from_date)
+	end_date = frappe.utils.getdate(end_date)
+
+	HLA = frappe.qb.DocType("Holiday List Assignment")
+	query = (
+		frappe.qb.from_(HLA)
+		.select(HLA.holiday_list)
+		.where(HLA.assigned_to == assigned_to)
+		.where((HLA.from_date <= from_date) | (HLA.from_date >= from_date))
+		.where(HLA.docstatus == 1)
+		.orderby(HLA.from_date, order=frappe.qb.desc)
+	)
+
+	holiday_list = query.run()
+	return holiday_list
+
+
 def build_effective_date_ranges_for_holiday_assignments(
 	holiday_assignment_map: dict[str, list[dict]],
 	start_date: date,
