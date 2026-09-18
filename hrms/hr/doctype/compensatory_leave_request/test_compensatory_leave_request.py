@@ -196,6 +196,14 @@ class TestCompensatoryLeaveRequest(HRMSTestSuite):
 		create_holiday_list("2023-01-01", "2023-12-31")
 
 		employee = get_employee()
+		# holiday lists resolve per date: the employee's assignment must cover 2023,
+		# otherwise the company's assignment applies
+		frappe.db.set_value(
+			"Holiday List Assignment",
+			{"assigned_to": employee.name, "holiday_list": self.holiday_list, "docstatus": 1},
+			"from_date",
+			"2023-01-01",
+		)
 		boundary_date = "2023-12-31"
 		add_date_to_holiday_list(boundary_date, self.holiday_list)
 		mark_attendance(employee, boundary_date, "Present")
