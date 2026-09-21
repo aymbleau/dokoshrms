@@ -131,6 +131,14 @@ Employee Attendance Tool
   leaving `leave_type=lt` in the get_doc payload, raising NameError on the first employee
   -> HERE (TestEmployeeAttendanceToolLeaveTypeDokos)
 
+Test bootstrap (hrms/tests/utils.py)
+- HRMSTestSuite.tearDown resets frappe.flags.current_date / current_datetime, the Dodock-only
+  time-travel flags frappe.utils.today()/nowdate() honour. Whole modules set them per test and
+  never clean up, so the reset lives in the base class. Upstream's HRMSTestSuite body is a bare
+  `pass`; a port that replays it to add helpers drops the tearDown, the flag leaks across the
+  runner shard and every date-sensitive suite downstream turns red (ft-pr-5287 / MR !2803 broke
+  13 tests this way in modules it never touched)  -> HERE (TestHRMSTestSuiteTearDownDokos)
+
 Frontend translation helper (Vue)
 - `__` reaches templates only, via app.config.globalProperties in
   translationsPlugin.install; a <script setup> block must import it from
@@ -774,7 +782,7 @@ class TestEmployeeAttendanceToolLeaveTypeDokos(FrappeTestCase):
 
 		payloads = []
 
-		def fake_get_doc(payload):
+		def fake_get_doc(**payload):
 			payloads.append(payload)
 			return MagicMock()
 
@@ -823,6 +831,51 @@ class TestEmployeeAttendanceToolLeaveTypeDokos(FrappeTestCase):
 		)
 
 		self.assertIsNone(payloads[0]["leave_type"])
+
+
+class TestHRMSTestSuiteTearDownDokos(FrappeTestCase):
+	"""@dokos: HRMSTestSuite.tearDown must reset frappe.flags.current_date /
+	current_datetime — Dodock-only time-travel flags that frappe.utils.today() and
+	nowdate() honour.
+
+	Whole modules set them per test and never clean up (leave_allocation/
+	test_earned_leave_schedule.py does it in ~17 tests), so the reset lives here.
+	Upstream has no such flags and its HRMSTestSuite body is a bare `pass`; ft-pr-5287
+	(MR !2803) replayed that body to add make_user()/make_company_restricted_user() and
+	dropped the tearDown with it. The flag then leaked across the whole runner shard and
+	took out 13 date-sensitive tests (leave encashment, salary slip payment days,
+	gratuity, vehicle expenses by fiscal year) in suites the MR never touched.
+	"""
+
+	def test_teardown_resets_the_time_travel_flags(self):
+		from hrms.tests.utils import HRMSTestSuite
+
+		self.assertIn("tearDown", HRMSTestSuite.__dict__, "HRMSTestSuite.tearDown was dropped")
+
+		class _Probe(HRMSTestSuite):
+			def runTest(self):
+				pass
+
+		probe = _Probe()
+		frappe.flags.current_date = getdate("2020-01-01")
+		frappe.flags.current_datetime = "2020-01-01 00:00:00"
+		try:
+			probe.tearDown()
+		finally:
+			frappe.flags.current_date = None
+			frappe.flags.current_datetime = None
+			self.assertIsNone(
+				frappe.flags.current_date, "current_date leaks into every later test in the shard"
+			)
+
+	def test_teardown_chains_to_super(self):
+		"""The reset must not replace the parent teardown (db rollback, user reset)."""
+		import inspect
+
+		from hrms.tests.utils import HRMSTestSuite
+
+		source = inspect.getsource(HRMSTestSuite.tearDown)
+		self.assertIn("super().tearDown()", source)
 
 
 class TestReferenceDetailsIgnorePermissionsDokos(FrappeTestCase):

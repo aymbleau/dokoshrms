@@ -208,17 +208,15 @@ def mark_employee_attendance(
 			lt = leave_type
 
 		attendance = frappe.get_doc(
-			dict(
-				company=company,  # @dokos: the tool marks attendance for a chosen company
-				doctype="Attendance",
-				employee=employee,
-				attendance_date=getdate(date),
-				status=status,
-				leave_type=lt,  # @dokos
-				late_entry=late_entry,
-				early_exit=early_exit,
-				shift=shift,
-			)
+			company=company,  # @dokos: the tool marks attendance for a chosen company
+			doctype="Attendance",
+			employee=employee,
+			attendance_date=getdate(date),
+			status=status,
+			leave_type=lt,  # @dokos
+			late_entry=late_entry,
+			early_exit=early_exit,
+			shift=shift,
 		)
 		attendance.insert()
 		attendance.submit()
