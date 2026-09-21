@@ -803,15 +803,11 @@ class LeaveApplication(Document, PWANotificationsMixin):
 				self.create_ledger_entry_for_intermediate_allocation_expiry(expiry_date, submit, lwp)
 			else:
 				raise_exception = False if frappe.flags.in_patch else True
-				args = dict(
-					leaves=self.total_leave_days * -1,
-					from_date=self.from_date,
-					to_date=self.to_date,
-					is_lwp=lwp,
-					holiday_list=get_holiday_list_for_employee(
-						self.employee, raise_exception=raise_exception, as_on=self.from_date
-					)
-					or "",
+				# @dokos: route through the module-level, @erpnext.allow_regional function so the
+				# France FIFO rule (consume carry-forward leaves before current-period ones) can
+				# take over. Inlining the ledger args here silently disables the regional override.
+				create_leave_application_ledger_entry(  # @dokos
+					self, self.total_leave_days, self.from_date, self.to_date, lwp, submit, raise_exception
 				)
 
 	def is_separate_ledger_entry_required(
@@ -1017,7 +1013,7 @@ def create_leave_application_ledger_entry(
 		to_date=to_date,
 		is_lwp=lwp,
 		holiday_list=get_holiday_list_for_employee(
-			leave_application.employee, raise_exception=raise_exception
+			leave_application.employee, raise_exception=raise_exception, as_on=from_date
 		)
 		or "",
 	)

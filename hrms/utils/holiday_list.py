@@ -302,6 +302,58 @@ def get_assigned_holiday_list(assigned_to: str, as_on=None, as_dict: bool = Fals
 	return assignment.holiday_list
 
 
+def get_holiday_lists_for_employee(  # @dokos
+	employee: str, raise_exception: bool = True, from_date=None, to_date=None
+) -> list:
+	"""
+	@dokos: every holiday list submitted-assigned to the employee (or, failing that, to their
+	company), as a list of 1-tuples ordered by `from_date` descending.
+
+	Unlike `get_holiday_list_ranges_for_employee`, this returns the *union* of the assigned lists
+	rather than the one in effect on each date: the France regional leave rules
+	(`hrms.regional.france.hr.utils.get_holidays_for_leave_type`) count "jours ouvrables"/"jours
+	ouvrés" across every list the employee has been assigned over the period, and must not lose a
+	holiday because another assignment took over mid-period. Do not "simplify" this into the
+	range-based resolver — it is a different question.
+	"""
+	holiday_lists = get_assigned_holiday_lists(employee, from_date, to_date)
+
+	if not holiday_lists:
+		company = frappe.db.get_value("Employee", employee, "company")
+		holiday_lists = get_assigned_holiday_lists(company, from_date, to_date)
+
+	if not holiday_lists and raise_exception:
+		frappe.throw(
+			_("Please assign Holiday List for Employee {0} or their company {1}").format(employee, company)
+		)
+	return holiday_lists
+
+
+def get_assigned_holiday_lists(assigned_to: str, from_date=None, end_date=None) -> list:  # @dokos
+	"""
+	@dokos: all submitted holiday list assignments of `assigned_to`, most recent first.
+
+	The date predicate is deliberately total (`from_date <= x OR from_date >= x`): the France
+	rules above need every assigned list, not only the ones starting before `from_date`. The
+	arguments are kept for call-site readability and for a future narrowing.
+	"""
+	from_date = getdate(from_date)
+	end_date = getdate(end_date)
+
+	HLA = frappe.qb.DocType("Holiday List Assignment")
+	query = (
+		frappe.qb.from_(HLA)
+		.select(HLA.holiday_list)
+		.where(HLA.assigned_to == assigned_to)
+		.where((HLA.from_date <= from_date) | (HLA.from_date >= from_date))
+		.where(HLA.docstatus == 1)
+		.orderby(HLA.from_date, order=frappe.qb.desc)
+	)
+
+	holiday_list = query.run()
+	return holiday_list
+
+
 def build_effective_date_ranges_for_holiday_assignments(
 	holiday_assignment_map: dict[str, list[dict]],
 	start_date: date,

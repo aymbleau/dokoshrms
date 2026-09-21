@@ -39,7 +39,6 @@ from erpnext.setup.doctype.employee.employee import InactiveEmployeeStatusError
 from hrms.hr.doctype.leave_policy_assignment.leave_policy_assignment import (
 	calculate_pro_rated_leaves,
 )
-from hrms.utils.holiday_list import get_holiday_lists_for_employee  # @dokos
 
 DateTimeLikeObject = str | datetime.date | datetime.datetime
 
