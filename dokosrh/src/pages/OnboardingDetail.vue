@@ -6,14 +6,14 @@
 // Data model: Employee Onboarding.activities[] each link to a Task; the
 // checklist's real status lives on the Task, not on the activity row.
 import { computed, watch } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { useRoute } from "vue-router";
 import { createResource, call } from "frappe-ui";
 import DOMPurify from "dompurify";
 import { CheckCircle2, Circle } from "lucide-vue-next";
+import AppBackButton from "@/components/AppBackButton.vue";
 import OnboardingProgressRing from "@/components/lifecycle/OnboardingProgressRing.vue";
 
 const route = useRoute();
-const router = useRouter();
 
 const onboarding = createResource({
 	url: "frappe.client.get",
@@ -87,10 +87,6 @@ function statusClass(status) {
 	}
 }
 
-function backToOnboarding() {
-	router.push({ name: "Lifecycle", params: { tab: "onboarding" } });
-}
-
 // Task.description is a Text Editor fieldtype (stored HTML). Server-side
 // sanitisation on write isn't guaranteed for every write path (db_set,
 // ignore_xss_filter, imports), so it's sanitised here before rendering —
@@ -103,9 +99,12 @@ function safeDescription(html) {
 <template>
 	<BPage>
 		<BHeader :title="onboarding.data?.employee_name || __('Onboarding')">
-			<Button variant="subtle" @click="backToOnboarding">
-				{{ __("Back to Onboarding") }}
-			</Button>
+			<template #title>
+				<div class="flex items-center gap-2">
+					<AppBackButton :to="{ name: 'Lifecycle', params: { tab: 'onboarding' } }" />
+					<BHeader1>{{ onboarding.data?.employee_name || __('Onboarding') }}</BHeader1>
+				</div>
+			</template>
 		</BHeader>
 
 		<div

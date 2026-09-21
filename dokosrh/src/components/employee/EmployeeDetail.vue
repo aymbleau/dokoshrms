@@ -12,10 +12,10 @@
 // (manager, direct reports, can_edit) and per-tab payloads fetched in parallel
 // and cached by data/employeeFile.js.  No new backend.
 import { computed, reactive, ref, watch } from "vue";
-import { useRouter } from "vue-router";
 import { createListResource, createResource, Dialog, Dropdown, toast } from "frappe-ui";
-import { ArrowLeft, ExternalLink, MoreVertical } from "lucide-vue-next";
+import { ExternalLink, MoreVertical } from "lucide-vue-next";
 import { BAvatar, BBadge } from "dokos-ui";
+import AppBackButton from "@/components/AppBackButton.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import EmployeeActivitySidebar from "@/components/employee/EmployeeActivitySidebar.vue";
 import LeaveRequestDialog from "@/components/leave/LeaveRequestDialog.vue";
@@ -32,8 +32,6 @@ const props = defineProps({
 	deskUrl: { type: String, default: "" },
 });
 const emit = defineEmits(["refresh"]);
-
-const router = useRouter();
 
 // ── Derived identity ────────────────────────────────────────────────────────
 const employeeName = computed(() => props.values?.employee_name || "");
@@ -327,14 +325,7 @@ async function saveStatus() {
 <template>
 	<div class="space-y-4">
 		<!-- Back link -->
-		<button
-			type="button"
-			class="inline-flex items-center gap-1 text-sm text-ink-gray-5 hover:text-ink-gray-7"
-			@click="router.back()"
-		>
-			<ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
-			{{ __("Employees") }}
-		</button>
+		<AppBackButton />
 
 		<!-- Main card -->
 		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
