@@ -1,7 +1,7 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import { createResource } from "frappe-ui";
+import { createResource, FormControl } from "frappe-ui";
 import {
 	AlertCircle,
 	CheckCircle2,
@@ -11,8 +11,10 @@ import {
 	FileText,
 	FilePlus2,
 	Users,
+	X,
 } from "lucide-vue-next";
 
+import AppErrorState from "@/components/AppErrorState.vue";
 import ResourceFormDialog from "@/components/area/ResourceFormDialog.vue";
 import { recordRoute } from "@/utils/recordRoute";
 
@@ -41,9 +43,79 @@ const overview = computed(() => overviewResource.data || {});
 
 const groups = computed(() => overview.value.groups || []);
 
-const employeesTotal = computed(
-	() => overview.value.employees_total || 0,
-);
+/* -------------------------------------------------------------------------- */
+/* Department filter                                                          */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * The overview groups are built from Employee records, each carrying a
+ * department, so the department list and the scoped-down groups can be derived
+ * client-side without another round-trip to the server.
+ */
+const selectedDepartment = ref(null);
+
+const departments = computed(() => {
+	const list = new Set();
+
+	for (const group of groups.value) {
+		for (const employee of group.employees || []) {
+			if (employee.department) list.add(employee.department);
+		}
+	}
+
+	return [...list].sort((a, b) => a.localeCompare(b));
+});
+
+const departmentGroups = computed(() => {
+	const department = selectedDepartment.value?.value;
+
+	if (!department) {
+		return groups.value;
+	}
+
+	const scoped = [];
+
+	for (const group of groups.value) {
+		const employees = (group.employees || []).filter(
+			(employee) => employee.department === department,
+		);
+
+		if (employees.length) {
+			scoped.push({ ...group, employees });
+		}
+	}
+
+	return scoped;
+});
+
+const employeesTotal = computed(() => {
+	const department = selectedDepartment.value?.value;
+
+	if (!department) {
+		return overview.value.employees_total || 0;
+	}
+
+	const names = new Set();
+
+	for (const group of departmentGroups.value) {
+		for (const employee of group.employees || []) {
+			if (employee.employee_name) {
+				names.add(employee.employee_name);
+			}
+		}
+	}
+
+	return names.size;
+});
+
+function resetDepartment() {
+	selectedDepartment.value = null;
+	resetCollapsedGroups();
+}
+
+/* Closing the groups again once the scope changes keeps the view from looking
+ * like a filter broke: an already-open group under the previous department. */
+watch(selectedDepartment, () => resetCollapsedGroups());
 
 const documentsResource = createResource({
 	url: "hrms.api.dokosrh.get_hr_documents",
@@ -117,15 +189,15 @@ function refreshAllDocuments() {
 /* -------------------------------------------------------------------------- */
 
 const employeeGroups = computed(() =>
-	groups.value.filter((group) => group.side === "Employee"),
+	departmentGroups.value.filter((group) => group.side === "Employee"),
 );
 
 const employerGroups = computed(() =>
-	groups.value.filter((group) => group.side === "Employer"),
+	departmentGroups.value.filter((group) => group.side === "Employer"),
 );
 
 const totalGaps = computed(() =>
-	groups.value.reduce(
+	departmentGroups.value.reduce(
 		(total, group) => total + (group.employees?.length || 0),
 		0,
 	),
@@ -145,7 +217,9 @@ const employerGaps = computed(() =>
 	),
 );
 
-const documentTypesWithGaps = computed(() => groups.value.length);
+const documentTypesWithGaps = computed(
+	() => departmentGroups.value.length,
+);
 
 /* -------------------------------------------------------------------------- */
 /* KPI filter                                                                 */
@@ -169,10 +243,10 @@ function selectKpiFilter(filter) {
 
 const filteredGroups = computed(() => {
 	if (!activeKpiFilter.value) {
-		return groups.value;
+		return departmentGroups.value;
 	}
 
-	return groups.value.filter(
+	return departmentGroups.value.filter(
 		(group) => group.side === activeKpiFilter.value,
 	);
 });
@@ -398,6 +472,35 @@ function onDocumentAdded() {
 		<!-- ================================================================= -->
 
 		<div v-if="activeTab === 'missing'" class="space-y-6">
+			<!-- Department filter -->
+
+			<div
+				class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+				<div class="w-full sm:w-72">
+					<FormControl
+						type="autocomplete"
+						:label="__('Department')"
+						:placeholder="__('All departments')"
+						:options="departments"
+						v-model="selectedDepartment"
+						:disabled="!departments.length"
+					/>
+				</div>
+
+				<Button
+					v-if="selectedDepartment"
+					variant="ghost"
+					:aria-label="__('Clear department filter')"
+					@click="resetDepartment()"
+				>
+					<template #prefix>
+						<X class="h-4 w-4" />
+					</template>
+
+					{{ __("Clear filter") }}
+				</Button>
+			</div>
+
 			<!-- KPI filters -->
 
 			<div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -488,6 +591,14 @@ function onDocumentAdded() {
 				{{ __("Loading document compliance…") }}
 			</div>
 
+			<!-- Error -->
+
+			<AppErrorState
+				v-else-if="overviewResource.error"
+				:error="overviewResource.error"
+				:retry="refresh"
+			/>
+
 			<!-- Everything compliant -->
 
 			<div v-else-if="!filteredGroups.length"
@@ -502,9 +613,13 @@ function onDocumentAdded() {
 
 				<p class="mx-auto mt-1 max-w-md text-sm text-ink-gray-5">
 					{{
-						__(
-							"No mandatory documents are currently missing from active employees.",
-						)
+						selectedDepartment
+							? __(
+									"No mandatory documents are currently missing from active employees in this department.",
+								)
+							: __(
+									"No mandatory documents are currently missing from active employees.",
+								)
 					}}
 				</p>
 			</div>
@@ -703,6 +818,14 @@ function onDocumentAdded() {
 				" class="p-10 text-center text-sm text-ink-gray-5">
 					{{ __("Loading documents…") }}
 				</div>
+
+				<!-- Error -->
+
+				<AppErrorState
+					v-else-if="documentsResource.error"
+					:error="documentsResource.error"
+					:retry="loadAllDocuments"
+				/>
 
 				<!-- Empty -->
 

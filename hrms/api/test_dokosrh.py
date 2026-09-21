@@ -26,6 +26,8 @@ from hrms.api.dokosrh import (
 	get_employees,
 	get_expenses_summary,
 	get_hr_analytics,
+	get_hr_documents,
+	get_hr_documents_overview,
 	get_hr_reports,
 	get_hr_summary,
 	get_leaves_summary,
@@ -1032,3 +1034,39 @@ class TestDokosRHAreaProtections(FrappeTestCase):
 		self.assertIn("pending_actions", result)
 		self.assertIn("overdue_actions", result)
 		self.assertIsInstance(result["active_employees"], int)
+
+	# -- get_hr_documents_overview / get_hr_documents (FE-17) ---------------
+
+	def test_hr_documents_overview_hr(self):
+		"""HR can read the org-wide compliance overview (grouped by type/side)."""
+		frappe.set_user(self.hr_user)
+		result = get_hr_documents_overview()
+		self.assertIn("employees_total", result)
+		self.assertIsInstance(result["employees_total"], int)
+		self.assertIn("groups", result)
+		self.assertIsInstance(result["groups"], list)
+		for group in result["groups"]:
+			self.assertIn("document_type", group)
+			self.assertIn("side", group)
+			self.assertIn(group["side"], ("Employee", "Employer"))
+			self.assertIn("employees", group)
+
+	def test_hr_documents_overview_employee(self):
+		"""A plain Employee cannot read the HR compliance overview."""
+		frappe.set_user(self.emp_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_hr_documents_overview()
+
+	def test_hr_documents_hr(self):
+		"""HR can read the flat list of filed employee documents."""
+		frappe.set_user(self.hr_user)
+		result = get_hr_documents()
+		self.assertIn("documents", result)
+		self.assertIn("total", result)
+		self.assertIsInstance(result["documents"], list)
+
+	def test_hr_documents_employee(self):
+		"""A plain Employee cannot read the HR document list."""
+		frappe.set_user(self.emp_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_hr_documents()
