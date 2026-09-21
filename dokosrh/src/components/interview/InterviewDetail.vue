@@ -1,6 +1,5 @@
 <script setup>
 import { computed, ref, watch } from "vue";
-import { useRouter } from "vue-router";
 import {
 	createListResource,
 	createResource,
@@ -10,7 +9,6 @@ import {
 	toast,
 } from "frappe-ui";
 import {
-	ArrowLeft,
 	Check,
 	Circle,
 	ExternalLink,
@@ -18,6 +16,7 @@ import {
 	Pencil,
 	Star,
 } from "lucide-vue-next";
+import AppBackButton from "@/components/AppBackButton.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import RatingInput from "@/components/interview/RatingInput.vue";
 import { session } from "@/data/session";
@@ -32,7 +31,6 @@ const props = defineProps({
 });
 const emit = defineEmits(["refresh"]);
 
-const router = useRouter();
 const RATING_SCALE = 5;
 
 const interviewName = computed(() => props.record?.name);
@@ -533,14 +531,7 @@ function initialsOf(name) {
 <template>
 	<div class="space-y-4">
 		<!-- Back link -->
-		<button
-			type="button"
-			class="inline-flex items-center gap-1 text-sm text-ink-gray-5 hover:text-ink-gray-7"
-			@click="router.back()"
-		>
-			<ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
-			{{ __("Interviews") }}
-		</button>
+		<AppBackButton />
 
 		<!-- Main card -->
 		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">

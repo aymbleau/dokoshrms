@@ -15,6 +15,7 @@ import {
 	Plus,
 } from "lucide-vue-next";
 
+import AppBackButton from "@/components/AppBackButton.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import RecordComments from "@/components/record/RecordComments.vue";
 import { detailRoute } from "@/utils/recordRoute";
@@ -700,15 +701,6 @@ function openOnboarding() {
 	});
 }
 
-function backToRecruitment() {
-	router.push({
-		name: "Recruitment",
-		params: {
-			tab: "applicants",
-		},
-	});
-}
-
 function openInterview(interview) {
 	if (!interview?.name) {
 		return;
@@ -721,9 +713,12 @@ function openInterview(interview) {
 <template>
 	<BPage>
 		<BHeader :title="applicant.data?.applicant_name || _('Applicant')">
-			<Button variant="subtle" @click="backToRecruitment">
-				{{ _("Back to Applicants") }}
-			</Button>
+			<template #title>
+				<div class="flex items-center gap-2">
+					<AppBackButton :to="{ name: 'Recruitment', params: { tab: 'applicants' } }" />
+					<BHeader1>{{ applicant.data?.applicant_name || _('Applicant') }}</BHeader1>
+				</div>
+			</template>
 		</BHeader>
 
 		<div v-if="applicant.loading && !applicant.data" class="py-12 text-center text-ink-gray-5">

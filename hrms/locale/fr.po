@@ -10262,6 +10262,10 @@ msgstr "Donne une signification à chaque niveau de maîtrise utilisé pour les 
 msgid "Gluten Free"
 msgstr "Sans gluten"
 
+#: dokosrh/src/components/AppBackButton.vue
+msgid "Go back"
+msgstr "Retour en arrière"
+
 #: frontend/src/views/InvalidEmployee.vue:12
 msgid "Go to Login"
 msgstr "Se connecter"

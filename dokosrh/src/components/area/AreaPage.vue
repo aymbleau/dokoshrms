@@ -7,6 +7,7 @@ import { useRoute, useRouter } from "vue-router";
 import { Button, Dropdown, FeatherIcon } from "frappe-ui";
 import { Settings, Wrench } from "lucide-vue-next";
 
+import AppBackButton from "@/components/AppBackButton.vue";
 import ResourceListTab from "@/components/area/ResourceListTab.vue";
 import SetupDialog from "@/components/area/SetupDialog.vue";
 import AreaDashboard from "@/components/area/AreaDashboard.vue";
@@ -27,6 +28,33 @@ const router = useRouter();
 const isDashboard = computed(() => !route.params.tab);
 
 const tabs = computed(() => props.area.tabs || []);
+
+// Back target for tab pages. Areas whose root route requires a `tab` param
+// (e.g. /people/:tab) have no reachable dashboard, so we return to their
+// default tab instead, keeping the back link always resolvable. Areas with an
+// optional tab (e.g. /skills/:tab?) return to their dashboard.
+const areaRoute = computed(() =>
+	router.getRoutes().find((r) => r.name === props.area.routeName),
+);
+
+const backTo = computed(() => {
+	if (isDashboard.value) return null;
+
+	// Ne pas afficher de bouton Retour sur les pages racines de area
+	// (celles accessibles directement depuis la sidebar sans parent déterministe).
+	// Si le tab courant est le premier onglet de l'area, c'est une page racine.
+	const firstTab = tabs.value[0]?.name;
+	if (firstTab && route.params.tab === firstTab) return null;
+
+	const requiresTab =
+		areaRoute.value?.path.includes(":tab") &&
+		!areaRoute.value.path.includes(":tab?");
+
+	if (!requiresTab) return { name: props.area.routeName };
+
+	const tab = tabs.value[0]?.name;
+	return tab ? { name: props.area.routeName, params: { tab } } : null;
+});
 
 const activeTab = computed(
 	() => tabs.value.find((t) => t.name === route.params.tab) || tabs.value[0],
@@ -138,12 +166,17 @@ function handleHeaderAction(action) {
 
 <template>
 	<component :is="embedded ? 'div' : 'BPage'">
-		<!-- Title + back button + header actions -->
-		<BHeader
-			:title="area.label || area.header?.eyebrow"
-			:back-to="!isDashboard ? { name: area.routeName } : null"
-		>
-			<div class="flex items-center flex-wrap gap-2">
+<!-- Title -->
+	<BHeader :title="area.label || area.header?.eyebrow">
+		<template #title>
+			<div class="flex items-center gap-2">
+				<BHeader1>{{ area.label || area.header?.eyebrow }}</BHeader1>
+			</div>
+		</template>
+
+		<div class="flex items-center flex-wrap gap-2">
+				<AppBackButton v-if="backTo" :to="backTo" />
+
 				<Button
 					v-for="action in area.header?.actions || []"
 					:key="action.key"
