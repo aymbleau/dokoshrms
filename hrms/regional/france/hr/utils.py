@@ -736,7 +736,7 @@ def create_leave_application_ledger_entry(
 			to_date=to_date,
 			is_lwp=lwp,
 			holiday_list=get_holiday_list_for_employee(
-				leave_application.employee, raise_exception=raise_exception
+				leave_application.employee, raise_exception=raise_exception, as_on=from_date
 			)
 			or "",
 		)
@@ -749,7 +749,10 @@ def create_leave_application_ledger_entry(
 	alloc = records.get(leave_application.leave_type, frappe._dict())
 	cf_available = flt(alloc.get("cf_leaves", 0))
 	holiday_list = (
-		get_holiday_list_for_employee(leave_application.employee, raise_exception=raise_exception) or ""
+		get_holiday_list_for_employee(
+			leave_application.employee, raise_exception=raise_exception, as_on=from_date
+		)
+		or ""
 	)
 
 	if cf_available <= 0:

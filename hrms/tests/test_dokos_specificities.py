@@ -22,6 +22,19 @@ Leave Application
   (HR Settings.allocate_leaves_from_contracts); needs the IfNull import that upstream's
   query_builder.functions import line does not carry  -> HERE (TestLeaveDetailsContractAllocationDokos)
 
+Holiday lists (hrms/utils/holiday_list.py)
+- the fork-only get_holiday_lists_for_employee() / get_assigned_holiday_lists() return the
+  *union* of every Holiday List assigned to the employee or their company, which the France
+  leave-day count (regional/france/hr/utils.get_holidays_for_leave_type) needs; the range
+  resolver added by upstream PR #5275/#5284 answers a different question and both helpers were
+  deleted, leaving a module-level import in hrms/hr/utils.py -> ImportError on the whole app
+  -> HERE (TestHolidayListForkHelpersDokos)
+- LeaveApplication.create_leave_ledger_entry() routes the plain case through the
+  @erpnext.allow_regional create_leave_application_ledger_entry(), so the France FIFO rule
+  (consume carry-forward N-1 leaves before current-period N ones) runs. The same port replaced
+  the call with an unused `args` dict (ruff F841): regional override dead *and* no ledger entry
+  written  -> HERE (TestLeaveLedgerRegionalHookDokos)
+
 Employee dashboard (overrides/dashboard_overrides.py)
 - the Contract connection card resolves through the dynamic party_type/party_name pair
   ("Contract" -> "party_name" in non_standard_fieldnames + the "party_name" dynamic_link),
@@ -1391,3 +1404,138 @@ class TestReferenceDetailsIgnorePermissionsDokos(FrappeTestCase):
 			frappe.flags.ignore_permissions = previous
 
 		mock_has_permission.assert_called_once_with("Gratuity", "read", "GRT-GUARD-TEST", throw=True)
+
+
+class TestHolidayListForkHelpersDokos(FrappeTestCase):
+	"""@dokos: hrms/utils/holiday_list.py keeps two fork-only helpers,
+	get_holiday_lists_for_employee() and get_assigned_holiday_lists(), which answer a
+	different question from the range resolver: the *union* of every Holiday List assigned
+	to the employee (or their company), not the one in effect on a given date. The France
+	leave rules (regional/france/hr/utils.get_holidays_for_leave_type) count jours
+	ouvrables/ouvrés across all of them.
+
+	Upstream PR #5275 / #5284 rewrote the module around
+	get_holiday_list_ranges_for_employee() and deleted both helpers while leaving a
+	*module-level* `from hrms.utils.holiday_list import get_holiday_lists_for_employee`
+	in hrms/hr/utils.py — every import of hrms.hr.utils, i.e. essentially the whole app,
+	raised ImportError."""
+
+	def test_fork_helpers_are_still_defined(self):
+		from hrms.utils import holiday_list
+
+		for name in ("get_holiday_lists_for_employee", "get_assigned_holiday_lists"):
+			self.assertTrue(
+				callable(getattr(holiday_list, name, None)),
+				f"hrms.utils.holiday_list.{name}() was dropped — the France leave-day count needs it",
+			)
+
+	def test_every_holiday_list_import_resolves(self):
+		"""A dangling ``from hrms.utils.holiday_list import X`` at module scope takes the whole
+		app down at import time, not at call time."""
+		import ast
+
+		from hrms.utils import holiday_list
+
+		app_root = os.path.dirname(os.path.dirname(os.path.abspath(hrms.__file__)))
+		missing = []
+		for dirpath, dirnames, filenames in os.walk(os.path.join(app_root, "hrms")):
+			dirnames[:] = [d for d in dirnames if d not in {"__pycache__", "node_modules"}]
+			for filename in filenames:
+				if not filename.endswith(".py"):
+					continue
+				path = os.path.join(dirpath, filename)
+				with open(path, encoding="utf-8") as f:
+					tree = ast.parse(f.read(), filename=path)
+				for node in ast.walk(tree):
+					if not isinstance(node, ast.ImportFrom) or node.module != "hrms.utils.holiday_list":
+						continue
+					for alias in node.names:
+						if not hasattr(holiday_list, alias.name):
+							missing.append(
+								f"{os.path.relpath(path, app_root)}:{node.lineno} imports {alias.name}"
+							)
+
+		self.assertEqual(missing, [], "dangling hrms.utils.holiday_list imports: " + ", ".join(missing))
+
+
+class TestLeaveLedgerRegionalHookDokos(FrappeTestCase):
+	"""@dokos: LeaveApplication.create_leave_ledger_entry() must route the plain (no
+	CF-expiry split, no cross-allocation split) case through the module-level
+	create_leave_application_ledger_entry(), which is decorated @erpnext.allow_regional and
+	remapped by hooks.py to hrms.regional.france.hr.utils.create_leave_application_ledger_entry
+	— the France FIFO rule consuming carry-forward (N-1) leaves before current-period (N) ones.
+
+	Upstream PR #5275 / #5284 replaced the call with an inlined `args = dict(...)` that is
+	never passed to create_leave_ledger_entry(): the regional override went dead *and* no
+	ledger entry was written at all. ruff F841 (`args` assigned but never used) was the tell."""
+
+	def test_plain_case_delegates_to_the_regional_module_function(self):
+		doc = frappe.new_doc("Leave Application")
+		doc.employee = "EMP-TEST"
+		doc.leave_type = "_Test Leave Type"
+		doc.status = "Approved"
+		doc.from_date = "2026-01-05"
+		doc.to_date = "2026-01-06"
+		doc.total_leave_days = 2
+
+		calls = []
+		with (
+			patch.object(leave_application.frappe.db, "get_value", return_value=0),  # Leave Type.is_lwp -> 0
+			patch.object(
+				leave_application.LeaveApplication,
+				"get_allocation_based_on_application_dates",
+				return_value=(None, None),
+			),
+			patch.object(
+				leave_application.LeaveApplication, "is_separate_ledger_entry_required", return_value=False
+			),
+			patch.object(leave_application, "get_allocation_expiry_for_cf_leaves", return_value=None),
+			patch.object(
+				leave_application,
+				"create_leave_application_ledger_entry",
+				side_effect=lambda *args, **kwargs: calls.append((args, kwargs)),
+			),
+		):
+			doc.create_leave_ledger_entry(submit=True)
+
+		self.assertEqual(
+			len(calls),
+			1,
+			"create_leave_ledger_entry() no longer calls create_leave_application_ledger_entry(): "
+			"the France FIFO override is dead code and no ledger entry is written",
+		)
+		args, _kwargs = calls[0]
+		self.assertIs(args[0], doc)
+		self.assertEqual(args[1], doc.total_leave_days)
+		self.assertEqual(getdate(args[2]), getdate(doc.from_date))
+		self.assertEqual(getdate(args[3]), getdate(doc.to_date))
+		self.assertIs(args[5], True)  # submit
+
+	def test_module_function_is_regional_dispatchable(self):
+		from hrms import hooks
+
+		self.assertEqual(
+			hooks.regional_overrides["France"][
+				"hrms.hr.doctype.leave_application.leave_application.create_leave_application_ledger_entry"
+			],
+			"hrms.regional.france.hr.utils.create_leave_application_ledger_entry",
+		)
+
+	def test_holiday_list_is_resolved_as_of_the_leave_start_date(self):
+		"""The port's own fix — the ledger entry must carry the holiday list in effect on
+		from_date, not the one in effect today (PR #5284)."""
+		captured = {}
+		with (
+			patch.object(
+				leave_application,
+				"get_holiday_list_for_employee",
+				side_effect=lambda employee, **kwargs: captured.update(kwargs) or "HL-GUARD",
+			),
+			patch.object(leave_application, "create_leave_ledger_entry") as mock_create,
+		):
+			leave_application.create_leave_application_ledger_entry(
+				frappe._dict(employee="EMP-TEST"), 2, "2026-01-05", "2026-01-06", 0, True
+			)
+
+		self.assertEqual(getdate(captured.get("as_on")), getdate("2026-01-05"))
+		self.assertEqual(mock_create.call_args[0][1]["holiday_list"], "HL-GUARD")
