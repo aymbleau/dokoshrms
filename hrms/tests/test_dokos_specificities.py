@@ -14,7 +14,10 @@ Employee Advance
 
 Leave Application
 - get_number_of_leave_days routes through the regional hook (FR jours ouvrables/ouvrés
-  bookend counting) instead of a naive date_diff  -> HERE (TestLeaveDaysRegionalHookDokos)
+  bookend counting) instead of a naive date_diff. Recurs on every upstream port that touches
+  this function's prologue: PR #4768 inlined it, and MR !2805 (upstream 303c43b, the
+  per-leave-application permission escape hatch) hit the very same lines and was merged with
+  the conflict markers left in the file  -> HERE (TestLeaveDaysRegionalHookDokos)
 - LeaveApplication.validate_leave_overlap delegates to the module-level
   @erpnext.allow_regional validate_leave_overlap(), so the France override (bookend
   expected-working-day overlap detection) is consulted  -> HERE (TestLeaveOverlapRegionalHookDokos)
@@ -239,7 +242,12 @@ class TestLeaveDaysRegionalHookDokos(FrappeTestCase):
 	jours ouvrables / jours ouvrés using bookend dates (hrms/regional/france/hr/utils.py,
 	wired in hooks.py). A port that mirrors upstream (e.g. the permission-check PR #4768)
 	inlines `number_of_days = date_diff(to_date, from_date) + 1` and silently bypasses the
-	regional calculation, breaking FR leave-day counts."""
+	regional calculation, breaking FR leave-day counts.
+
+	MR !2805 (upstream 303c43b) added a `leave_application` permission parameter to the same
+	prologue; the conflict was "resolved" by keeping upstream's inlined date_diff (and the
+	conflict markers). Any port touching this prologue must keep validate_leave_access()
+	*and* the regional hook call."""
 
 	def test_get_number_of_leave_days_routes_through_regional_hook(self):
 		regional_result = 3.5  # value the regional bookend logic would return, != date_diff
