@@ -122,6 +122,15 @@ Payment Entry override (employee_payment_entry.py)
   who reaches their own Sales Order via has_website_permission, not the desk permission this
   checks  -> HERE (TestReferenceDetailsIgnorePermissionsDokos)
 
+Employee Attendance Tool
+- mark_employee_attendance carries the chosen Leave Type onto every created Attendance, for
+  "On Leave" *and* "Half Day", via the fork's `lt` holding variable, and stamps `company` on
+  the document. Upstream shadows its own `leave_type` argument with a local None
+  (`leave_type = None; if status == "On Leave" and leave_type: leave_type = leave_type`), so
+  replaying that loop head drops the fork behaviour — and ft-pr-5287 (MR !2803) did so while
+  leaving `leave_type=lt` in the get_doc payload, raising NameError on the first employee
+  -> HERE (TestEmployeeAttendanceToolLeaveTypeDokos)
+
 Frontend translation helper (Vue)
 - `__` reaches templates only, via app.config.globalProperties in
   translationsPlugin.install; a <script setup> block must import it from
@@ -140,7 +149,7 @@ import json
 import os
 import re
 import typing
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
@@ -742,6 +751,78 @@ class TestAttendanceCalendarEventsDokos(FrappeTestCase):
 		# session user's own employee, so a team calendar loses every teammate's holidays.
 		called_employees = [call.args[3] for call in mock_add_holidays.call_args_list]
 		self.assertEqual(sorted(called_employees), ["EMP-A", "EMP-B"])
+
+
+class TestEmployeeAttendanceToolLeaveTypeDokos(FrappeTestCase):
+	"""@dokos: mark_employee_attendance must carry the chosen Leave Type onto every
+	Attendance it creates, for "On Leave" *and* "Half Day", and must stamp the chosen
+	company on the document.
+
+	Upstream (frappe/hrms) writes the loop head as
+	``leave_type = None; if status == "On Leave" and leave_type: leave_type = leave_type``,
+	which shadows the function argument with None on the first iteration: the Leave Type
+	is never propagated, and "Half Day" is not considered at all. The fork keeps the
+	argument in a separate ``lt`` holding variable and passes ``company=company``.
+
+	ft-pr-5287 (MR !2803) replayed upstream's loop head verbatim while leaving the fork's
+	``leave_type=lt`` in the get_doc payload, so the very first employee raised
+	``NameError: name 'lt' is not defined`` — the whole Employee Attendance Tool was dead.
+	"""
+
+	def _capture_attendance_payloads(self, **kwargs) -> list[dict]:
+		from hrms.hr.doctype.employee_attendance_tool import employee_attendance_tool as tool
+
+		payloads = []
+
+		def fake_get_doc(payload):
+			payloads.append(payload)
+			return MagicMock()
+
+		with (
+			patch.object(tool, "validate_employee_access"),
+			patch.object(tool.frappe, "has_permission"),
+			patch.object(tool.frappe, "get_doc", side_effect=fake_get_doc),
+		):
+			tool.mark_employee_attendance(**kwargs)
+
+		return payloads
+
+	def test_leave_type_is_carried_onto_every_attendance(self):
+		payloads = self._capture_attendance_payloads(
+			employee_list=["EMP-A", "EMP-B"],
+			status="On Leave",
+			date=getdate(),
+			leave_type="_Test Leave Type",
+			company="_Test Company",
+		)
+
+		self.assertEqual(len(payloads), 2)
+		# Upstream's shadowed local yields None here; the pre-fix port raised NameError.
+		for payload in payloads:
+			self.assertEqual(payload["leave_type"], "_Test Leave Type")
+			self.assertEqual(payload["company"], "_Test Company")
+
+	def test_half_day_status_also_carries_the_leave_type(self):
+		payloads = self._capture_attendance_payloads(
+			employee_list=["EMP-A"],
+			status="Half Day",
+			date=getdate(),
+			leave_type="_Test Leave Type",
+		)
+
+		# Upstream only tests `status == "On Leave"`, so a half-day booked against a
+		# leave type would silently lose it.
+		self.assertEqual(payloads[0]["leave_type"], "_Test Leave Type")
+
+	def test_no_leave_type_is_set_for_a_plain_present_marking(self):
+		payloads = self._capture_attendance_payloads(
+			employee_list=["EMP-A"],
+			status="Present",
+			date=getdate(),
+			leave_type="_Test Leave Type",
+		)
+
+		self.assertIsNone(payloads[0]["leave_type"])
 
 
 class TestReferenceDetailsIgnorePermissionsDokos(FrappeTestCase):
