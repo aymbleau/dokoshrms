@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import { createResource, FormControl } from "frappe-ui";
+import { createResource, FormControl, toast } from "frappe-ui";
 import {
 	AlertCircle,
 	CheckCircle2,
@@ -10,6 +10,7 @@ import {
 	FileWarning,
 	FileText,
 	FilePlus2,
+	Send,
 	Users,
 	X,
 } from "lucide-vue-next";
@@ -346,6 +347,63 @@ function refresh() {
 
 function loadAllDocuments() {
 	documentsResource.fetch();
+}
+
+/* -------------------------------------------------------------------------- */
+/* Remind employee                                                            */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * One busy key per (document_type, employee) row so a reminder in flight never
+ * blocks the other rows of the list.
+ */
+const remindResource = createResource({
+	url:
+		"hrms.hr.doctype.employee_document.employee_document.remind_missing_document",
+});
+
+const reminding = ref(new Set());
+
+function remindKey(group, employee) {
+	return `${group.document_type}|${employee.name}`;
+}
+
+async function remind(group, employee) {
+	const key = remindKey(group, employee);
+	reminding.value = new Set(reminding.value).add(key);
+
+	try {
+		const result = await remindResource.submit({
+			employee: employee.name,
+			document_type: group.document_type,
+		});
+
+		const status = result?.status;
+
+		if (status === "sent") {
+			toast.success(
+				__("Reminder sent to {0}", [employee.employee_name]),
+			);
+		} else if (status === "already_filed") {
+			toast.success(__("The document has already been filed"));
+		} else if (status === "no_email") {
+			toast.error(
+				__("No email address is available for {0}", [
+					employee.employee_name,
+				]),
+			);
+		}
+	} catch (e) {
+		toast.error(
+			remindResource.error?.messages?.[0] ||
+				__("Could not send the reminder"),
+		);
+	} finally {
+		const next = new Set(reminding.value);
+		next.delete(key);
+		reminding.value = next;
+		overviewResource.reload();
+	}
 }
 
 /* -------------------------------------------------------------------------- */
@@ -761,6 +819,29 @@ function onDocumentAdded() {
 									</template>
 
 									{{ __("Add") }}
+								</Button>
+
+								<Button v-else variant="subtle"
+									:loading="reminding.has(
+										remindKey(
+											group,
+											employee,
+										),
+									)" :aria-label="__(
+										'Remind {0} to provide {1}',
+										[
+											employee.employee_name,
+											group.document_type,
+										],
+									)" @click.stop="remind(
+										group,
+										employee,
+									)">
+									<template #prefix>
+										<Send class="h-3.5 w-3.5" />
+									</template>
+
+									{{ __("Remind") }}
 								</Button>
 
 								<button type="button"
