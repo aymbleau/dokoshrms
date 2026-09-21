@@ -15,6 +15,10 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import add_days, getdate, today
 
+from erpnext.setup.doctype.employee.employee import get_employee_email
+
+from hrms.api.security_utils import HR_ROLES
+
 # How far ahead an expiring document is reported, so there is time to renew it.
 EXPIRY_WARNING_DAYS = 60
 
@@ -195,6 +199,67 @@ def get_missing_mandatory_documents(employee: str | None = None) -> list[dict]:
 		for doc_type in mandatory
 		if (emp, doc_type.name) not in filed_pairs
 	]
+
+
+@frappe.whitelist()
+def remind_missing_document(employee: str, document_type: str) -> dict:
+	"""Email an employee about a mandatory document that is still missing.
+
+	Statuses acknowledged by the UI:
+
+	* ``sent``          — the reminder email was dispatched.
+	* ``already_filed`` — the document has been filed in the meantime; nothing sent.
+	* ``no_email``      — no usable address could be resolved; nothing sent.
+	"""
+	if not _is_hr_user():
+		frappe.throw(
+			_("Only HR users can remind employees about missing documents."),
+			frappe.PermissionError,
+		)
+
+	if not frappe.db.exists("Employee", employee):
+		frappe.throw(_("Employee {0} does not exist.").format(employee))
+
+	if not frappe.db.exists("Employee Document Type", document_type):
+		frappe.throw(
+			_("Document type {0} does not exist.").format(document_type),
+			title=_("Invalid Document Type"),
+		)
+
+	if not frappe.db.get_value("Employee Document Type", document_type, "is_mandatory"):
+		frappe.throw(
+			_("Document type {0} is not mandatory.").format(document_type),
+			title=_("Invalid Document Type"),
+		)
+
+	still_missing = {
+		row["document_type"] for row in get_missing_mandatory_documents(employee)
+	}
+	if document_type not in still_missing:
+		return {"status": "already_filed"}
+
+	email = _employee_email(employee)
+	if not email:
+		return {"status": "no_email"}
+
+	frappe.sendmail(
+		recipients=[email],
+		subject=_("Missing mandatory document"),
+		message=_(
+			"The mandatory document “{0}” is missing from your file. "
+			"Please upload it from your documents area: {1}"
+		).format(document_type, frappe.utils.get_url("/documents")),
+		reference_doctype="Employee Document",
+	)
+
+	return {"status": "sent"}
+
+
+def _employee_email(employee: str) -> str | None:
+	try:
+		return get_employee_email(frappe.get_cached_doc("Employee", employee))
+	except frappe.DoesNotExistError:
+		return None
 
 
 @frappe.whitelist()

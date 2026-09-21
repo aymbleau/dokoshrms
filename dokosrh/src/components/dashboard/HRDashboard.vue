@@ -1,6 +1,6 @@
 <script setup>
 
-import { computed, watch, ref } from "vue";
+import { watch } from "vue";
 
 import {
     Button,
@@ -9,55 +9,9 @@ import {
     createResource,
 } from "frappe-ui";
 
-
-import {
-    Users,
-    UserPlus,
-    ClipboardList,
-    AlertTriangle,
-    RefreshCcw,
-} from "lucide-vue-next";
-
-
-import AppKpiCard from "@/components/cards/AppKpiCard.vue";
-import AppKpiGrid from "@/components/cards/AppKpiGrid.vue";
 import { useRouter } from "vue-router";
 
 const router = useRouter();
-
-/*
-|--------------------------------------------------------------------------
-| Employees
-|--------------------------------------------------------------------------
-*/
-
-const employees = createResource({
-
-    url: "frappe.client.get_list",
-
-    params: {
-
-        doctype: "Employee",
-
-        fields: [
-            "name",
-            "employee_name",
-            "status",
-        ],
-
-        filters: {
-            status: "Active",
-        },
-
-        limit_page_length: 0,
-
-    },
-
-    auto: true,
-
-});
-
-
 
 /*
 |--------------------------------------------------------------------------
@@ -281,94 +235,12 @@ watch(
 
 );
 
-
-
-/*
-|--------------------------------------------------------------------------
-| KPI
-|--------------------------------------------------------------------------
-*/
-
-
-const kpis = computed(() => [
-
-    {
-        label: __("Active employees"),
-        value: employees.data?.length || 0,
-        icon: Users,
-        route: "/people/employees",
-    },
-
-
-    {
-        label: __("Open applications"),
-        value: applicants.data?.length || 0,
-        icon: UserPlus,
-        route: "/recruitment",
-    },
-
-
-    {
-        label: __("Active Onboardings"),
-        value:
-            onboardings.data
-                ?.filter(o => o.boarding_status !== "Completed")
-                .length || 0,
-        icon: ClipboardList,
-        route: "/onboarding",
-    },
-
-
-    {
-        label: __("HR actions to process"),
-        value: onboardingTasks.data?.length || 0,
-        icon: ClipboardList,
-        route: "/onboarding",
-    },
-
-
-    {
-        label: __("Overdue actions"),
-        value:
-            onboardingTasks.data
-                ?.filter(
-                    task => task.status === "Overdue"
-                )
-                .length || 0,
-        icon: AlertTriangle,
-        route: "/tasks",
-    },
-
-]);
-
-const refreshing = ref(false);
-
-async function refresh() {
-    refreshing.value = true;
-
-    try {
-        await Promise.all([
-            employees.reload(),
-            applicants.reload(),
-            onboardings.reload(),
-            onboardingProjects.reload(),
-            onboardingTasks.reload(),
-        ]);
-    } finally {
-        refreshing.value = false;
-    }
-}
-
 </script>
 
 
 
 <template>
         <div class="space-y-6">
-          <AppKpiGrid cols="base-2 sm-3 lg-5">
-            <AppKpiCard v-for="kpi in kpis" :key="kpi.label" :label="kpi.label" :value="kpi.value" :icon="kpi.icon" :route="kpi.route" />
-          </AppKpiGrid>
-
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
 
