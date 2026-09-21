@@ -8,6 +8,8 @@ Employee plus the whole reports_to subtree below them (the people they manage).
 The drill-down endpoints authorise the caller against that visible set.
 """
 
+from unittest.mock import patch
+
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
@@ -26,6 +28,8 @@ from hrms.api.dokosrh import (
 	get_employees,
 	get_expenses_summary,
 	get_hr_analytics,
+	get_hr_documents,
+	get_hr_documents_overview,
 	get_hr_reports,
 	get_hr_summary,
 	get_leaves_summary,
@@ -58,6 +62,7 @@ from hrms.api.security_utils import (
 	_sees_all_employees,
 	_visible_employee_names,
 )
+from hrms.hr.doctype.employee_document.employee_document import remind_missing_document
 from hrms.tests.test_utils import create_company, ensure_manager_role
 
 PREFIX = "dokosrh-test-"
@@ -142,6 +147,52 @@ def _make_employee(email: str, company: str, reports_to: str | None = None) -> s
 			"date_of_joining": "2015-01-01",
 			"user_id": email,
 			"reports_to": reports_to,
+		}
+	).insert(ignore_permissions=True)
+	return doc.name
+
+
+def _mandatory_document_type() -> str:
+	"""A mandatory Employee-side document type, created if the site has none."""
+	existing = frappe.db.get_value(
+		"Employee Document Type",
+		{"is_mandatory": 1, "side": "Employee"},
+		pluck="name",
+	)
+	if existing:
+		return existing
+
+	name = f"{PREFIX}mandatory-document"
+	if not frappe.db.exists("Employee Document Type", name):
+		frappe.get_doc(
+			{
+				"doctype": "Employee Document Type",
+				"document_type": name,
+				"side": "Employee",
+				"is_mandatory": 1,
+			}
+		).insert(ignore_permissions=True)
+	return name
+
+
+def _make_no_email_employee(company: str) -> str:
+	"""An active employee with no user_id and no email on file."""
+	existing = frappe.db.get_value("Employee", {"first_name": f"{PREFIX}No Email"})
+	if existing:
+		return existing
+
+	if not frappe.db.exists("Gender", "Other"):
+		frappe.get_doc({"doctype": "Gender", "gender": "Other"}).insert(ignore_permissions=True)
+
+	doc = frappe.get_doc(
+		{
+			"doctype": "Employee",
+			"first_name": f"{PREFIX}No Email",
+			"company": company,
+			"status": "Active",
+			"gender": "Other",
+			"date_of_birth": "1990-01-01",
+			"date_of_joining": "2015-01-01",
 		}
 	).insert(ignore_permissions=True)
 	return doc.name
@@ -982,6 +1033,7 @@ class TestDokosRHAreaProtections(FrappeTestCase):
 
 		cls.hr_employee = _make_employee(cls.hr_user, company)
 		cls.emp_employee = _make_employee(cls.emp_user, company)
+		cls.no_email_employee = _make_no_email_employee(company)
 		frappe.db.commit()  # nosemgrep
 
 	def tearDown(self):
@@ -1032,3 +1084,95 @@ class TestDokosRHAreaProtections(FrappeTestCase):
 		self.assertIn("pending_actions", result)
 		self.assertIn("overdue_actions", result)
 		self.assertIsInstance(result["active_employees"], int)
+
+	# -- get_hr_documents_overview / get_hr_documents (FE-17) ---------------
+
+	def test_hr_documents_overview_hr(self):
+		"""HR can read the org-wide compliance overview (grouped by type/side)."""
+		frappe.set_user(self.hr_user)
+		result = get_hr_documents_overview()
+		self.assertIn("employees_total", result)
+		self.assertIsInstance(result["employees_total"], int)
+		self.assertIn("groups", result)
+		self.assertIsInstance(result["groups"], list)
+		for group in result["groups"]:
+			self.assertIn("document_type", group)
+			self.assertIn("side", group)
+			self.assertIn(group["side"], ("Employee", "Employer"))
+			self.assertIn("employees", group)
+
+	def test_hr_documents_overview_employee(self):
+		"""A plain Employee cannot read the HR compliance overview."""
+		frappe.set_user(self.emp_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_hr_documents_overview()
+
+	def test_hr_documents_hr(self):
+		"""HR can read the flat list of filed employee documents."""
+		frappe.set_user(self.hr_user)
+		result = get_hr_documents()
+		self.assertIn("documents", result)
+		self.assertIn("total", result)
+		self.assertIsInstance(result["documents"], list)
+
+	def test_hr_documents_employee(self):
+		"""A plain Employee cannot read the HR document list."""
+		frappe.set_user(self.emp_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_hr_documents()
+
+	# -- remind_missing_document (FE-17) ------------------------------------
+
+	def test_remind_missing_document_hr(self):
+		"""HR sends the employee a reminder for a still-missing mandatory document."""
+		doc_type = _mandatory_document_type()
+		frappe.set_user(self.hr_user)
+		with patch("frappe.sendmail") as send:
+			result = remind_missing_document(self.emp_employee, doc_type)
+			self.assertEqual(result, {"status": "sent"})
+			send.assert_called_once()
+			kwargs = send.call_args.kwargs
+			self.assertEqual(kwargs["recipients"], [self.emp_user])
+			self.assertTrue(kwargs["subject"])
+			self.assertIn(doc_type, kwargs["message"])
+
+	def test_remind_missing_document_employee_forbidden(self):
+		"""A plain Employee cannot trigger a reminder."""
+		frappe.set_user(self.emp_user)
+		with self.assertRaises(frappe.PermissionError):
+			remind_missing_document(self.emp_employee, _mandatory_document_type())
+
+	def test_remind_missing_document_already_filed(self):
+		"""No reminder is sent when the document was filed in the meantime."""
+		doc_type = _mandatory_document_type()
+		frappe.set_user("Administrator")
+		doc = frappe.get_doc(
+			{
+				"doctype": "Employee Document",
+				"naming_series": "HR-DOC-.YYYY.-",
+				"employee": self.emp_employee,
+				"document_type": doc_type,
+				"side": "Employee",
+				"file": "/files/remind-test.txt",
+			}
+		).insert(ignore_permissions=True)
+		frappe.db.commit()  # nosemgrep
+		try:
+			frappe.set_user(self.hr_user)
+			with patch("frappe.sendmail") as send:
+				result = remind_missing_document(self.emp_employee, doc_type)
+				self.assertEqual(result, {"status": "already_filed"})
+				send.assert_not_called()
+		finally:
+			frappe.set_user("Administrator")
+			doc.delete(ignore_permissions=True)
+			frappe.db.commit()  # nosemgrep
+
+	def test_remind_missing_document_no_email(self):
+		"""No sendmail is attempted when the employee has no resolvable email."""
+		doc_type = _mandatory_document_type()
+		frappe.set_user(self.hr_user)
+		with patch("frappe.sendmail") as send:
+			result = remind_missing_document(self.no_email_employee, doc_type)
+			self.assertEqual(result, {"status": "no_email"})
+			send.assert_not_called()

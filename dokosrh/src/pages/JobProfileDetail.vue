@@ -1,11 +1,11 @@
 <script setup>
 import { createResource } from "frappe-ui";
-import { useRoute, useRouter } from "vue-router";
-import { ArrowLeft, Check, Pencil } from "lucide-vue-next";
+import { useRoute } from "vue-router";
+import { Check, Pencil } from "lucide-vue-next";
 import DOMPurify from "dompurify";
+import AppBackButton from "@/components/AppBackButton.vue";
 
 const route = useRoute();
-const router = useRouter();
 
 const jobProfile = createResource({
 	url: "frappe.client.get",
@@ -15,15 +15,6 @@ const jobProfile = createResource({
 	},
 	auto: true,
 });
-
-function goBack() {
-	router.push({
-		name: "Skills",
-		params: {
-			tab: "job-profiles",
-		},
-	});
-}
 
 // Job Profile.mission is a Text Editor fieldtype (stored HTML). Server-side
 // sanitisation on write isn't guaranteed for every write path, so it's
@@ -38,13 +29,7 @@ function safeMission(html) {
 	<BPage>
 		<div class="space-y-6">
 			<!-- Back -->
-			<Button variant="ghost" size="sm" @click="goBack">
-				<template #prefix>
-					<ArrowLeft class="h-4 w-4" />
-				</template>
-
-				{{ __("Job Profiles") }}
-			</Button>
+			<AppBackButton :to="{ name: 'Skills', params: { tab: 'job-profiles' } }" />
 
 			<!-- Loading -->
 			<div v-if="jobProfile.loading" class="py-12 text-center text-ink-gray-5">

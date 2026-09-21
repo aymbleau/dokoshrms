@@ -11,6 +11,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AppBackButton: typeof import('./src/components/AppBackButton.vue')['default']
     AppEmptyState: typeof import('./src/components/AppEmptyState.vue')['default']
     AppErrorState: typeof import('./src/components/AppErrorState.vue')['default']
     AppKpiCard: typeof import('./src/components/cards/AppKpiCard.vue')['default']

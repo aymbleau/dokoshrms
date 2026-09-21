@@ -4747,6 +4747,10 @@ msgstr "Impossible d’envoyer l’offre d’emploi."
 msgid "Could not send the request"
 msgstr "Impossible d’envoyer la demande"
 
+#: dokosrh/src/components/people/DocumentComplianceOverview.vue:399
+msgid "Could not send the reminder"
+msgstr "Impossible d'envoyer la relance"
+
 #: dokosrh/src/components/training/TrainingEventDetail.vue:269
 msgid "Could not submit event"
 msgstr "Impossible de soumettre la session"
@@ -6389,6 +6393,16 @@ msgstr "Le document a été soumis"
 msgid "Document type"
 msgstr "Type de document"
 
+#: hrms/hr/doctype/employee_document/employee_document.py:228
+#, python-brace-format
+msgid "Document type {0} does not exist."
+msgstr "Le type de document {0} n'existe pas."
+
+#: hrms/hr/doctype/employee_document/employee_document.py:234
+#, python-brace-format
+msgid "Document type {0} is not mandatory."
+msgstr "Le type de document {0} n'est pas obligatoire."
+
 #: frontend/src/components/RequestActionSheet.vue:300
 #, python-brace-format
 msgid "Document {0} failed!"
@@ -7994,6 +8008,11 @@ msgstr "L'employé {0} a déjà une équipe active {1} : {2} qui se chevauche da
 #, python-brace-format
 msgid "Employee {0} already submitted an application {1} for the payroll period {2}"
 msgstr "L'employé {0} a déjà envoyé une demande {1} pour la période de calcul de paie {2}"
+
+#: hrms/hr/doctype/employee_document/employee_document.py:224
+#, python-brace-format
+msgid "Employee {0} does not exist."
+msgstr "L'employé {0} n'existe pas."
 
 #: hrms/hr/doctype/shift_request/shift_request.py:155
 #, python-brace-format
@@ -10182,6 +10201,10 @@ msgstr "Donne une signification à chaque niveau de maîtrise utilisé pour les 
 msgid "Gluten Free"
 msgstr "Sans gluten"
 
+#: dokosrh/src/components/AppBackButton.vue
+msgid "Go back"
+msgstr "Retour en arrière"
+
 #: frontend/src/views/InvalidEmployee.vue:12
 msgid "Go to Login"
 msgstr "Se connecter"
@@ -11969,6 +11992,11 @@ msgstr "Centre de coût invalide"
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:378
 msgid "Invalid Dates"
 msgstr "Dates invalides"
+
+#: hrms/hr/doctype/employee_document/employee_document.py:229
+#: hrms/hr/doctype/employee_document/employee_document.py:235
+msgid "Invalid Document Type"
+msgstr "Type de document invalide"
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:2716
 msgid "Invalid LWP Days Reversed"
@@ -14343,6 +14371,10 @@ msgstr "Tranche d'impôt sur le revenu manquante"
 msgid "Missing documents"
 msgstr "Documents manquants"
 
+#: hrms/hr/doctype/employee_document/employee_document.py:250
+msgid "Missing mandatory document"
+msgstr "Document obligatoire manquant"
+
 #: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:344
 msgid "Missing value for filters"
 msgstr "Valeur manquante pour les filtres"
@@ -15368,6 +15400,11 @@ msgstr "Aucun document n'est encore joint à ce candidat."
 msgid "No documents found"
 msgstr "Aucun document trouvé"
 
+#: dokosrh/src/components/people/DocumentComplianceOverview.vue:391
+#, python-brace-format
+msgid "No email address is available for {0}"
+msgstr "Aucune adresse e-mail n'est disponible pour {0}"
+
 #: dokosrh/src/components/people/DocumentComplianceOverview.vue:718
 msgid "No employee documents are currently available."
 msgstr "Aucun document employé n'est actuellement disponible."
@@ -16251,6 +16288,10 @@ msgstr "Seuls les RH peuvent marquer un document comme confidentiel."
 #: hrms/hr/doctype/training_request/training_request.json
 msgid "Only HR can move a request out of Open — an employee must not approve their own."
 msgstr "Seuls les RH peuvent faire passer une demande hors du statut « Ouverte » — un employé ne doit pas approuver sa propre demande."
+
+#: hrms/hr/doctype/employee_document/employee_document.py:219
+msgid "Only HR users can remind employees about missing documents."
+msgstr "Seuls les utilisateurs RH peuvent relancer les employés au sujet des documents manquants."
 
 #: hrms/hr/doctype/employee_document/employee_document.py:159
 msgid "Only HR users can view organisation-wide document compliance."
@@ -19105,6 +19146,15 @@ msgstr "Remarque"
 msgid "Remarks"
 msgstr "Remarques"
 
+#: dokosrh/src/components/people/DocumentComplianceOverview.vue:844
+msgid "Remind"
+msgstr "Relancer"
+
+#: dokosrh/src/components/people/DocumentComplianceOverview.vue:838
+#, python-brace-format
+msgid "Remind {0} to provide {1}"
+msgstr "Relancer {0} au sujet de {1}"
+
 #. Label of the remind_before (Time) field in DocType 'HR Settings'
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Remind Before"
@@ -19120,6 +19170,11 @@ msgstr "Rappelé"
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "Reminder"
 msgstr "Rappel"
+
+#: dokosrh/src/components/people/DocumentComplianceOverview.vue:385
+#, python-brace-format
+msgid "Reminder sent to {0}"
+msgstr "Relance envoyée à {0}"
 
 #. Label of the reminders_section (Section Break) field in DocType 'HR
 #. Settings'
@@ -22802,6 +22857,15 @@ msgstr "Les jours entre {0} et {1} ne sont pas de jours fériés valides."
 #: hrms/hr/doctype/training_plan/training_plan.json
 msgid "The development plan for a period: which training needs are taken on, and what budget they consume."
 msgstr "Le plan de développement pour une période : les besoins de formation pris en charge et le budget qu'ils mobilisent."
+
+#: dokosrh/src/components/people/DocumentComplianceOverview.vue:388
+msgid "The document has already been filed"
+msgstr "Le document a déjà été fourni"
+
+#: hrms/hr/doctype/employee_document/employee_document.py:252
+#, python-brace-format
+msgid "The mandatory document “{0}” is missing from your file. Please upload it from your documents area: {1}"
+msgstr "Le document obligatoire « {0} » manque dans votre dossier. Veuillez le téléverser depuis votre espace Documents : {1}"
 
 #: hrms/integrations/esignature.py:50
 msgid "The electronic signature app is not installed on this site."
