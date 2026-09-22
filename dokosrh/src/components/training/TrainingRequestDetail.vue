@@ -5,12 +5,12 @@
 // status lifecycle (Open → Approved/Rejected → Planned → Completed) deserves
 // one-tap actions, not a field edit dialog.
 import { computed, ref, watch } from "vue";
-import { useRouter } from "vue-router";
 import { createListResource, createResource, Dialog, Dropdown, toast } from "frappe-ui";
-import { ArrowLeft, ClipboardCheck, ExternalLink, MoreVertical } from "lucide-vue-next";
+import { ClipboardCheck, ExternalLink, MoreVertical } from "lucide-vue-next";
 import { BAvatar, BBadge } from "dokos-ui";
 import dayjs from "@/utils/dayjs";
 
+import AppBackButton from "@/components/AppBackButton.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import { recordRoute } from "@/utils/recordRoute";
 import { formatDate, formatAmount } from "@/utils/format";
@@ -23,7 +23,6 @@ const props = defineProps({
 });
 const emit = defineEmits(["refresh"]);
 
-const router = useRouter();
 const requestName = computed(() => props.record?.name);
 
 const canWrite = computed(() => !!props.record?.permissions?.write);
@@ -170,14 +169,7 @@ function eventTime(value) {
 <template>
 	<div class="space-y-4">
 		<!-- Back link -->
-		<button
-			type="button"
-			class="inline-flex items-center gap-1 text-sm text-ink-gray-5 hover:text-ink-gray-7"
-			@click="router.back()"
-		>
-			<ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
-			{{ __("Training requests") }}
-		</button>
+		<AppBackButton />
 
 		<!-- Main card -->
 		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
