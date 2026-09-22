@@ -100,12 +100,7 @@ export const peopleArea = {
 				columns: [{ key: "designation_name", label: __("Name") }],
 			},
 		},
-		{
-		name: "documents",
-		label: __("Documents"),
-		component: PeopleDocuments,
-	},
-	],
+		],
 
 	setup: {
 		title: __("People setup"),
