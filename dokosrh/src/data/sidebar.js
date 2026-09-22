@@ -100,11 +100,11 @@ export function getSidebarSections() {
 	};
 
 	// Performance (standalone link: internal navigation via the right-side sidebar)
-const performanceLink = {
-	route: { name: "Performance", params: { tab: "appraisals" } },
-	label: __("Performance"),
-	icon: "lucide-trending-up",
-};
+	const performanceLink = {
+		route: { name: "Performance", params: { tab: "appraisals" } },
+		label: __("Performance"),
+		icon: "lucide-trending-up",
+	};
 
 	// Skills (standalone link — no group, no chevron)
 	const skillsLink = {
