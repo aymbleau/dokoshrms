@@ -349,15 +349,21 @@ def assign_holiday_list(holiday_list, company_name):
 	"""
 	Context manager for assigning holiday list in tests
 	"""
-	HolidayList = frappe.qb.DocType("Holiday List")
 	HolidayListAssignment = frappe.qb.DocType("Holiday List Assignment")
 	try:
+		# @dokos: override the assignment currently in effect (latest from_date), not an
+		# arbitrary one - the company can carry several assignments (e.g. the one created by
+		# hrms.tests.test_utils), and the most recent one wins at resolution time
 		previous_assignment = (
 			frappe.qb.from_(HolidayListAssignment)
-			.join(HolidayList)
-			.on(HolidayListAssignment.holiday_list == HolidayList.name)
-			.select(HolidayListAssignment.name, HolidayListAssignment.holiday_list, HolidayList.from_date)
+			.select(
+				HolidayListAssignment.name,
+				HolidayListAssignment.holiday_list,
+				HolidayListAssignment.from_date,
+			)
 			.where(HolidayListAssignment.assigned_to == company_name)
+			.where(HolidayListAssignment.docstatus == 1)
+			.orderby(HolidayListAssignment.from_date, order=frappe.qb.desc)
 			.limit(1)
 		).run(as_dict=True)[0]
 		from_date = frappe.get_value("Holiday List", holiday_list, "from_date")
