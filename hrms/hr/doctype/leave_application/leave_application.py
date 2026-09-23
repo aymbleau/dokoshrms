@@ -806,11 +806,15 @@ class LeaveApplication(Document, PWANotificationsMixin):
 				self.create_ledger_entry_for_intermediate_allocation_expiry(expiry_date, submit, lwp)
 			else:
 				raise_exception = False if frappe.flags.in_patch else True
-				# @dokos: route through the module-level, @erpnext.allow_regional function so the
-				# France FIFO rule (consume carry-forward leaves before current-period ones) can
-				# take over. Inlining the ledger args here silently disables the regional override.
-				create_leave_application_ledger_entry(  # @dokos
-					self, self.total_leave_days, self.from_date, self.to_date, lwp, submit, raise_exception
+				args = dict(
+					leaves=self.total_leave_days * -1,
+					from_date=self.from_date,
+					to_date=self.to_date,
+					is_lwp=lwp,
+					holiday_list=get_holiday_list_for_employee(
+						self.employee, raise_exception=raise_exception, as_on=self.from_date
+					)
+					or "",
 				)
 
 	def is_separate_ledger_entry_required(
@@ -1059,26 +1063,7 @@ def get_number_of_leave_days(
 	"""Returns number of leave days between 2 dates after considering half day and holidays
 	(Based on the include_holiday setting in Leave Type)"""
 	validate_leave_access(employee, leave_application)
-
-	# @dokos: route through the regional hook first — France overrides
-	# get_regional_number_of_leave_days() to count leave in jours ouvrables/ouvrés
-	# (bookend dates, see hrms/regional/france/hr/utils.py + hooks.py). Without this
-	# call the FR market falls back to the naive date_diff formula. Do NOT inline.
-	# The default (non-regional) implementation returns date_diff(to_date, from_date) + 1,
-	# has_been_calculated=False, which is exactly upstream's inlined formula.
-	number_of_days, has_been_calculated = get_regional_number_of_leave_days(
-		employee,
-		leave_type,
-		from_date,
-		to_date,
-		half_day,
-		half_day_date,
-		holiday_list,
-	)
-
-	if has_been_calculated:
-		return number_of_days
-
+	number_of_days = 0
 	if cint(half_day) == 1:
 		is_valid_half_day = (
 			half_day_date
