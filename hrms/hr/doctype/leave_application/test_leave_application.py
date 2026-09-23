@@ -853,9 +853,13 @@ class TestLeaveApplication(HRMSTestSuite):
 
 		create_carry_forwarded_allocation(employee, leave_type)
 
-		half_day_date = add_days(nowdate(), -3)
-		from_date = add_days(half_day_date, 0)
-		to_date = add_days(half_day_date, 10)
+		from_date = add_days(nowdate(), -3)
+		to_date = add_days(from_date, 10)
+		# @dokos: a half day leave can't land on a holiday, so move the half day to the
+		# first working day of the range (still before the carry-forward expiry)
+		half_day_date = from_date
+		while is_holiday(employee=employee.name, date=half_day_date):
+			half_day_date = add_days(half_day_date, 1)
 
 		leave_application = frappe.get_doc(
 			doctype="Leave Application",
