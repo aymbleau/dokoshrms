@@ -58,14 +58,14 @@ export function getSidebarSections() {
 
 	// Recruitment (standalone link: internal navigation via the right-side sidebar)
 	const recruitmentLink = {
-		route: { name: "Recruitment" },
+		route: { name: "Recruitment", params: { tab: "openings" } },
 		label: __("Recruitment"),
 		icon: "lucide-user-plus",
 	};
 
 	// Lifecycle (standalone link: internal navigation via the right-side sidebar)
 	const lifecycleLink = {
-		route: { name: "Lifecycle" },
+		route: { name: "Lifecycle", params: { tab: "onboarding" } },
 		label: __("Lifecycle"),
 		icon: "lucide-user-check",
 	};
@@ -86,7 +86,7 @@ export function getSidebarSections() {
 
 	// Expenses (standalone link: internal navigation via the right-side sidebar)
 	const expensesLink = {
-		route: { name: "ExpensesAdmin" },
+		route: { name: "ExpensesAdmin", params: { tab: "claims" } },
 		label: __("Expenses"),
 		icon: "lucide-credit-card",
 	};
@@ -101,7 +101,7 @@ export function getSidebarSections() {
 
 	// Performance (standalone link: internal navigation via the right-side sidebar)
 	const performanceLink = {
-		route: { name: "Performance" },
+		route: { name: "Performance", params: { tab: "appraisals" } },
 		label: __("Performance"),
 		icon: "lucide-trending-up",
 	};
@@ -115,7 +115,7 @@ export function getSidebarSections() {
 
 	// Analytics (standalone link: internal navigation via the right-side sidebar)
 	const analyticsLink = {
-		route: { name: "Analytics" },
+		route: { name: "Analytics", params: { tab: "headcount" } },
 		label: __("Analytics"),
 		icon: "lucide-bar-chart-3",
 	};

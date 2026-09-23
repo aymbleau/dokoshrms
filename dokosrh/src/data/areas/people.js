@@ -4,7 +4,6 @@
 // Employment Type/ID Document Type) lives behind the Setup gear.
 import { createResource } from "frappe-ui";
 import EmployeeDialog from "@/components/people/EmployeeDialog.vue";
-import PeopleDocuments from "@/pages/PeopleDocuments.vue";
 import { recordRoute } from "@/utils/recordRoute";
 
 const peopleSummary = createResource({ url: "hrms.api.dokosrh.get_people_summary" });
@@ -100,11 +99,6 @@ export const peopleArea = {
 				columns: [{ key: "designation_name", label: __("Name") }],
 			},
 		},
-		{
-		name: "documents",
-		label: __("Documents"),
-		component: PeopleDocuments,
-	},
 	],
 
 	setup: {

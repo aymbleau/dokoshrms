@@ -26,6 +26,12 @@ Leave Application
   query_builder.functions import line does not carry  -> HERE (TestLeaveDetailsContractAllocationDokos)
 
 Holiday lists (hrms/utils/holiday_list.py)
+- the test helper assign_holiday_list() must override the company's assignment *in effect*
+  (latest from_date). Holiday List Assignment is fork-only and a company routinely carries
+  several (hrms.tests.test_utils adds a current-year one on top of the 2013 fixture); upstream's
+  unordered `limit(1)` swapped the stale one, so the requested list never applied and tests
+  relying on it hit the fork-only "Half Day Date cannot be a holiday" check on weekends
+  (MR !2821 CI)  -> HERE (TestAssignHolidayListTestHelperDokos)
 - the fork-only get_holiday_lists_for_employee() / get_assigned_holiday_lists() return the
   *union* of every Holiday List assigned to the employee or their company, which the France
   leave-day count (regional/france/hr/utils.get_holidays_for_leave_type) needs; the range
@@ -1547,3 +1553,54 @@ class TestLeaveLedgerRegionalHookDokos(FrappeTestCase):
 
 		self.assertEqual(getdate(captured.get("as_on")), getdate("2026-01-05"))
 		self.assertEqual(mock_create.call_args[0][1]["holiday_list"], "HL-GUARD")
+
+
+class TestAssignHolidayListTestHelperDokos(FrappeTestCase):
+	"""@dokos: the assign_holiday_list() test context manager must swap the holiday list of the
+	company assignment that is actually in effect. The fork resolves holiday lists through
+	Holiday List Assignment (latest from_date wins), and a company carries several of them;
+	upstream's helper picked an arbitrary one (`limit(1)` without ordering), leaving the
+	requested list without effect — test_ledger_entry_creation_on_intermediate_allocation_expiry
+	then failed on weekends with "Half Day Date cannot be a holiday" (MR !2821)."""
+
+	def test_assignment_in_effect_is_the_one_overridden(self):
+		from frappe.utils import add_days, get_year_ending
+
+		from hrms.hr.doctype.holiday_list_assignment.test_holiday_list_assignment import (
+			assign_holiday_list,
+			create_holiday_list_assignment,
+		)
+		from hrms.payroll.doctype.salary_slip.test_salary_slip import make_holiday_list
+
+		company = "_Test Company"
+		today = getdate()
+		# a stale and a current assignment, whatever the site already carries. The stale list is
+		# named to be scanned first, which is what the unordered lookup used to pick
+		stale_list = make_holiday_list(
+			"_Test Guard HL A Stale", from_date="2000-01-01", to_date="2000-12-31", add_weekly_offs=False
+		)
+		create_holiday_list_assignment("Company", company, stale_list, from_date="2000-01-01")
+		current_list = make_holiday_list(
+			"_Test Guard HL B Current",
+			from_date=add_days(today, -1),
+			to_date=get_year_ending(today),
+			add_weekly_offs=False,
+		)
+		current = create_holiday_list_assignment(
+			"Company", company, current_list, from_date=add_days(today, -1)
+		)
+		target_list = make_holiday_list(
+			"_Test Guard HL C Target", from_date=today, to_date=get_year_ending(today), add_weekly_offs=False
+		)
+
+		with assign_holiday_list(target_list, company):
+			overridden = frappe.db.get_value("Holiday List Assignment", current.name, "holiday_list")
+
+		self.assertEqual(
+			overridden,
+			target_list,
+			"assign_holiday_list() overrode a stale Holiday List Assignment instead of the one in effect",
+		)
+		self.assertEqual(
+			frappe.db.get_value("Holiday List Assignment", current.name, "holiday_list"), current_list
+		)
