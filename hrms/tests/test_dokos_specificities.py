@@ -43,6 +43,11 @@ Holiday lists (hrms/utils/holiday_list.py)
   (consume carry-forward N-1 leaves before current-period N ones) runs. The same port replaced
   the call with an unused `args` dict (ruff F841): regional override dead *and* no ledger entry
   written  -> HERE (TestLeaveLedgerRegionalHookDokos)
+- get_leaves_for_period sums the recorded ledger value of a Leave Application entry that
+  lies wholly inside the period instead of recomputing its days from the dates. The France
+  FIFO rule writes *two* entries (CF + new) over the same from/to range for one application,
+  so recomputing counts the full leave once per entry (MR !2826, upstream b50980484a)
+  -> HERE (TestLeavesForPeriodFifoSplitDokos)
 
 Employee dashboard (overrides/dashboard_overrides.py)
 - the Contract connection card resolves through the dynamic party_type/party_name pair
@@ -1604,3 +1609,35 @@ class TestAssignHolidayListTestHelperDokos(FrappeTestCase):
 		self.assertEqual(
 			frappe.db.get_value("Holiday List Assignment", current.name, "holiday_list"), current_list
 		)
+
+
+class TestLeavesForPeriodFifoSplitDokos(FrappeTestCase):
+	"""@dokos: the France FIFO override of create_leave_application_ledger_entry() splits one
+	Leave Application into a carry-forward entry and a current-period entry, both spanning the
+	application's full from/to range. get_leaves_for_period must count an entry lying wholly
+	inside the period by its recorded `leaves`: recomputing the days from the dates counts the
+	whole leave once per entry, so a 5-day leave split 2 CF + 3 new is reported as 10 days."""
+
+	def test_fifo_split_entries_are_counted_once(self):
+		entries = [
+			frappe._dict(
+				transaction_type="Leave Application",
+				transaction_name="HR-LAP-GUARD",
+				from_date=getdate("2026-01-05"),
+				to_date=getdate("2026-01-09"),
+				leaves=leaves,
+				holiday_list="",
+				is_carry_forward=is_cf,
+			)
+			for leaves, is_cf in ((-2, 1), (-3, 0))
+		]
+
+		with (
+			patch.object(leave_application, "get_leave_entries", return_value=entries),
+			patch.object(leave_application, "get_number_of_leave_days", return_value=5),
+		):
+			leaves_taken = leave_application.get_leaves_for_period(
+				"EMP-TEST", "_Test Leave Type", "2026-01-01", "2026-01-31"
+			)
+
+		self.assertEqual(leaves_taken, -5)
