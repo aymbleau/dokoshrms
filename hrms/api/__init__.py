@@ -11,8 +11,13 @@ from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employe
 
 if TYPE_CHECKING:
 	from frappe.workflow.doctype.workflow.workflow import Workflow
-from hrms.api.security_utils import HR_ROLES, _assert_can_view_employee, _assert_is_manager, _session_employee, _visible_employee_names
-
+from hrms.api.security_utils import (
+	HR_ROLES,
+	_assert_can_view_employee,
+	_assert_is_manager,
+	_session_employee,
+	_visible_employee_names,
+)
 
 SUPPORTED_FIELD_TYPES = [
 	"Link",
@@ -382,6 +387,7 @@ def get_leave_applications(
 		"employee_name",
 		"leave_type",
 		"status",
+		"docstatus",
 		"from_date",
 		"to_date",
 		"half_day",
@@ -655,13 +661,16 @@ def get_expense_claims(
 	if claims:
 		claim_names = [c["name"] for c in claims]
 		missing_receipt_claims = set(
-			frappe.db.sql_list("""
+			frappe.db.sql_list(
+				"""
 				SELECT DISTINCT ecd.parent
 				FROM `tabExpense Claim Detail` ecd
 				INNER JOIN `tabExpense` e ON ecd.expense = e.name
 				WHERE ecd.parent IN %(claim_names)s
 				AND (e.receipt IS NULL OR e.receipt = '')
-			""", {"claim_names": tuple(claim_names)})
+			""",
+				{"claim_names": tuple(claim_names)},
+			)
 		)
 
 		for claim in claims:
