@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-09-23 03:11+0000\n"
+"POT-Creation-Date: 2026-09-24 03:10+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -725,7 +725,7 @@ msgstr "Le composant d'accumulation ne peut être défini que pour les composant
 msgid "Accrual Component must be set for Flexible Benefit Salary Components with accrual payout methods."
 msgstr "Le composant d'accumulation doit être défini pour les composants de salaire à avantages flexibles avec méthodes de paiement par accumulation."
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:642
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:654
 #, python-brace-format
 msgid "Accrual Journal Entry for salaries from {0} to {1}"
 msgstr "Écriture de provisions pour les salaires du {0} au {1}"
@@ -835,7 +835,7 @@ msgstr "Actif"
 msgid "Active appraisals"
 msgstr "Évaluations actives"
 
-#: dokosrh/src/data/areas/people.js:34
+#: dokosrh/src/data/areas/people.js:33
 msgid "Active employees"
 msgstr "Employés actifs"
 
@@ -1145,7 +1145,7 @@ msgstr "Avance"
 #. Label of the advance_account (Link) field in DocType 'Employee Advance'
 #. Label of the advance_account (Link) field in DocType 'Expense Claim Advance'
 #: hrms/hr/doctype/employee_advance/employee_advance.json
-#: hrms/hr/doctype/expense_claim/expense_claim.py:783
+#: hrms/hr/doctype/expense_claim/expense_claim.py:815
 #: hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.js:72
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:153
@@ -1239,7 +1239,7 @@ msgstr "Tous"
 msgid "All Consecutive Shifts"
 msgstr "Tous les shifts consécutifs"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:553
+#: hrms/hr/doctype/expense_claim/expense_claim.py:585
 #, python-brace-format
 msgid "All Exchange Gain/Loss amount of {0} has been booked through {1}"
 msgstr "Tout le montant de gain/perte de change de {0} a été comptabilisé via {1}"
@@ -2228,7 +2228,7 @@ msgstr "Approbation"
 msgid "Approval Status"
 msgstr "Statut d'approbation"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:217
+#: hrms/hr/doctype/expense_claim/expense_claim.py:249
 msgid "Approval Status must be 'Approved' or 'Rejected'"
 msgstr "Le Statut d'Approbation doit être 'Approuvé' ou 'Rejeté'"
 
@@ -2394,7 +2394,7 @@ msgstr "Demandez à votre administrateur d’installer l’application Helpdesk.
 msgid "Asset Name"
 msgstr "Nom de l'actif"
 
-#: hrms/hr/doctype/full_and_final_statement/full_and_final_statement.py:132
+#: hrms/hr/doctype/full_and_final_statement/full_and_final_statement.py:131
 #, python-brace-format
 msgid "Asset Recovery Cost for {0}: {1}"
 msgstr "Coût de récupération de l'actif pour {0}:{1}"
@@ -2701,7 +2701,7 @@ msgstr "Présence enregistrée pour {0} employé(s)"
 msgid "Attendance marked successfully"
 msgstr "Présence enregistrée avec succès"
 
-#: hrms/hr/doctype/attendance/attendance.py:439
+#: hrms/hr/doctype/attendance/attendance.py:475
 msgid "Attendance marked successfully."
 msgstr "Présence marquée avec succès."
 
@@ -2929,6 +2929,11 @@ msgstr "Virement bancaire"
 #: hrms/hr/doctype/expense_claim/expense_claim_dashboard.py:11
 msgid "Bank Transactions"
 msgstr "Transactions bancaires"
+
+#: hrms/overrides/employee_payment_entry.py:114
+#: hrms/overrides/employee_payment_entry.py:118
+msgid "Bank/Cash Account Required"
+msgstr "Un compte bancaire/caisses est requis"
 
 #. Label of the base (Currency) field in DocType 'Salary Structure Assignment'
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:180
@@ -3170,7 +3175,7 @@ msgstr "Agence"
 msgid "Branch: {0}"
 msgstr "Branche: {0}"
 
-#: dokosrh/src/data/areas/people.js:137
+#: dokosrh/src/data/areas/people.js:131
 msgid "Branches"
 msgstr "Agences"
 
@@ -3212,12 +3217,12 @@ msgstr "Attribution de politique de congés en masse"
 msgid "Bulk Salary Structure Assignment"
 msgstr "Attribution de grille de salaire en masse"
 
-#: hrms/hr/doctype/attendance/attendance.py:434
+#: hrms/hr/doctype/attendance/attendance.py:470
 #, python-brace-format
 msgid "Bulk attendance marking is already in progress for employee {0}. You can monitor the job status {1}"
 msgstr "Le marquage de présence en masse est déjà en cours pour l'employé {0}. Vous pouvez suivre le statut du traitement {1}"
 
-#: hrms/hr/doctype/attendance/attendance.py:430
+#: hrms/hr/doctype/attendance/attendance.py:466
 #, python-brace-format
 msgid "Bulk attendance marking is queued with a background job. It may take a while. You can monitor the job status {0}"
 msgstr "Le marquage de présence en masse est mis en file d'attente en tâche de fond. Cela peut prendre un moment. Vous pouvez suivre le statut du traitement {0}"
@@ -3354,7 +3359,7 @@ msgstr "Annuler la session"
 msgid "Cancel interview"
 msgstr "Annuler l'entretien"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:965
+#: hrms/hr/doctype/expense_claim/expense_claim.py:997
 msgid "Cancel the Payment Entry made against it, correct the advance account to be of type Receivable, and create a new Payment Entry."
 msgstr "Annuler l'Encaissement créé pour celle-ci, corriger le compte d'avance pour qu'il soit de type Créance, puis créer un nouvel Encaissement."
 
@@ -3715,7 +3720,7 @@ msgid "Check <a href='/app/error-log?reference_doctype={0}'>{1}</a> for more det
 msgstr "Consultez le <a href='/app/error-log?reference_doctype={0}'>{1}</a> pour plus de détails"
 
 # | msgid "Check {0} for more details"
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1680
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1692
 #, python-brace-format
 msgid "Check Error Log {0} for more details."
 msgstr "Consultez les journaux d'erreur {0} pour plus d'information."
@@ -4183,8 +4188,8 @@ msgstr "Engagé"
 #: dokosrh/src/components/recruitment/JobOpeningDialog.vue:91
 #: dokosrh/src/components/training/TrainingEventDetail.vue:678
 #: dokosrh/src/components/training/TrainingRequestDetail.vue:367
-#: dokosrh/src/data/areas/people.js:70
-#: dokosrh/src/data/areas/people.js:87
+#: dokosrh/src/data/areas/people.js:69
+#: dokosrh/src/data/areas/people.js:86
 #: dokosrh/src/data/recordViews.js:488
 #: hrms/hr/dashboard_chart_source/employees_by_age/employees_by_age.js:8
 #: hrms/hr/dashboard_chart_source/hiring_vs_attrition_count/hiring_vs_attrition_count.js:8
@@ -4627,7 +4632,7 @@ msgstr "Coût"
 #: hrms/hr/doctype/expense/expense.json
 #: hrms/hr/doctype/expense_claim/expense_claim.js:165
 #: hrms/hr/doctype/expense_claim/expense_claim.json
-#: hrms/hr/doctype/expense_claim/expense_claim.py:564
+#: hrms/hr/doctype/expense_claim/expense_claim.py:596
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
@@ -4763,7 +4768,7 @@ msgstr "Impossible de soumettre la session"
 msgid "Could not submit feedback"
 msgstr "Impossible de soumettre le retour"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1760
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1772
 #, python-brace-format
 msgid "Could not submit some Salary Slips: {}"
 msgstr "Impossible de valider certaines fiches de paie: {}"
@@ -5011,7 +5016,7 @@ msgstr "Création des notes de frais"
 msgid "Creating Payment Entries......"
 msgstr "Création des écritures de paiement..."
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1718
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1730
 msgid "Creating Salary Slips..."
 msgstr "Création des fiches de paie en cours..."
 
@@ -5780,7 +5785,7 @@ msgstr "Tour de livraison"
 #: dokosrh/src/data/areas/lifecycle.js:119
 #: dokosrh/src/data/areas/lifecycle.js:142
 #: dokosrh/src/data/areas/lifecycle.js:159
-#: dokosrh/src/data/areas/people.js:69
+#: dokosrh/src/data/areas/people.js:68
 #: dokosrh/src/data/areas/performance.js:41
 #: dokosrh/src/data/areas/performance.js:84
 #: dokosrh/src/data/areas/performance.js:104
@@ -5927,7 +5932,7 @@ msgstr "Notes de frais par département"
 msgid "Department wise Timesheet Hours"
 msgstr "Heures de feuilles de temps par département"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:168
+#: hrms/hr/doctype/expense_claim/expense_claim.py:200
 #, python-brace-format
 msgid "Department {0} does not belong to company: {1}"
 msgstr "Le département {0} n'appartient pas à la société : {1}"
@@ -5938,8 +5943,8 @@ msgstr "Le département {0} n'appartient pas à la société : {1}"
 msgid "Department: {0}"
 msgstr "Département: {0}"
 
-#: dokosrh/src/data/areas/people.js:35
-#: dokosrh/src/data/areas/people.js:77
+#: dokosrh/src/data/areas/people.js:34
+#: dokosrh/src/data/areas/people.js:76
 msgid "Departments"
 msgstr "Departements"
 
@@ -6109,7 +6114,7 @@ msgstr "Tout désélectionner"
 #: dokosrh/src/components/employee/EmployeeDetail.vue:862
 #: dokosrh/src/components/people/EmployeeDialog.vue:92
 #: dokosrh/src/components/recruitment/JobOpeningDialog.vue:87
-#: dokosrh/src/data/areas/people.js:68
+#: dokosrh/src/data/areas/people.js:67
 #: dokosrh/src/data/areas/recruitment.js:159
 #: dokosrh/src/data/areas/recruitment.js:260
 #: dokosrh/src/data/areas/recruitment.js:303
@@ -6203,8 +6208,8 @@ msgstr "Poste occupé par les employés exerçant ce métier."
 msgid "Designation: {0}"
 msgstr "Poste: {0}"
 
-#: dokosrh/src/data/areas/people.js:36
-#: dokosrh/src/data/areas/people.js:93
+#: dokosrh/src/data/areas/people.js:35
+#: dokosrh/src/data/areas/people.js:92
 msgid "Designations"
 msgstr "Postes"
 
@@ -6393,7 +6398,7 @@ msgstr "Statut du document"
 msgid "Document Type"
 msgstr "Type de document"
 
-#: dokosrh/src/data/areas/people.js:115
+#: dokosrh/src/data/areas/people.js:109
 msgid "Document Types"
 msgstr "Types de documents"
 
@@ -6426,7 +6431,6 @@ msgstr "L'{0} du document a échouée"
 
 #: dokosrh/src/components/employee/EmployeeDetail.vue:639
 #: dokosrh/src/components/interview/InterviewDetail.vue:948
-#: dokosrh/src/data/areas/people.js:105
 #: dokosrh/src/data/config.js:171
 #: dokosrh/src/data/config.js:173
 #: dokosrh/src/data/sidebar.js:149
@@ -7237,22 +7241,22 @@ msgstr "Le remboursement de l'avance salariée est programmé via un Salaire Add
 msgid "Employee Advance {0} has {1} available for return. {2} has already been scheduled for deduction in {3}."
 msgstr "L'avance salariée {0} dispose de {1} disponibles pour remboursement. {2} a déjà été programmé(e) pour déduction dans {3}."
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:955
+#: hrms/hr/doctype/expense_claim/expense_claim.py:987
 #, python-brace-format
 msgid "Employee Advance {0} is in currency {1} and can only be claimed in an Expense Claim of the same currency. This Expense Claim is in {2}."
 msgstr "L'avance salarié {0} est en devise {1} et ne peut être réclamée que dans une Note de Frais de la même devise. Cette Note de Frais est en {2}."
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:982
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1014
 #, python-brace-format
 msgid "Employee Advance {0} is linked to account {1}, which is not of type Receivable. Please correct the account type before making a payment against it."
 msgstr "L'avance salarié {0} est liée au compte {1}, qui n'est pas de type Créance. Veuillez corriger le type de compte avant de créer un paiement contre celle-ci."
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:973
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1005
 #, python-brace-format
 msgid "Employee Advance {0} is linked to account {1}, which is not of type Receivable. {2}"
 msgstr "L'avance employeur {0} est liée au compte {1}, qui n'est pas de type Créance. {2}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:1000
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1032
 #, python-brace-format
 msgid "Employee Advance {0}'s payment does not match its Receivable account. This can happen if the account's type was changed after the payment was made. {1}"
 msgstr "Le paiement de l'avance employeur {0} ne correspond pas à son compte de Créance. Cela peut se produire si le type du compte a été modifié après la création du paiement. {1}"
@@ -7486,7 +7490,7 @@ msgstr "Notes associées à l'évaluation"
 msgid "Employee Grade"
 msgstr "Echelon des employés"
 
-#: dokosrh/src/data/areas/people.js:133
+#: dokosrh/src/data/areas/people.js:127
 msgid "Employee Grades"
 msgstr "Catégories d’employés"
 
@@ -7506,7 +7510,7 @@ msgstr "Griefs des employés"
 msgid "Employee Group"
 msgstr "Groupe d'employés"
 
-#: dokosrh/src/data/areas/people.js:127
+#: dokosrh/src/data/areas/people.js:121
 msgid "Employee Groups"
 msgstr "Groupes d’employés"
 
@@ -7992,6 +7996,11 @@ msgstr "Cycle de vie de l’employé"
 msgid "Employee lifecycle overview"
 msgstr "Vue d’ensemble du cycle de vie de l’employé"
 
+#: hrms/hr/doctype/attendance/attendance.py:416
+#: hrms/hr/doctype/attendance/attendance.py:450
+msgid "Employee must be a non-empty string."
+msgstr "L'employé doit être une chaîne de caractères non vide."
+
 #. Label of the employee_name (Data) field in DocType 'Leave Policy Assignment'
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
 msgid "Employee name"
@@ -8020,7 +8029,7 @@ msgstr "L'employé a été marqué absent parce qu'il n'a pas effectué de contr
 msgid "Employee was marked Absent for not meeting the working hours threshold."
 msgstr "L'employé a été marqué absent parce qu'il n'a pas atteint le seuil d'heures de travail."
 
-#: hrms/hr/doctype/shift_type/shift_type.py:480
+#: hrms/hr/doctype/shift_type/shift_type.py:485
 msgid "Employee was marked Absent for other half due to missing Employee Checkins."
 msgstr "L'employé a été marqué absent pour l'autre moitié en raison de pointages manquants."
 
@@ -8050,6 +8059,16 @@ msgstr "L'employé {0} a déjà une équipe active {1} : {2} qui se chevauche da
 msgid "Employee {0} already submitted an application {1} for the payroll period {2}"
 msgstr "L'employé {0} a déjà envoyé une demande {1} pour la période de calcul de paie {2}"
 
+#: hrms/hr/doctype/attendance/attendance.py:433
+#, python-brace-format
+msgid "Employee {0} does not belong to Company {1}"
+msgstr "L'employé {0} n'appartient pas à la société {1}"
+
+#: hrms/hr/doctype/expense_claim/expense_claim.py:178
+#, python-brace-format
+msgid "Employee {0} does not belong to company: {1}"
+msgstr "L'employé {0} n'appartient pas à la société : {1}"
+
 #: hrms/hr/doctype/employee_document/employee_document.py:221
 #, python-brace-format
 msgid "Employee {0} does not exist."
@@ -8060,7 +8079,7 @@ msgstr "L'employé {0} n'existe pas."
 msgid "Employee {0} has already applied for Shift {1}: {2} that overlaps within this period"
 msgstr "L'employé {0} a déjà postulé pour le poste {1} : {2} qui se chevauchent dans cette période"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:1808
+#: hrms/hr/doctype/leave_application/leave_application.py:1813
 #, python-brace-format
 msgid "Employee {0} has already applied for {1} between {2} and {3} : {4}"
 msgstr "L'employé {0} a déjà fait une demande de {1} entre le {2} et le {3} : {4}"
@@ -8110,7 +8129,7 @@ msgstr "Employé : {0} doit avoir accompli au moins {1} ans pour bénéficier de
 #. Label of the employees (Table) field in DocType 'Training Event'
 #. Label of the employees (Table) field in DocType 'Training Result'
 #. Label of the employees_tab (Tab Break) field in DocType 'Payroll Entry'
-#: dokosrh/src/data/areas/people.js:49
+#: dokosrh/src/data/areas/people.js:48
 #: frontend/src/components/TimeSheetStackColumns.vue:52
 #: hrms/hr/dashboard_chart_source/employees_by_age/employees_by_age.py:42
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
@@ -8240,7 +8259,7 @@ msgid "Employer"
 msgstr "Employeur"
 
 #. Option for the 'Type' (Select) field in DocType 'Salary Component'
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:738
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:750
 #: hrms/payroll/doctype/salary_component/salary_component.json
 msgid "Employer Contribution"
 msgstr "Cotisations patronales"
@@ -8254,7 +8273,7 @@ msgstr "Cotisations patronales"
 msgid "Employer Contributions"
 msgstr "Cotisations patronales"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:733
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:745
 #, python-brace-format
 msgid "Employer contribution accrual for salaries from {0} to {1}"
 msgstr "Cotisation patronale à payer pour les salaires du {0} au {1}"
@@ -8320,7 +8339,7 @@ msgstr "Période d'embauche"
 msgid "Employment Type"
 msgstr "Type de poste"
 
-#: dokosrh/src/data/areas/people.js:140
+#: dokosrh/src/data/areas/people.js:134
 msgid "Employment Types"
 msgstr "Types de poste"
 
@@ -9118,8 +9137,8 @@ msgstr "Récapitulatif des notes de frais"
 #. Label of the expense_type (Data) field in DocType 'Expense Claim Type'
 #. Label of a Link in the Expenses Workspace
 #. Label of a Workspace Sidebar Item
-#: hrms/hr/doctype/expense_claim/expense_claim.py:902
-#: hrms/hr/doctype/expense_claim/expense_claim.py:925
+#: hrms/hr/doctype/expense_claim/expense_claim.py:934
+#: hrms/hr/doctype/expense_claim/expense_claim.py:957
 #: hrms/hr/doctype/expense_claim/expense_claim_list.js:5
 #: hrms/hr/doctype/expense_claim_detail/expense_claim_detail.json
 #: hrms/hr/doctype/expense_claim_type/expense_claim_type.json
@@ -9344,7 +9363,7 @@ msgstr "Echec de la suppression des valeurs par défaut pour le pays {0}/"
 msgid "Failed to download PDF"
 msgstr "Échec du téléchargement du PDF"
 
-#: hrms/api/__init__.py:903
+#: hrms/api/__init__.py:893
 #, python-brace-format
 msgid "Failed to download PDF: {0}"
 msgstr "Échec du téléchargement du PDF : {0}"
@@ -9375,7 +9394,7 @@ msgstr "Échec de la mise à jour du mot de passe"
 msgid "Failed to update the Job Applicant status"
 msgstr "Echec lors de la mise à jour du statut du candidat"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1763
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1775
 msgid "Failure"
 msgstr "Échec"
 
@@ -9666,7 +9685,7 @@ msgstr "Formule de calcul du score final"
 msgid "Final score"
 msgstr "Score final"
 
-#: dokosrh/src/data/areas/people.js:22
+#: dokosrh/src/data/areas/people.js:21
 msgid "Find your employees and manage the essential information about your teams."
 msgstr "Trouvez vos employés et gérez les informations essentielles de vos équipes."
 
@@ -9700,7 +9719,7 @@ msgstr "Prénom"
 msgid "Fiscal Year"
 msgstr "Exercice comptable"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1663
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1675
 #, python-brace-format
 msgid "Fiscal Year {0} not found"
 msgstr "Exercice Fiscal {0} introuvable"
@@ -10649,7 +10668,7 @@ msgstr "Demandes RH"
 
 #. Name of a DocType
 #. Label of a Link in the HR Setup Workspace
-#: dokosrh/src/data/areas/people.js:121
+#: dokosrh/src/data/areas/people.js:115
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 #: hrms/hr/doctype/leave_application/leave_application.py:217
 #: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.py:37
@@ -11017,7 +11036,7 @@ msgstr "Maintenir"
 #: dokosrh/src/components/leave/LeaveCalendar.vue:270
 #: hrms/hr/doctype/attendance/attendance.py:363
 #: hrms/hr/doctype/attendance/attendance.py:364
-#: hrms/hr/doctype/leave_application/leave_application.py:1678
+#: hrms/hr/doctype/leave_application/leave_application.py:1683
 #: hrms/hr/report/employees_working_on_a_holiday/employees_working_on_a_holiday.py:47
 msgid "Holiday"
 msgstr "Jour férié"
@@ -11205,7 +11224,7 @@ msgstr "Ressources humaines"
 msgid "ID"
 msgstr "ID"
 
-#: dokosrh/src/data/areas/people.js:146
+#: dokosrh/src/data/areas/people.js:140
 msgid "ID Document Types"
 msgstr "Types de pièces d’identité"
 
@@ -12079,7 +12098,7 @@ msgstr "Type de pointage invalide."
 msgid "Invalid employee filter: {0}"
 msgstr "Filtre employé invalide : {0}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:1224
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1256
 msgid "Invalid parameters provided. Please pass the required arguments."
 msgstr "Paramètres invalides fournis. Veuillez transmettre les arguments requis."
 
@@ -13043,7 +13062,7 @@ msgstr "Nom de la liste de blocage des congés"
 msgid "Leave Block Lists"
 msgstr "Listes de blocage des congés"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:1661
+#: hrms/hr/doctype/leave_application/leave_application.py:1666
 msgid "Leave Blocked"
 msgstr "Laisser Verrouillé"
 
@@ -14312,7 +14331,7 @@ msgstr "Menu"
 #. Label of the message (Text Editor) field in DocType 'PWA Notification'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 #: hrms/hr/doctype/pwa_notification/pwa_notification.json
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1728
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1740
 msgid "Message"
 msgstr "Message"
 
@@ -14423,6 +14442,7 @@ msgstr "Mode de paiement"
 #. Label of the mode_of_payment (Link) field in DocType 'Salary Structure'
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
+#: hrms/overrides/employee_payment_entry.py:111
 #: hrms/payroll/doctype/gratuity/gratuity.json
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
 msgid "Mode of Payment"
@@ -14434,7 +14454,7 @@ msgstr "Mode de paiement"
 msgid "Mode of Travel"
 msgstr "Mode de déplacement"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:573
+#: hrms/hr/doctype/expense_claim/expense_claim.py:605
 msgid "Mode of payment is required to make a payment"
 msgstr "Mode de paiement est requis pour effectuer un paiement"
 
@@ -14696,9 +14716,9 @@ msgstr "N (année en cours)"
 #: dokosrh/src/components/area/ResourceListTab.vue:124
 #: dokosrh/src/components/record/RecordRelatedPanel.vue:52
 #: dokosrh/src/data/areas/leaves.js:156
-#: dokosrh/src/data/areas/people.js:67
-#: dokosrh/src/data/areas/people.js:85
-#: dokosrh/src/data/areas/people.js:100
+#: dokosrh/src/data/areas/people.js:66
+#: dokosrh/src/data/areas/people.js:84
+#: dokosrh/src/data/areas/people.js:99
 #: dokosrh/src/data/areas/recruitment.js:209
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:140
 #: hrms/hr/report/employee_analytics/employee_analytics.py:31
@@ -14933,11 +14953,11 @@ msgstr "Nouveau pointage"
 msgid "New claim"
 msgstr "Nouvelle demande de remboursement"
 
-#: dokosrh/src/data/areas/people.js:83
+#: dokosrh/src/data/areas/people.js:82
 msgid "New department"
 msgstr "Nouveau département"
 
-#: dokosrh/src/data/areas/people.js:99
+#: dokosrh/src/data/areas/people.js:98
 msgid "New designation"
 msgstr "Nouvelle désignation"
 
@@ -14946,7 +14966,7 @@ msgid "New development plan"
 msgstr "Nouveau plan de développement"
 
 #: dokosrh/src/components/people/EmployeeDialog.vue:58
-#: dokosrh/src/data/areas/people.js:63
+#: dokosrh/src/data/areas/people.js:62
 msgid "New employee"
 msgstr "Nouvel employé"
 
@@ -15089,7 +15109,7 @@ msgstr "Nouveau vivier de talents"
 msgid "New talent review"
 msgstr "Nouvelle revue des talents"
 
-#: dokosrh/src/data/areas/people.js:37
+#: dokosrh/src/data/areas/people.js:36
 msgid "New this year"
 msgstr "Nouveaux cette année"
 
@@ -15664,7 +15684,7 @@ msgstr "Aucune compétence requise définie."
 msgid "No rows"
 msgstr "Aucune ligne"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1747
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1759
 msgid "No salary slip found to submit for the above selected criteria OR salary slip already submitted"
 msgstr "Aucune fiche de paie ne peut être soumise pour les critères sélectionnés ci-dessus OU la fiche de paie est déjà soumise"
 
@@ -15828,6 +15848,7 @@ msgstr "Non autorisé"
 msgid "Not Available"
 msgstr "Non disponible"
 
+#: hrms/hr/doctype/goal/goal.py:240
 #: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:368
 #: hrms/utils/hierarchy_chart.py:15
 msgid "Not Permitted"
@@ -15858,7 +15879,7 @@ msgstr "Pas encore assez de données"
 
 #: dokosrh/src/components/AppErrorState.vue:23
 #: hrms/api/__init__.py:99
-#: hrms/hr/doctype/leave_application/leave_application.py:1846
+#: hrms/hr/doctype/leave_application/leave_application.py:1851
 msgid "Not permitted"
 msgstr "Non autorisé"
 
@@ -16754,11 +16775,11 @@ msgstr "Bulletin d'heures supplémentaires soumis"
 msgid "Overtime Slip created for {0} employee(s)"
 msgstr "Bulletin d'heures supplémentaires créé pour {0} employé(s)"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1372
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1384
 msgid "Overtime Slip creation is queued. It may take a few minutes"
 msgstr "La création de bulletin d'heures supplémentaires est en file d'attente. Cela peut prendre quelques minutes"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1398
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1410
 msgid "Overtime Slip submission is queued. It may take a few minutes"
 msgstr "La soumission de bulletin d'heures supplémentaires est en file d'attente. Cela peut prendre quelques minutes"
 
@@ -16909,7 +16930,7 @@ msgstr "Paramètre"
 msgid "Paramètres d'approbation"
 msgstr "Paramètres d'approbation"
 
-#: dokosrh/src/data/areas/people.js:86
+#: dokosrh/src/data/areas/people.js:85
 msgid "Parent"
 msgstr "Parent"
 
@@ -17104,7 +17125,7 @@ msgstr "Référence de l'écriture de paiement"
 msgid "Payment and Accounting"
 msgstr "Paiements et Comptabilité"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1232
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1244
 #, python-brace-format
 msgid "Payment of {0} from {1} to {2}"
 msgstr "Paiement de {0} de {1} à {2}"
@@ -17421,9 +17442,9 @@ msgstr "Onboarding en attente"
 msgid "Pending requests"
 msgstr "Demandes en attente"
 
-#: dokosrh/src/data/areas/people.js:14
-#: dokosrh/src/data/areas/people.js:20
-#: dokosrh/src/data/areas/people.js:41
+#: dokosrh/src/data/areas/people.js:13
+#: dokosrh/src/data/areas/people.js:19
+#: dokosrh/src/data/areas/people.js:40
 #: dokosrh/src/data/sidebar.js:55
 msgid "People"
 msgstr "Employés"
@@ -17432,7 +17453,7 @@ msgstr "Employés"
 msgid "People holding it"
 msgstr "Personnes qui le détiennent"
 
-#: dokosrh/src/data/areas/people.js:111
+#: dokosrh/src/data/areas/people.js:105
 msgid "People setup"
 msgstr "Configuration des employés"
 
@@ -17732,7 +17753,7 @@ msgstr "Veuillez sélectionner une société."
 
 #: dokosrh/src/components/recruitment/ScheduleInterviewDialog.vue:122
 #: dokosrh/src/pages/ApplicantDetail.vue:245
-#: hrms/hr/doctype/attendance/attendance.py:421
+#: hrms/hr/doctype/attendance/attendance.py:457
 msgid "Please select a date."
 msgstr "Veuillez sélectionner une date."
 
@@ -17847,10 +17868,20 @@ msgstr "Veuillez définir la base de calcul de la paie dans les paramètres de p
 msgid "Please set Relieving Date for employee: {0}"
 msgstr "Veuillez définir la date de départ de l'employé: {0}"
 
+#: hrms/overrides/employee_payment_entry.py:117
+#, python-brace-format
+msgid "Please set a Default Bank/Cash Account in the Company {0}"
+msgstr "Veuillez définir un compte bancaire/caisses par défaut dans la société {0}"
+
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:193
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:53
 msgid "Please set a date range less than 90 days."
 msgstr "Veuillez définir une plage de dates inférieure à 90 jours."
+
+#: hrms/overrides/employee_payment_entry.py:109
+#, python-brace-format
+msgid "Please set a {0} on this document, or a Default Bank/Cash Account in the Company {1}"
+msgstr "Veuillez définir un {0} dans ce document ou un compte bancaire/caisses par défaut dans la société {1}"
 
 # | msgid "Unable to find Salary Component {0}"
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:369
@@ -17875,7 +17906,7 @@ msgstr "Veuillez définir un modèle par défaut pour la notification de statut 
 msgid "Please set employee's total cost to company to see CTC breakup."
 msgstr "Veuillez définir le coût total de l'employé pour l'entreprise afin de voir le détail du CTC."
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:759
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:771
 #, python-brace-format
 msgid "Please set expense and liability accounts in Salary Component {0}"
 msgstr "Veuillez définir les comptes de charge et de passif dans le composant de salaire {0}"
@@ -18892,14 +18923,14 @@ msgstr "Type de document de référence"
 
 #. Label of the reference_name (Dynamic Link) field in DocType 'Expense Claim
 #. Advance'
-#: hrms/hr/doctype/expense_claim/expense_claim.py:785
+#: hrms/hr/doctype/expense_claim/expense_claim.py:817
 #: hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json
 msgid "Reference Name"
 msgstr "Nom de référence"
 
 #. Label of the reference_type (Select) field in DocType 'Expense Claim
 #. Advance'
-#: hrms/hr/doctype/expense_claim/expense_claim.py:784
+#: hrms/hr/doctype/expense_claim/expense_claim.py:816
 #: hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json
 msgid "Reference Type"
 msgstr "Type de référence"
@@ -19859,12 +19890,12 @@ msgstr "Ligne #{0}: La composante {1} a les options {2} et {3} activées."
 msgid "Row #{0}: Timesheet amount will overwrite the Earning component amount for the Salary Component {1}"
 msgstr "Ligne #{0}: Le montant de la feuille de temps écrasera le montant de la composante de revenus pour la composante de salaire {1}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:1193
+#: hrms/hr/doctype/expense_claim/expense_claim.py:1225
 #, python-brace-format
 msgid "Row No {0}: Amount cannot be greater than the Outstanding Amount against Expense Claim {1}. Outstanding Amount is {2}"
 msgstr "Ligne #{0}: Le montant ne peut pas être supérieur au montant restant dû pour la note de frais {1}. Le montant restant dû est {2}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:771
+#: hrms/hr/doctype/expense_claim/expense_claim.py:803
 #, python-brace-format
 msgid "Row {0}# Allocated amount {1} cannot be greater than unclaimed amount {2}"
 msgstr "La ligne {0} # Montant alloué {1} ne peut pas être supérieure au montant non réclamé {2}"
@@ -19914,12 +19945,12 @@ msgstr "Ligne {0}: Le montant payé {1} est supérieur au au montant accumulé r
 msgid "Row {0}: {1}"
 msgstr "Ligne {0}: {1}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:563
+#: hrms/hr/doctype/expense_claim/expense_claim.py:595
 #, python-brace-format
 msgid "Row {0}: {1} is required in the expenses table to book an expense claim."
 msgstr "Ligne {0}: {1} est obligatoire dans la table des dépenses pour comptabiliser une note de frais"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:781
+#: hrms/hr/doctype/expense_claim/expense_claim.py:813
 #, python-brace-format
 msgid "Row {0}: {1}, {2} and {3} are required against advance {4}."
 msgstr "Ligne {0}: {1}, {2} et {3} sont requis pour l'avance {4}."
@@ -20170,7 +20201,7 @@ msgstr "Fiche de Paie de l'employé {0} déjà créée pour la feuille de temps 
 msgid "Salary Slip submission is queued. It may take a few minutes"
 msgstr "La validation de la fiche de paie est en attente. Cela peut prendre quelques minutes."
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1668
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1680
 #, python-brace-format
 msgid "Salary Slip {0} failed for Payroll Entry {1}"
 msgstr "Erreur pour la fiche de paie {0} et l'écriture de paie {1}"
@@ -20195,12 +20226,12 @@ msgstr "Fiches de paie créées"
 msgid "Salary Slips Submitted"
 msgstr "Fiches de paie validées"
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1726
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1738
 #, python-brace-format
 msgid "Salary Slips already exist for employees {}, and will not be processed by this payroll."
 msgstr "Des fiches de paie existent déjà pour les employés {}, et ne seront pas généré par cette paie."
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1752
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1764
 #, python-brace-format
 msgid "Salary Slips submitted for period from {0} to {1}"
 msgstr "Fiches de paie validées pour la période du {0} au {1}"
@@ -20363,7 +20394,7 @@ msgstr "Montant approuvé"
 msgid "Sanctioned Amount (Company Currency)"
 msgstr "Montant sanctionné (Devise de la société)"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:805
+#: hrms/hr/doctype/expense_claim/expense_claim.py:837
 #, python-brace-format
 msgid "Sanctioned Amount cannot be greater than Claim Amount in Row {0}."
 msgstr "Le Montant Approuvé ne peut pas être supérieur au Montant Réclamé à la ligne {0}."
@@ -20621,7 +20652,7 @@ msgid "Select Payment Account to make Bank Entry"
 msgstr "Sélectionner une compte de paiement pour faire l'écriture bancaire"
 
 # | msgid "Payroll Frequency"
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1904
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1916
 msgid "Select Payroll Frequency."
 msgstr "Sélectionnez la fréquence de la paie."
 
@@ -20746,7 +20777,7 @@ msgstr "Sélectionner {0}"
 msgid "Selected employee advance is not of employee {0}"
 msgstr "L'avance sur salaire sélectionnée n'appartient pas à l'employé {0}"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:761
+#: hrms/hr/doctype/expense_claim/expense_claim.py:793
 #, python-brace-format
 msgid "Selected employee advance is not of employee {}"
 msgstr "L'avance sur salaire sélectionnée n'appartient pas à l'employé {}"
@@ -20782,7 +20813,7 @@ msgstr "Auto-évaluation"
 msgid "Self-Study"
 msgstr "Auto-formation"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:182
+#: hrms/hr/doctype/expense_claim/expense_claim.py:214
 msgid "Self-approval for Expense Claims is not allowed"
 msgstr "L'auto-approbation des notes de frais n'est pas autorisée"
 
@@ -21040,7 +21071,7 @@ msgid "Set a Training Program or describe the Training Need."
 msgstr "Sélectionnez un programme de formation ou décrivez le besoin de formation."
 
 # | msgid "Set the default account for the {0} {1}"
-#: hrms/hr/doctype/expense_claim/expense_claim.py:924
+#: hrms/hr/doctype/expense_claim/expense_claim.py:956
 #, python-brace-format
 msgid "Set a default tax template for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
@@ -21076,7 +21107,7 @@ msgstr "Définissez des filtres optionnels pour récupérer la liste des employ�
 msgid "Set taxes manually"
 msgstr "Ajouter les taxes manuellement"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:901
+#: hrms/hr/doctype/expense_claim/expense_claim.py:933
 #, python-brace-format
 msgid "Set the default account for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
@@ -21976,7 +22007,7 @@ msgstr "Composante statistique"
 #: dokosrh/src/data/areas/lifecycle.js:160
 #: dokosrh/src/data/areas/lifecycle.js:178
 #: dokosrh/src/data/areas/lifecycle.js:196
-#: dokosrh/src/data/areas/people.js:71
+#: dokosrh/src/data/areas/people.js:70
 #: dokosrh/src/data/areas/performance.js:60
 #: dokosrh/src/data/areas/performance.js:88
 #: dokosrh/src/data/areas/recruitment.js:172
@@ -22272,7 +22303,7 @@ msgstr "Soumis via écriture de paie"
 msgid "Submitting Salary Slips and creating Journal Entry..."
 msgstr "Validation des fiches de paie et création des écritures de journal..."
 
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1807
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1819
 msgid "Submitting Salary Slips..."
 msgstr "Soumission des bulletins de salaire ..."
 
@@ -22300,7 +22331,7 @@ msgstr "Les filiales ont déjà prévu {1} postes vacants pour un budget de {2}.
 #: frontend/src/views/ForgotPassword.vue:73
 #: hrms/hr/doctype/employee_referral/employee_referral.py:104
 #: hrms/hr/utils.py:981
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1755
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1767
 #: hrms/public/js/utils/index.js:139
 msgid "Success"
 msgstr "Succès"
@@ -23883,7 +23914,7 @@ msgstr "Total des taxes et charges (Devise de l'entreprise)"
 msgid "Total Working Hours"
 msgstr "Heures de travail totales"
 
-#: hrms/hr/doctype/expense_claim/expense_claim.py:799
+#: hrms/hr/doctype/expense_claim/expense_claim.py:831
 msgid "Total advance amount cannot be greater than total sanctioned amount"
 msgstr "Le montant total de l'avance ne peut être supérieur au montant total approuvé"
 
@@ -24570,6 +24601,10 @@ msgstr "HTML Employés non marqués"
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "Unmarked days"
 msgstr "Jours non cochés"
+
+#: hrms/hr/doctype/attendance/attendance.py:452
+msgid "Unmarked days must be a list of dates."
+msgstr "Les jours non marqués doivent être une liste de dates."
 
 #. Option for the 'Status' (Select) field in DocType 'Employee Advance'
 #. Option for the 'Referral Bonus Payment Status' (Select) field in DocType
@@ -25622,6 +25657,11 @@ msgstr "Hier"
 msgid "You already submitted feedback for this interview."
 msgstr "Vous avez déjà soumis un retour pour cet entretien."
 
+#: hrms/hr/doctype/expense_claim/expense_claim.py:189
+#, python-brace-format
+msgid "You are not allowed to create or modify an Expense Claim for Employee {0}"
+msgstr "Vous n'êtes pas autorisé à créer ou modifier une Note de Frais pour l'employé {0}"
+
 #: dokosrh/src/components/AppErrorState.vue:28
 msgid "You are not allowed to view this."
 msgstr "Vous n’êtes pas autorisé à consulter ceci."
@@ -25637,6 +25677,10 @@ msgstr "Vous n'êtes pas autorisé(e) à accéder au rapport CTC d'un autre empl
 #: hrms/api/dokosrh.py:549
 msgid "You are not permitted to change reporting relationships."
 msgstr "Vous n’êtes pas autorisé à modifier les relations hiérarchiques."
+
+#: hrms/hr/doctype/goal/goal.py:238
+msgid "You are not permitted to update another employee's goal."
+msgstr "Vous n'êtes pas autorisé à mettre à jour un objectif d'un autre employé."
 
 #: hrms/api/security_utils.py:125
 msgid "You are not permitted to view this employee."
@@ -25668,7 +25712,7 @@ msgstr "Vous ne pouvez planifier que jusqu'à {0} postes ouverts et un budget de
 msgid "You can only submit Leave Encashment for a valid encashment amount"
 msgstr "Vous pouvez uniquement valider un encaissement de congé pour un montant d'encaissement valide"
 
-#: hrms/api/__init__.py:853
+#: hrms/api/__init__.py:843
 msgid "You can only upload JPG, PNG, PDF, TXT or Microsoft documents."
 msgstr "Vous ne pouvez télécharger que des documents JPG, PNG, PDF, TXT ou des documents Microsoft."
 
@@ -25680,6 +25724,11 @@ msgstr "Vous pouvez uniquement retirer vos propres demandes."
 #, python-brace-format
 msgid "You cannot reverse more than the total LWP days {0}. You have already reversed {1} days for this employee."
 msgstr "Vous ne pouvez pas inverser plus que le total de jours CSS {0}. Vous avez déjà inversé {1} jours pour cet employé."
+
+#: hrms/hr/doctype/attendance/attendance.py:427
+#, python-brace-format
+msgid "You do not have access to Employee {0}"
+msgstr "Vous n'avez pas accès à l'employé {0}"
 
 #: hrms/hr/doctype/shift_request/shift_request.py:170
 msgid "You do not have permission to change the Status of a Shift Request."
@@ -25963,6 +26012,7 @@ msgid "from {0}"
 msgstr "depuis {0}"
 
 #: hrms/hr/doctype/employee_advance/employee_advance.py:82
+#: hrms/overrides/employee_payment_entry.py:105
 msgid "here"
 msgstr "ici"
 
@@ -26150,7 +26200,7 @@ msgstr "raison"
 #: dokosrh/src/data/areas/hr.js:23
 #: dokosrh/src/data/areas/lifecycle.js:24
 #: dokosrh/src/data/areas/manager.js:20
-#: dokosrh/src/data/areas/people.js:26
+#: dokosrh/src/data/areas/people.js:25
 #: dokosrh/src/data/areas/recruitment.js:27
 #: dokosrh/src/data/areas/training.js:27
 #: dokosrh/src/pages/MyTraining.vue:158
