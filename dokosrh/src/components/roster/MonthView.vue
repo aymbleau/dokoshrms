@@ -60,7 +60,7 @@
 
 <script setup lang="ts">
 import { ref, reactive } from "vue";
-import { Dropdown, FeatherIcon, createListResource } from "frappe-ui";
+import { Dropdown, FeatherIcon, createResource } from "frappe-ui";
 
 import { dayjs, goTo, raiseToast } from "./utils";
 import type { EmployeeFilters, ShiftFilters } from "./types";
@@ -111,16 +111,26 @@ const updateFilters = (newFilters: EmployeeFilters & ShiftFilters) => {
 			employeeUpdated = true;
 		},
 	);
-	if (employeeUpdated) employees.fetch();
+	if (employeeUpdated) {
+		employees.fetch();
+		// Apply department filter on top of backend scope:
+		// - Backend scope is imposed by hrms.api.dokosrh.get_employees()
+		// - Department filter is an additional business filter
+		if (employeeFilters.department) {
+			employees.data = (employees.data || []).filter(
+				(emp: { department: string | undefined }) =>
+					emp.department === employeeFilters.department
+			);
+		} else {
+			// No department filter: keep whatever the API returned (full scope)
+		}
+	}
 };
 
 // RESOURCES
 
-const employees = createListResource({
-	doctype: "Employee",
-	fields: ["name", "employee_name", "designation", "image"],
-	filters: employeeFilters,
-	pageLength: 99999,
+const employees = createResource({
+	url: "hrms.api.dokosrh.get_employees",
 	onError(error: { messages: string[] }) {
 		raiseToast("error", error.messages[0]);
 	},

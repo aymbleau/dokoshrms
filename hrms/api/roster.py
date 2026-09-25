@@ -8,6 +8,7 @@ from hrms.hr.doctype.shift_assignment.shift_assignment import ShiftAssignment
 from hrms.hr.doctype.shift_assignment_tool.shift_assignment_tool import create_shift_assignment
 from hrms.hr.doctype.shift_schedule.shift_schedule import get_or_insert_shift_schedule
 from hrms.telemetry import capture
+from hrms.api.security_utils import _visible_employee_names
 
 ALLOWED_EMPLOYEE_FILTERS = {
 	"status",
@@ -301,10 +302,11 @@ def get_leaves(month_start: str, month_end: str, employee_filters: dict[str, str
 			LeaveApplication.leave_type,
 			LeaveApplication.from_date,
 			LeaveApplication.to_date,
+			LeaveApplication.status.as_("status"),
 		],
 		filters={
 			"docstatus": 1,
-			"status": "Approved",
+			"status": ["in", ["Approved", "Open"]],
 			"from_date": ("<=", month_end),
 			"to_date": (">=", month_start),
 		},
@@ -312,6 +314,10 @@ def get_leaves(month_start: str, month_end: str, employee_filters: dict[str, str
 	)
 
 	query = query.left_join(Employee).on(LeaveApplication.employee == Employee.name)
+
+	visible_employees = _visible_employee_names(frappe.session.user)
+	if visible_employees is not None:
+		query = query.where(Employee.name.isin(visible_employees))
 
 	for filter in employee_filters:
 		query = query.where(Employee[filter] == employee_filters[filter])
@@ -347,17 +353,14 @@ def get_shifts(
 		ignore_permissions=False,
 	)
 
-	# end_date is open-ended (None for shifts with no defined end) — must be
-	# expressed as an OR, which the filters dict can't represent cleanly.
-	query = query.where((ShiftAssignment.end_date >= month_start) | (ShiftAssignment.end_date.isnull()))
-
 	query = (
-		query.left_join(ShiftType)
-		.on(ShiftAssignment.shift_type == ShiftType.name)
-		.select(ShiftType.start_time, ShiftType.end_time, ShiftType.color)
-		.left_join(Employee)
+		query.left_join(Employee)
 		.on(ShiftAssignment.employee == Employee.name)
 	)
+
+	visible_employees = _visible_employee_names(frappe.session.user)
+	if visible_employees is not None:
+		query = query.where(Employee.name.isin(visible_employees))
 
 	for filter in employee_filters:
 		query = query.where(Employee[filter] == employee_filters[filter])

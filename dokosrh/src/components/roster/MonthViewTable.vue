@@ -118,9 +118,24 @@
 							<!-- Leave -->
 							<div
 								v-else-if="events.data?.[employee.name]?.[day.date]?.leave"
-								class="blocked-cell"
+								:class="{
+									'blocked-cell': leave.status === 'Approved',
+									'pending-cell': leave.status === 'Open',
+								}"
+								@click="leaveClicked(employee.name, day.date)"
 							>
-								{{ events.data[employee.name][day.date].leave.leave_type }}
+								<span
+									v-if="leave.status === 'Approved'"
+									class="blocked-cell-approved"
+								>
+									{{ leave.leave_type }}
+								</span>
+								<span
+									v-else-if="leave.status === 'Open'"
+									class="blocked-cell-pending"
+								>
+									{{ __("Demande en attente") }}
+								</span>
 							</div>
 
 							<!-- Shifts -->
@@ -265,6 +280,7 @@
 import { ref, computed, watch } from "vue";
 import colors from "tailwindcss/colors";
 import { Avatar, Autocomplete, FeatherIcon, createResource } from "frappe-ui";
+import { approveRequest, rejectRequest } from "@/data/requests";
 import { Dayjs } from "dayjs";
 
 import { dayjs, raiseToast } from "./utils";
@@ -284,6 +300,7 @@ interface HolidayWithDate extends Holiday {
 interface Leave {
 	leave: string;
 	leave_type: string;
+	status: string;
 }
 
 interface LeaveApplication extends Leave {
@@ -386,6 +403,35 @@ const hasSameShift = (employee: string, day: string) =>
 			shift.status === hoveredCell.value.shift_status,
 	);
 
+const leaveClicked = (employee: string, day: string) => {
+	// Check if the leave is pending (Open) before allowing actions
+	const leave = events.data?.[employee]?.[day]?.leave;
+	if (!leave) return;
+
+	if (leave.status === "Open") {
+		// Pending leave - show approval/ rejection options
+		if (confirm(__("Valider ce congé ?"))) {
+			approveRequest.submit({ doctype: "Leave Application", name: leave.leave }).then(() => {
+				raiseToast("success", __("Congé validé"));
+				events.fetch();
+			}).catch((error) => {
+				raiseToast("error", error?.messages?.[0] || __("Erreur lors de la validation"));
+			});
+		}
+		if (confirm(__("Refuser ce congé ?"))) {
+			rejectRequest.submit({ doctype: "Leave Application", name: leave.leave }).then(() => {
+				raiseToast("success", __("Congé refusé"));
+				events.fetch();
+			}).catch((error) => {
+				raiseToast("error", error?.messages?.[0] || __("Erreur lors du refus"));
+			});
+		}
+	} else if (leave.status === "Approved") {
+		// Already approved - show read-only info
+		// Could open the leave form for viewing
+	}
+};
+
 // RESOURCES
 
 const events = createResource({
@@ -478,6 +524,7 @@ const handleLeave = (event: LeaveApplication, date: Dayjs) => {
 		return {
 			leave: event.leave,
 			leave_type: event.leave_type,
+			status: event.status,
 		};
 };
 
@@ -538,5 +585,17 @@ td:first-child {
 
 .blocked-cell {
 	@apply text-sm text-ink-gray-5 text-center p-2;
+}
+
+.pending-cell {
+	@apply text-sm text-ink-gray-5 text-center p-2 bg-surface-gray-2;
+}
+
+.blocked-cell-approved {
+	@apply text-sm text-ink-gray-8 font-medium;
+}
+
+.blocked-cell-pending {
+	@apply text-sm text-ink-gray-6;
 }
 </style>
