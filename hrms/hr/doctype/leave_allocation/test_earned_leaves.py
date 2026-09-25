@@ -208,10 +208,13 @@ class TestLeaveAllocation(HRMSTestSuite):
 		)
 
 		# validate earned leaves creation without maximum leaves
+		# the leave period spans 13 allocation dates, but the schedule is capped to the
+		# annual allocation (6), so the leaves skipped due to the max leaves limit
+		# are not compensated by an extra allocation and have to be retried instead
 		frappe.db.set_value("Leave Type", self.leave_type, "max_leaves_allowed", 0)
 		allocate_earned_leaves_for_months(6)
 		self.assertEqual(
-			get_leave_balance_on(self.employee.name, self.leave_type, frappe.flags.current_date), 5
+			get_leave_balance_on(self.employee.name, self.leave_type, frappe.flags.current_date), 4.5
 		)
 
 	def test_overallocation(self):
