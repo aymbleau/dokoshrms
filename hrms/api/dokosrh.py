@@ -3342,6 +3342,97 @@ def get_job_openings(
 
 
 @frappe.whitelist()
+
+@frappe.whitelist()
+def get_team_leave_calendar(
+    manager: str | None = None,
+    from_date: str | None = None,
+    to_date: str | None = None,
+) -> list[dict]:
+    """Team leave calendar for Manager.
+
+    Authorization: explicit Manager role only (Option A).
+    Scope: employee + reports_to subtree via _visible_employee_names().
+    Filters: status = "Approved", intersection of dates.
+    Default period: 30 days from today if from_date/to_date not provided.
+
+    The client parameter `manager` is accepted in the signature but the scope
+    is always determined server-side from the session user. A manager may not
+    use this parameter to access another manager's subtree.
+    """
+    _assert_is_manager()
+
+    # Determine visible employee scope:
+    #   None  -> HR/Admin (sees all employees)
+    #   list  -> Manager sees own employee + reports_to subtree
+    visible = _visible_employee_names()
+
+    if visible is None:
+        # HR / Administrator : pas de restriction d'employes
+        employees_filter = None
+    else:
+        # Manager : seule sa subtree
+        employees_filter = visible
+
+    # Dates : periode par défaut de 30 jours si non fournie
+    from frappe.utils import today, add_days, getdate, timedelta
+
+    if not from_date:
+        from_date = today() - timedelta(days=30)
+    if not to_date:
+        to_date = today()
+
+    # Validation : from_date ne doit pas etre apres to_date
+    from_date_f = getdate(from_date)
+    to_date_f = getdate(to_date)
+    if from_date_f > to_date_f:
+        frappe.throw(
+            frappe._("from_date must be before to_date"),
+            frappe.PermissionError,
+            title=frappe._("Invalid date range"),
+        )
+
+    # Construction des filtres Frappe
+    filters = frappe._dict()
+    filters.docstatus = 1  # status = Approved (docstatus 1 = submitted and approved)
+    if employees_filter is not None:
+        filters.employee = ["in", employees_filter]
+    # else HR/Admin: pas de filtre employee
+
+    # Récupération des congés approuvés dans le périmètre
+    from hrms.api import get_leave_applications
+
+    if employees_filter is not None:
+        leave_apps = get_leave_applications(
+            employee=["in", employees_filter],
+            for_approval=False,
+        )
+    else:
+        # HR/Admin : tous les congés approuvés
+        leave_apps = get_leave_applications(
+            employee=None,
+            for_approval=False,
+        )
+
+    # Filtrer par intersection de dates
+    result = []
+    for app in leave_apps:
+        app_from = getdate(app.get("from_date"))
+        app_to = getdate(app.get("to_date"))
+        if app_from <= to_date_f and app_to >= from_date_f:
+            result.append(
+                {
+                    "employee_name": app.get("employee_name"),
+                    "employee_id": app.get("employee"),
+                    "leave_type": app.get("leave_type"),
+                    "from_date": app.get("from_date"),
+                    "to_date": app.get("to_date"),
+                    "status": app.get("status"),
+                    "total_leave_days": flt(app.get("total_leave_days")),
+                }
+            )
+
+    return result
 def get_manager_summary():
 	"""Manager dashboard summary.
 

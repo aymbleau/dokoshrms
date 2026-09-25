@@ -19,6 +19,7 @@ import SectionCard from "@/components/SectionCard.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import AppKpiCard from "@/components/cards/AppKpiCard.vue";
 import AppKpiGrid from "@/components/cards/AppKpiGrid.vue";
+import ManagerLeaveCalendar from "@/components/manager/ManagerLeaveCalendar.vue";
 import { session } from "@/data/session";
 import { dashboard } from "@/data/dashboard";
 import { allEmployees } from "@/data/directory";
@@ -121,6 +122,9 @@ const failed = computed(
 					:value="kpi.value"
 				/>
 			</AppKpiGrid>
+
+			<!-- Manager Leave Calendar -->
+			<ManagerLeaveCalendar />
 
 			<!-- Needs your attention -->
 			<SectionCard :title="__('Needs your attention')">
