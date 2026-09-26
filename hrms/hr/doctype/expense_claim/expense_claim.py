@@ -947,7 +947,7 @@ def get_tax_template(expense_claim_type, company):
 
 # @dokos
 @frappe.whitelist()
-def get_expense_claim_tax_account(expense_claim_type, company):
+def get_expense_claim_tax_account(expense_claim_type: str, company: str) -> dict:
 	template = frappe.db.get_value(
 		"Expense Claim Account", {"parent": expense_claim_type, "company": company}, "tax_template"
 	)
