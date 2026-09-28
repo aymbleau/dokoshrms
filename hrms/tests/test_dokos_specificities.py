@@ -151,6 +151,13 @@ Frontend translation helper (Vue)
   destructure, and the duplicate top-level declaration aborts the vite build
   ("Identifier \"__\" has already been declared"), failing `bench build --app hrms` and
   every CI job before any test runs  -> HERE (TestFrontendTranslationBindingDokos)
+setup.py app-install hooks
+- after_app_install sets up every companion-app integration (lending custom fields + ESS
+  docperms, the lms Training Program course link, the helpdesk HR service desk), mirrored
+  by before_app_uninstall. Upstream's version is lending-only with an early return; the
+  Insights-dashboards port ft-pr-5320 (MR !2845) resolved its conflict by keeping upstream's
+  shape, dropping the lms/helpdesk branches and stranding `setup_hr_desk()` behind the
+  `return` (F821)  -> HERE (TestAfterAppInstallDokos)
 """
 
 import json
@@ -1145,3 +1152,30 @@ class TestDokosRHStatusVocabularyDokos(FrappeTestCase):
 					"dokosrh/src/data/statusColors.js — /dokosrh will render it as a gray "
 					"neutral badge instead of its semantic colour.",
 				)
+
+
+class TestAfterAppInstallDokos(FrappeTestCase):
+	"""@dokos: after_app_install wires lending, lms and helpdesk, not lending only."""
+
+	def test_each_companion_app_is_set_up(self):
+		import hrms.setup as setup
+
+		with (
+			patch.object(setup, "create_custom_fields") as create_custom_fields,
+			patch.object(setup, "add_lending_docperms_to_ess") as add_docperms,
+			patch("hrms.integrations.helpdesk.setup_hr_desk") as setup_hr_desk,
+		):
+			setup.after_app_install("lending")
+			create_custom_fields.assert_called_once_with(
+				setup.get_salary_slip_loan_fields(), ignore_validate=True
+			)
+			add_docperms.assert_called_once()
+
+			create_custom_fields.reset_mock()
+			setup.after_app_install("lms")
+			create_custom_fields.assert_called_once_with(
+				setup.get_lms_training_fields(), ignore_validate=True
+			)
+
+			setup.after_app_install("helpdesk")
+			setup_hr_desk.assert_called_once()
