@@ -10382,7 +10382,7 @@ msgstr "Echelon"
 #: hrms/hr/doctype/expense/expense.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Grand Total"
-msgstr "Total général"
+msgstr "Total TTC"
 
 #. Label of the base_grand_total (Currency) field in DocType 'Expense Claim'
 #: hrms/hr/doctype/expense_claim/expense_claim.json
@@ -18625,9 +18625,11 @@ msgid "Rank of this level on the rating scale, from 1 to 5."
 msgstr "Rang de ce niveau sur l'échelle d'évaluation, de 1 à 5."
 
 #. Label of the rate (Float) field in DocType 'Expense Taxes and Charges'
+#. Translated as in ERPNext: this entry overrides it for every app. The tax
+#. rate of 'Expense Taxes and Charges' is translated with its context below.
 #: hrms/hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
 msgid "Rate"
-msgstr "Taux"
+msgstr "Prix unitaire"
 
 #: hrms/translations.py:4
 msgctxt "Expense Taxes and Charges"
