@@ -87,21 +87,29 @@ def get_customizations():
 
 
 def after_app_install(app_name):
-	"""Set up integrations that only make sense once another app is present"""
-	if app_name == "lending":
-		print("Updating payroll setup for loans")
-		create_custom_fields(get_salary_slip_loan_fields(), ignore_validate=True)
-		add_lending_docperms_to_ess()
+	"""Set up loan integration with payroll"""
+	if app_name == "insights":
+		set_dashboard_links()
 
-	if app_name == "lms":
-		print("Linking training programs to the course catalogue")
-		create_custom_fields(get_lms_training_fields(), ignore_validate=True)
-
-	if app_name == "helpdesk":
-		print("Setting up the HR service desk")
-		from hrms.integrations.helpdesk import setup_hr_desk
+	if app_name != "lending":
+		return
 
 		setup_hr_desk()
+
+
+# (sidebar, the desk Dashboard its Dashboard item links, the Insights dashboard that replaces it)
+DASHBOARD_LINKS = [
+	("HR Setup", "Human Resource", "human-resource"),
+	("Expenses", "Expense Claims", "expense-claims"),
+	("Payroll", "Payroll", "payroll"),
+	("Shift & Attendance", "Attendance", "attendance"),
+]
+
+
+def set_dashboard_links():
+	from erpnext.setup.insights_dashboards import set_dashboard_links
+
+	set_dashboard_links(DASHBOARD_LINKS)
 
 
 def before_app_uninstall(app_name):
