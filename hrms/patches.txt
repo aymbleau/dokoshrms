@@ -66,7 +66,7 @@ hrms.patches.v16_0.update_partially_paid_expense_claim_status
 #@dokos
 hrms.patches.v1_0.hide_payroll_module_for_france
 hrms.patches.v2_0.migrate_expense_structure
-hrms.patches.v2_0.set_cancelled_expenses_status
+hrms.patches.v2_0.set_cancelled_expenses_status #2026-09-28
 hrms.patches.v2_0.migrate_leave_application_bookend_to_real_dates
 hrms.patches.v2_0.remove_stale_france_property_setters #2026-07-31
 hrms.patches.v15_0.remove_employee_self_service
