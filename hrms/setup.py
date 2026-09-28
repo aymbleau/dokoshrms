@@ -88,16 +88,18 @@ def get_customizations():
 
 def after_app_install(app_name):
 	"""Set up integrations that only make sense once another app is present"""
+	# @dokos: one branch per companion app (lending, lms, helpdesk) instead of upstream's
+	# lending-only early return — keep every branch, before_app_uninstall mirrors them.
 	if app_name == "lending":
 		print("Updating payroll setup for loans")
 		create_custom_fields(get_salary_slip_loan_fields(), ignore_validate=True)
 		add_lending_docperms_to_ess()
 
-	if app_name == "lms":
+	if app_name == "lms":  # @dokos
 		print("Linking training programs to the course catalogue")
 		create_custom_fields(get_lms_training_fields(), ignore_validate=True)
 
-	if app_name == "helpdesk":
+	if app_name == "helpdesk":  # @dokos
 		print("Setting up the HR service desk")
 		from hrms.integrations.helpdesk import setup_hr_desk
 
