@@ -112,6 +112,12 @@ def set_dashboard_links():
 	set_dashboard_links(DASHBOARD_LINKS)
 
 
+def after_app_uninstall(app_name):
+	if app_name == "insights":
+		set_dashboard_links()
+		frappe.db.commit()  # nosemgrep
+
+
 def before_app_uninstall(app_name):
 	"""Clean up integrations when the app they depend on goes away"""
 	if app_name == "lending":
