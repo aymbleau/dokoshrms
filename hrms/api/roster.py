@@ -4,11 +4,15 @@ from frappe.utils import add_days, date_diff
 
 from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
 
+from hrms.api.security_utils import (
+	_assert_employee_in_manager_scope,
+	_is_manager_acting_in_scope,
+	_visible_employee_names,
+)
 from hrms.hr.doctype.shift_assignment.shift_assignment import ShiftAssignment
 from hrms.hr.doctype.shift_assignment_tool.shift_assignment_tool import create_shift_assignment
 from hrms.hr.doctype.shift_schedule.shift_schedule import get_or_insert_shift_schedule
 from hrms.telemetry import capture
-from hrms.api.security_utils import _visible_employee_names
 
 ALLOWED_EMPLOYEE_FILTERS = {
 	"status",
@@ -224,6 +228,33 @@ def break_shift(assignment: str | ShiftAssignment, date: str) -> None:
 		)
 
 
+def _assert_can_manage_shift(
+	permtype: str, employee: str, shift_assignment: str | None = None
+) -> None:
+	"""Authorize an operation on a Shift Assignment of ``employee``.
+
+	Same contract as ``create_shift_assignment`` : a Manager is only allowed
+	inside their visible team scope, and never needs the global Shift Assignment
+	permission there. ``_assert_employee_in_manager_scope`` raises for a Manager
+	targeting an out-of-scope employee; every other caller (HR Manager, HR User,
+	Administrator) falls through to the standard Frappe permission check,
+	unchanged.
+
+	``shift_assignment`` is the name of the target document when the operation
+	applies to a specific record. Omitting it runs a doctype-level check, the way
+	``frappe.has_permission(doctype, ptype, throw=True)`` does.
+	"""
+	_assert_employee_in_manager_scope(employee)
+
+	if _is_manager_acting_in_scope(employee):
+		return
+
+	if shift_assignment:
+		frappe.has_permission("Shift Assignment", permtype, shift_assignment, throw=True)
+	else:
+		frappe.has_permission("Shift Assignment", permtype, throw=True)
+
+
 @frappe.whitelist(methods=["POST"])
 def insert_shift(
 	employee: str,
@@ -235,7 +266,7 @@ def insert_shift(
 	shift_location: str | None = None,
 ) -> None:
 	frappe.has_permission("Employee", "read", employee, throw=True)
-	frappe.has_permission("Shift Assignment", "create", throw=True)
+	_assert_can_manage_shift("create", employee)
 	filters = {
 		"doctype": "Shift Assignment",
 		"employee": employee,
@@ -250,18 +281,20 @@ def insert_shift(
 		frappe.db.exists(dict({"start_date": add_days(end_date, 1)}, **filters)) if end_date else None
 	)
 
+	# prev_shift and next_shift are looked up with `employee` in `filters`, so they
+	# always belong to `employee` and share its scope.
 	if prev_shift:
-		frappe.has_permission("Shift Assignment", "write", prev_shift, throw=True)
+		_assert_can_manage_shift("write", employee, prev_shift)
 		if next_shift:
-			frappe.has_permission("Shift Assignment", "write", next_shift, throw=True)
+			_assert_can_manage_shift("write", employee, next_shift)
 			end_date = frappe.db.get_value("Shift Assignment", next_shift, "end_date")
-			frappe.has_permission("Shift Assignment", "delete", next_shift, throw=True)
+			_assert_can_manage_shift("delete", employee, next_shift)
 			frappe.db.set_value("Shift Assignment", next_shift, "docstatus", 2)
 			frappe.delete_doc("Shift Assignment", next_shift)
 		frappe.db.set_value("Shift Assignment", prev_shift, "end_date", end_date or None)
 
 	elif next_shift:
-		frappe.has_permission("Shift Assignment", "write", next_shift, throw=True)
+		_assert_can_manage_shift("write", employee, next_shift)
 		frappe.db.set_value("Shift Assignment", next_shift, "start_date", start_date)
 
 	else:
@@ -345,6 +378,9 @@ def get_shifts(
 			ShiftAssignment.end_date,
 			ShiftAssignment.status,
 			ShiftAssignment.shift_schedule_assignment,
+			ShiftType.start_time,
+			ShiftType.end_time,
+			ShiftType.color,
 		],
 		filters={
 			"docstatus": 1,
@@ -354,9 +390,16 @@ def get_shifts(
 	)
 
 	query = (
-		query.left_join(Employee)
+		query.left_join(ShiftType)
+		.on(ShiftAssignment.shift_type == ShiftType.name)
+		.select(ShiftType.start_time, ShiftType.end_time, ShiftType.color)
+		.left_join(Employee)
 		.on(ShiftAssignment.employee == Employee.name)
 	)
+
+# end_date is open-ended (None for shifts with no defined end) — must be
+# expressed as an OR, which the filters dict can't represent cleanly.
+	query = query.where((ShiftAssignment.end_date >= month_start) | (ShiftAssignment.end_date.isnull()))
 
 	visible_employees = _visible_employee_names(frappe.session.user)
 	if visible_employees is not None:
