@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-09-24 03:10+0000\n"
+"POT-Creation-Date: 2026-09-29 03:17+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -423,7 +423,7 @@ msgstr "<hr>"
 msgid "<p>Please share what did you do today. If you reply by midnight, your response will be recorded!</p>"
 msgstr "<p>Veuillez partager ce que vous avez fait aujourd'hui. Si vous répondez avant minuit, votre réponse sera enregistrée !</p>"
 
-#: hrms/public/js/utils/index.js:164
+#: hrms/public/js/utils/index.js:162
 #, python-brace-format
 msgid "<table class='table table-bordered'><tr><th>{0}</th><th>{1}</th></tr>"
 msgstr "<table class='table table-bordered'><tr><th>{0}</th><th>{1}</th></tr>"
@@ -1709,6 +1709,7 @@ msgstr "Le montant dépasse le solde disponible"
 #. Detail'
 #: hrms/payroll/doctype/salary_component/salary_component.json
 #: hrms/payroll/doctype/salary_detail/salary_detail.json
+#: hrms/payroll/doctype/salary_structure/salary_structure.js:325
 #: hrms/payroll/doctype/salary_structure/salary_structure.py:109
 msgid "Amount based on formula"
 msgstr "Montant basé sur une formule"
@@ -3714,7 +3715,7 @@ msgstr "Plan comptable"
 msgid "Chart of Cost Centers"
 msgstr "Plan des centres de coûts"
 
-#: hrms/public/js/utils/index.js:147
+#: hrms/public/js/utils/index.js:145
 #, python-brace-format
 msgid "Check <a href='/app/error-log?reference_doctype={0}'>{1}</a> for more details"
 msgstr "Consultez le <a href='/app/error-log?reference_doctype={0}'>{1}</a> pour plus de détails"
@@ -3991,7 +3992,7 @@ msgstr "Date de dédouanement"
 msgid "Cleared"
 msgstr "Rapproché"
 
-#: hrms/payroll/doctype/salary_slip/salary_slip.js:300
+#: hrms/payroll/doctype/salary_slip/salary_slip.js:296
 #, python-brace-format
 msgid "Click {0} to change the configuration and then resave salary slip"
 msgstr "Cliquez sur {0} pour modifier la configuration et ré-enregistrez la fiche de paie"
@@ -4645,7 +4646,7 @@ msgid "Cost Center"
 msgstr "Centre de coût"
 
 # | msgid "Appraisal {0} does not belong to Employee {1}"
-#: hrms/hr/doctype/expense/expense.py:61
+#: hrms/hr/doctype/expense/expense.py:63
 #, python-brace-format
 msgid "Cost Center {1} does not belong to company {2}"
 msgstr "Le centre de coûts {1} n'appartient pas à la société : {2}"
@@ -7186,6 +7187,7 @@ msgstr "Employabilité"
 #: hrms/payroll/report/salary_register/salary_register.js:32
 #: hrms/payroll/report/salary_register/salary_register.py:170
 #: hrms/public/js/templates/employees_with_unmarked_attendance.html:13
+#: hrms/public/js/utils/index.js:164
 #: hrms/workspace_sidebar/hr_setup.json
 msgid "Employee"
 msgstr "Employé"
@@ -8593,6 +8595,7 @@ msgstr "Erreur"
 
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:555
 #: hrms/hr/utils.py:972
+#: hrms/public/js/utils/index.js:147
 msgid "Error Log"
 msgstr "Journal des erreurs"
 
@@ -12791,6 +12794,7 @@ msgstr "Dernière évaluation"
 
 # | msgid "Last Sync of Checkin"
 #. Label of the last_sync_of_checkin (Datetime) field in DocType 'Shift Type'
+#: hrms/hr/doctype/shift_type/shift_type.js:26
 #: hrms/hr/doctype/shift_type/shift_type.json
 msgid "Last Sync of Checkin"
 msgstr "Dernière synchronisation d'enregistrement"
@@ -14073,7 +14077,7 @@ msgstr "Marquer le cycle comme {0} si besoin."
 msgid "Mark {0} as Completed?"
 msgstr "Marquer {0} comme Complété ?"
 
-#: hrms/hr/doctype/goal/goal_list.js:82
+#: hrms/hr/doctype/goal/goal_list.js:80
 #, python-brace-format
 msgid "Mark {0} {1} as {2}?"
 msgstr "Marquer {0} {1} comme {2}?"
@@ -18221,6 +18225,7 @@ msgid "Probationary Period"
 msgstr "Période d'Essai"
 
 #. Label of the process_attendance_after (Date) field in DocType 'Shift Type'
+#: hrms/hr/doctype/shift_type/shift_type.js:21
 #: hrms/hr/doctype/shift_type/shift_type.json
 msgid "Process Attendance After"
 msgstr "Traiter les présences après le"
@@ -18397,7 +18402,7 @@ msgid "Project Profitability"
 msgstr "Profitabilité du projet"
 
 # | msgid "Appraisal {0} does not belong to Employee {1}"
-#: hrms/hr/doctype/expense/expense.py:73
+#: hrms/hr/doctype/expense/expense.py:75
 #, python-brace-format
 msgid "Project {1} does not belong to company {2}"
 msgstr "Le projet {1} n'appartient pas à la société : {2}"
@@ -18625,8 +18630,6 @@ msgid "Rank of this level on the rating scale, from 1 to 5."
 msgstr "Rang de ce niveau sur l'échelle d'évaluation, de 1 à 5."
 
 #. Label of the rate (Float) field in DocType 'Expense Taxes and Charges'
-#. Translated as in ERPNext: this entry overrides it for every app. The tax
-#. rate of 'Expense Taxes and Charges' is translated with its context below.
 #: hrms/hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
 msgid "Rate"
 msgstr "Prix unitaire"
@@ -25059,6 +25062,10 @@ msgstr "Vérifier"
 msgid "View"
 msgstr "Afficher"
 
+#: hrms/hr/doctype/employee_advance/employee_advance.js:209
+msgid "View Additional Salary entries"
+msgstr "Voir les entrées de salaire supplémentaires"
+
 #: frontend/src/components/Holidays.vue:10
 msgid "View All"
 msgstr "Voir tout"
@@ -26013,8 +26020,19 @@ msgstr "pour plus d'informations"
 msgid "from {0}"
 msgstr "depuis {0}"
 
+#: hrms/hr/doctype/goal/goal_list.js:70
+#: hrms/hr/doctype/goal/goal_list.js:81
+msgid "goal"
+msgstr "objectif"
+
+#: hrms/hr/doctype/goal/goal_list.js:70
+#: hrms/hr/doctype/goal/goal_list.js:81
+msgid "goals"
+msgstr "objectifs"
+
 #: hrms/hr/doctype/employee_advance/employee_advance.py:82
 #: hrms/overrides/employee_payment_entry.py:105
+#: hrms/payroll/doctype/salary_slip/salary_slip.js:300
 msgid "here"
 msgstr "ici"
 
@@ -26631,7 +26649,7 @@ msgstr "{0} sera mis à jour pour les structures salariales suivantes: {1}."
 msgid "{0} y {1} mo"
 msgstr "{0} an(s) et {1} mois"
 
-#: hrms/hr/doctype/goal/goal_list.js:70
+#: hrms/hr/doctype/goal/goal_list.js:69
 #, python-brace-format
 msgid "{0} {1} {2}?"
 msgstr "{0} {1} {2}?"
