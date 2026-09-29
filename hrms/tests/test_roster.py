@@ -81,6 +81,242 @@ class TestRoster(HRMSTestSuite):
 		self.assertTrue(new_assignment)
 
 
+class TestRosterManagerScope(HRMSTestSuite):
+	"""FE-15 : insert_shift() must enforce the Manager team scope.
+
+	insert_shift() used to call frappe.has_permission("Shift Assignment", ...)
+	without a document. That path never reaches the
+	ShiftAssignment.has_permission() guard and rejected every Manager, even for
+	their own reports.
+
+	These tests cover the create path, the write path (extend a shift), the
+	write+delete path (replace a shift between two others) and the
+	prepend path, then check that HR users and non-Manager employees keep their
+	existing behaviour.
+	"""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+
+		cls.shift_type = create_shift_type(
+			f"_Test Scope Shift {frappe.generate_hash(length=8)}",
+			start_time="08:00:00",
+			end_time="17:00:00",
+			color="Blue",
+		)
+
+		# The "Employee" role is what grants the Employee read check at the top of
+		# insert_shift(); Manager/HR User are layered on top of it.
+		cls.manager_user = "test_scope_manager@example.com"
+		cls.hr_user = "test_scope_hr_user@example.com"
+		cls.plain_user = "test_scope_plain@example.com"
+
+		make_user_with_roles(cls.manager_user, "Employee", "Manager")
+		make_user_with_roles(cls.hr_user, "Employee", "HR User")
+		make_user_with_roles(cls.plain_user, "Employee")
+
+		cls.manager_employee = create_employee_for_user(cls.manager_user)
+		cls.report = create_employee_for_user("test_scope_report@example.com", cls.manager_employee)
+		# Same company, but not below the manager: outside of its visible subtree.
+		cls.outsider = create_employee_for_user("test_scope_outsider@example.com")
+
+	def tearDown(self):
+		frappe.set_user("Administrator")
+		super().tearDown()
+
+	def insert_shift_for(self, employee: str, start_date: str, end_date: str) -> None:
+		insert_shift(
+			employee=employee,
+			company="_Test Company",
+			shift_type=self.shift_type.name,
+			start_date=start_date,
+			end_date=end_date,
+			status="Active",
+		)
+
+	def test_manager_can_insert_shift_for_report_in_scope(self):
+		frappe.set_user(self.manager_user)
+		self.insert_shift_for(self.report, "2026-08-03", "2026-08-07")
+
+		self.assertTrue(
+			frappe.db.exists(
+				"Shift Assignment",
+				{
+					"employee": self.report,
+					"shift_type": self.shift_type.name,
+					"start_date": "2026-08-03",
+					"end_date": "2026-08-07",
+					"docstatus": 1,
+				},
+			)
+		)
+
+	def test_manager_cannot_insert_shift_for_employee_outside_scope(self):
+		# A shift already exists for the outsider, so the refusal must happen
+		# before any mutation rather than after it.
+		outsider_shift = seed_shift_range(self.outsider, self.shift_type.name, "2026-11-01", "2026-11-10")
+
+		frappe.set_user(self.manager_user)
+		with self.assertRaises(frappe.PermissionError):
+			self.insert_shift_for(self.outsider, "2026-11-11", "2026-11-20")
+
+		self.assertEqual(
+			frappe.db.get_value("Shift Assignment", outsider_shift.name, "end_date"),
+			getdate("2026-11-10"),
+		)
+		# The only shift the outsider has is still the seeded one: nothing was created.
+		self.assertEqual(
+			frappe.get_all(
+				"Shift Assignment",
+				filters={"employee": self.outsider, "docstatus": ["!=", 2]},
+				pluck="name",
+			),
+			[outsider_shift.name],
+		)
+
+	def test_manager_can_extend_existing_shift(self):
+		prev_shift = seed_shift_range(self.report, self.shift_type.name, "2026-08-10", "2026-08-14")
+
+		frappe.set_user(self.manager_user)
+		self.insert_shift_for(self.report, "2026-08-15", "2026-08-21")
+
+		self.assertEqual(
+			frappe.db.get_value("Shift Assignment", prev_shift.name, "end_date"), getdate("2026-08-21")
+		)
+
+	def test_manager_can_replace_shift_between_two_shifts(self):
+		# The inserted shift is contiguous on both sides: the previous one must be
+		# extended and the next one deleted.
+		prev_shift = seed_shift_range(self.report, self.shift_type.name, "2026-09-01", "2026-09-10")
+		next_shift = seed_shift_range(self.report, self.shift_type.name, "2026-09-20", "2026-09-30")
+
+		frappe.set_user(self.manager_user)
+		self.insert_shift_for(self.report, "2026-09-11", "2026-09-19")
+
+		self.assertEqual(
+			frappe.db.get_value("Shift Assignment", prev_shift.name, "end_date"), getdate("2026-09-30")
+		)
+		self.assertFalse(frappe.db.exists("Shift Assignment", next_shift.name))
+
+	def test_manager_can_prepend_shift_before_existing_shift(self):
+		next_shift = seed_shift_range(self.report, self.shift_type.name, "2026-10-20", "2026-10-31")
+
+		frappe.set_user(self.manager_user)
+		self.insert_shift_for(self.report, "2026-10-10", "2026-10-19")
+
+		self.assertEqual(
+			frappe.db.get_value("Shift Assignment", next_shift.name, "start_date"), getdate("2026-10-10")
+		)
+
+	def test_hr_user_can_insert_shift_outside_manager_scope(self):
+		frappe.set_user(self.hr_user)
+		self.insert_shift_for(self.outsider, "2026-12-01", "2026-12-07")
+
+		self.assertTrue(
+			frappe.db.exists(
+				"Shift Assignment",
+				{"employee": self.outsider, "start_date": "2026-12-01", "docstatus": 1},
+			)
+		)
+
+	def test_employee_without_manager_role_is_still_refused(self):
+		# Guards against a global bypass: an Employee can read Employee records but
+		# has no Shift Assignment create permission, so the standard check must run.
+		frappe.set_user(self.plain_user)
+		with self.assertRaises(frappe.PermissionError):
+			self.insert_shift_for(self.outsider, "2026-12-11", "2026-12-17")
+
+		self.assertFalse(
+			frappe.db.exists(
+				"Shift Assignment",
+				{"employee": self.outsider, "start_date": "2026-12-11", "docstatus": ["!=", 2]},
+			)
+		)
+
+	def test_administrator_can_insert_shift(self):
+		frappe.set_user("Administrator")
+		self.insert_shift_for(self.outsider, "2026-12-21", "2026-12-27")
+
+		self.assertTrue(
+			frappe.db.exists(
+				"Shift Assignment",
+				{"employee": self.outsider, "start_date": "2026-12-21", "docstatus": 1},
+			)
+		)
+
+	def test_manager_cannot_bypass_insert_shift_with_direct_submit(self):
+		# insert_shift() is not the only way in: ShiftAssignment.has_permission()
+		# must also refuse a Manager submitting a document for an outsider.
+		frappe.set_user(self.manager_user)
+		with self.assertRaises(frappe.PermissionError):
+			seed_shift_range(self.outsider, self.shift_type.name, "2027-01-01", "2027-01-10")
+
+		self.assertFalse(
+			frappe.db.exists(
+				"Shift Assignment",
+				{"employee": self.outsider, "start_date": "2027-01-01", "docstatus": ["!=", 2]},
+			)
+		)
+
+
+def make_user_with_roles(email: str, *roles: str) -> str:
+	if not frappe.db.exists("User", email):
+		frappe.get_doc(
+			{
+				"doctype": "User",
+				"email": email,
+				"first_name": email.split("@")[0],
+				"send_welcome_email": 0,
+			}
+		).insert()
+	frappe.get_doc("User", email).add_roles(*roles)
+	return email
+
+
+def create_employee_for_user(email: str, reports_to: str | None = None) -> str:
+	"""Create an Employee linked to ``email``, optionally under ``reports_to``.
+
+	Unlike erpnext's make_employee() this leaves ``department`` empty: this site
+	stores Departments in French while the test records are English, and linking
+	the first Department breaks the Employee link validation.
+	"""
+	create_company()
+	if not frappe.db.exists("Gender", "Female"):
+		frappe.get_doc({"doctype": "Gender", "gender": "Female"}).insert()
+
+	employee = frappe.get_doc(
+		{
+			"doctype": "Employee",
+			"first_name": email.split("@")[0],
+			"company": "_Test Company",
+			"gender": "Female",
+			"date_of_birth": "1990-01-01",
+			"date_of_joining": "2020-01-01",
+			"status": "Active",
+			"user_id": email,
+			"reports_to": reports_to,
+		}
+	).insert()
+	return employee.name
+
+
+def seed_shift_range(employee: str, shift_type: str, start_date: str, end_date: str):
+	shift_assignment = frappe.get_doc(
+		{
+			"doctype": "Shift Assignment",
+			"employee": employee,
+			"company": "_Test Company",
+			"shift_type": shift_type,
+			"start_date": start_date,
+			"end_date": end_date,
+			"status": "Active",
+		}
+	)
+	shift_assignment.submit()
+	return shift_assignment
+
+
 def create_employee(employee_name: str):
 	create_company()
 	if not frappe.db.exists("Gender", "Female"):
