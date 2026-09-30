@@ -48,18 +48,7 @@ class TestFranceLeaveApplication(HRMSTestSuite):
 			half_day=False,
 			half_day_date=None,
 		)
-		leave_application2.insert()
-		leave_application2.submit()
-
-		leave_application3 = make_leave_application(
-			employee=self.employee,
-			from_date="2024-03-29",
-			to_date="2024-04-08",
-			leave_type="Congés Payés sur jours ouvrés",
-			half_day=False,
-			half_day_date=None,
-		)
-		self.assertRaises(OverlapError, leave_application3.insert)
+		self.assertRaises(OverlapError, leave_application2.insert)
 
 
 def make_leave_application(

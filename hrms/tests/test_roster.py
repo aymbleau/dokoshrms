@@ -115,6 +115,9 @@ class TestRosterManagerScope(HRMSTestSuite):
 		make_user_with_roles(cls.manager_user, "Employee", "Manager")
 		make_user_with_roles(cls.hr_user, "Employee", "HR User")
 		make_user_with_roles(cls.plain_user, "Employee")
+		make_user_with_roles("test_scope_report@example.com", "Employee")
+		make_user_with_roles("test_scope_outsider@example.com", "Employee")
+
 
 		cls.manager_employee = create_employee_for_user(cls.manager_user)
 		cls.report = create_employee_for_user("test_scope_report@example.com", cls.manager_employee)
