@@ -1,8 +1,5 @@
 <template>
-	<div
-		class="rounded-lg border overflow-auto max-h-[45rem]"
-		:class="loading && 'animate-pulse pointer-events-none'"
-	>
+	<div class="rounded-lg border overflow-auto max-h-[45rem]" :class="loading && 'animate-pulse pointer-events-none'">
 		<table class="border-separate border-spacing-0">
 			<thead>
 				<tr class="sticky top-0 bg-white z-10">
@@ -27,6 +24,7 @@
 					</th>
 				</tr>
 			</thead>
+
 			<tbody>
 				<tr v-for="(employee, rowIdx) in employees" :key="employee.name">
 					<!-- Employee Column -->
@@ -71,7 +69,7 @@
 							'align-middle bg-blue-50':
 								events.data?.[employee.name]?.[day.date]?.holiday,
 							'align-middle bg-pink-50':
-								events.data?.[employee.name]?.[day.date]?.leave,
+								events.data?.[employee.name]?.[day.date]?.leave?.length,
 							'bg-surface-gray-2':
 								dropCell.employee === employee.name &&
 								dropCell.date === day.date &&
@@ -117,31 +115,39 @@
 
 							<!-- Leave -->
 							<div
-								v-else-if="events.data?.[employee.name]?.[day.date]?.leave"
-								:class="{
-									'blocked-cell': leave.status === 'Approved',
-									'pending-cell': leave.status === 'Open',
-								}"
-								@click="leaveClicked(employee.name, day.date)"
+								v-else-if="events.data?.[employee.name]?.[day.date]?.leave?.length"
+								class="flex flex-col space-y-1.5"
 							>
-								<span
-									v-if="leave.status === 'Approved'"
-									class="blocked-cell-approved"
+								<div
+									v-for="leave in events.data[employee.name][day.date].leave"
+									:key="leave.leave"
+									class="rounded border-2 p-2 cursor-pointer"
+									:class="
+										leave.status === 'Open'
+											? 'border-dashed border-orange-300'
+											: 'border-outline-gray-2'
+									"
+									@click.stop="openLeaveDialog(leave)"
 								>
-									{{ leave.leave_type }}
-								</span>
-								<span
-									v-else-if="leave.status === 'Open'"
-									class="blocked-cell-pending"
-								>
-									{{ __("Demande en attente") }}
-								</span>
+									<div class="truncate mb-1.5 text-base font-medium">
+										{{ leave.leave_type }}
+									</div>
+
+									<div class="text-xs text-ink-gray-5">
+										{{
+											leave.status === "Open"
+												? __("Pending Request")
+												: __("Approved")
+										}}
+									</div>
+								</div>
 							</div>
 
 							<!-- Shifts -->
 							<div
-								v-for="shift in events.data?.[employee.name]?.[day.date]?.shift ||
-								[]"
+								v-for="
+									shift in events.data?.[employee.name]?.[day.date]?.shift || []
+								"
 								@mouseenter="
 									hoveredCell.shift = shift.name;
 									hoveredCell.shift_type = shift.shift_type;
@@ -202,6 +208,7 @@
 								>
 									{{ shift["shift_type"] }}
 								</div>
+
 								<div
 									class="text-xs text-ink-gray-5 pointer-events-none space-y-1.5"
 								>
@@ -210,7 +217,7 @@
 											name="clock"
 											class="stroke-gray-400"
 											style="
-												 {
+												{
 													height: 0.82rem;
 													width: 0.82rem;
 												}
@@ -220,6 +227,7 @@
 											{{ shift["start_time"] }} - {{ shift["end_time"] }}
 										</span>
 									</div>
+
 									<div
 										v-if="shift['shift_location']"
 										class="flex items-center space-x-1"
@@ -228,7 +236,7 @@
 											name="map-pin"
 											class="stroke-gray-400"
 											style="
-												 {
+												{
 													height: 0.82rem;
 													width: 0.82rem;
 												}
@@ -274,12 +282,83 @@
 			showShiftAssignmentDialog = false;
 		"
 	/>
+
+	<Dialog
+		v-model="showLeaveDialog"
+		:options="{ title: selectedLeave?.leave_type || __('Leave') }"
+	>
+		<template #body-content>
+			<div v-if="selectedLeave" class="space-y-4">
+				<div class="flex items-center gap-2">
+					<span class="text-sm font-medium text-ink-gray-5">
+						{{ selectedLeave.leave_type }}
+					</span>
+				</div>
+
+				<dl class="space-y-2 rounded-lg bg-surface-gray-2 p-3 text-sm">
+					<div class="flex justify-between">
+						<dt class="text-ink-gray-5">{{ __("Status") }}</dt>
+						<dd class="font-medium text-ink-gray-9">
+							{{
+								selectedLeave.status === "Open"
+									? __("Pending Request")
+									: __("Approved")
+							}}
+						</dd>
+					</div>
+
+					<div class="flex justify-between">
+						<dt class="text-ink-gray-5">{{ __("From") }}</dt>
+						<dd class="font-medium text-ink-gray-9">
+							{{ selectedLeave.from_date }}
+						</dd>
+					</div>
+
+					<div class="flex justify-between">
+						<dt class="text-ink-gray-5">{{ __("To") }}</dt>
+						<dd class="font-medium text-ink-gray-9">
+							{{ selectedLeave.to_date }}
+						</dd>
+					</div>
+				</dl>
+			</div>
+		</template>
+
+		<template #actions>
+			<div class="flex justify-end gap-2">
+				<Button
+					v-if="selectedLeave?.status === 'Open'"
+					variant="outline"
+					:loading="rejectRequest.loading"
+					@click="rejectLeave"
+				>
+					{{ __("Reject") }}
+				</Button>
+
+				<Button
+					v-if="selectedLeave?.status === 'Open'"
+					variant="solid"
+					:loading="approveRequest.loading"
+					@click="approveLeave"
+				>
+					{{ __("Approve") }}
+				</Button>
+			</div>
+		</template>
+	</Dialog>
 </template>
 
 <script setup lang="ts">
 import { ref, computed, watch } from "vue";
 import colors from "tailwindcss/colors";
-import { Avatar, Autocomplete, FeatherIcon, createResource } from "frappe-ui";
+import {
+	Avatar,
+	Autocomplete,
+	Button,
+	Dialog,
+	FeatherIcon,
+	createResource,
+} from "frappe-ui";
 import { approveRequest, rejectRequest } from "@/data/requests";
 import { Dayjs } from "dayjs";
 
@@ -301,12 +380,11 @@ interface Leave {
 	leave: string;
 	leave_type: string;
 	status: string;
-}
-
-interface LeaveApplication extends Leave {
 	from_date: string;
 	to_date: string;
 }
+
+interface LeaveApplication extends Leave {}
 
 type Color =
 	| "blue"
@@ -321,7 +399,13 @@ type Color =
 	| "yellow";
 
 type Shift = {
-	[K in "name" | "shift_type" | "status" | "start_time" | "end_time" | "shift_location"]: string;
+	[K in
+		| "name"
+		| "shift_type"
+		| "status"
+		| "start_time"
+		| "end_time"
+		| "shift_location"]: string;
 } & {
 	color: Color;
 };
@@ -331,12 +415,17 @@ interface ShiftAssignment extends Shift {
 	end_date: string;
 }
 
-type Events = Record<string, (HolidayWithDate | LeaveApplication | ShiftAssignment)[]>;
+type Events = Record<
+	string,
+	(HolidayWithDate | LeaveApplication | ShiftAssignment)[]
+>;
+
 interface DateEvents {
 	holiday?: Holiday;
-	leave?: Leave;
+	leave?: Leave[];
 	shift?: Shift[];
 }
+
 type MappedEvents = Record<string, Record<string, DateEvents>>;
 
 const props = defineProps<{
@@ -352,6 +441,9 @@ const loading = ref(true);
 const employeeSearch = ref<{ value: string; label: string }[]>();
 const shiftAssignment = ref<string>();
 const showShiftAssignmentDialog = ref(false);
+const showLeaveDialog = ref(false);
+const selectedLeave = ref<Leave | null>(null);
+
 const hoveredCell = ref({
 	employee: "",
 	date: "",
@@ -360,25 +452,35 @@ const hoveredCell = ref({
 	shift_location: "",
 	shift_status: "",
 });
-const dropCell = ref({ employee: "", date: "", shift: "" });
+
+const dropCell = ref({
+	employee: "",
+	date: "",
+	shift: "",
+});
 
 const daysOfMonth = computed(() => {
 	const daysOfMonth = [];
+
 	for (let i = 1; i <= props.firstOfMonth.daysInMonth(); i++) {
 		const date = props.firstOfMonth.date(i);
+
 		daysOfMonth.push({
 			dayName: date.format("ddd"),
 			date: date.format("YYYY-MM-DD"),
 		});
 	}
+
 	return daysOfMonth;
 });
 
 const employeeSearchOptions = computed(() => {
-	return props.employees.map((employee: { name: string; employee_name: string }) => ({
-		value: employee.name,
-		label: `${employee.name}: ${employee.employee_name}`,
-	}));
+	return props.employees.map(
+		(employee: { name: string; employee_name: string }) => ({
+			value: employee.name,
+			label: `${employee.name}: ${employee.employee_name}`,
+		}),
+	);
 });
 
 watch(
@@ -391,7 +493,9 @@ watch(
 );
 
 watch(loading, (val) => {
-	if (!val) dropCell.value = { employee: "", date: "", shift: "" };
+	if (!val) {
+		dropCell.value = { employee: "", date: "", shift: "" };
+	}
 });
 
 const hasSameShift = (employee: string, day: string) =>
@@ -403,32 +507,55 @@ const hasSameShift = (employee: string, day: string) =>
 			shift.status === hoveredCell.value.shift_status,
 	);
 
-const leaveClicked = (employee: string, day: string) => {
-	// Check if the leave is pending (Open) before allowing actions
-	const leave = events.data?.[employee]?.[day]?.leave;
-	if (!leave) return;
+const openLeaveDialog = (leave: Leave) => {
+	selectedLeave.value = leave;
+	showLeaveDialog.value = true;
+};
 
-	if (leave.status === "Open") {
-		// Pending leave - show approval/ rejection options
-		if (confirm(__("Valider ce congé ?"))) {
-			approveRequest.submit({ doctype: "Leave Application", name: leave.leave }).then(() => {
-				raiseToast("success", __("Congé validé"));
-				events.fetch();
-			}).catch((error) => {
-				raiseToast("error", error?.messages?.[0] || __("Erreur lors de la validation"));
-			});
-		}
-		if (confirm(__("Refuser ce congé ?"))) {
-			rejectRequest.submit({ doctype: "Leave Application", name: leave.leave }).then(() => {
-				raiseToast("success", __("Congé refusé"));
-				events.fetch();
-			}).catch((error) => {
-				raiseToast("error", error?.messages?.[0] || __("Erreur lors du refus"));
-			});
-		}
-	} else if (leave.status === "Approved") {
-		// Already approved - show read-only info
-		// Could open the leave form for viewing
+const closeLeaveDialog = () => {
+	showLeaveDialog.value = false;
+	selectedLeave.value = null;
+};
+
+const approveLeave = async () => {
+	if (!selectedLeave.value) return;
+
+	try {
+		await approveRequest.submit({
+			doctype: "Leave Application",
+			name: selectedLeave.value.leave,
+		});
+
+		raiseToast("success", __("Leave approved"));
+
+		await events.fetch();
+		closeLeaveDialog();
+	} catch (error: any) {
+		raiseToast(
+			"error",
+			error?.messages?.[0] || __("Error approving leave"),
+		);
+	}
+};
+
+const rejectLeave = async () => {
+	if (!selectedLeave.value) return;
+
+	try {
+		await rejectRequest.submit({
+			doctype: "Leave Application",
+			name: selectedLeave.value.leave,
+		});
+
+		raiseToast("success", __("Leave rejected"));
+
+		await events.fetch();
+		closeLeaveDialog();
+	} catch (error: any) {
+		raiseToast(
+			"error",
+			error?.messages?.[0] || __("Error rejecting leave"),
+		);
 	}
 };
 
@@ -437,6 +564,7 @@ const leaveClicked = (employee: string, day: string) => {
 const events = createResource({
 	url: "hrms.api.roster.get_events",
 	auto: true,
+
 	makeParams() {
 		return {
 			month_start: props.firstOfMonth.format("YYYY-MM-DD"),
@@ -445,24 +573,31 @@ const events = createResource({
 			shift_filters: props.shiftFilters,
 		};
 	},
+
 	onSuccess() {
 		loading.value = false;
 	},
+
 	onError(error: { messages: string[] }) {
 		raiseToast("error", error.messages[0]);
 	},
+
 	transform: (data: Events) => {
 		const mappedEvents: MappedEvents = {};
+
 		for (const employee in data) {
 			mapEventsToDates(data, mappedEvents, employee);
 		}
+
 		return mappedEvents;
 	},
 });
+
 defineExpose({ events });
 
 const swapShift = createResource({
 	url: "hrms.api.roster.swap_shift",
+
 	makeParams() {
 		return {
 			src_shift: hoveredCell.value.shift,
@@ -472,39 +607,62 @@ const swapShift = createResource({
 			tgt_shift: dropCell.value.shift,
 		};
 	},
+
 	onSuccess: () => {
-		raiseToast("success", `Shift ${dropCell.value.shift ? "swapped" : "moved"} successfully!`);
+		raiseToast(
+			"success",
+			`Shift ${
+				dropCell.value.shift ? "swapped" : "moved"
+			} successfully!`,
+		);
 		events.fetch();
 	},
+
 	onError(error: { messages: string[] }) {
 		loading.value = false;
 		raiseToast("error", error.messages[0]);
 	},
 });
 
-const mapEventsToDates = (data: Events, mappedEvents: MappedEvents, employee: string) => {
+const mapEventsToDates = (
+	data: Events,
+	mappedEvents: MappedEvents,
+	employee: string,
+) => {
 	mappedEvents[employee] = {};
+
 	for (let d = 1; d <= props.firstOfMonth.daysInMonth(); d++) {
 		const date = props.firstOfMonth.date(d);
 		const key = date.format("YYYY-MM-DD");
 
-		mappedEvents[employee][key] = {};
+		mappedEvents[employee][key] = {
+			leave: [],
+		};
+
 		for (const event of Object.values(data[employee])) {
 			let result;
+
 			if ("holiday" in event) {
 				result = handleHoliday(event, date);
+
 				if (result) {
 					mappedEvents[employee][key].holiday = result;
 				}
 			} else if ("leave" in event) {
 				result = handleLeave(event, date);
+
 				if (result) {
-					mappedEvents[employee][key].leave = result;
+					if (!Array.isArray(mappedEvents[employee][key].leave)) {
+						mappedEvents[employee][key].leave = [];
+					}
+
+					mappedEvents[employee][key].leave.push(result);
 				}
 			} else {
 				handleShifts(event, date, mappedEvents, employee, key);
 			}
 		}
+
 		sortShiftsByStartTime(mappedEvents, employee, key);
 	}
 };
@@ -520,12 +678,18 @@ const handleHoliday = (event: HolidayWithDate, date: Dayjs) => {
 };
 
 const handleLeave = (event: LeaveApplication, date: Dayjs) => {
-	if (dayjs(event.from_date).isSameOrBefore(date) && dayjs(event.to_date).isSameOrAfter(date))
+	if (
+		dayjs(event.from_date).isSameOrBefore(date) &&
+		dayjs(event.to_date).isSameOrAfter(date)
+	) {
 		return {
 			leave: event.leave,
 			leave_type: event.leave_type,
 			status: event.status,
+			from_date: event.from_date,
+			to_date: event.to_date,
 		};
+	}
 };
 
 const handleShifts = (
@@ -539,8 +703,10 @@ const handleShifts = (
 		dayjs(event.start_date).isSameOrBefore(date) &&
 		(dayjs(event.end_date).isSameOrAfter(date) || !event.end_date)
 	) {
-		if (!Array.isArray(mappedEvents[employee][key].shift))
+		if (!Array.isArray(mappedEvents[employee][key].shift)) {
 			mappedEvents[employee][key].shift = [];
+		}
+
 		mappedEvents[employee][key].shift.push({
 			name: event.name,
 			shift_type: event.shift_type,
@@ -553,10 +719,23 @@ const handleShifts = (
 	}
 };
 
-const sortShiftsByStartTime = (mappedEvents: MappedEvents, employee: string, key: string) => {
+const sortShiftsByStartTime = (
+	mappedEvents: MappedEvents,
+	employee: string,
+	key: string,
+) => {
 	const entry = mappedEvents[employee][key];
-	if (entry && typeof entry === "object" && "shift" in entry && Array.isArray(entry.shift))
-		entry.shift.sort((a: Shift, b: Shift) => a.start_time.localeCompare(b.start_time));
+
+	if (
+		entry &&
+		typeof entry === "object" &&
+		"shift" in entry &&
+		Array.isArray(entry.shift)
+	) {
+		entry.shift.sort((a: Shift, b: Shift) =>
+			a.start_time.localeCompare(b.start_time),
+		);
+	}
 };
 
 /* FOR TRANSLATIONS */

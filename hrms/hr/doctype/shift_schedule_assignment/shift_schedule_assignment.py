@@ -7,6 +7,7 @@ from frappe.model.document import Document
 from frappe.utils import add_days, format_date, get_link_to_form, get_weekday, getdate, nowdate
 
 from hrms.hr.doctype.shift_assignment_tool.shift_assignment_tool import create_shift_assignment
+from hrms.api.security_utils import _is_manager_acting_in_scope
 
 
 class ShiftScheduleAssignment(Document):
@@ -30,6 +31,12 @@ class ShiftScheduleAssignment(Document):
 
 	def validate(self):
 		self.validate_existing_shift_assignments()
+
+	def has_permission(self, permtype="read", *, debug=False, user=None):
+		"""Allow Manager to write/delete/create Shift Schedule Assignments within their team scope."""
+		if permtype in ("write", "delete", "create", "submit", "cancel") and _is_manager_acting_in_scope(self.employee):
+			return True
+		return super().has_permission(permtype, debug=debug, user=user)
 
 	def validate_existing_shift_assignments(self):
 		if self.has_value_changed("create_shifts_after") and not self.is_new():

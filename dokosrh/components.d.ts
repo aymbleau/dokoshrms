@@ -55,7 +55,6 @@ declare module 'vue' {
     LifecycleDashboard: typeof import('./src/components/lifecycle/LifecycleDashboard.vue')['default']
     ListFilter: typeof import('./src/components/area/ListFilter.vue')['default']
     ManagerDashboard: typeof import('./src/components/dashboard/ManagerDashboard.vue')['default']
-    ManagerLeaveCalendar: typeof import('./src/components/manager/ManagerLeaveCalendar.vue')['default']
     MonthView: typeof import('./src/components/roster/MonthView.vue')['default']
     MonthViewHeader: typeof import('./src/components/roster/MonthViewHeader.vue')['default']
     MonthViewTable: typeof import('./src/components/roster/MonthViewTable.vue')['default']

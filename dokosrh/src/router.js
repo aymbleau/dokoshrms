@@ -18,6 +18,16 @@ const routes = [
 		},
 	},
 
+	{
+		path: "/manager/planning",
+		name: "ManagerPlanning",
+		component: () => import("@/pages/ManagerPlanning.vue"),
+		meta: {
+			title: "Team Planning",
+			requiresManager: true,
+		},
+	},
+
 	// ---------------------------------------------------------------------------
 	// Employee / self-service
 	// ---------------------------------------------------------------------------

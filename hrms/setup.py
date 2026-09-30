@@ -1116,6 +1116,14 @@ HR_ROLE_PERMISSIONS = {
 		"Email Account": {"read": 1},
 		**_PROJECT_TASK_PERMS,
 	},
+	"Manager": {
+		"Company": {"read": 1, "select": 1},
+		"Department": {"read": 1, "select": 1},
+		"Branch": {"read": 1, "select": 1},
+		"Designation": {"read": 1, "select": 1},
+		"Shift Type": {"read": 1, "select": 1},
+		"Shift Location": {"read": 1, "select": 1},
+	},
 }
 
 

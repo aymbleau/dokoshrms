@@ -4472,6 +4472,14 @@ msgstr "Confirmer le nouveau mot de passe"
 msgid "Confirm {0}"
 msgstr "Confirmer {0}"
 
+#: dokosrh/src/components/roster/MonthViewTable.vue:441
+msgid "Congé refusé"
+msgstr "Congé refusé"
+
+#: dokosrh/src/components/roster/MonthViewTable.vue:432
+msgid "Congé validé"
+msgstr "Congé validé"
+
 #: dokosrh/src/data/config.js:19
 #: dokosrh/src/data/config.js:21
 msgid "Congés"
@@ -5689,6 +5697,10 @@ msgstr "Mode de formation"
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Delivery Trip"
 msgstr "Tour de livraison"
+
+#: dokosrh/src/components/roster/MonthViewTable.vue:140
+msgid "Demande en attente"
+msgstr "Demande en attente"
 
 #. Label of the department (Link) field in DocType 'Appraisal'
 #. Label of the department (Link) field in DocType 'Appraisal Cycle'
@@ -22736,6 +22748,11 @@ msgstr "Congés de l'équipe"
 #: dokosrh/src/data/areas/manager.js:12
 msgid "Team Management"
 msgstr "Gestion de l'équipe"
+
+#: dokosrh/src/data/sidebar.js:45
+#: dokosrh/src/pages/ManagerPlanning.vue:10
+msgid "Team Planning"
+msgstr "Planning de mon équipe"
 
 #: frontend/src/components/RequestPanel.vue:36
 msgid "Team Requests"
