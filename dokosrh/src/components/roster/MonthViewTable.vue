@@ -1,28 +1,17 @@
 <template>
-	<div
-		class="rounded-lg border overflow-auto max-h-[45rem]"
-		:class="loading && 'animate-pulse pointer-events-none'"
-	>
+	<div class="rounded-lg border overflow-auto max-h-[45rem]" :class="loading && 'animate-pulse pointer-events-none'">
 		<table class="border-separate border-spacing-0">
 			<thead>
 				<tr class="sticky top-0 bg-white z-10">
 					<!-- Employee Search -->
 					<th class="p-2 border-b">
-						<Autocomplete
-							:options="employeeSearchOptions"
-							v-model="employeeSearch"
-							:placeholder="__('Search Employee')"
-							:multiple="true"
-						/>
+						<Autocomplete :options="employeeSearchOptions" v-model="employeeSearch"
+							:placeholder="__('Search Employee')" :multiple="true" />
 					</th>
 
 					<!-- Day/Date Row -->
-					<th
-						v-for="(day, idx) in daysOfMonth"
-						:key="idx"
-						class="font-medium border-b"
-						:class="{ 'border-l': idx }"
-					>
+					<th v-for="(day, idx) in daysOfMonth" :key="idx" class="font-medium border-b"
+						:class="{ 'border-l': idx }">
 						{{ __(day.dayName) }} {{ dayjs(day.date).format("DD") }}
 					</th>
 				</tr>
@@ -30,20 +19,12 @@
 			<tbody>
 				<tr v-for="(employee, rowIdx) in employees" :key="employee.name">
 					<!-- Employee Column -->
-					<td
-						v-if="
-							!employeeSearch?.length ||
-							employeeSearch?.some((item) => item.value === employee?.name)
-						"
-						class="px-2 py-7 z-[5]"
-						:class="{ 'border-t': rowIdx }"
-					>
+					<td v-if="
+						!employeeSearch?.length ||
+						employeeSearch?.some((item) => item.value === employee?.name)
+					" class="px-2 py-7 z-[5]" :class="{ 'border-t': rowIdx }">
 						<div class="flex" :class="!employee.designation && 'items-center'">
-							<Avatar
-								:label="employee.employee_name"
-								:image="employee.image"
-								size="2xl"
-							/>
+							<Avatar :label="employee.employee_name" :image="employee.image" size="2xl" />
 							<div class="flex flex-col ml-2 my-0.5 truncate">
 								<div class="truncate text-base font-medium">
 									{{ employee.employee_name }}
@@ -56,15 +37,10 @@
 					</td>
 
 					<!-- Events -->
-					<td
-						v-if="
-							!employeeSearch?.length ||
-							employeeSearch?.some((item) => item.value === employee?.name)
-						"
-						v-for="(day, colIdx) in daysOfMonth"
-						:key="colIdx"
-						class="p-1.5"
-						:class="{
+					<td v-if="
+						!employeeSearch?.length ||
+						employeeSearch?.some((item) => item.value === employee?.name)
+					" v-for="(day, colIdx) in daysOfMonth" :key="colIdx" class="p-1.5" :class="{
 							'border-l': colIdx,
 							'border-t': rowIdx,
 							'align-top': events.data?.[employee.name]?.[day.date],
@@ -76,38 +52,27 @@
 								dropCell.employee === employee.name &&
 								dropCell.date === day.date &&
 								!hasSameShift(employee.name, day.date),
-						}"
-						@mouseenter="
+						}" @mouseenter="
 							hoveredCell.employee = employee.name;
-							hoveredCell.date = day.date;
-						"
-						@mouseleave="
+						hoveredCell.date = day.date;
+						" @mouseleave="
 							hoveredCell.employee = '';
-							hoveredCell.date = '';
-						"
-						@dragover.prevent
-						@dragenter="
+						hoveredCell.date = '';
+						" @dragover.prevent @dragenter="
 							dropCell.employee = employee.name;
-							dropCell.date = day.date;
-						"
-						@drop="
+						dropCell.date = day.date;
+						" @drop="
 							() => {
 								if (!hasSameShift(employee.name, day.date)) {
 									loading = true;
 									swapShift.submit();
 								}
 							}
-						"
-					>
+						">
 						<div class="flex flex-col space-y-1.5 translate-x-0 translate-y-0">
 							<!-- Holiday -->
-							<div
-								v-if="events.data?.[employee.name]?.[day.date]?.holiday"
-								class="blocked-cell"
-							>
-								<strong
-									v-if="events.data[employee.name][day.date].holiday.weekly_off"
-								>
+							<div v-if="events.data?.[employee.name]?.[day.date]?.holiday" class="blocked-cell">
+								<strong v-if="events.data[employee.name][day.date].holiday.weekly_off">
 									{{ __("WO") }}
 								</strong>
 								<span v-else>
@@ -116,146 +81,118 @@
 							</div>
 
 							<!-- Leave -->
-							<div
-								v-else-if="events.data?.[employee.name]?.[day.date]?.leave"
-								:class="{
-									'blocked-cell': leave.status === 'Approved',
-									'pending-cell': leave.status === 'Open',
-								}"
-								@click="leaveClicked(employee.name, day.date)"
-							>
-								<span
-									v-if="leave.status === 'Approved'"
-									class="blocked-cell-approved"
-								>
-									{{ leave.leave_type }}
-								</span>
-								<span
-									v-else-if="leave.status === 'Open'"
-									class="blocked-cell-pending"
-								>
-									{{ __("Demande en attente") }}
-								</span>
+							<div v-else-if="events.data?.[employee.name]?.[day.date]?.leave?.length"
+								class="flex flex-col space-y-1">
+								<div v-for="leave in events.data[employee.name][day.date].leave" :key="leave.leave"
+									class="rounded p-2" :class="leave.status === 'Approved'
+											? 'blocked-cell'
+											: 'pending-cell'
+										">
+									<div v-if="leave.status === 'Approved'" class="blocked-cell-approved">
+										{{ leave.leave_type }}
+									</div>
+
+									<template v-else-if="leave.status === 'Open'">
+										<div class="blocked-cell-pending">
+											{{ _("Demande en attente") }}
+										</div>
+
+										<div class="flex justify-center gap-1 mt-1">
+											<Button size="sm" variant="solid" @click.stop="approveLeave(leave)">
+												{{ _("Approuver") }}
+											</Button>
+
+											<Button size="sm" variant="outline" @click.stop="rejectLeave(leave)">
+												{{ _("Refuser") }}
+											</Button>
+										</div>
+									</template>
+								</div>
 							</div>
 
 							<!-- Shifts -->
-							<div
-								v-for="shift in events.data?.[employee.name]?.[day.date]?.shift ||
-								[]"
-								@mouseenter="
+							<div v-for="shift in events.data?.[employee.name]?.[day.date]?.shift ||
+								[]" @mouseenter="
 									hoveredCell.shift = shift.name;
-									hoveredCell.shift_type = shift.shift_type;
-									hoveredCell.shift_location = shift.shift_location;
-									hoveredCell.shift_status = shift.status;
-								"
-								@mouseleave="
+								hoveredCell.shift_type = shift.shift_type;
+								hoveredCell.shift_location = shift.shift_location;
+								hoveredCell.shift_status = shift.status;
+								" @mouseleave="
 									hoveredCell.shift = '';
-									hoveredCell.shift_type = '';
-									hoveredCell.shift_location = '';
-									hoveredCell.shift_status = '';
-								"
-								@dragenter="dropCell.shift = shift.name"
-								@dragleave="dropCell.shift = ''"
-								:draggable="true"
-								@dragstart="
+								hoveredCell.shift_type = '';
+								hoveredCell.shift_location = '';
+								hoveredCell.shift_status = '';
+								" @dragenter="dropCell.shift = shift.name" @dragleave="dropCell.shift = ''" :draggable="true" @dragstart="
 									(event) => {
 										if (event.dataTransfer) {
 											event.dataTransfer.effectAllowed = 'move';
 										}
 									}
-								"
-								@dragend="
+								" @dragend="
 									if (!loading) dropCell = { employee: '', date: '', shift: '' };
-								"
-								class="rounded border-2 p-2 cursor-pointer"
-								:class="[
+									" class="rounded border-2 p-2 cursor-pointer" :class="[
 									shift.status === 'Inactive' && 'border-dashed',
 									dropCell.employee === employee.name &&
-										dropCell.date === day.date &&
-										dropCell.shift === shift.name &&
-										!hasSameShift(employee.name, day.date) &&
-										'scale-105',
+									dropCell.date === day.date &&
+									dropCell.shift === shift.name &&
+									!hasSameShift(employee.name, day.date) &&
+									'scale-105',
 									hoveredCell.employee === employee.name &&
-										hoveredCell.date === day.date &&
-										hoveredCell.shift === shift.name &&
-										dropCell.employee &&
-										'opacity-0',
-								]"
-								:style="{
+									hoveredCell.date === day.date &&
+									hoveredCell.shift === shift.name &&
+									dropCell.employee &&
+									'opacity-0',
+								]" :style="{
 									borderColor:
 										hoveredCell.shift === shift.name &&
-										hoveredCell.date === day.date
+											hoveredCell.date === day.date
 											? colors[shift.color as Color][300]
 											: colors[shift.color as Color][200],
 									backgroundColor:
 										shift.status === 'Active'
 											? colors[shift.color as Color][50]
 											: 'white',
-								}"
-								@click="
+								}" @click="
 									shiftAssignment = shift.name;
-									showShiftAssignmentDialog = true;
-								"
-							>
-								<div
-									class="truncate mb-1.5 pointer-events-none text-base font-medium"
-								>
+								showShiftAssignmentDialog = true;
+								">
+								<div class="truncate mb-1.5 pointer-events-none text-base font-medium">
 									{{ shift["shift_type"] }}
 								</div>
-								<div
-									class="text-xs text-ink-gray-5 pointer-events-none space-y-1.5"
-								>
+								<div class="text-xs text-ink-gray-5 pointer-events-none space-y-1.5">
 									<div class="flex items-center space-x-1">
-										<FeatherIcon
-											name="clock"
-											class="stroke-gray-400"
-											style="
+										<FeatherIcon name="clock" class="stroke-gray-400" style="
 												 {
 													height: 0.82rem;
 													width: 0.82rem;
 												}
-											"
-										/>
+											" />
 										<span>
 											{{ shift["start_time"] }} - {{ shift["end_time"] }}
 										</span>
 									</div>
-									<div
-										v-if="shift['shift_location']"
-										class="flex items-center space-x-1"
-									>
-										<FeatherIcon
-											name="map-pin"
-											class="stroke-gray-400"
-											style="
+									<div v-if="shift['shift_location']" class="flex items-center space-x-1">
+										<FeatherIcon name="map-pin" class="stroke-gray-400" style="
 												 {
 													height: 0.82rem;
 													width: 0.82rem;
 												}
-											"
-										/>
+											" />
 										<span>{{ shift["shift_location"] }}</span>
 									</div>
 								</div>
 							</div>
 
 							<!-- Add Shift -->
-							<Button
-								variant="outline"
-								icon="lucide-plus"
-								class="border-2 active:bg-white w-full"
-								:class="
-									hoveredCell.employee === employee.name &&
+							<Button variant="outline" icon="lucide-plus" class="border-2 active:bg-white w-full" :class="hoveredCell.employee === employee.name &&
 									hoveredCell.date === day.date &&
 									!dropCell.employee
-										? 'visible'
-										: 'invisible'
-								"
-								@click="
+									? 'visible'
+									: 'invisible'
+								" @click="
 									shiftAssignment = '';
-									showShiftAssignmentDialog = true;
-								"
-							/>
+								showShiftAssignmentDialog = true;
+								" />
 						</div>
 					</td>
 				</tr>
@@ -263,17 +200,12 @@
 		</table>
 	</div>
 
-	<ShiftAssignmentDialog
-		v-model="showShiftAssignmentDialog"
-		:isDialogOpen="showShiftAssignmentDialog"
+	<ShiftAssignmentDialog v-model="showShiftAssignmentDialog" :isDialogOpen="showShiftAssignmentDialog"
 		:shiftAssignmentName="shiftAssignment"
-		:selectedCell="{ employee: hoveredCell.employee, date: hoveredCell.date }"
-		:employees="employees"
-		@fetchEvents="
+		:selectedCell="{ employee: hoveredCell.employee, date: hoveredCell.date }" :employees="employees" @fetchEvents="
 			events.fetch();
-			showShiftAssignmentDialog = false;
-		"
-	/>
+		showShiftAssignmentDialog = false;
+		" />
 </template>
 
 <script setup lang="ts">
@@ -334,7 +266,7 @@ interface ShiftAssignment extends Shift {
 type Events = Record<string, (HolidayWithDate | LeaveApplication | ShiftAssignment)[]>;
 interface DateEvents {
 	holiday?: Holiday;
-	leave?: Leave;
+	leave?: Leave[];
 	shift?: Shift[];
 }
 type MappedEvents = Record<string, Record<string, DateEvents>>;
@@ -403,32 +335,39 @@ const hasSameShift = (employee: string, day: string) =>
 			shift.status === hoveredCell.value.shift_status,
 	);
 
-const leaveClicked = (employee: string, day: string) => {
-	// Check if the leave is pending (Open) before allowing actions
-	const leave = events.data?.[employee]?.[day]?.leave;
-	if (!leave) return;
+const approveLeave = async (leave: Leave) => {
+	if (!confirm(_("Valider ce congé ?"))) return;
 
-	if (leave.status === "Open") {
-		// Pending leave - show approval/ rejection options
-		if (confirm(__("Valider ce congé ?"))) {
-			approveRequest.submit({ doctype: "Leave Application", name: leave.leave }).then(() => {
-				raiseToast("success", __("Congé validé"));
-				events.fetch();
-			}).catch((error) => {
-				raiseToast("error", error?.messages?.[0] || __("Erreur lors de la validation"));
-			});
-		}
-		if (confirm(__("Refuser ce congé ?"))) {
-			rejectRequest.submit({ doctype: "Leave Application", name: leave.leave }).then(() => {
-				raiseToast("success", __("Congé refusé"));
-				events.fetch();
-			}).catch((error) => {
-				raiseToast("error", error?.messages?.[0] || __("Erreur lors du refus"));
-			});
-		}
-	} else if (leave.status === "Approved") {
-		// Already approved - show read-only info
-		// Could open the leave form for viewing
+	try {
+		await approveRequest.submit({
+			doctype: "Leave Application",
+			name: leave.leave,
+		});
+		raiseToast("success", _("Congé validé"));
+		await events.fetch();
+	} catch (error: any) {
+		raiseToast(
+			"error",
+			error?.messages?.[0] || _("Erreur lors de la validation"),
+		);
+	}
+};
+
+const rejectLeave = async (leave: Leave) => {
+	if (!confirm(_("Refuser ce congé ?"))) return;
+
+	try {
+		await rejectRequest.submit({
+			doctype: "Leave Application",
+			name: leave.leave,
+		});
+		raiseToast("success", _("Congé refusé"));
+		await events.fetch();
+	} catch (error: any) {
+		raiseToast(
+			"error",
+			error?.messages?.[0] || _("Erreur lors du refus"),
+		);
 	}
 };
 
@@ -488,7 +427,9 @@ const mapEventsToDates = (data: Events, mappedEvents: MappedEvents, employee: st
 		const date = props.firstOfMonth.date(d);
 		const key = date.format("YYYY-MM-DD");
 
-		mappedEvents[employee][key] = {};
+		mappedEvents[employee][key] = {
+			leave: [],
+		};
 		for (const event of Object.values(data[employee])) {
 			let result;
 			if ("holiday" in event) {
@@ -499,7 +440,10 @@ const mapEventsToDates = (data: Events, mappedEvents: MappedEvents, employee: st
 			} else if ("leave" in event) {
 				result = handleLeave(event, date);
 				if (result) {
-					mappedEvents[employee][key].leave = result;
+					if (!Array.isArray(mappedEvents[employee][key].leave)) {
+						mappedEvents[employee][key].leave = [];
+					}
+					mappedEvents[employee][key].leave.push(result);
 				}
 			} else {
 				handleShifts(event, date, mappedEvents, employee, key);
