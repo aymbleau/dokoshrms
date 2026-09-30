@@ -111,7 +111,10 @@ def _visible_employee_names(user: str | None = None) -> list[str] | None:
 	employee = _session_employee(user)
 	if not employee:
 		return []
-	return [employee, *get_descendants_of("Employee", employee)]
+	# The hierarchy IS the access boundary here, so it must not itself require
+	# permission on Employee: the "Manager" role carries none by design, and
+	# get_descendants_of() is permission-checked by default.
+	return [employee, *get_descendants_of("Employee", employee, ignore_permissions=True)]
 
 
 def _assert_can_view_employee(employee: str) -> None:
@@ -207,7 +210,6 @@ def _assert_can_approve(doc) -> None:
 	)
 
 
-# Allow-lists for area-form and single-settings endpoints
 # DocTypes whose create/edit form schema the area pages may request. Explicit on
 # purpose: a curated HR/Recruitment set, never a wildcard. New areas extend this.
 _AREA_FORM_DOCTYPES = frozenset(

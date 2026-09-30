@@ -1,3 +1,5 @@
+from contextlib import contextmanager
+
 import frappe
 from frappe import _
 from frappe.utils import add_days, date_diff
@@ -6,6 +8,7 @@ from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employe
 
 from hrms.api.security_utils import (
 	_assert_employee_in_manager_scope,
+	_assert_is_manager,
 	_is_manager_acting_in_scope,
 	_visible_employee_names,
 )
@@ -53,6 +56,38 @@ def get_default_company() -> str:
 	return frappe.defaults.get_user_default("Company")
 
 
+def _visible_employee_scope() -> list[str] | None:
+	"""Employees the session user may see, or None when unrestricted (HR/Admin).
+
+	Callers MUST skip their query when this returns an empty list: a user with no
+	Employee record sees nobody, and ``IN ()`` is not valid SQL.
+
+	Same contract as ``hrms.api.dokosrh.get_employees``: the visible set is the
+	access boundary for the month grid, so Frappe permissions are not applied to
+	it either -- the "Manager" role deliberately carries no doctype permission on
+	Employee, Leave Application or Shift Assignment.
+	"""
+	return _visible_employee_names(frappe.session.user)
+
+
+@contextmanager
+def _ignoring_permissions():
+	"""Run a block with Frappe permission checks suspended.
+
+	Only for lookups that are already bounded by the visible-employee scope.
+	``get_holiday_list_for_employee`` is hrms' hook override and reads the
+	Employee through ``frappe.db.get_value``, which is permission-checked, so the
+	Manager role alone would otherwise get "Insufficient Permission for Employee"
+	while resolving a holiday list for a report they are entitled to see.
+	"""
+	previous = frappe.flags.ignore_permissions
+	frappe.flags.ignore_permissions = True
+	try:
+		yield
+	finally:
+		frappe.flags.ignore_permissions = previous
+
+
 @frappe.whitelist()
 def get_events(
 	month_start: str, month_end: str, employee_filters: dict[str, str], shift_filters: dict[str, str]
@@ -71,6 +106,21 @@ def get_events(
 			else:
 				events[key] = value
 	return events
+
+
+@frappe.whitelist()
+def get_manager_events(
+	month_start: str, month_end: str, employee_filters: dict[str, str], shift_filters: dict[str, str]
+) -> dict[str, list[dict]]:
+	"""Month grid for the Manager Planning page (``/dokosrh/manager/planning``).
+
+	Same data as ``get_events`` -- shifts, holidays, approved leaves and the
+	leave requests still awaiting a decision -- but gated on the explicit Manager
+	role so the route guard in the SPA is not the only protection. Employee scope
+	is still enforced inside ``get_events``, by ``_visible_employee_names()``.
+	"""
+	_assert_is_manager()
+	return get_events(month_start, month_end, employee_filters, shift_filters)
 
 
 @frappe.whitelist()
@@ -306,16 +356,29 @@ def get_holidays(month_start: str, month_end: str, employee_filters: dict[str, s
 	holidays = {}
 	holiday_lists = {}
 
-	for employee in frappe.get_list("Employee", filters=employee_filters, pluck="name"):
-		if not (
-			holiday_list := get_holiday_list_for_employee(employee, raise_exception=False, as_on=month_end)
-		):
+	visible_employees = _visible_employee_scope()
+	if visible_employees is not None and not visible_employees:
+		return holidays
+
+	scoped_filters = employee_filters
+	if visible_employees is not None:
+		scoped_filters = {**employee_filters, "name": ["in", visible_employees]}
+
+	for employee in frappe.get_list(
+		"Employee", filters=scoped_filters, pluck="name", ignore_permissions=True
+	):
+		with _ignoring_permissions():
+			holiday_list = get_holiday_list_for_employee(
+				employee, raise_exception=False, as_on=month_end
+			)
+		if not holiday_list:
 			continue
 		if holiday_list not in holiday_lists:
 			holiday_lists[holiday_list] = frappe.get_all(
 				"Holiday",
 				filters={"parent": holiday_list, "holiday_date": ["between", [month_start, month_end]]},
 				fields=["name as holiday", "holiday_date", "description", "weekly_off"],
+				ignore_permissions=True,
 			)
 		holidays[employee] = holiday_lists[holiday_list].copy()
 
@@ -324,8 +387,13 @@ def get_holidays(month_start: str, month_end: str, employee_filters: dict[str, s
 
 def get_leaves(month_start: str, month_end: str, employee_filters: dict[str, str]) -> dict[str, list[dict]]:
 	_validate_employee_filters(employee_filters)
+
 	LeaveApplication = frappe.qb.DocType("Leave Application")
 	Employee = frappe.qb.DocType("Employee")
+
+	visible_employees = _visible_employee_scope()
+	if visible_employees is not None and not visible_employees:
+		return {}
 
 	query = frappe.qb.get_query(
 		"Leave Application",
@@ -338,17 +406,26 @@ def get_leaves(month_start: str, month_end: str, employee_filters: dict[str, str
 			LeaveApplication.status.as_("status"),
 		],
 		filters={
-			"docstatus": 1,
-			"status": ["in", ["Approved", "Open"]],
 			"from_date": ("<=", month_end),
 			"to_date": (">=", month_start),
 		},
-		ignore_permissions=False,
+		# The visible-employee scope below IS the access boundary (same contract as
+		# hrms.api.dokosrh.get_employees), so Frappe permissions are not applied.
+		ignore_permissions=True,
+	)
+
+	# A request awaiting a decision is a DRAFT: LeaveApplication.on_submit refuses
+	# to submit a document whose status is still "Open". So the two states the
+	# grid cares about are disjoint (docstatus, status) pairs and cannot be
+	# expressed as one filter -- (0, "Open") is what makes a request actionable
+	# for the Manager, (1, "Approved") is what the roster has always shown.
+	query = query.where(
+		((LeaveApplication.docstatus == 0) & (LeaveApplication.status == "Open"))
+		| ((LeaveApplication.docstatus == 1) & (LeaveApplication.status == "Approved"))
 	)
 
 	query = query.left_join(Employee).on(LeaveApplication.employee == Employee.name)
 
-	visible_employees = _visible_employee_names(frappe.session.user)
 	if visible_employees is not None:
 		query = query.where(Employee.name.isin(visible_employees))
 
@@ -366,6 +443,10 @@ def get_shifts(
 	ShiftAssignment = frappe.qb.DocType("Shift Assignment")
 	ShiftType = frappe.qb.DocType("Shift Type")
 	Employee = frappe.qb.DocType("Employee")
+
+	visible_employees = _visible_employee_scope()
+	if visible_employees is not None and not visible_employees:
+		return {}
 
 	query = frappe.qb.get_query(
 		"Shift Assignment",
@@ -386,7 +467,9 @@ def get_shifts(
 			"docstatus": 1,
 			"start_date": ("<=", month_end),
 		},
-		ignore_permissions=False,
+		# Scope, not doctype permission, governs who reads the team grid -- see the
+		# same note in get_leaves().
+		ignore_permissions=True,
 	)
 
 	query = (
@@ -401,7 +484,6 @@ def get_shifts(
 # expressed as an OR, which the filters dict can't represent cleanly.
 	query = query.where((ShiftAssignment.end_date >= month_start) | (ShiftAssignment.end_date.isnull()))
 
-	visible_employees = _visible_employee_names(frappe.session.user)
 	if visible_employees is not None:
 		query = query.where(Employee.name.isin(visible_employees))
 

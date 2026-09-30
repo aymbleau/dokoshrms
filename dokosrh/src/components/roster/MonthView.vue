@@ -111,26 +111,17 @@ const updateFilters = (newFilters: EmployeeFilters & ShiftFilters) => {
 			employeeUpdated = true;
 		},
 	);
-	if (employeeUpdated) {
-		employees.fetch();
-		// Apply department filter on top of backend scope:
-		// - Backend scope is imposed by hrms.api.dokosrh.get_employees()
-		// - Department filter is an additional business filter
-		if (employeeFilters.department) {
-			employees.data = (employees.data || []).filter(
-				(emp: { department: string | undefined }) =>
-					emp.department === employeeFilters.department
-			);
-		} else {
-			// No department filter: keep whatever the API returned (full scope)
-		}
-	}
+	if (employeeUpdated) employees.fetch();
 };
 
 // RESOURCES
 
 const employees = createResource({
 	url: "hrms.api.dokosrh.get_employees",
+	auto: true,
+	onSuccess(data: Array<{ company?: string }>) {
+		isCompanySelected.value = true;
+	},
 	onError(error: { messages: string[] }) {
 		raiseToast("error", error.messages[0]);
 	},
