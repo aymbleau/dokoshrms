@@ -12,6 +12,7 @@ from frappe.utils import add_days, cint, cstr, get_link_to_form, get_time, getda
 
 from hrms.hr.utils import validate_active_employee
 from hrms.utils import generate_date_range
+from hrms.api.security_utils import _is_manager_acting_in_scope
 
 
 class OverlappingShiftError(frappe.ValidationError):
@@ -51,6 +52,12 @@ class ShiftAssignment(Document):
 		if self.end_date:
 			self.validate_from_to_dates("start_date", "end_date")
 		self.validate_overlapping_shifts()
+
+	def has_permission(self, permtype="read", *, debug=False, user=None):
+		"""Allow Manager to write/delete/submit/cancel Shift Assignments within their team scope."""
+		if permtype in ("write", "delete", "create", "submit", "cancel") and _is_manager_acting_in_scope(self.employee):
+			return True
+		return super().has_permission(permtype, debug=debug, user=user)
 
 	def on_update_after_submit(self):
 		if self.end_date:
