@@ -555,6 +555,8 @@ def get_regional_number_of_leave_days(
 	"""Returns number of leave days between 2 dates after considering half day and holidays
 	(Based on the include_holiday setting in Leave Type)"""
 
+	real_from, real_to = getdate(from_date), getdate(to_date)
+
 	leave_type_doc = frappe.db.get_value(
 		"Leave Type",
 		leave_type,
@@ -562,24 +564,35 @@ def get_regional_number_of_leave_days(
 		as_dict=True,
 	)
 
-	from_date, to_date = get_bookend_dates(getdate(from_date), getdate(to_date), leave_type_doc, employee)
+	# The bookend window is what drives the working-day count (jours ouvrables /
+	# ouvrés). The real dates are kept aside: FE-14 (hrms75) the half-day decision
+	# was taken on the bookend dates, so `from_date == to_date` was dead code and
+	# the half day was *added* to the count instead of deducted.
+	bookend_from, bookend_to = get_bookend_dates(real_from, real_to, leave_type_doc, employee)
 
-	holidays = get_holidays_for_leave_type(leave_type_doc, employee, from_date, to_date)
+	holidays = get_holidays_for_leave_type(leave_type_doc, employee, bookend_from, bookend_to)
 
-	next_expected_working_day = get_next_expected_working_day(holidays, from_date)
+	next_expected_working_day = get_next_expected_working_day(holidays, bookend_from)
 
-	number_of_days = 0
+	number_of_days = date_diff(bookend_to, next_expected_working_day)
+
 	if cint(half_day) == 1:
-		if getdate(from_date) == getdate(to_date):
-			number_of_days = 0.5
-		elif half_day_date and getdate(next_expected_working_day) <= getdate(half_day_date) <= getdate(
-			to_date
-		):
-			number_of_days = date_diff(to_date, next_expected_working_day) + 0.5
-		else:
-			number_of_days = max(date_diff(to_date, next_expected_working_day), 0)
-	else:
-		number_of_days = date_diff(to_date, next_expected_working_day)
+		# A half day is only deducted when it lands on a working day for this leave
+		# type. get_holidays_for_leave_type() encodes the France rule (a Saturday is
+		# leave under "jours ouvrables"), so it is preferred over the generic
+		# is_holiday(), which would treat a Saturday as a holiday. to_date is passed
+		# one day further because that helper stops at `to_date - 1`.
+		half_day_date = getdate(half_day_date) if half_day_date else None
+		is_valid_half_day = (
+			half_day_date
+			and real_from <= half_day_date <= real_to
+			and half_day_date
+			not in get_holidays_for_leave_type(
+				leave_type_doc, employee, half_day_date, add_days(half_day_date, 1)
+			)
+		)
+		if is_valid_half_day:
+			number_of_days -= 0.5
 
 	if not leave_type_doc.include_holiday:
 		number_of_days = max(
@@ -667,46 +680,46 @@ def validate_leave_overlap(leave_application):
 		# hack! if name is null, it could cause problems with !=
 		leave_application.name = "New Leave Application"
 
-	leave_type = frappe.db.get_value(
-		"Leave Type",
-		leave_application.leave_type,
-		["include_holiday", "is_earned_leave", "earned_leave_frequency", "calculate_in_business_days"],
-		as_dict=True,
-	)
-
-	holidays = get_holidays_for_leave_type(
-		leave_type, leave_application.employee, leave_application.from_date, leave_application.to_date
-	)
-
-	next_expected_working_day = get_next_expected_working_day(holidays, leave_application.from_date)
-	previous_expected_working_day = get_previous_expected_working_day(holidays, leave_application.to_date)
-
-	leave_application_dt = frappe.qb.DocType("Leave Application")
-	for d in (
-		frappe.qb.from_(leave_application_dt)
-		.select(leave_application_dt.name, leave_application_dt.leave_type, leave_application_dt.posting_date)
+	# FE-14 (hrms76 + hrms77): this override used to run its own query on the
+	# bookend window (get_next_expected_working_day / get_previous_expected_working_day)
+	# with strict `>` / `<` bounds and without filtering docstatus/status. That made
+	# it miss every overlap sitting exactly on the last (or first) day of an existing
+	# leave, and it kept blocking new requests against cancelled or rejected leaves.
+	# The bounds and the status filters below are now the same as the standard
+	# implementation in hrms/hr/doctype/leave_application/leave_application.py; the
+	# bookend logic only belongs to the leave-day count, not to overlap detection.
+	LeaveApplication = frappe.qb.DocType("Leave Application")
+	overlapping_applications = (
+		frappe.qb.from_(LeaveApplication)
 		.select(
-			leave_application_dt.from_date,
-			leave_application_dt.to_date,
-			leave_application_dt.total_leave_days,
+			LeaveApplication.name,
+			LeaveApplication.leave_type,
+			LeaveApplication.posting_date,
+			LeaveApplication.from_date,
+			LeaveApplication.to_date,
+			LeaveApplication.total_leave_days,
+			LeaveApplication.half_day,
+			LeaveApplication.half_day_date,
 		)
-		.select(leave_application_dt.half_day_date)
 		.where(
-			(leave_application_dt.employee == leave_application.employee)
-			& (leave_application_dt.name != leave_application.name)
+			(LeaveApplication.employee == leave_application.employee)
+			& (LeaveApplication.docstatus < 2)
+			& (LeaveApplication.status.isin(["Open", "Approved"]))
+			& (LeaveApplication.to_date >= leave_application.from_date)
+			& (LeaveApplication.from_date <= leave_application.to_date)
+			& (LeaveApplication.name != leave_application.name)
 		)
-		.where(
-			(leave_application_dt.to_date > next_expected_working_day)
-			& (leave_application_dt.from_date < previous_expected_working_day)
-		)
-	).run(as_dict=True):
+	).run(as_dict=1)
+
+	for d in overlapping_applications:
 		if (
 			cint(leave_application.half_day) == 1
+			and cint(d.half_day) == 1
 			and getdate(leave_application.half_day_date) == getdate(d.half_day_date)
 			and (
 				flt(leave_application.total_leave_days) == 0.5
-				or getdate(next_expected_working_day) == getdate(d.to_date)
-				or getdate(previous_expected_working_day) == getdate(d.from_date)
+				or getdate(leave_application.from_date) == getdate(d.to_date)
+				or getdate(leave_application.to_date) == getdate(d.from_date)
 			)
 		):
 			total_leaves_on_half_day = leave_application.get_total_leaves_on_half_day()
