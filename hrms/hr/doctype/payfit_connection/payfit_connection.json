@@ -1,0 +1,306 @@
+{
+ "actions": [],
+ "autoname": "field:company",
+ "creation": "2026-10-01 09:00:00.000000",
+ "description": "Connects one company to its PayFit account: payroll journal entries and leave synchronisation.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "overview_tab",
+  "company",
+  "column_break_company",
+  "enabled",
+  "overview_section",
+  "overview_html",
+  "connection_tab",
+  "api_key",
+  "column_break_api",
+  "company_id",
+  "health_section",
+  "last_health_status",
+  "last_health_check",
+  "column_break_health",
+  "last_health_message",
+  "advanced_section",
+  "base_url",
+  "column_break_advanced",
+  "introspect_url",
+  "accounting_tab",
+  "cost_center",
+  "column_break_accounting",
+  "accounting_journal",
+  "account_mappings_section",
+  "account_mappings",
+  "employees_tab",
+  "employee_mappings_section",
+  "employee_mappings",
+  "leaves_tab",
+  "enable_leave_sync",
+  "leave_sync_from_date",
+  "column_break_leaves",
+  "last_leave_sync",
+  "last_leave_sync_summary",
+  "absence_types_section",
+  "absence_types"
+ ],
+ "fields": [
+  {
+   "fieldname": "overview_tab",
+   "fieldtype": "Tab Break",
+   "label": "Overview"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_company",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1,
+   "description": "Disable to pause every automatic synchronisation for this company"
+  },
+  {
+   "fieldname": "overview_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "overview_html",
+   "fieldtype": "HTML",
+   "label": "Overview"
+  },
+  {
+   "fieldname": "connection_tab",
+   "fieldtype": "Tab Break",
+   "label": "1. Connection"
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API Key",
+   "description": "Generate it in PayFit under Settings › Integrations › API keys"
+  },
+  {
+   "fieldname": "column_break_api",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company_id",
+   "fieldtype": "Data",
+   "label": "PayFit Company ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "health_section",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "last_health_status",
+   "fieldtype": "Select",
+   "label": "Connection Status",
+   "options": "\nOK\nError",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_health_check",
+   "fieldtype": "Datetime",
+   "label": "Last Checked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_health",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_health_message",
+   "fieldtype": "Small Text",
+   "label": "Message",
+   "read_only": 1
+  },
+  {
+   "fieldname": "advanced_section",
+   "fieldtype": "Section Break",
+   "label": "Advanced",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "base_url",
+   "fieldtype": "Data",
+   "label": "API Base URL",
+   "default": "https://partner-api.payfit.com",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_advanced",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "introspect_url",
+   "fieldtype": "Data",
+   "label": "Introspect URL",
+   "default": "https://oauth.payfit.com/introspect",
+   "reqd": 1
+  },
+  {
+   "fieldname": "accounting_tab",
+   "fieldtype": "Tab Break",
+   "label": "2. Accounting",
+   "depends_on": "eval:doc.company_id"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Default Cost Center",
+   "options": "Cost Center",
+   "mandatory_depends_on": "eval:doc.company_id"
+  },
+  {
+   "fieldname": "column_break_accounting",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "accounting_journal",
+   "fieldtype": "Link",
+   "label": "Accounting Journal",
+   "options": "Accounting Journal"
+  },
+  {
+   "fieldname": "account_mappings_section",
+   "fieldtype": "Section Break",
+   "label": "Chart of Accounts",
+   "description": "Each PayFit account number must point to a Dokos account. Use “Load accounts from PayFit” to list the accounts of your last payroll."
+  },
+  {
+   "fieldname": "account_mappings",
+   "fieldtype": "Table",
+   "label": "Account Mappings",
+   "options": "Payfit Connection Account"
+  },
+  {
+   "fieldname": "employees_tab",
+   "fieldtype": "Tab Break",
+   "label": "3. Employees",
+   "depends_on": "eval:doc.company_id"
+  },
+  {
+   "fieldname": "employee_mappings_section",
+   "fieldtype": "Section Break",
+   "description": "Each PayFit contract is linked to a Dokos employee. “Fetch employees from PayFit” matches them by email, then by name. Rows you edit by hand are never overwritten."
+  },
+  {
+   "fieldname": "employee_mappings",
+   "fieldtype": "Table",
+   "label": "Employees",
+   "options": "Payfit Connection Employee"
+  },
+  {
+   "fieldname": "leaves_tab",
+   "fieldtype": "Tab Break",
+   "label": "4. Leaves",
+   "depends_on": "eval:doc.company_id"
+  },
+  {
+   "fieldname": "enable_leave_sync",
+   "fieldtype": "Check",
+   "label": "Synchronise Leaves",
+   "description": "Every night, approved PayFit absences become approved leave applications"
+  },
+  {
+   "fieldname": "leave_sync_from_date",
+   "fieldtype": "Date",
+   "label": "Synchronise From",
+   "depends_on": "enable_leave_sync",
+   "mandatory_depends_on": "enable_leave_sync",
+   "description": "Absences starting before this date are never imported"
+  },
+  {
+   "fieldname": "column_break_leaves",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_leave_sync",
+   "fieldtype": "Datetime",
+   "label": "Last Synchronisation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_leave_sync_summary",
+   "fieldtype": "Small Text",
+   "label": "Last Result",
+   "read_only": 1
+  },
+  {
+   "fieldname": "absence_types_section",
+   "fieldtype": "Section Break",
+   "label": "Absence Types",
+   "description": "Map each PayFit absence type to a leave type, or tick “Ignore” to skip it."
+  },
+  {
+   "fieldname": "absence_types",
+   "fieldtype": "Table",
+   "label": "Absence Types",
+   "options": "Payfit Absence Type"
+  }
+ ],
+ "links": [],
+ "modified": "2026-10-01 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Payfit Connection",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
