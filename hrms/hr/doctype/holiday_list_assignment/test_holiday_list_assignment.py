@@ -352,26 +352,27 @@ def assign_holiday_list(holiday_list, company_name):
 	HolidayList = frappe.qb.DocType("Holiday List")
 	HolidayListAssignment = frappe.qb.DocType("Holiday List Assignment")
 	try:
-		previous_assignment = (
+		previous_assignments = (
 			frappe.qb.from_(HolidayListAssignment)
 			.join(HolidayList)
 			.on(HolidayListAssignment.holiday_list == HolidayList.name)
 			.select(HolidayListAssignment.name, HolidayListAssignment.holiday_list, HolidayList.from_date)
 			.where(HolidayListAssignment.assigned_to == company_name)
-			.limit(1)
-		).run(as_dict=True)[0]
+		).run(as_dict=True)
 		from_date = frappe.get_value("Holiday List", holiday_list, "from_date")
-		frappe.db.set_value(
-			"Holiday List Assignment",
-			previous_assignment.name,
-			{"holiday_list": holiday_list, "from_date": from_date},
-		)
+		for assignment in previous_assignments:
+			frappe.db.set_value(
+				"Holiday List Assignment",
+				assignment.name,
+				{"holiday_list": holiday_list, "from_date": from_date},
+			)
 		yield
 
 	finally:
 		# restore holiday list setup
-		frappe.db.set_value(
-			"Holiday List Assignment",
-			previous_assignment.name,
-			{"holiday_list": previous_assignment.holiday_list, "from_date": previous_assignment.from_date},
-		)
+		for assignment in previous_assignments:
+			frappe.db.set_value(
+				"Holiday List Assignment",
+				assignment.name,
+				{"holiday_list": assignment.holiday_list, "from_date": assignment.from_date},
+			)

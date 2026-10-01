@@ -60,7 +60,7 @@
 
 <script setup lang="ts">
 import { ref, reactive } from "vue";
-import { Dropdown, FeatherIcon, createListResource } from "frappe-ui";
+import { Dropdown, FeatherIcon, createResource } from "frappe-ui";
 
 import { dayjs, goTo, raiseToast } from "./utils";
 import type { EmployeeFilters, ShiftFilters } from "./types";
@@ -116,11 +116,12 @@ const updateFilters = (newFilters: EmployeeFilters & ShiftFilters) => {
 
 // RESOURCES
 
-const employees = createListResource({
-	doctype: "Employee",
-	fields: ["name", "employee_name", "designation", "image"],
-	filters: employeeFilters,
-	pageLength: 99999,
+const employees = createResource({
+	url: "hrms.api.dokosrh.get_employees",
+	auto: true,
+	onSuccess(data: Array<{ company?: string }>) {
+		isCompanySelected.value = true;
+	},
 	onError(error: { messages: string[] }) {
 		raiseToast("error", error.messages[0]);
 	},

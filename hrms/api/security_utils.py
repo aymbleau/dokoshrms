@@ -111,7 +111,10 @@ def _visible_employee_names(user: str | None = None) -> list[str] | None:
 	employee = _session_employee(user)
 	if not employee:
 		return []
-	return [employee, *get_descendants_of("Employee", employee)]
+	# The hierarchy IS the access boundary here, so it must not itself require
+	# permission on Employee: the "Manager" role carries none by design, and
+	# get_descendants_of() is permission-checked by default.
+	return [employee, *get_descendants_of("Employee", employee, ignore_permissions=True)]
 
 
 def _assert_can_view_employee(employee: str) -> None:
@@ -125,6 +128,30 @@ def _assert_can_view_employee(employee: str) -> None:
 			frappe._("You are not permitted to view this employee."),
 			frappe.PermissionError,
 		)
+
+
+def _assert_employee_in_manager_scope(employee: str) -> None:
+	"""Raise if a Manager targets an employee outside their visible scope."""
+	if not _is_manager():
+		return
+
+	visible = _visible_employee_names()
+
+	if visible is not None and employee not in visible:
+		frappe.throw(frappe._("Employee not in your team"), frappe.PermissionError)
+
+
+def _is_manager_acting_in_scope(employee: str) -> bool:
+	"""Return True if the current user is a Manager acting within their team scope for the given employee.
+
+	This is used to bypass global Shift Assignment permissions when a Manager
+	operates on their own team members.
+	"""
+	if not _is_manager():
+		return False
+
+	visible = _visible_employee_names()
+	return visible is not None and employee in visible
 
 
 # Request lifecycle approval fields
@@ -163,7 +190,8 @@ def _assert_can_approve(doc) -> None:
 	"""Authorise the caller to decide this request.
 
 	Allowed if they are the request's assigned approver, or hold the HR Manager
-	role (HR can act on behalf). This must not rely on the approvals-inbox query
+	role (HR can act on behalf), or are a Manager and the request's employee
+	is within their visible scope. This must not rely on the approvals-inbox query
 	(client-side / filtered) — the endpoint is callable directly with any name.
 	"""
 	user = frappe.session.user
@@ -172,13 +200,16 @@ def _assert_can_approve(doc) -> None:
 		return
 	if "HR Manager" in frappe.get_roles(user):
 		return
+	if _is_manager(user):
+		visible = _visible_employee_names(user)
+		if visible is not None and doc.employee in visible:
+			return
 	frappe.throw(
 		frappe._("Only the assigned approver may decide this request."),
 		frappe.PermissionError,
 	)
 
 
-# Allow-lists for area-form and single-settings endpoints
 # DocTypes whose create/edit form schema the area pages may request. Explicit on
 # purpose: a curated HR/Recruitment set, never a wildcard. New areas extend this.
 _AREA_FORM_DOCTYPES = frozenset(
