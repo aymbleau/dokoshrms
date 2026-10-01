@@ -238,7 +238,13 @@ class TestMonthlyAttendanceSheet(HRMSTestSuite):
 		except OverlapError:
 			pass
 
+		# half day date cannot be a holiday: skip weekly offs
 		leave_backed_day = previous_month_first + relativedelta(days=5)
+		while frappe.db.exists(
+			"Holiday", {"parent": "Salary Slip Test Holiday List", "holiday_date": leave_backed_day}
+		):
+			leave_backed_day += relativedelta(days=1)
+
 		make_leave_application(
 			self.employee,
 			leave_backed_day,
