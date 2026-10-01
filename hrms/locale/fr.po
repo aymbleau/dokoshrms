@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-09-29 03:17+0000\n"
+"POT-Creation-Date: 2026-10-01 03:12+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -560,7 +560,7 @@ msgstr "Poste comptable"
 msgid "Account No"
 msgstr "N° de compte"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:401
+#: hrms/hr/doctype/employee_advance/employee_advance.py:417
 msgid "Account Not Found"
 msgstr "Compte introuvable"
 
@@ -2931,6 +2931,14 @@ msgstr "Virement bancaire"
 msgid "Bank Transactions"
 msgstr "Transactions bancaires"
 
+#: hrms/hr/doctype/employee_advance/employee_advance.js:144
+msgid "Bank/Cash Account"
+msgstr "Compte bancaire / de caisse"
+
+#: hrms/hr/doctype/employee_advance/employee_advance.py:341
+msgid "Bank/Cash Account Not Set"
+msgstr "Aucun compte bancaire/caisses défini"
+
 #: hrms/overrides/employee_payment_entry.py:114
 #: hrms/overrides/employee_payment_entry.py:118
 msgid "Bank/Cash Account Required"
@@ -4200,6 +4208,7 @@ msgstr "Engagé"
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/attendance_request/attendance_request.json
 #: hrms/hr/doctype/employee_advance/employee_advance.json
+#: hrms/hr/doctype/employee_advance/employee_advance.py:340
 #: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.json
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
 #: hrms/hr/doctype/employee_onboarding_template/employee_onboarding_template.json
@@ -4817,6 +4826,11 @@ msgstr "Impossible de téléverser le fichier"
 msgid "Could not withdraw"
 msgstr "Impossible de retirer la demande"
 
+#: hrms/hr/doctype/employee_advance/employee_advance.py:337
+#, python-brace-format
+msgid "Couldn't automatically pick a Bank/Cash Account for this return. Please set one in the Accounting Entries below, or set a Default Cash Account in the {0} to avoid this next time."
+msgstr "Impossible de sélectionner automatiquement un compte bancaire/caisses pour ce retour. Veuillez en définir un dans les Écritures comptables ci-dessous, ou définir un Compte de caisse par défaut dans le {0} pour éviter ce problème la prochaine fois."
+
 #. Label of the country (Link) field in DocType 'Job Applicant'
 #: hrms/hr/doctype/job_applicant/job_applicant.json
 msgid "Country"
@@ -4869,6 +4883,7 @@ msgstr "Lettre de motivation"
 #: hrms/hr/doctype/employee_advance/employee_advance.js:56
 #: hrms/hr/doctype/employee_advance/employee_advance.js:74
 #: hrms/hr/doctype/employee_advance/employee_advance.js:85
+#: hrms/hr/doctype/employee_advance/employee_advance.js:161
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.js:59
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.js:61
 #: hrms/hr/doctype/expense_claim/expense_claim.js:133
@@ -5297,7 +5312,7 @@ msgstr "Quotidien"
 #. Label of a Card Break in the Tenure Workspace
 #. Label of a Link in the Tenure Workspace
 #: hrms/hr/doctype/daily_work_summary/daily_work_summary.json
-#: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.js:7
+#: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.js:12
 #: hrms/hr/workspace/tenure/tenure.json
 msgid "Daily Work Summary"
 msgstr "Récapitulatif de travail quotidien"
@@ -5309,7 +5324,7 @@ msgstr "Récapitulatif de travail quotidien"
 #. Label of a Link in the Tenure Workspace
 #: hrms/hr/doctype/daily_work_summary/daily_work_summary.json
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
-#: hrms/hr/page/team_updates/team_updates.js:12
+#: hrms/hr/page/team_updates/team_updates.js:17
 #: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/hr/workspace/tenure/tenure.json
 msgid "Daily Work Summary Group"
@@ -5328,6 +5343,13 @@ msgstr "Utilisateur du groupe de récapitulatif quotidien"
 #: hrms/hr/workspace/tenure/tenure.json
 msgid "Daily Work Summary Replies"
 msgstr "Récapitulatif des récapitulatifs de travail quotidien"
+
+#: hrms/hr/doctype/daily_work_summary/daily_work_summary.js:7
+#: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.js:7
+#: hrms/hr/page/team_updates/team_updates.js:10
+#: hrms/hr/report/daily_work_summary_replies/daily_work_summary_replies.py:12
+msgid "Daily Work Summary is deprecated and will be removed in an upcoming release."
+msgstr "Le récapitulatif de travail quotidien est obsolète et sera supprimé dans une prochaine version."
 
 #. Label of the dashboard_tab (Tab Break) field in DocType 'Expense Claim'
 #. Label of a Workspace Sidebar Item
@@ -7233,7 +7255,7 @@ msgstr "État des avances employés"
 msgid "Employee Advance Summary"
 msgstr "Avances aux employés"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.js:209
+#: hrms/hr/doctype/employee_advance/employee_advance.js:237
 #, python-brace-format
 msgid "Employee Advance return is scheduled via Additional Salary: {0} | <a href='{1}'> {2} </a>"
 msgstr "Le remboursement de l'avance salariée est programmé via un Salaire Additionnel : {0} | <a href='{1}'> {2} </a>"
@@ -14577,7 +14599,7 @@ msgstr "Mensuel"
 msgid "Monthly Attendance Sheet"
 msgstr "Feuille de présence mensuelle"
 
-#: hrms/hr/page/team_updates/team_updates.js:26
+#: hrms/hr/page/team_updates/team_updates.js:31
 msgid "More"
 msgstr "Plus"
 
@@ -15228,7 +15250,7 @@ msgstr "Non"
 msgid "No Appraisal"
 msgstr "Aucune évaluation"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:398
+#: hrms/hr/doctype/employee_advance/employee_advance.py:414
 #, python-brace-format
 msgid "No Bank/Cash Account found for currency {0}. Please create one under company {1}."
 msgstr "Aucun compte bancaire/caisse trouvé pour la devise {0}. Veuillez en créer un sous la société {1}."
@@ -15606,7 +15628,7 @@ msgstr "Aucun enregistrement correspondant"
 msgid "No mission defined."
 msgstr "Aucune mission définie."
 
-#: hrms/hr/page/team_updates/team_updates.js:49
+#: hrms/hr/page/team_updates/team_updates.js:54
 msgid "No more updates"
 msgstr "Pas de mise à jour supplémentaire"
 
@@ -16544,6 +16566,10 @@ msgstr "Les congés optionnels sont des congés que les employés peuvent demand
 #: hrms/hr/doctype/leave_type/leave_type_tour.js:30
 msgid "Optional Leaves are holidays that Employees can choose to avail from a list of holidays published by the company. The Holiday List for Optional Leaves can have any number of holidays, but you can restrict the number of such leaves by setting the Max Days Leave Allowed field."
 msgstr "Les congés optionnels sont des jours fériés que les employés peuvent choisir dans une liste publiée par la société. La liste de jours fériés pour les congés optionnels peut contenir autant de jours que nécessaire, mais vous pouvez restreindre le nombre de ce type de congés en paramétrant un nombre maximum de jours de congés autorisés."
+
+#: hrms/hr/doctype/employee_advance/employee_advance.js:148
+msgid "Optional. Leave blank to use the Mode of Payment set on this Advance, or the Company's Default Cash Account."
+msgstr "Facultatif. Laissez vide pour utiliser le Mode de paiement défini sur cette avance, ou le Compte de caisse par défaut de la société."
 
 #. Option for the 'Roster Color' (Select) field in DocType 'Shift Type'
 #: hrms/hr/doctype/shift_type/shift_type.json
@@ -17666,7 +17692,7 @@ msgstr "Veuillez d'abord créer une nouvelle {0} pour la date {1}."
 msgid "Please delete the Employee {0} to cancel this document"
 msgstr "Veuillez supprimer l'employé {0} pour annuler ce document"
 
-#: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.py:65
+#: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.py:66
 msgid "Please enable default incoming account before creating Daily Work Summary Group"
 msgstr "Veuillez activer un compte entrant par défaut avant de créer un groupe de récapitulatif quotidien"
 
@@ -19283,7 +19309,7 @@ msgstr "Remplacer par un fichier"
 msgid "Replied"
 msgstr "Répondu"
 
-#: hrms/hr/report/daily_work_summary_replies/daily_work_summary_replies.py:22
+#: hrms/hr/report/daily_work_summary_replies/daily_work_summary_replies.py:23
 msgid "Replies"
 msgstr "Réponses"
 
@@ -19690,6 +19716,10 @@ msgstr "Nouvelle tentative d'allocations"
 #: hrms/hr/doctype/full_and_final_asset/full_and_final_asset.json
 msgid "Return"
 msgstr "Retour"
+
+#: hrms/hr/doctype/employee_advance/employee_advance.js:141
+msgid "Return Advance"
+msgstr "Remboursement d'avance"
 
 # | msgid ""
 # | "Row {0}# Allocated amount {1} cannot be greater than unclaimed amount
@@ -23543,7 +23573,7 @@ msgstr "Demain"
 
 #. Label of the total (Currency) field in DocType 'Expense Taxes and Charges'
 #: hrms/hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
-#: hrms/hr/report/daily_work_summary_replies/daily_work_summary_replies.py:29
+#: hrms/hr/report/daily_work_summary_replies/daily_work_summary_replies.py:30
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:122
 #: hrms/hr/report/unpaid_expense_claim/unpaid_expense_claim.py:151
 #: hrms/payroll/report/provident_fund_deductions/provident_fund_deductions.py:54
@@ -24854,7 +24884,7 @@ msgstr "Congé(s) utilisé(s)"
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json
 #: hrms/hr/doctype/goal/goal.json
 #: hrms/hr/doctype/interviewer/interviewer.json
-#: hrms/hr/report/daily_work_summary_replies/daily_work_summary_replies.py:20
+#: hrms/hr/report/daily_work_summary_replies/daily_work_summary_replies.py:21
 msgid "User"
 msgstr "Utilisateur"
 
@@ -25062,7 +25092,7 @@ msgstr "Vérifier"
 msgid "View"
 msgstr "Afficher"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.js:209
+#: hrms/hr/doctype/employee_advance/employee_advance.js:237
 msgid "View Additional Salary entries"
 msgstr "Voir les entrées de salaire supplémentaires"
 
