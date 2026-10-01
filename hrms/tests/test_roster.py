@@ -98,6 +98,7 @@ class TestRosterManagerScope(HRMSTestSuite):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
+		frappe.set_user("Administrator")
 
 		cls.shift_type = create_shift_type(
 			f"_Test Scope Shift {frappe.generate_hash(length=8)}",
@@ -118,11 +119,18 @@ class TestRosterManagerScope(HRMSTestSuite):
 		make_user_with_roles("test_scope_report@example.com", "Employee")
 		make_user_with_roles("test_scope_outsider@example.com", "Employee")
 
-
 		cls.manager_employee = create_employee_for_user(cls.manager_user)
 		cls.report = create_employee_for_user("test_scope_report@example.com", cls.manager_employee)
 		# Same company, but not below the manager: outside of its visible subtree.
 		cls.outsider = create_employee_for_user("test_scope_outsider@example.com")
+
+		# ERPNextTestSuite.tearDown() ends every test with frappe.db.rollback(), which
+		# would also discard the Shift Type / User / Employee records created above:
+		# the first test to finish would wipe the fixtures for all the following ones,
+		# surfacing as "Employee HR-EMP-0000x not found" in insert_shift() and as a
+		# LinkValidationError on Shift Assignment. Commit the shared fixtures so they
+		# outlive the per-test transaction, as the other setUpClass-based HRMS tests do.
+		frappe.db.commit()  # nosemgrep
 
 	def tearDown(self):
 		frappe.set_user("Administrator")
@@ -283,10 +291,19 @@ def create_employee_for_user(email: str, reports_to: str | None = None) -> str:
 	Unlike erpnext's make_employee() this leaves ``department`` empty: this site
 	stores Departments in French while the test records are English, and linking
 	the first Department breaks the Employee link validation.
+
+	Idempotent: setUpClass commits these records so they survive the per-test
+	rollback, so a re-run against the same database finds them already there.
+	Employee.validate_duplicate_user_id() would otherwise reject a second Active
+	Employee for the same user_id.
 	"""
 	create_company()
 	if not frappe.db.exists("Gender", "Female"):
 		frappe.get_doc({"doctype": "Gender", "gender": "Female"}).insert()
+
+	existing = frappe.db.get_value("Employee", {"user_id": email, "status": "Active"}, "name")
+	if existing:
+		return existing
 
 	employee = frappe.get_doc(
 		{
