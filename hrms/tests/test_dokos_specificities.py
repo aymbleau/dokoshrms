@@ -158,6 +158,12 @@ setup.py app-install hooks
   Insights-dashboards port ft-pr-5320 (MR !2845) resolved its conflict by keeping upstream's
   shape, dropping the lms/helpdesk branches and stranding `setup_hr_desk()` behind the
   `return` (F821)  -> HERE (TestAfterAppInstallDokos)
+
+hooks.py apps screen
+- add_to_apps_screen keeps the Dokos HR branding (dokos-hr-logo.svg, title "HR") and
+  points at a logo that actually ships in hrms/public/images. The setup-wizard-text port
+  ft-pr-5345 (MR !2867) reverted it to upstream's "Frappe HR" + frappe-hr-logo.svg, a file
+  the fork does not ship (broken image on the apps screen)  -> HERE (TestAppsScreenBrandingDokos)
 """
 
 import json
@@ -1179,3 +1185,24 @@ class TestAfterAppInstallDokos(FrappeTestCase):
 
 			setup.after_app_install("helpdesk")
 			setup_hr_desk.assert_called_once()
+
+
+class TestAppsScreenBrandingDokos(FrappeTestCase):
+	"""@dokos: the apps-screen entry keeps the Dokos HR branding, not upstream's Frappe HR."""
+
+	def test_apps_screen_entry_uses_dokos_branding(self):
+		from hrms.hooks import add_to_apps_screen
+
+		entry = next(app for app in add_to_apps_screen if app["name"] == "hrms")
+		self.assertEqual(entry["title"], "HR")
+		self.assertEqual(entry["logo"], "/assets/hrms/images/dokos-hr-logo.svg")
+
+	def test_apps_screen_logo_is_shipped(self):
+		from hrms.hooks import add_to_apps_screen
+
+		for entry in add_to_apps_screen:
+			logo = entry["logo"].removeprefix("/assets/hrms/")
+			self.assertTrue(
+				os.path.exists(os.path.join(os.path.dirname(hrms.__file__), "public", logo)),
+				f"{entry['logo']} is not shipped in hrms/public — broken apps-screen logo.",
+			)
