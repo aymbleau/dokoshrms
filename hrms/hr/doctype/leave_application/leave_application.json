@@ -341,6 +341,18 @@
    "write": 1
   },
   {
+   "read": 1,
+   "role": "Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Manager",
+   "write": 1
+  },
+  {
    "permlevel": 1,
    "read": 1,
    "report": 1,
