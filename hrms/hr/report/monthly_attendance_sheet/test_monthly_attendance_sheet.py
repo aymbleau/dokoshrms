@@ -239,7 +239,9 @@ class TestMonthlyAttendanceSheet(HRMSTestSuite):
 		except OverlapError:
 			pass
 
-		leave_backed_day = get_first_working_day(self.employee, previous_month_first + relativedelta(days=2))
+		leave_backed_day = add_days(previous_month_first, 2)
+		while is_holiday(self.employee, leave_backed_day):
+			leave_backed_day = add_days(leave_backed_day, 1)
 		make_leave_application(
 			self.employee,
 			leave_backed_day,
