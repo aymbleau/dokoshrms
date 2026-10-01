@@ -72,6 +72,7 @@ hrms.patches.v2_0.migrate_leave_application_bookend_to_real_dates
 hrms.patches.v2_0.remove_stale_france_property_setters #2026-07-31
 hrms.patches.v15_0.remove_employee_self_service
 hrms.patches.v16_0.cleanup_redundant_hr_desktop_icons #2026-06-19
+hrms.patches.dokos.v5_0.point_hr_icon_to_hr_setup
 hrms.patches.v16_0.create_job_profile_field_in_employee_master #2026-07-28
 hrms.patches.v16_0.setup_training_plan_fields #2026-07-28
 hrms.patches.v16_0.create_employee_document_types #2026-07-28
