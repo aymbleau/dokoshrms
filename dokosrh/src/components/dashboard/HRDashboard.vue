@@ -1,11 +1,9 @@
 <script setup>
-
 import { watch } from "vue";
 
 import {
-    Button,
-    Card,
     Badge,
+    Card,
     createResource,
 } from "frappe-ui";
 
@@ -20,11 +18,9 @@ const router = useRouter();
 */
 
 const applicants = createResource({
-
     url: "frappe.client.get_list",
 
     params: {
-
         doctype: "Job Applicant",
 
         fields: [
@@ -34,7 +30,6 @@ const applicants = createResource({
         ],
 
         filters: {
-
             status: [
                 "not in",
                 [
@@ -43,18 +38,13 @@ const applicants = createResource({
                     "Accepted",
                 ],
             ],
-
         },
 
         limit_page_length: 0,
-
     },
 
     auto: true,
-
 });
-
-
 
 /*
 |--------------------------------------------------------------------------
@@ -63,53 +53,41 @@ const applicants = createResource({
 */
 
 const onboardings = createResource({
-
     url: "frappe.client.get_list",
 
     params: {
-
         doctype: "Employee Onboarding",
 
         fields: [
-
             "name",
             "employee_name",
             "boarding_status",
             "project",
-
         ],
 
         filters: {
-
             docstatus: [
                 "!=",
                 2,
             ],
-
         },
 
         limit_page_length: 0,
-
     },
 
     auto: true,
-
 });
-
-
 
 /*
 |--------------------------------------------------------------------------
-| Projects onboarding
+| Onboarding projects
 |--------------------------------------------------------------------------
 */
 
 const onboardingProjects = createResource({
-
     url: "frappe.client.get_list",
 
     params: {
-
         doctype: "Employee Onboarding",
 
         fields: [
@@ -124,84 +102,59 @@ const onboardingProjects = createResource({
         },
 
         limit_page_length: 0,
-
     },
 
     auto: true,
-
 });
-
-
 
 /*
 |--------------------------------------------------------------------------
-| Tasks RH
+| HR tasks
 |--------------------------------------------------------------------------
 */
 
-
 const onboardingTasks = createResource({
-
     url: "frappe.client.get_list",
 
     params: {
-
         doctype: "Task",
 
         fields: [
-
             "name",
             "subject",
             "status",
             "project",
-
         ],
 
         limit_page_length: 20,
-
     },
 
     auto: false,
-
 });
 
-
-
 watch(
-
     () => onboardingProjects.data,
-
     (projects) => {
-
-
-        if (!projects?.length)
+        if (!projects?.length) {
             return;
+        }
 
-
-        const projectNames =
-            projects
-                .map(p => p.project)
-                .filter(Boolean);
-
-
+        const projectNames = projects
+            .map((project) => project.project)
+            .filter(Boolean);
 
         onboardingTasks.update({
-
             params: {
-
                 doctype: "Task",
 
                 fields: [
-
                     "name",
                     "subject",
                     "status",
                     "project",
-
                 ],
 
                 filters: {
-
                     project: [
                         "in",
                         projectNames,
@@ -214,59 +167,42 @@ watch(
                             "Cancelled",
                         ],
                     ],
-
                 },
 
                 limit_page_length: 20,
-
             },
-
         });
 
-
         onboardingTasks.reload();
-
-
     },
-
     {
         immediate: true,
-    }
-
+    },
 );
-
 </script>
 
-
-
 <template>
-        <div class="space-y-6">
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-
-
-            <!-- CANDIDATS -->
-
+    <div class="space-y-6">
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <!-- Job applications -->
 
             <Card>
-
-
                 <div class="p-5">
-
-
                     <h3 class="font-semibold">
-
                         {{ __("Latest job applications") }}
-
                     </h3>
 
-
-
                     <div class="mt-4 space-y-3">
-
-
-                        <div v-for="applicant in applicants.data?.slice(0, 5)" :key="applicant.name"
-                            class="flex items-center justify-between p-2 -mx-2 rounded-lg cursor-pointer hover:bg-surface-gray-2 transition-colors"
-                            @click="router.push(`/recruitment/applicants/${applicant.name}`)">
+                        <div
+                            v-for="applicant in applicants.data?.slice(0, 5)"
+                            :key="applicant.name"
+                            class="flex cursor-pointer items-center justify-between rounded-lg p-2 -mx-2 transition-colors hover:bg-surface-gray-2"
+                            @click="
+                                router.push(
+                                    `/recruitment/applicants/${applicant.name}`,
+                                )
+                            "
+                        >
                             <span>
                                 {{ applicant.applicant_name }}
                             </span>
@@ -275,43 +211,32 @@ watch(
                                 {{ applicant.status }}
                             </Badge>
                         </div>
-
-
                     </div>
-
-
                 </div>
-
-
             </Card>
 
-
-
-
-            <!-- ONBOARDING -->
-
+            <!-- Onboarding -->
 
             <Card>
-
-
                 <div class="p-5">
-
-
                     <h3 class="font-semibold">
-
                         {{ __("Active onboardings") }}
-
                     </h3>
 
-
                     <div class="mt-4 space-y-3">
-
-
-                        <div v-for="onboarding in onboardings.data
-                            ?.filter(o => o.boarding_status !== 'Completed')
-                            .slice(0, 5)" :key="onboarding.name"
-                            class="flex items-center justify-between p-2 -mx-2 rounded-lg cursor-pointer hover:bg-surface-gray-2 transition-colors"
-                            @click="router.push(`/onboarding/${onboarding.name}`)">
+                        <div
+                            v-for="onboarding in onboardings.data
+                                ?.filter(
+                                    (item) =>
+                                        item.boarding_status !== 'Completed',
+                                )
+                                .slice(0, 5)"
+                            :key="onboarding.name"
+                            class="flex cursor-pointer items-center justify-between rounded-lg p-2 -mx-2 transition-colors hover:bg-surface-gray-2"
+                            @click="
+                                router.push(`/onboarding/${onboarding.name}`)
+                            "
+                        >
                             <span>
                                 {{ onboarding.employee_name }}
                             </span>
@@ -320,42 +245,25 @@ watch(
                                 {{ onboarding.boarding_status }}
                             </Badge>
                         </div>
-
-
                     </div>
-
-
                 </div>
-
-
             </Card>
 
-
-
-
-            <!-- ACTIONS RH -->
-
+            <!-- HR actions -->
 
             <Card>
-
-
                 <div class="p-5">
-
-
                     <h3 class="font-semibold">
-
                         {{ __("Priority HR actions") }}
-
                     </h3>
 
-
-
                     <div class="mt-4 space-y-4">
-
-
-                        <div v-for="task in onboardingTasks.data?.slice(0, 5)" :key="task.name"
-                            class="p-2 -mx-2 rounded-lg cursor-pointer hover:bg-surface-gray-2 transition-colors"
-                            @click="router.push(`/tasks/${task.name}`)">
+                        <div
+                            v-for="task in onboardingTasks.data?.slice(0, 5)"
+                            :key="task.name"
+                            class="cursor-pointer rounded-lg p-2 -mx-2 transition-colors hover:bg-surface-gray-2"
+                            @click="router.push(`/tasks/${task.name}`)"
+                        >
                             <div class="flex justify-between gap-2">
                                 <span class="text-sm font-medium">
                                     {{ task.subject }}
@@ -370,15 +278,9 @@ watch(
                                 {{ task.project }}
                             </p>
                         </div>
-
-
                     </div>
-
-
                 </div>
-
-
             </Card>
         </div>
-      </div>
+    </div>
 </template>
