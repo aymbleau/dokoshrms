@@ -463,7 +463,7 @@ msgstr "Tolérance d'absence (jours)"
 # | msgid "Absent Days"
 #. Label of the absent_days (Float) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
-#: hrms/payroll/report/salary_register/salary_register.py:185
+#: hrms/payroll/report/salary_register/salary_register.py:235
 msgid "Absent Days"
 msgstr "Jours d'absence"
 
@@ -2479,6 +2479,7 @@ msgstr "Comptabilité pour l'activation ponctuelle par site de télémétrie. Le
 msgid "Branch: {0}"
 msgstr "Branche: {0}"
 
+#: dokosrh/src/data/areas/people.js:132
 #: dokosrh/src/data/areas/people.js:132
 msgid "Branches"
 msgstr "Agences"
@@ -4580,8 +4581,6 @@ msgstr "Les congés acquis sont des congés acquis par un employé après avoir 
 
 #. Option for the 'Type' (Select) field in DocType 'Salary Component'
 #: hrms/payroll/doctype/salary_component/salary_component.json
-#: hrms/payroll/report/salary_register/salary_register.py:90
-#: hrms/payroll/report/salary_register/salary_register.py:96
 msgid "Earning"
 msgstr "Revenus"
 
@@ -4979,6 +4978,7 @@ msgstr "Notes associées à l'évaluation"
 msgid "Employee Grade"
 msgstr "Echelon des employés"
 
+#: dokosrh/src/data/areas/people.js:128
 #: dokosrh/src/data/areas/people.js:128
 msgid "Employee Grades"
 msgstr "Catégories d’employés"
@@ -5380,7 +5380,7 @@ msgstr "L'employé {0} n'existe pas."
 msgid "Employee {0} has already applied for Shift {1}: {2} that overlaps within this period"
 msgstr "L'employé {0} a déjà postulé pour le poste {1} : {2} qui se chevauchent dans cette période"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:1805
+#: hrms/hr/doctype/leave_application/leave_application.py:1810
 #, python-brace-format
 msgid "Employee {0} has already applied for {1} between {2} and {3} : {4}"
 msgstr "L'employé {0} a déjà fait une demande de {1} entre le {2} et le {3} : {4}"
@@ -5611,6 +5611,7 @@ msgstr "Période d'embauche"
 msgid "Employment Type"
 msgstr "Type de poste"
 
+#: dokosrh/src/data/areas/people.js:135
 #: dokosrh/src/data/areas/people.js:135
 msgid "Employment Types"
 msgstr "Types de poste"
@@ -7253,7 +7254,7 @@ msgstr "Gains bruts"
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 #: hrms/payroll/report/income_tax_deductions/income_tax_deductions.py:54
 #: hrms/payroll/report/salary_payments_via_ecs/salary_payments_via_ecs.py:44
-#: hrms/payroll/report/salary_register/salary_register.py:211
+#: hrms/payroll/report/salary_register/salary_register.py:261
 msgid "Gross Pay"
 msgstr "Salaire Brut"
 
@@ -7317,6 +7318,7 @@ msgid "HR Requests"
 msgstr "Demandes RH"
 
 #. Name of a DocType
+#: dokosrh/src/data/areas/people.js:116
 #: dokosrh/src/data/areas/people.js:116
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 #: hrms/hr/doctype/leave_application/leave_application.py:219
@@ -9277,7 +9279,7 @@ msgstr "Nom de la liste de blocage des congés"
 msgid "Leave Block Lists"
 msgstr "Listes de blocage des congés"
 
-#: hrms/hr/doctype/leave_application/leave_application.py:1658
+#: hrms/hr/doctype/leave_application/leave_application.py:1663
 msgid "Leave Blocked"
 msgstr "Laisser Verrouillé"
 
@@ -10710,7 +10712,7 @@ msgstr "Montant net des dépenses (devise de l'entreprise)"
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
 #: hrms/payroll/report/salary_payments_via_ecs/salary_payments_via_ecs.py:51
-#: hrms/payroll/report/salary_register/salary_register.py:251
+#: hrms/payroll/report/salary_register/salary_register.py:301
 msgid "Net Pay"
 msgstr "Salaire Net"
 
@@ -12645,7 +12647,7 @@ msgstr "Date du paiement"
 #. Label of the payment_days_tab (Tab Break) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/payroll_correction/payroll_correction.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
-#: hrms/payroll/report/salary_register/salary_register.py:191
+#: hrms/payroll/report/salary_register/salary_register.py:241
 msgid "Payment Days"
 msgstr "Jours de Paiement"
 
@@ -12917,6 +12919,7 @@ msgstr "Employés"
 msgid "People holding it"
 msgstr "Personnes qui le détiennent"
 
+#: dokosrh/src/data/areas/people.js:106
 #: dokosrh/src/data/areas/people.js:106
 msgid "People setup"
 msgstr "Configuration des employés"
@@ -13275,10 +13278,20 @@ msgstr "Veuillez définir la base de calcul de la paie dans les paramètres de p
 msgid "Please set Relieving Date for employee: {0}"
 msgstr "Veuillez définir la date de départ de l'employé: {0}"
 
+#: hrms/overrides/employee_payment_entry.py:117
+#, python-brace-format
+msgid "Please set a Default Bank/Cash Account in the Company {0}"
+msgstr "Veuillez définir un compte bancaire / caisse par défaut dans la société {0}"
+
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:193
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:53
 msgid "Please set a date range less than 90 days."
 msgstr "Veuillez définir une plage de dates inférieure à 90 jours."
+
+#: hrms/overrides/employee_payment_entry.py:109
+#, python-brace-format
+msgid "Please set a {0} on this document, or a Default Bank/Cash Account in the Company {1}"
+msgstr "Veuillez définir un {0} dans ce document ou un compte bancaire / caisse par défaut dans la société {1}"
 
 # | msgid "Unable to find Salary Component {0}"
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:408
@@ -14976,7 +14989,7 @@ msgstr "Fiche de paie"
 msgid "Salary Slip Based on Timesheet"
 msgstr "Fiche de paie basée sur les feuilles de temps"
 
-#: hrms/payroll/report/salary_register/salary_register.py:113
+#: hrms/payroll/report/salary_register/salary_register.py:163
 msgid "Salary Slip ID"
 msgstr "ID Fiche de Paie"
 
@@ -16121,6 +16134,10 @@ msgstr "Afficher tout"
 #: hrms/hr/doctype/job_offer/job_offer.js:51
 msgid "Show Employee"
 msgstr "Afficher l'employé"
+
+#: hrms/payroll/report/salary_register/salary_register.js:95
+msgid "Show Employer Contributions"
+msgstr "Afficher les cotisations employeur"
 
 #. Label of the show_leave_balances_in_salary_slip (Check) field in DocType
 #. 'Payroll Settings'
@@ -17529,7 +17546,7 @@ msgstr "Montant déclaré total"
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
 #: hrms/payroll/report/salary_payments_based_on_payment_mode/salary_payments_based_on_payment_mode.py:155
-#: hrms/payroll/report/salary_register/salary_register.py:244
+#: hrms/payroll/report/salary_register/salary_register.py:294
 msgid "Total Deduction"
 msgstr "Déduction Totale"
 
@@ -17558,6 +17575,10 @@ msgstr "Revenus totaux"
 #: hrms/hr_setup/workspace/hr_setup/hr_setup.json
 msgid "Total Employees"
 msgstr "Total des employés"
+
+#: hrms/payroll/report/salary_register/salary_register.py:324
+msgid "Total Employer Contribution"
+msgstr "Total des cotisations employeur"
 
 # | msgid "Total Estimated Budget"
 #. Label of the total_estimated_budget (Currency) field in DocType 'Staffing
@@ -19511,6 +19532,7 @@ msgid "from {0}"
 msgstr "depuis {0}"
 
 #: hrms/hr/doctype/employee_advance/employee_advance.py:82
+#: hrms/overrides/employee_payment_entry.py:105
 msgid "here"
 msgstr "ici"
 

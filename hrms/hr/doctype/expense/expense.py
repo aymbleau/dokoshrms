@@ -49,7 +49,8 @@ class Expense(Document):
 			self.tax_amount += row.tax_amount
 
 	def on_cancel(self):
-		self.set_status(False)
+		# The document is already written: store the status, not only set it.
+		self.set_status()
 
 	def validate_cost_center(self):
 		if not self.cost_center:
