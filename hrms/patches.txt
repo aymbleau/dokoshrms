@@ -61,20 +61,4 @@ hrms.patches.v16_0.delete_upload_attendance_doctype #2026-07-16
 hrms.patches.v16_0.set_leave_approver_name_in_leave_application #2026-08-05
 hrms.patches.v16_0.set_job_applicant_kanban_column_indicators #2026-08-12
 hrms.patches.v16_0.set_job_offer_in_employee
-hrms.patches.v16_0.enable_multi_currency_expense_claim_for_existing_users
-hrms.patches.v16_0.update_partially_paid_expense_claim_status
-
-#@dokos
-hrms.patches.v1_0.hide_payroll_module_for_france
-hrms.patches.v2_0.migrate_expense_structure
-hrms.patches.v2_0.set_cancelled_expenses_status #2026-09-28
-hrms.patches.v2_0.migrate_leave_application_bookend_to_real_dates
-hrms.patches.v2_0.remove_stale_france_property_setters #2026-07-31
-hrms.patches.v15_0.remove_employee_self_service
-hrms.patches.v16_0.cleanup_redundant_hr_desktop_icons #2026-06-19
-hrms.patches.dokos.v5_0.point_hr_icon_to_hr_setup
-hrms.patches.v16_0.create_job_profile_field_in_employee_master #2026-07-28
-hrms.patches.v16_0.setup_training_plan_fields #2026-07-28
-hrms.patches.v16_0.create_employee_document_types #2026-07-28
-hrms.patches.v16_0.create_manager_role #2026-09-25
-#@dokos
+hrms.patches.v16_0.delete_old_salary_slip_print_formats
