@@ -42,7 +42,7 @@ export function getSidebarSections() {
 				routePrefixes: ["/manager", "/roster", "/directory"],
 				items: [
 					{ route: { name: "ManagerDashboard" }, label: __("Manager Dashboard"), icon: "lucide-layout-dashboard" },
-					{ route: { name: "Roster" }, label: __("My Team") },
+					{ route: { name: "ManagerPlanning" }, label: __("Team Planning"), icon: "lucide-calendar" },
 					{ route: { name: "Directory" }, label: __("Directory") },
 				],
 			},

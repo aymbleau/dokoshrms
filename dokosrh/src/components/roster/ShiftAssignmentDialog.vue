@@ -331,11 +331,12 @@ watch(
 			if (props.selectedCell) selectedDate.value = props.selectedCell.date;
 		} else {
 			Object.assign(form, formObject);
-			if (!props.selectedCell) return;
 
-			form.employee = props.selectedCell.employee;
-			form.start_date = props.selectedCell.date;
-			form.end_date = props.selectedCell.date;
+			if (props.selectedCell) {
+				form.employee = props.selectedCell.employee;
+				form.start_date = props.selectedCell.date;
+				form.end_date = props.selectedCell.date;
+			}
 		}
 	},
 );
@@ -365,11 +366,31 @@ watch(
 	{ immediate: true },
 );
 
+watch(
+	() => form.shift_schedule_assignment,
+	(val) => {
+		if (val) shiftSchedule.fetch();
+	},
+);
+
 const updateShiftAssigment = () => {
 	shiftAssignment.value.setValue.submit({ status: form.status, end_date: form.end_date });
 };
 
 const createShiftAssigment = () => {
+	if (!form.start_date || !form.end_date) {
+		raiseToast("error", __("Start date and end date are required"));
+		return;
+	}
+	if (!form.employee) {
+		raiseToast("error", __("Employee is required"));
+		return;
+	}
+	if (!form.shift_type) {
+		raiseToast("error", __("Shift Type is required"));
+		return;
+	}
+
 	if (
 		showShiftScheduleSettings.value &&
 		(Object.values(repeatOnDays).some((day) => !day) || frequency.value !== "Every Week")
@@ -428,6 +449,7 @@ const shiftSchedule = createResource({
 	makeParams() {
 		return { shift_schedule_assignment: form.shift_schedule_assignment };
 	},
+	auto: false,
 	onSuccess: (data: { frequency: string; repeat_on_days: string[] }) => {
 		frequency.value = data.frequency;
 		for (const day in repeatOnDays) {

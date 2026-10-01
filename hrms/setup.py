@@ -23,6 +23,7 @@ def after_install():
 	setup_repost_defaults()
 	create_default_role_profiles()
 	run_post_install_patches()
+	create_custom_role("Manager")
 	add_default_hr_permissions()
 
 
@@ -888,10 +889,14 @@ def get_lending_docperms_for_ess():
 	}
 
 
-def create_custom_role(data):
-	if data.get("role") and not frappe.db.exists("Role", data.get("role")):
+def create_custom_role(role):
+	if isinstance(role, str):
+		role_name = role
+	else:
+		role_name = role.get("role")
+	if role_name and not frappe.db.exists("Role", role_name):
 		frappe.get_doc(
-			{"doctype": "Role", "role_name": data.get("role"), "desk_access": 1, "is_custom": 1}
+			{"doctype": "Role", "role_name": role_name, "desk_access": 1, "is_custom": 1}
 		).insert(ignore_permissions=True)
 
 
@@ -1101,6 +1106,14 @@ HR_ROLE_PERMISSIONS = {
 		"Currency": {"read": 1},
 		"Email Account": {"read": 1},
 		**_PROJECT_TASK_PERMS,
+	},
+	"Manager": {
+		"Company": {"read": 1, "select": 1},
+		"Department": {"read": 1, "select": 1},
+		"Branch": {"read": 1, "select": 1},
+		"Designation": {"read": 1, "select": 1},
+		"Shift Type": {"read": 1, "select": 1},
+		"Shift Location": {"read": 1, "select": 1},
 	},
 }
 

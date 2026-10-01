@@ -71,6 +71,7 @@ export const session = reactive({
 	isManager: computed(() => {
 		const data = userResource.data?.message;
 		if (!data) return false;
+		if (data.name === "Administrator") return true;
 		return (data.roles || []).includes("Manager");
 	}),
 });

@@ -11,6 +11,7 @@ export default {
 		"./node_modules/frappe-ui/src/components/**/*.{vue,js,ts,jsx,tsx}",
 		"./node_modules/dokos-ui/src/**/*.{vue,js,ts,jsx,tsx}",
 	],
+	safelist: ["visible", "invisible", "opacity-0", "opacity-100", "pointer-events-none", "pointer-events-auto"],
 	theme: {
 		extend: {
 			height: { 18: "68px" },

@@ -3341,7 +3341,6 @@ def get_job_openings(
 	return job_openings
 
 
-@frappe.whitelist()
 def get_manager_summary():
 	"""Manager dashboard summary.
 
@@ -3353,8 +3352,9 @@ def get_manager_summary():
 	employee = _require_employee()
 
 	# Manager scope is purely the reports_to subtree (descendants), NOT the HR visibility model.
-	# HR roles do not expand Manager scope.
-	team_members = get_descendants_of("Employee", employee)
+	# HR roles do not expand Manager scope. ignore_permissions: the "Manager" role holds no
+	# doctype permission on Employee, and this subtree is the access boundary.
+	team_members = get_descendants_of("Employee", employee, ignore_permissions=True)
 
 	return {
 		"team_members": len(team_members),
