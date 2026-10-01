@@ -95,11 +95,11 @@ def run_leave_sync(company: str, from_date: str | None, to_date: str | None, use
 		)
 		return
 
-	frappe.db.commit()
 	frappe.publish_realtime(
 		"payfit_leave_sync",
 		{"company": company, "summary": summary, "message": absences.format_summary(summary)},
 		user=user,
+		after_commit=True,
 	)
 
 
