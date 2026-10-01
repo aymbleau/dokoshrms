@@ -3,6 +3,7 @@ from dateutil.relativedelta import relativedelta
 import frappe
 from frappe.utils import add_days, get_year_ending, get_year_start, getdate
 
+from erpnext.setup.doctype.employee.employee import is_holiday
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
 from hrms.hr.doctype.attendance.attendance import mark_attendance
@@ -238,7 +239,7 @@ class TestMonthlyAttendanceSheet(HRMSTestSuite):
 		except OverlapError:
 			pass
 
-		leave_backed_day = previous_month_first + relativedelta(days=5)
+		leave_backed_day = get_first_working_day(self.employee, previous_month_first + relativedelta(days=2))
 		make_leave_application(
 			self.employee,
 			leave_backed_day,
@@ -903,6 +904,22 @@ def get_leave_application(employee, date=None):
 	to_date = date.replace(day=8)
 
 	return make_leave_application(employee, from_date, to_date, "_Test Leave Type")
+
+
+def get_first_working_day(employee, from_date):
+	"""First day on or after ``from_date`` that is neither a weekend nor a holiday.
+
+	LeaveApplication.validate_half_day_date() rejects weekly offs and holidays, so a
+	leave-backed half day must sit on a real working day. A fixed day offset off the
+	first of the previous month breaks whenever that month happens to start on a
+	weekday that puts the chosen day on the weekly off (e.g. day 5 is a Sunday when
+	the month starts on a Tuesday), which is what this helper replaces.
+	"""
+	date = getdate(from_date)
+	while date.weekday() > 4 or is_holiday(employee=employee, date=date, raise_exception=False):
+		date = add_days(date, 1)
+
+	return date
 
 
 def execute_report_with_invalid_filters(invalid_filter_name):
