@@ -63,4 +63,5 @@ hrms.patches.v2_0.set_cancelled_expenses_status
 hrms.patches.v2_0.migrate_leave_application_bookend_to_real_dates
 hrms.patches.v15_0.remove_employee_self_service
 hrms.patches.v16_0.cleanup_redundant_hr_desktop_icons #2026-06-19
+hrms.patches.dokos.v5_0.point_hr_icon_to_hr_setup
 #@dokos
