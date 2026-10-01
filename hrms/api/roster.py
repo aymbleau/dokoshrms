@@ -65,7 +65,10 @@ def _visible_employee_scope() -> list[str] | None:
 	Same contract as ``hrms.api.dokosrh.get_employees``: the visible set is the
 	access boundary for the month grid, so Frappe permissions are not applied to
 	it either -- the "Manager" role deliberately carries no doctype permission on
-	Employee, Leave Application or Shift Assignment.
+	Employee or Shift Assignment. On Leave Application it does carry the minimal
+	approve-only pair (submit + write, at permlevel 0 and 1) that ``doc.submit()``
+	requires; that pair is global at the doctype level, so this scope check
+	remains what confines a Manager to their own subtree.
 	"""
 	return _visible_employee_names(frappe.session.user)
 
