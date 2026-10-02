@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-10-01 03:12+0000\n"
+"POT-Creation-Date: 2026-10-02 03:10+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -55,6 +55,14 @@ msgstr "'employee_field_value' et 'timestamp' sont obligatoires."
 #, python-brace-format
 msgid "'employee_fieldname' must be one of {0}."
 msgstr "'employee_fieldname' doit être l'un des {0}."
+
+#: hrms/regional/france/integrations/payfit/accounting.py:281
+msgid "(absent)"
+msgstr "(absent)"
+
+#: hrms/regional/france/integrations/payfit/accounting.py:280
+msgid "(name absent)"
+msgstr "(nom absent)"
 
 #: dokosrh/src/components/interview/InterviewDetail.vue:623
 #, python-brace-format
@@ -174,6 +182,11 @@ msgstr "1 retour soumis"
 msgid "1-2 Years"
 msgstr "1 à 2 ans"
 
+#. Label of the connection_tab (Tab Break) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "1. Connection"
+msgstr "1. Connexion"
+
 #. Option for the 'Rounding' (Select) field in DocType 'Leave Type'
 #. Default value of the exchange_rate (Float) field in DocType 'Salary Slip'
 #: hrms/hr/doctype/leave_type/leave_type.json
@@ -246,6 +259,11 @@ msgstr "18:00"
 msgid "19:00"
 msgstr "19:00"
 
+#. Label of the accounting_tab (Tab Break) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "2. Accounting"
+msgstr "2. Comptabilité"
+
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
@@ -277,6 +295,11 @@ msgstr "23:00"
 msgid "3+ Years"
 msgstr "3+ ans"
 
+#. Label of the employees_tab (Tab Break) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "3. Employees"
+msgstr "3. Salariés"
+
 #. Default value of the period_end_day (Int) field in DocType 'Leave Type'
 #: hrms/hr/doctype/leave_type/leave_type.json
 msgid "31"
@@ -295,6 +318,11 @@ msgstr "Campagnes 360° en cours"
 #: hrms/payroll/doctype/gratuity_rule/gratuity_rule.json
 msgid "365"
 msgstr "365"
+
+#. Label of the leaves_tab (Tab Break) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "4. Leaves"
+msgstr "4. Congés"
 
 #. Default value of the begin_check_in_before_shift_start_time (Int) field in
 #. DocType 'Shift Type'
@@ -476,6 +504,16 @@ msgstr "Un besoin de formation exprimé pour un employé par celui-ci, son respo
 msgid "A {0} exists between {1} and {2} ("
 msgstr "Un {0} existe déjà entre {1} et {2} ("
 
+#. Label of the base_url (Data) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "API Base URL"
+msgstr "URL de base de l'API"
+
+#. Label of the api_key (Password) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "API Key"
+msgstr "Clé API"
+
 #. Label of the salary_component_abbr (Data) field in DocType 'Salary
 #. Component'
 #. Label of the abbr (Data) field in DocType 'Salary Detail'
@@ -483,6 +521,43 @@ msgstr "Un {0} existe déjà entre {1} et {2} ("
 #: hrms/payroll/doctype/salary_detail/salary_detail.json
 msgid "Abbr"
 msgstr "Abr."
+
+#. Label of the absence_types_section (Section Break) field in DocType 'Payfit
+#. Connection'
+#. Label of the absence_types (Table) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Absence Types"
+msgstr "Types d'absence"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.py:15
+#, python-brace-format
+msgid "Absence type {0}"
+msgstr "Type d'absence {0}"
+
+#: hrms/regional/france/integrations/payfit/absences.py:166
+#, python-brace-format
+msgid "Absence type {0} is ignored"
+msgstr "Le type d'absence {0} est ignoré"
+
+#: hrms/regional/france/integrations/payfit/absences.py:176
+#, python-brace-format
+msgid "Absence type {0} is not mapped to a leave type"
+msgstr "Le type d'absence {0} n'est pas mappé à un type de congé"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:296
+msgid "Absences in error"
+msgstr "Absences en erreur"
+
+#. Description of the 'Ignore' (Check) field in DocType 'Payfit Absence Type'
+#: hrms/hr/doctype/payfit_absence_type/payfit_absence_type.json
+msgid "Absences of this type are not imported"
+msgstr "Les absences de ce type ne sont pas importées"
+
+#. Description of the 'Synchronise From' (Date) field in DocType 'Payfit
+#. Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Absences starting before this date are never imported"
+msgstr "Les absences commençant avant cette date ne sont jamais importées"
 
 #. Option for the 'Status' (Select) field in DocType 'Attendance'
 #. Option for the 'Status for Other Half' (Select) field in DocType
@@ -554,6 +629,11 @@ msgstr "Compte"
 #: hrms/hr/doctype/expense_taxes_and_charges/expense_taxes_and_charges.json
 msgid "Account Head"
 msgstr "Poste comptable"
+
+#. Label of the account_mappings (Table) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Account Mappings"
+msgstr "Mappages de comptes"
 
 # | msgid "PF Account"
 #: hrms/payroll/report/salary_payments_via_ecs/salary_payments_via_ecs.py:58
@@ -643,6 +723,11 @@ msgstr "Dimensions comptables"
 msgid "Accounting Entries"
 msgstr "Écritures comptables"
 
+#. Label of the accounting_journal (Link) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Accounting Journal"
+msgstr "Journal comptable"
+
 #: hrms/hr/doctype/expense_claim/expense_claim.js:388
 msgid "Accounting Ledger"
 msgstr "Grand livre comptable"
@@ -654,6 +739,10 @@ msgstr "Grand livre comptable"
 msgid "Accounting Reports"
 msgstr "Rapports comptables"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:116
+msgid "Accounting Runs"
+msgstr "Traitements comptables"
+
 #. Label of the accounts (Table) field in DocType 'Expense Claim Type'
 #. Label of the section_break_5 (Section Break) field in DocType 'Salary
 #. Component'
@@ -662,6 +751,12 @@ msgstr "Rapports comptables"
 #: hrms/payroll/doctype/salary_component/salary_component.json
 msgid "Accounts"
 msgstr "Comptes"
+
+#. Name of a role
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Accounts Manager"
+msgstr "Responsable comptable"
 
 #. Label of a Link in the Expenses Workspace
 #. Label of a Link in the Payroll Workspace
@@ -686,6 +781,11 @@ msgstr "Comptes clients"
 #: hrms/payroll/workspace/payroll/payroll.json
 msgid "Accounts Settings"
 msgstr "Paramètres des comptes"
+
+#. Name of a role
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+msgid "Accounts User"
+msgstr "Utilisateur comptable"
 
 # | msgid "Unable to find Salary Component {0}"
 #: hrms/payroll/doctype/salary_component/salary_component.py:59
@@ -1193,7 +1293,10 @@ msgstr "Avance payée (devise de la société)"
 msgid "Advance Payments"
 msgstr "Paiements d'avance"
 
-#: hrms/setup.py:568
+#. Label of the advanced_section (Section Break) field in DocType 'Payfit
+#. Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+#: hrms/setup.py:569
 msgid "Advanced"
 msgstr "Avancé"
 
@@ -1451,7 +1554,7 @@ msgstr "Autoriser la demande de congé après (jours calendaires)"
 #. Label of the allow_multiple_shift_assignments (Check) field in DocType 'HR
 #. Settings'
 #: hrms/hr/doctype/hr_settings/hr_settings.json
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:129
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:136
 msgid "Allow Multiple Shift Assignments for Same Date"
 msgstr "Autoriser l'attribution de plusieurs quarts à la même date"
 
@@ -1813,7 +1916,7 @@ msgstr "Coût annuel total (CTC)"
 msgid "Annual Gross Earning"
 msgstr "Revenu brut annuel"
 
-#: hrms/setup.py:535
+#: hrms/setup.py:536
 msgid "Annual Salary"
 msgstr "Salaire Annuel"
 
@@ -1989,7 +2092,7 @@ msgstr "Candidatures reçues:"
 msgid "Applied for"
 msgstr "Postulé pour"
 
-#: hrms/setup.py:558
+#: hrms/setup.py:559
 msgid "Applies the skill with occasional guidance."
 msgstr "Maîtrise cette compétence avec un accompagnement ponctuel."
 
@@ -2146,7 +2249,7 @@ msgstr "Vue d'ensemble de l'évaluation"
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/appraisal_template/appraisal_template.json
 #: hrms/hr/doctype/appraisee/appraisee.json
-#: hrms/setup.py:157
+#: hrms/setup.py:158
 #: hrms/workspace_sidebar/performance.json
 msgid "Appraisal Template"
 msgstr "Modèle d'évaluation"
@@ -2206,7 +2309,7 @@ msgstr "Personne évaluée"
 msgid "Appraisees: {0}"
 msgstr "Personnes évaluées: {0}"
 
-#: hrms/setup.py:527
+#: hrms/setup.py:528
 msgid "Apprentice"
 msgstr "Apprenti"
 
@@ -2240,6 +2343,7 @@ msgstr "Approbations"
 
 # | msgid "Approver"
 #: dokosrh/src/components/dashboard/ManagerDashboard.vue:199
+#: dokosrh/src/components/roster/MonthViewTable.vue:344
 #: dokosrh/src/components/training/TrainingRequestDetail.vue:222
 #: dokosrh/src/pages/Approvals.vue:76
 #: frontend/src/components/RequestActionSheet.vue:108
@@ -2260,6 +2364,8 @@ msgstr "Approuver {0} pour {1}"
 #. Option for the 'Status' (Select) field in DocType 'Training Request'
 #: dokosrh/src/components/dashboard/ManagerDashboard.vue:69
 #: dokosrh/src/components/leave/LeaveCalendar.vue:208
+#: dokosrh/src/components/roster/MonthViewTable.vue:140
+#: dokosrh/src/components/roster/MonthViewTable.vue:305
 #: dokosrh/src/pages/Approvals.vue:20
 #: dokosrh/src/pages/Expense.vue:73
 #: frontend/src/components/ExpenseClaimSummary.vue:36
@@ -2293,7 +2399,7 @@ msgstr "Approuvées ce mois-ci"
 msgid "Approver"
 msgstr "Approbateur"
 
-#: hrms/setup.py:151
+#: hrms/setup.py:152
 msgid "Approvers"
 msgstr "Approbateurs"
 
@@ -2860,7 +2966,7 @@ msgstr "Usage moyen (Facturé uniquement)"
 msgid "Awaiting Response"
 msgstr "En attente d'une réponse"
 
-#: hrms/setup.py:550
+#: hrms/setup.py:551
 msgid "Awareness"
 msgstr "Sensibilisation"
 
@@ -2906,7 +3012,7 @@ msgstr "Numéro de compte bancaire"
 
 #. Label of the section_break_75 (Tab Break) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
-#: hrms/setup.py:595
+#: hrms/setup.py:596
 msgid "Bank Details"
 msgstr "Coordonnées bancaires"
 
@@ -3311,7 +3417,7 @@ msgid "Calculated in days"
 msgstr "Calculé en jours"
 
 #: hrms/regional/france/hr/expense_types.py:10
-#: hrms/setup.py:463
+#: hrms/setup.py:464
 msgid "Calls"
 msgstr "Appels"
 
@@ -3321,7 +3427,7 @@ msgstr "Caméra"
 
 #: dokosrh/src/data/areas/performance.js:130
 #: dokosrh/src/data/recordViews.js:729
-#: hrms/setup.py:532
+#: hrms/setup.py:533
 msgid "Campaign"
 msgstr "Campagne"
 
@@ -3390,6 +3496,8 @@ msgstr "Annulation mise en file d'attente"
 #. Option for the 'Status' (Select) field in DocType 'Job Requisition'
 #. Option for the 'Status' (Select) field in DocType 'Leave Application'
 #. Option for the 'Status' (Select) field in DocType 'Leave Encashment'
+#. Option for the 'Status' (Select) field in DocType 'Payfit Absence Sync'
+#. Option for the 'Status' (Select) field in DocType 'Payfit Accounting Run'
 #. Option for the 'Event Status' (Select) field in DocType 'Training Event'
 #. Option for the 'Status' (Select) field in DocType 'Training Plan Item'
 #. Option for the 'Status' (Select) field in DocType 'Training Program'
@@ -3415,6 +3523,9 @@ msgstr "Annulation mise en file d'attente"
 #: hrms/hr/doctype/job_requisition/job_requisition.json
 #: hrms/hr/doctype/leave_application/leave_application.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:16
 #: hrms/hr/doctype/training_event/training_event.json
 #: hrms/hr/doctype/training_plan_item/training_plan_item.json
 #: hrms/hr/doctype/training_program/training_program.json
@@ -3424,6 +3535,10 @@ msgstr "Annulation mise en file d'attente"
 #: hrms/payroll/doctype/salary_withholding/salary_withholding.json
 msgid "Cancelled"
 msgstr "Annulé"
+
+#: hrms/regional/france/integrations/payfit/absences.py:284
+msgid "Cancelled or deleted in PayFit"
+msgstr "Annulée ou supprimée dans PayFit"
 
 #: hrms/hr/doctype/vehicle_log/vehicle_log.js:81
 #, python-brace-format
@@ -3487,11 +3602,11 @@ msgstr "Impossible d'allouer plus de congés en raison de la limite maximale d'a
 msgid "Cannot allocate more leaves due to maximum leaves allowed limit of {0} in {1} leave type."
 msgstr "Impossible d'allouer plus de congés en raison de la limite maximale de congés autorisés de {0} dans le type de congé {1}."
 
-#: hrms/api/roster.py:202
+#: hrms/api/roster.py:260
 msgid "Cannot break shift after end date"
 msgstr "Impossible d'interrompre le quart après la date de fin"
 
-#: hrms/api/roster.py:204
+#: hrms/api/roster.py:262
 msgid "Cannot break shift before start date"
 msgstr "Impossible d'interrompre le quart avant la date de début"
 
@@ -3500,12 +3615,12 @@ msgstr "Impossible d'interrompre le quart avant la date de début"
 msgid "Cannot calculate payroll correction for salary component {0} because salary slip {1} has zero {2}."
 msgstr "Impossible de calculer la correction de paie pour le composant de salaire {0} car la fiche de paie {1} a un montant de {2} égal à zéro."
 
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:94
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:101
 #, python-brace-format
 msgid "Cannot cancel Shift Assignment: {0} as it is linked to Attendance: {1}"
 msgstr "Impossible d'annuler l'Affectation de Quart {0} car elle est liée à la Présence {1}"
 
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:77
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:84
 #, python-brace-format
 msgid "Cannot cancel Shift Assignment: {0} as it is linked to Employee Checkin: {1}"
 msgstr "Impossible d'annuler l'Affectation de Quart {0} car elle est liée à la Enregistrement d'employé {1}"
@@ -3602,8 +3717,8 @@ msgstr "Report en avant"
 msgid "Carry Forwarded Leaves"
 msgstr "Congés reportés"
 
-#: hrms/setup.py:478
 #: hrms/setup.py:479
+#: hrms/setup.py:480
 msgid "Casual Leave"
 msgstr "Autres congés"
 
@@ -3713,7 +3828,10 @@ msgstr "Changement de '{0}' à {1}."
 msgid "Changing KRA in this parent goal will align all the child goals to the same KRA, if any."
 msgstr "La modification de l'indicateur dans l'objectif parent va mettre à jour l'indicateur dans tous les objectifs enfant."
 
+#. Label of the account_mappings_section (Section Break) field in DocType
+#. 'Payfit Connection'
 #. Label of a Link in the Payroll Workspace
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
 #: hrms/payroll/workspace/payroll/payroll.json
 msgid "Chart of Accounts"
 msgstr "Plan comptable"
@@ -3878,6 +3996,10 @@ msgstr ""
 "<li>Basé sur une composante de salaire :\n"
 "\n"
 "(Somme des montants des composantes sélectionnées) ÷ (Jours de paiement) ÷ (Heures journalières standard)</li></ol>"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:52
+msgid "Choose the company and save to start the setup."
+msgstr "Choisissez la société et enregistrez pour commencer la mise en service."
 
 #. Description of the 'Payroll Date' (Date) field in DocType 'Payroll
 #. Correction'
@@ -4107,7 +4229,7 @@ msgstr "Commentaire"
 msgid "Comments"
 msgstr "Commentaires"
 
-#: hrms/setup.py:524
+#: hrms/setup.py:525
 msgid "Commission"
 msgstr "Commission"
 
@@ -4156,6 +4278,9 @@ msgstr "Engagé"
 #. Label of the company (Link) field in DocType 'Leave Period'
 #. Label of the company (Link) field in DocType 'Leave Policy Assignment'
 #. Label of the company (Link) field in DocType 'Overtime Slip'
+#. Label of the company (Link) field in DocType 'Payfit Absence Sync'
+#. Label of the company (Link) field in DocType 'Payfit Accounting Run'
+#. Label of the company (Link) field in DocType 'Payfit Connection'
 #. Label of the company (Link) field in DocType 'Shift Assignment'
 #. Label of the company (Link) field in DocType 'Shift Assignment Tool'
 #. Label of the company (Link) field in DocType 'Shift Request'
@@ -4241,6 +4366,9 @@ msgstr "Engagé"
 #: hrms/hr/doctype/leave_period/leave_period.json
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
 #: hrms/hr/doctype/overtime_slip/overtime_slip.json
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
 #: hrms/hr/doctype/shift_assignment/shift_assignment.json
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: hrms/hr/doctype/shift_request/shift_request.json
@@ -4336,8 +4464,8 @@ msgstr "Compensatoire"
 msgid "Compensatory Leave Request"
 msgstr "Demande de congé compensatoire"
 
-#: hrms/setup.py:487
 #: hrms/setup.py:488
+#: hrms/setup.py:489
 msgid "Compensatory Off"
 msgstr "RTT"
 
@@ -4493,14 +4621,6 @@ msgstr "Confirmer le nouveau mot de passe"
 msgid "Confirm {0}"
 msgstr "Confirmer {0}"
 
-#: dokosrh/src/components/roster/MonthViewTable.vue:441
-msgid "Congé refusé"
-msgstr "Congé refusé"
-
-#: dokosrh/src/components/roster/MonthViewTable.vue:432
-msgid "Congé validé"
-msgstr "Congé validé"
-
 #: dokosrh/src/data/config.js:19
 #: dokosrh/src/data/config.js:21
 msgid "Congés"
@@ -4511,6 +4631,25 @@ msgstr "Congés"
 msgid "Congés Payés"
 msgstr "Congés Payés"
 
+#: hrms/regional/france/integrations/payfit/connection.py:64
+msgid "Connect to PayFit"
+msgstr "Connexion à PayFit"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:193
+msgid "Connected to PayFit"
+msgstr "Connecté à PayFit"
+
+#: hrms/regional/france/integrations/payfit/connection.py:37
+#, python-brace-format
+msgid "Connected — scopes: {0}"
+msgstr "Connecté — portées : {0}"
+
+#. Label of the last_health_status (Select) field in DocType 'Payfit
+#. Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Connection Status"
+msgstr "État de la connexion"
+
 #. Label of the connections_tab (Tab Break) field in DocType 'Job Requisition'
 #. Label of the connections_tab (Tab Break) field in DocType 'Leave Type'
 #. Label of the connections_tab (Tab Break) field in DocType 'Payroll Entry'
@@ -4519,6 +4658,11 @@ msgstr "Congés Payés"
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 msgid "Connections"
 msgstr "Connexions"
+
+#. Description of a DocType
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Connects one company to its PayFit account: payroll journal entries and leave synchronisation."
+msgstr "Connecte une société à son compte PayFit : écritures de paie et synchronisation des absences."
 
 #: hrms/hr/report/shift_attendance/shift_attendance.js:69
 msgid "Consider Grace Period"
@@ -4585,11 +4729,11 @@ msgstr "Continuer"
 
 #: dokosrh/src/components/employee/EmployeeActivitySidebar.vue:97
 #: hrms/overrides/dashboard_overrides.py:61
-#: hrms/setup.py:523
+#: hrms/setup.py:524
 msgid "Contract"
 msgstr "Contrat"
 
-#: hrms/setup.py:618
+#: hrms/setup.py:619
 msgid "Contract Amendment"
 msgstr "Avenant au contrat"
 
@@ -4739,6 +4883,10 @@ msgstr "Impossible de publier le commentaire"
 msgid "Could not raise the training need"
 msgstr "Impossible de créer le besoin de formation"
 
+#: hrms/regional/france/integrations/payfit/client.py:58
+msgid "Could not reach the PayFit API. Please check your network and settings."
+msgstr "Impossible d'atteindre l'API PayFit. Veuillez vérifier votre réseau et vos paramètres."
+
 #: dokosrh/src/components/interview/InterviewDetail.vue:221
 msgid "Could not remove interviewer"
 msgstr "Impossible de supprimer l'intervieweur"
@@ -4864,11 +5012,11 @@ msgstr "Pays de résidence"
 #: dokosrh/src/data/areas/training.js:214
 #: hrms/hr/doctype/training_event/training_event.json
 #: hrms/hr/doctype/training_feedback/training_feedback.json
-#: hrms/setup.py:132
+#: hrms/setup.py:133
 msgid "Course"
 msgstr "Cours"
 
-#: hrms/setup.py:134
+#: hrms/setup.py:135
 msgid "Course learners follow for this programme."
 msgstr "Cours suivi par les participants dans le cadre de ce programme."
 
@@ -5044,7 +5192,7 @@ msgstr "Création des écritures de paiement..."
 msgid "Creating Salary Slips..."
 msgstr "Création des fiches de paie en cours..."
 
-#: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:273
+#: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:274
 #, python-brace-format
 msgid "Creating {0}..."
 msgstr "Création de {0}..."
@@ -5063,7 +5211,7 @@ msgstr "La création a échoué"
 msgid "Creation of Salary Structure Assignments has been queued. It may take a few minutes."
 msgstr "La création de la fiche de paie est en file d'attente. Cela peut prendre quelques minutes."
 
-#: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:227
+#: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:228
 #, python-brace-format
 msgid "Creation of {0} has been queued. It may take a few minutes."
 msgstr "La création de {0} a été mise en file d'attente. Cela peut prendre quelques minutes."
@@ -5463,7 +5611,7 @@ msgstr "Date de naissance"
 #: hrms/payroll/doctype/salary_withholding/salary_withholding.json
 #: hrms/payroll/report/income_tax_computation/income_tax_computation.py:637
 #: hrms/payroll/report/salary_register/salary_register.py:183
-#: hrms/setup.py:534
+#: hrms/setup.py:535
 msgid "Date of Joining"
 msgstr "Date d'embauche"
 
@@ -5479,6 +5627,12 @@ msgstr "Date d’arrivée"
 #, python-brace-format
 msgid "Date {0} is repeated in Overtime Details"
 msgstr "La date {0} est répétée dans les détails des heures supplémentaires"
+
+#. Label of the dates_section (Section Break) field in DocType 'Payfit Absence
+#. Sync'
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+msgid "Dates"
+msgstr "Dates"
 
 # | msgid "Dates & Reason"
 #. Label of the section_break_5 (Section Break) field in DocType 'Leave
@@ -5517,7 +5671,7 @@ msgstr "Jours"
 msgid "Days Overdue"
 msgstr "Jours de retard"
 
-#: hrms/setup.py:154
+#: hrms/setup.py:155
 msgid "Days for which Holidays are blocked for this department."
 msgstr "Jours pour lesquels les congés sont bloqués pour ce département."
 
@@ -5658,16 +5812,21 @@ msgstr "Le compte par défaut de Banque / Caisse sera automatiquement mis à jou
 msgid "Default Base Pay"
 msgstr "Salaire de base par défaut"
 
-#: hrms/setup.py:147
+#. Label of the cost_center (Link) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Default Cost Center"
+msgstr "Centre de coût par défaut"
+
+#: hrms/setup.py:148
 msgid "Default Employee Advance Account"
 msgstr "Compte d'avance employé par défaut"
 
-#: hrms/setup.py:146
+#: hrms/setup.py:147
 msgid "Default Expense Claim Payable Account"
 msgstr "Compte de passif par défaut pour les notes de frais"
 
 #: hrms/overrides/company.py:233
-#: hrms/setup.py:148
+#: hrms/setup.py:149
 msgid "Default Payroll Payable Account"
 msgstr "Compte de paie par défaut"
 
@@ -5679,7 +5838,7 @@ msgid "Default Salary Structure"
 msgstr "Grille de salaire par défaut"
 
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.js:211
-#: hrms/setup.py:163
+#: hrms/setup.py:164
 msgid "Default Shift"
 msgstr "Quart par défaut"
 
@@ -5743,10 +5902,6 @@ msgstr "Mode de formation"
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Delivery Trip"
 msgstr "Tour de livraison"
-
-#: dokosrh/src/components/roster/MonthViewTable.vue:140
-msgid "Demande en attente"
-msgstr "Demande en attente"
 
 #. Label of the department (Link) field in DocType 'Appraisal'
 #. Label of the department (Link) field in DocType 'Appraisal Cycle'
@@ -5929,7 +6084,7 @@ msgstr "Demande en attente"
 #: hrms/payroll/report/salary_register/salary_register.js:67
 #: hrms/payroll/report/salary_register/salary_register.py:196
 #: hrms/public/js/salary_slip_deductions_report_filters.js:42
-#: hrms/setup.py:540
+#: hrms/setup.py:541
 #: hrms/templates/generators/job_opening.html:87
 #: hrms/workspace_sidebar/hr_setup.json
 msgid "Department"
@@ -6322,7 +6477,7 @@ msgstr "Notes de développement"
 msgid "Development plan this session is charged against."
 msgstr "Plan de développement auquel cette session est imputée."
 
-#: hrms/setup.py:601
+#: hrms/setup.py:602
 msgid "Diploma"
 msgstr "Diplôme"
 
@@ -6345,6 +6500,11 @@ msgstr "Désactiver"
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Disable Rounded Total"
 msgstr "Désactiver l'arrondi du total"
+
+#. Description of the 'Enabled' (Check) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Disable to pause every automatic synchronisation for this company"
+msgstr "Désactiver pour suspendre toute synchronisation automatique pour cette société"
 
 #: hrms/payroll/doctype/salary_structure/salary_structure.py:113
 #, python-brace-format
@@ -6503,6 +6663,16 @@ msgstr "Documents au dossier"
 msgid "Documents that expire are reported ahead of their end of validity."
 msgstr "Les documents qui arrivent à expiration sont signalés avant leur date de fin de validité."
 
+#. Label of the account (Link) field in DocType 'Payfit Connection Account'
+#: hrms/hr/doctype/payfit_connection_account/payfit_connection_account.json
+msgid "Dokos Account"
+msgstr "Compte Dokos"
+
+#. Label of the employee (Link) field in DocType 'Payfit Connection Employee'
+#: hrms/hr/doctype/payfit_connection_employee/payfit_connection_employee.json
+msgid "Dokos Employee"
+msgstr "Salarié Dokos"
+
 #. Label of a Desktop Icon
 #: frontend/src/components/BaseLayout.vue:9
 #: frontend/src/views/Login.vue:40
@@ -6514,6 +6684,10 @@ msgstr "Dokos RH"
 #: hrms/hr/doctype/travel_request/travel_request.json
 msgid "Domestic"
 msgstr "National"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:7
+msgid "Done"
+msgstr "Terminé"
 
 #: frontend/src/utils/commonUtils.js:24
 msgid "Download Failed"
@@ -6539,6 +6713,9 @@ msgstr "Télécharger le document signé"
 #. Option for the 'Status' (Select) field in DocType 'Feedback Campaign'
 #. Default value of the status (Select) field in DocType 'Feedback Campaign'
 #. Option for the 'Status' (Select) field in DocType 'Leave Encashment'
+#. Option for the 'Status' (Select) field in DocType 'Payfit Accounting Run'
+#. Default value of the status (Select) field in DocType 'Payfit Accounting
+#. Run'
 #. Option for the 'Status' (Select) field in DocType 'Shift Request'
 #. Default value of the status (Select) field in DocType 'Shift Request'
 #. Option for the 'Status' (Select) field in DocType 'Succession Plan'
@@ -6558,6 +6735,8 @@ msgstr "Télécharger le document signé"
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 #: hrms/hr/doctype/feedback_campaign/feedback_campaign.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:14
 #: hrms/hr/doctype/shift_request/shift_request.json
 #: hrms/hr/doctype/succession_plan/succession_plan.json
 #: hrms/hr/doctype/training_plan/training_plan.json
@@ -6694,6 +6873,18 @@ msgstr "E-learning"
 #, python-brace-format
 msgid "ERROR({0}): {1}"
 msgstr "Erreur({0}): {1}"
+
+#. Description of the 'Chart of Accounts' (Section Break) field in DocType
+#. 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Each PayFit account number must point to a Dokos account. Use “Load accounts from PayFit” to list the accounts of your last payroll."
+msgstr "Chaque numéro de compte PayFit doit pointer vers un compte Dokos. Utilisez « Charger les comptes depuis PayFit » pour lister les comptes de votre dernière paie."
+
+#. Description of the 'employee_mappings_section' (Section Break) field in
+#. DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Each PayFit contract is linked to a Dokos employee. “Fetch employees from PayFit” matches them by email, then by name. Rows you edit by hand are never overwritten."
+msgstr "Chaque contrat PayFit est lié à un employé Dokos. « Récupérer les employés depuis PayFit » les associe par email, puis par nom. Les lignes que vous modifiez manuellement ne sont jamais écrasées."
 
 #. Label of the early_exit (Check) field in DocType 'Attendance'
 #. Label of the early_exit (Check) field in DocType 'Employee Attendance Tool'
@@ -6896,6 +7087,8 @@ msgid "Electronic signature"
 msgstr "Signature électronique"
 
 #. Label of the email (Data) field in DocType 'Employee Referral'
+#. Option for the 'Matched By' (Select) field in DocType 'Payfit Connection
+#. Employee'
 #. Label of the email_section (Section Break) field in DocType 'Payroll
 #. Settings'
 #: dokosrh/src/components/employee/EmployeeDetail.vue:773
@@ -6904,6 +7097,7 @@ msgstr "Signature électronique"
 #: frontend/src/views/ForgotPassword.vue:25
 #: frontend/src/views/Login.vue:51
 #: hrms/hr/doctype/employee_referral/employee_referral.json
+#: hrms/hr/doctype/payfit_connection_employee/payfit_connection_employee.json
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "Email"
 msgstr "Email"
@@ -6993,6 +7187,7 @@ msgstr "Employabilité"
 #. Label of the employee (Link) field in DocType 'Leave Ledger Entry'
 #. Label of the employee (Link) field in DocType 'Leave Policy Assignment'
 #. Label of the employee (Link) field in DocType 'Overtime Slip'
+#. Label of the employee (Link) field in DocType 'Payfit Absence Sync'
 #. Label of the employee (Link) field in DocType 'Shift Assignment'
 #. Label of the employee (Link) field in DocType 'Shift Request'
 #. Label of the employee (Link) field in DocType 'Shift Schedule Assignment'
@@ -7134,6 +7329,7 @@ msgstr "Employabilité"
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
 #: hrms/hr/doctype/leave_type/leave_type.json
 #: hrms/hr/doctype/overtime_slip/overtime_slip.json
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
 #: hrms/hr/doctype/pwa_notification/pwa_notification.json
 #: hrms/hr/doctype/shift_assignment/shift_assignment.json
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.js:191
@@ -7245,7 +7441,7 @@ msgid "Employee Advance"
 msgstr "Avance sur salaire"
 
 #: hrms/patches/v16_0/create_custom_field_for_employee_advance_in_employee_master.py:11
-#: hrms/setup.py:398
+#: hrms/setup.py:399
 msgid "Employee Advance Account"
 msgstr "Compte d'avance employé"
 
@@ -7354,7 +7550,7 @@ msgstr "Grand livre des avantages employé"
 #. Label of the employee_benefits_section (Section Break) field in DocType
 #. 'Salary Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/setup.py:537
+#: hrms/setup.py:538
 msgid "Employee Benefits"
 msgstr "Avantages de l'Employé"
 
@@ -7619,7 +7815,7 @@ msgstr "Récapitulatif du solde de congés des employés"
 msgid "Employee Lifecycle"
 msgstr "Cycle de vie employé·es"
 
-#: hrms/setup.py:980
+#: hrms/setup.py:985
 msgid "Employee Loan"
 msgstr "Prêt employé"
 
@@ -7654,6 +7850,9 @@ msgstr "Prêt employé"
 #. Label of the employee_name (Data) field in DocType 'Leave Encashment'
 #. Label of the employee_name (Data) field in DocType 'Leave Ledger Entry'
 #. Label of the employee_name (Data) field in DocType 'Overtime Slip'
+#. Label of the employee_name (Data) field in DocType 'Payfit Absence Sync'
+#. Label of the employee_name (Data) field in DocType 'Payfit Connection
+#. Employee'
 #. Label of the employee_name (Data) field in DocType 'Shift Assignment'
 #. Label of the employee_name (Data) field in DocType 'Shift Request'
 #. Label of the employee_name (Data) field in DocType 'Shift Schedule
@@ -7716,6 +7915,8 @@ msgstr "Prêt employé"
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
 #: hrms/hr/doctype/leave_ledger_entry/leave_ledger_entry.json
 #: hrms/hr/doctype/overtime_slip/overtime_slip.json
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+#: hrms/hr/doctype/payfit_connection_employee/payfit_connection_employee.json
 #: hrms/hr/doctype/shift_assignment/shift_assignment.json
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.js:196
 #: hrms/hr/doctype/shift_request/shift_request.json
@@ -7848,7 +8049,7 @@ msgstr "Historique des propriétés des champs de la fiche employé"
 #: hrms/hr/doctype/job_applicant/job_applicant.json
 #: hrms/hr/doctype/job_requisition/job_requisition.js:18
 #: hrms/hr/workspace/recruitment/recruitment.json
-#: hrms/setup.py:531
+#: hrms/setup.py:532
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Employee Referral"
 msgstr "Recommandations"
@@ -8024,6 +8225,10 @@ msgstr "Documents des employés arrivant bientôt à expiration"
 msgid "Employee grade"
 msgstr "Échelon de l'employé"
 
+#: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:386
+msgid "Employee is required"
+msgstr "L'employé est obligatoire"
+
 #: dokosrh/src/data/areas/lifecycle.js:42
 msgid "Employee lifecycle"
 msgstr "Cycle de vie de l’employé"
@@ -8045,6 +8250,10 @@ msgstr "Nom de l'employé"
 #: hrms/api/__init__.py:107
 msgid "Employee not found"
 msgstr "Employé introuvable"
+
+#: hrms/api/security_utils.py:141
+msgid "Employee not in your team"
+msgstr "L'employé n'est pas dans votre équipe"
 
 # | msgid "Employee records are created using the selected option"
 #. Description of the 'Employee Naming By' (Select) field in DocType 'HR
@@ -8082,7 +8291,7 @@ msgstr "Employé {0} : {1}"
 msgid "Employee {0} already has an Attendance Request {1} that overlaps with this period"
 msgstr "L'employé {0} a déjà une demande de présence {1} qui chevauche cette période"
 
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:165
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:172
 #, python-brace-format
 msgid "Employee {0} already has an active Shift {1}: {2} that overlaps within this period."
 msgstr "L'employé {0} a déjà une équipe active {1} : {2} qui se chevauche dans cette période."
@@ -8162,6 +8371,8 @@ msgstr "Employé : {0} doit avoir accompli au moins {1} ans pour bénéficier de
 
 #. Label of the employees_section (Section Break) field in DocType 'Appraisal
 #. Cycle'
+#. Label of the employee_count (Int) field in DocType 'Payfit Accounting Run'
+#. Label of the employee_mappings (Table) field in DocType 'Payfit Connection'
 #. Label of the employees (Table) field in DocType 'Training Event'
 #. Label of the employees (Table) field in DocType 'Training Result'
 #. Label of the employees_tab (Tab Break) field in DocType 'Payroll Entry'
@@ -8169,6 +8380,9 @@ msgstr "Employé : {0} doit avoir accompli au moins {1} ans pour bénéficier de
 #: frontend/src/components/TimeSheetStackColumns.vue:52
 #: hrms/hr/dashboard_chart_source/employees_by_age/employees_by_age.py:42
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:351
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
 #: hrms/hr/doctype/training_event/training_event.json
 #: hrms/hr/doctype/training_result/training_result.json
 #: hrms/hr/report/professional_reviews_due/professional_reviews_due.py:155
@@ -8325,7 +8539,7 @@ msgstr "Emploi"
 # | msgid "Employment Contract Leaves"
 #. Name of a DocType
 #: hrms/hr/doctype/employment_contract/employment_contract.json
-#: hrms/setup.py:612
+#: hrms/setup.py:613
 msgid "Employment Contract"
 msgstr "Contrat de travail"
 
@@ -8370,7 +8584,7 @@ msgstr "Période d'embauche"
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
-#: hrms/setup.py:160
+#: hrms/setup.py:161
 #: hrms/templates/generators/job_opening.html:141
 msgid "Employment Type"
 msgstr "Type de poste"
@@ -8436,8 +8650,10 @@ msgid "Enable this to use a specific multiplier for weekends. If unchecked, the 
 msgstr "Activez ceci pour utiliser un multiplicateur spécifique pour les week-ends. Si non coché, le multiplicateur standard sera utilisé à la place."
 
 #. Label of the enabled (Check) field in DocType 'Daily Work Summary Group'
+#. Label of the enabled (Check) field in DocType 'Payfit Connection'
 #. Label of the enabled (Check) field in DocType 'Shift Schedule Assignment'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.js:291
 msgid "Enabled"
@@ -8568,14 +8784,20 @@ msgstr "Date de fin: {0}"
 msgid "End time cannot be before start time"
 msgstr "L'heure de fin ne peut pas être avant l'heure de début"
 
+#. Label of the end_moment (Data) field in DocType 'Payfit Absence Sync'
 #: dokosrh/src/components/training/TrainingEventDetail.vue:745
 #: dokosrh/src/data/recordViews.js:1040
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
 msgid "Ends"
 msgstr "Se termine"
 
 #: hrms/hr/doctype/leave_adjustment/leave_adjustment.py:75
 msgid "Enter a non-zero value to adjust."
 msgstr "Entrez une valeur non nulle pour ajuster."
+
+#: hrms/regional/france/integrations/payfit/connection.py:69
+msgid "Enter the API key and test the connection"
+msgstr "Saisissez la clé d'API et testez la connexion"
 
 #: hrms/hr/doctype/hr_settings/hr_settings.js:34
 msgid "Enter the Standard Working Hours for a normal work day. These hours will be used in calculations of reports such as Employee Hours Utilization and Project Profitability analysis."
@@ -8607,6 +8829,8 @@ msgstr "Saisissez votre adresse e-mail et nous vous enverrons un lien pour réin
 msgid "Enter {0}"
 msgstr "Entrez un·e {0}"
 
+#. Option for the 'Connection Status' (Select) field in DocType 'Payfit
+#. Connection'
 #: frontend/src/components/CheckInPanel.vue:175
 #: frontend/src/components/CheckInPanel.vue:198
 #: frontend/src/components/FormView.vue:542
@@ -8620,6 +8844,7 @@ msgstr "Entrez un·e {0}"
 #: frontend/src/views/AppSettings.vue:162
 #: hrms/hr/doctype/goal/goal_list.js:100
 #: hrms/hr/doctype/goal/goal_list.js:108
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
 #: hrms/overrides/company.py:38
 #: hrms/overrides/company.py:51
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:390
@@ -8637,6 +8862,10 @@ msgstr "Journal des erreurs"
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 msgid "Error Message"
 msgstr "Message d'erreur"
+
+#: dokosrh/src/components/roster/MonthViewTable.vue:536
+msgid "Error approving leave"
+msgstr "Erreur lors de l'approbation du congé"
 
 #: frontend/src/components/FormView.vue:543
 #, python-brace-format
@@ -8663,6 +8892,10 @@ msgstr "Erreur dans la formule ou la condition"
 #, python-brace-format
 msgid "Error in formula or condition: {0} in Income Tax Slab"
 msgstr "Erreur dans la formule ou la condition: {0} dans la tranche d'impôts sur les revenus"
+
+#: dokosrh/src/components/roster/MonthViewTable.vue:557
+msgid "Error rejecting leave"
+msgstr "Erreur lors du rejet du congé"
 
 #: frontend/src/components/FormView.vue:569
 #, python-brace-format
@@ -8812,6 +9045,10 @@ msgstr "Toutes les 3 semaines"
 msgid "Every 4 Weeks"
 msgstr "Toutes les 4 semaines"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:374
+msgid "Every PayFit absence was imported."
+msgstr "Toutes les absences PayFit ont été importées."
+
 #. Option for the 'Working Hours Calculation Based On' (Select) field in
 #. DocType 'Shift Type'
 #: hrms/hr/doctype/shift_type/shift_type.json
@@ -8824,6 +9061,12 @@ msgstr "Tous les enregistrements entrants et sortants valides"
 #: roster/src/components/ShiftAssignmentDialog.vue:91
 msgid "Every Week"
 msgstr "Toutes les semaines"
+
+#. Description of the 'Synchronise Leaves' (Check) field in DocType 'Payfit
+#. Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Every night, approved PayFit absences become approved leave applications"
+msgstr "Chaque nuit, les absences PayFit approuvées deviennent des demandes de congé approuvées"
 
 #: dokosrh/src/components/skills/SkillGapTab.vue:105
 msgid "Everyone meets the level their job profile requires — or no job profile defines required skills yet."
@@ -8944,7 +9187,7 @@ msgstr "Justificatif de soumission d'exonération"
 msgid "Existing Record"
 msgstr "Documents existants"
 
-#: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:55
+#: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:62
 msgid "Existing Shift Assignments"
 msgstr "Affectations de poste existantes"
 
@@ -8999,9 +9242,9 @@ msgstr "Questionnaire de départ"
 #: hrms/hr/doctype/exit_interview/test_exit_interview.py:110
 #: hrms/hr/doctype/exit_interview/test_exit_interview.py:120
 #: hrms/hr/doctype/exit_interview/test_exit_interview.py:122
-#: hrms/setup.py:703
-#: hrms/setup.py:705
-#: hrms/setup.py:726
+#: hrms/setup.py:704
+#: hrms/setup.py:706
+#: hrms/setup.py:727
 msgid "Exit Questionnaire Notification"
 msgstr "Notification de questionnaire de départ"
 
@@ -9120,7 +9363,7 @@ msgstr "Compte de dépense"
 #: hrms/hr/doctype/employee_advance/employee_advance.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 #: hrms/patches/v15_0/update_approver_custom_fields.py:11
-#: hrms/setup.py:156
+#: hrms/setup.py:157
 msgid "Expense Approver"
 msgstr "Approbateur de notes de frais"
 
@@ -9311,7 +9554,7 @@ msgstr "Paramètres des notes de frais"
 msgid "Expenses setup"
 msgstr "Configuration des notes de frais"
 
-#: hrms/setup.py:574
+#: hrms/setup.py:575
 msgid "Expert"
 msgstr "Expert"
 
@@ -9379,8 +9622,10 @@ msgid "External"
 msgstr "Externe"
 
 #. Label of the failed (Check) field in DocType 'Earned Leave Schedule'
+#. Option for the 'Status' (Select) field in DocType 'Payfit Absence Sync'
 #. Option for the 'Status' (Select) field in DocType 'Payroll Entry'
 #: hrms/hr/doctype/earned_leave_schedule/earned_leave_schedule.json
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 msgid "Failed"
 msgstr "Échoué"
@@ -9588,6 +9833,14 @@ msgstr "Commentaire {0} ajouté avec succès"
 msgid "Female"
 msgstr "Femme"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:101
+msgid "Fetch Absence Types"
+msgstr "Récupérer les types d'absence"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:93
+msgid "Fetch Employees from PayFit"
+msgstr "Récupérer les salariés depuis PayFit"
+
 # | msgid "Leave Allocation"
 #. Label of the fetch_geolocation (Button) field in DocType 'Employee Checkin'
 #. Label of the fetch_geolocation (Button) field in DocType 'Shift Location'
@@ -9608,6 +9861,14 @@ msgstr "Obtenir un quart"
 msgid "Fetch Shifts"
 msgstr "Obtenir des quarts"
 
+#: hrms/regional/france/integrations/payfit/connection.py:106
+msgid "Fetch the absence types"
+msgstr "Récupérez les types d'absence"
+
+#: hrms/regional/france/integrations/payfit/connection.py:90
+msgid "Fetch the employees from PayFit"
+msgstr "Récupérez les salariés depuis PayFit"
+
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.js:109
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.js:136
 msgid "Fetching Employees"
@@ -9616,6 +9877,10 @@ msgstr "Récupération des employés"
 #: hrms/hr/doctype/employee_checkin/employee_checkin.js:38
 msgid "Fetching Shift"
 msgstr "Récupération du quart"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:576
+msgid "Fetching the payroll from PayFit…"
+msgstr "Récupération de la paie depuis PayFit…"
 
 #: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:130
 #: hrms/public/js/utils/index.js:221
@@ -9831,7 +10096,7 @@ msgid "Follow your training journey and develop your skills."
 msgstr "Suivez votre parcours de formation et développez vos compétences."
 
 #: hrms/regional/france/hr/expense_types.py:10
-#: hrms/setup.py:464
+#: hrms/setup.py:465
 msgid "Food"
 msgstr "Alimentation"
 
@@ -9935,7 +10200,7 @@ msgstr "Fréquence"
 msgid "Frequency of leave earnings."
 msgstr "Fréquence des acquisition de congés."
 
-#: dokosrh/src/components/roster/MonthViewTable.vue:522
+#: dokosrh/src/components/roster/MonthViewTable.vue:748
 #: roster/src/components/MonthViewTable.vue:520
 msgid "Fri"
 msgstr "Ven"
@@ -9954,6 +10219,7 @@ msgstr "Vendredi"
 #: dokosrh/src/components/interview/InterviewDetail.vue:1047
 #: dokosrh/src/components/leave/LeaveRequestDialog.vue:93
 #: dokosrh/src/components/recruitment/ScheduleInterviewDialog.vue:265
+#: dokosrh/src/components/roster/MonthViewTable.vue:311
 #: dokosrh/src/data/areas/attendance.js:74
 #: dokosrh/src/data/areas/attendance.js:117
 #: dokosrh/src/data/areas/attendance.js:136
@@ -9986,6 +10252,7 @@ msgstr "Du montant"
 #. Label of the from_date (Date) field in DocType 'Leave Control Panel'
 #. Label of the from_date (Date) field in DocType 'Leave Ledger Entry'
 #. Label of the from_date (Date) field in DocType 'Leave Period'
+#. Label of the from_date (Date) field in DocType 'Payfit Absence Sync'
 #. Label of the from_date (Date) field in DocType 'Shift Assignment Tool'
 #. Label of the from_date (Date) field in DocType 'Shift Request'
 #. Label of the from_date (Date) field in DocType 'Staffing Plan'
@@ -10007,6 +10274,8 @@ msgstr "Du montant"
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 #: hrms/hr/doctype/leave_ledger_entry/leave_ledger_entry.json
 #: hrms/hr/doctype/leave_period/leave_period.json
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:161
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.js:242
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: hrms/hr/doctype/shift_request/shift_request.json
@@ -10179,7 +10448,7 @@ msgstr "Fiche de règlement final des montants restant dûs"
 msgid "Full and Final Statement"
 msgstr "Relevé complet et final"
 
-#: hrms/setup.py:520
+#: hrms/setup.py:521
 msgid "Full-time"
 msgstr "Temps Plein"
 
@@ -10249,6 +10518,26 @@ msgstr "Répartition par genre"
 #: hrms/workspace_sidebar/payroll.json
 msgid "General Ledger"
 msgstr "Grand livre"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:419
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:554
+msgid "Generate"
+msgstr "Générer"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:119
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:306
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:417
+msgid "Generate Payroll Entry"
+msgstr "Générer l'écriture de paie"
+
+#. Description of the 'API Key' (Password) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Generate it in PayFit under Settings › Integrations › API keys"
+msgstr "Générez-la dans PayFit sous Paramètres › Intégrations › Clés API"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:353
+msgid "Generated by"
+msgstr "Générée par"
 
 #. Label of the geolocation (Geolocation) field in DocType 'Employee Checkin'
 #. Label of the geolocation (Geolocation) field in DocType 'Shift Location'
@@ -10410,7 +10699,7 @@ msgstr "Objectifs mis à jour avec succès"
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:173
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/setup.py:162
+#: hrms/setup.py:163
 msgid "Grade"
 msgstr "Echelon"
 
@@ -10571,16 +10860,16 @@ msgstr "Groupe de métiers similaires, par exemple Ingénierie, Finance, Ventes.
 # | msgid "HRMS"
 #: dokosrh/src/data/areas/hr.js:9
 #: dokosrh/src/data/sidebar.js:136
-#: hrms/setup.py:171
+#: hrms/setup.py:172
 msgid "HR"
 msgstr "RH"
 
-#: hrms/setup.py:144
-#: hrms/setup.py:178
+#: hrms/setup.py:145
+#: hrms/setup.py:179
 msgid "HR & Payroll"
 msgstr "RH et Paie"
 
-#: hrms/setup.py:145
+#: hrms/setup.py:146
 msgid "HR & Payroll Settings"
 msgstr "Paramètres RH et Paie"
 
@@ -10652,6 +10941,9 @@ msgstr "Tableau de bord RH"
 #: hrms/hr/doctype/leave_type/leave_type.json
 #: hrms/hr/doctype/offer_term/offer_term.json
 #: hrms/hr/doctype/overtime_type/overtime_type.json
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
 #: hrms/hr/doctype/shift_assignment/shift_assignment.json
 #: hrms/hr/doctype/shift_location/shift_location.json
 #: hrms/hr/doctype/shift_request/shift_request.json
@@ -10788,6 +11080,7 @@ msgstr "Jalon de télémétrie RH"
 #: hrms/hr/doctype/offer_term/offer_term.json
 #: hrms/hr/doctype/overtime_slip/overtime_slip.json
 #: hrms/hr/doctype/overtime_type/overtime_type.json
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
 #: hrms/hr/doctype/shift_assignment/shift_assignment.json
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: hrms/hr/doctype/shift_location/shift_location.json
@@ -10918,7 +11211,7 @@ msgstr "La date de la demi-journée doit être comprise entre la date de début 
 msgid "Half-Yearly"
 msgstr "Semestriel"
 
-#: hrms/setup.py:570
+#: hrms/setup.py:571
 msgid "Handles complex situations and guides others."
 msgstr "Gère des situations complexes et accompagne les autres."
 
@@ -10953,7 +11246,7 @@ msgstr "Les analyses des effectifs apparaîtront une fois que les dates d’emba
 msgid "Headcount evolution"
 msgstr "Évolution des effectifs"
 
-#: hrms/setup.py:164
+#: hrms/setup.py:165
 msgid "Health Insurance"
 msgstr "Assurance santé"
 
@@ -10963,11 +11256,11 @@ msgstr "Assurance santé"
 msgid "Health Insurance Name"
 msgstr "Nom de l'assurance santé"
 
-#: hrms/setup.py:166
+#: hrms/setup.py:167
 msgid "Health Insurance No"
 msgstr "N° d'assurance santé"
 
-#: hrms/setup.py:165
+#: hrms/setup.py:166
 msgid "Health Insurance Provider"
 msgstr "Fournisseur d'assurance santé"
 
@@ -11293,7 +11586,7 @@ msgstr "Numéro du document d'identification"
 msgid "Identification Document Type"
 msgstr "Type de document d'identification"
 
-#: hrms/setup.py:582
+#: hrms/setup.py:583
 msgid "Identity Document"
 msgstr "Pièce d’identité"
 
@@ -11474,6 +11767,11 @@ msgstr "Si défini, l'ouverture de poste sera fermée automatiquement après cet
 msgid "If you are using loans in salary slips, please install the {0} app from Frappe Cloud Marketplace or GitHub to continue using loan integration with payroll."
 msgstr "Si vous utilisez les prêts dans les fiches de paie, veuillez installer l'application {0} depuis la Marketplace Frappe Cloud ou Github pour continuer à utiliser l'intégration des prêts avec la paie."
 
+#. Label of the ignore (Check) field in DocType 'Payfit Absence Type'
+#: hrms/hr/doctype/payfit_absence_type/payfit_absence_type.json
+msgid "Ignore"
+msgstr "Ignorer"
+
 #. Label of the impact_of_loss (Select) field in DocType 'Succession Plan'
 #: hrms/hr/doctype/succession_plan/succession_plan.json
 msgid "Impact of Loss"
@@ -11545,7 +11843,7 @@ msgstr "Montant des avantages"
 
 #. Label of a Card Break in the Payroll Workspace
 #: hrms/payroll/workspace/payroll/payroll.json
-#: hrms/setup.py:545
+#: hrms/setup.py:546
 msgid "Incentives"
 msgstr "Incentives"
 
@@ -11741,6 +12039,11 @@ msgstr "Solde insuffisant"
 msgid "Insufficient leave balance for Leave Type {0}"
 msgstr "Solde insuffisant pour le type de congé {0}"
 
+#. Label of a Workspace Sidebar Item
+#: hrms/workspace_sidebar/hr_setup.json
+msgid "Integrations"
+msgstr "Intégrations"
+
 #. Name of a DocType
 #. Label of the interest (Data) field in DocType 'Interest'
 #: hrms/hr/doctype/interest/interest.json
@@ -11767,7 +12070,7 @@ msgstr "Cette formation vous intéresse ?"
 msgid "Intermediate"
 msgstr "Intermédiaire"
 
-#: hrms/setup.py:526
+#: hrms/setup.py:527
 msgid "Intern"
 msgstr "Stagiaire"
 
@@ -11823,9 +12126,9 @@ msgstr "Commentaire"
 #: hrms/hr/doctype/interview/test_interview.py:320
 #: hrms/hr/doctype/interview/test_interview.py:322
 #: hrms/hr/doctype/interview/test_interview.py:329
-#: hrms/setup.py:689
-#: hrms/setup.py:691
-#: hrms/setup.py:724
+#: hrms/setup.py:690
+#: hrms/setup.py:692
+#: hrms/setup.py:725
 msgid "Interview Feedback Reminder"
 msgstr "Rappel de retour d'entretien"
 
@@ -11845,9 +12148,9 @@ msgstr "L'entretien n'a pas été re-planifié"
 #: hrms/hr/doctype/interview/test_interview.py:304
 #: hrms/hr/doctype/interview/test_interview.py:306
 #: hrms/hr/doctype/interview/test_interview.py:328
-#: hrms/setup.py:677
-#: hrms/setup.py:679
-#: hrms/setup.py:720
+#: hrms/setup.py:678
+#: hrms/setup.py:680
+#: hrms/setup.py:721
 msgid "Interview Reminder"
 msgstr "Rappel d'entretien"
 
@@ -12047,6 +12350,11 @@ msgstr "Entretiens en cours"
 msgid "Introduction"
 msgstr "Introduction"
 
+#. Label of the introspect_url (Data) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Introspect URL"
+msgstr "URL d'introspection"
+
 #. Option for the 'Status' (Select) field in DocType 'Employee Grievance'
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
 #: hrms/hr/doctype/employee_grievance/employee_grievance.py:43
@@ -12059,7 +12367,7 @@ msgstr "Invalide"
 msgid "Invalid Accrual Component"
 msgstr "Composant d'accumulation invalide"
 
-#: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:216
+#: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:217
 msgid "Invalid Action"
 msgstr "Action invalide"
 
@@ -12130,16 +12438,21 @@ msgstr "Période de validité invalide"
 msgid "Invalid check-in type."
 msgstr "Type de pointage invalide."
 
-#: hrms/api/roster.py:32
+#: hrms/api/roster.py:40
 #, python-brace-format
 msgid "Invalid employee filter: {0}"
 msgstr "Filtre employé invalide : {0}"
+
+#: hrms/regional/france/integrations/payfit/accounting.py:48
+#, python-brace-format
+msgid "Invalid month {0}/{1}"
+msgstr "Mois invalide {0}/{1}"
 
 #: hrms/hr/doctype/expense_claim/expense_claim.py:1256
 msgid "Invalid parameters provided. Please pass the required arguments."
 msgstr "Paramètres invalides fournis. Veuillez transmettre les arguments requis."
 
-#: hrms/api/roster.py:41
+#: hrms/api/roster.py:49
 #, python-brace-format
 msgid "Invalid shift filter: {0}"
 msgstr "Filtre de shift invalide : {0}"
@@ -12346,7 +12659,7 @@ msgstr "Janvier"
 #: hrms/hr/doctype/talent_pool_member/talent_pool_member.json
 #: hrms/hr/report/recruitment_analytics/recruitment_analytics.py:38
 #: hrms/hr/workspace/recruitment/recruitment.json
-#: hrms/setup.py:161
+#: hrms/setup.py:162
 #: hrms/workspace_sidebar/recruitment.json
 msgid "Job Applicant"
 msgstr "Candidature"
@@ -12403,7 +12716,7 @@ msgstr "Statut des candidatures"
 #. Requisition'
 #. Label of the description (Text Editor) field in DocType 'Job Requisition'
 #: hrms/hr/doctype/job_requisition/job_requisition.json
-#: hrms/setup.py:541
+#: hrms/setup.py:542
 msgid "Job Description"
 msgstr "Description du poste"
 
@@ -12651,6 +12964,7 @@ msgstr "Rejoindre"
 
 #. Option for the 'Reference Type' (Select) field in DocType 'Expense Claim
 #. Advance'
+#. Label of the journal_entry (Link) field in DocType 'Payfit Accounting Run'
 #. Label of a Link in the Expenses Workspace
 #. Label of the journal_entry (Link) field in DocType 'Salary Slip'
 #. Label of the journal_entry (Link) field in DocType 'Salary Withholding
@@ -12658,6 +12972,8 @@ msgstr "Rejoindre"
 #. Label of a Link in the Payroll Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/expense_claim_advance/expense_claim_advance.json
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:348
 #: hrms/hr/workspace/expenses/expenses.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 #: hrms/payroll/doctype/salary_withholding_cycle/salary_withholding_cycle.json
@@ -12665,6 +12981,11 @@ msgstr "Rejoindre"
 #: hrms/workspace_sidebar/expenses.json
 msgid "Journal Entry"
 msgstr "Écriture comptable"
+
+#. Label of the line_count (Int) field in DocType 'Payfit Accounting Run'
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+msgid "Journal Entry Lines"
+msgstr "Lignes d'écriture comptable"
 
 #: dokosrh/src/data/config.js:49
 msgid "Jours bloqués"
@@ -12759,6 +13080,10 @@ msgstr "Domaine de responsabilités principal"
 msgid "Key Result Area"
 msgstr "Indicateur de performance"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:279
+msgid "Key figures"
+msgstr "Chiffres clés"
+
 #: dokosrh/src/data/recordViews.js:760
 #: dokosrh/src/pages/JobProfileDetail.vue:190
 msgid "Key position"
@@ -12782,9 +13107,19 @@ msgstr "Base de connaissances"
 msgid "LWP Days Reversed ({0}) does not match actual Payroll Corrections total ({1}) for employee {2} from {3} to {4}"
 msgstr "Jours CSS inversés ({0}) ne correspond pas au total réel des corrections de paie ({1}) pour l'employé {2} du {3} au {4}"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:293
+msgid "Last 30 days"
+msgstr "30 derniers jours"
+
 #: dokosrh/src/utils/listFilters.js:96
 msgid "Last 6 Months"
 msgstr "6 derniers mois"
+
+#. Label of the last_health_check (Datetime) field in DocType 'Payfit
+#. Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Last Checked"
+msgstr "Dernière vérification"
 
 # | msgid "Last Day"
 #. Option for the 'Allocate on Day' (Select) field in DocType 'Leave Type'
@@ -12822,6 +13157,12 @@ msgstr "Dernière valeur du compteur kilométrique"
 msgid "Last Quarter"
 msgstr "Dernier trimestre"
 
+#. Label of the last_leave_sync_summary (Small Text) field in DocType 'Payfit
+#. Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Last Result"
+msgstr "Dernier résultat"
+
 #: hrms/hr/report/professional_reviews_due/professional_reviews_due.py:57
 msgid "Last Review"
 msgstr "Dernière évaluation"
@@ -12832,6 +13173,17 @@ msgstr "Dernière évaluation"
 #: hrms/hr/doctype/shift_type/shift_type.json
 msgid "Last Sync of Checkin"
 msgstr "Dernière synchronisation d'enregistrement"
+
+#. Label of the last_leave_sync (Datetime) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Last Synchronisation"
+msgstr "Dernière synchronisation"
+
+#. Label of the last_synced_at (Datetime) field in DocType 'Payfit Absence
+#. Sync'
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+msgid "Last Synchronised"
+msgstr "Dernière synchronisation"
 
 #: dokosrh/src/utils/listFilters.js:93
 msgid "Last Week"
@@ -12849,10 +13201,19 @@ msgstr "Dernière modification"
 msgid "Last name"
 msgstr "Nom"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:281
+msgid "Last payroll booked"
+msgstr "Dernière paie comptabilisée"
+
 #: dokosrh/src/components/attendance/AttendanceCalendar.vue:259
 #, python-brace-format
 msgid "Last punch at {0}"
 msgstr "Dernier pointage à {0}"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:276
+#, python-brace-format
+msgid "Last run {0}"
+msgstr "Dernière exécution {0}"
 
 #: frontend/src/components/CheckInPanel.vue:9
 #, python-brace-format
@@ -12927,6 +13288,7 @@ msgstr "Lancé le"
 #. Default value of the payroll_based_on (Select) field in DocType 'Payroll
 #. Settings'
 #: dokosrh/src/components/employee/EmployeeDetail.vue:560
+#: dokosrh/src/components/roster/MonthViewTable.vue:288
 #: dokosrh/src/pages/Leave.vue:63
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:782
 #: hrms/overrides/dashboard_overrides.py:12
@@ -12975,12 +13337,14 @@ msgstr "Allocations de congé"
 
 #. Label of the leave_application (Link) field in DocType 'Attendance'
 #. Name of a DocType
+#. Label of the leave_application (Link) field in DocType 'Payfit Absence Sync'
 #. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Leaves Workspace
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/hr/doctype/leave_application/leave_application.json
 #: hrms/hr/doctype/leave_application/leave_application_email_template.html:26
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
 #: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/hr/workspace/leaves/leaves.json
 #: hrms/workspace_sidebar/leaves.json
@@ -12992,9 +13356,9 @@ msgstr "Demande de congés"
 msgid "Leave Application period cannot be across two non-consecutive leave allocations {0} and {1}."
 msgstr "La période de demande de congé ne peut pas être comprise entre deux allocations de congé non consécutives {0} et {1}."
 
-#: hrms/setup.py:654
-#: hrms/setup.py:656
-#: hrms/setup.py:716
+#: hrms/setup.py:655
+#: hrms/setup.py:657
+#: hrms/setup.py:717
 msgid "Leave Approval Notification"
 msgstr "Notification d'approbation de congés"
 
@@ -13010,7 +13374,7 @@ msgstr "Modèle de notification d'approbation de congés"
 #: hrms/hr/doctype/leave_application/leave_application.json
 #: hrms/hr/doctype/overtime_slip/overtime_slip.json
 #: hrms/patches/v15_0/update_approver_custom_fields.py:19
-#: hrms/setup.py:155
+#: hrms/setup.py:156
 msgid "Leave Approver"
 msgstr "Approbateur de congés"
 
@@ -13061,7 +13425,7 @@ msgstr "Soldes de congés"
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/leave_block_list/leave_block_list.json
 #: hrms/hr/workspace/leaves/leaves.json
-#: hrms/setup.py:150
+#: hrms/setup.py:151
 #: hrms/workspace_sidebar/leaves.json
 msgid "Leave Block List"
 msgstr "Liste de blocage des congés"
@@ -13258,9 +13622,9 @@ msgstr "Politique de congés: {0} a déjà été attribué à l'employé {1} pou
 msgid "Leave Settings"
 msgstr "Paramètres des congés"
 
-#: hrms/setup.py:663
-#: hrms/setup.py:665
-#: hrms/setup.py:717
+#: hrms/setup.py:664
+#: hrms/setup.py:666
+#: hrms/setup.py:718
 msgid "Leave Status Notification"
 msgstr "Notification de statut des congés"
 
@@ -13284,6 +13648,8 @@ msgstr "Modèle de notification de statut des congés"
 #. Label of the leave_type (Link) field in DocType 'Leave Period Types'
 #. Label of the leave_type (Link) field in DocType 'Leave Policy Detail'
 #. Name of a DocType
+#. Label of the leave_type (Link) field in DocType 'Payfit Absence Sync'
+#. Label of the leave_type (Link) field in DocType 'Payfit Absence Type'
 #. Label of a Link in the Leaves Workspace
 #. Label of the leave_type (Link) field in DocType 'Salary Slip Leave'
 #. Label of a Workspace Sidebar Item
@@ -13303,6 +13669,8 @@ msgstr "Modèle de notification de statut des congés"
 #: hrms/hr/doctype/leave_period_types/leave_period_types.json
 #: hrms/hr/doctype/leave_policy_detail/leave_policy_detail.json
 #: hrms/hr/doctype/leave_type/leave_type.json
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+#: hrms/hr/doctype/payfit_absence_type/payfit_absence_type.json
 #: hrms/hr/report/employee_leave_balance/employee_leave_balance.py:34
 #: hrms/hr/report/leave_ledger/leave_ledger.js:22
 #: hrms/hr/report/leave_ledger/leave_ledger.py:65
@@ -13361,8 +13729,8 @@ msgstr "Types de congés"
 #. Label of the leave_without_pay (Float) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 #: hrms/payroll/report/salary_register/salary_register.py:229
-#: hrms/setup.py:512
 #: hrms/setup.py:513
+#: hrms/setup.py:514
 msgid "Leave Without Pay"
 msgstr "Congés sans solde"
 
@@ -13402,10 +13770,18 @@ msgstr "La demande congé est liée à la demande de congés {0}. Cette demande 
 msgid "Leave application submitted"
 msgstr "Demande de congé soumise"
 
+#: dokosrh/src/components/roster/MonthViewTable.vue:529
+msgid "Leave approved"
+msgstr "Congé approuvé"
+
 #: dokosrh/src/components/employee/EmployeeLeaveTab.vue:21
 #: dokosrh/src/pages/Home.vue:280
 msgid "Leave balance"
 msgstr "Solde de congés"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:157
+msgid "Leave both dates empty to synchronise the last 90 days and the coming year."
+msgstr "Laissez les deux dates vides pour synchroniser les 90 derniers jours et l'année à venir."
 
 #: dokosrh/src/components/leave/LeaveCalendar.vue:155
 #: dokosrh/src/components/leave/LeaveCalendar.vue:171
@@ -13436,6 +13812,10 @@ msgstr "Les Congés de type {0} ne peuvent pas être plus long que {1}"
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:550
 msgid "Leave policy could not be assigned to the following employees:"
 msgstr "La politique de congés n'a pas pu être attribuée aux employés suivants :"
+
+#: dokosrh/src/components/roster/MonthViewTable.vue:550
+msgid "Leave rejected"
+msgstr "Congé rejeté"
 
 #: dokosrh/src/components/employee/EmployeeActivitySidebar.vue:47
 msgid "Leave request"
@@ -13499,6 +13879,7 @@ msgstr "Départs"
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 #: hrms/hr/doctype/leave_ledger_entry/leave_ledger_entry.json
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment_dashboard.py:8
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:113
 #: hrms/hr/report/leave_ledger/leave_ledger.py:59
 #: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/hr/workspace/leaves/leaves.json
@@ -13533,7 +13914,7 @@ msgstr "Congés expirés"
 msgid "Leaves for the Leave Type {0} won't be carry-forwarded since carry-forwarding is disabled."
 msgstr "Les congés pour le type de congé {0} ne seront pas reportés puisque le report est désactivé."
 
-#: hrms/setup.py:543
+#: hrms/setup.py:544
 msgid "Leaves per Year"
 msgstr "Congés par Année"
 
@@ -13541,10 +13922,23 @@ msgstr "Congés par Année"
 msgid "Leaves setup"
 msgstr "Configuration des congés"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:291
+msgid "Leaves synchronised"
+msgstr "Congés synchronisés"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:40
+#, python-brace-format
+msgid "Leaves synchronised: {0}"
+msgstr "Congés synchronisés : {0}"
+
 #. Label of the leaves_to_adjust (Float) field in DocType 'Leave Adjustment'
 #: hrms/hr/doctype/leave_adjustment/leave_adjustment.json
 msgid "Leaves to Adjust"
 msgstr "Congés à ajuster"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:363
+msgid "Leaves to review"
+msgstr "Congés à vérifier"
 
 # | msgid ""
 # | "Leaves you can avail against a holiday you worked on. You can claim "
@@ -13649,10 +14043,18 @@ msgstr "Vert clair"
 msgid "Limits"
 msgstr "Limites"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:350
+msgid "Lines"
+msgstr "Lignes"
+
 #. Label of the resume_link (Data) field in DocType 'Job Applicant'
 #: hrms/hr/doctype/job_applicant/job_applicant.json
 msgid "Link"
 msgstr "Lien"
+
+#: hrms/regional/france/integrations/payfit/connection.py:87
+msgid "Link employees"
+msgstr "Rattachement des salariés"
 
 #. Description of the 'Appraisal Linking' (Section Break) field in DocType
 #. 'Goal'
@@ -13682,6 +14084,10 @@ msgstr "Listes de tâches déroulées lors d'une séparation."
 #: dokosrh/src/data/config.js:96
 msgid "Listes de tâches déroulées à l'arrivée d'un nouvel employé."
 msgstr "Listes de tâches déroulées à l'arrivée d'un nouvel employé."
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:85
+msgid "Load Accounts from PayFit"
+msgstr "Charger les comptes depuis PayFit"
 
 #: frontend/src/views/Notifications.vue:88
 #: frontend/src/views/scan/Dashboard.vue:45
@@ -13774,7 +14180,7 @@ msgstr "Produit de prêt"
 
 # | msgid "Loan Repayment Entry"
 #: hrms/payroll/report/salary_register/salary_register.py:283
-#: hrms/setup.py:979
+#: hrms/setup.py:984
 msgid "Loan Repayment"
 msgstr "Remboursement de prêt"
 
@@ -13946,9 +14352,11 @@ msgstr "Pilotez votre équipe, suivez les absences et gérez les actions à trai
 #. Option for the 'Reviewer Relationship' (Select) field in DocType 'Employee
 #. Performance Feedback'
 #. Option for the 'Relationship' (Select) field in DocType 'Feedback Reviewer'
+#. Name of a role
 #. Option for the 'Source' (Select) field in DocType 'Training Request'
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json
 #: hrms/hr/doctype/feedback_reviewer/feedback_reviewer.json
+#: hrms/hr/doctype/leave_application/leave_application.json
 #: hrms/hr/doctype/training_request/training_request.json
 msgid "Manager"
 msgstr "Responsable"
@@ -14006,8 +14414,11 @@ msgstr "Champs obligatoires requis pour cette action :"
 msgid "Mandatory fields required in {0}"
 msgstr "Champs obligatoires requis dans {0}"
 
+#. Option for the 'Matched By' (Select) field in DocType 'Payfit Connection
+#. Employee'
 #. Option for the 'Work Experience Calculation Method' (Select) field in
 #. DocType 'Gratuity Rule'
+#: hrms/hr/doctype/payfit_connection_employee/payfit_connection_employee.json
 #: hrms/payroll/doctype/gratuity_rule/gratuity_rule.json
 msgid "Manual"
 msgstr "Manuel"
@@ -14028,6 +14439,16 @@ msgstr "Saisie manuelle"
 #: hrms/hr/doctype/earned_leave_schedule/earned_leave_schedule.json
 msgid "Manually"
 msgstr "Manuellement"
+
+#. Description of the 'Absence Types' (Section Break) field in DocType 'Payfit
+#. Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Map each PayFit absence type to a leave type, or tick “Ignore” to skip it."
+msgstr "Mappez chaque type d'absence PayFit à un type de congé, ou cochez « Ignorer » pour le sauter."
+
+#: hrms/regional/france/integrations/payfit/connection.py:73
+msgid "Map the chart of accounts"
+msgstr "Correspondance des comptes"
 
 # | msgid "Masters"
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:38
@@ -14152,6 +14573,12 @@ msgstr "Maîtrises"
 #: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
 msgid "Masters &amp; Reports"
 msgstr "Maîtrises &amp; Rapports"
+
+#. Label of the match_method (Select) field in DocType 'Payfit Connection
+#. Employee'
+#: hrms/hr/doctype/payfit_connection_employee/payfit_connection_employee.json
+msgid "Matched By"
+msgstr "Rattaché par"
 
 #. Label of the max_amount_eligible (Currency) field in DocType 'Employee
 #. Benefit Claim'
@@ -14325,11 +14752,11 @@ msgid "Meal Preference"
 msgstr "Préférence pour le repas"
 
 #: hrms/regional/france/hr/expense_types.py:10
-#: hrms/setup.py:465
+#: hrms/setup.py:466
 msgid "Medical"
 msgstr "Médical"
 
-#: hrms/setup.py:633
+#: hrms/setup.py:634
 msgid "Medical Check-up"
 msgstr "Visite médicale"
 
@@ -14366,8 +14793,13 @@ msgstr "Menu"
 
 #. Label of the message (Text Editor) field in DocType 'Daily Work Summary
 #. Group'
+#. Label of the error (Small Text) field in DocType 'Payfit Absence Sync'
+#. Label of the last_health_message (Small Text) field in DocType 'Payfit
+#. Connection'
 #. Label of the message (Text Editor) field in DocType 'PWA Notification'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
 #: hrms/hr/doctype/pwa_notification/pwa_notification.json
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1740
 msgid "Message"
@@ -14531,7 +14963,7 @@ msgstr "Modèles de départ"
 msgid "Modèles de parcours d'accueil, de départ et catégories de réclamations."
 msgstr "Modèles de parcours d'accueil, de départ et catégories de réclamations."
 
-#: dokosrh/src/components/roster/MonthViewTable.vue:518
+#: dokosrh/src/components/roster/MonthViewTable.vue:744
 #: roster/src/components/MonthViewTable.vue:516
 msgid "Mon"
 msgstr "Lun"
@@ -14551,8 +14983,11 @@ msgstr "Lundi"
 #. Template'
 #. Default value of the salary_per (Select) field in DocType 'Job Opening
 #. Template'
+#. Label of the period_start (Date) field in DocType 'Payfit Accounting Run'
 #: hrms/hr/doctype/job_opening/job_opening.json
 #: hrms/hr/doctype/job_opening_template/job_opening_template.json
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:347
 #: hrms/hr/page/resource_planning_view/resource_calendar.js:93
 #: hrms/hr/report/employee_birthday/employee_birthday.js:8
 #: hrms/hr/report/headcount_movements/headcount_movements.py:36
@@ -14611,6 +15046,11 @@ msgstr "Mensuel"
 msgid "Monthly Attendance Sheet"
 msgstr "Feuille de présence mensuelle"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:487
+#, python-brace-format
+msgid "Months of {0}"
+msgstr "Mois de {0}"
+
 #: hrms/hr/page/team_updates/team_updates.js:31
 msgid "More"
 msgstr "Plus"
@@ -14651,7 +15091,7 @@ msgstr "Mouvements"
 msgid "Multiple Additional Salaries with overwrite property exist for Salary Component {0} between {1} and {2}."
 msgstr "Plusieurs salaires additionnels avec une propriété d'écrasement existent pour la composante de salaire {0} entre {1} et {2}."
 
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:134
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:141
 msgid "Multiple Shift Assignments"
 msgstr "Affectations de quart multiples"
 
@@ -14713,10 +15153,6 @@ msgstr "Mes demandes"
 msgid "My Space"
 msgstr "Mon Espace"
 
-#: dokosrh/src/data/sidebar.js:45
-msgid "My Team"
-msgstr "Mon Equipe"
-
 #: dokosrh/src/data/areas/employeeTraining.js:9
 #: dokosrh/src/data/areas/employeeTraining.js:13
 #: dokosrh/src/data/sidebar.js:29
@@ -14750,6 +15186,8 @@ msgstr "Mon équipe"
 msgid "N (current year)"
 msgstr "N (année en cours)"
 
+#. Option for the 'Matched By' (Select) field in DocType 'Payfit Connection
+#. Employee'
 #. Label of the salary_component (Data) field in DocType 'Salary Component'
 #: dokosrh/src/components/area/ResourceListTab.vue:124
 #: dokosrh/src/components/record/RecordRelatedPanel.vue:52
@@ -14759,6 +15197,7 @@ msgstr "N (année en cours)"
 #: dokosrh/src/data/areas/people.js:99
 #: dokosrh/src/data/areas/recruitment.js:209
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.js:140
+#: hrms/hr/doctype/payfit_connection_employee/payfit_connection_employee.json
 #: hrms/hr/report/employee_analytics/employee_analytics.py:31
 #: hrms/hr/report/employee_birthday/employee_birthday.py:27
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:166
@@ -14806,6 +15245,10 @@ msgstr "Besoin créé"
 #: dokosrh/src/data/areas/training.js:114
 msgid "Needs"
 msgstr "Besoins"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:9
+msgid "Needs attention"
+msgstr "À vérifier"
 
 #: dokosrh/src/data/recordViews.js:943
 msgid "Needs covered"
@@ -15224,6 +15667,10 @@ msgstr "Prochaine session"
 msgid "Next up"
 msgstr "À venir"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:481
+msgid "Next year"
+msgstr "Année suivante"
+
 #. Label of the nine_box_cell (Data) field in DocType 'Talent Review'
 #: hrms/hr/doctype/talent_review/talent_review.json
 msgid "Nine-Box Cell"
@@ -15347,7 +15794,7 @@ msgid "No Salary Structures"
 msgstr "Aucune structure de salaires"
 
 # | msgid "No items selected"
-#: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:288
+#: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:289
 msgid "No Shift Requests Selected"
 msgstr "Aucune demande de quart n'a été sélectionnée"
 
@@ -15673,6 +16120,10 @@ msgstr "Personne n'est absent aujourd'hui."
 msgid "No participants yet."
 msgstr "Aucun participant pour le moment."
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:312
+msgid "No payroll entry has been generated from PayFit yet."
+msgstr "Aucune écriture de paie n'a encore été générée depuis PayFit."
+
 #: dokosrh/src/components/training/TrainingPlansBudgetTab.vue:188
 msgid "No plan matches this search and filters."
 msgstr "Aucun plan ne correspond à cette recherche ni à ces filtres."
@@ -15866,6 +16317,10 @@ msgstr "Congés non-encaissables"
 msgid "Non-Vegetarian"
 msgstr "Non végétarien"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:298
+msgid "None"
+msgstr "Aucun"
+
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:53
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:233
 #: hrms/hr/doctype/employee_document/employee_document.py:72
@@ -15911,15 +16366,27 @@ msgstr "Non commencé"
 msgid "Not declared"
 msgstr "Non déclaré"
 
+#: hrms/regional/france/integrations/payfit/connection.py:103
+msgid "Not enabled"
+msgstr "Non activée"
+
 #: dokosrh/src/components/analytics/HeadcountTab.vue:95
 msgid "Not enough data yet"
 msgstr "Pas encore assez de données"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:462
+msgid "Not generated"
+msgstr "Non générée"
 
 #: dokosrh/src/components/AppErrorState.vue:23
 #: hrms/api/__init__.py:99
 #: hrms/hr/doctype/leave_application/leave_application.py:1851
 msgid "Not permitted"
 msgstr "Non autorisé"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:277
+msgid "Not run yet"
+msgstr "Jamais exécutée"
 
 #: dokosrh/src/components/training/TrainingDashboard.vue:320
 #: dokosrh/src/pages/Home.vue:188
@@ -15966,6 +16433,10 @@ msgstr "Notes"
 #: dokosrh/src/pages/MyDocuments.vue:143
 msgid "Nothing filed yet"
 msgstr "Aucun document déposé pour le moment"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:283
+msgid "Nothing generated yet"
+msgstr "Rien n'a encore été généré"
 
 #: dokosrh/src/components/employee/EmployeeDocumentsTab.vue:62
 msgid "Nothing has been filed for this employee yet."
@@ -16019,7 +16490,7 @@ msgstr "Rien à évaluer"
 msgid "Nothing waiting for you"
 msgstr "Rien ne vous attend"
 
-#: hrms/setup.py:544
+#: hrms/setup.py:545
 msgid "Notice Period"
 msgstr "Période de Préavis"
 
@@ -16111,8 +16582,11 @@ msgstr "Nombre de jours de congés éligibles à l'encaissement sur la base des 
 msgid "N−1 (carry-forward)"
 msgstr "N−1 (report)"
 
+#. Option for the 'Connection Status' (Select) field in DocType 'Payfit
+#. Connection'
 #: frontend/src/components/ExpenseDetailsTable.vue:25
 #: frontend/src/views/scan/Form.vue:67
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
 msgid "OK"
 msgstr "OK"
 
@@ -16322,6 +16796,11 @@ msgid "Onboardings (This Month)"
 msgstr "Intégrations (ce mois)"
 
 #. Description of a DocType
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+msgid "One PayFit payroll month turned into a journal entry and a payroll summary."
+msgstr "Un mois de paie PayFit est transformé en une écriture comptable et un récapitulatif de paie."
+
+#. Description of a DocType
 #: hrms/hr/doctype/employee_document/employee_document.json
 msgid "One document held for an employee, on either the employee's side or the employer's side of the vault."
 msgstr "Un document conservé pour un employé, soit dans l'espace de stockage de l'employé, soit dans celui de l'employeur."
@@ -16391,7 +16870,7 @@ msgstr "Seuls les interviewers peuvent valider des retours"
 msgid "Only submitted training sessions can have results or feedback."
 msgstr "Seules les sessions de formation soumises peuvent avoir des résultats ou des retours."
 
-#: hrms/api/security_utils.py:176
+#: hrms/api/security_utils.py:208
 msgid "Only the assigned approver may decide this request."
 msgstr "Seul l'approbateur désigné peut statuer sur cette demande."
 
@@ -16445,6 +16924,7 @@ msgstr "Seuls {0} objectifs peuvent être {1}"
 #: hrms/hr/doctype/job_applicant/job_applicant.json
 #: hrms/hr/doctype/job_opening/job_opening.json
 #: hrms/hr/doctype/leave_application/leave_application.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:543
 #: hrms/hr/doctype/training_event_employee/training_event_employee.json
 #: hrms/hr/doctype/training_request/training_request.json
 msgid "Open"
@@ -16566,6 +17046,10 @@ msgstr "Soldes d'ouverture"
 msgid "Opening closed."
 msgstr "Poste fermé."
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:10
+msgid "Optional"
+msgstr "Facultatif"
+
 #: hrms/hr/doctype/leave_application/leave_application.py:693
 #, python-brace-format
 msgid "Optional Holiday List not set for leave period {0}"
@@ -16659,7 +17143,7 @@ msgid "Other rounds for this applicant"
 msgstr "Autres étapes pour ce candidat"
 
 #: hrms/regional/france/hr/expense_types.py:10
-#: hrms/setup.py:466
+#: hrms/setup.py:467
 msgid "Others"
 msgstr "Autres"
 
@@ -16729,7 +17213,7 @@ msgstr "Présence des équipes chevauchantes"
 msgid "Overlapping Shift Requests"
 msgstr "Demandes de chevauchement d'horaires"
 
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:171
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:178
 msgid "Overlapping Shifts"
 msgstr "Chevauchement d'horaires"
 
@@ -16870,11 +17354,14 @@ msgstr "Les gains des heures supplémentaires seront comptabilisés sous ce comp
 
 #. Label of the employee_details_tab (Tab Break) field in DocType 'Appraisal'
 #. Label of the overview_tab (Tab Break) field in DocType 'Appraisal Cycle'
+#. Label of the overview_tab (Tab Break) field in DocType 'Payfit Connection'
+#. Label of the overview_html (HTML) field in DocType 'Payfit Connection'
 #. Label of the select_payroll_period (Tab Break) field in DocType 'Payroll
 #. Entry'
 #. Label of the overview_tab (Tab Break) field in DocType 'Salary Component'
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 #: hrms/payroll/doctype/salary_component/salary_component.json
 msgid "Overview"
@@ -16981,7 +17468,7 @@ msgstr "Parent"
 msgid "Parent Goal"
 msgstr "Objectif parent"
 
-#: hrms/setup.py:521
+#: hrms/setup.py:522
 msgid "Part-time"
 msgstr "Temps-Partiel"
 
@@ -17073,6 +17560,145 @@ msgstr "Payer via une écriture de paiement"
 msgid "Pay via Salary Slip"
 msgstr "Payer via une fiche de paie"
 
+#. Label of a Workspace Sidebar Item
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:37
+#: hrms/workspace_sidebar/hr_setup.json
+msgid "PayFit"
+msgstr "PayFit"
+
+#: hrms/regional/france/integrations/payfit/client.py:70
+#, python-brace-format
+msgid "PayFit API returned an error ({0}): {1}"
+msgstr "L'API PayFit a renvoyé une erreur ({0}) : {1}"
+
+#. Label of the payfit_absence_id (Data) field in DocType 'Payfit Absence Sync'
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+msgid "PayFit Absence ID"
+msgstr "ID d'absence PayFit"
+
+#. Label of the payfit_type (Data) field in DocType 'Payfit Absence Sync'
+#. Label of the payfit_type (Data) field in DocType 'Payfit Absence Type'
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+#: hrms/hr/doctype/payfit_absence_type/payfit_absence_type.json
+msgid "PayFit Absence Type"
+msgstr "Type d'absence PayFit"
+
+#. Label of the payfit_account (Data) field in DocType 'Payfit Connection
+#. Account'
+#: hrms/hr/doctype/payfit_connection_account/payfit_connection_account.json
+msgid "PayFit Account Number"
+msgstr "Numéro de compte PayFit"
+
+#. Label of the payfit_collaborator_id (Data) field in DocType 'Payfit
+#. Connection Employee'
+#: hrms/hr/doctype/payfit_connection_employee/payfit_connection_employee.json
+msgid "PayFit Collaborator ID"
+msgstr "ID de collaborateur PayFit"
+
+#. Label of the company_id (Data) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "PayFit Company ID"
+msgstr "Identifiant de la société PayFit"
+
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.js:22
+msgid "PayFit Connection"
+msgstr "Connexion PayFit"
+
+#. Label of the payfit_contract_id (Data) field in DocType 'Payfit Absence
+#. Sync'
+#. Label of the payfit_contract_id (Data) field in DocType 'Payfit Connection
+#. Employee'
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+#: hrms/hr/doctype/payfit_connection_employee/payfit_connection_employee.json
+msgid "PayFit Contract ID"
+msgstr "Identifiant du contrat PayFit"
+
+#. Label of the payload_section (Section Break) field in DocType 'Payfit
+#. Absence Sync'
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+msgid "PayFit Data"
+msgstr "Données PayFit"
+
+#. Label of the payfit_email (Data) field in DocType 'Payfit Connection
+#. Employee'
+#: hrms/hr/doctype/payfit_connection_employee/payfit_connection_employee.json
+msgid "PayFit Email"
+msgstr "E-mail PayFit"
+
+#. Label of the payfit_label (Data) field in DocType 'Payfit Connection
+#. Account'
+#: hrms/hr/doctype/payfit_connection_account/payfit_connection_account.json
+msgid "PayFit Label"
+msgstr "Libellé PayFit"
+
+#. Label of the payfit_entry_count (Int) field in DocType 'Payfit Accounting
+#. Run'
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+msgid "PayFit Lines"
+msgstr "Lignes PayFit"
+
+#. Label of the payfit_name (Data) field in DocType 'Payfit Connection
+#. Employee'
+#: hrms/hr/doctype/payfit_connection_employee/payfit_connection_employee.json
+msgid "PayFit Name"
+msgstr "Nom PayFit"
+
+#: hrms/regional/france/integrations/payfit/absences.py:216
+#, python-brace-format
+msgid "PayFit absence {0}"
+msgstr "Absence PayFit {0}"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.py:13
+#, python-brace-format
+msgid "PayFit account {0}"
+msgstr "Compte PayFit {0}"
+
+#: hrms/regional/france/integrations/payfit/accounting.py:152
+#, python-brace-format
+msgid "PayFit accounting entries for {0} produced no postable lines (all balances net to zero)"
+msgstr "Les écritures comptables PayFit pour {0} n'ont produit aucune ligne postable (tous les soldes sont nets à zéro)"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:193
+msgid "PayFit connection error"
+msgstr "Erreur de connexion à PayFit"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.py:14
+#, python-brace-format
+msgid "PayFit contract {0}"
+msgstr "Contrat PayFit {0}"
+
+#: hrms/regional/france/integrations/payfit/absences.py:172
+#, python-brace-format
+msgid "PayFit contract {0} is not linked to an employee"
+msgstr "Le contrat PayFit {0} n'est pas lié à un employé"
+
+#: hrms/regional/france/integrations/payfit/connection.py:25
+msgid "PayFit did not return the company of this API key"
+msgstr "PayFit n'a pas retourné l'entreprise associée à cette clé API"
+
+#: hrms/regional/france/integrations/payfit/accounting.py:127
+#, python-brace-format
+msgid "PayFit payroll accounting — {0}"
+msgstr "Comptabilisation de la paie PayFit — {0}"
+
+#: hrms/regional/france/integrations/payfit/accounting.py:50
+msgid "PayFit payroll cannot be generated for a future month"
+msgstr "La paie PayFit ne peut pas être générée pour un mois futur"
+
+#: hrms/regional/france/integrations/payfit/connection.py:23
+msgid "PayFit reports this API key as inactive"
+msgstr "PayFit indique que cette clé API est inactive"
+
+#: hrms/regional/france/integrations/payfit/accounting.py:78
+#, python-brace-format
+msgid "PayFit returned no accounting entries for {0}"
+msgstr "PayFit n'a retourné aucune écriture comptable pour {0}"
+
+#: hrms/regional/france/integrations/payfit/accounting.py:340
+#, python-brace-format
+msgid "PayFit returned no payroll for {0}"
+msgstr "PayFit n'a retourné aucune paie pour {0}"
+
 #: dokosrh/src/data/recordViews.js:588
 msgid "Payable"
 msgstr "Payable"
@@ -17091,6 +17717,46 @@ msgstr "Compte fournisseur"
 #: hrms/hr/doctype/full_and_final_statement/full_and_final_statement.json
 msgid "Payables"
 msgstr "Comptes fournisseurs"
+
+#. Name of a DocType
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+msgid "Payfit Absence Sync"
+msgstr "Synchronisation d'absence PayFit"
+
+#. Name of a DocType
+#: hrms/hr/doctype/payfit_absence_type/payfit_absence_type.json
+msgid "Payfit Absence Type"
+msgstr "Type d'absence PayFit"
+
+#. Name of a DocType
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+msgid "Payfit Accounting Run"
+msgstr "Traitement comptable PayFit"
+
+#. Name of a DocType
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Payfit Connection"
+msgstr "Connexion PayFit"
+
+#. Name of a DocType
+#: hrms/hr/doctype/payfit_connection_account/payfit_connection_account.json
+msgid "Payfit Connection Account"
+msgstr "Compte de connexion PayFit"
+
+#. Name of a DocType
+#: hrms/hr/doctype/payfit_connection_employee/payfit_connection_employee.json
+msgid "Payfit Connection Employee"
+msgstr "Salarié de connexion PayFit"
+
+#. Label of the payload (Code) field in DocType 'Payfit Absence Sync'
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+msgid "Payload"
+msgstr "Charge utile"
+
+#. Label of the payload_hash (Data) field in DocType 'Payfit Absence Sync'
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+msgid "Payload Hash"
+msgstr "Hachage de la charge utile"
 
 #. Group in Leave Encashment's connections
 #: hrms/hr/doctype/employee_advance/employee_advance.js:38
@@ -17219,8 +17885,8 @@ msgstr "Correction de paie"
 msgid "Payroll Correction Child"
 msgstr "Enfant de correction de paie"
 
-#: hrms/setup.py:149
-#: hrms/setup.py:168
+#: hrms/setup.py:150
+#: hrms/setup.py:169
 msgid "Payroll Cost Center"
 msgstr "Centre de coûts de paie"
 
@@ -17309,7 +17975,7 @@ msgstr "Rémunérations à payer"
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.json
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-#: hrms/setup.py:985
+#: hrms/setup.py:990
 msgid "Payroll Payable Account"
 msgstr "Compte de paie"
 
@@ -17365,6 +18031,12 @@ msgstr "Rapports de paie"
 msgid "Payroll Settings"
 msgstr "Paramètres de Paie"
 
+#. Label of the payroll_summary (Link) field in DocType 'Payfit Accounting Run'
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:352
+msgid "Payroll Summary"
+msgstr "Récapitulatif de paie"
+
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:162
 msgid "Payroll date can not be greater than employee's relieving date."
 msgstr "La date de paie ne peut pas être supérieure à la date de départ de l'employé."
@@ -17381,7 +18053,24 @@ msgstr "La date de paie ne peut pas être dans le passé. Ceci est pour garantir
 msgid "Payroll date is mandatory for non-recurring type additional salaries."
 msgstr "La date de paie est obligatoire pour les salaires additionnels de type non récurrent."
 
-#: hrms/setup.py:623
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:305
+msgid "Payroll entries — last 12 months"
+msgstr "Écritures de paie — 12 derniers mois"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:580
+msgid "Payroll entry generated"
+msgstr "Écriture de paie générée"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:286
+msgid "Payroll this year"
+msgstr "Paie de l'année"
+
+#: hrms/regional/france/integrations/payfit/accounting.py:121
+#, python-brace-format
+msgid "Payroll {0}"
+msgstr "Paie {0}"
+
+#: hrms/setup.py:624
 msgid "Payslip"
 msgstr "Bulletin de paie"
 
@@ -17459,6 +18148,11 @@ msgstr "Entretiens en attente"
 #: hrms/hr/report/employee_exits/employee_exits.py:233
 msgid "Pending Questionnaires"
 msgstr "Questionnaires en attente"
+
+#: dokosrh/src/components/roster/MonthViewTable.vue:139
+#: dokosrh/src/components/roster/MonthViewTable.vue:304
+msgid "Pending Request"
+msgstr "Demande en attente"
 
 #: dokosrh/src/data/areas/leaves.js:21
 msgid "Pending applications"
@@ -17614,7 +18308,7 @@ msgstr "Téléphone"
 msgid "Phone Number"
 msgstr "Numéro de téléphone"
 
-#: hrms/setup.py:525
+#: hrms/setup.py:526
 msgid "Piecework"
 msgstr "Travail à la Pièce"
 
@@ -17824,7 +18518,7 @@ msgstr "Veuillez sélectionner une heure de fin."
 msgid "Please select an interview type."
 msgstr "Veuillez sélectionner un type d’entretien."
 
-#: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:287
+#: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:288
 msgid "Please select at least one Shift Request to perform this action."
 msgstr "Veuillez sélectionner au moins une demande de quart pour effectuer cette action."
 
@@ -17975,6 +18669,10 @@ msgstr "Veuillez définir la Date d'Embauche pour l'employé {0}"
 #: hrms/controllers/employee_boarding_controller.py:110
 msgid "Please set the Holiday List."
 msgstr "Veuillez définir la liste de congés."
+
+#: hrms/regional/france/integrations/payfit/client.py:37
+msgid "Please set the PayFit API key first."
+msgstr "Veuillez d'abord définir la clé API PayFit."
 
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.py:49
 msgid "Please set the date range."
@@ -18213,6 +18911,10 @@ msgstr "Retour précédent annulé"
 msgid "Previous month"
 msgstr "Mois précédent"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:477
+msgid "Previous year"
+msgstr "Année précédente"
+
 #. Label of the principal_amount (Currency) field in DocType 'Salary Slip Loan'
 #: hrms/payroll/doctype/salary_slip_loan/salary_slip_loan.json
 msgid "Principal Amount"
@@ -18249,16 +18951,16 @@ msgstr "Actions RH prioritaires"
 msgid "Priority: {0}"
 msgstr "Priorité : {0}"
 
-#: hrms/setup.py:504
 #: hrms/setup.py:505
+#: hrms/setup.py:506
 msgid "Privilege Leave"
 msgstr "Congés payés"
 
-#: hrms/setup.py:522
+#: hrms/setup.py:523
 msgid "Probation"
 msgstr "Essai"
 
-#: hrms/setup.py:536
+#: hrms/setup.py:537
 msgid "Probationary Period"
 msgstr "Période d'Essai"
 
@@ -18271,7 +18973,7 @@ msgstr "Traiter les présences après le"
 #. Label of the process_payroll_accounting_entry_based_on_employee (Check)
 #. field in DocType 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
-#: hrms/setup.py:986
+#: hrms/setup.py:991
 msgid "Process Payroll Accounting Entry based on Employee"
 msgstr "Traitez les écritures de paie par employé"
 
@@ -18304,12 +19006,12 @@ msgstr "Passer {0} demandes de quart à <b>{1}</b>?"
 msgid "Processing Requests"
 msgstr "Demandes en cours de traiement"
 
-#: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:326
+#: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:327
 msgid "Processing Requests..."
 msgstr "Traitement de la demande en cours..."
 
 # | msgid "Appraisal creation is queued. It may take a few minutes."
-#: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:298
+#: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:299
 msgid "Processing of Shift Requests has been queued. It may take a few minutes."
 msgstr "Le traitement des demandes de quart est en file d'attente. Cela peut prendre plusieurs minutes."
 
@@ -18350,7 +19052,7 @@ msgstr "Maîtrise"
 msgid "Proficiency Scale"
 msgstr "Échelle de maîtrise"
 
-#: hrms/setup.py:562
+#: hrms/setup.py:563
 msgid "Proficient"
 msgstr "Maîtrisé"
 
@@ -18468,7 +19170,7 @@ msgstr "Promotions"
 msgid "Promotions (This Month)"
 msgstr "Promotions (ce mois)"
 
-#: hrms/setup.py:589
+#: hrms/setup.py:590
 msgid "Proof of Address"
 msgstr "Justificatif de domicile"
 
@@ -18834,7 +19536,7 @@ msgstr "Dépenses récentes"
 msgid "Recent leave"
 msgstr "Congés récents"
 
-#: hrms/setup.py:576
+#: hrms/setup.py:577
 msgid "Recognised reference who defines the practice."
 msgstr "Référence reconnue qui définit la pratique."
 
@@ -19061,11 +19763,16 @@ msgstr "Actualiser"
 msgid "Refuelling Details"
 msgstr "Détails du ravitaillement"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:548
+msgid "Regenerate"
+msgstr "Régénérer"
+
 #: dokosrh/src/data/recordViews.js:130
 msgid "Reimbursed"
 msgstr "Remboursé"
 
 #: dokosrh/src/components/dashboard/ManagerDashboard.vue:210
+#: dokosrh/src/components/roster/MonthViewTable.vue:335
 #: dokosrh/src/components/training/TrainingRequestDetail.vue:230
 #: dokosrh/src/pages/Approvals.vue:85
 #: frontend/src/components/RequestActionSheet.vue:96
@@ -19286,7 +19993,7 @@ msgstr "Rouvrir"
 msgid "Reopen Job Opening"
 msgstr "Rouvrir l'offre d'emploi"
 
-#: hrms/setup.py:984
+#: hrms/setup.py:989
 msgid "Repay From Salary"
 msgstr "Rembourser depuis le salaire"
 
@@ -19513,7 +20220,7 @@ msgstr "Niveau de maîtrise requis"
 #. Label of the section_skills (Section Break) field in DocType 'Job Profile'
 #. Label of the required_skills (Table) field in DocType 'Job Profile'
 #: hrms/hr/doctype/job_profile/job_profile.json
-#: hrms/setup.py:158
+#: hrms/setup.py:159
 msgid "Required Skills"
 msgstr "Compétences requises"
 
@@ -19603,7 +20310,7 @@ msgstr "Résolu par"
 msgid "Resource Planning"
 msgstr "Planification de ressources"
 
-#: hrms/setup.py:542
+#: hrms/setup.py:543
 msgid "Responsibilities"
 msgstr "Responsabilités"
 
@@ -19618,6 +20325,8 @@ msgid "Restrict Backdated Leave Application"
 msgstr "Restreindre les demandes de congés antidatées"
 
 #. Label of the result (Select) field in DocType 'Interview Feedback'
+#. Label of the result_section (Section Break) field in DocType 'Payfit Absence
+#. Sync'
 #: dokosrh/src/components/interview/InterviewDetail.vue:766
 #: dokosrh/src/components/interview/InterviewFeedbackPanel.vue:135
 #: dokosrh/src/data/recordViews.js:403
@@ -19625,6 +20334,7 @@ msgstr "Restreindre les demandes de congés antidatées"
 #: dokosrh/src/data/recordViews.js:1053
 #: hrms/hr/doctype/interview/interview.js:150
 #: hrms/hr/doctype/interview_feedback/interview_feedback.json
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
 msgid "Result"
 msgstr "Résultat"
 
@@ -19987,10 +20697,20 @@ msgstr "Ligne {0} : Le score d'objectif ne peut pas être supérieur à {1}"
 msgid "Row {0}: Paid amount {1} is greater than pending accrued amount {2} against loan {3}"
 msgstr "Ligne {0}: Le montant payé {1} est supérieur au au montant accumulé restant {2} pour le prêt {3}"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.py:32
+#, python-brace-format
+msgid "Row {0}: account {1} does not belong to {2}"
+msgstr "Ligne {0} : le compte {1} n'appartient pas à {2}"
+
 #: hrms/hr/doctype/full_and_final_statement/full_and_final_statement.py:96
 #, python-brace-format
 msgid "Row {0}: {1}"
 msgstr "Ligne {0}: {1}"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.py:25
+#, python-brace-format
+msgid "Row {0}: {1} is listed twice"
+msgstr "Ligne {0} : {1} est listé(e) deux fois"
 
 #: hrms/hr/doctype/expense_claim/expense_claim.py:595
 #, python-brace-format
@@ -20176,7 +20896,7 @@ msgstr "Registre des salaires"
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 #: hrms/payroll/workspace/payroll/payroll.json
-#: hrms/setup.py:170
+#: hrms/setup.py:171
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Slip"
 msgstr "Fiche de paie"
@@ -20452,7 +21172,7 @@ msgstr "Le Montant Approuvé ne peut pas être supérieur au Montant Réclamé �
 msgid "Sanctioned amount excluding the taxes included in it. Equal to the sanctioned amount when no included tax applies."
 msgstr "Montant sanctionné hors taxes incluses. Égal au montant sanctionné lorsqu'aucune taxe incluse ne s'applique."
 
-#: dokosrh/src/components/roster/MonthViewTable.vue:523
+#: dokosrh/src/components/roster/MonthViewTable.vue:749
 #: roster/src/components/MonthViewTable.vue:521
 msgid "Sat"
 msgstr "Sam"
@@ -20586,7 +21306,7 @@ msgstr "Score doit être inférieur ou égal à 5"
 msgid "Scores"
 msgstr "Scores"
 
-#: dokosrh/src/components/roster/MonthViewTable.vue:14
+#: dokosrh/src/components/roster/MonthViewTable.vue:11
 #: roster/src/components/MonthViewTable.vue:14
 msgid "Search Employee"
 msgstr "Rechercher un employé"
@@ -20644,6 +21364,10 @@ msgstr "Sections"
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:73
 msgid "See CTC Break-up"
 msgstr "Voir le détail du CTC"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:391
+msgid "See all"
+msgstr "Tout voir"
 
 #: hrms/hr/doctype/expense_claim/expense_claim.js:182
 msgid "Select"
@@ -21154,10 +21878,18 @@ msgstr "Définissez des filtres optionnels pour récupérer la liste des employ�
 msgid "Set taxes manually"
 msgstr "Ajouter les taxes manuellement"
 
+#: hrms/regional/france/integrations/payfit/connection.py:76
+msgid "Set the cost center and load the accounts from PayFit"
+msgstr "Renseignez le centre de coûts et chargez les comptes depuis PayFit"
+
 #: hrms/hr/doctype/expense_claim/expense_claim.py:933
 #, python-brace-format
 msgid "Set the default account for the {0} {1}"
 msgstr "Définir le compte par défaut pour le {0} {1}"
+
+#: hrms/regional/france/integrations/payfit/accounting.py:73
+msgid "Set the default cost center in the Accounting tab first"
+msgstr "Veuillez d'abord définir le centre de coûts par défaut dans l'onglet Comptabilité"
 
 #. Label of the frequency (Select) field in DocType 'HR Settings'
 #: hrms/hr/doctype/hr_settings/hr_settings.json
@@ -21235,6 +21967,11 @@ msgstr "Règlé"
 #. Label of a Workspace Sidebar Item
 #: dokosrh/src/components/area/SetupDialog.vue:71
 #: dokosrh/src/components/area/SetupDialog.vue:83
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:80
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:90
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:98
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:106
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:259
 #: hrms/hr/workspace/hr_setup/hr_setup.json
 #: hrms/hr/workspace/leaves/leaves.json
 #: hrms/workspace_sidebar/expenses.json
@@ -21357,7 +22094,7 @@ msgstr "Historique d'affectation de poste"
 msgid "Shift Assignment Tool"
 msgstr "Outil d'affectation de quart"
 
-#: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:398
+#: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:419
 #: roster/src/components/ShiftAssignmentDialog.vue:382
 msgid "Shift Assignment updated successfully!"
 msgstr "Affectation de poste mise à jour avec succès !"
@@ -21371,7 +22108,7 @@ msgstr "Affectation de quart: {0} créé pour l'employé: {1}"
 msgid "Shift Assignments"
 msgstr "Affectations d'horaires"
 
-#: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:154
+#: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:161
 #, python-brace-format
 msgid "Shift Assignments created for the schedule between {0} and {1} via background job"
 msgstr "Affectations de poste créées pour le planning entre {0} et {1} via une tâche en arrière-plan"
@@ -21437,8 +22174,8 @@ msgid "Shift Request"
 msgstr "Demande de quart"
 
 #: hrms/patches/v15_0/update_approver_custom_fields.py:27
-#: hrms/setup.py:153
-#: hrms/setup.py:167
+#: hrms/setup.py:154
+#: hrms/setup.py:168
 msgid "Shift Request Approver"
 msgstr "Approbateur de demande de poste"
 
@@ -21555,6 +22292,10 @@ msgstr "Outils de poste"
 msgid "Shift Type"
 msgstr "Type de quart"
 
+#: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:390
+msgid "Shift Type is required"
+msgstr "Le type de vacation est obligatoire"
+
 #: dokosrh/src/data/areas/attendance.js:200
 msgid "Shift Types"
 msgstr "Types d'horaires"
@@ -21569,7 +22310,7 @@ msgstr "Poste et pointage"
 msgid "Shift assignment tool (desk)"
 msgstr "Outil d'affectation des horaires (bureau)"
 
-#: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:40
+#: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:47
 #, python-brace-format
 msgid "Shift assignments for {0} after {1} are already created. Please change {2} date to a date later than {3} {4}"
 msgstr "Les affectations de poste pour {0} après {1} sont déjà créées. Veuillez changer la date {2} à une date postérieure à {3} {4}"
@@ -21650,8 +22391,8 @@ msgstr "Afficher les subordonnés"
 msgid "Showing"
 msgstr "Affichage"
 
-#: hrms/setup.py:496
 #: hrms/setup.py:497
+#: hrms/setup.py:498
 msgid "Sick Leave"
 msgstr "Congés maladie"
 
@@ -21769,7 +22510,7 @@ msgstr "La compétence {0} est renseignée plusieurs fois dans les compétences 
 #: dokosrh/src/data/areas/skills.js:100
 #: dokosrh/src/data/sidebar.js:112
 #: hrms/hr/doctype/employee_skill_map/employee_skill_map.json
-#: hrms/setup.py:159
+#: hrms/setup.py:160
 msgid "Skills"
 msgstr "Compétences"
 
@@ -21795,6 +22536,11 @@ msgstr "Compétences à développer pour rester employable dans le poste et au-d
 #: hrms/hr/doctype/employee_checkin/employee_checkin.json
 msgid "Skip Auto Attendance"
 msgstr "Ne pas enregistrer automatiquement les présences"
+
+#. Option for the 'Status' (Select) field in DocType 'Payfit Absence Sync'
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+msgid "Skipped"
+msgstr "Ignoré"
 
 #: hrms/payroll/doctype/salary_structure/salary_structure.py:327
 #, python-brace-format
@@ -21828,7 +22574,7 @@ msgstr "Source"
 msgid "Source Name"
 msgstr "Nom de la source"
 
-#: hrms/api/roster.py:149
+#: hrms/api/roster.py:207
 msgid "Source and target shifts cannot be the same"
 msgstr "Les quarts source et cible ne peuvent pas être les mêmes"
 
@@ -21960,6 +22706,10 @@ msgctxt "HRMS Scan"
 msgid "Start as timer"
 msgstr "Créer un minuteur"
 
+#: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:382
+msgid "Start date and end date are required"
+msgstr "Les dates de début et de fin sont obligatoires"
+
 #: hrms/hr/doctype/overtime_slip/overtime_slip.py:52
 msgid "Start date cannot be greater than end date"
 msgstr "La date de début ne peut pas être supérieure à la date de fin"
@@ -21981,6 +22731,7 @@ msgstr "Démarrer l'onboarding"
 msgid "Start time and end time cannot be same."
 msgstr "L'heure de début et l'heure de fin ne peuvent pas être identiques."
 
+#. Label of the start_moment (Data) field in DocType 'Payfit Absence Sync'
 #: dokosrh/src/components/training/TrainingEventDetail.vue:740
 #: dokosrh/src/data/areas/lifecycle.js:195
 #: dokosrh/src/data/areas/training.js:174
@@ -21988,6 +22739,7 @@ msgstr "L'heure de début et l'heure de fin ne peuvent pas être identiques."
 #: dokosrh/src/data/recordViews.js:1004
 #: dokosrh/src/data/recordViews.js:1039
 #: dokosrh/src/data/recordViews.js:1107
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
 msgid "Starts"
 msgstr "Débute"
 
@@ -22025,6 +22777,10 @@ msgstr "Composante statistique"
 #. Label of the status (Select) field in DocType 'Job Requisition'
 #. Label of the status (Select) field in DocType 'Leave Application'
 #. Label of the status (Select) field in DocType 'Leave Encashment'
+#. Label of the status (Select) field in DocType 'Payfit Absence Sync'
+#. Label of the status (Select) field in DocType 'Payfit Accounting Run'
+#. Label of the health_section (Section Break) field in DocType 'Payfit
+#. Connection'
 #. Label of the status (Select) field in DocType 'Shift Assignment'
 #. Label of the status (Select) field in DocType 'Shift Assignment Tool'
 #. Label of the status (Select) field in DocType 'Shift Request'
@@ -22040,6 +22796,7 @@ msgstr "Composante statistique"
 #. Label of the status (Select) field in DocType 'Salary Withholding'
 #: dokosrh/src/components/attendance/AttendanceToolDialog.vue:102
 #: dokosrh/src/components/recruitment/JobOpeningDialog.vue:109
+#: dokosrh/src/components/roster/MonthViewTable.vue:300
 #: dokosrh/src/components/training/TrainingEventDetail.vue:728
 #: dokosrh/src/data/areas/attendance.js:59
 #: dokosrh/src/data/areas/attendance.js:119
@@ -22130,6 +22887,9 @@ msgstr "Composante statistique"
 #: hrms/hr/doctype/job_requisition/job_requisition.json
 #: hrms/hr/doctype/leave_application/leave_application.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
 #: hrms/hr/doctype/shift_assignment/shift_assignment.json
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: hrms/hr/doctype/shift_request/shift_request.json
@@ -22180,7 +22940,7 @@ msgstr "Statut mis à jour avec succès."
 msgid "Still to provide"
 msgstr "Encore à fournir"
 
-#: hrms/setup.py:539
+#: hrms/setup.py:540
 msgid "Stock Options"
 msgstr "Options du Stock"
 
@@ -22260,6 +23020,10 @@ msgstr "Valider"
 msgid "Submit Feedback"
 msgstr "Ajouter une évaluation"
 
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.js:8
+msgid "Submit Journal Entry"
+msgstr "Valider l'écriture"
+
 #: hrms/hr/doctype/exit_interview/exit_questionnaire_notification_template.html:14
 msgid "Submit Now"
 msgstr "Valider immédiatement"
@@ -22299,6 +23063,11 @@ msgstr "Soumettre la session"
 msgid "Submit feedback"
 msgstr "Soumettre le retour"
 
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.js:10
+#, python-brace-format
+msgid "Submit journal entry {0}?"
+msgstr "Valider l'écriture comptable {0} ?"
+
 #: dokosrh/src/components/attendance/AttendanceRequestDialog.vue:82
 #: dokosrh/src/components/leave/LeaveRequestDialog.vue:121
 msgid "Submit request"
@@ -22324,6 +23093,7 @@ msgstr "Soumettre votre retour"
 #. Option for the 'Status' (Select) field in DocType 'Expense Claim'
 #. Option for the 'Status' (Select) field in DocType 'Feedback Reviewer'
 #. Option for the 'Status' (Select) field in DocType 'Leave Encashment'
+#. Option for the 'Status' (Select) field in DocType 'Payfit Accounting Run'
 #. Option for the 'Status' (Select) field in DocType 'Gratuity'
 #. Option for the 'Status' (Select) field in DocType 'Payroll Entry'
 #. Option for the 'Status' (Select) field in DocType 'Salary Slip'
@@ -22334,6 +23104,8 @@ msgstr "Soumettre votre retour"
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 #: hrms/hr/doctype/feedback_reviewer/feedback_reviewer.json
 #: hrms/hr/doctype/leave_encashment/leave_encashment.json
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:15
 #: hrms/payroll/doctype/gratuity/gratuity.json
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
@@ -22450,7 +23222,7 @@ msgstr "Vue aggrégée"
 msgid "Summary"
 msgstr "Résumé"
 
-#: dokosrh/src/components/roster/MonthViewTable.vue:517
+#: dokosrh/src/components/roster/MonthViewTable.vue:743
 #: roster/src/components/MonthViewTable.vue:515
 msgid "Sun"
 msgstr "Dim"
@@ -22494,6 +23266,50 @@ msgstr "Basculer vers Bureau"
 #, python-brace-format
 msgid "Sync {0}"
 msgstr "Synchroniser la {0}"
+
+#. Option for the 'Status' (Select) field in DocType 'Payfit Absence Sync'
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+msgid "Synced"
+msgstr "Synchronisé"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:278
+msgid "Synchronisation disabled"
+msgstr "Synchronisation désactivée"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:175
+msgid "Synchronisation started, you will be notified when it ends"
+msgstr "Synchronisation lancée, vous serez prévenu à la fin"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:165
+msgid "Synchronise"
+msgstr "Synchroniser"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:366
+msgid "Synchronise Again"
+msgstr "Synchroniser à nouveau"
+
+#. Label of the leave_sync_from_date (Date) field in DocType 'Payfit
+#. Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Synchronise From"
+msgstr "Synchroniser à partir du"
+
+#. Label of the enable_leave_sync (Check) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "Synchronise Leaves"
+msgstr "Synchroniser les congés"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:111
+msgid "Synchronise Leaves Now"
+msgstr "Synchroniser les congés maintenant"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:153
+msgid "Synchronise PayFit Leaves"
+msgstr "Synchroniser les congés PayFit"
+
+#: hrms/regional/france/integrations/payfit/connection.py:101
+msgid "Synchronise leaves"
+msgstr "Synchronisation des congés"
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1328
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:453
@@ -22556,6 +23372,9 @@ msgstr "Erreur de syntaxe dans la condition: {0} dans la tranche d'impôts sur l
 #: hrms/hr/doctype/offer_term/offer_term.json
 #: hrms/hr/doctype/overtime_slip/overtime_slip.json
 #: hrms/hr/doctype/overtime_type/overtime_type.json
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
 #: hrms/hr/doctype/purpose_of_travel/purpose_of_travel.json
 #: hrms/hr/doctype/pwa_notification/pwa_notification.json
 #: hrms/hr/doctype/shift_location/shift_location.json
@@ -22808,7 +23627,7 @@ msgid "Team Management"
 msgstr "Gestion de l'équipe"
 
 #: dokosrh/src/data/sidebar.js:45
-#: dokosrh/src/pages/ManagerPlanning.vue:10
+#: dokosrh/src/pages/ManagerPlanning.vue:21
 msgid "Team Planning"
 msgstr "Planning de mon équipe"
 
@@ -22858,6 +23677,18 @@ msgstr "Conditions"
 msgid "Terms and Conditions"
 msgstr "Conditions générales"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:78
+msgid "Test Connection"
+msgstr "Tester la connexion"
+
+#: hrms/regional/france/integrations/payfit/api.py:71
+msgid "Test the PayFit connection first"
+msgstr "Testez d'abord la connexion à PayFit"
+
+#: hrms/regional/france/integrations/payfit/client.py:43
+msgid "Test the PayFit connection first to retrieve the PayFit company."
+msgstr "Testez d'abord la connexion à PayFit pour récupérer l'entreprise PayFit."
+
 #: hrms/templates/emails/training_event.html:20
 msgid "Thank you"
 msgstr "Merci"
@@ -22876,6 +23707,15 @@ msgstr "La structure de salaire attribuée {0} pour l'employé {1} n'a pas de co
 #, python-brace-format
 msgid "The Assigned Salary Structure {0} for the employee {1} is not configured for Salary Slip based on Timesheet."
 msgstr "La structure de salaire attribuée {0} pour l'employé {1} n'est pas configurée pour une fiche de paie basée sur un relevé d'heures."
+
+#: hrms/regional/france/integrations/payfit/accounting.py:67
+#, python-brace-format
+msgid "The PayFit payroll of {0} has already been generated: {1}"
+msgstr "La paie PayFit de {0} a déjà été générée : {1}"
+
+#: hrms/regional/france/integrations/payfit/absences.py:234
+msgid "The absence starts and ends on a half day; a leave application can only carry one half day"
+msgstr "L'absence commence et se termine à la demi-journée ; une demande de congé ne peut porter qu'une seule demi-journée"
 
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:301
 #, python-brace-format
@@ -22941,13 +23781,18 @@ msgstr "La fin doit être postérieure au début"
 msgid "The end time must be after the start time."
 msgstr "L'heure de fin doit être postérieure à l'heure de début."
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:545
+#, python-brace-format
+msgid "The entry of {0} was cancelled. A new one will be fetched from PayFit."
+msgstr "L'entrée de {0} a été annulée. Une nouvelle sera récupérée depuis PayFit."
+
 #. Description of the 'Total Budget' (Currency) field in DocType 'Training
 #. Plan'
 #: hrms/hr/doctype/training_plan/training_plan.json
 msgid "The envelope available for this period."
 msgstr "Le budget disponible pour cette période."
 
-#: hrms/setup.py:152
+#: hrms/setup.py:153
 msgid "The first Approver in the list will be set as the default Approver."
 msgstr "Le premier approbateur de la liste sera défini comme approbateur par défaut."
 
@@ -22995,6 +23840,16 @@ msgstr "Les données de ce rapport sont calculées sur la base {0}. Veuillez dé
 msgid "The month must be between 1 and 12"
 msgstr "Le mois doit être entre 1 et 12"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:539
+#, python-brace-format
+msgid "The payroll of {0} is already booked in {1}."
+msgstr "La paie de {0} est déjà comptabilisée dans {1}."
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:550
+#, python-brace-format
+msgid "The payroll of {0} will be fetched from PayFit as a draft journal entry and a payroll summary."
+msgstr "La paie de {0} sera récupérée depuis PayFit sous forme d'écriture comptable brouillon et d'un récapitulatif de paie."
+
 #. Description of the 'Employee' (Link) field in DocType 'Feedback Campaign'
 #: hrms/hr/doctype/feedback_campaign/feedback_campaign.json
 msgid "The person being reviewed."
@@ -23008,6 +23863,19 @@ msgstr "La personne est évaluée."
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
 msgid "The salary slip emailed to the employee will be password protected, the password will be generated based on the password policy."
 msgstr "Les fiches de paie envoyées par email seront protégées par un mot de passe. Le mot de passe sera généré sur la base de la politique de mots de passe."
+
+#: hrms/regional/france/integrations/payfit/api.py:73
+msgid "The start date must be before the end date"
+msgstr "La date de début doit être antérieure à la date de fin"
+
+#. Description of a DocType
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+msgid "The state of one PayFit absence in Dokos."
+msgstr "L'état d'une absence PayFit dans Dokos."
+
+#: hrms/regional/france/integrations/payfit/api.py:94
+msgid "The synchronisation failed"
+msgstr "La synchronisation a échoué"
 
 # | msgid ""
 # | "The time after the shift start time when check-in is considered as late "
@@ -23082,6 +23950,16 @@ msgstr "Aucune personne à afficher dans l'organigramme."
 #, python-brace-format
 msgid "There's no Employee with Salary Structure: {0}. Assign {1} to an Employee to preview Salary Slip"
 msgstr "Aucun employé n'a la struture salariale: {0}. Assignez {1} à un employé pour prévisualiser une fiche de paie"
+
+#: hrms/regional/france/integrations/payfit/accounting.py:220
+#, python-brace-format
+msgid "These PayFit account numbers are not mapped to a Dokos account for {0}: {1}. Map them in the Accounting tab of the PayFit connection."
+msgstr "Les numéros de compte PayFit suivants ne sont pas mappés à un compte Dokos pour {0} : {1}. Mappez-les dans l'onglet Comptabilité de la connexion PayFit."
+
+#: hrms/regional/france/integrations/payfit/accounting.py:287
+#, python-brace-format
+msgid "These PayFit payroll lines could not be matched to an employee of {0}. Link their PayFit contract to an employee in the Employees tab of the PayFit connection, then retry:"
+msgstr "Les lignes de paie PayFit suivantes n'ont pas pu être associées à un employé de {0}. Liez leur contrat PayFit à un employé dans l'onglet Salariés de la connexion PayFit, puis réessayez :"
 
 #. Description of the 'Leave for optional holiday' (Check) field in DocType
 #. 'Leave Type'
@@ -23205,6 +24083,10 @@ msgstr "Impossible de charger cet enregistrement."
 msgid "This record was changed by someone else. Reload the page and try again."
 msgstr "Cet enregistrement a été modifié par quelqu'un d'autre. Rechargez la page et réessayez."
 
+#: hrms/regional/france/integrations/payfit/api.py:112
+msgid "This run has no journal entry"
+msgstr "Ce traitement ne contient aucune écriture comptable"
+
 #: dokosrh/src/components/AppErrorState.vue:29
 msgid "This section could not be loaded."
 msgstr "Impossible de charger cette section."
@@ -23250,7 +24132,7 @@ msgstr "Cela permettra de valider des bulletins de salaire et de créer une Écr
 msgid "This year"
 msgstr "Cette année"
 
-#: dokosrh/src/components/roster/MonthViewTable.vue:521
+#: dokosrh/src/components/roster/MonthViewTable.vue:747
 #: roster/src/components/MonthViewTable.vue:519
 msgid "Thu"
 msgstr "Jeu"
@@ -23383,6 +24265,7 @@ msgstr "Calendrier"
 #. Label of the title (Data) field in DocType 'Job Offer Term Template'
 #. Label of the title (Data) field in DocType 'KRA'
 #. Label of the title (Data) field in DocType 'Leave Period'
+#. Label of the title (Data) field in DocType 'Payfit Accounting Run'
 #: dokosrh/src/data/areas/recruitment.js:155
 #: hrms/hr/doctype/appointment_letter_content/appointment_letter_content.json
 #: hrms/hr/doctype/employee_onboarding_template/employee_onboarding_template.json
@@ -23390,6 +24273,7 @@ msgstr "Calendrier"
 #: hrms/hr/doctype/job_offer_term_template/job_offer_term_template.json
 #: hrms/hr/doctype/kra/kra.json
 #: hrms/hr/doctype/leave_period/leave_period.json
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
 #: hrms/hr/report/employee_advance_summary/employee_advance_summary.py:140
 msgid "Title"
 msgstr "Titre"
@@ -23399,6 +24283,7 @@ msgstr "Titre"
 #: dokosrh/src/components/interview/InterviewDetail.vue:1052
 #: dokosrh/src/components/leave/LeaveRequestDialog.vue:94
 #: dokosrh/src/components/recruitment/ScheduleInterviewDialog.vue:272
+#: dokosrh/src/components/roster/MonthViewTable.vue:318
 #: dokosrh/src/data/areas/attendance.js:75
 #: dokosrh/src/data/areas/attendance.js:118
 #: dokosrh/src/data/areas/attendance.js:137
@@ -23430,6 +24315,7 @@ msgstr "Au montant"
 #. Label of the to_date (Date) field in DocType 'Leave Control Panel'
 #. Label of the to_date (Date) field in DocType 'Leave Ledger Entry'
 #. Label of the to_date (Date) field in DocType 'Leave Period'
+#. Label of the to_date (Date) field in DocType 'Payfit Absence Sync'
 #. Label of the to_date (Date) field in DocType 'Shift Assignment Tool'
 #. Label of the to_date (Date) field in DocType 'Shift Request'
 #. Label of the to_date (Date) field in DocType 'Staffing Plan'
@@ -23448,6 +24334,8 @@ msgstr "Au montant"
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 #: hrms/hr/doctype/leave_ledger_entry/leave_ledger_entry.json
 #: hrms/hr/doctype/leave_period/leave_period.json
+#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:163
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.js:247
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 #: hrms/hr/doctype/shift_request/shift_request.json
@@ -23494,7 +24382,7 @@ msgstr "Heure de fin"
 msgid "To User"
 msgstr "A l'utilisateur"
 
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:128
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:135
 #, python-brace-format
 msgid "To allow this, enable {0} under {1}."
 msgstr "Pour autoriser ce fonctionnement, activez {0} dans les {1}"
@@ -23529,6 +24417,10 @@ msgstr "La date de fin ne peut pas dépasser la date de libération de l'employ�
 msgid "To date cannot be before from date"
 msgstr "La date de fin ne peut pas être avant la date de début"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:8
+msgid "To do"
+msgstr "À faire"
+
 #: dokosrh/src/data/areas/employeeTraining.js:50
 msgid "To evaluate"
 msgstr "À évaluer"
@@ -23544,6 +24436,10 @@ msgstr "Pour écraser le montant d'une composante de salaire lié à une composa
 #: dokosrh/src/components/recruitment/CandidatePipeline.vue:36
 msgid "To qualify"
 msgstr "À qualifier"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:298
+msgid "To review"
+msgstr "À vérifier"
 
 #: dokosrh/src/components/training/TrainingDashboard.vue:441
 msgid "To schedule"
@@ -23704,10 +24600,22 @@ msgstr "Montant total réclamé (Devise de la société)"
 msgid "Total Cost To Company (CTC)"
 msgstr "Coût total pour l'entreprise (CTC)"
 
+#. Label of the total_credit (Currency) field in DocType 'Payfit Accounting
+#. Run'
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+msgid "Total Credit"
+msgstr "Total crédit"
+
 #. Label of the lwp_days (Float) field in DocType 'Payroll Correction'
 #: hrms/payroll/doctype/payroll_correction/payroll_correction.json
 msgid "Total Days Without Pay"
 msgstr "Total de jours sans salaire"
+
+#. Label of the total_debit (Currency) field in DocType 'Payfit Accounting Run'
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:349
+msgid "Total Debit"
+msgstr "Total débit"
 
 #. Name of the Number Card'Total Declaration Submitted'
 #: hrms/payroll/number_card/total_declaration_submitted/total_declaration_submitted.json
@@ -23787,7 +24695,7 @@ msgstr "Gain/Perte de change total"
 msgid "Total Exemption Amount"
 msgstr "Montant total de l'exonération"
 
-#: hrms/setup.py:169
+#: hrms/setup.py:170
 msgid "Total Expense Claim (via Expense Claims)"
 msgstr "Total des notes de frais (via notes de frais)"
 
@@ -23819,7 +24727,7 @@ msgstr "Total des primes accordées (mois dernier)"
 msgid "Total Income Tax"
 msgstr "Total impôts sur le revenu"
 
-#: hrms/setup.py:982
+#: hrms/setup.py:987
 msgid "Total Interest Amount"
 msgstr "Montant total d'intérêts"
 
@@ -23853,7 +24761,7 @@ msgstr "Total des congés attribués"
 msgid "Total Leaves Encashed"
 msgstr "Total des congés encaissés"
 
-#: hrms/setup.py:983
+#: hrms/setup.py:988
 msgid "Total Loan Repayment"
 msgstr "Remboursement total du prêt"
 
@@ -23900,7 +24808,7 @@ msgstr "Total des Présents"
 msgid "Total Present (This Month)"
 msgstr "Total des présences (ce mois)"
 
-#: hrms/setup.py:981
+#: hrms/setup.py:986
 msgid "Total Principal Amount"
 msgstr "Montant total du principal"
 
@@ -23984,6 +24892,10 @@ msgstr "Le total des congés alloués {0} ne peut pas être inférieur au total 
 msgid "Total claimed"
 msgstr "Total réclamé"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:288
+msgid "Total debit of the generated entries"
+msgstr "Total débit des écritures générées"
+
 #. Label of the total_in_words (Data) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "Total in words"
@@ -24063,12 +24975,15 @@ msgstr "Le nombre total d'heures travaillées ne doit pas être supérieur à la
 #. Claim'
 #. Label of the totals_section (Section Break) field in DocType 'Full and Final
 #. Statement'
+#. Label of the totals_section (Section Break) field in DocType 'Payfit
+#. Accounting Run'
 #. Label of the totals (Section Break) field in DocType 'Employee Benefit
 #. Application'
 #. Label of the totals (Section Break) field in DocType 'Salary Slip'
 #: hrms/hr/doctype/expense/expense.json
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 #: hrms/hr/doctype/full_and_final_statement/full_and_final_statement.json
+#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
 #: hrms/payroll/doctype/employee_benefit_application/employee_benefit_application.json
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "Totals"
@@ -24385,7 +25300,7 @@ msgstr "Mutations (ce mois)"
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/workspace/expenses/expenses.json
 #: hrms/regional/france/hr/expense_types.py:10
-#: hrms/setup.py:467
+#: hrms/setup.py:468
 #: hrms/workspace_sidebar/expenses.json
 msgid "Travel"
 msgstr "Déplacement"
@@ -24456,7 +25371,7 @@ msgstr "Demandes de déplacement en attente"
 msgid "Try again"
 msgstr "Réessayer"
 
-#: dokosrh/src/components/roster/MonthViewTable.vue:519
+#: dokosrh/src/components/roster/MonthViewTable.vue:745
 #: roster/src/components/MonthViewTable.vue:517
 msgid "Tue"
 msgstr "Mar"
@@ -24597,9 +25512,13 @@ msgstr "Montant non réclamé (Devise de la société)"
 msgid "Under Review"
 msgstr "Revue en cours"
 
-#: hrms/setup.py:552
+#: hrms/setup.py:553
 msgid "Understands the basics and works under supervision."
 msgstr "Comprend les bases et travaille sous supervision."
+
+#: hrms/regional/france/integrations/payfit/client.py:102
+msgid "Unexpected PayFit response: expected a list of accounting entries."
+msgstr "Réponse inattendue de PayFit : une liste d'écritures comptables était attendue."
 
 #: dokosrh/src/pages/RecordPage.vue:239
 msgid "Unknown record type"
@@ -25203,7 +26122,7 @@ msgstr "Violet"
 msgid "WARNING: Loan Management module has been separated from ERPNext."
 msgstr "ATTENTION: Le module de gestion des prêts à été séparé d'ERPNext."
 
-#: dokosrh/src/components/roster/MonthViewTable.vue:111
+#: dokosrh/src/components/roster/MonthViewTable.vue:109
 msgid "WO"
 msgstr "CP"
 
@@ -25219,11 +26138,15 @@ msgstr "En attente de mon employeur"
 msgid "Waiting for response"
 msgstr "En attente de réponse"
 
+#: hrms/regional/france/integrations/payfit/connection.py:114
+msgid "Waiting for the first synchronisation"
+msgstr "En attente de la première synchronisation"
+
 #: dokosrh/src/components/record/RecordSignature.vue:151
 msgid "Waiting on the signer."
 msgstr "En attente de signature."
 
-#: hrms/setup.py:530
+#: hrms/setup.py:531
 msgid "Walk In"
 msgstr "Sur place"
 
@@ -25251,7 +26174,7 @@ msgstr "Attention: Le solde de congés est insuffisant pour le type de congés {
 msgid "Warning: Leave application contains following block dates"
 msgstr "Attention : la demande de congé contient les dates bloquées suivantes"
 
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:116
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:123
 #, python-brace-format
 msgid "Warning: {0} already has an active Shift Assignment {1} for some/all of these dates."
 msgstr "Attention: {0} a déjà une attribution de quart active {1} pour certaines/toutes ces dates."
@@ -25270,11 +26193,11 @@ msgstr "Nous avons le regret de vous informer que votre demande de congé n'a pa
 
 #: hrms/hr/doctype/job_applicant/job_applicant.py:104
 #: hrms/hr/doctype/job_applicant/job_applicant.py:105
-#: hrms/setup.py:529
+#: hrms/setup.py:530
 msgid "Website Listing"
 msgstr "Liste du site Web"
 
-#: dokosrh/src/components/roster/MonthViewTable.vue:520
+#: dokosrh/src/components/roster/MonthViewTable.vue:746
 #: roster/src/components/MonthViewTable.vue:518
 msgid "Wed"
 msgstr "Mer"
@@ -25475,7 +26398,7 @@ msgstr "Anniversaires de travail"
 msgid "Work Anniversary Reminder"
 msgstr "Rappel d'anniversaire de travail"
 
-#: hrms/setup.py:628
+#: hrms/setup.py:629
 msgid "Work Certificate"
 msgstr "Certificat de travail"
 
@@ -25510,7 +26433,7 @@ msgstr "Date de début de travail"
 msgid "Work From Home"
 msgstr "Télétravail"
 
-#: hrms/setup.py:606
+#: hrms/setup.py:607
 msgid "Work Permit"
 msgstr "Permis de travail"
 
@@ -25563,7 +26486,7 @@ msgstr "Jours et heures travaillés"
 #. Label of the working_hours (Float) field in DocType 'Salary Slip Timesheet'
 #: hrms/hr/doctype/attendance/attendance.json
 #: hrms/payroll/doctype/salary_slip_timesheet/salary_slip_timesheet.json
-#: hrms/setup.py:538
+#: hrms/setup.py:539
 msgid "Working Hours"
 msgstr "Heures de travail"
 
@@ -25588,7 +26511,7 @@ msgstr "Seuil d'heures ouvrées pour une absence"
 msgid "Working Hours Threshold for Half Day"
 msgstr "Seuil d'heures ouvrées pour une demi-journée"
 
-#: hrms/setup.py:556
+#: hrms/setup.py:557
 msgid "Working Knowledge"
 msgstr "Connaissances opérationnelles"
 
@@ -25613,7 +26536,7 @@ msgstr "Seuil en dessous duquel l'employé est considéré comme absent. (Zéro 
 msgid "Working hours below which Half Day is marked. (Zero to disable)"
 msgstr "Seuil en dessous duquel seule une demi-journée de présence est considérée. (Zéro pour désactiver)"
 
-#: hrms/setup.py:564
+#: hrms/setup.py:565
 msgid "Works autonomously in standard situations."
 msgstr "Travaille de manière autonome dans les situations courantes."
 
@@ -25738,7 +26661,7 @@ msgstr "Vous n’êtes pas autorisé à modifier les relations hiérarchiques."
 msgid "You are not permitted to update another employee's goal."
 msgstr "Vous n'êtes pas autorisé à mettre à jour un objectif d'un autre employé."
 
-#: hrms/api/security_utils.py:125
+#: hrms/api/security_utils.py:128
 msgid "You are not permitted to view this employee."
 msgstr "Vous n’êtes pas autorisé à consulter cet employé."
 
@@ -26007,6 +26930,7 @@ msgid "cancellation"
 msgstr "annulation"
 
 #: frontend/src/components/RequestActionSheet.vue:291
+#: hrms/regional/france/integrations/payfit/absences.py:115
 msgid "cancelled"
 msgstr "annulé"
 
@@ -26023,6 +26947,7 @@ msgid "create/submit"
 msgstr "créer/valider"
 
 #: hrms/public/js/utils/index.js:132
+#: hrms/regional/france/integrations/payfit/absences.py:113
 msgid "created"
 msgstr "créé"
 
@@ -26049,6 +26974,10 @@ msgstr "échéance le"
 #: hrms/hr/doctype/daily_work_summary_group_user/daily_work_summary_group_user.json
 msgid "email"
 msgstr "e-mail"
+
+#: hrms/regional/france/integrations/payfit/absences.py:118
+msgid "failed"
+msgstr "échoué"
 
 #: frontend/src/components/FormView.vue:656
 msgid "field is mandatory"
@@ -26082,6 +27011,17 @@ msgstr "objectifs"
 #: hrms/payroll/doctype/salary_slip/salary_slip.js:300
 msgid "here"
 msgstr "ici"
+
+#. Default value of the introspect_url (Data) field in DocType 'Payfit
+#. Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "https://oauth.payfit.com/introspect"
+msgstr "https://oauth.payfit.com/introspect"
+
+#. Default value of the base_url (Data) field in DocType 'Payfit Connection'
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "https://partner-api.payfit.com"
+msgstr "https://partner-api.payfit.com"
 
 #: dokosrh/src/utils/listFilters.js:55
 msgid "is"
@@ -26299,6 +27239,10 @@ msgstr "revues"
 msgid "scheduled trainings"
 msgstr "formations planifiées"
 
+#: hrms/regional/france/integrations/payfit/absences.py:117
+msgid "skipped"
+msgstr "ignoré"
+
 #: frontend/src/components/RequestActionSheet.vue:291
 msgid "submitted"
 msgstr "validé"
@@ -26325,6 +27269,10 @@ msgstr "formations prévues cette année"
 msgid "trainings this year"
 msgstr "formations cette année"
 
+#: hrms/regional/france/integrations/payfit/absences.py:116
+msgid "unchanged"
+msgstr "inchangé"
+
 #: dokosrh/src/data/areas/training.js:60
 msgid "upcoming events"
 msgstr "événements à venir"
@@ -26340,6 +27288,10 @@ msgstr "sessions à venir"
 #: dokosrh/src/data/areas/employeeTraining.js:40
 msgid "upcoming trainings"
 msgstr "formations à venir"
+
+#: hrms/regional/france/integrations/payfit/absences.py:114
+msgid "updated"
+msgstr "mis à jour"
 
 #: hrms/payroll/doctype/salary_component/salary_component.py:149
 msgid "via Salary Component sync"
@@ -26416,6 +27368,21 @@ msgstr "{0} non lu(s)"
 msgid "{0} View"
 msgstr "Vue {0}"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:104
+#, python-brace-format
+msgid "{0} absence types added, {1} still to map"
+msgstr "{0} types d'absence ajoutés, {1} restant à mapper"
+
+#: hrms/regional/france/integrations/payfit/connection.py:109
+#, python-brace-format
+msgid "{0} absence types to map"
+msgstr "{0} types d'absence à mapper"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:88
+#, python-brace-format
+msgid "{0} accounts added, {1} still to map"
+msgstr "{0} comptes ajoutés, {1} restant à mapper"
+
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:244
 #, python-brace-format
 msgid "{0} already allocated for Employee {1} for period {2} to {3}"
@@ -26429,7 +27396,7 @@ msgstr "{0} existe déjà pour l'employé {1} et la période {2}"
 # | msgid ""
 # | "Employee {0} already has an active Shift {1}: {2} that overlaps within "
 # | "this period."
-#: hrms/hr/doctype/shift_assignment/shift_assignment.py:123
+#: hrms/hr/doctype/shift_assignment/shift_assignment.py:130
 #, python-brace-format
 msgid "{0} already has an active Shift Assignment {1} for some/all of these dates."
 msgstr "L'employé {0} a déjà une demande de présence {1} pour quelques-unes ou toutes ces dates"
@@ -26559,7 +27526,7 @@ msgstr "{0} n'est pas un jour férié."
 msgid "{0} is not allowed to submit Interview Feedback for the Interview: {1}"
 msgstr "{0} n'est pas autorisé à valider le retour d'entretien pour l'entretien: {1}"
 
-#: hrms/api/security_utils.py:311
+#: hrms/api/security_utils.py:342
 #, python-brace-format
 msgid "{0} is not available here."
 msgstr "{0} n'est pas disponible ici."
@@ -26609,6 +27576,11 @@ msgstr "{0} mois"
 msgid "{0} moves into this column automatically and cannot be moved manually."
 msgstr "{0} passe automatiquement dans cette colonne, on ne peut pas l'y déplacer manuellement."
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.py:44
+#, python-brace-format
+msgid "{0} must be an https address on payfit.com"
+msgstr "{0} doit être une adresse https sur payfit.com"
+
 #: hrms/hr/doctype/training_feedback/training_feedback.py:33
 #: hrms/hr/doctype/training_result/training_result.py:32
 #, python-brace-format
@@ -26619,6 +27591,21 @@ msgstr "{0} doit être soumis"
 #, python-brace-format
 msgid "{0} of {1} Completed"
 msgstr "{0} sur {1} terminés"
+
+#: hrms/regional/france/integrations/payfit/connection.py:82
+#, python-brace-format
+msgid "{0} of {1} accounts mapped"
+msgstr "{0} des {1} comptes mappés"
+
+#: hrms/regional/france/integrations/payfit/connection.py:96
+#, python-brace-format
+msgid "{0} of {1} contracts linked"
+msgstr "{0} des {1} contrats liés"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:96
+#, python-brace-format
+msgid "{0} of {1} contracts linked to an employee"
+msgstr "{0} des {1} contrats liés à un employé"
 
 #: dokosrh/src/components/interview/RatingInput.vue:42
 #: dokosrh/src/components/record/RecordFieldView.vue:102
@@ -26701,6 +27688,11 @@ msgstr "{0} an(s) et {1} mois"
 msgid "{0} {1} {2}?"
 msgstr "{0} {1} {2}?"
 
+#: hrms/regional/france/integrations/payfit/accounting.py:283
+#, python-brace-format
+msgid "{0} — PayFit contract: {1} — account {2}"
+msgstr "{0} — Contrat PayFit : {1} — compte {2}"
+
 #: hrms/integrations/esignature.py:102
 #, python-brace-format
 msgid "{0} — {1}"
@@ -26754,267 +27746,3 @@ msgstr "{} {}  ouverts pour ce poste."
 #: dokosrh/src/data/config.js:136
 msgid "Évaluation"
 msgstr "Évaluation"
-
-msgid "Payfit Connection"
-msgstr "Connexion PayFit"
-
-msgid "Payfit Accounting Run"
-msgstr "Traitement comptable PayFit"
-
-msgid "Payfit Absence Sync"
-msgstr "Synchronisation d'absence PayFit"
-
-msgid "Payfit Absence Type"
-msgstr "Type d'absence PayFit"
-
-msgid "Payfit Connection Account"
-msgstr "Compte de connexion PayFit"
-
-msgid "Payfit Connection Employee"
-msgstr "Salarié de connexion PayFit"
-
-msgid "Integrations"
-msgstr "Intégrations"
-
-msgid "1. Connection"
-msgstr "1. Connexion"
-
-msgid "2. Accounting"
-msgstr "2. Comptabilité"
-
-msgid "3. Employees"
-msgstr "3. Salariés"
-
-msgid "4. Leaves"
-msgstr "4. Congés"
-
-msgid "Chart of Accounts"
-msgstr "Plan comptable"
-
-msgid "Absence Types"
-msgstr "Types d'absence"
-
-msgid "Synchronise Leaves"
-msgstr "Synchroniser les congés"
-
-msgid "Synchronise From"
-msgstr "Synchroniser à partir du"
-
-msgid "Last Synchronisation"
-msgstr "Dernière synchronisation"
-
-msgid "Last Result"
-msgstr "Dernier résultat"
-
-msgid "PayFit Company ID"
-msgstr "Identifiant de la société PayFit"
-
-msgid "PayFit Account Number"
-msgstr "Numéro de compte PayFit"
-
-msgid "PayFit Label"
-msgstr "Libellé PayFit"
-
-msgid "Dokos Account"
-msgstr "Compte Dokos"
-
-msgid "PayFit Contract ID"
-msgstr "Identifiant du contrat PayFit"
-
-msgid "PayFit Name"
-msgstr "Nom PayFit"
-
-msgid "PayFit Email"
-msgstr "E-mail PayFit"
-
-msgid "Dokos Employee"
-msgstr "Salarié Dokos"
-
-msgid "Matched By"
-msgstr "Rattaché par"
-
-msgid "PayFit Absence Type"
-msgstr "Type d'absence PayFit"
-
-msgid "Absences of this type are not imported"
-msgstr "Les absences de ce type ne sont pas importées"
-
-msgid "Test Connection"
-msgstr "Tester la connexion"
-
-msgid "Load Accounts from PayFit"
-msgstr "Charger les comptes depuis PayFit"
-
-msgid "Fetch Employees from PayFit"
-msgstr "Récupérer les salariés depuis PayFit"
-
-msgid "Fetch Absence Types"
-msgstr "Récupérer les types d'absence"
-
-msgid "Synchronise Leaves Now"
-msgstr "Synchroniser les congés maintenant"
-
-msgid "Accounting Runs"
-msgstr "Traitements comptables"
-
-msgid "Generate Payroll Entry"
-msgstr "Générer l'écriture de paie"
-
-msgid "Synchronise PayFit Leaves"
-msgstr "Synchroniser les congés PayFit"
-
-msgid "Synchronise"
-msgstr "Synchroniser"
-
-msgid "Synchronise Again"
-msgstr "Synchroniser à nouveau"
-
-msgid "Submit Journal Entry"
-msgstr "Valider l'écriture"
-
-msgid "PayFit Connection"
-msgstr "Connexion PayFit"
-
-msgid "Connected to PayFit"
-msgstr "Connecté à PayFit"
-
-msgid "PayFit connection error"
-msgstr "Erreur de connexion à PayFit"
-
-msgid "Needs attention"
-msgstr "À vérifier"
-
-msgid "To do"
-msgstr "À faire"
-
-msgid "Optional"
-msgstr "Facultatif"
-
-msgid "Key figures"
-msgstr "Chiffres clés"
-
-msgid "Last payroll booked"
-msgstr "Dernière paie comptabilisée"
-
-msgid "Payroll this year"
-msgstr "Paie de l'année"
-
-msgid "Total debit of the generated entries"
-msgstr "Total débit des écritures générées"
-
-msgid "Leaves synchronised"
-msgstr "Congés synchronisés"
-
-msgid "Absences in error"
-msgstr "Absences en erreur"
-
-msgid "To review"
-msgstr "À vérifier"
-
-msgid "Last 30 days"
-msgstr "30 derniers jours"
-
-msgid "Synchronisation disabled"
-msgstr "Synchronisation désactivée"
-
-msgid "Not run yet"
-msgstr "Jamais exécutée"
-
-msgid "Nothing generated yet"
-msgstr "Rien n'a encore été généré"
-
-msgid "Payroll entries — last 12 months"
-msgstr "Écritures de paie — 12 derniers mois"
-
-msgid "No payroll entry has been generated from PayFit yet."
-msgstr "Aucune écriture de paie n'a encore été générée depuis PayFit."
-
-msgid "Generated by"
-msgstr "Générée par"
-
-msgid "Leaves to review"
-msgstr "Congés à vérifier"
-
-msgid "Every PayFit absence was imported."
-msgstr "Toutes les absences PayFit ont été importées."
-
-msgid "See all"
-msgstr "Tout voir"
-
-msgid "Previous year"
-msgstr "Année précédente"
-
-msgid "Next year"
-msgstr "Année suivante"
-
-msgid "Not generated"
-msgstr "Non générée"
-
-msgid "Regenerate"
-msgstr "Régénérer"
-
-msgid "Generate"
-msgstr "Générer"
-
-msgid "Fetching the payroll from PayFit…"
-msgstr "Récupération de la paie depuis PayFit…"
-
-msgid "Payroll entry generated"
-msgstr "Écriture de paie générée"
-
-msgid "Synchronisation started, you will be notified when it ends"
-msgstr "Synchronisation lancée, vous serez prévenu à la fin"
-
-msgid "Leave both dates empty to synchronise the last 90 days and the coming year."
-msgstr "Laissez les deux dates vides pour synchroniser les 90 derniers jours et l'année à venir."
-
-msgid "Choose the company and save to start the setup."
-msgstr "Choisissez la société et enregistrez pour commencer la mise en service."
-
-msgid "Connect to PayFit"
-msgstr "Connexion à PayFit"
-
-msgid "Map the chart of accounts"
-msgstr "Correspondance des comptes"
-
-msgid "Link employees"
-msgstr "Rattachement des salariés"
-
-msgid "Synchronise leaves"
-msgstr "Synchronisation des congés"
-
-msgid "Enter the API key and test the connection"
-msgstr "Saisissez la clé d'API et testez la connexion"
-
-msgid "Set the cost center and load the accounts from PayFit"
-msgstr "Renseignez le centre de coûts et chargez les comptes depuis PayFit"
-
-msgid "Fetch the employees from PayFit"
-msgstr "Récupérez les salariés depuis PayFit"
-
-msgid "Fetch the absence types"
-msgstr "Récupérez les types d'absence"
-
-msgid "Not enabled"
-msgstr "Non activée"
-
-msgid "Waiting for the first synchronisation"
-msgstr "En attente de la première synchronisation"
-
-#, python-brace-format
-msgid "PayFit payroll accounting — {0}"
-msgstr "Comptabilisation de la paie PayFit — {0}"
-
-#, python-brace-format
-msgid "PayFit absence {0}"
-msgstr "Absence PayFit {0}"
-
-msgid "Cancelled or deleted in PayFit"
-msgstr "Annulée ou supprimée dans PayFit"
-
-#, python-brace-format
-msgid "The PayFit payroll of {0} has already been generated: {1}"
-msgstr "La paie PayFit de {0} a déjà été générée : {1}"
-
-msgid "PayFit payroll cannot be generated for a future month"
-msgstr "La paie PayFit ne peut pas être générée pour un mois futur"
