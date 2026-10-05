@@ -212,6 +212,18 @@ Test bootstrap (hrms/tests/utils.py)
   runner shard and every date-sensitive suite downstream turns red (ft-pr-5287 / MR !2803 broke
   13 tests this way in modules it never touched; its v5-dev backport ft-pr-5296 / MR !2833
   did it again, breaking the leave encashment suite)  -> HERE (TestHRMSTestSuiteTearDownDokos)
+- test_monthly_attendance_sheet picks the leave-backed half day with get_first_working_day(),
+  which skips weekends as well as holidays; upstream's is_holiday()-only loop lands on a weekly
+  off in some months (ft-pr-5343 / MR !2875 replayed it)
+  -> inline # @dokos in hrms/hr/report/monthly_attendance_sheet/test_monthly_attendance_sheet.py
+
+Desk navigation (hrms/workspace_sidebar, hrms/desktop_icon)
+- v5 ships its sidebars as app-level "Workspace Sidebar" files and its module tiles as
+  "Desktop Icon" files, under the two modules of modules.txt (HR, Payroll). Upstream develop
+  moved to per-module `<module>/sidebar/` "Sidebar" files and a `dock/` "Dock" file, doctypes
+  the v5 framework does not have. A backport that edits those files conflicts as
+  "deleted by us" and the automatic resolution re-creates them whole (ft-pr-5343 / MR !2875
+  added ten, in eight directories that are not modules)  -> HERE (TestDeskNavigationLayoutDokos)
 """
 
 import importlib.util
@@ -1777,3 +1789,36 @@ class TestHRMSTestSuiteTearDownDokos(FrappeTestCase):
 
 		source = inspect.getsource(HRMSTestSuite.tearDown)
 		self.assertIn("super().tearDown()", source)
+
+
+class TestDeskNavigationLayoutDokos(FrappeTestCase):
+	"""@dokos: v5 keeps its desk navigation in hrms/workspace_sidebar ("Workspace Sidebar")
+	and hrms/desktop_icon ("Desktop Icon").
+
+	Upstream develop replaced them with per-module `<module>/sidebar/<name>/<name>.json`
+	"Sidebar" files and a `dock/<app>/<app>.json` "Dock" file. Those doctypes do not exist in
+	the v5 framework and the fork has no HR Setup / Tenure / Leaves / ... modules, so the files
+	are never imported. A backport that touches them conflicts as "deleted by us"; ft-pr-5343
+	(MR !2875) resolved that by re-creating all ten.
+	"""
+
+	def test_no_standard_file_for_a_doctype_the_framework_lacks(self):
+		app_path = frappe.get_app_path("hrms")
+		stray = []
+		for root, _dirs, files in os.walk(app_path):
+			parent = os.path.basename(os.path.dirname(root))
+			if parent not in ("sidebar", "dock"):
+				continue
+			for filename in files:
+				if not filename.endswith(".json"):
+					continue
+				path = os.path.join(root, filename)
+				doctype = frappe.get_file_json(path).get("doctype")
+				if doctype and not frappe.db.exists("DocType", doctype):
+					stray.append(f"{os.path.relpath(path, app_path)} ({doctype})")
+
+		self.assertFalse(
+			stray,
+			"Upstream sidebar/dock files for doctypes this framework does not have; port the "
+			f"change to hrms/workspace_sidebar or hrms/desktop_icon instead: {stray}",
+		)
