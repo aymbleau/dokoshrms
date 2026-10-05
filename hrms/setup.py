@@ -314,6 +314,17 @@ def get_custom_fields():
 				"label": "Job Applicant",
 				"options": "Job Applicant",
 				"insert_after": "employment_details",
+				"depends_on": "eval:doc.job_applicant",
+				"read_only": 1,
+			},
+			{
+				"fieldname": "job_offer",
+				"fieldtype": "Link",
+				"label": _("Job Offer"),
+				"options": "Job Offer",
+				"insert_after": "job_applicant",
+				"depends_on": "eval:doc.job_offer",
+				"read_only": 1,
 			},
 			{
 				"fieldname": "grade",
@@ -895,9 +906,9 @@ def create_custom_role(role):
 	else:
 		role_name = role.get("role")
 	if role_name and not frappe.db.exists("Role", role_name):
-		frappe.get_doc(
-			{"doctype": "Role", "role_name": role_name, "desk_access": 1, "is_custom": 1}
-		).insert(ignore_permissions=True)
+		frappe.get_doc({"doctype": "Role", "role_name": role_name, "desk_access": 1, "is_custom": 1}).insert(
+			ignore_permissions=True
+		)
 
 
 def create_user_type(user_type, data):

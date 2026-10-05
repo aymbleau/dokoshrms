@@ -9,14 +9,15 @@ source_link = "http://gitlab.com/dokos/hrms"
 app_logo_url = "/assets/hrms/images/dokos-hr-logo.svg"
 app_home = "/desk/hr-setup"
 
-
 add_to_apps_screen = [
 	{
 		"name": "hrms",
 		"logo": "/assets/hrms/images/dokos-hr-logo.svg",
 		"title": "HR",
 		"route": app_home,
+		"setup_wizard_text": "Let's build a workplace your team will love.",
 		"has_permission": "hrms.hr.utils.check_app_permission",
+		"sequence_id": 2,
 	}
 ]
 

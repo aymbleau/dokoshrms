@@ -236,7 +236,23 @@ Desk navigation (hrms/workspace_sidebar, hrms/desktop_icon)
   moved to per-module `<module>/sidebar/` "Sidebar" files and a `dock/` "Dock" file, doctypes
   the v5 framework does not have. A backport that edits those files conflicts as
   "deleted by us" and the automatic resolution re-creates them whole (ft-pr-5343 / MR !2875
-  added ten, in eight directories that are not modules)  -> HERE (TestDeskNavigationLayoutDokos)
+  added ten, in eight directories that are not modules)
+  -> HERE (TestWorkspaceNavigationJsonDokos.test_no_upstream_module_level_sidebar_documents,
+  test_no_upstream_dock_document)
+- modules.txt stays on HR + Payroll, and every Workspace lives under one of those two module
+  folders. Upstream's module split (#4818 / #5160: HR Setup, Tenure, Leaves, ... as modules,
+  each owning its workspace) relies on the framework creating the Module Def rows on migrate,
+  which Dodock v5 does not do, and on `sidebar_items`; the fork's France payroll hiding and
+  desktop-icon patches also key on the two modules. ft-pr-5324 / MR !2877 replayed the split
+  (eight new modules, the hr/ and payroll/ workspaces deleted and re-created elsewhere)
+  -> HERE (TestWorkspaceNavigationJsonDokos.test_modules_stay_hr_and_payroll)
+
+DocType JSON vs controller
+- every field a controller's auto-generated type block declares must exist in its DocType
+  JSON: a conflict resolution that takes upstream's JSON drops fork-only fields while the
+  controller still reads them (ft-pr-5324 / MR !2877 dropped Leave Type's `is_compensatory`
+  and the `@dokos` period_* fields -> AttributeError in LeaveType.validate before any test
+  ran)  -> HERE (TestDocTypeJsonCoversControllerFieldsDokos)
 """
 
 import importlib.util
@@ -1851,3 +1867,72 @@ class TestWorkspaceNavigationJsonDokos(FrappeTestCase):
 		self.assertEqual(
 			dead, [], "`Sidebar` documents are not imported by Dodock; edit hrms/workspace_sidebar/ instead"
 		)
+
+	def test_no_upstream_dock_document(self):
+		import glob
+
+		dead = sorted(
+			os.path.relpath(path, self.APP_ROOT)
+			for path in glob.glob(os.path.join(self.APP_ROOT, "dock", "*", "*.json"))
+		)
+		self.assertEqual(
+			dead, [], "`Dock` documents are not imported by Dodock; edit hrms/desktop_icon/ instead"
+		)
+
+	def test_modules_stay_hr_and_payroll(self):
+		import glob
+
+		with open(os.path.join(self.APP_ROOT, "modules.txt"), encoding="utf-8") as f:
+			modules = [line.strip() for line in f if line.strip()]
+		self.assertEqual(modules, ["HR", "Payroll"])
+
+		misplaced = sorted(
+			os.path.relpath(path, self.APP_ROOT)
+			for path in glob.glob(os.path.join(self.APP_ROOT, "*", "workspace", "*", "*.json"))
+			if os.path.relpath(path, self.APP_ROOT).split(os.sep)[0] not in ("hr", "payroll")
+		)
+		self.assertEqual(misplaced, [], "workspaces outside the HR / Payroll module folders")
+
+
+class TestDocTypeJsonCoversControllerFieldsDokos(FrappeTestCase):
+	"""@dokos: a DocType JSON must define every field its controller's auto-generated type block
+	declares. Ports resolve DocType JSON conflicts towards upstream and silently drop fork-only
+	fields that the controller still reads (MR !2877: Leave Type lost `is_compensatory` and the
+	period_* fields -> AttributeError in LeaveType.validate)."""
+
+	ANNOTATION = re.compile(r"^\t\t(\w+): DF\.", re.M)
+	TYPE_BLOCK = re.compile(r"# begin: auto-generated types(.*?)# end: auto-generated types", re.S)
+
+	def test_every_annotated_field_is_in_the_doctype_json(self):
+		import glob
+		import json
+
+		app_path = frappe.get_app_path("hrms")
+		missing = []
+		for json_path in sorted(glob.glob(os.path.join(app_path, "*", "doctype", "*", "*.json"))):
+			py_path = json_path[: -len(".json")] + ".py"
+			if not os.path.exists(py_path):
+				continue
+			with open(py_path, encoding="utf-8") as f:
+				block = self.TYPE_BLOCK.search(f.read())
+			if not block:
+				continue
+			with open(json_path, encoding="utf-8") as f:
+				doctype = json.load(f)
+			if doctype.get("doctype") != "DocType":
+				continue
+
+			fields = {df["fieldname"] for df in doctype.get("fields", [])}
+			for fieldname in sorted(set(self.ANNOTATION.findall(block.group(1))) - fields):
+				if fieldname not in ("amended_from", "name", "parent", "parentfield", "parenttype"):
+					missing.append(f"{doctype['name']}.{fieldname}")
+
+		self.assertEqual(
+			missing, [], "controller fields missing from the DocType JSON: " + ", ".join(missing)
+		)
+
+	def test_leave_type_keeps_the_france_period_fields(self):
+		"""LeaveType.validate_periods() (@dokos) reads these; they are not in the type block."""
+		fields = {df.fieldname for df in frappe.get_meta("Leave Type").fields}
+		for fieldname in ("period_start_day", "period_start_month", "period_end_day", "period_end_month"):
+			self.assertIn(fieldname, fields)
