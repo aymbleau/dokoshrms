@@ -204,6 +204,19 @@ Employee Attendance Tool
   (the v5-dev backport ft-pr-5296 / MR !2833 replayed the same loop head again)
   -> HERE (TestEmployeeAttendanceToolLeaveTypeDokos)
 
+Workspaces and sidebars (desk navigation JSON)
+- the fork's Workspace JSONs still drive their cards from `links` (Card Break sections named
+  by the `card` blocks of `content`); upstream emptied `links` when it moved navigation to
+  `sidebar_items`, a field the fork's Workspace does not have. A port that takes upstream's
+  `"links": []` leaves every card of the page empty (ft-pr-5349 / MR !2876 wiped the 37 links
+  of the Payroll workspace, France Payroll Notice block aside)
+  -> HERE (TestWorkspaceNavigationJsonDokos)
+- sidebars live in the app-level hrms/workspace_sidebar/ folder (Workspace Sidebar doctype).
+  Upstream's per-module `<module>/sidebar/<name>/<name>.json` files are `Sidebar` documents, a
+  doctype Dodock does not ship: they are never imported, and resolving their "deleted by us"
+  conflict as "theirs" adds dead files that look like the live navigation (MR !2876 added seven)
+  -> HERE (TestWorkspaceNavigationJsonDokos)
+
 Test bootstrap (hrms/tests/utils.py)
 - HRMSTestSuite.tearDown resets frappe.flags.current_date / current_datetime, the Dodock-only
   time-travel flags frappe.utils.today()/nowdate() honour. Whole modules set them per test and
@@ -1791,34 +1804,50 @@ class TestHRMSTestSuiteTearDownDokos(FrappeTestCase):
 		self.assertIn("super().tearDown()", source)
 
 
-class TestDeskNavigationLayoutDokos(FrappeTestCase):
-	"""@dokos: v5 keeps its desk navigation in hrms/workspace_sidebar ("Workspace Sidebar")
-	and hrms/desktop_icon ("Desktop Icon").
+class TestWorkspaceNavigationJsonDokos(FrappeTestCase):
+	"""@dokos: the fork's desk navigation does not have upstream's shape. Workspace pages still
+	render their cards from `links` (upstream moved to `sidebar_items`, which the fork's
+	Workspace doctype lacks, and ships `"links": []`), and sidebars are Workspace Sidebar
+	documents in the app-level hrms/workspace_sidebar/ folder (upstream also ships per-module
+	`Sidebar` documents, a doctype Dodock does not have).
 
-	Upstream develop replaced them with per-module `<module>/sidebar/<name>/<name>.json`
-	"Sidebar" files and a `dock/<app>/<app>.json` "Dock" file. Those doctypes do not exist in
-	the v5 framework and the fork has no HR Setup / Tenure / Leaves / ... modules, so the files
-	are never imported. A backport that touches them conflicts as "deleted by us"; ft-pr-5343
-	(MR !2875) resolved that by re-creating all ten.
-	"""
+	Neither carries an `@dokos` marker — JSON cannot — so a port resolves both towards upstream
+	without a warning: ft-pr-5349 / MR !2876 emptied the Payroll workspace's `links` and added
+	seven `<module>/sidebar/` files that nothing imports."""
 
-	def test_no_standard_file_for_a_doctype_the_framework_lacks(self):
-		app_path = frappe.get_app_path("hrms")
-		stray = []
-		for root, _dirs, files in os.walk(app_path):
-			parent = os.path.basename(os.path.dirname(root))
-			if parent not in ("sidebar", "dock"):
-				continue
-			for filename in files:
-				if not filename.endswith(".json"):
-					continue
-				path = os.path.join(root, filename)
-				doctype = frappe.get_file_json(path).get("doctype")
-				if doctype and not frappe.db.exists("DocType", doctype):
-					stray.append(f"{os.path.relpath(path, app_path)} ({doctype})")
+	APP_ROOT = os.path.dirname(os.path.abspath(hrms.__file__))
 
-		self.assertFalse(
-			stray,
-			"Upstream sidebar/dock files for doctypes this framework does not have; port the "
-			f"change to hrms/workspace_sidebar or hrms/desktop_icon instead: {stray}",
+	def test_every_workspace_card_has_its_links_section(self):
+		import glob
+		import json
+
+		orphans = []
+		for path in sorted(glob.glob(os.path.join(self.APP_ROOT, "*", "workspace", "*", "*.json"))):
+			with open(path, encoding="utf-8") as f:
+				workspace = json.load(f)
+
+			cards = {
+				block["data"]["card_name"]
+				for block in json.loads(workspace.get("content") or "[]")
+				if block.get("type") == "card"
+			}
+			sections = {
+				link.get("label") for link in workspace.get("links", []) if link.get("type") == "Card Break"
+			}
+			for card in sorted(cards - sections):
+				orphans.append(f"{os.path.relpath(path, self.APP_ROOT)}: {card}")
+
+		self.assertEqual(
+			orphans, [], "workspace cards without a Card Break section in `links`: " + ", ".join(orphans)
+		)
+
+	def test_no_upstream_module_level_sidebar_documents(self):
+		import glob
+
+		dead = sorted(
+			os.path.relpath(path, self.APP_ROOT)
+			for path in glob.glob(os.path.join(self.APP_ROOT, "*", "sidebar", "*", "*.json"))
+		)
+		self.assertEqual(
+			dead, [], "`Sidebar` documents are not imported by Dodock; edit hrms/workspace_sidebar/ instead"
 		)
