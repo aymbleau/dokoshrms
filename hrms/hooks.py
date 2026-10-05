@@ -7,15 +7,17 @@ app_license = "GNU General Public License (v3)"
 required_apps = ["erpnext"]
 source_link = "http://gitlab.com/dokos/hrms"
 app_logo_url = "/assets/hrms/images/dokos-hr-logo.svg"
-app_home = "/desk/people"
+app_home = "/desk/hr-setup"
 
 
 add_to_apps_screen = [
 	{
 		"name": "hrms",
+		# @dokos: fork branding — upstream's frappe-hr-logo.svg is not shipped in the fork
 		"logo": "/assets/hrms/images/dokos-hr-logo.svg",
-		"title": "HR",
-		"route": "/desk/people",
+		"title": "HR",  # @dokos
+		"route": app_home,
+		"setup_wizard_text": "Let's build a workplace your team will love.",
 		"has_permission": "hrms.hr.utils.check_app_permission",
 		"sequence_id": 2,
 	}
@@ -232,6 +234,7 @@ doc_events = {
 			"hrms.hr.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
 			"hrms.hr.doctype.full_and_final_statement.full_and_final_statement.update_full_and_final_statement_status",
 			"hrms.payroll.doctype.salary_withholding.salary_withholding.update_salary_withholding_payment_status",
+			"hrms.regional.france.integrations.payfit.accounting.on_journal_entry_submit",  # @dokos
 		],
 		"on_update_after_submit": "hrms.hr.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
 		"on_cancel": [
@@ -239,7 +242,9 @@ doc_events = {
 			"hrms.payroll.doctype.salary_slip.salary_slip.unlink_ref_doc_from_salary_slip",
 			"hrms.hr.doctype.full_and_final_statement.full_and_final_statement.update_full_and_final_statement_status",
 			"hrms.payroll.doctype.salary_withholding.salary_withholding.update_salary_withholding_payment_status",
+			"hrms.regional.france.integrations.payfit.accounting.on_journal_entry_cancel",  # @dokos
 		],
+		"on_trash": "hrms.regional.france.integrations.payfit.accounting.on_journal_entry_trash",  # @dokos
 	},
 	"Loan": {"validate": "hrms.hr.utils.validate_loan_repay_from_salary"},
 	"Employee": {
@@ -310,6 +315,7 @@ scheduler_events = {
 		"hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry.process_expired_allocation",
 		"hrms.hr.utils.generate_leave_encashment",
 		"hrms.hr.utils.allocate_earned_leaves",
+		"hrms.regional.france.integrations.payfit.tasks.sync_all_leaves",  # @dokos
 	],
 	"weekly": ["hrms.controllers.employee_reminders.send_reminders_in_advance_weekly"],
 	"monthly": ["hrms.controllers.employee_reminders.send_reminders_in_advance_monthly"],
