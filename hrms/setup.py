@@ -8,6 +8,7 @@ from frappe.desk.page.setup_wizard.setup_wizard import make_records
 from frappe.permissions import add_permission, update_permission_property
 
 from hrms.overrides.company import delete_company_fixtures
+from hrms.subscription_utils import set_hrms_as_default_app
 
 
 def after_install():
@@ -23,6 +24,7 @@ def after_install():
 	run_post_install_patches()
 	create_custom_role("Manager")
 	add_default_hr_permissions()
+	set_hrms_as_default_app()
 
 
 def before_uninstall():
@@ -906,9 +908,9 @@ def create_custom_role(role):
 	else:
 		role_name = role.get("role")
 	if role_name and not frappe.db.exists("Role", role_name):
-		frappe.get_doc(
-			{"doctype": "Role", "role_name": role_name, "desk_access": 1, "is_custom": 1}
-		).insert(ignore_permissions=True)
+		frappe.get_doc({"doctype": "Role", "role_name": role_name, "desk_access": 1, "is_custom": 1}).insert(
+			ignore_permissions=True
+		)
 
 
 def create_user_type(user_type, data):
