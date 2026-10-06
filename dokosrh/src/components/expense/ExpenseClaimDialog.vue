@@ -49,7 +49,12 @@ const approverOptions = computed(() =>
 	})),
 );
 const total = computed(() => form.expenses.reduce((sum, r) => sum + Number(r.amount || 0), 0));
-const canSubmit = computed(
+const hasAllReceipts = computed(() =>
+	form.expenses.every((r) => r.receipt || r.receipt_file),
+);
+// Validation for saving a DRAFT: only requires expense_type and amount > 0.
+// Receipts are validated at actual submission time (backend before_submit).
+const canSaveDraft = computed(
 	() =>
 		form.expenses.length &&
 		form.expenses.every((r) => r.expense_type && Number(r.amount) > 0),
@@ -227,6 +232,13 @@ defineExpose({ openDraft });
 												: __("Receipt")
 									}}
 								</span>
+								<span
+									v-if="!row.receipt && !row.receipt_file"
+									class="text-xs text-red-600 font-medium"
+									:title="__('Receipt is required for submission')"
+								>
+									*
+								</span>
 								<input
 									type="file"
 									class="hidden"
@@ -273,10 +285,11 @@ defineExpose({ openDraft });
 				<Button
 					variant="solid"
 					:loading="saving"
-					:disabled="!canSubmit"
+					:disabled="!canSaveDraft"
 					@click="submit"
+					:title="!canSaveDraft && form.expenses.some((r) => !r.receipt && !r.receipt_file) ? __('Receipts are required to submit, but not to save as draft') : ''"
 				>
-					{{ editing ? __("Save claim") : __("Submit claim") }}
+					{{ editing ? __("Save claim") : __("Create draft") }}
 				</Button>
 			</div>
 		</template>
