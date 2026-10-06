@@ -11,8 +11,8 @@ from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employe
 
 if TYPE_CHECKING:
 	from frappe.workflow.doctype.workflow.workflow import Workflow
+from hrms.api.security_utils import HR_ROLES, _assert_can_view_employee, _assert_is_manager, _session_employee, _visible_employee_names
 
-from hrms.api.security_utils import HR_ROLES
 
 SUPPORTED_FIELD_TYPES = [
 	"Link",
@@ -357,11 +357,23 @@ def get_shifts() -> list[dict[str, str]]:
 # Leaves and Holidays
 @frappe.whitelist()
 def get_leave_applications(
-	employee: str,
+	employee: str | None = None,
 	approver_id: str | None = None,
 	for_approval: bool = False,
 	limit: int | None = None,
 ) -> list[dict]:
+	# Self-service scope (/leave, /dashboard/leaves, planning): ALWAYS filter to the
+	# session user's own Employee. The HR role does NOT widen this scope.
+	# The client-side `employee` parameter is ignored for self-service.
+	if not for_approval:
+		employee = _session_employee()
+		if not employee:
+			return []
+	else:
+		# Approval inbox: employee is the approver; validate access if provided.
+		if employee:
+			_assert_can_view_employee(employee)
+
 	filters = get_filters("Leave Application", employee, approver_id, for_approval)
 	fields = [
 		"name",
@@ -392,6 +404,11 @@ def get_leave_applications(
 		order_by="posting_date desc",
 		limit=limit,
 	)
+
+	# Defense-in-depth: ensure every returned row belongs to the session employee
+	# when in self-service mode. This guards against any future filter bypass.
+	if not for_approval and employee:
+		applications = [a for a in applications if a.get("employee") == employee]
 
 	if workflow_state_field:
 		for application in applications:
@@ -441,7 +458,11 @@ def get_holidays_for_employee(employee: str) -> list[dict]:
 	if not holiday_list:
 		return []
 
-	frappe.has_permission("Holiday List", "read", holiday_list, throw=True)
+	# Self-service: if the requested employee is the session employee, allow access
+	# without requiring explicit Holiday List read permission.
+	session_employee = _session_employee()
+	if employee != session_employee:
+		frappe.has_permission("Holiday List", "read", holiday_list, throw=True)
 
 	Holiday = frappe.qb.DocType("Holiday")
 	holidays = (
@@ -558,6 +579,65 @@ def get_expense_claims(
 	]
 
 	if workflow_state_field := get_workflow_state_field("Expense Claim"):
+		fields.append(workflow_state_field)
+
+	claims = frappe.get_list(
+		"Expense Claim",
+		fields=fields,
+		filters=filters,
+		order_by="`tabExpense Claim`.posting_date desc",
+		group_by="`tabExpense Claim`.name",
+		limit=limit,
+	)
+
+	if workflow_state_field:
+		for claim in claims:
+			claim["workflow_state_field"] = workflow_state_field
+
+	return claims
+
+
+@frappe.whitelist()
+def get_manager_expense_claims(
+	for_approval: bool = False,
+	limit: int | None = None,
+) -> list[dict]:
+	"""Return expense claims visible to the Manager.
+
+	Limits results to the Manager's team scope via ``_visible_employee_names()``.
+	``for_approval=True`` returns draft claims awaiting the Manager's decision.
+	"""
+	_assert_is_manager()
+	visible = _visible_employee_names()
+	if visible is None:
+		# HR Admin: return all claims (same contract as get_employees)
+		filters = get_filters("Expense Claim", "", None, for_approval)
+	else:
+		filters = get_filters("Expense Claim", visible[0], None, for_approval)
+		filters.employee = ("in", visible)
+
+	if workflow_state_field := get_workflow_state_field("Expense Claim"):
+		# we add workflow state to the fields below; ensure it's in the select
+		pass
+
+	fields = [
+		"`tabExpense Claim`.name",
+		"`tabExpense Claim`.posting_date",
+		"`tabExpense Claim`.employee",
+		"`tabExpense Claim`.employee_name",
+		"`tabExpense Claim`.currency",
+		"`tabExpense Claim`.approval_status",
+		"`tabExpense Claim`.status",
+		"`tabExpense Claim`.expense_approver",
+		"`tabExpense Claim`.total_claimed_amount",
+		"`tabExpense Claim`.posting_date",
+		"`tabExpense Claim`.company",
+		"`tabExpense Claim`.creation",
+		"`tabExpense Claim Detail`.expense_type",
+		{"COUNT": "`tabExpense Claim Detail`.expense_type", "as": "total_expenses"},
+	]
+
+	if workflow_state_field:
 		fields.append(workflow_state_field)
 
 	claims = frappe.get_list(

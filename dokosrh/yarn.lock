@@ -1204,10 +1204,10 @@ dlv@^1.1.3:
   resolved "https://registry.yarnpkg.com/dlv/-/dlv-1.1.3.tgz#5c198a8a11453596e751494d49874bc7732f2e79"
   integrity sha512-+HlytyjlPKnIG8XuRG8WvmBP8xs8P71y+SKKS6ZXWoEgLuePxtDoUEiH7WkdePWrQ5JBpE6aoVqfZfJUQkjXwA==
 
-dokos-ui@2.0.0-beta.0:
-  version "2.0.0-beta.0"
-  resolved "https://registry.yarnpkg.com/dokos-ui/-/dokos-ui-2.0.0-beta.0.tgz#97dd70dc1e56b80682fb0448f57e9a8e12ad1ea6"
-  integrity sha512-jgywaQ8CCuZxD1uRuzZAKttnrH7+2C8mc4/qOket3KvE6wc6uPU4D7KKOeJJuAP9mt08CryZSqYWGDQWG8oIVA==
+dokos-ui@2.0.0-beta.4:
+  version "2.0.0-beta.4"
+  resolved "https://registry.yarnpkg.com/dokos-ui/-/dokos-ui-2.0.0-beta.4.tgz#e4ac0f38c79826d082b25abecd3542a7040a1084"
+  integrity sha512-AI7sKRiP0pecOt7p/f0WmZmTjmjGOY0uSKstM02pdXgKPqAOCX4qk9P2nYWpK5RumITGrvuUsqDKhJzmi7YA5A==
   dependencies:
     "@floating-ui/dom" "^1.7.6"
     "@headlessui/vue" "^1.7.23"

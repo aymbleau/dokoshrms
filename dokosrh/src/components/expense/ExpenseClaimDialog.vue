@@ -1,24 +1,43 @@
 <script setup>
-// New expense claim dialog. Creates a draft Expense Claim (pending the
-// approver) via hrms.api.dokosrh.create_expense_claim.
-import { reactive, computed, watch } from "vue";
+// Create / edit dialog for a DRAFT Expense Claim (pending the approver).
+//
+// Server: hrms.api.dokosrh.create_expense_claim_ex | update_expense_claim_ex.
+// Under FE-12 the server owns the Expense documents — the dialog never sends an
+// Expense name, and every Expense it creates stays a DRAFT until the claim is
+// submitted (which cascades into the Expenses server-side). That is what lets a
+// draft line be edited or removed at all.
+import { reactive, computed, ref, watch } from "vue";
 import { Dialog, FormControl, ErrorMessage, toast } from "frappe-ui";
-import { Plus, Trash2 } from "lucide-vue-next";
+import { Plus, Trash2, Paperclip, X } from "lucide-vue-next";
 import dayjs from "@/utils/dayjs";
-import { expenseTypes, expenseApprovalDetails, createClaim } from "@/data/expense";
+import {
+	expenseTypes,
+	expenseApprovalDetails,
+	claimLines,
+	createClaim,
+	updateClaim,
+} from "@/data/expense";
 import { formatNumber } from "@/utils/format";
 
 const open = defineModel({ type: Boolean, default: false });
 const emit = defineEmits(["submitted"]);
+
+// Name of the draft claim being edited; null means "create".
+const editing = ref(null);
+const saving = ref(false);
+const error = ref("");
 
 const blankRow = () => ({
 	expense_date: dayjs().format("YYYY-MM-DD"),
 	expense_type: "",
 	description: "",
 	amount: 0,
+	receipt_file: null,
+	// Existing receipt URL on the backing Expense, for display only.
+	receipt: null,
+	remove_receipt: false,
 });
 const form = reactive({ expense_approver: "", expenses: [blankRow()] });
-const error = computed(() => createClaim.error?.messages?.[0] || createClaim.error?.message);
 
 const typeOptions = computed(() =>
 	(expenseTypes.data || []).map((t) => ({ label: __(t.name), value: t.name })),
@@ -32,7 +51,8 @@ const approverOptions = computed(() =>
 const total = computed(() => form.expenses.reduce((sum, r) => sum + Number(r.amount || 0), 0));
 const canSubmit = computed(
 	() =>
-		form.expenses.length && form.expenses.every((r) => r.expense_type && Number(r.amount) > 0),
+		form.expenses.length &&
+		form.expenses.every((r) => r.expense_type && Number(r.amount) > 0),
 );
 
 watch(
@@ -48,32 +68,108 @@ function addRow() {
 	form.expenses.push(blankRow());
 }
 function removeRow(idx) {
+	// Dropping the row is enough: the server unlinks the Expense Claim Detail
+	// and deletes the draft Expense (and its receipt) with it.
 	form.expenses.splice(idx, 1);
 	if (!form.expenses.length) addRow();
 }
-function reset() {
-	form.expense_approver = expenseApprovalDetails.data?.expense_approver || "";
-	form.expenses = [blankRow()];
+
+// Keep the picked file separate from the displayed receipt so the two can be
+// swapped before saving.
+function onFileChange(idx, event) {
+	const file = event.target.files?.[0];
+	form.expenses[idx].receipt_file = file || null;
+	if (file) form.expenses[idx].remove_receipt = false;
+	event.target.value = "";
 }
 
+function clearReceipt(idx) {
+	form.expenses[idx].receipt_file = null;
+	form.expenses[idx].receipt = null;
+	form.expenses[idx].remove_receipt = true;
+}
+
+function reset() {
+	editing.value = null;
+	form.expense_approver = expenseApprovalDetails.data?.expense_approver || "";
+	form.expenses = [blankRow()];
+	error.value = "";
+}
+
+// Loading the draft is explicit (not the dialog's job on every open), so the
+// caller passes the claim name it wants edited.
+function openDraft(name = null) {
+	error.value = "";
+	if (name) {
+		claimLines
+			.fetch(name)
+			.then((data) => {
+				editing.value = name;
+				form.expense_approver = data.expense_approver || "";
+				form.expenses = (data.expenses || []).map((l) => ({
+					name: l.name,
+					expense_date: l.expense_date,
+					expense_type: l.expense_type,
+					description: l.description || "",
+					amount: Number(l.amount || 0),
+					receipt: l.receipt || null,
+					receipt_file: null,
+					remove_receipt: false,
+				}));
+				if (!form.expenses.length) form.expenses = [blankRow()];
+			})
+			.catch((e) => {
+				error.value = e.message || String(e);
+			});
+	} else {
+		reset();
+	}
+	open.value = true;
+}
+
+watch(open, (v) => {
+	if (v) openDraft(editing.value);
+});
+
 async function submit() {
+	saving.value = true;
+	error.value = "";
 	try {
-		await createClaim.submit({
-			expenses: form.expenses,
-			expense_approver: form.expense_approver || null,
-		});
-		toast.success(__("Expense claim submitted"));
+		if (editing.value) {
+			await updateClaim({
+				name: editing.value,
+				expenses: form.expenses,
+				expense_approver: form.expense_approver || null,
+			});
+			toast.success(__("Expense claim updated"));
+		} else {
+			await createClaim({
+				expenses: form.expenses,
+				expense_approver: form.expense_approver || null,
+			});
+			toast.success(__("Expense claim submitted"));
+		}
 		reset();
 		open.value = false;
 		emit("submitted");
 	} catch (e) {
-		// error surfaced inline
+		error.value = e.message || String(e);
+	} finally {
+		saving.value = false;
 	}
 }
+
+defineExpose({ openDraft });
 </script>
 
 <template>
-	<Dialog v-model="open" :options="{ title: __('New expense claim'), size: '3xl' }">
+	<Dialog
+		v-model="open"
+		:options="{
+			title: editing ? __('Edit expense claim') : __('New expense claim'),
+			size: '3xl',
+		}"
+	>
 		<template #body-content>
 			<div class="space-y-4">
 				<FormControl
@@ -90,14 +186,14 @@ async function submit() {
 						:key="idx"
 						class="grid grid-cols-12 items-end gap-2 rounded-lg border border-outline-gray-2 p-2"
 					>
-						<div class="col-span-3">
+						<div class="col-span-2">
 							<FormControl
 								type="date"
 								:label="__('Date')"
 								v-model="row.expense_date"
 							/>
 						</div>
-						<div class="col-span-3">
+						<div class="col-span-2">
 							<FormControl
 								type="select"
 								:label="__('Type')"
@@ -105,7 +201,7 @@ async function submit() {
 								v-model="row.expense_type"
 							/>
 						</div>
-						<div class="col-span-3">
+						<div class="col-span-2">
 							<FormControl
 								type="text"
 								:label="__('Description')"
@@ -118,6 +214,35 @@ async function submit() {
 								:label="__('Amount')"
 								v-model="row.amount"
 							/>
+						</div>
+						<div class="col-span-3 flex items-center gap-1 pb-1">
+							<label class="flex cursor-pointer items-center gap-1 text-xs text-ink-gray-6">
+								<Paperclip class="h-3 w-3" />
+								<span class="truncate">
+									{{
+										row.receipt_file
+											? row.receipt_file.name
+											: row.receipt
+												? __("Receipt attached")
+												: __("Receipt")
+									}}
+								</span>
+								<input
+									type="file"
+									class="hidden"
+									accept="image/*,application/pdf"
+									@change="onFileChange(idx, $event)"
+								/>
+							</label>
+							<Button
+								v-if="row.receipt || row.receipt_file"
+								variant="ghost"
+								theme="red"
+								:title="__('Remove receipt')"
+								@click="clearReceipt(idx)"
+							>
+								<X class="h-3 w-3" />
+							</Button>
 						</div>
 						<div class="col-span-1 flex justify-center pb-1">
 							<Button variant="ghost" theme="red" @click="removeRow(idx)">
@@ -147,11 +272,11 @@ async function submit() {
 				<Button @click="open = false">{{ __("Cancel") }}</Button>
 				<Button
 					variant="solid"
-					:loading="createClaim.loading"
+					:loading="saving"
 					:disabled="!canSubmit"
 					@click="submit"
 				>
-					{{ __("Submit claim") }}
+					{{ editing ? __("Save claim") : __("Submit claim") }}
 				</Button>
 			</div>
 		</template>
