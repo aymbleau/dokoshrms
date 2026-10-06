@@ -26973,3 +26973,39 @@ msgstr "La paie PayFit de {0} a déjà été générée : {1}"
 
 msgid "PayFit payroll cannot be generated for a future month"
 msgstr "La paie PayFit ne peut pas être générée pour un mois futur"
+
+#: dokosrh/src/data/sidebar.js:27
+msgid "My Planning"
+msgstr "Mon planning"
+
+#: dokosrh/src/components/planning/EmployeePlanning.vue:12
+msgid "Congés et shifts"
+msgstr "Congés et shifts"
+
+#: dokosrh/src/components/planning/EmployeePlanning.vue:206
+msgid "Congé en attente"
+msgstr "Congé en attente"
+
+#: dokosrh/src/components/planning/EmployeePlanning.vue:242
+msgid "Du → Au"
+msgstr "Du → Au"
+
+#: dokosrh/src/components/planning/EmployeePlanning.vue:253
+msgid "Durée"
+msgstr "Durée"
+
+#: dokosrh/src/components/planning/EmployeePlanning.vue:257
+msgid "Approbateur"
+msgstr "Approbateur"
+
+#: dokosrh/src/components/planning/EmployeePlanning.vue:269
+msgid "Heures"
+msgstr "Heures"
+
+#: dokosrh/src/components/planning/EmployeePlanning.vue:273
+msgid "Période"
+msgstr "Période"
+
+#: dokosrh/src/components/planning/EmployeePlanning.vue:277
+msgid "Lieu"
+msgstr "Lieu"

@@ -88,14 +88,7 @@
 							dropCell.employee = employee.name;
 							dropCell.date = day.date;
 						"
-						@drop="
-							() => {
-								if (!hasSameShift(employee.name, day.date)) {
-									loading = true;
-									swapShift.submit();
-								}
-							}
-						"
+						@drop="onDrop(employee.name, day.date)"
 					>
 						<div class="flex flex-col space-y-1.5 translate-x-0 translate-y-0">
 							<!-- Holiday -->
@@ -163,16 +156,8 @@
 								@dragenter="dropCell.shift = shift.name"
 								@dragleave="dropCell.shift = ''"
 								:draggable="true"
-								@dragstart="
-									(event) => {
-										if (event.dataTransfer) {
-											event.dataTransfer.effectAllowed = 'move';
-										}
-									}
-								"
-								@dragend="
-									if (!loading) dropCell = { employee: '', date: '', shift: '' };
-								"
+								@dragstart="onDragstart($event, shift.name, day.date)"
+								@dragend="onDragend"
 								class="rounded border-2 p-2 cursor-pointer"
 								:class="[
 									shift.status === 'Inactive' && 'border-dashed',
@@ -453,11 +438,38 @@ const hoveredCell = ref({
 	shift_status: "",
 });
 
+const sourceShift = ref("");
+const sourceDate = ref("");
+
 const dropCell = ref({
 	employee: "",
 	date: "",
 	shift: "",
 });
+
+const onDragstart = (event: DragEvent, shiftName: string, date: string) => {
+	if (event.dataTransfer) {
+		event.dataTransfer.effectAllowed = 'move';
+	}
+	sourceShift.value = shiftName;
+	sourceDate.value = date;
+};
+
+const onDragend = () => {
+	dropCell.value = { employee: "", date: "", shift: "" };
+	sourceShift.value = "";
+	sourceDate.value = "";
+};
+
+const onDrop = (employeeName: string, date: string) => {
+	if (hasSameShift(employeeName, date)) return;
+	if (!sourceShift.value || !sourceDate.value) return;
+	if (!dropCell.value.employee || !dropCell.value.date) return;
+	if (sourceShift.value === dropCell.value.shift) return;
+
+	loading.value = true;
+	swapShift.submit();
+};
 
 const daysOfMonth = computed(() => {
 	const daysOfMonth = [];
@@ -600,8 +612,8 @@ const swapShift = createResource({
 
 	makeParams() {
 		return {
-			src_shift: hoveredCell.value.shift,
-			src_date: hoveredCell.value.date,
+			src_shift: sourceShift.value,
+			src_date: sourceDate.value,
 			tgt_employee: dropCell.value.employee,
 			tgt_date: dropCell.value.date,
 			tgt_shift: dropCell.value.shift,

@@ -1,8 +1,6 @@
 <script setup>
-// My Profile settings dialog, styled after Builder's BuilderSettings: a gray
-// left rail of section buttons and a roomy content pane with a large heading.
-// First section is a curated set of User fields, then one per Employee Tab Break.
-// Reads/saves the session user's own records via hrms.api.dokosrh.
+// My Profile settings dialog — edits only the fields the employee may change.
+// User tab: curated editable fields. Employee tabs: only self-editable fields per backend allow-list.
 import { reactive, ref, computed, watch } from "vue";
 import { Dialog, ErrorMessage, toast } from "frappe-ui";
 import { DialogTitle, DialogDescription } from "reka-ui";
@@ -17,17 +15,61 @@ const userForm = reactive({});
 const employeeForm = reactive({});
 const activeTab = ref("user");
 
+// Snapshots for dirty tracking
+const userFormSnapshot = ref({});
+const employeeFormSnapshot = ref({});
+
 const data = computed(() => profileSettings.data || {});
 
-// Section list: the User section first, then every Employee tab from the server.
+// Editable User fieldnames (from backend _USER_TAB_FIELDS minus _USER_READONLY)
+const EDITABLE_USER_FIELDS = new Set([
+	"first_name",
+	"last_name",
+	"username",
+	"language",
+	"time_zone",
+	"phone",
+	"mobile_no",
+	"gender",
+	"birth_date",
+	"location",
+	"bio",
+]);
+
+// Editable Employee fieldnames (from backend _EMPLOYEE_SELF_EDITABLE_FIELDS)
+const EDITABLE_EMPLOYEE_FIELDS = new Set([
+	"current_address",
+	"permanent_address",
+	"current_accommodation_type",
+	"permanent_accommodation_type",
+	"cell_number",
+	"company_email",
+	"personal_email",
+	"prefered_contact_email",
+	"emergency_phone_number",
+	"person_to_be_contacted",
+	"relation",
+]);
+
+// Section list: User first, then filtered Employee tabs.
 const tabs = computed(() => {
 	const d = data.value;
 	const list = [];
-	if (d.user)
-		list.push({ key: "user", label: d.user.label || __("User"), fields: d.user.fields || [] });
+
+	if (d.user) {
+		const userFields = (d.user.fields || []).filter((f) => EDITABLE_USER_FIELDS.has(f.fieldname));
+		if (userFields.length) {
+			list.push({ key: "user", label: d.user.label || __("User"), fields: userFields });
+		}
+	}
+
 	(d.employee_tabs || []).forEach((tab, i) => {
-		list.push({ key: `emp-${i}`, label: tab.label, fields: tab.fields || [] });
+		const filtered = (tab.fields || []).filter((f) => EDITABLE_EMPLOYEE_FIELDS.has(f.fieldname));
+		if (filtered.length) {
+			list.push({ key: `emp-${i}`, label: tab.label, fields: filtered });
+		}
 	});
+
 	return list;
 });
 
@@ -43,6 +85,26 @@ const error = computed(
 	() => saveProfileSettings.error?.messages?.[0] || saveProfileSettings.error?.message,
 );
 
+// Dirty tracking: compare current forms with snapshots
+function formsEqual(form, snapshot) {
+	const keys = new Set([...Object.keys(form), ...Object.keys(snapshot)]);
+	for (const k of keys) {
+		const a = form[k] ?? "";
+		const b = snapshot[k] ?? "";
+		if (String(a) !== String(b)) return false;
+	}
+	return true;
+}
+
+const isDirty = computed(() => {
+	return !formsEqual(userForm, userFormSnapshot.value) || !formsEqual(employeeForm, employeeFormSnapshot.value);
+});
+
+function takeSnapshot() {
+	userFormSnapshot.value = { ...userForm };
+	employeeFormSnapshot.value = { ...employeeForm };
+}
+
 // (Re)load the schema and seed the forms each time the dialog opens.
 watch(open, async (isOpen) => {
 	if (!isOpen) return;
@@ -50,27 +112,47 @@ watch(open, async (isOpen) => {
 	const d = data.value;
 	for (const k of Object.keys(userForm)) delete userForm[k];
 	for (const k of Object.keys(employeeForm)) delete employeeForm[k];
-	(d.user?.fields || []).forEach((f) => (userForm[f.fieldname] = f.value));
+	(d.user?.fields || []).forEach((f) => {
+		if (EDITABLE_USER_FIELDS.has(f.fieldname)) userForm[f.fieldname] = f.value;
+	});
 	(d.employee_tabs || []).forEach((tab) =>
-		(tab.fields || []).forEach((f) => (employeeForm[f.fieldname] = f.value)),
+		(tab.fields || []).forEach((f) => {
+			if (EDITABLE_EMPLOYEE_FIELDS.has(f.fieldname)) employeeForm[f.fieldname] = f.value;
+		}),
 	);
+	takeSnapshot();
 	activeTab.value = "user";
 });
 
 async function save() {
+	if (!isDirty.value || saveProfileSettings.loading) return;
 	try {
 		await saveProfileSettings.submit({
 			user_values: userForm,
 			employee_values: employeeForm,
 		});
 		toast.success(__("Profile updated"));
-		// Refresh topbar/avatar and dependent screens.
 		userResource.reload();
 		employeeResource.reload();
 		open.value = false;
 	} catch (e) {
 		// surfaced inline via saveProfileSettings.error
 	}
+}
+
+function handleClose() {
+	if (!isDirty.value) {
+		open.value = false;
+		return;
+	}
+	if (window.confirm(__("You have unsaved changes. Leave without saving?"))) {
+		open.value = false;
+	}
+}
+
+async function saveAndClose() {
+	await save();
+	// save() closes the dialog on success
 }
 </script>
 
@@ -88,9 +170,7 @@ async function save() {
 					class="flex w-48 shrink-0 flex-col gap-5 bg-surface-gray-1 p-4 px-2"
 					:aria-label="__('Profile sections')"
 				>
-					<span class="text-xl-semibold px-2 text-ink-gray-9">{{
-						__("My Profile")
-					}}</span>
+					<span class="text-xl-semibold px-2 text-ink-gray-9">{{ __("My Profile") }}</span>
 					<div class="flex flex-col gap-1.5">
 						<Button
 							v-for="tab in tabs"
@@ -111,7 +191,7 @@ async function save() {
 						icon="lucide-x"
 						variant="subtle"
 						class="absolute right-5 top-5"
-						@click="close"
+						@click="handleClose"
 					/>
 
 					<h2 class="text-3xl-semibold px-16 pt-14 pb-5 leading-none text-ink-gray-9">
@@ -135,10 +215,11 @@ async function save() {
 					</div>
 
 					<div class="flex justify-end gap-2 border-t border-outline-gray-1 px-16 py-4">
-						<Button @click="close">{{ __("Cancel") }}</Button>
+						<Button variant="ghost" @click="handleClose">{{ __("Cancel") }}</Button>
 						<Button
 							variant="solid"
 							:loading="saveProfileSettings.loading"
+							:disabled="!isDirty"
 							@click="save"
 						>
 							{{ __("Save") }}
