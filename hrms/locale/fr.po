@@ -27746,3 +27746,15 @@ msgstr "{} {}  ouverts pour ce poste."
 #: dokosrh/src/data/config.js:136
 msgid "Évaluation"
 msgstr "Évaluation"
+
+#: dokosrh/src/components/roster/MonthViewTable.vue:441
+msgid "Congé refusé"
+msgstr "Congé refusé"
+
+#: dokosrh/src/components/roster/MonthViewTable.vue:432
+msgid "Congé validé"
+msgstr "Congé validé"
+
+#: dokosrh/src/components/roster/MonthViewTable.vue:140
+msgid "Demande en attente"
+msgstr "Demande en attente"
