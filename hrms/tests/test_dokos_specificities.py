@@ -62,7 +62,7 @@ patches.txt
 - The trailing `#@dokos` block registers fork-only migrations (hide payroll for France,
   expense-structure migration, employee self-service removal, redundant desktop-icon
   cleanup, ...). A port that appends a new upstream patch by rewriting the file tail can
-  drop the whole block (MR !2633, ft-pr-4948 and MR !2744 all did exactly this), so a fresh
+  drop the whole block (MR !2633, ft-pr-4948, MR !2744 and MR !2905 all did exactly this), so a fresh
   dokos install would never run them  -> HERE (TestPatchesTxtDokosBlock)
 - Every entry must resolve to an importable module: a conflict resolution that keeps the
   "ours" side of a patches.txt hunk can drag in a patch line whose module only exists on
@@ -573,6 +573,8 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 		"hrms.patches.v16_0.create_job_profile_field_in_employee_master",
 		"hrms.patches.v16_0.setup_training_plan_fields",
 		"hrms.patches.v16_0.create_employee_document_types",
+		"hrms.patches.v16_0.create_manager_role",
+		"hrms.patches.dokos.v5_0.point_hr_icon_to_hr_setup",
 		"hrms.patches.dokos.v5_0.sync_permission_type_columns",
 	)
 
