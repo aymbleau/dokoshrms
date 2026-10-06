@@ -609,6 +609,88 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 			frappe.db.exists("Expense Claim", {"expense_approver": "fe12.no.such.approver@expenseclaim.com"})
 		)
 
+	def test_submit_fails_when_no_receipt_on_any_line(self):
+		"""Receipt validation: submit must fail when no line has a receipt."""
+		result = create_expense_claim_ex(expenses=[_line(100), _line(200)])
+		claim = frappe.get_doc("Expense Claim", result["name"])
+		claim.approval_status = "Approved"
+		claim.save()
+
+		with self.assertRaises(frappe.ValidationError) as ctx:
+			claim.submit()
+
+		self.assertIn("justificatif", str(ctx.exception).lower())
+		self.assertIn("ligne", str(ctx.exception).lower())
+
+	def test_submit_succeeds_when_all_lines_have_receipts(self):
+		"""Receipt validation: submit succeeds when every line has a receipt."""
+		result = create_expense_claim_ex(
+			expenses=[_line(100, receipt=_receipt()), _line(200, receipt=_receipt("b.png"))]
+		)
+		claim = frappe.get_doc("Expense Claim", result["name"])
+		claim.approval_status = "Approved"
+		claim.save()
+		claim.submit()
+
+		self.assertEqual(claim.docstatus, 1)
+
+	def test_submit_fails_when_some_lines_missing_receipts(self):
+		"""Receipt validation: submit fails when only some lines have receipts."""
+		result = create_expense_claim_ex(
+			expenses=[_line(100, receipt=_receipt()), _line(200)]
+		)
+		claim = frappe.get_doc("Expense Claim", result["name"])
+		claim.approval_status = "Approved"
+		claim.save()
+
+		with self.assertRaises(frappe.ValidationError) as ctx:
+			claim.submit()
+
+		self.assertIn("justificatif", str(ctx.exception).lower())
+		self.assertIn("ligne", str(ctx.exception).lower())
+
+	def test_draft_save_allowed_without_receipts(self):
+		"""Receipt validation: draft save must succeed even without receipts."""
+		result = create_expense_claim_ex(expenses=[_line(100), _line(200)])
+		claim = frappe.get_doc("Expense Claim", result["name"])
+
+		# Draft save should work fine
+		claim.save()
+		self.assertEqual(claim.docstatus, 0)
+
+	def test_submit_fails_after_receipt_removed(self):
+		"""Receipt validation: removing a receipt before submit must cause failure."""
+		result = create_expense_claim_ex(expenses=[_line(100, receipt=_receipt())])
+		claim = frappe.get_doc("Expense Claim", result["name"])
+		expense_name = claim.expenses[0].expense
+
+		# Remove the receipt from the Expense
+		expense = frappe.get_doc("Expense", expense_name)
+		expense.receipt = None
+		expense.flags.ignore_mandatory = True
+		expense.save()
+
+		claim.approval_status = "Approved"
+		claim.save()
+
+		with self.assertRaises(frappe.ValidationError) as ctx:
+			claim.submit()
+
+		self.assertIn("justificatif", str(ctx.exception).lower())
+
+	def test_submit_via_api_fails_without_receipt(self):
+		"""Receipt validation: API submit must also enforce the receipt rule."""
+		result = create_expense_claim_ex(expenses=[_line(100)])
+		claim = frappe.get_doc("Expense Claim", result["name"])
+		claim.approval_status = "Approved"
+		claim.save()
+
+		# Direct submit() call (as would happen via any API endpoint)
+		with self.assertRaises(frappe.ValidationError) as ctx:
+			claim.submit()
+
+		self.assertIn("justificatif", str(ctx.exception).lower())
+
 
 class TestFE12ExpenseClaimSecurity(FrappeTestCase):
 	"""I. IDOR and payload integrity, J. permissions."""

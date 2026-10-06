@@ -257,6 +257,34 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 	def before_submit(self):
 		self.validate_for_self_approval()
+		self.validate_expense_receipts()
+
+	def validate_expense_receipts(self):
+		"""Validate that every expense line backed by an Expense has a receipt attached.
+
+		This runs in before_submit so it applies regardless of how the claim is submitted
+		(UI, API, direct .submit() call, etc.). The receipt lives on the Expense document,
+		not on the Expense Claim Detail, because FE-12 creates one Expense per line.
+		"""
+		missing_lines = []
+		for detail in self.get("expenses") or []:
+			if not detail.expense:
+				continue
+
+			expense_receipt = frappe.db.get_value("Expense", detail.expense, "receipt")
+			if not expense_receipt:
+				missing_lines.append(str(detail.idx))
+
+		if missing_lines:
+			if len(missing_lines) == 1:
+				msg = _("Impossible de soumettre la note de frais : un justificatif est manquant pour la ligne {0}.").format(
+					missing_lines[0]
+				)
+			else:
+				msg = _("Impossible de soumettre la note de frais : des justificatifs sont manquants pour les lignes {0}.").format(
+					", ".join(missing_lines)
+				)
+			frappe.throw(msg, exc=frappe.ValidationError)
 
 	def publish_update(self):
 		employee_user = frappe.db.get_value("Employee", self.employee, "user_id", cache=True)
