@@ -5,7 +5,7 @@ const routes = [
 	{
 		path: "/",
 		name: "Home",
-		component: () => import("@/pages/Home.vue"),
+		component: () => import("@/components/dashboard/EmployeeDashboard.vue"),
 	},
 
 	{
@@ -28,6 +28,16 @@ const routes = [
 		},
 	},
 
+	{
+		path: "/manager/expenses",
+		name: "ManagerExpenses",
+		component: () => import("@/pages/ManagerExpenses.vue"),
+		meta: {
+			title: "Expenses",
+			requiresManager: true,
+		},
+	},
+
 	// ---------------------------------------------------------------------------
 	// Employee / self-service
 	// ---------------------------------------------------------------------------
@@ -37,6 +47,13 @@ const routes = [
 		name: "MyLeave",
 		component: () => import("@/pages/Leave.vue"),
 		meta: { title: "Leave" },
+	},
+
+	{
+		path: "/profile",
+		name: "MyProfile",
+		component: () => import("@/pages/MyProfile.vue"),
+		meta: { title: "Profile" },
 	},
 
 	{

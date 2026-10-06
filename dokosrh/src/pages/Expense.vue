@@ -7,10 +7,12 @@ import { session } from "@/data/session";
 import { myClaims, claimSummary, fetchExpenseData, withdrawRequest } from "@/data/expense";
 import { formatAmount, formatDate } from "@/utils/format";
 import AppEmptyState from "@/components/AppEmptyState.vue";
+import AppBackButton from "@/components/AppBackButton.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import ExpenseClaimDialog from "@/components/expense/ExpenseClaimDialog.vue";
 
 const showDialog = ref(false);
+const claimDialog = ref(null);
 
 const claims = computed(() => myClaims.data || []);
 const summary = computed(() => claimSummary.data || {});
@@ -33,6 +35,16 @@ function canWithdraw(claim) {
 	return claim.approval_status === "Draft";
 }
 
+// Only a docstatus-0 claim can be edited: the server's update endpoint refuses
+// anything else, and its Expenses are editable precisely while they are drafts.
+function canEdit(claim) {
+	return claim.approval_status === "Draft" && !claim.status?.includes("Cancel");
+}
+
+function editClaim(claim) {
+	claimDialog.value?.openDraft(claim.name);
+}
+
 async function withdraw(claim) {
 	try {
 		await withdrawRequest.submit({ doctype: "Expense Claim", name: claim.name });
@@ -47,10 +59,13 @@ async function withdraw(claim) {
 <template>
 	<BPage>
 		<BHeader :title="__('Expenses')">
-			<Button variant="solid" :disabled="!hasEmployee" @click="showDialog = true">
-				<template #prefix><Plus class="h-4 w-4" /></template>
-				{{ __("New claim") }}
-			</Button>
+			<template #actions>
+				<AppBackButton to="{ name: 'Home' }" />
+				<Button variant="solid" :disabled="!hasEmployee" @click="showDialog = true">
+					<template #prefix><Plus class="h-4 w-4" /></template>
+					{{ __("New claim") }}
+				</Button>
+			</template>
 		</BHeader>
 
 		<AppEmptyState
@@ -119,6 +134,16 @@ async function withdraw(claim) {
 						</div>
 						<div class="flex items-center gap-2">
 							<StatusBadge :status="claim.approval_status || claim.status" />
+							<!-- Editing a draft reuses the same dialog: the server keeps
+							     every Expense in DRAFT until the claim is submitted, which
+							     is what makes the lines still editable. -->
+							<Button
+								v-if="canEdit(claim)"
+								variant="ghost"
+								@click="editClaim(claim)"
+							>
+								{{ __("Edit") }}
+							</Button>
 							<Button
 								v-if="canWithdraw(claim)"
 								theme="red"
@@ -134,6 +159,6 @@ async function withdraw(claim) {
 			</section>
 		</template>
 
-		<ExpenseClaimDialog v-model="showDialog" @submitted="onSubmitted" />
+		<ExpenseClaimDialog ref="claimDialog" v-model="showDialog" @submitted="onSubmitted" />
 	</BPage>
 </template>

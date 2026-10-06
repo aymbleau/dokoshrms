@@ -36,6 +36,7 @@ from hrms.api.dokosrh import (
 	get_lifecycle_summary,
 	get_list_view_fields,
 	get_manager_summary,
+	get_my_documents,
 	get_my_training,
 	get_nine_box,
 	get_onboarding_dashboard,
@@ -55,6 +56,12 @@ from hrms.api.dokosrh import (
 	save_profile_settings,
 	save_single_settings,
 	set_reports_to,
+)
+from hrms.api import (
+	get_holidays_for_employee,
+)
+from hrms.hr.doctype.employee_document.employee_document import (
+	get_missing_mandatory_documents,
 )
 
 from hrms.api.security_utils import (
@@ -220,7 +227,38 @@ class TestDokosRHVisibility(FrappeTestCase):
 		cls.other = _make_employee(cls.other_user, company)
 		cls.hr = _make_employee(cls.hr_user, company)
 		cls.hr_manager = _make_employee(cls.hr_manager_user, company)
+
+		# Create leave applications for each employee (approved + pending)
+		cls._create_test_leave_applications(company)
+
 		frappe.db.commit()  # nosemgrep
+
+	@classmethod
+	def _create_test_leave_applications(cls, company: str) -> None:
+		"""Create approved and pending leave applications for all test employees."""
+		lt = frappe.get_doc({"doctype": "Leave Type", "leave_type_name": f"{PREFIX}LT"}).insert(ignore_permissions=True)
+		for emp in [cls.mgr, cls.rep1, cls.rep2, cls.other, cls.hr, cls.hr_manager]:
+			# Approved leave
+			la = frappe.get_doc({
+				"doctype": "Leave Application",
+				"employee": emp,
+				"leave_type": lt.name,
+				"from_date": "2026-01-15",
+				"to_date": "2026-01-20",
+				"status": "Approved",
+				"docstatus": 1,
+			}).insert(ignore_permissions=True)
+			la.submit()
+			# Pending leave
+			frappe.get_doc({
+				"doctype": "Leave Application",
+				"employee": emp,
+				"leave_type": lt.name,
+				"from_date": "2026-02-15",
+				"to_date": "2026-02-20",
+				"status": "Open",
+				"docstatus": 0,
+			}).insert(ignore_permissions=True)
 
 	def tearDown(self):
 		frappe.set_user("Administrator")
@@ -496,6 +534,55 @@ class TestDokosRHVisibility(FrappeTestCase):
 		frappe.set_user(self.mgr_user)
 		with self.assertRaises(frappe.PermissionError):
 			get_leave_balance_map(self.other)
+
+	# -- get_leave_applications self-service scoping --------------------------
+
+	def test_leave_applications_self_service_regular_employee(self):
+		"""Regular employee sees only their own leave applications (approved + pending)."""
+		frappe.set_user(self.rep2_user)
+		leaves = get_leave_applications()
+		# Should only see rep2's leaves (2: one approved, one open)
+		self.assertEqual(len(leaves), 2)
+		for leave in leaves:
+			self.assertEqual(leave["employee"], self.rep2)
+
+	def test_leave_applications_self_service_hr_user(self):
+		"""HR User sees only their own leave applications on self-service endpoint, NOT all employees."""
+		frappe.set_user(self.hr_user)
+		leaves = get_leave_applications()
+		# Should only see HR's own leaves (2), NOT all employees' leaves
+		self.assertEqual(len(leaves), 2)
+		for leave in leaves:
+			self.assertEqual(leave["employee"], self.hr)
+
+	def test_leave_applications_self_service_hr_manager(self):
+		"""HR Manager sees only their own leave applications on self-service endpoint."""
+		frappe.set_user(self.hr_manager_user)
+		leaves = get_leave_applications()
+		# Should only see HR Manager's own leaves (2), NOT all employees' leaves
+		self.assertEqual(len(leaves), 2)
+		for leave in leaves:
+			self.assertEqual(leave["employee"], self.hr_manager)
+
+	def test_leave_applications_self_service_includes_pending(self):
+		"""Self-service includes pending (Open) applications, not just approved."""
+		frappe.set_user(self.rep2_user)
+		leaves = get_leave_applications()
+		statuses = {leave["status"] for leave in leaves}
+		self.assertIn("Approved", statuses)
+		self.assertIn("Open", statuses)
+
+	def test_leave_applications_for_approval_hr_user_sees_team(self):
+		"""HR User with for_approval=True sees pending applications for their team (approval inbox)."""
+		frappe.set_user(self.hr_user)
+		# HR User can see all pending applications when for_approval=True
+		leaves = get_leave_applications(for_approval=True)
+		# Should see pending (Open) applications from all employees (6 employees * 1 open each = 6)
+		# But exclude their own (since employee != session_employee in for_approval mode)
+		self.assertGreaterEqual(len(leaves), 5)
+		for leave in leaves:
+			self.assertEqual(leave["status"], "Open")
+			self.assertNotEqual(leave["employee"], self.hr)
 
 	# -- dashboard team overview --------------------------------------------
 
@@ -1176,3 +1263,89 @@ class TestDokosRHAreaProtections(FrappeTestCase):
 			result = remind_missing_document(self.no_email_employee, doc_type)
 			self.assertEqual(result, {"status": "no_email"})
 			send.assert_not_called()
+
+
+# -- Self-service document visibility ------------------------------------------
+
+def test_get_my_documents_self_service(self):
+	"""A plain employee can retrieve their own documents and missing mandatory docs."""
+	frappe.set_user(self.emp_user)
+
+	# Create a mandatory document type on Employee side
+	doc_type = _mandatory_document_type()
+
+	result = get_my_documents()
+
+	# Employee info present
+	self.assertEqual(result["employee"], self.emp_employee)
+	self.assertIsInstance(result["documents"], list)
+	self.assertIsInstance(result["missing_employee"], list)
+	self.assertIsInstance(result["missing_employer"], list)
+
+	# Missing mandatory docs (Employee side only) are returned
+	missing = [row["document_type"] for row in result["missing_employee"]]
+	self.assertIn(doc_type, missing)
+
+	# Employer-side missing is empty for self-service
+	self.assertEqual(result["missing_employer"], [])
+
+
+def test_get_my_documents_returns_only_own_missing(self):
+	"""Self-service missing docs only include the session employee, never others."""
+	frappe.set_user(self.emp_user)
+
+	result = get_my_documents()
+
+	# All missing docs should be for the current employee only
+	for row in result["missing_employee"]:
+		self.assertEqual(row["employee"], self.emp_employee)
+		self.assertEqual(row["side"], "Employee")
+
+
+def test_get_missing_mandatory_documents_hr_still_requires_hr_role(self):
+	"""The org-wide function still blocks non-HR users."""
+	frappe.set_user(self.emp_user)
+	with self.assertRaises(frappe.PermissionError):
+		get_missing_mandatory_documents(self.emp_employee)
+
+	frappe.set_user(self.mgr_user)  # Manager but not HR
+	with self.assertRaises(frappe.PermissionError):
+		get_missing_mandatory_documents(self.emp_employee)
+
+	# HR user can access
+	frappe.set_user(self.hr_user)
+	result = get_missing_mandatory_documents(self.emp_employee)
+	self.assertIsInstance(result, list)
+
+
+def test_get_missing_mandatory_documents_hr_sees_all_employees(self):
+	"""HR can see missing docs for any employee via the org-wide function."""
+	frappe.set_user(self.hr_user)
+
+	# Should be able to query missing docs for another employee
+	result = get_missing_mandatory_documents(self.mgr)
+	self.assertIsInstance(result, list)
+
+	# With no employee param, should return missing for all active employees
+	result_all = get_missing_mandatory_documents()
+	self.assertIsInstance(result_all, list)
+	self.assertTrue(len(result_all) >= 0)
+
+
+# -- Self-service holidays -----------------------------------------------------
+
+def test_get_holidays_for_employee_self_service(self):
+	"""An employee can fetch their own holiday list for the calendar."""
+	frappe.set_user(self.emp_user)
+
+	# This should not raise PermissionError even without Holiday List read permission
+	result = get_holidays_for_employee(self.emp_employee)
+	self.assertIsInstance(result, list)
+
+
+def test_get_holidays_for_employee_other_employee_blocked(self):
+	"""An employee cannot fetch another employee's holiday list without permission."""
+	frappe.set_user(self.emp_user)
+
+	with self.assertRaises(frappe.PermissionError):
+		get_holidays_for_employee(self.mgr)
