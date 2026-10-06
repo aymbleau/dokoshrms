@@ -9,16 +9,11 @@
 // Editing happens here, section by section, and only one section at a time. That
 // single rule is what keeps dirty-tracking, discard prompts and the concurrency
 // token simple. Creation is NOT here — it stays in a dialog on the list.
-import { computed, ref, watch, onBeforeUnmount, onMounted } from "vue";
+import { computed, defineAsyncComponent, ref, watch, onBeforeUnmount, onMounted } from "vue";
 import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
 import { createListResource, toast } from "frappe-ui";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import AppErrorState from "@/components/AppErrorState.vue";
-import EmployeeDetail from "@/components/employee/EmployeeDetail.vue";
-import EmployeeSkillsTab from "@/components/employee/EmployeeSkillsTab.vue";
-import InterviewDetail from "@/components/interview/InterviewDetail.vue";
-import TrainingEventDetail from "@/components/training/TrainingEventDetail.vue";
-import TrainingRequestDetail from "@/components/training/TrainingRequestDetail.vue";
 import RecordChildTable from "@/components/record/RecordChildTable.vue";
 import RecordActivitySidebar from "@/components/record/RecordActivitySidebar.vue";
 import RecordComments from "@/components/record/RecordComments.vue";
@@ -47,7 +42,7 @@ const saveError = ref("");
 const sectionsRef = ref(null);
 
 // Doctypes whose right column needs something a generic field/related panel
-// cannot render.  One level up from per-tab customisation (per doctype).
+// cannot render. One level up from per-tab customisation (per doctype).
 // Interview now uses BESPOKE_PAGES instead.
 const BESPOKE_PANELS = {};
 const bespokePanel = computed(() => BESPOKE_PANELS[doctype.value] || null);
@@ -55,11 +50,21 @@ const bespokePanel = computed(() => BESPOKE_PANELS[doctype.value] || null);
 // Doctypes whose entire page is replaced by a bespoke component rather than
 // the default hero + sections + child-tables + related layout.
 const BESPOKE_PAGES = {
-	Employee: EmployeeDetail,
-	"Employee Skill Map": EmployeeSkillsTab,
-	Interview: InterviewDetail,
-	"Training Request": TrainingRequestDetail,
-	"Training Event": TrainingEventDetail,
+	Employee: defineAsyncComponent(
+		() => import("@/components/employee/EmployeeDetail.vue"),
+	),
+	"Employee Skill Map": defineAsyncComponent(
+		() => import("@/components/employee/EmployeeSkillsTab.vue"),
+	),
+	Interview: defineAsyncComponent(
+		() => import("@/components/interview/InterviewDetail.vue"),
+	),
+	"Training Request": defineAsyncComponent(
+		() => import("@/components/training/TrainingRequestDetail.vue"),
+	),
+	"Training Event": defineAsyncComponent(
+		() => import("@/components/training/TrainingEventDetail.vue"),
+	),
 };
 const bespokePage = computed(() => BESPOKE_PAGES[doctype.value] || null);
 
@@ -78,7 +83,7 @@ function onBespokePanelRefresh() {
 }
 
 // Interview doctype's title_field is `job_applicant` (a Link), which resolves to
-// the email address used as the Job Applicant's name.  We fetch the human name
+// the email address used as the Job Applicant's name. We fetch the human name
 // (applicant_name) to use as the hero title instead.
 const interviewCandidate = createListResource({
 	doctype: "Job Applicant",
@@ -291,7 +296,11 @@ watch(
 					/>
 					<RecordComments :doctype="doctype" :name="record.name" />
 				</div>
-				<RecordActivitySidebar v-if="usesGenericActivity" :doctype="doctype" :name="record.name" />
+				<RecordActivitySidebar
+					v-if="usesGenericActivity"
+					:doctype="doctype"
+					:name="record.name"
+				/>
 			</div>
 
 			<template v-else>
