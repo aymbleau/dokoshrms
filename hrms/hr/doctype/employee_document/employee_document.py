@@ -205,6 +205,43 @@ def get_missing_mandatory_documents(employee: str | None = None) -> list[dict]:
 
 
 @frappe.whitelist()
+def get_my_missing_mandatory_documents() -> list[dict]:
+	"""Missing mandatory documents for the SESSION employee only (self-service).
+
+	Returns only Employee-side mandatory documents that the current employee
+	has not yet filed. No HR role required.
+	"""
+	employee = _session_employee()
+	if not employee:
+		return []
+
+	mandatory = frappe.get_all(
+		"Employee Document Type",
+		filters={"is_mandatory": 1, "side": "Employee"},
+		fields=["name"],
+	)
+	if not mandatory:
+		return []
+
+	filed = frappe.get_all(
+		"Employee Document",
+		filters={"employee": employee},
+		fields=["document_type"],
+	)
+	filed_types = {row.document_type for row in filed}
+
+	return [
+		{
+			"employee": employee,
+			"document_type": doc_type.name,
+			"side": "Employee",
+		}
+		for doc_type in mandatory
+		if doc_type.name not in filed_types
+	]
+
+
+@frappe.whitelist()
 def remind_missing_document(employee: str, document_type: str) -> dict:
 	"""Email an employee about a mandatory document that is still missing.
 
