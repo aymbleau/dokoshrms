@@ -82,7 +82,7 @@ async function postClaim(method, params, originalExpenses) {
 	if (!response.ok || data.exc) {
 		throw new Error(claimErrorMessage(data));
 	}
-	return data.message;
+	return data;
 }
 
 // A bare `raise frappe.PermissionError` carries no message; reporting
@@ -127,6 +127,10 @@ export function updateClaim({ name, expenses, expense_approver }) {
 		expenses: serialisableLines(expenses),
 		expense_approver,
 	}, expenses);
+}
+
+export function refreshClaimLines(name) {
+	return claimLines.fetch(name);
 }
 
 export { withdrawRequest } from "@/data/requests";

@@ -21,6 +21,7 @@ import {
 	createClaim,
 	createDraftClaim,
 	updateClaim,
+	refreshClaimLines,
 } from "@/data/expense";
 import { formatNumber } from "@/utils/format";
 
@@ -159,15 +160,29 @@ async function saveDraft() {
 			});
 			toast.success(__("Brouillon sauvegardé"));
 		} else {
-			await createDraftClaim({
+			const result = await createDraftClaim({
 				expenses: form.expenses,
 				expense_approver: form.expense_approver || null,
 			});
 			toast.success(__("Brouillon créé"));
+			// Set editing to the new claim name so subsequent saves use updateClaim
+			if (result && result.name) {
+				editing.value = result.name;
+			}
 		}
-		reset();
-		open.value = false;
-		emit("submitted");
+		// Refresh lines from backend to get updated receipt URLs
+		const data = await refreshClaimLines(editing.value);
+		form.expenses = (data.expenses || []).map((l) => ({
+			name: l.name,
+			expense_date: l.expense_date,
+			expense_type: l.expense_type,
+			description: l.description || "",
+			amount: Number(l.amount || 0),
+			receipt: l.receipt || null,
+			receipt_file: null,
+			remove_receipt: false,
+		}));
+		form.expense_approver = data.expense_approver || "";
 	} catch (e) {
 		error.value = e.message || String(e);
 	} finally {
@@ -222,6 +237,19 @@ defineExpose({ openDraft });
 					:options="approverOptions"
 					v-model="form.expense_approver"
 				/>
+
+				<BAlert
+					v-if="!hasAllReceipts && form.expenses.length"
+					theme="orange"
+					variant="soft"
+					icon="lucide-alert-triangle"
+					class="flex items-center gap-2"
+				>
+					<span class="flex-1">
+						<p class="font-medium">{{ __("Justificatif manquant") }}</p>
+						<p class="text-sm opacity-80">{{ __("Un justificatif est requis pour envoyer cette note de frais en validation.") }}</p>
+					</span>
+				</BAlert>
 
 				<div class="space-y-2">
 					<div class="text-xs font-medium text-ink-gray-6">{{ __("Dépenses") }}</div>
@@ -320,7 +348,7 @@ defineExpose({ openDraft });
 		</template>
 		<template #actions>
 			<div class="flex justify-end gap-2">
-				<Button @click="open = false">{{ __("Annuler") }}</Button>
+				<Button @click="open = false">{{ __("Quitter") }}</Button>
 				<Button
 					variant="subtle"
 					:loading="saving"
