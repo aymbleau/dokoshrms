@@ -396,12 +396,54 @@ def _fe12_claim_head(claim, expense_approver: str | None) -> dict:
 	}
 
 
+def _resolve_expense_approver(employee: str) -> str | None:
+	"""Resolve the expense approver for an employee.
+
+	Returns the approver user ID if found, otherwise None.
+	Checks in order:
+	1. Employee's direct expense_approver
+	2. Department's first expense_approver
+	"""
+	expense_approver, department = frappe.get_cached_value(
+		"Employee", employee, ["expense_approver", "department"]
+	)
+
+	if not expense_approver and department:
+		frappe.has_permission("Department", "read", department, throw=True)
+		expense_approver = frappe.db.get_value(
+			"Department Approver",
+			{"parent": department, "parentfield": "expense_approvers", "idx": 1},
+			"approver",
+		)
+
+	return expense_approver
+
+
+def _validate_expense_approver_or_throw(employee: str) -> str:
+	"""Validate that an expense approver can be resolved for the employee.
+
+	If HR Settings require an approver and none can be resolved, throws a ValidationError.
+	Returns the resolved approver user ID.
+	"""
+	approver = _resolve_expense_approver(employee)
+
+	mandatory = frappe.db.get_single_value("HR Settings", "expense_approver_mandatory_in_expense_claim")
+	if mandatory and not approver:
+		frappe.throw(
+			frappe._("Aucun approbateur de notes de frais n'est défini pour cet employé ni son département."),
+			frappe.ValidationError,
+		)
+
+	return approver
+
+
 @frappe.whitelist()
 def create_expense_claim_ex(
 	expenses: list | str,
 	expense_approver: str | None = None,
 	cost_center: str | None = None,
 	payable_account: str | None = None,
+	save_draft: bool = False,
 ) -> dict:
 	"""Create a draft Expense Claim whose lines are backed by real Expenses.
 
@@ -421,10 +463,29 @@ def create_expense_claim_ex(
 
 	``Expense Claim Detail.expense`` is written by the server from the Expense it
 	just created; a client-supplied ``expense`` is ignored.
+
+	If `save_draft` is True, creates a draft without validating receipts and without
+	setting an approver (the claim stays in the employee's drafts and is not
+	visible in the manager's approval queue).
+
+	Validation:
+	- If HR Settings require an approver and not saving as draft, one must be resolvable.
+	- If not saving as draft, every expense line must have a receipt attached.
 	"""
 	employee = _require_employee()
 	company = frappe.db.get_value("Employee", employee, "company")
 	lines = _fe12_lines(expenses)
+
+	# Resolve approver if not saving as draft
+	if not save_draft:
+		mandatory_approver = _validate_expense_approver_or_throw(employee)
+		resolved_approver = expense_approver or mandatory_approver
+	else:
+		resolved_approver = None
+
+	# Validate receipts only if not saving as draft
+	if not save_draft:
+		_validate_receipts_or_throw(lines)
 
 	rows = []
 	for idx, line in enumerate(lines):
@@ -443,7 +504,7 @@ def create_expense_claim_ex(
 		)
 
 	doc = frappe.get_doc({"doctype": "Expense Claim", "employee": employee, "company": company})
-	doc.update(_fe12_claim_head(doc, expense_approver))
+	doc.update(_fe12_claim_head(doc, resolved_approver))
 	doc.cost_center = cost_center
 	doc.payable_account = payable_account
 	for row in rows:
@@ -451,6 +512,36 @@ def create_expense_claim_ex(
 	doc.insert()
 
 	return {"name": doc.name, "expenses": rows}
+
+
+def _validate_receipts_or_throw(lines: list) -> None:
+	"""Validate that every expense line has a receipt.
+
+	Receipt can be provided as:
+	- multipart file upload (handled by _fe12_receipt_upload, detected via request.files)
+	- base64 {file_name, content} pair in the line's receipt field
+	"""
+	request = getattr(frappe.local, "request", None)
+	uploaded_files = getattr(request, "files", None) or {}
+	missing = []
+	for idx, line in enumerate(lines):
+		# Check for base64 receipt in line data
+		has_base64_receipt = isinstance(line.get("receipt"), dict) and line["receipt"].get("file_name") and line["receipt"].get("content")
+		# Check for multipart upload
+		has_multipart_receipt = f"receipt_{idx}" in uploaded_files
+		if not (has_base64_receipt or has_multipart_receipt):
+			missing.append(str(idx + 1))
+
+	if missing:
+		if len(missing) == 1:
+			msg = frappe._("Impossible d'envoyer la note de frais : un justificatif est manquant pour la ligne {0}.").format(
+				missing[0]
+			)
+		else:
+			msg = frappe._("Impossible d'envoyer la note de frais : des justificatifs sont manquants pour les lignes {0}.").format(
+				", ".join(missing)
+			)
+		frappe.throw(msg, frappe.ValidationError)
 
 
 @frappe.whitelist()
@@ -469,6 +560,15 @@ def get_expense_claim_lines(name: str) -> dict:
 
 	lines = []
 	for d in claim.get("expenses") or []:
+		receipt_url = frappe.db.get_value("Expense", d.expense, "receipt") if d.expense else None
+		receipt_file = None
+		if receipt_url:
+			receipt_file = frappe.db.get_value(
+				"File",
+				{"attached_to_doctype": "Expense", "attached_to_name": d.expense, "file_url": receipt_url},
+				["name", "file_name", "file_url", "is_private"],
+				as_dict=True,
+			)
 		lines.append(
 			{
 				"name": d.name,
@@ -477,7 +577,8 @@ def get_expense_claim_lines(name: str) -> dict:
 				"expense_type": d.expense_type,
 				"description": d.description,
 				"amount": d.amount,
-				"receipt": frappe.db.get_value("Expense", d.expense, "receipt") if d.expense else None,
+				"receipt": receipt_url,
+				"receipt_file": receipt_file,
 			}
 		)
 	return {
@@ -486,6 +587,54 @@ def get_expense_claim_lines(name: str) -> dict:
 		"expense_approver": claim.expense_approver,
 		"expenses": lines,
 	}
+
+
+@frappe.whitelist()
+def get_expense_receipt(expense_claim: str, expense_detail: str) -> dict:
+	"""Serve a private receipt file for an authorized user.
+
+	The user must be either:
+	- The employee who owns the claim
+	- A manager/approver with read access to the Expense Claim
+	"""
+	claim = frappe.get_doc("Expense Claim", expense_claim)
+	session_employee = _session_employee()
+
+	# Check permission: employee owner or has read access to claim
+	if claim.employee != session_employee and not frappe.has_permission(
+		"Expense Claim", ptype="read", doc=claim
+	):
+		frappe.throw(frappe._("Not permitted."), frappe.PermissionError)
+
+	# Find the expense detail line
+	detail = None
+	for d in claim.get("expenses") or []:
+		if d.name == expense_detail:
+			detail = d
+			break
+
+	if not detail or not detail.expense:
+		frappe.throw(frappe._("Expense detail not found."), frappe.DoesNotExistError)
+
+	# Get the receipt file attached to the Expense
+	receipt_url = frappe.db.get_value("Expense", detail.expense, "receipt")
+	if not receipt_url:
+		frappe.throw(frappe._("No receipt found for this expense."), frappe.DoesNotExistError)
+
+	file_doc = frappe.get_doc(
+		"File",
+		{"attached_to_doctype": "Expense", "attached_to_name": detail.expense, "file_url": receipt_url},
+	)
+
+	# Verify the file is actually attached to this expense
+	if file_doc.attached_to_doctype != "Expense" or file_doc.attached_to_name != detail.expense:
+		frappe.throw(frappe._("Invalid receipt file."), frappe.ValidationError)
+
+	# Serve the file
+	frappe.local.response.filename = file_doc.file_name
+	frappe.local.response.filecontent = file_doc.get_content()
+	frappe.local.response.type = "download"
+	return {"file_name": file_doc.file_name}
 
 
 @frappe.whitelist()
@@ -510,6 +659,11 @@ def update_expense_claim_ex(
 	claim = _fe12_claim_for_employee(name, employee)
 	company = claim.company
 	lines = _fe12_lines(expenses)
+
+	# Validate receipts for new lines being added (those without a 'name' field)
+	new_lines = [line for line in lines if not line.get("name")]
+	if new_lines:
+		_validate_receipts_or_throw(new_lines)
 
 	existing = {d.name: d for d in claim.get("expenses") or [] if d.name}
 	kept: set[str] = set()

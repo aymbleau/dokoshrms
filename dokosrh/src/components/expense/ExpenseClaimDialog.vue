@@ -6,6 +6,10 @@
 // Expense name, and every Expense it creates stays a DRAFT until the claim is
 // submitted (which cascades into the Expenses server-side). That is what lets a
 // draft line be edited or removed at all.
+//
+// The "create" action technically creates a Draft Expense Claim, which is
+// immediately visible to the approver as "En attente de validation".
+// Receipts are now validated at creation time (server-side).
 import { reactive, computed, ref, watch } from "vue";
 import { Dialog, FormControl, ErrorMessage, toast } from "frappe-ui";
 import { Plus, Trash2, Paperclip, X } from "lucide-vue-next";
@@ -15,6 +19,7 @@ import {
 	expenseApprovalDetails,
 	claimLines,
 	createClaim,
+	createDraftClaim,
 	updateClaim,
 } from "@/data/expense";
 import { formatNumber } from "@/utils/format";
@@ -52,12 +57,18 @@ const total = computed(() => form.expenses.reduce((sum, r) => sum + Number(r.amo
 const hasAllReceipts = computed(() =>
 	form.expenses.every((r) => r.receipt || r.receipt_file),
 );
-// Validation for saving a DRAFT: only requires expense_type and amount > 0.
-// Receipts are validated at actual submission time (backend before_submit).
+// Validation for saving a draft: requires expense_type and amount > 0 only.
+// Receipts are NOT required for drafts.
 const canSaveDraft = computed(
 	() =>
 		form.expenses.length &&
 		form.expenses.every((r) => r.expense_type && Number(r.amount) > 0),
+);
+// Validation for submitting: requires expense_type, amount > 0, AND receipt.
+const canSubmit = computed(
+	() =>
+		canSaveDraft.value &&
+		form.expenses.every((r) => r.receipt || r.receipt_file),
 );
 
 watch(
@@ -136,6 +147,34 @@ watch(open, (v) => {
 	if (v) openDraft(editing.value);
 });
 
+async function saveDraft() {
+	saving.value = true;
+	error.value = "";
+	try {
+		if (editing.value) {
+			await updateClaim({
+				name: editing.value,
+				expenses: form.expenses,
+				expense_approver: form.expense_approver || null,
+			});
+			toast.success(__("Brouillon sauvegardé"));
+		} else {
+			await createDraftClaim({
+				expenses: form.expenses,
+				expense_approver: form.expense_approver || null,
+			});
+			toast.success(__("Brouillon créé"));
+		}
+		reset();
+		open.value = false;
+		emit("submitted");
+	} catch (e) {
+		error.value = e.message || String(e);
+	} finally {
+		saving.value = false;
+	}
+}
+
 async function submit() {
 	saving.value = true;
 	error.value = "";
@@ -146,13 +185,13 @@ async function submit() {
 				expenses: form.expenses,
 				expense_approver: form.expense_approver || null,
 			});
-			toast.success(__("Expense claim updated"));
+			toast.success(__("Note de frais envoyée pour validation"));
 		} else {
 			await createClaim({
 				expenses: form.expenses,
 				expense_approver: form.expense_approver || null,
 			});
-			toast.success(__("Expense claim submitted"));
+			toast.success(__("La note de frais a été envoyée à votre manager pour validation"));
 		}
 		reset();
 		open.value = false;
@@ -171,7 +210,7 @@ defineExpose({ openDraft });
 	<Dialog
 		v-model="open"
 		:options="{
-			title: editing ? __('Edit expense claim') : __('New expense claim'),
+			title: editing ? __('Modifier la note de frais') : __('Nouvelle demande'),
 			size: '3xl',
 		}"
 	>
@@ -179,13 +218,13 @@ defineExpose({ openDraft });
 			<div class="space-y-4">
 				<FormControl
 					type="select"
-					:label="__('Approver')"
+					:label="__('Approbateur')"
 					:options="approverOptions"
 					v-model="form.expense_approver"
 				/>
 
 				<div class="space-y-2">
-					<div class="text-xs font-medium text-ink-gray-6">{{ __("Expenses") }}</div>
+					<div class="text-xs font-medium text-ink-gray-6">{{ __("Dépenses") }}</div>
 					<div
 						v-for="(row, idx) in form.expenses"
 						:key="idx"
@@ -201,7 +240,7 @@ defineExpose({ openDraft });
 						<div class="col-span-2">
 							<FormControl
 								type="select"
-								:label="__('Type')"
+								:label="__('Type de frais')"
 								:options="typeOptions"
 								v-model="row.expense_type"
 							/>
@@ -216,7 +255,7 @@ defineExpose({ openDraft });
 						<div class="col-span-2">
 							<FormControl
 								type="number"
-								:label="__('Amount')"
+								:label="__('Montant')"
 								v-model="row.amount"
 							/>
 						</div>
@@ -228,14 +267,14 @@ defineExpose({ openDraft });
 										row.receipt_file
 											? row.receipt_file.name
 											: row.receipt
-												? __("Receipt attached")
-												: __("Receipt")
+												? __("Justificatif joint")
+												: __("Justificatif")
 									}}
 								</span>
 								<span
 									v-if="!row.receipt && !row.receipt_file"
 									class="text-xs text-red-600 font-medium"
-									:title="__('Receipt is required for submission')"
+									:title="__('Un justificatif est requis pour envoyer la note')"
 								>
 									*
 								</span>
@@ -250,7 +289,7 @@ defineExpose({ openDraft });
 								v-if="row.receipt || row.receipt_file"
 								variant="ghost"
 								theme="red"
-								:title="__('Remove receipt')"
+								:title="__('Retirer le justificatif')"
 								@click="clearReceipt(idx)"
 							>
 								<X class="h-3 w-3" />
@@ -265,12 +304,12 @@ defineExpose({ openDraft });
 
 					<Button variant="subtle" @click="addRow">
 						<template #prefix><Plus class="h-4 w-4" /></template>
-						{{ __("Add line") }}
+						{{ __("Ajouter une ligne") }}
 					</Button>
 				</div>
 
 				<div class="flex items-center justify-end gap-2 border-t pt-3 text-sm">
-					<span class="text-ink-gray-5">{{ __("Total claimed") }}</span>
+					<span class="text-ink-gray-5">{{ __("Total déclaré") }}</span>
 					<span class="text-base font-semibold text-ink-gray-9">
 						{{ formatNumber(total) }}
 					</span>
@@ -281,15 +320,23 @@ defineExpose({ openDraft });
 		</template>
 		<template #actions>
 			<div class="flex justify-end gap-2">
-				<Button @click="open = false">{{ __("Cancel") }}</Button>
+				<Button @click="open = false">{{ __("Annuler") }}</Button>
+				<Button
+					variant="subtle"
+					:loading="saving"
+					:disabled="!canSaveDraft"
+					@click="saveDraft"
+				>
+					{{ __("Sauvegarder") }}
+				</Button>
 				<Button
 					variant="solid"
 					:loading="saving"
-					:disabled="!canSaveDraft"
+					:disabled="!canSubmit"
 					@click="submit"
-					:title="!canSaveDraft && form.expenses.some((r) => !r.receipt && !r.receipt_file) ? __('Receipts are required to submit, but not to save as draft') : ''"
+					:title="!canSubmit && form.expenses.some((r) => !r.receipt && !r.receipt_file) ? __('Les justificatifs sont requis pour envoyer la note') : ''"
 				>
-					{{ editing ? __("Save claim") : __("Create draft") }}
+					{{ __("Envoyer pour validation") }}
 				</Button>
 			</div>
 		</template>

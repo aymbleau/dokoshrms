@@ -41,6 +41,12 @@ function canEdit(claim) {
 	return claim.approval_status === "Draft" && !claim.status?.includes("Cancel");
 }
 
+// A claim is "pending approval" when it's a draft with an approver assigned,
+// meaning it has been sent to the manager and awaits their decision.
+function isPendingApproval(claim) {
+	return claim.approval_status === "Draft" && claim.expense_approver;
+}
+
 function editClaim(claim) {
 	claimDialog.value?.openDraft(claim.name);
 }
@@ -63,7 +69,7 @@ async function withdraw(claim) {
 				<AppBackButton to="{ name: 'Home' }" class="mr-2" />
 				<Button variant="solid" :disabled="!hasEmployee" @click="showDialog = true">
 					<template #prefix><Plus class="h-4 w-4" /></template>
-					{{ __("New claim") }}
+					{{ __("Nouvelle demande") }}
 				</Button>
 			</template>
 		</BHeader>
@@ -133,7 +139,9 @@ async function withdraw(claim) {
 							</div>
 						</div>
 						<div class="flex items-center gap-2">
-							<StatusBadge :status="claim.approval_status || claim.status" />
+							<StatusBadge
+								:status="isPendingApproval(claim) ? __('En attente de validation') : (claim.approval_status || claim.status)"
+							/>
 							<!-- Editing a draft reuses the same dialog: the server keeps
 							     every Expense in DRAFT until the claim is submitted, which
 							     is what makes the lines still editable. -->
