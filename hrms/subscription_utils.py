@@ -71,12 +71,12 @@ def subscription_updated(app: str, plan: str):
 
 
 def set_hrms_as_default_app(*args):
-	if not frappe.get_system_settings("default_app"):
+	if is_hr_only_site() and not frappe.get_system_settings("default_app"):
 		frappe.db.set_single_value("System Settings", "default_app", "hrms")
 
 
-def is_new_hr_site() -> bool:
-	return bool(frappe.conf.sk_hrms) and "frappe" not in get_setup_wizard_completed_apps()
+def is_hr_only_site() -> bool:
+	return bool(frappe.conf.sk_hrms and not (frappe.conf.sk_erpnext_smb or frappe.conf.sk_erpnext))
 
 
 def update_erpnext_access(user_input: dict | None):

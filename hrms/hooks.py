@@ -4,16 +4,16 @@ app_publisher = "Frappe Technologies Pvt. Ltd."
 app_description = "Modern HR and Payroll Software"
 app_email = "contact@frappe.io"
 app_license = "GNU General Public License (v3)"
-required_apps = ["erpnext"]
-source_link = "http://gitlab.com/dokos/hrms"
-app_logo_url = "/assets/hrms/images/dokos-hr-logo.svg"
+required_apps = ["frappe/erpnext"]
+source_link = "http://github.com/frappe/hrms"
+app_logo_url = "/assets/hrms/images/frappe-hr-logo.svg"
 app_home = "/desk/hr-setup"
 
 add_to_apps_screen = [
 	{
 		"name": "hrms",
-		"logo": "/assets/hrms/images/dokos-hr-logo.svg",
-		"title": "HR",
+		"logo": "/assets/hrms/images/frappe-hr-logo.svg",
+		"title": "Frappe HR",
 		"route": app_home,
 		"setup_wizard_text": "Let's build a workplace your team will love.",
 		"has_permission": "hrms.hr.utils.check_app_permission",
@@ -120,7 +120,10 @@ after_migrate = "hrms.setup.update_select_perm_after_install"
 
 setup_wizard_requires = "assets/hrms/js/setup_wizard.js"
 setup_wizard_stages = "hrms.setup_wizard.get_setup_stages"
-setup_wizard_complete = "hrms.subscription_utils.update_erpnext_access"
+setup_wizard_complete = [
+	"hrms.subscription_utils.update_erpnext_access",
+	"hrms.subscription_utils.set_hrms_as_default_app",
+]
 
 extend_bootinfo = "hrms.utils.extend_bootinfo"
 
