@@ -559,8 +559,34 @@ def get_expense_claims(
 	approver_id: str | None = None,
 	for_approval: bool = False,
 	limit: int | None = None,
+	page: int | None = None,
+	page_size: int | None = None,
+	search: str | None = None,
+	status_filter: str | None = None,
+	receipt_filter: str | None = None,
+	sort_by: str | None = None,
+	sort_order: str | None = None,
 ) -> list[dict]:
 	filters = get_filters("Expense Claim", employee, approver_id, for_approval)
+
+	# For personal list (not for_approval), include cancelled (docstatus=2) notes
+	# The user should see all their own claims including cancelled ones
+	if not for_approval:
+		# Remove the docstatus != 2 filter that get_filters adds by default
+		# We want to include all docstatus for personal list
+		filters.docstatus = ("!=", -1)  # Include all docstatus (0, 1, 2)
+	else:
+		# For manager approval queue, keep the original logic (docstatus=0)
+		pass
+
+	# Search on note name
+	if search:
+		filters.name = ["like", f"%{search}%"]
+
+	# Filter by status (uses the business status field)
+	if status_filter and status_filter != "all":
+		filters.status = status_filter
+
 	fields = [
 		"`tabExpense Claim`.name",
 		"`tabExpense Claim`.posting_date",
@@ -574,6 +600,7 @@ def get_expense_claims(
 		"`tabExpense Claim`.posting_date",
 		"`tabExpense Claim`.company",
 		"`tabExpense Claim`.creation",
+		"`tabExpense Claim`.remark",
 		"`tabExpense Claim Detail`.expense_type",
 		{"COUNT": "`tabExpense Claim Detail`.expense_type", "as": "total_expenses"},
 	]
@@ -581,18 +608,62 @@ def get_expense_claims(
 	if workflow_state_field := get_workflow_state_field("Expense Claim"):
 		fields.append(workflow_state_field)
 
+	# Determine sorting
+	order_by = "`tabExpense Claim`.posting_date desc"
+	if sort_by:
+		valid_sort_fields = {
+			"posting_date": "`tabExpense Claim`.posting_date",
+			"total_claimed_amount": "`tabExpense Claim`.total_claimed_amount",
+			"name": "`tabExpense Claim`.name",
+			"status": "`tabExpense Claim`.status",
+		}
+		sort_field = valid_sort_fields.get(sort_by)
+		if sort_field:
+			sort_order = sort_order or "desc"
+			order_by = f"{sort_field} {sort_order}"
+
+	# Pagination
+	page = page or 1
+	page_size = page_size or 50
+	start = (page - 1) * page_size
+
 	claims = frappe.get_list(
 		"Expense Claim",
 		fields=fields,
 		filters=filters,
-		order_by="`tabExpense Claim`.posting_date desc",
+		order_by=order_by,
 		group_by="`tabExpense Claim`.name",
-		limit=limit,
+		start=start,
+		page_length=page_size,
 	)
 
-	if workflow_state_field:
+	# Compute has_missing_receipts for each claim
+	# A claim has missing receipts if any of its lines has an Expense with empty receipt
+	if claims:
+		claim_names = [c["name"] for c in claims]
+		missing_receipt_claims = set(
+			frappe.db.sql_list("""
+				SELECT DISTINCT ecd.parent
+				FROM `tabExpense Claim Detail` ecd
+				INNER JOIN `tabExpense` e ON ecd.expense = e.name
+				WHERE ecd.parent IN %(claim_names)s
+				AND (e.receipt IS NULL OR e.receipt = '')
+			""", {"claim_names": tuple(claim_names)})
+		)
+
+		for claim in claims:
+			claim["has_missing_receipts"] = claim["name"] in missing_receipt_claims
+
+	if workflow_state_field := get_workflow_state_field("Expense Claim"):
 		for claim in claims:
 			claim["workflow_state_field"] = workflow_state_field
+
+	# Apply receipt filter (all, missing, complete)
+	if receipt_filter and receipt_filter != "all":
+		if receipt_filter == "missing":
+			claims = [c for c in claims if c.get("has_missing_receipts")]
+		elif receipt_filter == "complete":
+			claims = [c for c in claims if not c.get("has_missing_receipts")]
 
 	return claims
 

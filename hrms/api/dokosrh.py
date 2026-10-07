@@ -187,6 +187,10 @@ def _fe12_receipt_upload(idx: int, line: dict) -> tuple[str, bytes] | None:
 
 	Multipart ``receipt_<idx>`` is what the SPA sends. The base64 form keeps the
 	endpoint callable from tests and other clients without a second request.
+
+	Existing receipt URLs (strings starting with http://, https://, or /) are
+	not new uploads; they are returned as-is by the frontend and should be
+	ignored here.
 	"""
 	request = getattr(frappe.local, "request", None)
 	upload = (getattr(request, "files", None) or {}).get(f"receipt_{idx}")
@@ -196,7 +200,11 @@ def _fe12_receipt_upload(idx: int, line: dict) -> tuple[str, bytes] | None:
 	raw = line.get("receipt")
 	if not raw:
 		return None
+
+	# If it's a string that looks like a URL, it's an existing receipt, not a new upload
 	if isinstance(raw, str):
+		if raw.startswith(("http://", "https://", "/")):
+			return None
 		file_name, _, encoded = raw.partition("|")
 		content = encoded or ""
 	else:
@@ -476,10 +484,13 @@ def create_expense_claim_ex(
 	company = frappe.db.get_value("Employee", employee, "company")
 	lines = _fe12_lines(expenses)
 
-	# Resolve approver if not saving as draft
+	# Resolve approver if not saving as draft.
+	# An explicitly provided approver satisfies the mandatory requirement on its
+	# own, so the HR Settings validation must only run when no approver was
+	# given (lazy `or`): validating unconditionally first would throw even
+	# though the caller already supplied one.
 	if not save_draft:
-		mandatory_approver = _validate_expense_approver_or_throw(employee)
-		resolved_approver = expense_approver or mandatory_approver
+		resolved_approver = expense_approver or _validate_expense_approver_or_throw(employee)
 	else:
 		resolved_approver = None
 

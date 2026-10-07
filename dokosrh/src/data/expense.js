@@ -1,10 +1,32 @@
 import { createResource } from "frappe-ui";
+import { reactive } from "vue";
 import { session } from "@/data/session";
 
 // The current employee's own expense claims.
+// Filters are reactive; call myClaims.fetch() after changing them to refresh.
+export const expenseClaimFilters = reactive({
+	search: "",
+	status_filter: "all",
+	receipt_filter: "all",
+	sort_by: "posting_date",
+	sort_order: "desc",
+	page: 1,
+	page_size: 50,
+});
+
 export const myClaims = createResource({
 	url: "hrms.api.get_expense_claims",
-	makeParams: () => ({ employee: session.employee?.name, limit: 50 }),
+	makeParams: () => ({
+		employee: session.employee?.name,
+		limit: 50,
+		search: expenseClaimFilters.search,
+		status_filter: expenseClaimFilters.status_filter,
+		receipt_filter: expenseClaimFilters.receipt_filter,
+		sort_by: expenseClaimFilters.sort_by,
+		sort_order: expenseClaimFilters.sort_order,
+		page: expenseClaimFilters.page,
+		page_size: expenseClaimFilters.page_size,
+	}),
 });
 
 // Pending / approved / total summary for the current employee.
@@ -26,8 +48,9 @@ export const expenseApprovalDetails = createResource({
 	makeParams: () => ({ employee: session.employee?.name }),
 });
 
-export function fetchExpenseData() {
+export function fetchExpenseData(filters = {}) {
 	if (!session.employee?.name) return;
+	Object.assign(expenseClaimFilters, filters);
 	myClaims.fetch();
 	claimSummary.fetch();
 	expenseApprovalDetails.fetch();
