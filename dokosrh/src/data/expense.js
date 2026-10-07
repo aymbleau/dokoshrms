@@ -54,7 +54,7 @@ export const claimLines = createResource({
  * /api/method/upload_file would leave an orphan File and blob behind whenever
  * the transaction failed, which is precisely what the design rules out.
  */
-async function postClaim(method, params) {
+async function postClaim(method, params, originalExpenses) {
 	const body = new FormData();
 	body.append("expenses", JSON.stringify(params.expenses));
 
@@ -64,7 +64,8 @@ async function postClaim(method, params) {
 	}
 	if (params.cost_center) body.append("cost_center", params.cost_center);
 
-	params.expenses.forEach((row, idx) => {
+	// Use originalExpenses (with receipt_file) for multipart upload
+	originalExpenses.forEach((row, idx) => {
 		if (row.receipt_file) {
 			body.append(`receipt_${idx}`, row.receipt_file, row.receipt_file.name);
 		}
@@ -108,7 +109,16 @@ export function createClaim({ expenses, expense_approver, cost_center }) {
 		expenses: serialisableLines(expenses),
 		expense_approver,
 		cost_center,
-	});
+	}, expenses);
+}
+
+export function createDraftClaim({ expenses, expense_approver, cost_center }) {
+	return postClaim("hrms.api.dokosrh.create_expense_claim_ex", {
+		expenses: serialisableLines(expenses),
+		expense_approver,
+		cost_center,
+		save_draft: true,
+	}, expenses);
 }
 
 export function updateClaim({ name, expenses, expense_approver }) {
@@ -116,7 +126,7 @@ export function updateClaim({ name, expenses, expense_approver }) {
 		name,
 		expenses: serialisableLines(expenses),
 		expense_approver,
-	});
+	}, expenses);
 }
 
 export { withdrawRequest } from "@/data/requests";
