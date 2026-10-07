@@ -98,6 +98,46 @@ class TestFE16ManagerExpenseApproval(FrappeTestCase):
 			for role in IN_SCOPE_ROLES
 		}
 
+		# Ensure the "Travel" Expense Claim Type has an account for _Test Company 3
+		# so that GL entries can be created and the test reaches the accounting journal error.
+		company = company_name  # _Test Company 3
+		expense_account = frappe.db.get_value(
+			"Account", {"account_name": "Travel Expenses", "company": company, "is_group": 0}
+		)
+		if not expense_account:
+			parent_account = frappe.db.get_value(
+				"Account", {"account_name": "Indirect Expenses", "company": company, "is_group": 1}
+			) or frappe.db.get_value(
+				"Account", {"root_type": "Expense", "company": company, "is_group": 1}, order_by="lft"
+			)
+			if parent_account:
+				expense_account = frappe.get_doc(
+					{
+						"doctype": "Account",
+						"account_name": "Travel Expenses",
+						"company": company,
+						"parent_account": parent_account,
+						"account_type": "Expense Account",
+						"root_type": "Expense",
+					}
+				).insert(ignore_permissions=True).name
+
+		if expense_account:
+			if not frappe.db.exists("Expense Claim Type", {"expense_type": "Travel"}):
+				ect = frappe.get_doc(
+					{
+						"doctype": "Expense Claim Type",
+						"expense_type": "Travel",
+					}
+				)
+				ect.insert(ignore_permissions=True)
+			else:
+				ect = frappe.get_doc("Expense Claim Type", {"expense_type": "Travel"})
+
+			if not frappe.db.exists("Expense Claim Account", {"parent": ect.name, "company": company}):
+				ect.append("accounts", {"company": company, "default_account": expense_account})
+				ect.save(ignore_permissions=True)
+
 		# Committed so the User/Employee fixtures outlive the per-test rollback,
 		# exactly as the FE-15 suite does.
 		frappe.db.commit()  # nosemgrep
