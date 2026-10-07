@@ -211,6 +211,10 @@ Workspaces and sidebars (desk navigation JSON)
   `"links": []` leaves every card of the page empty (ft-pr-5349 / MR !2876 wiped the 37 links
   of the Payroll workspace, France Payroll Notice block aside)
   -> HERE (TestWorkspaceNavigationJsonDokos)
+- the Payroll workspace keeps the France Payroll Notice custom block and its card sections.
+  Upstream's `content` replaces them with onboarding + number cards only, which leaves no card
+  for the check above to miss: ft-pr-5389 / MR !2909 dropped the notice, every card and all 35
+  links together  -> HERE (TestWorkspaceNavigationJsonDokos.test_payroll_workspace_keeps_fork_layout)
 - sidebars live in the app-level hrms/workspace_sidebar/ folder (Workspace Sidebar doctype).
   Upstream's per-module `<module>/sidebar/<name>/<name>.json` files are `Sidebar` documents, a
   doctype Dodock does not ship: they are never imported, and resolving their "deleted by us"
@@ -234,9 +238,12 @@ Desk navigation (hrms/workspace_sidebar, hrms/desktop_icon)
 - v5 ships its sidebars as app-level "Workspace Sidebar" files and its module tiles as
   "Desktop Icon" files, under the two modules of modules.txt (HR, Payroll). Upstream develop
   moved to per-module `<module>/sidebar/` "Sidebar" files and a `dock/` "Dock" file, doctypes
-  the v5 framework does not have. A backport that edits those files conflicts as
-  "deleted by us" and the automatic resolution re-creates them whole (ft-pr-5343 / MR !2875
-  added ten, in eight directories that are not modules)
+  the v5 framework did not have. Dodock v5-dev now imports an app-rooted `dock/` and
+  `<module>/sidebar/`, but hrms is not converted yet: upstream's Dock links to Sidebars of
+  modules hrms does not have (HR Setup, Leaves, ...). A backport that edits those files
+  conflicts as "deleted by us" and the automatic resolution re-creates them whole
+  (ft-pr-5343 / MR !2875 added ten, in eight directories that are not modules; ft-pr-5389 /
+  MR !2909 added the Dock plus 70 workspace, sidebar and onboarding files in those directories)
   -> HERE (TestWorkspaceNavigationJsonDokos.test_no_upstream_module_level_sidebar_documents,
   test_no_upstream_dock_document)
 - modules.txt stays on HR + Payroll, and every Workspace lives under one of those two module
@@ -1857,6 +1864,25 @@ class TestWorkspaceNavigationJsonDokos(FrappeTestCase):
 
 		self.assertEqual(
 			orphans, [], "workspace cards without a Card Break section in `links`: " + ", ".join(orphans)
+		)
+
+	def test_payroll_workspace_keeps_fork_layout(self):
+		import json
+
+		with open(
+			os.path.join(self.APP_ROOT, "payroll", "workspace", "payroll", "payroll.json"), encoding="utf-8"
+		) as f:
+			workspace = json.load(f)
+		content = json.loads(workspace.get("content") or "[]")
+
+		custom_blocks = [
+			b["data"].get("custom_block_name") for b in content if b.get("type") == "custom_block"
+		]
+		self.assertIn("France Payroll Notice", custom_blocks)
+		self.assertTrue([b for b in content if b.get("type") == "card"], "Payroll workspace lost its cards")
+		self.assertTrue(
+			[link for link in workspace.get("links", []) if link.get("type") == "Link"],
+			"Payroll workspace lost its links",
 		)
 
 	def test_no_upstream_module_level_sidebar_documents(self):
