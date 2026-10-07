@@ -56,6 +56,13 @@ class TestFE15ManagerApproval(HRMSTestSuite):
 		super().setUpClass()
 		frappe.set_user("Administrator")
 
+		# Ensure the test leave type exists (parallel CI shards may run this
+		# before TestLeaveApplication.setUp() which normally creates it).
+		if not frappe.db.exists("Leave Type", LEAVE_TYPE):
+			frappe.get_doc(
+				{"doctype": "Leave Type", "leave_type_name": LEAVE_TYPE, "include_holiday": True}
+			).insert(ignore_permissions=True)
+
 		# "Employee" + "Manager" is the production profile reported for the bug.
 		cls.manager_user = "fe15_approval_manager@example.com"
 		cls.report_user = "fe15_approval_report@example.com"
