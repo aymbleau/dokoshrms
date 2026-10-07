@@ -21,6 +21,7 @@ import RecordFigures from "@/components/record/RecordFigures.vue";
 import RecordHero from "@/components/record/RecordHero.vue";
 import RecordRelatedPanel from "@/components/record/RecordRelatedPanel.vue";
 import RecordSections from "@/components/record/RecordSections.vue";
+import RecordWorkflowActions from "@/components/record/RecordWorkflowActions.vue";
 import { fetchRecord, recordFigures, recordResource, saveRecord } from "@/data/record";
 import { areaOfDoctype } from "@/data/palette";
 import { recordView } from "@/data/recordViews";
@@ -278,6 +279,13 @@ watch(
 				:server-figures="recordFigures.data || {}"
 				:currency="values.currency"
 				:loading="recordResource.loading"
+			/>
+
+			<RecordWorkflowActions
+				v-if="!bespokePage && doctype === 'Expense Claim'"
+				:record="record"
+				:values="values"
+				:reload="() => recordResource.reload()"
 			/>
 
 			<!-- Bespoke page: main content + activity sidebar -->

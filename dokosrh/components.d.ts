@@ -79,6 +79,7 @@ declare module 'vue' {
     RecordSection: typeof import('./src/components/record/RecordSection.vue')['default']
     RecordSections: typeof import('./src/components/record/RecordSections.vue')['default']
     RecordSignature: typeof import('./src/components/record/RecordSignature.vue')['default']
+    RecordWorkflowActions: typeof import('./src/components/record/RecordWorkflowActions.vue')['default']
     RecruitmentDashboard: typeof import('./src/components/recruitment/RecruitmentDashboard.vue')['default']
     ReportsTab: typeof import('./src/components/analytics/ReportsTab.vue')['default']
     ResourceFormDialog: typeof import('./src/components/area/ResourceFormDialog.vue')['default']
