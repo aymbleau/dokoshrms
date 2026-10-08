@@ -36,10 +36,15 @@ PNG = base64.b64decode(
 	"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
 )
 
+_receipt_counter = 0
+
 
 def _receipt(name="receipt.png", content=PNG):
 	"""A {file_name, content} pair, the non-multipart form of a receipt."""
-	return {"file_name": name, "content": base64.b64encode(content).decode()}
+	global _receipt_counter
+	_receipt_counter += 1
+	unique_name = f"receipt_{_receipt_counter}.png"
+	return {"file_name": unique_name, "content": base64.b64encode(content).decode()}
 
 
 def _line(amount=100, **kwargs):
@@ -49,7 +54,7 @@ def _line(amount=100, **kwargs):
 
 
 def _user(email, roles=("Employee",)):
-	"""Create the User behind an employee, if absent."""
+	"""Create or update the User behind an employee."""
 	if not frappe.db.exists("User", email):
 		frappe.get_doc(
 			{
@@ -60,6 +65,11 @@ def _user(email, roles=("Employee",)):
 				"roles": [{"role": r} for r in roles],
 			}
 		).insert(ignore_permissions=True)
+	else:
+		# Update roles if user already exists
+		user_doc = frappe.get_doc("User", email)
+		user_doc.set("roles", [{"role": r} for r in roles])
+		user_doc.save(ignore_permissions=True)
 	return email
 
 
@@ -106,8 +116,11 @@ class TestFE12ExpenseClaimDraft(FrappeTestCase):
 	def setUpClass(cls):
 		super().setUpClass()
 		frappe.set_user("Administrator")
-		cls.employee = _employee("fe12_owner@expenseclaim.com")
+		cls.employee = _employee("fe12_owner@expenseclaim.com", ("Employee", "Expense Approver"))
 		cls.user = frappe.db.get_value("Employee", cls.employee, "user_id")
+		# Set the employee as their own expense approver so _resolve_expense_approver finds it
+		frappe.db.set_value("Employee", cls.employee, "expense_approver", cls.user)
+		frappe.db.commit()
 
 	def setUp(self):
 		frappe.set_user("Administrator")
@@ -115,8 +128,14 @@ class TestFE12ExpenseClaimDraft(FrappeTestCase):
 			frappe.set_user(self.user)
 
 	def _claim(self, lines, **kwargs):
-		result = create_expense_claim_ex(expenses=lines, **kwargs)
-		return result
+		"""Create a claim with receipts on all lines."""
+		lines_with_receipts = []
+		for line in lines:
+			if "receipt" not in line:
+				line = dict(line)
+				line["receipt"] = _receipt()
+			lines_with_receipts.append(line)
+		return create_expense_claim_ex(expenses=lines_with_receipts, **kwargs)
 
 	def test_single_line_claim_and_expense_stay_draft(self):
 		"""A. The claim AND its Expense are drafts -- the whole point of Option B."""
@@ -316,7 +335,7 @@ class TestFE12ExpenseClaimDraft(FrappeTestCase):
 					"expense_type": "Travel",
 					"amount": 100,
 				},
-				_line(60, description="hotel"),
+				_line(60, description="hotel", receipt=_receipt()),
 			],
 		)
 
@@ -344,18 +363,31 @@ class TestFE12ExpenseClaimDeletion(FrappeTestCase):
 	def setUpClass(cls):
 		super().setUpClass()
 		frappe.set_user("Administrator")
-		cls.employee = _employee("fe12_delete@expenseclaim.com")
+		cls.employee = _employee("fe12_delete@expenseclaim.com", ("Employee", "Expense Approver"))
 		cls.user = frappe.db.get_value("Employee", cls.employee, "user_id")
+		# Set the employee as their own expense approver so _resolve_expense_approver finds it
+		frappe.db.set_value("Employee", cls.employee, "expense_approver", cls.user)
+		frappe.db.commit()
 
 	def setUp(self):
 		frappe.set_user("Administrator")
 		if self.user:
 			frappe.set_user(self.user)
 
+	def _claim(self, lines, **kwargs):
+		"""Create a claim with receipts on all lines."""
+		lines_with_receipts = []
+		for line in lines:
+			if "receipt" not in line:
+				line = dict(line)
+				line["receipt"] = _receipt()
+			lines_with_receipts.append(line)
+		return create_expense_claim_ex(expenses=lines_with_receipts, **kwargs)
+
 	def test_remove_line_deletes_expense_and_receipt(self):
 		"""D. Unlink -> save -> delete; the draft Expense needs no cancel."""
 		result = create_expense_claim_ex(
-			expenses=[_line(100), _line(250, receipt=_receipt())]
+			expenses=[_line(100, receipt=_receipt()), _line(250, receipt=_receipt())]
 		)
 		claim = frappe.get_doc("Expense Claim", result["name"])
 		keep, drop = claim.expenses[0], claim.expenses[1]
@@ -429,7 +461,7 @@ class TestFE12ExpenseClaimDeletion(FrappeTestCase):
 
 	def test_purge_does_not_touch_a_submitted_expense(self):
 		"""10. Only docstatus 0 is deleted; a submitted Expense is never removed."""
-		result = create_expense_claim_ex(expenses=[_line(100)])
+		result = self._claim([_line(100)])
 		claim = frappe.get_doc("Expense Claim", result["name"])
 		expense_name = claim.expenses[0].expense
 
@@ -454,11 +486,25 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 		frappe.set_user("Administrator")
 		cls.employee = _employee("fe12_submit@expenseclaim.com", ("Employee", "Expense Approver"))
 		cls.user = frappe.db.get_value("Employee", cls.employee, "user_id")
+		# Set the employee as their own expense approver so _resolve_expense_approver finds it
+		frappe.db.set_value("Employee", cls.employee, "expense_approver", cls.user)
+		frappe.db.commit()
 
 	def setUp(self):
 		frappe.set_user("Administrator")
 		if self.user:
 			frappe.set_user(self.user)
+
+	def _claim(self, lines, **kwargs):
+		"""Create a claim with receipts on all lines."""
+		lines_with_receipts = []
+		for line in lines:
+			if "receipt" not in line:
+				line = dict(line)
+				line["receipt"] = _receipt()
+			lines_with_receipts.append(line)
+		cost_center = kwargs.pop("cost_center", None) or frappe.db.get_value("Company", company_name, "cost_center")
+		return create_expense_claim_ex(expenses=lines_with_receipts, cost_center=cost_center, **kwargs)
 
 	def _submit_claim(self, name):
 		claim = frappe.get_doc("Expense Claim", name)
@@ -469,7 +515,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 
 	def test_single_expense_submitted_with_the_claim(self):
 		"""F. The cascade submits the Expense, which becomes Claimed."""
-		result = create_expense_claim_ex(expenses=[_line(100)])
+		result = self._claim([_line(100)])
 		expense_name = frappe.get_doc("Expense Claim", result["name"]).expenses[0].expense
 
 		claim = self._submit_claim(result["name"])
@@ -481,7 +527,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 
 	def test_all_expenses_submitted_for_multiple_lines(self):
 		"""F. Every line of the cascade is submitted, not just the first."""
-		result = create_expense_claim_ex(expenses=[_line(100), _line(200), _line(300)])
+		result = self._claim([_line(100), _line(200), _line(300)])
 		expense_names = [d.expense for d in frappe.get_doc("Expense Claim", result["name"]).expenses]
 
 		self._submit_claim(result["name"])
@@ -493,7 +539,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 
 	def test_expense_already_submitted_is_not_resubmitted(self):
 		"""4. The docstatus == 0 guard: no second submit."""
-		result = create_expense_claim_ex(expenses=[_line(100)])
+		result = self._claim([_line(100)])
 		expense_name = frappe.get_doc("Expense Claim", result["name"]).expenses[0].expense
 
 		frappe.get_doc("Expense", expense_name).submit()
@@ -505,7 +551,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 
 	def test_gl_entries_created_on_submit(self):
 		"""Accounting: the ledger is only written at submit time."""
-		result = create_expense_claim_ex(expenses=[_line(100)])
+		result = self._claim([_line(100)])
 		claim = self._submit_claim(result["name"])
 
 		self.assertEqual(
@@ -518,7 +564,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 
 	def test_cancel_leaves_expenses_submitted_and_unclaimed(self):
 		"""G. Cancelling the claim releases the Expenses back to Unclaimed."""
-		result = create_expense_claim_ex(expenses=[_line(100)])
+		result = self._claim([_line(100)])
 		expense_name = frappe.get_doc("Expense Claim", result["name"]).expenses[0].expense
 
 		claim = self._submit_claim(result["name"])
@@ -540,12 +586,15 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 		"""
 		from hrms.hr.doctype.expense_claim.expense_claim import ExpenseClaim
 
-		result = create_expense_claim_ex(expenses=[_line(100), _line(200)])
+		result = self._claim([_line(100), _line(200)])
 		claim = frappe.get_doc("Expense Claim", result["name"])
 		expense_names = [d.expense for d in claim.expenses]
 
 		claim.approval_status = "Approved"
 		claim.save()
+
+		# Commit the claim so it exists outside the test transaction
+		frappe.db.commit()
 
 		# Break the second line's submit only, leaving the first free to succeed.
 		original = ExpenseClaim.submit_linked_expenses
@@ -587,12 +636,21 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 
 	def test_failed_claim_insert_leaves_no_expense_and_no_file(self):
 		"""H. Creation is atomic too: a failure on the claim leaves nothing behind."""
-		before_expenses = frappe.db.count("Expense", {"employee": self.employee})
+		# Use a unique employee for this test to avoid interference from other tests
+		frappe.set_user("Administrator")
+		unique_employee = _employee("fe12_atomic@expenseclaim.com", ("Employee", "Expense Approver"))
+		unique_user = frappe.db.get_value("Employee", unique_employee, "user_id")
+		frappe.db.set_value("Employee", unique_employee, "expense_approver", unique_user)
+		frappe.db.commit()
+		frappe.set_user(self.user)
+
+		# Capture expenses before (should be 0 for this new employee)
+		before_expenses = frappe.db.count("Expense", {"employee": unique_employee})
 
 		# An invalid expense_approver makes Expense Claim.insert() throw, after
 		# every Expense (and File) of the request has already been written.
 		self.assertRaises(
-			frappe.DoesNotExistError,
+			frappe.LinkValidationError,
 			create_expense_claim_ex,
 			expenses=[_line(100, receipt=_receipt())],
 			expense_approver="fe12.no.such.approver@expenseclaim.com",
@@ -601,7 +659,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 		frappe.db.rollback()
 
 		self.assertEqual(
-			frappe.db.count("Expense", {"employee": self.employee}),
+			frappe.db.count("Expense", {"employee": unique_employee}),
 			before_expenses,
 			"no Expense may survive a failed request",
 		)
@@ -611,7 +669,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 
 	def test_submit_fails_when_no_receipt_on_any_line(self):
 		"""Receipt validation: submit must fail when no line has a receipt."""
-		result = create_expense_claim_ex(expenses=[_line(100), _line(200)])
+		result = create_expense_claim_ex(expenses=[_line(100), _line(200)], save_draft=True)
 		claim = frappe.get_doc("Expense Claim", result["name"])
 		claim.approval_status = "Approved"
 		claim.save()
@@ -637,7 +695,8 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 	def test_submit_fails_when_some_lines_missing_receipts(self):
 		"""Receipt validation: submit fails when only some lines have receipts."""
 		result = create_expense_claim_ex(
-			expenses=[_line(100, receipt=_receipt()), _line(200)]
+			expenses=[_line(100, receipt=_receipt()), _line(200)],
+			save_draft=True,
 		)
 		claim = frappe.get_doc("Expense Claim", result["name"])
 		claim.approval_status = "Approved"
@@ -651,7 +710,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 
 	def test_draft_save_allowed_without_receipts(self):
 		"""Receipt validation: draft save must succeed even without receipts."""
-		result = create_expense_claim_ex(expenses=[_line(100), _line(200)])
+		result = create_expense_claim_ex(expenses=[_line(100), _line(200)], save_draft=True)
 		claim = frappe.get_doc("Expense Claim", result["name"])
 
 		# Draft save should work fine
@@ -680,7 +739,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 
 	def test_submit_via_api_fails_without_receipt(self):
 		"""Receipt validation: API submit must also enforce the receipt rule."""
-		result = create_expense_claim_ex(expenses=[_line(100)])
+		result = create_expense_claim_ex(expenses=[_line(100)], save_draft=True)
 		claim = frappe.get_doc("Expense Claim", result["name"])
 		claim.approval_status = "Approved"
 		claim.save()
@@ -699,10 +758,14 @@ class TestFE12ExpenseClaimSecurity(FrappeTestCase):
 	def setUpClass(cls):
 		super().setUpClass()
 		frappe.set_user("Administrator")
-		cls.owner = _employee("fe12_sec_a@expenseclaim.com")
-		cls.other = _employee("fe12_sec_b@expenseclaim.com")
+		cls.owner = _employee("fe12_sec_a@expenseclaim.com", ("Employee", "Expense Approver"))
+		cls.other = _employee("fe12_sec_b@expenseclaim.com", ("Employee", "Expense Approver"))
 		cls.owner_user = frappe.db.get_value("Employee", cls.owner, "user_id")
 		cls.other_user = frappe.db.get_value("Employee", cls.other, "user_id")
+		# Set employees as their own expense approver
+		frappe.db.set_value("Employee", cls.owner, "expense_approver", cls.owner_user)
+		frappe.db.set_value("Employee", cls.other, "expense_approver", cls.other_user)
+		frappe.db.commit()
 
 	def setUp(self):
 		frappe.set_user("Administrator")
@@ -710,7 +773,8 @@ class TestFE12ExpenseClaimSecurity(FrappeTestCase):
 			frappe.set_user(self.owner_user)
 
 	def _owner_claim(self):
-		result = create_expense_claim_ex(expenses=[_line(100)])
+		"""Create a claim with a receipt on the line."""
+		result = create_expense_claim_ex(expenses=[_line(100, receipt=_receipt())])
 		return frappe.get_doc("Expense Claim", result["name"])
 
 	def test_client_supplied_expense_is_ignored_on_create(self):

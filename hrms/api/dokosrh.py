@@ -500,6 +500,11 @@ def create_expense_claim_ex(
 	if not save_draft:
 		_validate_receipts_or_throw(lines)
 
+	# Ensure each line has a cost_center for the Expense
+	for line in lines:
+		if not line.get("cost_center"):
+			line["cost_center"] = cost_center or frappe.db.get_value("Company", company, "cost_center")
+
 	rows = []
 	for idx, line in enumerate(lines):
 		expense = _fe12_make_expense(employee, company, line, idx)
