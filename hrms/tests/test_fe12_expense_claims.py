@@ -452,7 +452,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 	def setUpClass(cls):
 		super().setUpClass()
 		frappe.set_user("Administrator")
-		cls.employee = _employee("fe12_submit@expenseclaim.com")
+		cls.employee = _employee("fe12_submit@expenseclaim.com", ("Employee", "Expense Approver"))
 		cls.user = frappe.db.get_value("Employee", cls.employee, "user_id")
 
 	def setUp(self):
