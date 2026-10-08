@@ -60,7 +60,7 @@ const docstatusTheme = computed(
 			</div>
 
 			<div class="flex flex-wrap items-center gap-2">
-				<StatusBadge v-if="status" :status="String(status)" />
+				<StatusBadge v-if="status" :status="String(status)" :doctype="record.doctype" />
 				<BBadge v-if="docstatusLabel" :theme="docstatusTheme" variant="subtle">
 					{{ docstatusLabel }}
 				</BBadge>
