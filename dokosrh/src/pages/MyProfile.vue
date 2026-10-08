@@ -159,10 +159,11 @@ async function loadProfile() {
   try {
     await profileSettings.fetch();
 
-    await Promise.all([
-      userResource.reload?.(),
-      employeeResource.reload?.(),
-    ]);
+    // NOTE: userResource is intentionally NOT reloaded here. It backs the
+    // global session (roles, isManager/isHR) driving the sidebar; reloading it
+    // on mount transiently nulls its data and hides the Manager section.
+    // The session is already resolved by the router guards.
+    await employeeResource.reload?.();
   } finally {
     loading.value = false;
   }
