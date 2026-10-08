@@ -72,6 +72,25 @@ class TestFE15ManagerApproval(HRMSTestSuite):
 
 		# LeaveApplication.validate_balance_leaves() refuses to insert a draft
 		# without balance, so every employee needs an allocation covering the dates.
+		# Clean up any existing allocations for these employees/leave_type/dates
+		# to make setUpClass idempotent across multiple runs (fixtures are committed).
+		for employee in (cls.report_employee, cls.outsider_employee):
+			existing = frappe.get_all(
+				"Leave Allocation",
+				filters={
+					"employee": employee,
+					"leave_type": LEAVE_TYPE,
+					"from_date": FROM_DATE,
+					"to_date": TO_DATE,
+				},
+				pluck="name",
+			)
+			for name in existing:
+				alloc = frappe.get_doc("Leave Allocation", name)
+				if alloc.docstatus == 1:
+					alloc.cancel()
+				frappe.delete_doc("Leave Allocation", name, force=True, ignore_permissions=True)
+
 		for employee in (cls.report_employee, cls.outsider_employee):
 			make_allocation_record(
 				employee=employee,
