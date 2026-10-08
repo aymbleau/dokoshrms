@@ -34,6 +34,32 @@ def _make_slip_custom_field(fieldname, fieldtype="Float", default=None):
 
 
 class TestSalaryStructureAssignment(HRMSTestSuite):
+	def tearDown(self):
+		for user_email in frappe.get_all(
+			"User",
+			filters={"email": ["like", "ssa_%@test.com"]},
+			pluck="email",
+		):
+			for emp_name in frappe.get_all(
+				"Employee",
+				filters={"user_id": user_email},
+				pluck="name",
+			):
+				frappe.delete_doc(
+					"Employee",
+					emp_name,
+					force=True,
+					ignore_permissions=True,
+				)
+			frappe.delete_doc(
+				"User",
+				user_email,
+				force=True,
+				ignore_permissions=True,
+			)
+
+		super().tearDown()
+
 	def test_ctc_and_annual_gross_exclude_statistical_and_include_employer(self):
 		"""base=50000; gross = Basic (50000) only - statistical earning (1000) is
 		excluded; CTC = gross + employer contribution (6000)."""
