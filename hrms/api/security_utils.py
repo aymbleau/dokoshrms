@@ -352,6 +352,50 @@ def _assert_hr_area() -> None:
 		raise frappe.PermissionError
 
 
+def _assert_can_view_expense_claim(claim: str) -> None:
+	"""Row-level guard for Expense Claim reads/writes via generic endpoints.
+
+	Expense Claim carries a finer business scope than DocPerms alone: an
+	Expense Approver holds full DocPerms but must only reach the claims
+	actually assigned to them, and a Manager must stay within their team.
+	Allowed: Administrator, HR roles (global, mirroring current DocPerms),
+	the claim owner, the designated approver, a Manager in visible scope.
+	Everyone else is refused. This guards document access only — workflow
+	decisions stay under ``_assert_can_approve`` and are intentionally separate.
+	"""
+	user = frappe.session.user
+	if user == "Administrator":
+		return
+	if _sees_all_employees(user):
+		return
+
+	info = frappe.db.get_value("Expense Claim", claim, ["employee", "expense_approver"], as_dict=True)
+	if not info:
+		frappe.throw(
+			frappe._("You are not permitted to view this expense claim."),
+			frappe.PermissionError,
+		)
+
+	# Owner: the employee the claim belongs to.
+	if info.employee and info.employee == _session_employee(user):
+		return
+
+	# Designated approver only — the Expense Approver role alone grants nothing.
+	if info.expense_approver and info.expense_approver == user:
+		return
+
+	# Manager within their visible team scope (never a new Manager definition).
+	if _is_manager(user):
+		visible = _visible_employee_names(user)
+		if visible is not None and info.employee in visible:
+			return
+
+	frappe.throw(
+		frappe._("You are not permitted to view this expense claim."),
+		frappe.PermissionError,
+	)
+
+
 # Doctypes needing a row-level check beyond frappe.has_permission before a record
 # page may read or write them.
 #
@@ -360,7 +404,13 @@ def _assert_hr_area() -> None:
 # _visible_employee_names(), NOT in Frappe permissions. Without this guard a
 # manager holding Employee read permission could pull any employee's full record
 # through get_record, bypassing the boundary the Employee file enforces.
-_RECORD_EXTRA_GUARDS = {"Employee": _assert_can_view_employee}
+#
+# Expense Claim follows the same pattern with its own business scope (owner,
+# designated approver, team scope, HR) — see _assert_can_view_expense_claim.
+_RECORD_EXTRA_GUARDS = {
+	"Employee": _assert_can_view_employee,
+	"Expense Claim": _assert_can_view_expense_claim,
+}
 
 
 def _assert_record_access(doctype: str, name: str, perm: str) -> None:

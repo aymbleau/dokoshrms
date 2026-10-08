@@ -21,6 +21,7 @@ from hrms.api.dokosrh import (
 	_AREA_FORM_DOCTYPES,
 	_FILE_PANELS,
 	_RECORD_FIGURES,
+	create_expense_claim_ex,
 	get_attendance_summary,
 	get_dashboard,
 	get_doctype_form_fields,
@@ -28,6 +29,7 @@ from hrms.api.dokosrh import (
 	get_employee_file_tab,
 	get_employee_user_roles,
 	get_employees,
+	get_expense_claims,
 	get_expenses_summary,
 	get_hr_analytics,
 	get_hr_documents,
@@ -48,6 +50,7 @@ from hrms.api.dokosrh import (
 	get_profile_settings,
 	get_recruitment_pipeline,
 	get_record,
+	get_record_comments,
 	get_record_figures,
 	get_recruitment_summary,
 	get_single_settings,
@@ -1762,3 +1765,196 @@ class TestEmployeeRoleManagement(FrappeTestCase):
 		roles = frappe.get_roles(self.rep_user)
 		self.assertIn("Leave Approver", roles)
 		self.assertNotIn("Manager", roles)
+
+
+class TestExpenseClaimScope(FrappeTestCase):
+	"""Expense Claim scope: self-service forcing + generic-endpoint guard.
+
+	Two draft claims filed via the real self-service endpoint (as the
+	employee, no receipts needed for drafts): one inside the Manager's team
+	(approver = the manager), one outside it (approver = another user).
+	"""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		ensure_manager_role()
+		company = _company()
+
+		cls.mgr_user = _make_user(f"{PREFIX}exp-mgr@example.com", ["Employee", "Manager", "Expense Approver"])
+		cls.rep_user = _make_user(f"{PREFIX}exp-rep@example.com", ["Employee"])
+		cls.outsider_user = _make_user(f"{PREFIX}exp-outsider@example.com", ["Employee"])
+		cls.approver_user = _make_user(f"{PREFIX}exp-approver@example.com", ["Employee", "Expense Approver"])
+		cls.hr_user = _make_user(f"{PREFIX}exp-hr@example.com", ["Employee", "HR User"])
+		cls.hr_manager_user = _make_user(f"{PREFIX}exp-hrmgr@example.com", ["Employee", "HR Manager"])
+
+		cls.mgr = _make_employee(cls.mgr_user, company)
+		cls.rep = _make_employee(cls.rep_user, company, reports_to=cls.mgr)
+		cls.outsider = _make_employee(cls.outsider_user, company)
+		cls.approver = _make_employee(cls.approver_user, company)
+		cls.hr = _make_employee(cls.hr_user, company)
+		cls.hr_manager = _make_employee(cls.hr_manager_user, company)
+
+		# Employee creation auto-creates an Employee User Permission locking
+		# frappe-level reads to one's own record. Managers, approvers and HR
+		# need the app-level scope (not stock user permissions) to reach team
+		# claims through the generic endpoints — same pattern as
+		# TestDokosRHVisibility for its HR user. Owners keep theirs.
+		for _user, _emp in (
+			(cls.mgr_user, cls.mgr),
+			(cls.approver_user, cls.approver),
+			(cls.hr_user, cls.hr),
+			(cls.hr_manager_user, cls.hr_manager),
+		):
+			if frappe.db.exists("User Permission", {"user": _user, "allow": "Employee", "for_value": _emp}):
+				remove_user_permission("Employee", _emp, _user)
+
+		# In-scope claim: filed by the report, approver = the manager (which
+		# is also what creates the production docshare for the approver).
+		cls.claim_in = cls._draft_claim(cls.rep_user, cls.mgr_user)
+		# Assigned claim: filed by the outsider, approver = the approver user.
+		cls.claim_assigned = cls._draft_claim(cls.outsider_user, cls.approver_user)
+		# Out-of-scope claim: filed by the outsider, approver = someone else.
+		cls.claim_out = cls._draft_claim(cls.outsider_user, cls.hr_manager_user)
+
+		frappe.db.commit()  # nosemgrep
+
+	@classmethod
+	def _draft_claim(cls, employee_user: str, approver_user: str) -> str:
+		"""A draft claim filed by ``employee_user`` via self-service, then
+		assigned to ``approver_user`` with the production docshare."""
+		frappe.set_user(employee_user)
+		try:
+			result = create_expense_claim_ex(
+				expenses=[{"expense_date": "2026-09-01", "expense_type": "Travel", "amount": 100}],
+				save_draft=True,
+			)
+		finally:
+			frappe.set_user("Administrator")
+		name = result["name"] if isinstance(result, dict) else result
+		frappe.db.set_value("Expense Claim", name, "expense_approver", approver_user)
+		frappe.share.add_docshare("Expense Claim", name, approver_user, submit=1)
+		return name
+
+	def tearDown(self):
+		frappe.set_user("Administrator")
+
+	# -- A. get_expense_claims self-service forcing -------------------------
+
+	def test_self_service_returns_own_claims_only(self):
+		frappe.set_user(self.rep_user)
+		claims = get_expense_claims(self.rep)
+		self.assertTrue(claims)
+		for claim in claims:
+			self.assertEqual(claim["employee"], self.rep)
+		self.assertIn(self.claim_in, [c["name"] for c in claims])
+
+	def test_self_service_ignores_other_employee_param(self):
+		# Passing another employee must not leak their claims.
+		frappe.set_user(self.rep_user)
+		claims = get_expense_claims(self.outsider)
+		for claim in claims:
+			self.assertEqual(claim["employee"], self.rep)
+		self.assertNotIn(self.claim_out, [c["name"] for c in claims])
+
+	def test_approval_queue_preserved(self):
+		# for_approval still serves the designated approver's queue.
+		approver_emp = frappe.db.get_value("Employee", {"user_id": self.approver_user})
+		frappe.set_user(self.approver_user)
+		claims = get_expense_claims(approver_emp, approver_id=self.approver_user, for_approval=True)
+		names = [c["name"] for c in claims]
+		self.assertIn(self.claim_assigned, names)
+		self.assertNotIn(self.claim_in, names)
+		self.assertNotIn(self.claim_out, names)
+
+	# -- B. generic-endpoint guard (read) ------------------------------------
+
+	def test_manager_reads_in_scope_claim(self):
+		frappe.set_user(self.mgr_user)
+		result = get_record("Expense Claim", self.claim_in)
+		self.assertEqual(result["name"], self.claim_in)
+
+	def test_manager_blocked_out_of_scope_claim(self):
+		frappe.set_user(self.mgr_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_record("Expense Claim", self.claim_out)
+
+	def test_designated_approver_reads_assigned_claim(self):
+		frappe.set_user(self.approver_user)
+		result = get_record("Expense Claim", self.claim_assigned)
+		self.assertEqual(result["name"], self.claim_assigned)
+
+	def test_approver_blocked_unassigned_claim(self):
+		frappe.set_user(self.approver_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_record("Expense Claim", self.claim_in)
+
+	def test_owner_reads_own_claim(self):
+		frappe.set_user(self.rep_user)
+		result = get_record("Expense Claim", self.claim_in)
+		self.assertEqual(result["name"], self.claim_in)
+
+	def test_employee_blocked_other_claim(self):
+		frappe.set_user(self.rep_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_record("Expense Claim", self.claim_out)
+
+	def test_hr_manager_reads_all_claims(self):
+		frappe.set_user(self.hr_manager_user)
+		self.assertEqual(get_record("Expense Claim", self.claim_in)["name"], self.claim_in)
+		self.assertEqual(get_record("Expense Claim", self.claim_out)["name"], self.claim_out)
+
+	def test_hr_user_reads_all_claims(self):
+		frappe.set_user(self.hr_user)
+		self.assertEqual(get_record("Expense Claim", self.claim_in)["name"], self.claim_in)
+		self.assertEqual(get_record("Expense Claim", self.claim_out)["name"], self.claim_out)
+
+	def test_administrator_reads_all_claims(self):
+		frappe.set_user("Administrator")
+		self.assertEqual(get_record("Expense Claim", self.claim_in)["name"], self.claim_in)
+		self.assertEqual(get_record("Expense Claim", self.claim_out)["name"], self.claim_out)
+
+	# -- C. generic-endpoint guard (write) -------------------------------------
+
+	def test_manager_cannot_modify_out_of_scope_claim(self):
+		frappe.set_user(self.mgr_user)
+		with self.assertRaises(frappe.PermissionError):
+			save_area_doc("Expense Claim", self.claim_out, {"remark": "HACKED"})
+
+	def test_approver_cannot_modify_unassigned_claim(self):
+		frappe.set_user(self.approver_user)
+		with self.assertRaises(frappe.PermissionError):
+			save_area_doc("Expense Claim", self.claim_in, {"remark": "HACKED"})
+
+	def test_owner_cannot_force_status_via_generic_write(self):
+		# approval_status is permlevel 1: the clamp silently ignores it while
+		# ordinary fields still save — no status change outside the workflow.
+		frappe.set_user(self.rep_user)
+		save_area_doc(
+			"Expense Claim", self.claim_in, {"remark": "scope-ok", "approval_status": "Approved"}
+		)
+		doc = frappe.get_doc("Expense Claim", self.claim_in)
+		self.assertEqual(doc.remark, "scope-ok")
+		self.assertEqual(doc.approval_status, "Draft")
+
+	def test_hr_manager_keeps_write_access(self):
+		frappe.set_user(self.hr_manager_user)
+		result = save_area_doc("Expense Claim", self.claim_out, {"remark": "hr-ok"})
+		self.assertEqual(result["name"], self.claim_out)
+		self.assertEqual(frappe.db.get_value("Expense Claim", self.claim_out, "remark"), "hr-ok")
+
+	# -- D. comments / figures share the same guard ----------------------------
+
+	def test_comments_blocked_out_of_scope(self):
+		frappe.set_user(self.mgr_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_record_comments("Expense Claim", self.claim_out)
+
+	def test_comments_allowed_for_hr(self):
+		frappe.set_user(self.hr_manager_user)
+		self.assertIsInstance(get_record_comments("Expense Claim", self.claim_in), list)
+
+	def test_figures_blocked_out_of_scope(self):
+		frappe.set_user(self.mgr_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_record_figures("Expense Claim", self.claim_out)

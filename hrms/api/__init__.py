@@ -566,6 +566,19 @@ def get_expense_claims(
 	sort_by: str | None = None,
 	sort_order: str | None = None,
 ) -> list[dict]:
+	# Self-service scope (/expenses, dashboard, PWA my claims): ALWAYS filter
+	# to the session user's own Employee. The client-side `employee` parameter
+	# is ignored for self-service — mirroring get_leave_applications.
+	if not for_approval:
+		employee = _session_employee()
+		if not employee:
+			return []
+	else:
+		# Approval inbox: employee is the approver's scope; validate access if
+		# a specific employee is provided.
+		if employee:
+			_assert_can_view_employee(employee)
+
 	filters = get_filters("Expense Claim", employee, approver_id, for_approval)
 
 	# For personal list (not for_approval), include cancelled (docstatus=2) notes
@@ -663,6 +676,11 @@ def get_expense_claims(
 			claims = [c for c in claims if c.get("has_missing_receipts")]
 		elif receipt_filter == "complete":
 			claims = [c for c in claims if not c.get("has_missing_receipts")]
+
+	# Defense-in-depth: ensure every returned row belongs to the session
+	# employee when in self-service mode, mirroring get_leave_applications.
+	if not for_approval and employee:
+		claims = [c for c in claims if c.get("employee") == employee]
 
 	return claims
 
