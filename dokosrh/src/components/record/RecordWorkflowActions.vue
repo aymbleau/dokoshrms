@@ -8,6 +8,8 @@ const props = defineProps({
 	values: { type: Object, default: () => ({}) },
 });
 
+const emit = defineEmits(["edit-expense-claim"]);
+
 const loading = ref(false);
 const error = ref("");
 
@@ -131,6 +133,16 @@ async function submitForApproval() {
 				@click="submitForApproval"
 			>
 				{{ __("Submit for approval") }}
+			</Button>
+
+			<!-- Edit action for owner -->
+			<Button
+				v-if="isOwner"
+				variant="outline"
+				:disabled="loading"
+				@click="() => emit('edit-expense-claim', props.record.name)"
+			>
+				{{ __("Modifier") }}
 			</Button>
 
 			<!-- Approver/HR actions -->

@@ -45,6 +45,7 @@ declare module 'vue' {
     EmployeePlanning: typeof import('./src/components/planning/EmployeePlanning.vue')['default']
     EmployeeSkillsTab: typeof import('./src/components/employee/EmployeeSkillsTab.vue')['default']
     ExpenseClaimDialog: typeof import('./src/components/expense/ExpenseClaimDialog.vue')['default']
+    ExpenseClaimsAdminList: typeof import('./src/components/expenses/ExpenseClaimsAdminList.vue')['default']
     HeadcountTab: typeof import('./src/components/analytics/HeadcountTab.vue')['default']
     HRDashboard: typeof import('./src/components/dashboard/HRDashboard.vue')['default']
     InterviewDetail: typeof import('./src/components/interview/InterviewDetail.vue')['default']
