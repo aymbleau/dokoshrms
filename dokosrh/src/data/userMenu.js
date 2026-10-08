@@ -1,8 +1,7 @@
 import { computed } from "vue";
 import { openProfileSettings } from "@/data/profileSettings";
 import { toggleTheme } from "@/data/theme";
-import { logout, session } from "@/data/session";
-import { recordRoute } from "@/utils/recordRoute";
+import { logout } from "@/data/session";
 
 // Opens the Dokos documentation in a new tab.
 function openHelp() {
@@ -15,17 +14,13 @@ function openHelp() {
 // icons are lucide names.
 export function useUserMenu() {
 	const options = computed(() => {
-		const employee = session.employee?.name;
 		return [
 			{
 				label: window.__("My profile"),
 				icon: "lucide-user",
-				// No active Employee linked to this user (or the resource hasn't
-				// resolved yet): the entry stays visible but inert, rather than
-				// pointing at the Employee file with an empty param.
-				...(employee
-					? { route: recordRoute("Employee", employee) }
-					: { disabled: true }),
+				// Personal profile page (User + Employee), reachable even
+				// without a linked Employee.
+				route: { name: "MyProfile" },
 			},
 			{
 				label: window.__("Settings"),

@@ -1,8 +1,8 @@
 import { ref } from "vue";
 import { createResource } from "frappe-ui";
 
-// Shared open-state for the My Profile settings dialog. The dialog is mounted
-// once in App.vue; the sidebar's "My Profile" link flips this flag.
+// Shared open-state for the profile settings dialog. The dialog is mounted
+// once in App.vue; the user menu's "Settings" entry flips this flag.
 export const showProfileSettings = ref(false);
 export function openProfileSettings() {
 	showProfileSettings.value = true;
