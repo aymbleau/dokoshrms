@@ -322,7 +322,9 @@ watch(
 					{{ __("Reset") }}
 				</Button>
 			</div>
-			<Button variant="solid" @click="openNew">
+			<!-- Creation is opt-out per tab (newLabel: false hides it); every
+			     existing tab defines a string label and is unaffected. -->
+			<Button v-if="config.newLabel !== false" variant="solid" @click="openNew">
 				<template #prefix>
 					<Plus class="h-4 w-4" />
 				</template>
@@ -375,7 +377,7 @@ watch(
 						@keydown.space.prevent="openRow(row)">
 						<td v-for="col in columns" :key="col.key" class="px-3 py-2 text-ink-gray-8">
 							<StatusBadge v-if="config.statusField && col.key === config.statusField"
-								:status="row[col.key]" />
+								:status="row[col.key]" :doctype="config.doctype" />
 							<span v-else>{{ cellValue(row, col) }}</span>
 						</td>
 					</tr>
