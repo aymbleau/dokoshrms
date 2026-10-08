@@ -27758,3 +27758,55 @@ msgstr "Congé validé"
 #: dokosrh/src/components/roster/MonthViewTable.vue:140
 msgid "Demande en attente"
 msgstr "Demande en attente"
+
+#: hrms/api/security_utils.py
+msgid "Only HR Managers and Administrators may manage user roles."
+msgstr "Seuls les RH Managers et les administrateurs peuvent gérer les rôles des utilisateurs."
+
+#: hrms/api/security_utils.py
+msgid "You cannot modify your own roles."
+msgstr "Vous ne pouvez pas modifier vos propres rôles."
+
+#: hrms/api/security_utils.py
+msgid "You cannot manage the roles of a privileged user."
+msgstr "Vous ne pouvez pas gérer les rôles d'un utilisateur privilégié."
+
+#: hrms/api/dokosrh.py
+msgid "Employee {0} has no linked user account."
+msgstr "L'employé {0} n'a aucun compte utilisateur associé."
+
+#: hrms/api/dokosrh.py
+msgid "Roles must be provided as a list of role names."
+msgstr "Les rôles doivent être fournis sous forme de liste de noms de rôles."
+
+#: hrms/api/dokosrh.py
+msgid "You are not permitted to manage the role {0}."
+msgstr "Vous n'êtes pas autorisé à gérer le rôle {0}."
+
+#: dokosrh/src/components/employee/EmployeeDetail.vue
+msgid "Roles"
+msgstr "Rôles"
+
+#: dokosrh/src/components/employee/EmployeeDetail.vue
+msgid "Update roles for {0}?"
+msgstr "Mettre à jour les rôles de {0} ?"
+
+#: dokosrh/src/components/employee/EmployeeDetail.vue
+msgid "Roles updated"
+msgstr "Rôles mis à jour"
+
+#: dokosrh/src/components/employee/EmployeeDetail.vue
+msgid "Could not update roles"
+msgstr "Impossible de mettre à jour les rôles"
+
+#: dokosrh/src/components/employee/EmployeeDetail.vue
+msgid "No user account is linked to this employee."
+msgstr "Aucun compte utilisateur n'est associé à cet employé."
+
+#: dokosrh/src/components/employee/EmployeeDetail.vue
+msgid "Save roles"
+msgstr "Enregistrer les rôles"
+
+#: dokosrh/src/components/employee/EmployeeDetail.vue
+msgid "You are not permitted to manage these roles."
+msgstr "Vous n'êtes pas autorisé à gérer ces rôles."

@@ -368,3 +368,101 @@ def _assert_record_access(doctype: str, name: str, perm: str) -> None:
 	_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, perm, doc=name)
 	if guard := _RECORD_EXTRA_GUARDS.get(doctype):
 		guard(name)
+
+
+# ---------------------------------------------------------------------------
+# User-role management from the Employee file
+#
+# An HR Manager may explicitly grant or revoke a CLOSED set of non-privileged
+# roles on the User linked to a visible Employee. Only Administrator may touch
+# privileged roles. "Every role except X" is deliberately NOT an allow-list:
+# anything absent from the actor's set is refused server-side.
+# ---------------------------------------------------------------------------
+
+# Roles an HR Manager may grant or revoke on another user's account.
+HR_MANAGER_ASSIGNABLE_ROLES = frozenset(
+	{
+		"Employee",
+		MANAGER_ROLE,
+		"HR User",
+	}
+)
+
+# Roles only an Administrator may grant or revoke through DokosRH.
+PRIVILEGED_ROLES = frozenset(
+	{
+		"HR Manager",
+		"System Manager",
+		"Administrator",
+	}
+)
+
+# Technical / system roles DokosRH never manages.
+SYSTEM_ROLES = frozenset(
+	{
+		"Guest",
+		"All",
+	}
+)
+
+
+def _role_management_actor(user: str | None = None) -> str | None:
+	"""Role-management capacity of the given user (or session user).
+
+	Returns ``"administrator"``, ``"hr_manager"`` or ``None`` (no capacity).
+	HR User, Manager and plain Employees get nothing here — the need is
+	specifically scoped to HR Managers (plus Administrator).
+	"""
+	user = user or frappe.session.user
+	if user == "Administrator":
+		return "administrator"
+	if "HR Manager" in frappe.get_roles(user):
+		return "hr_manager"
+	return None
+
+
+def _assignable_roles(actor: str) -> frozenset:
+	"""Closed set of roles the given actor may grant or revoke."""
+	if actor == "administrator":
+		return HR_MANAGER_ASSIGNABLE_ROLES | PRIVILEGED_ROLES
+	return HR_MANAGER_ASSIGNABLE_ROLES
+
+
+def _explicit_user_roles(user: str) -> set:
+	"""Roles explicitly assigned to the user (``Has Role`` rows).
+
+	Unlike ``frappe.get_roles()``, this neither injects the automatic All /
+	Guest / Desk User roles nor hides an explicitly assigned ``Administrator``
+	row (``Administrator`` is part of Frappe's ``AUTOMATIC_ROLES`` and would
+	otherwise be invisible to role diffs). What is stored is what is managed.
+	"""
+	return set(frappe.get_all("Has Role", filters={"parent": user}, pluck="role"))
+
+
+def _assert_can_manage_user_roles(target_user: str) -> frozenset:
+	"""Gate role read/write on another user's account.
+
+	Enforces, in order: actor capacity, no self-service (except Administrator),
+	no privileged target (except Administrator), and returns the actor's closed
+	assignable set for the caller to validate the payload against.
+	"""
+	actor = _role_management_actor()
+	if actor is None:
+		frappe.throw(
+			frappe._("Only HR Managers and Administrators may manage user roles."),
+			frappe.PermissionError,
+		)
+
+	if actor != "administrator":
+		if target_user == frappe.session.user:
+			frappe.throw(
+				frappe._("You cannot modify your own roles."),
+				frappe.PermissionError,
+			)
+		if set(frappe.get_roles(target_user)) & PRIVILEGED_ROLES:
+			frappe.throw(
+				frappe._("You cannot manage the roles of a privileged user."),
+				frappe.PermissionError,
+			)
+
+	return _assignable_roles(actor)

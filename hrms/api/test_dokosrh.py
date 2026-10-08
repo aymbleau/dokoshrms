@@ -26,6 +26,7 @@ from hrms.api.dokosrh import (
 	get_doctype_form_fields,
 	get_employee_file,
 	get_employee_file_tab,
+	get_employee_user_roles,
 	get_employees,
 	get_expenses_summary,
 	get_hr_analytics,
@@ -56,6 +57,7 @@ from hrms.api.dokosrh import (
 	save_area_doc,
 	save_profile_settings,
 	save_single_settings,
+	set_employee_user_roles,
 	set_reports_to,
 )
 from hrms.api import (
@@ -68,6 +70,7 @@ from hrms.hr.doctype.employee_document.employee_document import (
 
 from hrms.api.security_utils import (
 	_assert_can_view_employee,
+	_explicit_user_roles,
 	_sees_all_employees,
 	_visible_employee_names,
 )
@@ -1461,3 +1464,301 @@ def test_get_holidays_for_employee_other_employee_blocked(self):
 
 	with self.assertRaises(frappe.PermissionError):
 		get_holidays_for_employee(self.mgr)
+
+
+class TestEmployeeRoleManagement(FrappeTestCase):
+	"""HR Managers manage non-privileged roles from the Employee file.
+
+	Only Administrator may touch privileged roles (HR Manager, System Manager,
+	Administrator). Assertions check the real ``User.roles`` (Has Role), not
+	just the API payload.
+	"""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		ensure_manager_role()
+		company = _company()
+
+		cls.hr_manager_user = _make_user(f"{PREFIX}rolemgmt-hrmgr@example.com", ["Employee", "HR Manager"])
+		cls.hr_manager2_user = _make_user(f"{PREFIX}rolemgmt-hrmgr2@example.com", ["Employee", "HR Manager"])
+		cls.hr_user = _make_user(f"{PREFIX}rolemgmt-hr@example.com", ["Employee", "HR User"])
+		cls.mgr_user = _make_user(f"{PREFIX}rolemgmt-mgr@example.com", ["Employee", "Manager"])
+		cls.rep_user = _make_user(f"{PREFIX}rolemgmt-rep@example.com", ["Employee"])
+		cls.bare_user = _make_user(f"{PREFIX}rolemgmt-bare@example.com", [])
+		cls.sysmgr_user = _make_user(f"{PREFIX}rolemgmt-sysmgr@example.com", ["Employee", "System Manager"])
+
+		cls.hr_manager = _make_employee(cls.hr_manager_user, company)
+		cls.hr_manager2 = _make_employee(cls.hr_manager2_user, company)
+		cls.rep = _make_employee(cls.rep_user, company)
+		cls.bare = _make_employee(cls.bare_user, company)
+		cls.sysmgr = _make_employee(cls.sysmgr_user, company)
+		cls.admin_emp = _make_employee("Administrator", company)
+
+		if not frappe.db.exists("Gender", "Other"):
+			frappe.get_doc({"doctype": "Gender", "gender": "Other"}).insert(ignore_permissions=True)
+		cls.no_user_emp = frappe.get_doc({
+			"doctype": "Employee",
+			"first_name": f"{PREFIX}rolemgmt-nouser",
+			"company": company,
+			"status": "Active",
+			"gender": "Other",
+			"date_of_birth": "1990-01-01",
+			"date_of_joining": "2015-01-01",
+		}).insert(ignore_permissions=True).name
+
+		frappe.db.commit()  # nosemgrep
+
+	def tearDown(self):
+		frappe.set_user("Administrator")
+
+	@staticmethod
+	def _explicit_roles(user):
+		"""Explicitly assigned roles (excludes automatic All / Guest / Desk User)."""
+		return _explicit_user_roles(user)
+
+	# -- read ---------------------------------------------------------------
+
+	def test_hr_manager_can_read_roles_of_visible_employee(self):
+		frappe.set_user(self.hr_manager_user)
+		result = get_employee_user_roles(self.rep)
+		self.assertEqual(result["employee"], self.rep)
+		self.assertEqual(result["user_id"], self.rep_user)
+		self.assertTrue(result["has_user"])
+		self.assertIn("Employee", result["roles"])
+		self.assertIn("Employee", result["manageable_roles"])
+
+	def test_hr_manager_cannot_read_out_of_scope_employee(self):
+		frappe.set_user(self.hr_manager_user)
+		with patch("hrms.api.security_utils._visible_employee_names", return_value=[]):
+			with self.assertRaises(frappe.PermissionError):
+				get_employee_user_roles(self.rep)
+
+	def test_manager_cannot_use_role_management(self):
+		frappe.set_user(self.mgr_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_employee_user_roles(self.rep)
+		with self.assertRaises(frappe.PermissionError):
+			set_employee_user_roles(self.rep, ["Employee", "Manager"])
+
+	def test_employee_cannot_use_role_management(self):
+		frappe.set_user(self.rep_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_employee_user_roles(self.rep)
+		with self.assertRaises(frappe.PermissionError):
+			set_employee_user_roles(self.rep, ["Employee"])
+
+	def test_hr_user_cannot_use_role_management(self):
+		# The capability is reserved to HR Managers (plus Administrator).
+		frappe.set_user(self.hr_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_employee_user_roles(self.rep)
+		with self.assertRaises(frappe.PermissionError):
+			set_employee_user_roles(self.rep, ["Employee", "Manager"])
+
+	# -- write: allowed -------------------------------------------------------
+
+	def test_hr_manager_can_add_manager(self):
+		frappe.set_user(self.hr_manager_user)
+		desired = self._explicit_roles(self.rep_user) | {"Manager"}
+		result = set_employee_user_roles(self.rep, sorted(desired))
+		self.assertIn("Manager", result["roles"])
+		self.assertIn("Manager", frappe.get_roles(self.rep_user))
+
+	def test_hr_manager_can_remove_manager(self):
+		frappe.set_user(self.hr_manager_user)
+		desired = self._explicit_roles(self.rep_user) | {"Manager"}
+		set_employee_user_roles(self.rep, sorted(desired))
+		desired = self._explicit_roles(self.rep_user) - {"Manager"}
+		result = set_employee_user_roles(self.rep, sorted(desired))
+		self.assertNotIn("Manager", result["roles"])
+		self.assertNotIn("Manager", frappe.get_roles(self.rep_user))
+
+	def test_hr_manager_can_grant_employee_role(self):
+		frappe.set_user(self.hr_manager_user)
+		desired = self._explicit_roles(self.bare_user) | {"Employee"}
+		result = set_employee_user_roles(self.bare, sorted(desired))
+		self.assertIn("Employee", result["roles"])
+		self.assertIn("Employee", frappe.get_roles(self.bare_user))
+
+	def test_hr_manager_can_grant_hr_user(self):
+		frappe.set_user(self.hr_manager_user)
+		desired = self._explicit_roles(self.rep_user) | {"HR User"}
+		result = set_employee_user_roles(self.rep, sorted(desired))
+		self.assertIn("HR User", result["roles"])
+		self.assertIn("HR User", frappe.get_roles(self.rep_user))
+		# Leave the fixture clean for the other tests.
+		desired = self._explicit_roles(self.rep_user) - {"HR User"}
+		set_employee_user_roles(self.rep, sorted(desired))
+		self.assertNotIn("HR User", frappe.get_roles(self.rep_user))
+
+	def test_noop_returns_current_roles(self):
+		frappe.set_user(self.hr_manager_user)
+		desired = sorted(self._explicit_roles(self.rep_user))
+		result = set_employee_user_roles(self.rep, desired)
+		self.assertEqual(sorted(result["roles"]), desired)
+
+	# -- write: privileged roles refused ---------------------------------------
+
+	def test_hr_manager_cannot_add_hr_manager(self):
+		frappe.set_user(self.hr_manager_user)
+		desired = sorted(self._explicit_roles(self.rep_user) | {"HR Manager"})
+		with self.assertRaises(frappe.PermissionError):
+			set_employee_user_roles(self.rep, desired)
+		self.assertNotIn("HR Manager", frappe.get_roles(self.rep_user))
+
+	def test_hr_manager_cannot_remove_hr_manager(self):
+		frappe.set_user(self.hr_manager_user)
+		desired = sorted(self._explicit_roles(self.hr_manager2_user) - {"HR Manager"})
+		with self.assertRaises(frappe.PermissionError):
+			set_employee_user_roles(self.hr_manager2, desired)
+		self.assertIn("HR Manager", frappe.get_roles(self.hr_manager2_user))
+
+	def test_hr_manager_cannot_add_system_manager(self):
+		frappe.set_user(self.hr_manager_user)
+		desired = sorted(self._explicit_roles(self.rep_user) | {"System Manager"})
+		with self.assertRaises(frappe.PermissionError):
+			set_employee_user_roles(self.rep, desired)
+		self.assertNotIn("System Manager", frappe.get_roles(self.rep_user))
+
+	def test_hr_manager_cannot_remove_system_manager(self):
+		frappe.set_user(self.hr_manager_user)
+		desired = sorted(self._explicit_roles(self.sysmgr_user) - {"System Manager"})
+		with self.assertRaises(frappe.PermissionError):
+			set_employee_user_roles(self.sysmgr, desired)
+		self.assertIn("System Manager", frappe.get_roles(self.sysmgr_user))
+
+	def test_hr_manager_cannot_add_administrator_role(self):
+		# Precondition: no lingering Administrator row (e.g. from a previous run).
+		frappe.set_user("Administrator")
+		desired = sorted(self._explicit_roles(self.rep_user) - {"Administrator"})
+		set_employee_user_roles(self.rep, desired)
+		frappe.set_user(self.hr_manager_user)
+		desired = sorted(self._explicit_roles(self.rep_user) | {"Administrator"})
+		with self.assertRaises(frappe.PermissionError):
+			set_employee_user_roles(self.rep, desired)
+		self.assertFalse(
+			frappe.db.exists("Has Role", {"parent": self.rep_user, "role": "Administrator"})
+		)
+
+	def test_hr_manager_cannot_remove_administrator_role(self):
+		admin_user = _make_user(f"{PREFIX}rolemgmt-wasadmin@example.com", ["Employee", "Administrator"])
+		admin_emp = _make_employee(admin_user, _company())
+		frappe.set_user(self.hr_manager_user)
+		with self.assertRaises(frappe.PermissionError):
+			set_employee_user_roles(admin_emp, ["Employee"])
+
+	# -- write: self / privileged targets ---------------------------------------
+
+	def test_hr_manager_cannot_modify_own_roles(self):
+		frappe.set_user(self.hr_manager_user)
+		desired = sorted(self._explicit_roles(self.hr_manager_user) | {"Manager"})
+		with self.assertRaises(frappe.PermissionError):
+			set_employee_user_roles(self.hr_manager, desired)
+
+	def test_hr_manager_cannot_modify_administrator(self):
+		frappe.set_user(self.hr_manager_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_employee_user_roles(self.admin_emp)
+		with self.assertRaises(frappe.PermissionError):
+			set_employee_user_roles(self.admin_emp, ["Employee"])
+
+	def test_hr_manager_cannot_modify_system_manager(self):
+		frappe.set_user(self.hr_manager_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_employee_user_roles(self.sysmgr)
+		with self.assertRaises(frappe.PermissionError):
+			set_employee_user_roles(self.sysmgr, ["Employee"])
+
+	# -- write: administrator ----------------------------------------------------
+
+	def test_administrator_can_manage_hr_manager(self):
+		frappe.set_user("Administrator")
+		desired = sorted(self._explicit_roles(self.rep_user) | {"HR Manager"})
+		result = set_employee_user_roles(self.rep, desired)
+		self.assertIn("HR Manager", frappe.get_roles(self.rep_user))
+		desired = sorted(self._explicit_roles(self.rep_user) - {"HR Manager"})
+		set_employee_user_roles(self.rep, desired)
+		self.assertNotIn("HR Manager", frappe.get_roles(self.rep_user))
+
+	def test_administrator_can_manage_system_manager(self):
+		frappe.set_user("Administrator")
+		desired = sorted(self._explicit_roles(self.rep_user) | {"System Manager"})
+		result = set_employee_user_roles(self.rep, desired)
+		self.assertIn("System Manager", frappe.get_roles(self.rep_user))
+		desired = sorted(self._explicit_roles(self.rep_user) - {"System Manager"})
+		set_employee_user_roles(self.rep, desired)
+		self.assertNotIn("System Manager", frappe.get_roles(self.rep_user))
+
+	def test_administrator_can_manage_administrator_role(self):
+		# NOTE: frappe.get_roles() never reports "Administrator" (automatic
+		# role), so assertions check the Has Role rows directly.
+		frappe.set_user("Administrator")
+		desired = sorted(self._explicit_roles(self.rep_user) | {"Administrator"})
+		result = set_employee_user_roles(self.rep, desired)
+		self.assertIn("Administrator", result["roles"])
+		self.assertTrue(
+			frappe.db.exists("Has Role", {"parent": self.rep_user, "role": "Administrator"})
+		)
+		desired = sorted(self._explicit_roles(self.rep_user) - {"Administrator"})
+		set_employee_user_roles(self.rep, desired)
+		self.assertFalse(
+			frappe.db.exists("Has Role", {"parent": self.rep_user, "role": "Administrator"})
+		)
+
+	# -- payload validation ---------------------------------------------------------
+
+	def test_employee_without_user_returns_clean_response(self):
+		frappe.set_user(self.hr_manager_user)
+		result = get_employee_user_roles(self.no_user_emp)
+		self.assertFalse(result["has_user"])
+		self.assertIsNone(result["user_id"])
+		self.assertEqual(result["roles"], [])
+		with self.assertRaises(frappe.ValidationError):
+			set_employee_user_roles(self.no_user_emp, ["Employee"])
+
+	def test_unknown_role_is_refused(self):
+		frappe.set_user(self.hr_manager_user)
+		desired = sorted(self._explicit_roles(self.rep_user) | {"NoSuchRoleZZZ"})
+		with self.assertRaises(frappe.PermissionError):
+			set_employee_user_roles(self.rep, desired)
+		self.assertFalse(frappe.db.exists("Has Role", {"parent": self.rep_user, "role": "NoSuchRoleZZZ"}))
+
+	def test_technical_role_is_refused(self):
+		frappe.set_user(self.hr_manager_user)
+		desired = sorted(self._explicit_roles(self.rep_user) | {"All"})
+		with self.assertRaises(frappe.PermissionError):
+			set_employee_user_roles(self.rep, desired)
+		# "All" is automatic for every user — it must never gain an explicit row.
+		self.assertFalse(frappe.db.exists("Has Role", {"parent": self.rep_user, "role": "All"}))
+
+	def test_non_list_payload_is_refused(self):
+		# Refused twice over: Frappe's typing_validations wrapper enforces the
+		# `roles: list` annotation in request/test context (FrappeTypeError),
+		# and the function body re-checks it (ValidationError) when the
+		# wrapper is bypassed. Either refusal is valid depending on context.
+		frappe.set_user(self.hr_manager_user)
+		with self.assertRaises((frappe.ValidationError, frappe.FrappeTypeError)):
+			set_employee_user_roles(self.rep, "Employee")
+
+	# -- hooks compatibility ----------------------------------------------------------
+
+	def test_hook_managed_approver_roles_survive(self):
+		# Leave Approver (auto-added by employee_master hooks) must not be
+		# stripped when HR manages other roles through the new endpoint.
+		# It is granted directly (as the hooks would) since it sits outside
+		# every allow-list.
+		user_doc = frappe.get_doc("User", self.rep_user)
+		user_doc.append("roles", {"role": "Leave Approver"})
+		user_doc.save(ignore_permissions=True)
+		frappe.set_user(self.hr_manager_user)
+		desired = sorted(self._explicit_roles(self.rep_user) | {"Manager"})
+		set_employee_user_roles(self.rep, desired)
+		roles = frappe.get_roles(self.rep_user)
+		self.assertIn("Leave Approver", roles)
+		self.assertIn("Manager", roles)
+		desired = sorted(self._explicit_roles(self.rep_user) - {"Manager"})
+		set_employee_user_roles(self.rep, desired)
+		roles = frappe.get_roles(self.rep_user)
+		self.assertIn("Leave Approver", roles)
+		self.assertNotIn("Manager", roles)
