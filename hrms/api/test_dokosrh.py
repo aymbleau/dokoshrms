@@ -11,6 +11,7 @@ The drill-down endpoints authorise the caller against that visible set.
 from unittest.mock import patch
 
 import frappe
+from frappe.permissions import remove_user_permission
 from frappe.tests.utils import FrappeTestCase
 
 import erpnext
@@ -59,6 +60,7 @@ from hrms.api.dokosrh import (
 )
 from hrms.api import (
 	get_holidays_for_employee,
+	get_leave_applications,
 )
 from hrms.hr.doctype.employee_document.employee_document import (
 	get_missing_mandatory_documents,
@@ -117,6 +119,41 @@ def _designation() -> str:
 		.insert(ignore_permissions=True)
 		.name
 	)
+
+
+def _ensure_holiday_list(company: str) -> str:
+	"""A Holiday List covering the leave-application fixture dates, assigned to the company.
+
+	LeaveApplication.validate() -> get_number_of_leave_days() requires a submitted
+	Holiday List Assignment for the employee or their company on the leave dates;
+	without one every Leave Application insert raises "No Holiday List was found".
+	A single company-level assignment covers all employees created by this module.
+	"""
+	name = f"{PREFIX}holiday-list"
+	if not frappe.db.exists("Holiday List", name):
+		frappe.get_doc(
+			{
+				"doctype": "Holiday List",
+				"holiday_list_name": name,
+				"from_date": "2026-01-01",
+				"to_date": "2026-12-31",
+			}
+		).insert(ignore_permissions=True)
+
+	if not frappe.db.exists(
+		"Holiday List Assignment", {"assigned_to": company, "from_date": "2026-01-01", "docstatus": 1}
+	):
+		hla = frappe.get_doc(
+			{
+				"doctype": "Holiday List Assignment",
+				"applicable_for": "Company",
+				"assigned_to": company,
+				"holiday_list": name,
+				"from_date": "2026-01-01",
+			}
+		).insert(ignore_permissions=True)
+		hla.submit()
+	return name
 
 
 def _make_user(email: str, roles: list[str]) -> str:
@@ -228,6 +265,18 @@ class TestDokosRHVisibility(FrappeTestCase):
 		cls.hr = _make_employee(cls.hr_user, company)
 		cls.hr_manager = _make_employee(cls.hr_manager_user, company)
 
+		# Employee creation auto-creates an Employee User Permission restricting
+		# frappe-level reads to one's own record (create_user_permission=1 by
+		# default). The HR approval-inbox test needs the HR User role's global
+		# Leave Application read to actually apply, so drop it for the HR user
+		# only. Self-service tests filter by employee explicitly and are
+		# unaffected; every other employee keeps the restriction.
+		# Guarded for setUpClass re-runs on the same site (already removed).
+		if frappe.db.exists(
+			"User Permission", {"user": cls.hr_user, "allow": "Employee", "for_value": cls.hr}
+		):
+			remove_user_permission("Employee", cls.hr, cls.hr_user)
+
 		# Create leave applications for each employee (approved + pending)
 		cls._create_test_leave_applications(company)
 
@@ -236,29 +285,89 @@ class TestDokosRHVisibility(FrappeTestCase):
 	@classmethod
 	def _create_test_leave_applications(cls, company: str) -> None:
 		"""Create approved and pending leave applications for all test employees."""
-		lt = frappe.get_doc({"doctype": "Leave Type", "leave_type_name": f"{PREFIX}LT"}).insert(ignore_permissions=True)
+		# Leave validation resolves holidays through a submitted Holiday List
+		# Assignment (employee or company); without one every insert below raises
+		# "No Holiday List was found". Assigned at company level so it covers all
+		# employees of this fixture for the whole 2026 leave period.
+		_ensure_holiday_list(company)
+		# Idempotent fixture: setUpClass commits, so a re-run on the same site
+		# must reuse the previous run's docs instead of re-inserting them
+		# (DuplicateEntryError on Leave Type, overlap errors on Allocation /
+		# Application). On a fresh CI site every guard misses and the fixture
+		# is created exactly as before.
+		lt_name = f"{PREFIX}LT"
+		if frappe.db.exists("Leave Type", lt_name):
+			lt = frappe.get_doc("Leave Type", lt_name)
+		else:
+			lt = frappe.get_doc({"doctype": "Leave Type", "leave_type_name": lt_name}).insert(
+				ignore_permissions=True
+			)
 		for emp in [cls.mgr, cls.rep1, cls.rep2, cls.other, cls.hr, cls.hr_manager]:
+			# Create leave allocation for the employee covering the test period.
+			# Autonomous fixture for --lightmode CI (no before_tests data):
+			# covers both Leave Applications below (2026-01-15/20 and 2026-02-15/20),
+			# so validate_dates_across_allocation() passes without touching prod logic.
+			# Pattern: draft insert() then submit() (cf. make_allocation_record) —
+			# insert() with docstatus=1 already runs the submit path, so it must
+			# not be followed by a second submit().
+			if not frappe.db.exists(
+				"Leave Allocation",
+				{
+					"employee": emp,
+					"leave_type": lt.name,
+					"from_date": "2026-01-01",
+					"to_date": "2026-12-31",
+					"docstatus": 1,
+				},
+			):
+				allocation = frappe.get_doc({
+					"doctype": "Leave Allocation",
+					"employee": emp,
+					"leave_type": lt.name,
+					"from_date": "2026-01-01",
+					"to_date": "2026-12-31",
+					"new_leaves_allocated": 30,
+				}).insert(ignore_permissions=True)
+				allocation.submit()
+
 			# Approved leave
-			la = frappe.get_doc({
-				"doctype": "Leave Application",
-				"employee": emp,
-				"leave_type": lt.name,
-				"from_date": "2026-01-15",
-				"to_date": "2026-01-20",
-				"status": "Approved",
-				"docstatus": 1,
-			}).insert(ignore_permissions=True)
-			la.submit()
+			if not frappe.db.exists(
+				"Leave Application",
+				{
+					"employee": emp,
+					"leave_type": lt.name,
+					"from_date": "2026-01-15",
+					"docstatus": ["!=", 2],
+				},
+			):
+				la = frappe.get_doc({
+					"doctype": "Leave Application",
+					"employee": emp,
+					"leave_type": lt.name,
+					"from_date": "2026-01-15",
+					"to_date": "2026-01-20",
+					"status": "Approved",
+				}).insert(ignore_permissions=True)
+				la.submit()
 			# Pending leave
-			frappe.get_doc({
-				"doctype": "Leave Application",
-				"employee": emp,
-				"leave_type": lt.name,
-				"from_date": "2026-02-15",
-				"to_date": "2026-02-20",
-				"status": "Open",
-				"docstatus": 0,
-			}).insert(ignore_permissions=True)
+			if not frappe.db.exists(
+				"Leave Application",
+				{
+					"employee": emp,
+					"leave_type": lt.name,
+					"from_date": "2026-02-15",
+					"docstatus": ["!=", 2],
+				},
+			):
+				frappe.get_doc({
+					"doctype": "Leave Application",
+					"employee": emp,
+					"leave_type": lt.name,
+					"from_date": "2026-02-15",
+					"to_date": "2026-02-20",
+					"status": "Open",
+					"docstatus": 0,
+				}).insert(ignore_permissions=True)
 
 	def tearDown(self):
 		frappe.set_user("Administrator")
@@ -575,8 +684,11 @@ class TestDokosRHVisibility(FrappeTestCase):
 	def test_leave_applications_for_approval_hr_user_sees_team(self):
 		"""HR User with for_approval=True sees pending applications for their team (approval inbox)."""
 		frappe.set_user(self.hr_user)
-		# HR User can see all pending applications when for_approval=True
-		leaves = get_leave_applications(for_approval=True)
+		# HR User can see all pending applications when for_approval=True.
+		# The employee must be passed explicitly: get_filters() only excludes
+		# the given employee, and None is a no-op (it does NOT default to the
+		# session user in for_approval mode, unlike self-service mode).
+		leaves = get_leave_applications(self.hr, for_approval=True)
 		# Should see pending (Open) applications from all employees (6 employees * 1 open each = 6)
 		# But exclude their own (since employee != session_employee in for_approval mode)
 		self.assertGreaterEqual(len(leaves), 5)
