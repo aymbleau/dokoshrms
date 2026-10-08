@@ -45,8 +45,24 @@ import frappe
 from frappe.exceptions import PermissionError as FrappePermissionError
 from frappe.tests.utils import FrappeTestCase
 
+import base64
+
 from hrms.api.dokosrh import approve_request, create_expense_claim_ex, reject_request
 from hrms.tests.test_fe12_expense_claims import _employee, _line, _user, company_name
+
+PNG = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+)
+
+
+def _receipt(name="receipt.png", content=PNG, salt=b""):
+    """A {file_name, content} pair, the non-multipart form of a receipt.
+
+    A unique salt is appended to the content to avoid file hash collisions
+    when the same receipt is used for multiple claims under different users.
+    """
+    unique_content = content + salt
+    return {"file_name": name, "content": base64.b64encode(unique_content).decode()}
 
 SCOPE_ERROR = "You are not allowed to create or modify an Expense Claim for Employee"
 ACCOUNTING_ERROR = "accounting journal"
@@ -138,6 +154,13 @@ class TestFE16ManagerExpenseApproval(FrappeTestCase):
 				ect.append("accounts", {"company": company, "default_account": expense_account})
 				ect.save(ignore_permissions=True)
 
+		# Configure default_expense_claim_payable_account for _Test Company 3
+		# so that ExpenseClaim.set_payable_account() finds a valid account during submit.
+		company_doc = frappe.get_doc("Company", company_name)
+		if not company_doc.default_expense_claim_payable_account:
+			company_doc.default_expense_claim_payable_account = company_doc.default_payable_account
+			company_doc.save(ignore_permissions=True)
+
 		# Committed so the User/Employee fixtures outlive the per-test rollback,
 		# exactly as the FE-15 suite does.
 		frappe.db.commit()  # nosemgrep
@@ -173,7 +196,7 @@ class TestFE16ManagerExpenseApproval(FrappeTestCase):
 		frappe.set_user(user)
 		try:
 			return create_expense_claim_ex(
-				expenses=[_line(100, cost_center=cost_center)],
+				expenses=[_line(100, cost_center=cost_center, receipt=_receipt(salt=user.encode()))],
 				expense_approver=approver,
 				cost_center=cost_center,
 			)["name"]

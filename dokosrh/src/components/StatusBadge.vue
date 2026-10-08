@@ -12,9 +12,20 @@ const props = defineProps({
 	doctype: { type: String, default: "" },
 });
 
+// Per-doctype display labels. Checked first, falls back to the raw status
+// (translated globally). Only add an entry when the global label actively
+// misleads for that doctype — e.g. Expense Claim's Submitted means "awaiting
+// validation", while the global "Validé" reads as settled everywhere else.
+const STATUS_LABELS_BY_DOCTYPE = {
+	"Expense Claim": { Submitted: "Awaiting validation" },
+};
+
 const theme = computed(() => statusTheme(props.status, props.doctype));
+const label = computed(
+	() => STATUS_LABELS_BY_DOCTYPE[props.doctype]?.[props.status] || props.status,
+);
 </script>
 
 <template>
-	<BBadge v-if="status" :theme="theme" variant="subtle">{{ __(status) }}</BBadge>
+	<BBadge v-if="status" :theme="theme" variant="subtle">{{ __(label) }}</BBadge>
 </template>
