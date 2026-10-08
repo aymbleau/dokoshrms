@@ -27065,3 +27065,15 @@ msgstr "Enregistrer les rôles"
 #: dokosrh/src/components/employee/EmployeeDetail.vue
 msgid "You are not permitted to manage these roles."
 msgstr "Vous n'êtes pas autorisé à gérer ces rôles."
+
+#: hrms/api/security_utils.py
+msgid "You are not permitted to view this expense claim."
+msgstr "Vous n’êtes pas autorisé à consulter cette note de frais."
+
+#: dokosrh/src/data/areas/expenses.js
+msgid "Awaiting validation"
+msgstr "En attente de validation"
+
+#: dokosrh/src/data/areas/expenses.js
+msgid "Validation"
+msgstr "Validation"

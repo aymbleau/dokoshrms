@@ -116,7 +116,10 @@ export const recordViews = {
 	},
 
 	"Expense Claim": {
-		hero: { subtitle: ["employee_name", "department"], status: "approval_status" },
+		// `status` (not `approval_status`) is the primary state: it already
+		// carries the accounting cascade, so an approved-but-unpaid claim
+		// reads as "Unpaid" instead of looking settled.
+		hero: { subtitle: ["employee_name", "department"], status: "status" },
 		figures: [
 			{ key: "total_claimed_amount", label: __("Claimed"), from: "field", type: "currency" },
 			{
@@ -164,13 +167,13 @@ export const recordViews = {
 					["employee", "=", rec.employee],
 					["name", "!=", rec.name],
 				],
-				fields: ["name", "posting_date", "total_claimed_amount", "approval_status"],
+				fields: ["name", "posting_date", "total_claimed_amount", "status"],
 				columns: [
 					{ key: "posting_date", label: __("Date"), type: "date" },
 					{ key: "total_claimed_amount", label: __("Claimed"), type: "currency" },
-					{ key: "approval_status", label: __("Status") },
+					{ key: "status", label: __("Status") },
 				],
-				statusField: "approval_status",
+				statusField: "status",
 				orderBy: "posting_date desc",
 				limit: 8,
 			},
