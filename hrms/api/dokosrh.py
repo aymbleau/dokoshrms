@@ -265,6 +265,10 @@ def _fe12_drop_receipt(expense, save: bool = True) -> None:
 	(``delete_doc`` -> ``remove_all``), in the same transaction as the caller.
 	"""
 	expense.receipt = None
+	# File.on_trash refuses to delete a File still referenced by a saved field,
+	# so the stored link is cleared before the Files go.
+	if not expense.is_new():
+		expense.db_set("receipt", None, update_modified=False)
 	for name in _fe12_receipt_files(expense):
 		frappe.delete_doc("File", name, ignore_permissions=True)
 	if save:
@@ -382,6 +386,24 @@ def _fe12_claim_for_employee(name: str, employee: str):
 	return claim
 
 
+def _fe12_claim_row(expense, line: dict, default_cost_center: str | None) -> dict:
+	"""The Expense Claim Detail row backed by ``expense``.
+
+	A line without its own cost center falls back on the claim's: the GL entries
+	require one on every row, and the Desk form fills it the same way.
+	"""
+	return {
+		"expense_date": expense.expense_date,
+		"expense_type": line.get("expense_type"),
+		"description": expense.description,
+		"amount": flt(line.get("amount")),
+		"sanctioned_amount": flt(line.get("amount")),
+		"cost_center": expense.cost_center or default_cost_center,
+		"project": expense.project,
+		"expense": expense.name,
+	}
+
+
 def _fe12_claim_head(claim, expense_approver: str | None) -> dict:
 	"""The Expense Claim parent fields, identical for create and update."""
 	company = claim.company
@@ -425,22 +447,12 @@ def create_expense_claim_ex(
 	employee = _require_employee()
 	company = frappe.db.get_value("Employee", employee, "company")
 	lines = _fe12_lines(expenses)
+	default_cost_center = cost_center or frappe.get_cached_value("Company", company, "cost_center")
 
 	rows = []
 	for idx, line in enumerate(lines):
 		expense = _fe12_make_expense(employee, company, line, idx)
-		rows.append(
-			{
-				"expense_date": expense.expense_date,
-				"expense_type": line.get("expense_type"),
-				"description": expense.description,
-				"amount": flt(line.get("amount")),
-				"sanctioned_amount": flt(line.get("amount")),
-				"cost_center": expense.cost_center,
-				"project": expense.project,
-				"expense": expense.name,
-			}
-		)
+		rows.append(_fe12_claim_row(expense, line, default_cost_center))
 
 	doc = frappe.get_doc({"doctype": "Expense Claim", "employee": employee, "company": company})
 	doc.update(_fe12_claim_head(doc, expense_approver))
@@ -524,17 +536,7 @@ def update_expense_claim_ex(
 
 		if detail is None:
 			expense = _fe12_make_expense(employee, company, line, idx)
-			row = {
-				"expense_date": expense.expense_date,
-				"expense_type": line.get("expense_type"),
-				"description": expense.description,
-				"amount": flt(line.get("amount")),
-				"sanctioned_amount": flt(line.get("amount")),
-				"cost_center": expense.cost_center,
-				"project": expense.project,
-				"expense": expense.name,
-			}
-			claim.append("expenses", row)
+			claim.append("expenses", _fe12_claim_row(expense, line, claim.cost_center))
 			kept.add(claim.expenses[-1].name)
 			continue
 

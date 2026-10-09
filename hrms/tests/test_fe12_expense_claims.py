@@ -547,6 +547,10 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 		claim.approval_status = "Approved"
 		claim.save()
 
+		# A savepoint stands in for the request's transaction: a full rollback
+		# would also drop the class fixtures and the draft built above.
+		frappe.db.savepoint("fe12_submit")
+
 		# Break the second line's submit only, leaving the first free to succeed.
 		original = ExpenseClaim.submit_linked_expenses
 
@@ -568,7 +572,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 		# is precisely why the rollback has to undo it.
 		self.assertEqual(frappe.get_doc("Expense", expense_names[0]).docstatus, 1)
 
-		frappe.db.rollback()
+		frappe.db.rollback(save_point="fe12_submit")
 
 		claim = frappe.get_doc("Expense Claim", claim.name)
 		self.assertEqual(claim.docstatus, 0, "the claim must be back to draft")
@@ -588,17 +592,18 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 	def test_failed_claim_insert_leaves_no_expense_and_no_file(self):
 		"""H. Creation is atomic too: a failure on the claim leaves nothing behind."""
 		before_expenses = frappe.db.count("Expense", {"employee": self.employee})
+		frappe.db.savepoint("fe12_insert")
 
 		# An invalid expense_approver makes Expense Claim.insert() throw, after
 		# every Expense (and File) of the request has already been written.
 		self.assertRaises(
-			frappe.DoesNotExistError,
+			frappe.LinkValidationError,
 			create_expense_claim_ex,
 			expenses=[_line(100, receipt=_receipt())],
 			expense_approver="fe12.no.such.approver@expenseclaim.com",
 		)
 
-		frappe.db.rollback()
+		frappe.db.rollback(save_point="fe12_insert")
 
 		self.assertEqual(
 			frappe.db.count("Expense", {"employee": self.employee}),
