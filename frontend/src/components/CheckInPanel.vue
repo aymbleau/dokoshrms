@@ -111,7 +111,7 @@ const checkins = createListResource({
 checkins.reload()
 
 const lastLog = computed(() => {
-	if (!checkins.data?.length) return {}
+	if (!checkins.data?.length) return null
 	return checkins.data[0]
 })
 

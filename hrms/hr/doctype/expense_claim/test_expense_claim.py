@@ -278,6 +278,8 @@ class TestExpenseClaim(HRMSTestSuite):
 			make_payment_entry,
 		)
 
+		frappe.db.delete("Employee Advance")
+
 		payable_account = get_payable_account("_Test Company")
 		claim = make_expense_claim(
 			payable_account, 1000, 1000, "_Test Company", "Travel Expenses - _TC", do_not_submit=True

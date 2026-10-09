@@ -197,6 +197,11 @@ def mark_employee_attendance(
 		frappe.has_permission("Attendance", "create", throw=True)
 		validate_employee_access(employee_list, company)
 
+	# @dokos: upstream shadows the `leave_type` argument with a local `None` on the first
+	# iteration (`leave_type = None; if status == "On Leave" and leave_type: leave_type = leave_type`),
+	# so the chosen Leave Type is never carried onto the Attendance. The fork keeps the
+	# argument intact in a separate holding variable and also honours it for "Half Day",
+	# because the Employee Attendance Tool lets HR mark a half-day *against a leave type*.
 	for employee in employee_list:
 		lt = None  # @dokos
 		if status in ("On Leave", "Half Day") and leave_type:  # @dokos
