@@ -444,7 +444,7 @@ class TestEmployeeAdvance(HRMSTestSuite):
 		self.assertRaises(frappe.ValidationError, advance.save)
 
 	def update_company_in_fiscal_year(self):
-		fy_entries = frappe.get_all("Fiscal Year")
+		fy_entries = frappe.get_all("Fiscal Year", filters={"name": ["like", "_Test%"]})
 		for fy_entry in fy_entries:
 			fiscal_year = frappe.get_doc("Fiscal Year", fy_entry.name)
 			company_list = [fy_c.company for fy_c in fiscal_year.companies if fy_c.company]
