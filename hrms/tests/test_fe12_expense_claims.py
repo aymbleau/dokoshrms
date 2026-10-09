@@ -24,6 +24,7 @@ from hrms.api.dokosrh import (
 	get_expense_claim_lines,
 	update_expense_claim_ex,
 )
+from hrms.tests.test_utils import ensure_expense_claim_setup
 
 # Deliberately NOT imported from test_expense_claim: that module pulls in
 # erpnext.tests.utils, whose module-level bootstrap tries to build "_Test
@@ -116,6 +117,7 @@ class TestFE12ExpenseClaimDraft(FrappeTestCase):
 	def setUpClass(cls):
 		super().setUpClass()
 		frappe.set_user("Administrator")
+		ensure_expense_claim_setup(company_name)
 		cls.employee = _employee("fe12_owner@expenseclaim.com", ("Employee", "Expense Approver"))
 		cls.user = frappe.db.get_value("Employee", cls.employee, "user_id")
 		# Set the employee as their own expense approver so _resolve_expense_approver finds it
@@ -363,6 +365,7 @@ class TestFE12ExpenseClaimDeletion(FrappeTestCase):
 	def setUpClass(cls):
 		super().setUpClass()
 		frappe.set_user("Administrator")
+		ensure_expense_claim_setup(company_name)
 		cls.employee = _employee("fe12_delete@expenseclaim.com", ("Employee", "Expense Approver"))
 		cls.user = frappe.db.get_value("Employee", cls.employee, "user_id")
 		# Set the employee as their own expense approver so _resolve_expense_approver finds it
@@ -484,6 +487,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 	def setUpClass(cls):
 		super().setUpClass()
 		frappe.set_user("Administrator")
+		ensure_expense_claim_setup(company_name)
 		cls.employee = _employee("fe12_submit@expenseclaim.com", ("Employee", "Expense Approver"))
 		cls.user = frappe.db.get_value("Employee", cls.employee, "user_id")
 		# Set the employee as their own expense approver so _resolve_expense_approver finds it
@@ -758,6 +762,7 @@ class TestFE12ExpenseClaimSecurity(FrappeTestCase):
 	def setUpClass(cls):
 		super().setUpClass()
 		frappe.set_user("Administrator")
+		ensure_expense_claim_setup(company_name)
 		cls.owner = _employee("fe12_sec_a@expenseclaim.com", ("Employee", "Expense Approver"))
 		cls.other = _employee("fe12_sec_b@expenseclaim.com", ("Employee", "Expense Approver"))
 		cls.owner_user = frappe.db.get_value("Employee", cls.owner, "user_id")
