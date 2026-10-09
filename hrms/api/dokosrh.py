@@ -273,6 +273,10 @@ def _fe12_drop_receipt(expense, save: bool = True) -> None:
 	(``delete_doc`` -> ``remove_all``), in the same transaction as the caller.
 	"""
 	expense.receipt = None
+	# File.on_trash refuses to delete a File still referenced by a saved field,
+	# so the stored link is cleared before the Files go.
+	if not expense.is_new():
+		expense.db_set("receipt", None, update_modified=False)
 	for name in _fe12_receipt_files(expense):
 		frappe.delete_doc("File", name, ignore_permissions=True)
 	if save:
@@ -390,6 +394,24 @@ def _fe12_claim_for_employee(name: str, employee: str):
 	return claim
 
 
+def _fe12_claim_row(expense, line: dict, default_cost_center: str | None) -> dict:
+	"""The Expense Claim Detail row backed by ``expense``.
+
+	A line without its own cost center falls back on the claim's: the GL entries
+	require one on every row, and the Desk form fills it the same way.
+	"""
+	return {
+		"expense_date": expense.expense_date,
+		"expense_type": line.get("expense_type"),
+		"description": expense.description,
+		"amount": flt(line.get("amount")),
+		"sanctioned_amount": flt(line.get("amount")),
+		"cost_center": expense.cost_center or default_cost_center,
+		"project": expense.project,
+		"expense": expense.name,
+	}
+
+
 def _fe12_claim_head(claim, expense_approver: str | None) -> dict:
 	"""The Expense Claim parent fields, identical for create and update."""
 	company = claim.company
@@ -498,21 +520,11 @@ def create_expense_claim_ex(
 	if not save_draft:
 		_validate_receipts_or_throw(lines)
 
+	default_cost_center = cost_center or frappe.get_cached_value("Company", company, "cost_center")
 	rows = []
 	for idx, line in enumerate(lines):
 		expense = _fe12_make_expense(employee, company, line, idx)
-		rows.append(
-			{
-				"expense_date": expense.expense_date,
-				"expense_type": line.get("expense_type"),
-				"description": expense.description,
-				"amount": flt(line.get("amount")),
-				"sanctioned_amount": flt(line.get("amount")),
-				"cost_center": expense.cost_center,
-				"project": expense.project,
-				"expense": expense.name,
-			}
-		)
+		rows.append(_fe12_claim_row(expense, line, default_cost_center))
 
 	doc = frappe.get_doc({"doctype": "Expense Claim", "employee": employee, "company": company})
 	doc.update(_fe12_claim_head(doc, resolved_approver))
@@ -525,8 +537,12 @@ def create_expense_claim_ex(
 	return {"name": doc.name, "expenses": rows}
 
 
-def _validate_receipts_or_throw(lines: list) -> None:
+def _validate_receipts_or_throw(lines: list, new_lines_only: bool = False) -> None:
 	"""Validate that every expense line has a receipt.
+
+	With `new_lines_only`, lines that already exist on the claim (they carry a
+	``name``) are skipped. They are still checked against their position in the
+	full list, which is the index of their multipart ``receipt_<index>`` upload.
 
 	Receipt can be provided as:
 	- multipart file upload (handled by _fe12_receipt_upload, detected via request.files)
@@ -536,6 +552,8 @@ def _validate_receipts_or_throw(lines: list) -> None:
 	uploaded_files = getattr(request, "files", None) or {}
 	missing = []
 	for idx, line in enumerate(lines):
+		if new_lines_only and line.get("name"):
+			continue
 		# Check for base64 receipt in line data
 		has_base64_receipt = isinstance(line.get("receipt"), dict) and line["receipt"].get("file_name") and line["receipt"].get("content")
 		# Check for multipart upload
@@ -672,9 +690,7 @@ def update_expense_claim_ex(
 	lines = _fe12_lines(expenses)
 
 	# Validate receipts for new lines being added (those without a 'name' field)
-	new_lines = [line for line in lines if not line.get("name")]
-	if new_lines:
-		_validate_receipts_or_throw(new_lines)
+	_validate_receipts_or_throw(lines, new_lines_only=True)
 
 	existing = {d.name: d for d in claim.get("expenses") or [] if d.name}
 	kept: set[str] = set()
@@ -689,17 +705,7 @@ def update_expense_claim_ex(
 
 		if detail is None:
 			expense = _fe12_make_expense(employee, company, line, idx)
-			row = {
-				"expense_date": expense.expense_date,
-				"expense_type": line.get("expense_type"),
-				"description": expense.description,
-				"amount": flt(line.get("amount")),
-				"sanctioned_amount": flt(line.get("amount")),
-				"cost_center": expense.cost_center,
-				"project": expense.project,
-				"expense": expense.name,
-			}
-			claim.append("expenses", row)
+			claim.append("expenses", _fe12_claim_row(expense, line, claim.cost_center))
 			kept.add(claim.expenses[-1].name)
 			continue
 
