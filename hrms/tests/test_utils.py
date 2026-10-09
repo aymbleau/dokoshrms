@@ -170,3 +170,51 @@ def ensure_manager_role():
 	"""Ensure the Manager role exists for tests that need it."""
 	if not frappe.db.exists("Role", "Manager"):
 		frappe.get_doc({"doctype": "Role", "role_name": "Manager"}).insert(ignore_permissions=True)
+
+
+def ensure_expense_claim_setup(company: str, expense_type: str = "Travel") -> None:
+	"""Give ``expense_type`` a default account for ``company`` and the company a
+	default expense claim payable account, so claims can be saved and submitted."""
+	expense_account = frappe.db.get_value(
+		"Account", {"account_name": "Travel Expenses", "company": company, "is_group": 0}
+	)
+	if not expense_account:
+		parent_account = frappe.db.get_value(
+			"Account", {"account_name": "Indirect Expenses", "company": company, "is_group": 1}
+		) or frappe.db.get_value(
+			"Account", {"root_type": "Expense", "company": company, "is_group": 1}, order_by="lft"
+		)
+		expense_account = (
+			frappe.get_doc(
+				{
+					"doctype": "Account",
+					"account_name": "Travel Expenses",
+					"company": company,
+					"parent_account": parent_account,
+					"account_type": "Expense Account",
+					"root_type": "Expense",
+				}
+			)
+			.insert(ignore_permissions=True)
+			.name
+		)
+
+	if frappe.db.exists("Expense Claim Type", expense_type):
+		claim_type = frappe.get_doc("Expense Claim Type", expense_type)
+	else:
+		claim_type = frappe.get_doc({"doctype": "Expense Claim Type", "expense_type": expense_type})
+
+	row = next((d for d in claim_type.accounts if d.company == company), None)
+	if not row:
+		claim_type.append("accounts", {"company": company, "default_account": expense_account})
+	elif not row.default_account:
+		row.default_account = expense_account
+	claim_type.save(ignore_permissions=True)
+
+	if not frappe.db.get_value("Company", company, "default_expense_claim_payable_account"):
+		frappe.db.set_value(
+			"Company",
+			company,
+			"default_expense_claim_payable_account",
+			frappe.db.get_value("Company", company, "default_payable_account"),
+		)

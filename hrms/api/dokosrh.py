@@ -275,6 +275,10 @@ def _fe12_drop_receipt(expense, save: bool = True) -> None:
 	(``delete_doc`` -> ``remove_all``), in the same transaction as the caller.
 	"""
 	expense.receipt = None
+	# Clear the stored link first: File deletion refuses while an Attach field
+	# still references the file, even when the caller saves the Expense later.
+	if expense.name:
+		frappe.db.set_value("Expense", expense.name, "receipt", None, update_modified=False)
 	for name in _fe12_receipt_files(expense):
 		frappe.delete_doc("File", name, ignore_permissions=True)
 	if save:

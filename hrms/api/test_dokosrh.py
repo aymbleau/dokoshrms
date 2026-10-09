@@ -78,7 +78,7 @@ from hrms.api.security_utils import (
 	_visible_employee_names,
 )
 from hrms.hr.doctype.employee_document.employee_document import remind_missing_document
-from hrms.tests.test_utils import create_company, ensure_manager_role
+from hrms.tests.test_utils import create_company, ensure_expense_claim_setup, ensure_manager_role
 
 PREFIX = "dokosrh-test-"
 
@@ -1780,6 +1780,7 @@ class TestExpenseClaimScope(FrappeTestCase):
 		super().setUpClass()
 		ensure_manager_role()
 		company = _company()
+		ensure_expense_claim_setup(company)
 
 		cls.mgr_user = _make_user(f"{PREFIX}exp-mgr@example.com", ["Employee", "Manager", "Expense Approver"])
 		cls.rep_user = _make_user(f"{PREFIX}exp-rep@example.com", ["Employee"])
