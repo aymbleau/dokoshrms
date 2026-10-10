@@ -45,6 +45,7 @@ import {
 	BLayoutPage,
 	BLayoutPanel,
 	BPage,
+	BDocumentWorkspace,
 } from "dokos-ui";
 
 const components = {
@@ -87,6 +88,7 @@ const components = {
 	BLayoutPage,
 	BLayoutPanel,
 	BPage,
+	BDocumentWorkspace,
 };
 
 export function registerDokosUi(app) {

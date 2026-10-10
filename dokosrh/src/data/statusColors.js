@@ -77,6 +77,19 @@ const BUCKET_BY_DOCTYPE = {
 	"Job Opening": { Closed: "positive" },
 	// An employee separation reaching "Completed" is neutral housekeeping.
 	"Employee Separation": { Completed: "neutral" },
+	// Expense Claim carries its accounting cascade in `status`: a Submitted
+	// claim is still awaiting validation (pending, not positive), and the
+	// post-approval states read as payment progress.
+	"Expense Claim": {
+		Draft: "pending",
+		Submitted: "pending",
+		Approved: "positive",
+		Unpaid: "pending",
+		"Partially Paid": "pending",
+		Paid: "positive",
+		Rejected: "negative",
+		Cancelled: "negative",
+	},
 };
 
 function bucketFor(status, doctype) {

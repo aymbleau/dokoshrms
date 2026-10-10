@@ -1,0 +1,187 @@
+<script setup>
+import { ref, computed } from "vue";
+import { toast } from "frappe-ui";
+import { session } from "@/data/session";
+
+const props = defineProps({
+	record: { type: Object, required: true },
+	values: { type: Object, default: () => ({}) },
+});
+
+const emit = defineEmits(["edit-expense-claim"]);
+
+const loading = ref(false);
+const error = ref("");
+
+const isOwner = computed(() => {
+	if (!props.record || !props.values.employee) return false;
+	return props.values.employee === session.employee?.name;
+});
+
+const isApprover = computed(() => {
+	if (!props.record || !props.values.expense_approver) return false;
+	return props.values.expense_approver === session.user?.name;
+});
+
+const isHR = computed(() => session.roles.includes("HR Manager") || session.roles.includes("HR User"));
+
+const canAct = computed(() => isOwner.value || isApprover.value || isHR.value);
+
+const isDraft = computed(() => props.record.docstatus === 0 && props.values.approval_status === "Draft");
+
+async function callDecisionEndpoint(approve) {
+	if (!props.record?.name) return;
+
+	loading.value = true;
+	error.value = "";
+
+	try {
+		const endpoint = approve
+			? "hrms.api.dokosrh.approve_request"
+			: "hrms.api.dokosrh.reject_request";
+
+		const response = await fetch(`/api/method/${endpoint}`, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+				"X-Frappe-CSRF-Token": window.csrf_token,
+			},
+			body: JSON.stringify({
+				doctype: "Expense Claim",
+				name: props.record.name,
+			}),
+			credentials: "same-origin",
+		});
+
+		const data = await response.json();
+
+		if (data.exc) {
+			const messages = data._server_messages ? JSON.parse(data._server_messages) : [];
+			const meaningful = messages.find((m) => m && m !== "Internal Server Error");
+			const message = meaningful || data.message || data.exception || data.exc_type;
+			error.value = message ? message.replace(/<[^>]*>/g, "").trim() : __("Action failed");
+			toast.error(error.value);
+		} else {
+			toast.success(approve ? __("Expense claim approved") : __("Expense claim rejected"));
+			await props.reload?.();
+		}
+	} catch (e) {
+		error.value = e.message || String(e);
+		toast.error(error.value);
+	} finally {
+		loading.value = false;
+	}
+}
+
+async function submitForApproval() {
+	if (!props.record?.name) return;
+
+	loading.value = true;
+	error.value = "";
+
+	try {
+		const response = await fetch(`/api/method/hrms.api.dokosrh.approve_request`, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+				"X-Frappe-CSRF-Token": window.csrf_token,
+			},
+			body: JSON.stringify({
+				doctype: "Expense Claim",
+				name: props.record.name,
+			}),
+			credentials: "same-origin",
+		});
+
+		const data = await response.json();
+
+		if (data.exc) {
+			const messages = data._server_messages ? JSON.parse(data._server_messages) : [];
+			const meaningful = messages.find((m) => m && m !== "Internal Server Error");
+			const message = meaningful || data.message || data.exception || data.exc_type;
+			error.value = message ? message.replace(/<[^>]*>/g, "").trim() : __("Action failed");
+			toast.error(error.value);
+		} else {
+			toast.success(__("Expense claim submitted for approval"));
+			await props.reload?.();
+		}
+	} catch (e) {
+		error.value = e.message || String(e);
+		toast.error(error.value);
+	} finally {
+		loading.value = false;
+	}
+}
+</script>
+
+<template>
+	<div
+		v-if="props.record && props.record.doctype === 'Expense Claim' && isDraft && canAct"
+		class="rounded-lg border border-[var(--area-line,theme(colors.outline.gray.2))] bg-[var(--area-tint,theme(colors.surface.white))] p-4 space-y-3"
+	>
+		<p class="text-xs text-ink-gray-5">
+			{{ __("This expense claim is awaiting approval.") }}
+		</p>
+
+		<div class="flex flex-wrap gap-2">
+			<!-- Employee/owner actions -->
+			<Button
+				v-if="isOwner"
+				variant="solid"
+				:loading="loading"
+				:disabled="loading"
+				@click="submitForApproval"
+			>
+				{{ __("Submit for approval") }}
+			</Button>
+
+			<!-- Edit action for owner -->
+			<Button
+				v-if="isOwner"
+				variant="outline"
+				:disabled="loading"
+				@click="() => emit('edit-expense-claim', props.record.name)"
+			>
+				{{ __("Modifier") }}
+			</Button>
+
+			<!-- Approver/HR actions -->
+			<template v-if="isApprover || isHR">
+				<Button
+					variant="solid"
+					theme="green"
+					:loading="loading"
+					:disabled="loading"
+					@click="() => callDecisionEndpoint(true)"
+				>
+					{{ __("Approve") }}
+				</Button>
+				<Button
+					variant="outline"
+					theme="red"
+					:loading="loading"
+					:disabled="loading"
+					@click="() => callDecisionEndpoint(false)"
+				>
+					{{ __("Reject") }}
+				</Button>
+			</template>
+
+			<!-- Withdraw for owner -->
+			<Button
+				v-if="isOwner"
+				variant="ghost"
+				theme="red"
+				:loading="loading"
+				:disabled="loading"
+				@click="() => callDecisionEndpoint(false)"
+			>
+				{{ __("Withdraw") }}
+			</Button>
+		</div>
+
+		<div v-if="error" class="text-sm text-red-600">
+			{{ error }}
+		</div>
+	</div>
+</template>

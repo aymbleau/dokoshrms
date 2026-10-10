@@ -56,6 +56,13 @@ class TestFE15ManagerApproval(HRMSTestSuite):
 		super().setUpClass()
 		frappe.set_user("Administrator")
 
+		# Ensure the test leave type exists (parallel CI shards may run this
+		# before TestLeaveApplication.setUp() which normally creates it).
+		if not frappe.db.exists("Leave Type", LEAVE_TYPE):
+			frappe.get_doc(
+				{"doctype": "Leave Type", "leave_type_name": LEAVE_TYPE, "include_holiday": True}
+			).insert(ignore_permissions=True)
+
 		# "Employee" + "Manager" is the production profile reported for the bug.
 		cls.manager_user = "fe15_approval_manager@example.com"
 		cls.report_user = "fe15_approval_report@example.com"
@@ -72,6 +79,25 @@ class TestFE15ManagerApproval(HRMSTestSuite):
 
 		# LeaveApplication.validate_balance_leaves() refuses to insert a draft
 		# without balance, so every employee needs an allocation covering the dates.
+		# Clean up any existing allocations for these employees/leave_type/dates
+		# to make setUpClass idempotent across multiple runs (fixtures are committed).
+		for employee in (cls.report_employee, cls.outsider_employee):
+			existing = frappe.get_all(
+				"Leave Allocation",
+				filters={
+					"employee": employee,
+					"leave_type": LEAVE_TYPE,
+					"from_date": FROM_DATE,
+					"to_date": TO_DATE,
+				},
+				pluck="name",
+			)
+			for name in existing:
+				alloc = frappe.get_doc("Leave Allocation", name)
+				if alloc.docstatus == 1:
+					alloc.cancel()
+				frappe.delete_doc("Leave Allocation", name, force=True, ignore_permissions=True)
+
 		for employee in (cls.report_employee, cls.outsider_employee):
 			make_allocation_record(
 				employee=employee,

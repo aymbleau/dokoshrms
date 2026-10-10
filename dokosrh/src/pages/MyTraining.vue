@@ -15,6 +15,7 @@ import AreaHeader from "@/components/area/AreaHeader.vue";
 import SectionCard from "@/components/SectionCard.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
+import AppBackButton from "@/components/AppBackButton.vue";
 import { formatDate } from "@/utils/format";
 
 import { detailRoute } from "@/utils/recordRoute";
@@ -150,13 +151,16 @@ onMounted(() => {
 		<div class="space-y-5">
 			<!-- TITLE -->
 			<BHeader :title="employeeTrainingArea.label || employeeTrainingArea.header?.eyebrow">
-				<Button appearance="minimal" @click="refresh">
-					<template #prefix>
-						<FeatherIcon name="refresh-cw" class="h-4 w-4" />
-					</template>
+				<template #actions>
+					<AppBackButton to="{ name: 'Home' }" />
+					<Button appearance="minimal" @click="refresh">
+						<template #prefix>
+							<FeatherIcon name="refresh-cw" class="h-4 w-4" />
+						</template>
 
-					{{ __("refresh") }}
-				</Button>
+						{{ __("refresh") }}
+					</Button>
+				</template>
 			</BHeader>
 
 			<!-- HERO + KPI -->

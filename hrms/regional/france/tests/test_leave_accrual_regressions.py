@@ -113,6 +113,7 @@ class TestFranceEarnedLeaveAccrual(HRMSTestSuite):
 
 	# ── tests ─────────────────────────────────────────────────────────────────
 
+	@HRMSTestSuite.change_settings("HR Settings", {"allocate_leaves_from_contracts": 0})
 	def test_monthly_accrual_accumulates_over_the_period(self):
 		"""The scheduler used to stall at one month's worth.
 
@@ -128,6 +129,7 @@ class TestFranceEarnedLeaveAccrual(HRMSTestSuite):
 		self.assertEqual(self.total(allocation), 4)
 		self.assertEqual(self.ledger_total(allocation), 4, "ledger and allocation disagree")
 
+	@HRMSTestSuite.change_settings("HR Settings", {"allocate_leaves_from_contracts": 0})
 	def test_monthly_accrual_reaches_exactly_the_annual_allocation(self):
 		allocation = self.assign("Monthly", annual_allocation=12)
 
@@ -137,6 +139,7 @@ class TestFranceEarnedLeaveAccrual(HRMSTestSuite):
 		self.assertEqual(self.total(allocation), 12)
 		self.assertEqual(self.ledger_total(allocation), 12)
 
+	@HRMSTestSuite.change_settings("HR Settings", {"allocate_leaves_from_contracts": 0})
 	def test_half_yearly_accrues_half_the_annual_allocation(self):
 		"""`divide_by_frequency` had `"Half-Yearly": 6`, so each accrual granted a sixth of the
 		annual allocation instead of a half."""
@@ -148,6 +151,7 @@ class TestFranceEarnedLeaveAccrual(HRMSTestSuite):
 		# A 12-month period contains exactly two calendar semester ends.
 		self.assertEqual(self.total(allocation), 12)
 
+	@HRMSTestSuite.change_settings("HR Settings", {"allocate_leaves_from_contracts": 0})
 	def test_quarterly_accrues_only_on_quarter_ends(self):
 		"""The gate only checked `allocate_on_day`, so a quarterly type fired at every month end."""
 		allocation = self.assign("Quarterly", annual_allocation=12)
@@ -164,6 +168,7 @@ class TestFranceEarnedLeaveAccrual(HRMSTestSuite):
 		self.run_scheduler(quarter_end)
 		self.assertEqual(self.total(allocation), 3)
 
+	@HRMSTestSuite.change_settings("HR Settings", {"allocate_leaves_from_contracts": 0})
 	def test_unrounded_earned_leave_keeps_its_fraction(self):
 		"""`rounding` was compared against the string "None", which the field never stores, so an
 		unrounded leave type fell through to the else branch and was rounded to a whole day."""
@@ -175,6 +180,7 @@ class TestFranceEarnedLeaveAccrual(HRMSTestSuite):
 		self.assertEqual(self.total(allocation), expected)
 		self.assertNotEqual(self.total(allocation), 1, "unrounded leave was rounded to a whole day")
 
+	@HRMSTestSuite.change_settings("HR Settings", {"allocate_leaves_from_contracts": 0})
 	def test_explicit_date_backfills_without_the_test_flag(self):
 		"""The `allocate_on_day` gate compared against `nowdate()` rather than the date being
 		processed, so `allocate_earned_leaves(date=X)` — how a missed run is caught up in

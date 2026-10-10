@@ -12,7 +12,7 @@
 // (manager, direct reports, can_edit) and per-tab payloads fetched in parallel
 // and cached by data/employeeFile.js.  No new backend.
 import { computed, reactive, ref, watch } from "vue";
-import { createListResource, createResource, Dialog, Dropdown, toast } from "frappe-ui";
+import { Button, createListResource, createResource, Dialog, Dropdown, toast } from "frappe-ui";
 import { ExternalLink, MoreVertical } from "lucide-vue-next";
 import { BAvatar, BBadge } from "dokos-ui";
 import AppBackButton from "@/components/AppBackButton.vue";
@@ -20,6 +20,7 @@ import StatusBadge from "@/components/StatusBadge.vue";
 import EmployeeActivitySidebar from "@/components/employee/EmployeeActivitySidebar.vue";
 import LeaveRequestDialog from "@/components/leave/LeaveRequestDialog.vue";
 import { employeeFile, cachedTab, fetchEmployeeFile, fetchEmployeeTab } from "@/data/employeeFile";
+import { makeEmployeeUserRoles, setEmployeeUserRoles } from "@/data/employeeRoles";
 import { session } from "@/data/session";
 import { detailRoute, hasDetailPage, recordRoute } from "@/utils/recordRoute";
 import { formatDate, formatDateRange, formatNumber } from "@/utils/format";
@@ -320,6 +321,78 @@ async function saveStatus() {
 		toast.error(errorMessage(saveStatusResource.error) || __("Could not update status"));
 	}
 }
+
+// ── Roles (HR Managers + Administrator) ─────────────────────────────────────
+// Visibility mirrors the backend gate — HR Manager or Administrator, NOT a
+// mere HR User. The backend remains the source of truth and refuses the rest.
+const canManageRoles = computed(
+	() =>
+		session.user?.name === "Administrator" ||
+		session.roles.includes("HR Manager"),
+);
+
+const rolesResource = makeEmployeeUserRoles();
+const linkedUser = computed(() => rolesResource.data?.user_id || null);
+const hasLinkedUser = computed(() => rolesResource.data?.has_user ?? false);
+const currentRoles = computed(() => rolesResource.data?.roles || []);
+const manageableRoles = computed(() => rolesResource.data?.manageable_roles || []);
+const readonlyRoles = computed(() =>
+	currentRoles.value.filter((role) => !manageableRoles.value.includes(role)),
+);
+const rolesLoading = computed(() => !!rolesResource.loading && !rolesResource.data);
+const rolesError = computed(() => rolesResource.error || null);
+
+const selectedRoles = ref([]);
+const savingRoles = ref(false);
+
+function syncSelectedRoles() {
+	selectedRoles.value = [...currentRoles.value];
+}
+
+function toggleRole(role, checked) {
+	const next = new Set(selectedRoles.value);
+	if (checked) next.add(role);
+	else next.delete(role);
+	selectedRoles.value = [...next];
+}
+
+const rolesDirty = computed(
+	() =>
+		selectedRoles.value.length !== currentRoles.value.length ||
+		selectedRoles.value.some((role) => !currentRoles.value.includes(role)),
+);
+
+// Roles are fetched only for users who may manage them, and refetched when
+// navigating between employees.
+watch(
+	() => [employeeId.value, canManageRoles.value],
+	([emp, can]) => {
+		if (emp && can) rolesResource.fetch({ employee: emp });
+	},
+	{ immediate: true },
+);
+
+watch(currentRoles, syncSelectedRoles);
+
+async function saveRoles() {
+	if (!rolesDirty.value || savingRoles.value) return;
+	// eslint-disable-next-line no-alert -- a native confirm is the only blocking
+	// prompt available; frappe-ui's Dialog cannot gate an async save.
+	if (!window.confirm(__("Update roles for {0}?", [linkedUser.value]))) return;
+	savingRoles.value = true;
+	try {
+		await setEmployeeUserRoles.submit({
+			employee: employeeId.value,
+			roles: [...selectedRoles.value],
+		});
+		await rolesResource.fetch({ employee: employeeId.value });
+		toast.success(__("Roles updated"));
+	} catch {
+		toast.error(errorMessage(setEmployeeUserRoles.error) || __("Could not update roles"));
+	} finally {
+		savingRoles.value = false;
+	}
+}
 </script>
 
 <template>
@@ -440,6 +513,60 @@ async function saveStatus() {
 								</dd>
 							</div>
 						</dl>
+					</section>
+
+					<!-- Roles (HR Managers + Administrator only) -->
+					<section
+						v-if="canManageRoles"
+						class="border-b border-outline-gray-2 p-4 sm:p-5"
+					>
+						<h4
+							class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+						>
+							{{ __("Roles") }}
+						</h4>
+						<div v-if="rolesLoading" class="py-2 text-sm text-ink-gray-5">
+							{{ __("Loading…") }}
+						</div>
+						<div v-else-if="rolesError" class="py-2 text-sm text-ink-gray-5">
+							{{
+								errorMessage(rolesError) ||
+								__("You are not permitted to manage these roles.")
+							}}
+						</div>
+						<div v-else-if="!hasLinkedUser" class="py-2 text-sm text-ink-gray-5">
+							{{ __("No user account is linked to this employee.") }}
+						</div>
+						<div v-else class="space-y-3">
+							<p class="truncate text-sm text-ink-gray-5">{{ linkedUser }}</p>
+							<div class="flex flex-col gap-1.5">
+								<FormControl
+									v-for="role in manageableRoles"
+									:key="role"
+									type="checkbox"
+									:label="__(role)"
+									:model-value="selectedRoles.includes(role)"
+									@update:model-value="(checked) => toggleRole(role, checked)"
+								/>
+							</div>
+							<div v-if="readonlyRoles.length" class="flex flex-wrap gap-1.5">
+								<BBadge
+									v-for="role in readonlyRoles"
+									:key="role"
+									theme="gray"
+									variant="subtle"
+								>
+									{{ __(role) }}
+								</BBadge>
+							</div>
+							<Button
+								:disabled="!rolesDirty || savingRoles"
+								:loading="savingRoles"
+								@click="saveRoles"
+							>
+								{{ __("Save roles") }}
+							</Button>
+						</div>
 					</section>
 
 					<!-- Skills -->

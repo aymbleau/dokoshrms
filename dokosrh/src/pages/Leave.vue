@@ -7,6 +7,7 @@ import { session } from "@/data/session";
 import { leaveBalance, myLeaves, withdrawRequest, fetchLeaveData } from "@/data/leave";
 import { formatNumber, formatDateRange, formatDate } from "@/utils/format";
 import dayjs from "@/utils/dayjs";
+import AppBackButton from "@/components/AppBackButton.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import LeaveCalendar from "@/components/leave/LeaveCalendar.vue";
@@ -61,10 +62,13 @@ async function withdraw(leave) {
 <template>
 	<BPage>
 		<BHeader :title="__('Leave')">
-			<Button variant="solid" :disabled="!hasEmployee" @click="showDialog = true">
-				<template #prefix><Plus class="h-4 w-4" /></template>
-				{{ __("Request leave") }}
-			</Button>
+			<template #actions>
+				<AppBackButton to="{ name: 'Home' }" />
+				<Button variant="solid" :disabled="!hasEmployee" @click="showDialog = true">
+					<template #prefix><Plus class="h-4 w-4" /></template>
+					{{ __("Request leave") }}
+				</Button>
+			</template>
 		</BHeader>
 
 		<AppEmptyState

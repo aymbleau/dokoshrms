@@ -42,8 +42,14 @@ export function getSidebarSections() {
 				routePrefixes: ["/manager", "/roster", "/directory"],
 				items: [
 					{ route: { name: "ManagerDashboard" }, label: __("Manager Dashboard"), icon: "lucide-layout-dashboard" },
-					{ route: { name: "ManagerPlanning" }, label: __("Team Planning"), icon: "lucide-calendar" },
-					{ route: { name: "Directory" }, label: __("Directory") },
+{ route: { name: "ManagerPlanning" }, label: __("Team Planning"), icon: "lucide-calendar" },
+				// Gestion des notes de frais de l'équipe (visible uniquement aux Managers)
+				{
+					route: { name: "ManagerExpenses" },
+					label: __("Expenses"),
+					icon: "lucide-credit-card",
+				},
+				{ route: { name: "Directory" }, label: __("Directory") },
 				],
 			},
 		],

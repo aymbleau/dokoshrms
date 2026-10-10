@@ -11,6 +11,7 @@ from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employe
 
 if TYPE_CHECKING:
 	from frappe.workflow.doctype.workflow.workflow import Workflow
+from hrms.api.security_utils import HR_ROLES, _assert_can_view_employee, _assert_is_manager, _session_employee, _visible_employee_names
 
 
 SUPPORTED_FIELD_TYPES = [
@@ -355,11 +356,23 @@ def get_shifts() -> list[dict[str, str]]:
 # Leaves and Holidays
 @frappe.whitelist()
 def get_leave_applications(
-	employee: str,
+	employee: str | None = None,
 	approver_id: str | None = None,
 	for_approval: bool = False,
 	limit: int | None = None,
 ) -> list[dict]:
+	# Self-service scope (/leave, /dashboard/leaves, planning): ALWAYS filter to the
+	# session user's own Employee. The HR role does NOT widen this scope.
+	# The client-side `employee` parameter is ignored for self-service.
+	if not for_approval:
+		employee = _session_employee()
+		if not employee:
+			return []
+	else:
+		# Approval inbox: employee is the approver; validate access if provided.
+		if employee:
+			_assert_can_view_employee(employee)
+
 	filters = get_filters("Leave Application", employee, approver_id, for_approval)
 	fields = [
 		"name",
@@ -390,6 +403,11 @@ def get_leave_applications(
 		order_by="posting_date desc",
 		limit=limit,
 	)
+
+	# Defense-in-depth: ensure every returned row belongs to the session employee
+	# when in self-service mode. This guards against any future filter bypass.
+	if not for_approval and employee:
+		applications = [a for a in applications if a.get("employee") == employee]
 
 	if workflow_state_field:
 		for application in applications:
@@ -439,7 +457,11 @@ def get_holidays_for_employee(employee: str) -> list[dict]:
 	if not holiday_list:
 		return []
 
-	frappe.has_permission("Holiday List", "read", holiday_list, throw=True)
+	# Self-service: if the requested employee is the session employee, allow access
+	# without requiring explicit Holiday List read permission.
+	session_employee = _session_employee()
+	if employee != session_employee:
+		frappe.has_permission("Holiday List", "read", holiday_list, throw=True)
 
 	Holiday = frappe.qb.DocType("Holiday")
 	holidays = (
@@ -536,8 +558,156 @@ def get_expense_claims(
 	approver_id: str | None = None,
 	for_approval: bool = False,
 	limit: int | None = None,
+	page: int | None = None,
+	page_size: int | None = None,
+	search: str | None = None,
+	status_filter: str | None = None,
+	receipt_filter: str | None = None,
+	sort_by: str | None = None,
+	sort_order: str | None = None,
 ) -> list[dict]:
+	# Self-service scope (/expenses, dashboard, PWA my claims): ALWAYS filter
+	# to the session user's own Employee. The client-side `employee` parameter
+	# is ignored for self-service — mirroring get_leave_applications.
+	if not for_approval:
+		employee = _session_employee()
+		if not employee:
+			return []
+	else:
+		# Approval inbox: employee is the approver's scope; validate access if
+		# a specific employee is provided.
+		if employee:
+			_assert_can_view_employee(employee)
+
 	filters = get_filters("Expense Claim", employee, approver_id, for_approval)
+
+	# For personal list (not for_approval), include cancelled (docstatus=2) notes
+	# The user should see all their own claims including cancelled ones
+	if not for_approval:
+		# Remove the docstatus != 2 filter that get_filters adds by default
+		# We want to include all docstatus for personal list
+		filters.docstatus = ("!=", -1)  # Include all docstatus (0, 1, 2)
+	else:
+		# For manager approval queue, keep the original logic (docstatus=0)
+		pass
+
+	# Search on note name
+	if search:
+		filters.name = ["like", f"%{search}%"]
+
+	# Filter by status (uses the business status field)
+	if status_filter and status_filter != "all":
+		filters.status = status_filter
+
+	fields = [
+		"`tabExpense Claim`.name",
+		"`tabExpense Claim`.posting_date",
+		"`tabExpense Claim`.employee",
+		"`tabExpense Claim`.employee_name",
+		"`tabExpense Claim`.currency",
+		"`tabExpense Claim`.approval_status",
+		"`tabExpense Claim`.status",
+		"`tabExpense Claim`.expense_approver",
+		"`tabExpense Claim`.total_claimed_amount",
+		"`tabExpense Claim`.posting_date",
+		"`tabExpense Claim`.company",
+		"`tabExpense Claim`.creation",
+		"`tabExpense Claim`.remark",
+		"`tabExpense Claim Detail`.expense_type",
+		{"COUNT": "`tabExpense Claim Detail`.expense_type", "as": "total_expenses"},
+	]
+
+	if workflow_state_field := get_workflow_state_field("Expense Claim"):
+		fields.append(workflow_state_field)
+
+	# Determine sorting
+	order_by = "`tabExpense Claim`.posting_date desc"
+	if sort_by:
+		valid_sort_fields = {
+			"posting_date": "`tabExpense Claim`.posting_date",
+			"total_claimed_amount": "`tabExpense Claim`.total_claimed_amount",
+			"name": "`tabExpense Claim`.name",
+			"status": "`tabExpense Claim`.status",
+		}
+		sort_field = valid_sort_fields.get(sort_by)
+		if sort_field:
+			sort_order = sort_order or "desc"
+			order_by = f"{sort_field} {sort_order}"
+
+	# Pagination
+	page = page or 1
+	page_size = page_size or 50
+	start = (page - 1) * page_size
+
+	claims = frappe.get_list(
+		"Expense Claim",
+		fields=fields,
+		filters=filters,
+		order_by=order_by,
+		group_by="`tabExpense Claim`.name",
+		start=start,
+		page_length=page_size,
+	)
+
+	# Compute has_missing_receipts for each claim
+	# A claim has missing receipts if any of its lines has an Expense with empty receipt
+	if claims:
+		claim_names = [c["name"] for c in claims]
+		missing_receipt_claims = set(
+			frappe.db.sql_list("""
+				SELECT DISTINCT ecd.parent
+				FROM `tabExpense Claim Detail` ecd
+				INNER JOIN `tabExpense` e ON ecd.expense = e.name
+				WHERE ecd.parent IN %(claim_names)s
+				AND (e.receipt IS NULL OR e.receipt = '')
+			""", {"claim_names": tuple(claim_names)})
+		)
+
+		for claim in claims:
+			claim["has_missing_receipts"] = claim["name"] in missing_receipt_claims
+
+	if workflow_state_field := get_workflow_state_field("Expense Claim"):
+		for claim in claims:
+			claim["workflow_state_field"] = workflow_state_field
+
+	# Apply receipt filter (all, missing, complete)
+	if receipt_filter and receipt_filter != "all":
+		if receipt_filter == "missing":
+			claims = [c for c in claims if c.get("has_missing_receipts")]
+		elif receipt_filter == "complete":
+			claims = [c for c in claims if not c.get("has_missing_receipts")]
+
+	# Defense-in-depth: ensure every returned row belongs to the session
+	# employee when in self-service mode, mirroring get_leave_applications.
+	if not for_approval and employee:
+		claims = [c for c in claims if c.get("employee") == employee]
+
+	return claims
+
+
+@frappe.whitelist()
+def get_manager_expense_claims(
+	for_approval: bool = False,
+	limit: int | None = None,
+) -> list[dict]:
+	"""Return expense claims visible to the Manager.
+
+	Limits results to the Manager's team scope via ``_visible_employee_names()``.
+	``for_approval=True`` returns draft claims awaiting the Manager's decision.
+	"""
+	_assert_is_manager()
+	visible = _visible_employee_names()
+	if visible is None:
+		# HR Admin: return all claims (same contract as get_employees)
+		filters = get_filters("Expense Claim", "", None, for_approval)
+	else:
+		filters = get_filters("Expense Claim", visible[0], None, for_approval)
+		filters.employee = ("in", visible)
+
+	if workflow_state_field := get_workflow_state_field("Expense Claim"):
+		# we add workflow state to the fields below; ensure it's in the select
+		pass
+
 	fields = [
 		"`tabExpense Claim`.name",
 		"`tabExpense Claim`.posting_date",
@@ -555,7 +725,7 @@ def get_expense_claims(
 		{"COUNT": "`tabExpense Claim Detail`.expense_type", "as": "total_expenses"},
 	]
 
-	if workflow_state_field := get_workflow_state_field("Expense Claim"):
+	if workflow_state_field:
 		fields.append(workflow_state_field)
 
 	claims = frappe.get_list(
