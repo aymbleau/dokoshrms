@@ -21,11 +21,16 @@ import RecordFigures from "@/components/record/RecordFigures.vue";
 import RecordHero from "@/components/record/RecordHero.vue";
 import RecordRelatedPanel from "@/components/record/RecordRelatedPanel.vue";
 import RecordSections from "@/components/record/RecordSections.vue";
+import RecordWorkflowActions from "@/components/record/RecordWorkflowActions.vue";
 import { fetchRecord, recordFigures, recordResource, saveRecord } from "@/data/record";
 import { areaOfDoctype } from "@/data/palette";
 import { recordView } from "@/data/recordViews";
 import { doctypeFromSlug } from "@/utils/recordRoute";
 import { errorMessage } from "@/utils/errors";
+
+const ExpenseClaimDialog = defineAsyncComponent(
+	() => import("@/components/expense/ExpenseClaimDialog.vue"),
+);
 
 const route = useRoute();
 const router = useRouter();
@@ -151,6 +156,20 @@ const deskUrl = computed(() => {
 	return `/app/${slug}/${encodeURIComponent(record.value.name)}`;
 });
 
+const expenseClaimDialog = ref(null);
+
+function onEditExpenseClaim(name) {
+	if (expenseClaimDialog.value) {
+		expenseClaimDialog.value.openDraft(name);
+	}
+}
+
+async function onExpenseClaimSubmitted() {
+	await recordResource.reload();
+	recordFigures.fetch({ doctype: doctype.value, name: record.value.name }).catch(() => {});
+	toast.success(__("Expense claim updated"));
+}
+
 const isDirty = () => {
 	if (!editing.value) return false;
 	return !!sectionsRef.value?.isDirty();
@@ -230,7 +249,7 @@ watch(
 	<BPage>
 		<BHeader v-if="usesGenericActivity" :title="heroTitle" :back-to="true">
 			<Button
-				v-if="deskUrl"
+				v-if="deskUrl && doctype !== 'Expense Claim'"
 				:link="deskUrl"
 				variant="solid"
 			>
@@ -278,6 +297,14 @@ watch(
 				:server-figures="recordFigures.data || {}"
 				:currency="values.currency"
 				:loading="recordResource.loading"
+			/>
+
+			<RecordWorkflowActions
+				v-if="!bespokePage && doctype === 'Expense Claim'"
+				:record="record"
+				:values="values"
+				:reload="() => recordResource.reload()"
+				@edit-expense-claim="onEditExpenseClaim"
 			/>
 
 			<!-- Bespoke page: main content + activity sidebar -->
@@ -352,5 +379,11 @@ watch(
 				<RecordComments :doctype="doctype" :name="record.name" />
 			</template>
 		</div>
+
+		<ExpenseClaimDialog
+			ref="expenseClaimDialog"
+			v-if="doctype === 'Expense Claim'"
+			@submitted="onExpenseClaimSubmitted"
+		/>
 	</BPage>
 </template>

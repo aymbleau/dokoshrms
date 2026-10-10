@@ -113,6 +113,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		set_employee_name(self)
 		self.set_company_currency_if_multi_currency_disabled()
 		self.validate_sanctioned_amount()
+		self.validate_linked_expenses()  # @dokos
 		self.calculate_total_amount()
 		self.validate_advances()
 		self.set_expense_account(validate=True)
@@ -182,6 +183,21 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		if self.flags.ignore_permissions:
 			return
 
+		# Decision workflow only. `_decide_request()` runs `_assert_can_approve()`
+		# first, which authorises the caller against the employee's hierarchy scope,
+		# and only then sets this flag. It stands the ownership check below down
+		# without touching a single Frappe permission, so the "did you authorise the
+		# caller?" question stays with the endpoint and this validation keeps only
+		# its business meaning.
+		#
+		# `not self.is_new()` is the safety rail: the flag can only ever apply to a
+		# claim that already exists, so it cannot be used to insert a claim on
+		# somebody else's behalf. Clients cannot set `flags` either, but a business
+		# flag that widens creation rights the moment a future caller forgets that
+		# is exactly the kind of trap worth closing here rather than in the endpoint.
+		if self.flags.ignore_employee_scope and not self.is_new():
+			return
+
 		if employee_user != frappe.session.user and not (
 			set(frappe.get_roles()) & ROLES_ALLOWED_TO_CLAIM_FOR_OTHERS
 		):
@@ -219,8 +235,21 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		self.notify_approval_status()
 		self.update_linked_expenses()
 
+	def on_trash(self):
+		# @dokos FE-12: capture the Expenses before the child rows go away. They
+		# are unreachable afterwards, and Expense refuses deletion while a Link
+		# still points at it. A submitted claim is rejected by delete_doc before
+		# reaching on_trash at all; the check keeps a cancelled one from claiming
+		# Expenses it must keep.
+		self.flags.fe12_expenses = (
+			[d.expense for d in self.get("expenses") or [] if d.expense]
+			if self.docstatus == 0
+			else []
+		)
+
 	def after_delete(self):
 		self.publish_update()
+		self.purge_linked_expenses()  # @dokos
 
 	def on_discard(self):
 		self.db_set("status", "Cancelled")
@@ -228,6 +257,34 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 	def before_submit(self):
 		self.validate_for_self_approval()
+		self.validate_expense_receipts()
+
+	def validate_expense_receipts(self):
+		"""Validate that every expense line backed by an Expense has a receipt attached.
+
+		This runs in before_submit so it applies regardless of how the claim is submitted
+		(UI, API, direct .submit() call, etc.). The receipt lives on the Expense document,
+		not on the Expense Claim Detail, because FE-12 creates one Expense per line.
+		"""
+		missing_lines = []
+		for detail in self.get("expenses") or []:
+			if not detail.expense:
+				continue
+
+			expense_receipt = frappe.db.get_value("Expense", detail.expense, "receipt")
+			if not expense_receipt:
+				missing_lines.append(str(detail.idx))
+
+		if missing_lines:
+			if len(missing_lines) == 1:
+				msg = _("Impossible de soumettre la note de frais : un justificatif est manquant pour la ligne {0}.").format(
+					missing_lines[0]
+				)
+			else:
+				msg = _("Impossible de soumettre la note de frais : des justificatifs sont manquants pour les lignes {0}.").format(
+					", ".join(missing_lines)
+				)
+			frappe.throw(msg, exc=frappe.ValidationError)
 
 	def publish_update(self):
 		employee_user = frappe.db.get_value("Employee", self.employee, "user_id", cache=True)
@@ -248,6 +305,8 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		if self.approval_status == "Draft":
 			frappe.throw(_("""Approval Status must be 'Approved' or 'Rejected'"""))
 
+		# @dokos FE-12: first, so a bad line rolls the request back before any GL.
+		self.submit_linked_expenses()
 		self.update_task_and_project()
 		self.make_gl_entries()
 		update_reimbursed_amount(self)
@@ -287,6 +346,45 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		for expense in self.expenses:
 			if expense.expense:
 				frappe.get_doc("Expense", expense.expense).run_method("set_status")
+
+	def submit_linked_expenses(self):  # @dokos
+		"""Submit the Expense documents backing this claim's lines.
+
+		FE-12 holds every Expense in DRAFT for as long as the claim is a draft.
+		That is forced by the DocType, not a style choice: no Expense field
+		carries ``allow_on_submit`` (so ``receipt`` can only be written on a
+		draft), and Frappe rejects any write on a cancelled document
+		("Cannot edit cancelled document"), which makes cancel -> edit -> submit
+		impossible. The cascade therefore starts here, at submit time.
+
+		Called first in ``on_submit`` so that a failing line aborts the request
+		before ``make_gl_entries`` produces any accounting side effect.
+
+		The ``docstatus == 0`` guard keeps an Expense submitted behind our back --
+		the Desk lets its owner submit it -- from being submitted a second time,
+		which would degrade into an update-after-submit and fail, no field being
+		allow_on_submit.
+		"""
+		for d in self.get("expenses") or []:
+			if not d.expense:
+				continue
+
+			expense = frappe.get_doc("Expense", d.expense)
+			if expense.employee != self.employee or expense.company != self.company:
+				frappe.throw(
+					_("Row #{0}: Expense {1} does not belong to this employee or company.").format(
+						d.idx, d.expense
+					),
+					exc=frappe.PermissionError,
+				)
+
+			if expense.docstatus == 0:
+				# Document.submit() takes no keyword argument (`def submit(self)`),
+				# so `submit(ignore_permissions=True)` raised TypeError on every
+				# single claim submission. save() does accept it; submit() does not,
+				# hence the flag.
+				expense.flags.ignore_permissions = True
+				expense.submit()
 
 	def update_claimed_amount_in_employee_advance(self):
 		for d in self.get("advances"):
@@ -836,6 +934,76 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 				frappe.throw(
 					_("Sanctioned Amount cannot be greater than Claim Amount in Row {0}.").format(d.idx)
 				)
+
+	def validate_linked_expenses(self):  # @dokos
+		"""Server-side boundary on ``Expense Claim Detail.expense`` (FE-12).
+
+		The field is read_only in the DocType, but the generic SPA form dialog
+		sends Link columns back (``save_area_doc`` only filters on editable
+		fieldtype), so this is what stops a client from attaching another
+		employee's Expense — or an Expense already claimed elsewhere — to this
+		claim. Desk rows without a link are unaffected.
+		"""
+		for d in self.get("expenses"):
+			if not d.expense:
+				continue
+
+			expense = frappe.db.get_value(
+				"Expense", d.expense, ["employee", "company"], as_dict=True
+			)
+			if not expense:
+				frappe.throw(
+					_("Row #{0}: Expense {1} does not exist.").format(d.idx, d.expense),
+					exc=frappe.LinkValidationError,
+				)
+
+			if expense.employee != self.employee or expense.company != self.company:
+				frappe.throw(
+					_("Row #{0}: Expense {1} does not belong to this employee or company.").format(
+						d.idx, d.expense
+					),
+					exc=frappe.PermissionError,
+				)
+
+			if not self.name:
+				continue
+
+			already_used = frappe.db.exists(
+				"Expense Claim Detail",
+				{
+					"expense": d.expense,
+					"parenttype": "Expense Claim",
+					"parent": ("!=", self.name),
+					"docstatus": ("!=", 2),
+				},
+			)
+			if already_used:
+				frappe.throw(
+					_("Row #{0}: Expense {1} is already used by another expense claim.").format(
+						d.idx, d.expense
+					)
+				)
+
+	def purge_linked_expenses(self):  # @dokos
+		"""Delete the DRAFT Expenses backing a DELETED DRAFT claim, receipts included.
+
+		``after_delete`` used to clean up nothing, so dropping a draft left its
+		Expenses -- and their private receipt blobs -- behind. Only docstatus 0 is
+		removed, and that is not a shortcut: it is the state FE-12 holds them in,
+		it is the only state ``delete_doc`` accepts without a cancel first, and a
+		submitted Expense belongs to real accounting history.
+
+		Anything still referenced by another line, or no longer a draft, is left
+		untouched, so this can never remove an Expense it does not exclusively own.
+		"""
+		for expense_name in self.flags.pop("fe12_expenses", None) or []:
+			if frappe.db.exists(
+				"Expense Claim Detail", {"expense": expense_name, "docstatus": ("!=", 2)}
+			):
+				continue
+			if frappe.db.get_value("Expense", expense_name, "docstatus") != 0:
+				continue
+			frappe.delete_doc("Expense", expense_name, ignore_permissions=True)
 
 	def set_expense_account(self, validate=False):
 		for expense in self.expenses:

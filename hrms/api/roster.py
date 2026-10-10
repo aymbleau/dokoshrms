@@ -209,14 +209,23 @@ def swap_shift(
 	src_shift_doc = frappe.get_doc("Shift Assignment", src_shift)
 	frappe.has_permission("Employee", "read", src_shift_doc.employee, throw=True)
 	src_shift_doc.check_permission("write")
+	# Snapshot before break_shift(): breaking on the start date cancels and deletes
+	# the assignment, and ShiftAssignment.on_cancel() flips status to "Inactive",
+	# so reading src_shift_doc.status afterwards would carry over the wrong value.
+	# break_shift() does the same for the tail it re-creates.
+	src_status = src_shift_doc.status
 
 	frappe.has_permission("Employee", "read", tgt_employee, throw=True)
-	frappe.has_permission("Shift Assignment", "create", throw=True)
+	# Same contract as the insert_shift() below, which creates the target shift:
+	# a Manager holds no doctype permission on Shift Assignment, so the plain
+	# doctype-level "create" check is unreachable for them even in scope.
+	_assert_can_manage_shift("create", tgt_employee)
 
 	if tgt_shift:
 		tgt_shift_doc = frappe.get_doc("Shift Assignment", tgt_shift)
 		frappe.has_permission("Employee", "read", tgt_shift_doc.employee, throw=True)
 		tgt_shift_doc.check_permission("write")
+		tgt_status = tgt_shift_doc.status  # snapshot, same reason as src_status
 		tgt_company = tgt_shift_doc.company
 		break_shift(tgt_shift_doc, tgt_date)
 	else:
@@ -232,7 +241,7 @@ def swap_shift(
 		src_shift_doc.shift_type,
 		tgt_date,
 		tgt_date,
-		src_shift_doc.status,
+		src_status,
 		src_shift_doc.shift_location,
 	)
 
@@ -243,7 +252,7 @@ def swap_shift(
 			tgt_shift_doc.shift_type,
 			src_date,
 			src_date,
-			tgt_shift_doc.status,
+			tgt_status,
 			tgt_shift_doc.shift_location,
 		)
 
