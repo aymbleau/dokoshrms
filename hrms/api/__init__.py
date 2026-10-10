@@ -41,6 +41,7 @@ def get_current_user_info() -> dict:
 		"User", current_user, ["name", "first_name", "full_name", "user_image"], as_dict=True
 	)
 	user["roles"] = frappe.get_roles(current_user)
+	user["hr_roles"] = list(HR_ROLES)
 
 	return user
 
@@ -843,6 +844,11 @@ def get_expense_summary(employee: str) -> dict:
 	from frappe.query_builder.functions import Sum
 	from frappe.utils.data import get_first_day
 
+	current_employee = get_current_employee()
+	is_hr = any(role in HR_ROLES for role in frappe.get_roles())
+	if not is_hr:
+		employee = current_employee
+
 	Expense = frappe.qb.DocType("Expense")
 
 	workflow_name = get_workflow_name("Expense")
@@ -1119,6 +1125,14 @@ def get_website_settings() -> dict:
 def submit_timesheets(names: list[str]) -> dict:
 	names = frappe.parse_json(names)  # type: ignore
 
+	current_employee = get_current_employee()
+	is_hr = any(role in HR_ROLES for role in frappe.get_roles())
+
 	for name in names:
 		timesheet = frappe.get_doc("Timesheet", name)
+		if not is_hr and timesheet.employee != current_employee:
+			frappe.throw(
+				_("You can only submit your own timesheets."),
+				frappe.PermissionError,
+			)
 		timesheet.submit()

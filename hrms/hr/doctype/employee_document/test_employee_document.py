@@ -271,3 +271,27 @@ class TestEmployeeDocument(FrappeTestCase):
 
 		expiring = {row.employee for row in get_expiring_documents()}
 		self.assertNotIn(employee, expiring)
+
+	# -- HR gate on org-wide endpoints --------------------------------------
+
+	def test_missing_mandatory_documents_hr(self):
+		frappe.set_user(self.hr_user)
+		# HR User may call the endpoint; result is a list (possibly empty).
+		result = get_missing_mandatory_documents()
+		self.assertIsInstance(result, list)
+
+	def test_missing_mandatory_documents_employee(self):
+		frappe.set_user(self.owner_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_missing_mandatory_documents()
+
+	def test_expiring_documents_hr(self):
+		frappe.set_user(self.hr_user)
+		# HR User may call the endpoint; result is a list (possibly empty).
+		result = get_expiring_documents()
+		self.assertIsInstance(result, list)
+
+	def test_expiring_documents_employee(self):
+		frappe.set_user(self.owner_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_expiring_documents()
