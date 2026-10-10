@@ -184,6 +184,11 @@ Salary Slip print formats
   every test that builds a holiday list); upstream drops it as unused (MR !2793)
   -> HERE (TestSalarySlipCacheKeyReExportDokos)
 
+- payroll/utils.py keeps its `DocType` / `Extract` query-builder imports, used by the salary
+  register filters (get_conditions) and get_years. The "version-16 into hotfix" release merges
+  replay an older utils.py that lacks them: ruff flags F821, but nothing fails until the
+  report runs (MR !2908)  -> HERE (TestPayrollUtilsQueryBuilderImportsDokos)
+
 Payment Entry override (employee_payment_entry.py)
 - get_payment_reference_details and get_reference_details_for_employee must skip
   frappe.has_permission when frappe.flags.ignore_permissions is set, exactly as the erpnext
@@ -1192,6 +1197,23 @@ class TestSalarySlipCacheKeyReExportDokos(FrappeTestCase):
 		from hrms.payroll.utils import SALARY_COMPONENT_VALUES
 
 		self.assertEqual(getattr(salary_slip, "SALARY_COMPONENT_VALUES", None), SALARY_COMPONENT_VALUES)
+
+
+class TestPayrollUtilsQueryBuilderImportsDokos(FrappeTestCase):
+	"""@dokos: an upstream release-merge replay removed the `DocType` / `Extract` imports from
+	payroll/utils.py, but the functions that use them stayed. The module still imports, so only
+	running the filters shows the NameError (MR !2908)."""
+
+	def test_salary_slip_filters_build_month_and_year_clauses(self):
+		from hrms.payroll.utils import get_conditions
+
+		clauses = get_conditions(frappe._dict(company="_Test Company", month="3", year="2026"))
+		self.assertEqual(len(clauses), 3)
+
+	def test_get_years_runs(self):
+		from hrms.payroll.utils import get_years
+
+		self.assertTrue(get_years())
 
 
 class TestPeopleDocumentsRouteRequiresHR(FrappeTestCase):
