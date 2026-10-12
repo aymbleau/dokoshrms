@@ -233,7 +233,10 @@ Test bootstrap (hrms/tests/utils.py)
   `pass`; a port that replays it to add helpers drops the tearDown, the flag leaks across the
   runner shard and every date-sensitive suite downstream turns red (ft-pr-5287 / MR !2803 broke
   13 tests this way in modules it never touched; its v5-dev backport ft-pr-5296 / MR !2833
-  did it again, breaking the leave encashment suite)  -> HERE (TestHRMSTestSuiteTearDownDokos)
+  did it again, breaking the leave encashment suite). Upstream later gave the class its own
+  tearDown (local cache clearing, ft-commit-cd131589403eef / MR !2925), whose replay overwrote
+  the reset while keeping a tearDown in place: both must coexist
+  -> HERE (TestHRMSTestSuiteTearDownDokos)
 - test_monthly_attendance_sheet picks the leave-backed half day with get_first_working_day(),
   which skips weekends as well as holidays; upstream's is_holiday()-only loop lands on a weekly
   off in some months (ft-pr-5343 / MR !2875 replayed it)
@@ -1821,7 +1824,7 @@ class TestHRMSTestSuiteTearDownDokos(FrappeTestCase):
 	"""
 
 	def test_teardown_resets_the_time_travel_flags(self):
-		from hrms.tests.utils import HRMSTestSuite
+		from hrms.tests.utils import ERPNextTestSuite, HRMSTestSuite
 
 		self.assertIn("tearDown", HRMSTestSuite.__dict__, "HRMSTestSuite.tearDown was dropped")
 
@@ -1829,17 +1832,19 @@ class TestHRMSTestSuiteTearDownDokos(FrappeTestCase):
 			def runTest(self):
 				pass
 
-		probe = _Probe()
 		frappe.flags.current_date = getdate("2020-01-01")
 		frappe.flags.current_datetime = "2020-01-01 00:00:00"
 		try:
-			probe.tearDown()
+			# The parent teardown rolls back and resets the session: keep it out of this test.
+			with patch.object(ERPNextTestSuite, "tearDown") as parent_teardown:
+				_Probe().tearDown()
+			leaked = (frappe.flags.current_date, frappe.flags.current_datetime)
 		finally:
 			frappe.flags.current_date = None
 			frappe.flags.current_datetime = None
-			self.assertIsNone(
-				frappe.flags.current_date, "current_date leaks into every later test in the shard"
-			)
+
+		parent_teardown.assert_called_once()
+		self.assertEqual(leaked, (None, None), "time-travel flags leak into every later test in the shard")
 
 	def test_teardown_chains_to_super(self):
 		"""The reset must not replace the parent teardown (db rollback, user reset)."""

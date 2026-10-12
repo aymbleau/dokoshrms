@@ -389,13 +389,18 @@ class HRMSTestSuite(ERPNextTestSuite):
 	# @dokos: frappe.flags.current_date / current_datetime are Dodock-only time-travel
 	# flags read by frappe.utils.today()/nowdate(). Whole modules (e.g.
 	# leave_allocation/test_earned_leave_schedule.py) set them per test and never reset
-	# them, relying on this tearDown. Upstream has no such flags, so its HRMSTestSuite is
-	# empty: replaying it lets the flag leak into every later test of the same runner
-	# shard and silently breaks every date-sensitive suite downstream.
+	# them, relying on this tearDown. Upstream has no such flags, so its tearDown only
+	# clears the local caches: replaying it lets the flag leak into every later test of
+	# the same runner shard and silently breaks every date-sensitive suite downstream.
 	def tearDown(self):
-		frappe.flags.current_date = None
-		frappe.flags.current_datetime = None
-		super().tearDown()
+		frappe.flags.current_date = None  # @dokos
+		frappe.flags.current_datetime = None  # @dokos
+		try:
+			super().tearDown()
+		finally:
+			# Cached values and document defaults can refer to records rolled back by the test.
+			frappe.local.cache.clear()
+			frappe.local.new_doc_templates.clear()
 
 
 def make_user(email: str, role: str = "HR Manager") -> str:
