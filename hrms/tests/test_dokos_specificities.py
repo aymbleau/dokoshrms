@@ -251,7 +251,8 @@ Desk navigation (hrms/workspace_sidebar, hrms/desktop_icon)
   modules hrms does not have (HR Setup, Leaves, ...). A backport that edits those files
   conflicts as "deleted by us" and the automatic resolution re-creates them whole
   (ft-pr-5343 / MR !2875 added ten, in eight directories that are not modules; ft-pr-5389 /
-  MR !2909 added the Dock plus 70 workspace, sidebar and onboarding files in those directories)
+  MR !2909 added the Dock plus 70 workspace, sidebar and onboarding files in those directories;
+  ft-pr-5406 / MR !2951 re-created the Dock to point its nine items at the soft icons)
   -> HERE (TestWorkspaceNavigationJsonDokos.test_no_upstream_module_level_sidebar_documents,
   test_no_upstream_dock_document)
 - modules.txt stays on HR + Payroll, and every Workspace lives under one of those two module
