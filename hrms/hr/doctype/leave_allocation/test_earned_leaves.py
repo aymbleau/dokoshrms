@@ -12,6 +12,7 @@ from frappe.utils import (
 	get_year_start,
 	getdate,
 )
+from frappe.utils.logging import connection_for
 from frappe.utils.user import add_role
 
 from hrms.hr.doctype.holiday_list_assignment.test_holiday_list_assignment import assign_holiday_list
@@ -1051,7 +1052,10 @@ class TestLeaveAllocation(HRMSTestSuite):
 		frappe.db.set_value("Leave Type", self.leave_type, "max_leaves_allowed", 2)
 		frappe.flags.current_date = add_months(get_year_start(getdate()), 1)
 		allocate_earned_leaves()
-		error_log = frappe.db.get_value("Error Log", {"reference_doctype": "Leave Allocation"})
+		# @dokos: Error Log rows live in the log database since frappe #43000, not in frappe.db
+		error_log = connection_for("Error Log").get_value(
+			"Error Log", {"reference_doctype": "Leave Allocation"}
+		)
 		self.assertIsNotNone(error_log)
 
 	def test_send_email_for_failed_allocations(self):
