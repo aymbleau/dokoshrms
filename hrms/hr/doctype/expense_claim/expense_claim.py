@@ -37,7 +37,7 @@ class ExpenseApproverIdentityError(frappe.ValidationError):
 	pass
 
 
-ROLES_ALLOWED_TO_CLAIM_FOR_OTHERS = {"HR User", "HR Manager", "Expense Approver"}
+SELF_SERVICE_ROLES = {"Employee", "Employee Self Service"}
 
 
 class MismatchError(frappe.ValidationError):
@@ -183,30 +183,36 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		if self.flags.ignore_permissions:
 			return
 
-		# Decision workflow only. `_decide_request()` runs `_assert_can_approve()`
-		# first, which authorises the caller against the employee's hierarchy scope,
-		# and only then sets this flag. It stands the ownership check below down
-		# without touching a single Frappe permission, so the "did you authorise the
-		# caller?" question stays with the endpoint and this validation keeps only
-		# its business meaning.
+		# @dokos: Manager decision workflow (FE-16, df347521d). `_decide_request()` runs
+		# `_assert_can_approve()` first, which authorises the caller against the employee's
+		# hierarchy scope, and only then sets this flag. It stands the ownership check below
+		# down without touching a single Frappe permission, so the "did you authorise the
+		# caller?" question stays with the endpoint and this validation keeps only its
+		# business meaning. The Manager role holds no Expense Claim DocPerm, so upstream's
+		# can_claim_for_others() alone would refuse it.
 		#
-		# `not self.is_new()` is the safety rail: the flag can only ever apply to a
-		# claim that already exists, so it cannot be used to insert a claim on
-		# somebody else's behalf. Clients cannot set `flags` either, but a business
-		# flag that widens creation rights the moment a future caller forgets that
-		# is exactly the kind of trap worth closing here rather than in the endpoint.
+		# `not self.is_new()` is the safety rail: the flag can only ever apply to a claim
+		# that already exists, so it cannot be used to insert a claim on somebody else's
+		# behalf, even if a future caller sets it more carelessly than the endpoint does.
 		if self.flags.ignore_employee_scope and not self.is_new():
 			return
 
-		if employee_user != frappe.session.user and not (
-			set(frappe.get_roles()) & ROLES_ALLOWED_TO_CLAIM_FOR_OTHERS
-		):
+		if employee_user != frappe.session.user and not self.can_claim_for_others():
 			frappe.throw(
 				_("You are not allowed to create or modify an Expense Claim for Employee {0}").format(
 					self.employee
 				),
 				frappe.PermissionError,
 			)
+
+	def can_claim_for_others(self):
+		# write access from self-service roles is meant for the employee's own claims only
+		roles_with_write = {
+			perm.role
+			for perm in frappe.get_meta(self.doctype).permissions
+			if perm.write and not perm.permlevel
+		}
+		return bool((roles_with_write - SELF_SERVICE_ROLES) & set(frappe.get_roles()))
 
 	def validate_company_and_department(self):
 		if self.department:
@@ -242,9 +248,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		# reaching on_trash at all; the check keeps a cancelled one from claiming
 		# Expenses it must keep.
 		self.flags.fe12_expenses = (
-			[d.expense for d in self.get("expenses") or [] if d.expense]
-			if self.docstatus == 0
-			else []
+			[d.expense for d in self.get("expenses") or [] if d.expense] if self.docstatus == 0 else []
 		)
 
 	def after_delete(self):
@@ -277,13 +281,13 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 		if missing_lines:
 			if len(missing_lines) == 1:
-				msg = _("Impossible de soumettre la note de frais : un justificatif est manquant pour la ligne {0}.").format(
-					missing_lines[0]
-				)
+				msg = _(
+					"Impossible de soumettre la note de frais : un justificatif est manquant pour la ligne {0}."
+				).format(missing_lines[0])
 			else:
-				msg = _("Impossible de soumettre la note de frais : des justificatifs sont manquants pour les lignes {0}.").format(
-					", ".join(missing_lines)
-				)
+				msg = _(
+					"Impossible de soumettre la note de frais : des justificatifs sont manquants pour les lignes {0}."
+				).format(", ".join(missing_lines))
 			frappe.throw(msg, exc=frappe.ValidationError)
 
 	def publish_update(self):
@@ -948,9 +952,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 			if not d.expense:
 				continue
 
-			expense = frappe.db.get_value(
-				"Expense", d.expense, ["employee", "company"], as_dict=True
-			)
+			expense = frappe.db.get_value("Expense", d.expense, ["employee", "company"], as_dict=True)
 			if not expense:
 				frappe.throw(
 					_("Row #{0}: Expense {1} does not exist.").format(d.idx, d.expense),
@@ -997,9 +999,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		untouched, so this can never remove an Expense it does not exclusively own.
 		"""
 		for expense_name in self.flags.pop("fe12_expenses", None) or []:
-			if frappe.db.exists(
-				"Expense Claim Detail", {"expense": expense_name, "docstatus": ("!=", 2)}
-			):
+			if frappe.db.exists("Expense Claim Detail", {"expense": expense_name, "docstatus": ("!=", 2)}):
 				continue
 			if frappe.db.get_value("Expense", expense_name, "docstatus") != 0:
 				continue

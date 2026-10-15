@@ -885,9 +885,10 @@ def _decide_request(doctype: str, name: str, approve: bool) -> str:
 	_assert_can_approve(doc)
 
 	# `ExpenseClaim.validate_employee_scope()` refuses any caller who is neither the
-	# claim's own employee nor one of ROLES_ALLOWED_TO_CLAIM_FOR_OTHERS, and the
-	# "Manager" role is not in that list. A Manager deciding a team member's claim
-	# therefore used to die on that business check with a 403 right after
+	# claim's own employee nor holds write access through a non-self-service role
+	# (`can_claim_for_others()`), and the "Manager" role holds no Expense Claim
+	# DocPerm. A Manager deciding a team member's claim therefore used to die on
+	# that business check with a 403 right after
 	# `_assert_can_approve()` had just authorised the very same call.
 	#
 	# The flag is the narrow answer: it stands down that single business check, for
