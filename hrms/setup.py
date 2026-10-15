@@ -10,7 +10,7 @@ from frappe.desk.page.setup_wizard.setup_wizard import make_records
 from frappe.permissions import add_permission, update_permission_property
 
 from hrms.overrides.company import delete_company_fixtures
-from hrms.subscription_utils import set_hrms_as_default_app
+from hrms.subscription_utils import is_new_hr_site, set_hrms_as_default_app
 
 
 def after_install():
@@ -26,7 +26,9 @@ def after_install():
 	run_post_install_patches()
 	create_custom_role("Manager")
 	add_default_hr_permissions()
-	set_hrms_as_default_app()
+
+	if is_new_hr_site():
+		set_hrms_as_default_app()
 
 	if is_new_hr_site():
 		set_hrms_as_default_app()
