@@ -1051,8 +1051,10 @@ class TestLeaveAllocation(HRMSTestSuite):
 		frappe.db.set_value("Leave Type", self.leave_type, "max_leaves_allowed", 2)
 		frappe.flags.current_date = add_months(get_year_start(getdate()), 1)
 		allocate_earned_leaves()
-		error_log = frappe.db.get_value("Error Log", {"reference_doctype": "Leave Allocation"})
-		self.assertIsNotNone(error_log)
+		# @dokos: Error Log is a virtual (SQLite log DB) DocType on dodock develop (frappe #43000) and a
+		# regular table on v5-dev; frappe.get_all goes through the controller on both, frappe.db does not
+		error_log = frappe.get_all("Error Log", filters={"reference_doctype": "Leave Allocation"}, limit=1)
+		self.assertTrue(error_log)
 
 	def test_send_email_for_failed_allocations(self):
 		frappe.flags.current_date = get_year_start(getdate())
