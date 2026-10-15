@@ -6,9 +6,9 @@ Regression coverage for the HTTP 403 a Manager got on approve/reject of a team
 member's Expense Claim, and for the two independent obstacles behind it:
 
 1. ``ExpenseClaim.validate_employee_scope()`` only lets a caller touch a claim
-   that belongs to them or that holds one of
-   ``ROLES_ALLOWED_TO_CLAIM_FOR_OTHERS`` = {HR User, HR Manager, Expense Approver}.
-   The ``Manager`` role is absent from that set, so a Manager that
+   that belongs to them or whose roles pass ``can_claim_for_others()`` (write access
+   through a non-self-service DocPerm: HR User, HR Manager, Expense Approver).
+   The ``Manager`` role holds no Expense Claim DocPerm, so a Manager that
    ``_assert_can_approve()`` had *just* authorised was refused one line later.
    Fixed by the ``ignore_employee_scope`` business flag, set only by
    ``_decide_request()``.
@@ -41,29 +41,30 @@ frappe.exceptions.PermissionError derives from Exception, not from the builtin
 PermissionError (which derives from OSError), so the builtin must never be used.
 """
 
+import base64
+
 import frappe
 from frappe.exceptions import PermissionError as FrappePermissionError
 from frappe.tests.utils import FrappeTestCase
-
-import base64
 
 from hrms.api.dokosrh import approve_request, create_expense_claim_ex, reject_request
 from hrms.tests.test_fe12_expense_claims import _employee, _line, _user, company_name
 from hrms.tests.test_utils import ensure_expense_claim_setup
 
 PNG = base64.b64decode(
-    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+	"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
 )
 
 
 def _receipt(name="receipt.png", content=PNG, salt=b""):
-    """A {file_name, content} pair, the non-multipart form of a receipt.
+	"""A {file_name, content} pair, the non-multipart form of a receipt.
 
-    A unique salt is appended to the content to avoid file hash collisions
-    when the same receipt is used for multiple claims under different users.
-    """
-    unique_content = content + salt
-    return {"file_name": name, "content": base64.b64encode(unique_content).decode()}
+	A unique salt is appended to the content to avoid file hash collisions
+	when the same receipt is used for multiple claims under different users.
+	"""
+	unique_content = content + salt
+	return {"file_name": name, "content": base64.b64encode(unique_content).decode()}
+
 
 SCOPE_ERROR = "You are not allowed to create or modify an Expense Claim for Employee"
 ACCOUNTING_ERROR = "accounting journal"
@@ -376,8 +377,8 @@ class TestFE16ManagerExpenseApproval(FrappeTestCase):
 	def test_hr_roles_keep_modifying_other_peoples_claims_without_any_flag(self):
 		"""4. HR User / HR Manager / Expense Approver still bypass the scope check.
 
-		No flag involved: these three are the ones named in
-		ROLES_ALLOWED_TO_CLAIM_FOR_OTHERS, so this is the branch that must survive
+		No flag involved: these three hold write access through a non-self-service
+		DocPerm (`can_claim_for_others()`), so this is the branch that must survive
 		the new condition sitting right above it.
 		"""
 		name = self._in_scope_claim()

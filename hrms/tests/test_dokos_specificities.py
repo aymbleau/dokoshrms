@@ -89,6 +89,12 @@ Expense Claim
   upstream's expense_claim.py while their call sites survive (MR !2636 backporting commit
   41357569a3 to v5-dev), producing a NameError on every Expense Claim validate and a
   dangling frappe.call target  -> HERE (TestExpenseClaimTaxTemplateDokos)
+- ExpenseClaim.validate_employee_scope() honours the `ignore_employee_scope` flag, set by
+  dokosrh._decide_request() once _assert_can_approve() has authorised a Manager, but only on
+  an existing claim (never on insert). Untagged until upstream 7d4abdba9a (role list derived
+  from DocPerms, MR !2963) was cherry-picked with -Xtheirs and dropped it, so a Manager got a
+  403 again on approve/reject  -> HERE (TestExpenseClaimEmployeeScopeFlagDokos) +
+  hrms/tests/test_fe16_manager_expense_approval.py
 
 Leave Ledger Entry
 - process_expired_allocation expiry query: (1) `to_date <= cutoff` boundary, (2) excludes plain
@@ -2035,3 +2041,30 @@ class TestLeaveAllocationOverAllocationDokos(FrappeTestCase):
 		from hrms.hr.doctype.leave_allocation.leave_allocation import OverAllocationError
 
 		self.assertRaises(OverAllocationError, self._validate, allow_over_allocation=0)
+
+
+class TestExpenseClaimEmployeeScopeFlagDokos(FrappeTestCase):
+	"""@dokos: `ignore_employee_scope` lifts the employee-scope check for the Manager decision
+	workflow, on an existing claim only. Dropped by the -Xtheirs port of upstream 7d4abdba9a."""
+
+	def _validate(self, ignore_employee_scope, is_new):
+		from hrms.hr.doctype.expense_claim.expense_claim import ExpenseClaim
+
+		doc = frappe._dict(
+			employee="EMP-GUARD",
+			company="_Test Company",
+			flags=frappe._dict(ignore_employee_scope=ignore_employee_scope),
+			is_new=lambda: is_new,
+			can_claim_for_others=lambda: False,
+		)
+		with patch.object(frappe.db, "get_value", return_value=("_Test Company", "someone-else@example.com")):
+			ExpenseClaim.validate_employee_scope(doc)
+
+	def test_flag_lifts_the_scope_check_on_an_existing_claim(self):
+		self._validate(ignore_employee_scope=True, is_new=False)
+
+	def test_flag_is_inert_on_a_new_claim(self):
+		self.assertRaises(frappe.PermissionError, self._validate, ignore_employee_scope=True, is_new=True)
+
+	def test_scope_check_applies_without_the_flag(self):
+		self.assertRaises(frappe.PermissionError, self._validate, ignore_employee_scope=False, is_new=False)
