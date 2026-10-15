@@ -25,6 +25,11 @@ Leave Application
   (HR Settings.allocate_leaves_from_contracts); needs the IfNull import that upstream's
   query_builder.functions import line does not carry  -> HERE (TestLeaveDetailsContractAllocationDokos)
 
+Leave Allocation
+- validate_leave_allocation_days skips the Leave Type max_leaves_allowed cap when the type has
+  "Allow Over Allocation" (18292434d, untagged until then). Upstream PR #5435 (MR !2958) rewrote
+  the function and -Xtheirs dropped the bypass  -> HERE (TestLeaveAllocationOverAllocationDokos)
+
 Holiday lists (hrms/utils/holiday_list.py)
 - the test helper assign_holiday_list() must override the company's assignment *in effect*
   (latest from_date). Holiday List Assignment is fork-only and a company routinely carries
@@ -1992,3 +1997,41 @@ class TestDocTypeJsonCoversControllerFieldsDokos(FrappeTestCase):
 		fields = {df.fieldname for df in frappe.get_meta("Leave Type").fields}
 		for fieldname in ("period_start_day", "period_start_month", "period_end_day", "period_end_month"):
 			self.assertIn(fieldname, fields)
+
+
+class TestLeaveAllocationOverAllocationDokos(FrappeTestCase):
+	"""@dokos: a Leave Type with "Allow Over Allocation" bypasses the max_leaves_allowed cap in
+	LeaveAllocation.validate_leave_allocation_days. Upstream PR #5435 rewrote the function and the
+	-Xtheirs port dropped the bypass, so over-allocated types raised OverAllocationError again."""
+
+	def _validate(self, allow_over_allocation):
+		from hrms.hr.doctype.leave_allocation import leave_allocation
+
+		leave_type_values = {"max_leaves_allowed": 12, "allow_over_allocation": allow_over_allocation}
+
+		def get_value(doctype, name, fieldname, *args, **kwargs):
+			return leave_type_values.get(fieldname) if doctype == "Leave Type" else "_Test Company"
+
+		doc = frappe._dict(
+			name="HR-LAL-GUARD",
+			employee="EMP-GUARD",
+			leave_type="_Test Over Allocation",
+			from_date="2030-01-01",
+			to_date="2030-12-31",
+			new_leaves_allocated=12,
+		)
+		with (
+			patch.object(frappe, "get_cached_value", side_effect=get_value),
+			patch.object(frappe.db, "get_value", side_effect=get_value),
+			patch.object(leave_allocation, "get_leave_period", return_value=[]),
+			patch.object(leave_allocation, "get_leave_allocation_for_period", return_value=12),
+		):
+			leave_allocation.LeaveAllocation.validate_leave_allocation_days(doc)
+
+	def test_over_allocation_bypasses_the_max_leaves_cap(self):
+		self._validate(allow_over_allocation=1)
+
+	def test_cap_still_applies_without_over_allocation(self):
+		from hrms.hr.doctype.leave_allocation.leave_allocation import OverAllocationError
+
+		self.assertRaises(OverAllocationError, self._validate, allow_over_allocation=0)
