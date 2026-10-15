@@ -101,6 +101,13 @@ Expense Claim
   upstream's expense_claim.py while their call sites survive (MR !2623 backporting commit
   41357569a3), producing a NameError on every Expense Claim validate and a dangling frappe.call
   target  -> HERE (TestExpenseClaimTaxTemplateDokos)
+- ExpenseClaim.validate_employee_scope() stands down on an *existing* claim when
+  `flags.ignore_employee_scope` is set — only by dokosrh `_decide_request()`, after
+  `_assert_can_approve()` authorised a Manager (no write DocPerm) to decide a team member's
+  claim. The upstream port of 46e2ca1245 (MR !2954, can_claim_for_others) dropped the early
+  return while the flag setter survived, so every Manager decision 403'd again
+  -> HERE (TestExpenseClaimDecisionScopeFlagDokos)
+  + hrms/tests/test_fe16_manager_expense_approval.py
 
 Attendance calendar events (get_events)
 - get_events must not gate on `frappe.db.get_value("Employee", {"user_id": frappe.session.user})`
@@ -1214,3 +1221,34 @@ class TestAppsScreenBrandingDokos(FrappeTestCase):
 				os.path.exists(os.path.join(os.path.dirname(hrms.__file__), "public", logo)),
 				f"{entry['logo']} is not shipped in hrms/public — broken apps-screen logo.",
 			)
+
+
+class TestExpenseClaimDecisionScopeFlagDokos(FrappeTestCase):
+	"""@dokos: `flags.ignore_employee_scope` lifts the employee-scope check on an existing
+	Expense Claim (the dokosrh Manager decision workflow), and only on an existing one."""
+
+	def _claim(self, is_new):
+		from hrms.hr.doctype.expense_claim import expense_claim
+
+		claim = frappe.new_doc("Expense Claim")
+		claim.employee = "EMP-GUARD"
+		claim.company = "_Guard Co"
+		claim.flags.ignore_employee_scope = True
+		patches = (
+			patch.object(
+				expense_claim.frappe.db, "get_value", return_value=("_Guard Co", "someone-else@example.com")
+			),
+			patch.object(type(claim), "can_claim_for_others", return_value=False),
+			patch.object(type(claim), "is_new", return_value=is_new),
+		)
+		return claim, patches
+
+	def test_flag_lifts_the_scope_check_on_an_existing_claim(self):
+		claim, (p1, p2, p3) = self._claim(is_new=False)
+		with p1, p2, p3:
+			claim.validate_employee_scope()  # must not raise
+
+	def test_flag_is_inert_on_a_new_claim(self):
+		claim, (p1, p2, p3) = self._claim(is_new=True)
+		with p1, p2, p3, self.assertRaises(frappe.PermissionError):
+			claim.validate_employee_scope()

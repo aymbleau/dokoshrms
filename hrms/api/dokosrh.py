@@ -28,26 +28,26 @@ from hrms.api import (
 	get_shifts,
 )
 from hrms.api.security_utils import (
-	_FULL_ACCESS_ROLES,
+	_APPROVABLE_DOCTYPES,
 	_APPROVAL_FIELDS,
 	_APPROVER_FIELDS,
-	_OWN_REQUEST_DOCTYPES,
-	_APPROVABLE_DOCTYPES,
 	_AREA_FORM_DOCTYPES,
 	_AREA_SINGLE_DOCTYPES,
+	_FULL_ACCESS_ROLES,
+	_OWN_REQUEST_DOCTYPES,
 	_RECORD_EXTRA_GUARDS,
-	_session_employee,
+	_assert_area_doctype,
+	_assert_can_approve,
+	_assert_can_manage_user_roles,
+	_assert_can_view_employee,
+	_assert_hr_area,
+	_assert_is_manager,
+	_assert_record_access,
+	_explicit_user_roles,
 	_require_employee,
 	_sees_all_employees,
+	_session_employee,
 	_visible_employee_names,
-	_assert_can_view_employee,
-	_assert_can_approve,
-	_assert_area_doctype,
-	_assert_hr_area,
-	_assert_record_access,
-	_assert_is_manager,
-	_assert_can_manage_user_roles,
-	_explicit_user_roles,
 )
 from hrms.integrations import lms
 
@@ -359,9 +359,7 @@ def _fe12_purge_expense(expense_name: str) -> bool:
 
 	Returns True only when the Expense was actually removed.
 	"""
-	if frappe.db.exists(
-		"Expense Claim Detail", {"expense": expense_name, "docstatus": ("!=", 2)}
-	):
+	if frappe.db.exists("Expense Claim Detail", {"expense": expense_name, "docstatus": ("!=", 2)}):
 		return False
 	if frappe.db.get_value("Expense", expense_name, "docstatus") != 0:
 		return False
@@ -378,8 +376,7 @@ def _fe12_line_changed(expense, line: dict) -> bool:
 		or detail.expense_type != line.get("expense_type")
 		or flt(detail.amount) != flt(line.get("amount"))
 		or (
-			line.get("cost_center") is not None
-			and (expense.cost_center or "") != (line["cost_center"] or "")
+			line.get("cost_center") is not None and (expense.cost_center or "") != (line["cost_center"] or "")
 		)
 		or (line.get("project") is not None and (expense.project or "") != (line["project"] or ""))
 	)
@@ -388,9 +385,7 @@ def _fe12_line_changed(expense, line: dict) -> bool:
 def _fe12_claim_for_employee(name: str, employee: str):
 	claim = frappe.get_doc("Expense Claim", name)
 	if claim.employee != employee:
-		frappe.throw(
-			frappe._("You can only edit your own expense claims."), frappe.PermissionError
-		)
+		frappe.throw(frappe._("You can only edit your own expense claims."), frappe.PermissionError)
 	if claim.docstatus != 0:
 		frappe.throw(frappe._("Only a draft expense claim can be edited."))
 	return claim
@@ -548,7 +543,11 @@ def _validate_receipts_or_throw(lines: list) -> None:
 	missing = []
 	for idx, line in enumerate(lines):
 		# Check for base64 receipt in line data
-		has_base64_receipt = isinstance(line.get("receipt"), dict) and line["receipt"].get("file_name") and line["receipt"].get("content")
+		has_base64_receipt = (
+			isinstance(line.get("receipt"), dict)
+			and line["receipt"].get("file_name")
+			and line["receipt"].get("content")
+		)
 		# Check for multipart upload
 		has_multipart_receipt = f"receipt_{idx}" in uploaded_files
 		if not (has_base64_receipt or has_multipart_receipt):
@@ -556,13 +555,13 @@ def _validate_receipts_or_throw(lines: list) -> None:
 
 	if missing:
 		if len(missing) == 1:
-			msg = frappe._("Impossible d'envoyer la note de frais : un justificatif est manquant pour la ligne {0}.").format(
-				missing[0]
-			)
+			msg = frappe._(
+				"Impossible d'envoyer la note de frais : un justificatif est manquant pour la ligne {0}."
+			).format(missing[0])
 		else:
-			msg = frappe._("Impossible d'envoyer la note de frais : des justificatifs sont manquants pour les lignes {0}.").format(
-				", ".join(missing)
-			)
+			msg = frappe._(
+				"Impossible d'envoyer la note de frais : des justificatifs sont manquants pour les lignes {0}."
+			).format(", ".join(missing))
 		frappe.throw(msg, frappe.ValidationError)
 
 
@@ -694,9 +693,7 @@ def update_expense_claim_ex(
 		detail_name = line.get("name")
 		detail = existing.get(detail_name) if detail_name else None
 		if detail_name and detail is None:
-			frappe.throw(
-				frappe._("Line {0} does not belong to this expense claim.").format(idx + 1)
-			)
+			frappe.throw(frappe._("Line {0} does not belong to this expense claim.").format(idx + 1))
 
 		if detail is None:
 			expense = _fe12_make_expense(employee, company, line, idx)
@@ -723,9 +720,7 @@ def update_expense_claim_ex(
 			# its own, so this means the link was dropped elsewhere; refuse rather
 			# than editing a child row that no technical document backs.
 			frappe.throw(
-				frappe._("Line {0} is not linked to an expense and cannot be edited here.").format(
-					idx + 1
-				)
+				frappe._("Line {0} is not linked to an expense and cannot be edited here.").format(idx + 1)
 			)
 
 		# Plain save on the draft Expense — no cancel, no resubmit. Only the
@@ -885,9 +880,10 @@ def _decide_request(doctype: str, name: str, approve: bool) -> str:
 	_assert_can_approve(doc)
 
 	# `ExpenseClaim.validate_employee_scope()` refuses any caller who is neither the
-	# claim's own employee nor one of ROLES_ALLOWED_TO_CLAIM_FOR_OTHERS, and the
-	# "Manager" role is not in that list. A Manager deciding a team member's claim
-	# therefore used to die on that business check with a 403 right after
+	# claim's own employee nor holds a non-self-service role with write access on
+	# Expense Claim (`can_claim_for_others()`), and the "Manager" role has none. A
+	# Manager deciding a team member's claim therefore used to die on that business
+	# check with a 403 right after
 	# `_assert_can_approve()` had just authorised the very same call.
 	#
 	# The flag is the narrow answer: it stands down that single business check, for
@@ -994,9 +990,7 @@ def get_employee_planning(month_start: str, month_end: str) -> dict:
 	month_start_dt = getdate(month_start)
 	month_end_dt = getdate(month_end)
 	filtered_leaves = [
-		l
-		for l in leaves
-		if getdate(l.from_date) <= month_end_dt and getdate(l.to_date) >= month_start_dt
+		l for l in leaves if getdate(l.from_date) <= month_end_dt and getdate(l.to_date) >= month_start_dt
 	]
 
 	# Shifts: active Shift Assignments overlapping the month
@@ -1853,35 +1847,39 @@ _EMPLOYEE_SELF_EDITABLE_FIELDS = frozenset(
 		"prefered_contact_email",
 		# Emergency contact
 		"emergency_phone_number",
-"person_to_be_contacted",
-	"relation",
+		"person_to_be_contacted",
+		"relation",
 	}
 )
 
 # Employee fields that should NOT appear in the self-service profile dialog.
 # These are administrative fields that an employee should not see/edit.
-_EMPLOYEE_SELF_EXCLUDE_FIELDS = frozenset({
-	"holiday_list",
-	"mode_of_payment",
-	"salary_currency",
-	"salutation",
-	"user_id",
-	"salary_mode",
-	"bank_name",
-	"bank_ac_no",
-	"iban",
-})
+_EMPLOYEE_SELF_EXCLUDE_FIELDS = frozenset(
+	{
+		"holiday_list",
+		"mode_of_payment",
+		"salary_currency",
+		"salutation",
+		"user_id",
+		"salary_mode",
+		"bank_name",
+		"bank_ac_no",
+		"iban",
+	}
+)
 
 # Employee fields that should be displayed read-only (non-interactive) in the
 # self-service profile dialog. These are professional fields that are useful to
 # see but must not be interactive Links (no search_link).
-_EMPLOYEE_DISPLAY_ONLY_FIELDS = frozenset({
-	"company",
-	"department",
-	"designation",
-	"reports_to",
-	"branch",
-})
+_EMPLOYEE_DISPLAY_ONLY_FIELDS = frozenset(
+	{
+		"company",
+		"department",
+		"designation",
+		"reports_to",
+		"branch",
+	}
+)
 
 # Fieldtypes the dialog can render/edit. Everything else (Table, Section/Column/
 # Tab Break, HTML, Button, Geolocation, Signature, Code, Attach Image, …) is
@@ -1934,7 +1932,9 @@ _DISPLAY_FIELD_TYPES = _EDITABLE_FIELD_TYPES | frozenset(
 _LAYOUT_BREAKS = frozenset({"Section Break", "Column Break", "Tab Break"})
 
 
-def _field_descriptor(df, value, writable: bool, *, extended: bool = False, display_only: bool = False) -> dict:
+def _field_descriptor(
+	df, value, writable: bool, *, extended: bool = False, display_only: bool = False
+) -> dict:
 	"""A single form field for the settings dialog (metadata + current value).
 
 	``extended`` adds the keys a record page needs (display/edit split, conditional
@@ -1994,7 +1994,9 @@ def _employee_tabs(employee: str) -> list[dict]:
 			current = {"label": frappe._("Details"), "fields": []}
 			tabs.append(current)
 		display_only = df.fieldname in _EMPLOYEE_DISPLAY_ONLY_FIELDS
-		current["fields"].append(_field_descriptor(df, doc.get(df.fieldname), df.fieldname in writable, display_only=display_only))
+		current["fields"].append(
+			_field_descriptor(df, doc.get(df.fieldname), df.fieldname in writable, display_only=display_only)
+		)
 
 	return [tab for tab in tabs if tab["fields"]]  # drop empty tabs
 
@@ -2051,7 +2053,9 @@ def save_profile_settings(user_values: dict | None = None, employee_values: dict
 	employee = _session_employee()
 	if employee and employee_values:
 		emp_meta = frappe.get_meta("Employee")
-		writable = set(emp_meta.get_permitted_fieldnames(permission_type="write")) | _EMPLOYEE_SELF_EDITABLE_FIELDS
+		writable = (
+			set(emp_meta.get_permitted_fieldnames(permission_type="write")) | _EMPLOYEE_SELF_EDITABLE_FIELDS
+		)
 		emp_doc = frappe.get_doc("Employee", employee)
 		emp_changed = False
 		for fieldname, value in employee_values.items():
@@ -4240,9 +4244,7 @@ def get_my_training() -> dict:
 		{"status": "Scheduled"},
 	)
 
-	employee_doc = frappe.db.get_value(
-		"Employee", employee, ["name", "employee_name"], as_dict=True
-	)
+	employee_doc = frappe.db.get_value("Employee", employee, ["name", "employee_name"], as_dict=True)
 
 	return {
 		"employee": employee_doc,
@@ -4490,7 +4492,7 @@ def set_employee_user_roles(employee: str, roles: list) -> dict:
 			frappe._("Employee {0} has no linked user account.").format(employee),
 		)
 
-	if not isinstance(roles, (list, tuple)) or any(not isinstance(r, str) for r in roles):
+	if not isinstance(roles, list | tuple) or any(not isinstance(r, str) for r in roles):
 		frappe.throw(frappe._("Roles must be provided as a list of role names."))
 
 	_assert_can_view_employee(employee)
