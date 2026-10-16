@@ -941,16 +941,16 @@ class TestExpenseClaim(HRMSTestSuite):
 		other_employee = make_employee("test_ess_other_claim@example.com", company="_Test Company")
 		payable_account = get_payable_account("_Test Company")
 
-		ess_user = frappe.get_doc("User", "test_ess_claim@example.com")
-		ess_user.user_type = "Employee Self Service"
-		ess_user.save()
+		# @dokos: the Employee Self Service user type is removed (patches/v15_0/remove_employee_self_service),
+		# the "Employee" role is the self-service role on Dokos
+		ess_user = make_user("test_ess_claim@example.com", "Employee")
 
 		# user permissions are bypassed so that the controller check is what gets exercised
-		frappe.db.delete("User Permission", {"user": ess_user.name})
-		frappe.clear_cache(user=ess_user.name)
+		frappe.db.delete("User Permission", {"user": ess_user})
+		frappe.clear_cache(user=ess_user)
 
-		frappe.set_user(ess_user.name)
-		self.assertIn("Employee Self Service", frappe.get_roles())
+		frappe.set_user(ess_user)
+		self.assertIn("Employee", frappe.get_roles())
 		expense_claim = make_expense_claim(
 			payable_account,
 			300,
