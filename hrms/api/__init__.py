@@ -459,7 +459,10 @@ def get_leave_balance_map(employee: str | None = None) -> dict[str, dict[str, fl
 
 @frappe.whitelist()
 def get_holidays_for_employee(employee: str) -> list[dict]:
-	frappe.has_permission("Employee", "read", employee, throw=True)
+	# @dokos: self-service (/dokosrh leave calendar) — the session employee always gets
+	# their own holidays, whatever their Employee/Holiday List permissions (f472bcc61).
+	if employee != _session_employee():
+		frappe.has_permission("Employee", "read", employee, throw=True)
 
 	holiday_list = get_holiday_list_for_employee(employee, raise_exception=False)
 	if not holiday_list:
