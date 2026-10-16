@@ -183,17 +183,6 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		if self.flags.ignore_permissions:
 			return
 
-		# @dokos: decision workflow only. `_decide_request()` (hrms/api/dokosrh.py) runs
-		# `_assert_can_approve()` first, which authorises the caller against the employee's
-		# hierarchy scope, and only then sets this flag. The "Manager" role holds no write
-		# DocPerm on Expense Claim, so without this a Manager deciding a team member's claim
-		# dies with a 403 right after being authorised (FE-16, origin f472bcc61).
-		#
-		# `not self.is_new()` is the safety rail: the flag can only apply to a claim that
-		# already exists, so it can never insert a claim on somebody else's behalf.
-		if self.flags.ignore_employee_scope and not self.is_new():
-			return
-
 		if employee_user != frappe.session.user and not self.can_claim_for_others():
 			frappe.throw(
 				_("You are not allowed to create or modify an Expense Claim for Employee {0}").format(
