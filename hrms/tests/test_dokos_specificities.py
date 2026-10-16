@@ -46,6 +46,12 @@ Employee master override
 - get_timeline_data only counts docstatus=1 attendance in the sidebar heatmap
   -> HERE (TestEmployeeTimelineDokos)
 
+Self-service API (hrms.api)
+- get_holidays_for_employee lets the session employee read their own holidays without any
+  permission check (/dokosrh leave calendar, f472bcc61); other employees still need Employee
+  read. The upstream PWA port ft-commit-190d3f274758e9 (MR !2967) replaced the bypass with an
+  unconditional Employee read check  -> HERE (TestSelfServiceHolidaysDokos)
+
 Monthly Attendance Sheet report
 - get_employee_holiday_map resolves holidays through the dokos-only Holiday List Assignment
   doctype (per-employee effective date ranges, with company-level assignments filling the
@@ -518,6 +524,29 @@ class TestEmployeeTimelineDokos(FrappeTestCase):
 			" ".join(timeline_queries),
 			"attendance heatmap query lost its docstatus=1 filter",
 		)
+
+
+class TestSelfServiceHolidaysDokos(FrappeTestCase):
+	"""@dokos: get_holidays_for_employee skips the permission check for the session employee
+	(/dokosrh leave calendar, f472bcc61). The port of upstream 190d3f27 (MR !2967) made the
+	Employee read check unconditional."""
+
+	def _call(self, employee):
+		import hrms.api as api
+
+		with (
+			patch.object(api, "_session_employee", return_value="EMP-SELF"),
+			patch.object(api, "get_holiday_list_for_employee", return_value=None),
+			patch("frappe.has_permission", side_effect=frappe.PermissionError),
+		):
+			return api.get_holidays_for_employee(employee)
+
+	def test_session_employee_bypasses_permission_check(self):
+		self.assertEqual(self._call("EMP-SELF"), [])
+
+	def test_other_employee_still_checked(self):
+		with self.assertRaises(frappe.PermissionError):
+			self._call("EMP-OTHER")
 
 
 class TestDepartmentApproverDokos(FrappeTestCase):
