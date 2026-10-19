@@ -16,6 +16,7 @@ from hrms.subscription_utils import is_new_hr_site, set_hrms_as_default_app
 
 def after_install():
 	create_custom_fields(get_custom_fields(), ignore_validate=True)
+	rename_employee_details_tab()
 	create_salary_slip_loan_fields()
 	make_fixtures()
 	create_default_template()
@@ -36,63 +37,20 @@ def after_install():
 def before_uninstall():
 	delete_custom_fields(get_custom_fields())
 	delete_custom_fields(get_salary_slip_loan_fields())
+	frappe.db.delete("Property Setter", EMPLOYEE_DETAILS_TAB_LABEL)
 	delete_company_fixtures()
 
 
-def before_disable():
-	"""Hide the customizations of this app. The site calls this while the app is still active."""
-	from frappe.custom import hide_customizations
-
-	hide_customizations(get_customizations())
+EMPLOYEE_DETAILS_TAB_LABEL = {"doc_type": "Employee", "field_name": "basic_details_tab", "property": "label"}
 
 
-def after_enable():
-	"""Show the customizations of this app again. The site calls this after the app is active."""
-	from frappe.custom import unhide_customizations
+def rename_employee_details_tab():
+	"""The first tab is also labelled Overview, so it is renamed to Details."""
+	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
 
-	unhide_customizations(get_customizations())
-
-
-def get_regional_custom_fields():
-	"""Return the custom fields that the country of each company adds.
-
-	A country with no regional module, or with no function for these fields, adds nothing.
-	"""
-	sources = []
-	for country in frappe.get_all("Company", pluck="country", distinct=True):
-		try:
-			getter = frappe.get_attr(f"hrms.regional.{frappe.scrub(country)}.setup.get_custom_fields")
-		except (ImportError, AttributeError):
-			continue
-		sources.append(getter())
-
-	return sources
-
-
-def get_customizations():
-	field_sources = [get_custom_fields(), *get_regional_custom_fields()]
-	if "lending" in frappe.get_installed_apps():
-		field_sources.append(get_salary_slip_loan_fields())
-
-	fieldnames = defaultdict(list)
-	for custom_fields in field_sources:
-		for doctype, fields in custom_fields.items():
-			fieldnames[doctype].extend(field["fieldname"] for field in fields)
-
-	return {
-		"Custom Field": [
-			{"dt": doctype, "fieldname": ("in", fields)} for doctype, fields in fieldnames.items()
-		],
-		"Property Setter": [
-			{"doc_type": "Salary Slip", "field_name": "rounded_total", "property": "hidden"},
-			{"doc_type": "Salary Slip", "field_name": "rounded_total", "property": "print_hide"},
-		],
-		"Custom DocPerm": [
-			{"parent": doctype, "role": role}
-			for role, permissions in HR_ROLE_PERMISSIONS.items()
-			for doctype in permissions
-		],
-	}
+	make_property_setter(
+		"Employee", "basic_details_tab", "label", "Details", "Data", validate_fields_for_doctype=False
+	)
 
 
 def after_app_install(app_name):
@@ -305,6 +263,19 @@ def get_custom_fields():
 			},
 		],
 		"Employee": [
+			{
+				"fieldname": "overview_tab",
+				"fieldtype": "Tab Break",
+				"label": _("Overview"),
+				"insert_after": "basic_details_tab",
+			},
+			{
+				"fieldname": "overview_html",
+				"fieldtype": "HTML",
+				"label": _("Overview HTML"),
+				"insert_after": "overview_tab",
+				"depends_on": "eval:!doc.__islocal",
+			},
 			{
 				"fieldname": "employment_type",
 				"fieldtype": "Link",
