@@ -66,6 +66,7 @@ hrms.patches.v16_0.update_partially_paid_expense_claim_status
 hrms.patches.v16_0.delete_old_salary_slip_print_formats
 hrms.patches.v16_0.delete_job_offer_print_format
 hrms.patches.v16_0.set_draft_status_in_job_offer
+hrms.patches.v16_0.add_employee_overview_tab
 
 #@dokos
 hrms.patches.v1_0.hide_payroll_module_for_france
