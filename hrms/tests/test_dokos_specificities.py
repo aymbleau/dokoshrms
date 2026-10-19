@@ -43,6 +43,11 @@ Holiday lists (hrms/utils/holiday_list.py)
   resolver added by upstream PR #5275/#5284 answers a different question and both helpers were
   deleted, leaving a module-level import in hrms/hr/utils.py -> ImportError on the whole app
   -> HERE (TestHolidayListForkHelpersDokos)
+- hrms.api.get_holidays_for_employee() lets an employee read their own holidays without Holiday
+  List read (self-service via _session_employee), while a colleague's holidays still require
+  Holiday List read. Upstream PR #5452 dropped the Holiday List gate for every caller, so the
+  -Xtheirs resolution of MR !2974 made colleagues' holidays readable with only Employee read
+  -> HERE (TestGetHolidaysForEmployeeSelfServiceDokos)
 - LeaveApplication.create_leave_ledger_entry() routes the plain case through the
   @erpnext.allow_regional create_leave_application_ledger_entry(), so the France FIFO rule
   (consume carry-forward N-1 leaves before current-period N ones) runs. The same port replaced
@@ -293,6 +298,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import getdate
 
 import hrms
+import hrms.api as hrms_api
 import hrms.hr.doctype.department_approver.department_approver as department_approver
 import hrms.hr.doctype.job_applicant.job_applicant as job_applicant
 import hrms.hr.doctype.leave_application.leave_application as leave_application
@@ -2068,3 +2074,34 @@ class TestExpenseClaimEmployeeScopeFlagDokos(FrappeTestCase):
 
 	def test_scope_check_applies_without_the_flag(self):
 		self.assertRaises(frappe.PermissionError, self._validate, ignore_employee_scope=False, is_new=False)
+
+
+class TestGetHolidaysForEmployeeSelfServiceDokos(FrappeTestCase):
+	"""@dokos: an employee must be able to load their own holidays without Holiday List read
+	(the self-service path of the employee portal), but a colleague's holidays still go through
+	the Holiday List read check. Upstream PR #5452 removed the check for everyone; the fork
+	gate is restored in hrms.api.get_holidays_for_employee."""
+
+	def _holiday_list_checks(self, session_employee, employee):
+		with (
+			patch.object(frappe, "has_permission", return_value=True) as has_permission,
+			patch.object(hrms_api, "get_holiday_list_for_employee", return_value="HL-1"),
+			patch.object(hrms_api, "_session_employee", return_value=session_employee),
+			patch.object(frappe, "qb", MagicMock()) as qb,
+		):
+			qb.from_.return_value.select.return_value.where.return_value.orderby.return_value.run.return_value = []
+			hrms_api.get_holidays_for_employee(employee)
+		return [c for c in has_permission.call_args_list if c.args and c.args[0] == "Holiday List"]
+
+	def test_self_service_does_not_require_holiday_list_read(self):
+		self.assertEqual(self._holiday_list_checks(session_employee="EMP-1", employee="EMP-1"), [])
+
+	def test_colleague_requires_holiday_list_read(self):
+		checks = self._holiday_list_checks(session_employee="EMP-2", employee="EMP-1")
+		self.assertEqual(
+			len(checks),
+			1,
+			"get_holidays_for_employee() no longer checks Holiday List read for a colleague's holidays",
+		)
+		self.assertEqual(checks[0].args, ("Holiday List", "read", "HL-1"))
+		self.assertEqual(checks[0].kwargs, {"throw": True})
