@@ -57,161 +57,161 @@ msgstr "...Đang tải nhân viên"
 #. Option for the 'Rounding' (Select) field in DocType 'Leave Type'
 #: hrms/hr/doctype/leave_type/leave_type.json
 msgid "0.25"
-msgstr ""
+msgstr "0.25"
 
 #. Option for the 'Rounding' (Select) field in DocType 'Leave Type'
 #: hrms/hr/doctype/leave_type/leave_type.json
 msgid "0.5"
-msgstr ""
+msgstr "0.5"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "00:00"
-msgstr ""
+msgstr "00:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "01:00"
-msgstr ""
+msgstr "01:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "02:00"
-msgstr ""
+msgstr "02:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "03:00"
-msgstr ""
+msgstr "03:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "04:00"
-msgstr ""
+msgstr "04:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "05:00"
-msgstr ""
+msgstr "05:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "06:00"
-msgstr ""
+msgstr "06:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "07:00"
-msgstr ""
+msgstr "07:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "08:00"
-msgstr ""
+msgstr "08:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "09:00"
-msgstr ""
+msgstr "09:00"
 
 #. Option for the 'Rounding' (Select) field in DocType 'Leave Type'
 #: hrms/hr/doctype/leave_type/leave_type.json
 msgid "1.0"
-msgstr ""
+msgstr "1.0"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "10:00"
-msgstr ""
+msgstr "10:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "11:00"
-msgstr ""
+msgstr "11:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "12:00"
-msgstr ""
+msgstr "12:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "13:00"
-msgstr ""
+msgstr "13:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "14:00"
-msgstr ""
+msgstr "14:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "15:00"
-msgstr ""
+msgstr "15:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "16:00"
-msgstr ""
+msgstr "16:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "17:00"
-msgstr ""
+msgstr "17:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "18:00"
-msgstr ""
+msgstr "18:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "19:00"
-msgstr ""
+msgstr "19:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "20:00"
-msgstr ""
+msgstr "20:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "21:00"
-msgstr ""
+msgstr "21:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "22:00"
-msgstr ""
+msgstr "22:00"
 
 #. Option for the 'Send Emails At' (Select) field in DocType 'Daily Work
 #. Summary Group'
 #: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.json
 msgid "23:00"
-msgstr ""
+msgstr "23:00"
 
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:272
 msgid "<b>Base</b> amount has not been set for the following employee(s): {0}"
@@ -250,14 +250,17 @@ msgid "<h3>Help</h3>\n\n"
 "<pre><code>Condition: employment_type==\"Intern\"</code></pre>\n"
 "<pre><code>Amount: 1000</code></pre></li>\n"
 "</ol>"
-msgstr "<h3>Trợ giúp</h3>\n\n"
-"<p>Ghi chú:</p>\n\n"
+msgstr "<h3>Trợ giúp</h3>\n"
+"\n"
+"<p>Ghi chú:</p>\n"
+"\n"
 "<ol>\n"
 "<li>Sử dụng trường <code>base</code> để sử dụng lương cơ bản của nhân viên</li>\n"
 "<li>Sử dụng tên viết tắt của Thành phần lương trong điều kiện và công thức. <code>BS = Lương cơ bản</code></li>\n"
 "<li>Sử dụng tên trường cho chi tiết nhân viên trong điều kiện và công thức. <code>Loại hợp đồng = employment_type</code><code>Chi nhánh = branch</code></li>\n"
 "<li>Sử dụng tên trường từ Phiếu lương trong điều kiện và công thức. <code>Số ngày thanh toán = payment_days</code><code>Nghỉ không lương = leave_without_pay</code></li>\n"
-"<li>Số tiền trực tiếp cũng có thể được nhập dựa trên Điều kiện. Xem ví dụ 3</li></ol>\n\n"
+"<li>Số tiền trực tiếp cũng có thể được nhập dựa trên Điều kiện. Xem ví dụ 3</li></ol>\n"
+"\n"
 "<h4>Ví dụ</h4>\n"
 "<ol>\n"
 "<li>Tính Lương cơ bản dựa trên <code>base</code>\n"
@@ -605,9 +608,9 @@ msgstr "Tạm ứng"
 msgid "Advance Account Required"
 msgstr "Yêu cầu tài khoản tạm ứng"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:89
-msgid "Advance Account is mandatory. Please set the {0} in the Company {1} and submit this document."
-msgstr "Tài khoản tạm ứng là bắt buộc. Vui lòng đặt {0} trong Công ty {1} và nộp tài liệu này."
+#: hrms/hr/doctype/employee_advance/employee_advance.py:79
+msgid "Advance Account {} currency should be same as Salary Currency of Employee {}. Please select same currency Advance Account"
+msgstr "Đơn vị tiền tệ Tài khoản tạm ứng {} phải giống với Đơn vị tiền lương của Nhân viên {}. Vui lòng chọn Tài khoản tạm ứng cùng đơn vị tiền tệ"
 
 #: hrms/hr/doctype/employee_advance/employee_advance.py:132
 msgid "Advance Account {} currency should be same as Salary Currency of Employee {}. Please select same currency Advance Account"
@@ -868,15 +871,9 @@ msgstr "Phân bổ hàng năm"
 msgid "Annual Allocation Exceeded"
 msgstr "Phân bổ hàng năm đã vượt quá"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:123
-msgid "Annual CTC"
-msgstr ""
-
-#. Label of the annual_gross_earning (Currency) field in DocType 'Salary
-#. Structure Assignment'
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-msgid "Annual Gross Earning"
-msgstr ""
+#: hrms/setup.py:404
+msgid "Annual Salary"
+msgstr "Lương hàng năm"
 
 #: hrms/setup.py:410
 msgid "Annual Salary"
@@ -951,11 +948,6 @@ msgstr "Đơn"
 #: hrms/hr/report/recruitment_analytics/recruitment_analytics.py:46
 msgid "Application Status"
 msgstr "Trạng thái đơn"
-
-#. Label of the job_application_route (Data) field in DocType 'Job Opening'
-#: hrms/hr/doctype/job_opening/job_opening.json
-msgid "Application Web Form Route"
-msgstr ""
 
 #: hrms/hr/doctype/leave_application/leave_application.py:248
 msgid "Application period cannot be across two allocation records"
@@ -1278,10 +1270,6 @@ msgstr "Đang phân bổ cấu trúc..."
 msgid "Assigning Structures..."
 msgstr "Đang Phân Bổ Cấu Trúc..."
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:108
-msgid "Assignment Date: "
-msgstr ""
-
 #. Label of the from_date (Date) field in DocType 'Holiday List Assignment'
 #: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
 msgid "Assignment Starts From"
@@ -1292,10 +1280,6 @@ msgstr "Phân bổ bắt đầu từ"
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
 msgid "Assignment based on"
 msgstr "Phân bổ dựa trên"
-
-#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.py:66
-msgid "Assignment start date cannot be outside holiday list dates"
-msgstr "Ngày bắt đầu phân bổ không thể nằm ngoài ngày trong danh sách ngày lễ"
 
 #: hrms/hr/doctype/job_requisition/job_requisition.js:50
 #: hrms/hr/doctype/job_requisition/job_requisition.js:74
@@ -1622,16 +1606,6 @@ msgstr "Phúc lợi"
 msgid "Benefit Amount"
 msgstr "Số tiền phúc lợi"
 
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/tax_&_benefits.json
-msgid "Benefit Application"
-msgstr "Đơn xin phúc lợi"
-
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/tax_&_benefits.json
-msgid "Benefit Claim"
-msgstr "Yêu cầu phúc lợi"
-
 #. Label of the employee_benefit_details_section (Section Break) field in
 #. DocType 'Employee Benefit Ledger'
 #: hrms/payroll/doctype/employee_benefit_ledger/employee_benefit_ledger.json
@@ -1714,11 +1688,6 @@ msgstr "Ngày chặn"
 msgid "Block Holidays on important days."
 msgstr "Chặn ngày lễ vào những ngày quan trọng."
 
-#. Label of the boarding_status (Select) field in DocType 'Employee Onboarding'
-#: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
-msgid "Boarding Status"
-msgstr "Trạng thái onboarding"
-
 #. Label of the bonus_section (Section Break) field in DocType 'Retention
 #. Bonus'
 #: hrms/payroll/doctype/retention_bonus/retention_bonus.json
@@ -1759,14 +1728,6 @@ msgstr "Phân bổ chính sách nghỉ phép hàng loạt"
 msgid "Bulk Salary Structure Assignment"
 msgstr "Phân bổ cấu trúc lương hàng loạt"
 
-#: hrms/hr/doctype/attendance/attendance.py:398
-msgid "Bulk attendance marking is already in progress for employee {0}. You can monitor the job status {1}"
-msgstr "Đánh dấu chấm công hàng loạt đang được thực hiện cho nhân viên {0}. Bạn có thể theo dõi trạng thái công việc {1}"
-
-#: hrms/hr/doctype/attendance/attendance.py:394
-msgid "Bulk attendance marking is queued with a background job. It may take a while. You can monitor the job status {0}"
-msgstr "Đánh dấu chấm công hàng loạt đang được xếp hàng đợi. Có thể mất một lúc. Bạn có thể theo dõi trạng thái công việc {0}"
-
 #. Description of the 'Calculate Final Score based on Formula' (Check) field in
 #. DocType 'Appraisal Cycle'
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
@@ -1777,10 +1738,6 @@ msgstr "Theo mặc định, Điểm cuối được tính là trung bình của 
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "CTC"
 msgstr "Chi phí cho công ty"
-
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:62
-msgid "CTC Missing for Employee"
-msgstr ""
 
 #. Label of the calculate_final_score_based_on_formula (Check) field in DocType
 #. 'Appraisal Cycle'
@@ -1904,10 +1861,6 @@ msgstr "Nghỉ phép ngẫu nhiên"
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
 msgid "Cause of Grievance"
 msgstr "Nguyên nhân khiếu nại"
-
-#: hrms/hr/doctype/attendance_request/attendance_request.py:194
-msgid "Changed the Status for Other Half from {0} to {1} via Attendance Request as the status is Half Day"
-msgstr ""
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:173
 msgid "Changed the status from {0} to {1} and Status for Other Half to {2} via Attendance Request"
@@ -2230,10 +2183,6 @@ msgstr "Tạo phỏng vấn"
 msgid "Create Job Applicant"
 msgstr "Tạo ứng viên"
 
-#: hrms/hr/doctype/job_applicant/job_applicant.js:84
-msgid "Create Job Offer"
-msgstr ""
-
 #: hrms/hr/doctype/job_opening_template/job_opening_template.js:7
 #: hrms/hr/doctype/job_requisition/job_requisition.js:39
 msgid "Create Job Opening"
@@ -2269,10 +2218,6 @@ msgstr "Tạo phiếu lương"
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.json
 msgid "Create Shifts After"
 msgstr "Tạo ca sau"
-
-#: hrms/public/js/templates/hierarchy_empty_state.html:25
-msgid "Create {0}"
-msgstr ""
 
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:217
 msgid "Creating Appraisals"
@@ -2361,10 +2306,6 @@ msgstr "Giá trị đồng hồ đo đường hiện tại "
 #: hrms/hr/doctype/staffing_plan_detail/staffing_plan_detail.json
 msgid "Current Openings"
 msgstr "Vị trí hiện tại"
-
-#: frontend/src/views/ChangePassword.vue:22
-msgid "Current Password"
-msgstr ""
 
 #. Label of the current_payroll_period (Link) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
@@ -2601,6 +2542,10 @@ msgstr "Shift mặc định"
 msgid "Delete Attachment"
 msgstr "Xóa tệp đính kèm"
 
+#: frontend/src/components/FormView.vue:224
+msgid "Delete {0}"
+msgstr "Xóa {0}"
+
 #. Name of a DocType
 #: hrms/hr/doctype/department_approver/department_approver.json
 msgid "Department Approver"
@@ -2720,6 +2665,10 @@ msgstr "Chấm công trùng lặp"
 #: hrms/payroll/doctype/employee_benefit_claim/employee_benefit_claim.py:79
 msgid "Duplicate Claim Detected"
 msgstr "Phát hiện yêu cầu trùng lặp"
+
+#: hrms/hr/doctype/job_requisition/job_requisition.py:35
+msgid "Duplicate Job Requisition"
+msgstr ""
 
 #: hrms/hr/doctype/leave_adjustment/leave_adjustment.py:66
 msgid "Duplicate Leave Adjustment"
@@ -2974,13 +2923,6 @@ msgstr "Sinh nhật nhân viên"
 msgid "Employee Boarding Activity"
 msgstr "Hoạt động onboarding nhân viên"
 
-#. Name of a report
-#. Label of a Workspace Sidebar Item
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.json
-#: hrms/workspace_sidebar/payroll.json
-msgid "Employee CTC Break-up"
-msgstr ""
-
 #. Name of a DocType
 #. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Shift & Attendance Workspace
@@ -2995,12 +2937,6 @@ msgstr "Checkin nhân viên"
 #: frontend/src/views/attendance/EmployeeCheckinList.vue:5
 msgid "Employee Checkin History"
 msgstr "Lịch sử checkin nhân viên"
-
-#. Label of the employee_company (Link) field in DocType 'Holiday List
-#. Assignment'
-#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
-msgid "Employee Company"
-msgstr "Công ty của nhân viên"
 
 #. Name of a DocType
 #: hrms/payroll/doctype/employee_cost_center/employee_cost_center.json
@@ -3119,11 +3055,6 @@ msgstr "Khiếu nại nhân viên"
 msgid "Employee Health Insurance"
 msgstr "Bảo hiểm sức khỏe nhân viên"
 
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/shift_&_attendance.json
-msgid "Employee Hours Utilization"
-msgstr "Mức sử dụng giờ nhân viên"
-
 #. Name of a report
 #. Label of a Link in the Shift & Attendance Workspace
 #: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.json
@@ -3157,6 +3088,11 @@ msgstr "Thông tin nhân viên"
 #: hrms/hr/workspace/tenure/tenure.json hrms/workspace_sidebar/tenure.json
 msgid "Employee Information"
 msgstr "Thông tin nhân viên"
+
+#. Label of a Card Break in the Tenure Workspace
+#: hrms/hr/workspace/tenure/tenure.json
+msgid "Employee Journey"
+msgstr ""
 
 #. Name of a report
 #. Label of a Link in the HR Setup Workspace
@@ -3264,10 +3200,6 @@ msgstr "Giới thiệu nhân viên {0} không áp dụng cho thưởng giới th
 #: hrms/hr/doctype/job_requisition/job_requisition.js:15
 msgid "Employee Referrals"
 msgstr "Giới thiệu nhân viên"
-
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:487
-msgid "Employee Required"
-msgstr ""
 
 #. Label of the employee_responsible (Link) field in DocType 'Employee
 #. Grievance'
@@ -3404,10 +3336,6 @@ msgstr "Nhân viên có thể được đặt tên theo Mã nhân viên nếu b�
 msgid "Employee name"
 msgstr "Tên nhân viên"
 
-#: hrms/api/__init__.py:84
-msgid "Employee not found"
-msgstr "Không tìm thấy nhân viên"
-
 #. Description of the 'Employee Naming By' (Select) field in DocType 'HR
 #. Settings'
 #: hrms/hr/doctype/hr_settings/hr_settings.json
@@ -3504,16 +3432,6 @@ msgstr "Nhân viên không thể tự phản hồi cho mình. Sử dụng {0} th
 msgid "Employees on Half Day HTML"
 msgstr "HTML nhân viên nghỉ nửa ngày"
 
-#. Label of a number card in the Leaves Workspace
-#: hrms/hr/workspace/leaves/leaves.json
-msgid "Employees on leave this month"
-msgstr "Nhân viên nghỉ phép tháng này"
-
-#. Label of a number card in the Leaves Workspace
-#: hrms/hr/workspace/leaves/leaves.json
-msgid "Employees on leave today"
-msgstr "Nhân viên nghỉ phép hôm nay"
-
 #: hrms/hr/doctype/hr_settings/hr_settings.py:125
 msgid "Employees will miss holiday reminders from {} until {}. <br> Do you want to proceed with this change?"
 msgstr "Nhân viên sẽ bỏ lỡ nhắc nhở ngày lễ từ {} đến {}. <br> Bạn có muốn tiếp tục với thay đổi này không?"
@@ -3534,17 +3452,6 @@ msgstr "Nhân viên chưa có mục tiêu: {0}"
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Employees working on a holiday"
 msgstr "Nhân viên làm việc vào ngày lễ"
-
-#. Option for the 'Type' (Select) field in DocType 'Salary Component'
-#: hrms/payroll/doctype/salary_component/salary_component.json
-msgid "Employer Contribution"
-msgstr ""
-
-#. Label of the employer_contributions (Table) field in DocType 'Salary
-#. Structure'
-#: hrms/payroll/doctype/salary_structure/salary_structure.json
-msgid "Employer Contributions"
-msgstr ""
 
 #. Label of the employment_type (Link) field in DocType 'Employee Attendance
 #. Tool'
@@ -3678,10 +3585,6 @@ msgstr "Nhập số ngày phép bạn muốn phân bổ cho kỳ này."
 msgid "Enter yearly benefit amounts"
 msgstr "Nhập số tiền phúc lợi hàng năm"
 
-#: frontend/src/views/ForgotPassword.vue:22
-msgid "Enter your email address and we'll send you a link to reset your password."
-msgstr ""
-
 #: frontend/src/components/FormField.vue:40
 #: frontend/src/components/FormField.vue:52
 msgid "Enter {0}"
@@ -3794,11 +3697,11 @@ msgstr "Mỗi tuần"
 
 #: hrms/controllers/employee_reminders.py:218
 msgid "Everyone, let’s congratulate them on their work anniversary!"
-msgstr ""
+msgstr "Mọi người, cùng chúc mừng các đồng nghiệp nhân dịp kỷ niệm ngày gắn bó với công ty!"
 
 #: hrms/controllers/employee_reminders.py:125
 msgid "Everyone, let’s congratulate {0} on their birthday."
-msgstr ""
+msgstr "Mọi người hãy cùng chúc mừng sinh nhật {0}."
 
 #. Option for the 'Type' (Select) field in DocType 'Training Event'
 #: hrms/hr/doctype/training_event/training_event.json
@@ -3844,11 +3747,6 @@ msgstr "Miễn thuế"
 msgid "Exemption Category"
 msgstr "Danh mục miễn thuế"
 
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/tax_&_benefits.json
-msgid "Exemption Declaration"
-msgstr "Khai báo miễn thuế"
-
 #. Label of the exemption_proofs_details_tab (Tab Break) field in DocType
 #. 'Employee Tax Exemption Proof Submission'
 #: hrms/payroll/doctype/employee_tax_exemption_proof_submission/employee_tax_exemption_proof_submission.json
@@ -3863,11 +3761,6 @@ msgstr "Chứng từ miễn thuế"
 #: hrms/payroll/doctype/employee_tax_exemption_proof_submission_detail/employee_tax_exemption_proof_submission_detail.json
 msgid "Exemption Sub Category"
 msgstr "Danh mục con miễn thuế"
-
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/tax_&_benefits.json
-msgid "Exemption Submission Proof"
-msgstr "Chứng từ nộp miễn thuế"
 
 #: hrms/hr/doctype/attendance_request/attendance_warnings.html:10
 msgid "Existing Record"
@@ -4077,12 +3970,6 @@ msgstr "Loại chi phí"
 msgid "Expenses & Advances"
 msgstr "Chi phí & Tạm ứng"
 
-#. Label of the expenses_settings_section (Section Break) field in DocType 'HR
-#. Settings'
-#: hrms/hr/doctype/hr_settings/hr_settings.json
-msgid "Expenses Settings"
-msgstr "Cài đặt chi phí"
-
 #: hrms/hr/doctype/leave_allocation/leave_allocation.js:42
 msgid "Expire Allocation"
 msgstr "Hết hạn phân bổ"
@@ -4126,10 +4013,6 @@ msgstr "Không thể xóa mặc định cho quốc gia {0}."
 #: hrms/api/__init__.py:796
 msgid "Failed to download PDF: {0}"
 msgstr "Không thể tải PDF: {0}"
-
-#: frontend/src/views/ForgotPassword.vue:83
-msgid "Failed to send reset link"
-msgstr ""
 
 #: hrms/hr/doctype/interview/interview.py:146
 msgid "Failed to send the Interview Reschedule notification. Please configure your email account."
@@ -4400,10 +4283,6 @@ msgstr "Cho một ngày nghỉ phép, nếu bạn vẫn trả (ví dụ) 50% lư
 #: hrms/payroll/doctype/salary_detail/salary_detail.json
 msgid "Formula"
 msgstr "Công thức"
-
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:229
-msgid "Formula/Amount"
-msgstr ""
 
 #. Label of the fraction_of_applicable_earnings (Float) field in DocType
 #. 'Gratuity Rule Slab'
@@ -4763,6 +4642,11 @@ msgstr "Nhân sự & Lương"
 msgid "HR & Payroll Settings"
 msgstr "Cài đặt Nhân sự & Lương"
 
+#. Label of a shortcut in the HR Workspace
+#: hrms/hr/workspace/hr/hr.json
+msgid "HR Dashboard"
+msgstr ""
+
 #. Name of a DocType
 #. Label of a Link in the HR Setup Workspace
 #: hrms/hr/doctype/hr_settings/hr_settings.json
@@ -4772,14 +4656,6 @@ msgstr "Cài đặt Nhân sự & Lương"
 #: hrms/hr/workspace/hr_setup/hr_setup.json
 msgid "HR Settings"
 msgstr "Cài đặt nhân sự"
-
-#. Label of a Desktop Icon
-#. Name of a Workspace
-#. Title of a Workspace Sidebar
-#: hrms/desktop_icon/hr_setup.json hrms/hr/workspace/hr_setup/hr_setup.json
-#: hrms/workspace_sidebar/hr_setup.json
-msgid "HR Setup"
-msgstr "Thiết lập nhân sự"
 
 #: hrms/config/desktop.py:5
 msgid "HRMS"
@@ -4808,10 +4684,6 @@ msgstr "Nửa ngày"
 #: hrms/hr/doctype/leave_application/leave_application.json
 msgid "Half Day Date"
 msgstr "Ngày nửa ngày"
-
-#: hrms/hr/doctype/leave_application/leave_application.py:916
-msgid "Half Day Date cannot be a holiday"
-msgstr ""
 
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py:48
 msgid "Half Day Date is mandatory"
@@ -4880,38 +4752,10 @@ msgstr "Số lượng tuyển dụng"
 msgid "Hiring Settings"
 msgstr "Cài đặt tuyển dụng"
 
-#. Name of a DocType
-#. Label of a Workspace Sidebar Item
-#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
-#: hrms/workspace_sidebar/leaves.json
-msgid "Holiday List Assignment"
-msgstr "Phân bổ danh sách ngày lễ"
-
-#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.py:51
-msgid "Holiday List Assignment for {0} already exists for date {1}: {2}"
-msgstr "Phân bổ danh sách ngày lễ cho {0} đã tồn tại cho ngày {1}: {2}"
-
-#. Label of the holiday_list_end (Date) field in DocType 'Holiday List
-#. Assignment'
-#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
-msgid "Holiday List End"
-msgstr "Ngày kết thúc danh sách ngày lễ"
-
-#. Label of the holiday_list_start (Date) field in DocType 'Holiday List
-#. Assignment'
-#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
-msgid "Holiday List Start"
-msgstr "Ngày bắt đầu danh sách ngày lễ"
-
 #. Label of the optional_holiday_list (Link) field in DocType 'Leave Period'
 #: hrms/hr/doctype/leave_period/leave_period.json
 msgid "Holiday List for Optional Leave"
 msgstr "Danh sách ngày lễ cho nghỉ phép tùy chọn"
-
-#. Label of a number card in the Leaves Workspace
-#: hrms/hr/workspace/leaves/leaves.json
-msgid "Holidays in this month"
-msgstr "Ngày lễ trong tháng này"
 
 #: hrms/controllers/employee_reminders.py:65
 msgid "Holidays this Month."
@@ -5145,10 +4989,6 @@ msgstr "Bao gồm công ty con"
 msgid "Include Holidays"
 msgstr "Bao gồm ngày lễ"
 
-#: hrms/hr/report/shift_attendance/shift_attendance.js:64
-msgid "Include Shift Attendance Without Checkins"
-msgstr "Bao gồm chấm công ca không có Checkin"
-
 #. Label of the include_holidays_in_total_working_days (Check) field in DocType
 #. 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
@@ -5381,6 +5221,22 @@ msgstr "Mẫu thông báo nhắc phỏng vấn"
 msgid "Interview Rescheduled successfully"
 msgstr "Phỏng vấn đã được đổi lịch thành công"
 
+#. Label of the interview_round (Link) field in DocType 'Interview'
+#. Label of the interview_round (Link) field in DocType 'Interview Feedback'
+#. Name of a DocType
+#. Label of a Link in the Recruitment Workspace
+#: hrms/hr/doctype/interview/interview.json
+#: hrms/hr/doctype/interview_feedback/interview_feedback.json
+#: hrms/hr/doctype/interview_round/interview_round.json
+#: hrms/hr/doctype/job_applicant/job_applicant_dashboard.html:8
+#: hrms/hr/workspace/recruitment/recruitment.json
+msgid "Interview Round"
+msgstr ""
+
+#: hrms/hr/doctype/job_applicant/job_applicant.py:72
+msgid "Interview Round {0} is only applicable for the Designation {1}"
+msgstr ""
+
 #: hrms/hr/doctype/interview_feedback/interview_feedback.py:61
 msgid "Interview Scheduled Date"
 msgstr "Ngày lên lịch phỏng vấn"
@@ -5413,18 +5269,9 @@ msgstr "Tóm tắt phỏng vấn"
 msgid "Interview Type"
 msgstr "Loại phỏng vấn"
 
-#. Label of the interview_type_name (Data) field in DocType 'Interview Type'
-#: hrms/hr/doctype/interview_type/interview_type.json
-msgid "Interview Type Name"
-msgstr ""
-
-#: hrms/hr/doctype/job_applicant/job_applicant.py:96
-msgid "Interview Type {0} is only applicable for the Designation {1}"
-msgstr ""
-
-#: hrms/hr/doctype/interview/interview.py:79
-msgid "Interview Type {0} is only for Designation {1}. Job Applicant has applied for the role {2}"
-msgstr ""
+#: hrms/hr/doctype/interview/interview.py:103
+msgid "Interview: {0} Rescheduled"
+msgstr "Phỏng vấn: {0} đã được đổi lịch"
 
 #: hrms/hr/doctype/interview/interview.py:132
 msgid "Interview: {0} Rescheduled"
@@ -5502,17 +5349,9 @@ msgstr "Tài khoản phải trả lương không hợp lệ. Tiền tệ tài kh
 msgid "Invalid Shift Times"
 msgstr "Giờ ca không hợp lệ"
 
-#: hrms/api/roster.py:31
-msgid "Invalid employee filter: {0}"
-msgstr ""
-
 #: hrms/hr/doctype/expense_claim/expense_claim.py:883
 msgid "Invalid parameters provided. Please pass the required arguments."
 msgstr "Tham số không hợp lệ. Vui lòng cung cấp các đối số bắt buộc."
-
-#: hrms/api/roster.py:40
-msgid "Invalid shift filter: {0}"
-msgstr ""
 
 #. Option for the 'Status' (Select) field in DocType 'Employee Grievance'
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
@@ -5594,6 +5433,11 @@ msgstr "Là thành phần thuế thu nhập"
 msgid "Is Leave Without Pay"
 msgstr "Là nghỉ không lương"
 
+#. Label of the is_optional_leave (Check) field in DocType 'Leave Type'
+#: hrms/hr/doctype/leave_type/leave_type.json
+msgid "Is Optional Leave"
+msgstr "Là nghỉ phép tùy chọn"
+
 #. Label of the is_ppl (Check) field in DocType 'Leave Type'
 #: hrms/hr/doctype/leave_type/leave_type.json
 msgid "Is Partially Paid Leave"
@@ -5671,6 +5515,11 @@ msgstr ""
 #: hrms/hr/web_form/job_application/job_application.json
 msgid "Job Application"
 msgstr "Đơn ứng tuyển"
+
+#. Label of the job_application_route (Data) field in DocType 'Job Opening'
+#: hrms/hr/doctype/job_opening/job_opening.json
+msgid "Job Application Route"
+msgstr ""
 
 #. Label of the job_description_tab (Tab Break) field in DocType 'Job
 #. Requisition'
@@ -5755,11 +5604,6 @@ msgstr "Các vị trí tuyển dụng"
 #: hrms/hr/doctype/job_opening/job_opening.py:118
 msgid "Job Openings for the designation {0} are already open or the hiring is complete as per the Staffing Plan {1}"
 msgstr "Vị trí tuyển dụng cho chức danh {0} đã mở hoặc tuyển dụng đã hoàn tất theo Kế hoạch nhân sự {1}"
-
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/recruitment.json
-msgid "Job Portal"
-msgstr ""
 
 #. Label of the job_requisition (Link) field in DocType 'Job Opening'
 #. Name of a DocType
@@ -6002,10 +5846,6 @@ msgstr "Người phê duyệt nghỉ phép"
 msgid "Leave Approver Mandatory In Leave Application"
 msgstr "Người phê duyệt nghỉ phép bắt buộc trong Đơn xin nghỉ phép"
 
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:493
-msgid "Leave Approver Missing"
-msgstr ""
-
 #. Label of the leave_approver_name (Data) field in DocType 'Leave Application'
 #: hrms/hr/doctype/leave_application/leave_application.json
 msgid "Leave Approver Name"
@@ -6023,11 +5863,6 @@ msgstr "Số dư nghỉ phép"
 #: hrms/hr/doctype/leave_application/leave_application.json
 msgid "Leave Balance Before Application"
 msgstr "Số dư nghỉ phép trước khi nộp đơn"
-
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/leaves.json
-msgid "Leave Balance Summary"
-msgstr "Tóm tắt số dư nghỉ phép"
 
 #. Name of a DocType
 #. Label of a Link in the Leaves Workspace
@@ -6185,12 +6020,6 @@ msgstr "Chi tiết chính sách nghỉ phép"
 msgid "Leave Policy: {0} already assigned for Employee {1} for period {2} to {3}"
 msgstr "Chính sách nghỉ phép: {0} đã được phân bổ cho Nhân viên {1} cho kỳ {2} đến {3}"
 
-#. Label of the leave_settings_section (Section Break) field in DocType 'HR
-#. Settings'
-#: hrms/hr/doctype/hr_settings/hr_settings.json
-msgid "Leave Settings"
-msgstr "Cài đặt nghỉ phép"
-
 #: hrms/setup.py:447 hrms/setup.py:449 hrms/setup.py:501
 msgid "Leave Status Notification"
 msgstr "Thông báo trạng thái nghỉ phép"
@@ -6289,6 +6118,12 @@ msgstr "Phân bổ nghỉ phép {0} được liên kết với Đơn xin nghỉ 
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:111
 msgid "Leave already have been assigned for this Leave Policy Assignment"
 msgstr "Nghỉ phép đã được phân bổ cho Phân bổ chính sách nghỉ phép này"
+
+#. Label of the leave_and_expense_claim_settings (Section Break) field in
+#. DocType 'HR Settings'
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgid "Leave and Expense Claim Settings"
+msgstr ""
 
 #: hrms/hr/doctype/leave_type/leave_type.py:60
 msgid "Leave application is linked with leave allocations {0}. Leave application cannot be set as leave without pay"
@@ -6402,11 +6237,6 @@ msgstr "Vòng đời"
 msgid "Lime"
 msgstr "Màu chanh"
 
-#. Label of the limits_tab (Tab Break) field in DocType 'Leave Type'
-#: hrms/hr/doctype/leave_type/leave_type.json
-msgid "Limits"
-msgstr ""
-
 #. Description of the 'Appraisal Linking' (Section Break) field in DocType
 #. 'Goal'
 #: hrms/hr/doctype/goal/goal.json hrms/hr/doctype/goal/goal_tree.js:97
@@ -6508,10 +6338,6 @@ msgstr "Đơn xin phúc lợi bắt buộc"
 #: hrms/public/js/utils/index.js:37
 msgid "Mandatory fields required for this action:"
 msgstr "Các trường bắt buộc cho hành động này:"
-
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.js:213
-msgid "Mandatory fields required in {0}"
-msgstr "Các trường bắt buộc phải có trong {0}"
 
 #. Option for the 'KRA Evaluation Method' (Select) field in DocType 'Appraisal
 #. Cycle'
@@ -6781,10 +6607,6 @@ msgstr "Thiếu thành phần lương"
 msgid "Missing Tax Slab"
 msgstr "Thiếu bậc thuế"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:313
-msgid "Missing value for filters"
-msgstr ""
-
 #. Label of the mode_of_travel (Select) field in DocType 'Travel Itinerary'
 #: hrms/hr/doctype/travel_itinerary/travel_itinerary.json
 msgid "Mode of Travel"
@@ -6831,7 +6653,8 @@ msgstr "Nhiều phân ca"
 #. 'Overtime Type'
 #: hrms/hr/doctype/overtime_type/overtime_type.json
 msgid "Multipliers that adjust the hourly overtime amount for specific scenarios\n\n"
-msgstr "Hệ số điều chỉnh số tiền tăng ca theo giờ cho các tình huống cụ thể\n\n"
+msgstr "Hệ số điều chỉnh số tiền tăng ca theo giờ cho các tình huống cụ thể\n"
+"\n"
 
 #: frontend/src/views/employee_advance/List.vue:19
 msgid "My Advances"
@@ -6915,7 +6738,7 @@ msgstr "Nhân Viên Mới (Tháng Này)"
 
 #: hrms/hr/report/employee_leave_balance/employee_leave_balance.py:61
 msgid "New Leave(s) Allocated"
-msgstr "Phân Bổ Nghỉ Mới"
+msgstr "Nghỉ phép mới đã được phân bổ"
 
 #. Label of the new_leaves_allocated (Float) field in DocType 'Leave
 #. Allocation'
@@ -6927,10 +6750,6 @@ msgstr "Số Ngày Nghỉ Mới Được Phân Bổ"
 #: hrms/hr/doctype/leave_control_panel/leave_control_panel.json
 msgid "New Leaves Allocated (In Days)"
 msgstr "Số Ngày Nghỉ Mới Được Phân Bổ"
-
-#: frontend/src/views/ChangePassword.vue:112
-msgid "New passwords do not match"
-msgstr ""
 
 #. Description of the 'Create Shifts After' (Date) field in DocType 'Shift
 #. Schedule Assignment'
@@ -6953,10 +6772,6 @@ msgstr "Không tìm thấy nhân viên cho giá trị trường nhân viên đã
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:136 hrms/hr/utils.py:934
 msgid "No Employees Selected"
 msgstr "Chưa Chọn Nhân Viên"
-
-#: hrms/utils/holiday_list.py:107
-msgid "No Holiday List was found for Employee {0} or their company {1} for date {2}. Please assign through {3}"
-msgstr "Không tìm thấy Danh Sách Ngày Lễ cho Nhân Viên {0} hoặc công ty {1} cho ngày {2}. Vui lòng gán thông qua {3}"
 
 #: hrms/hr/doctype/job_applicant/job_applicant_dashboard.html:53
 msgid "No Interview has been scheduled."
@@ -7106,10 +6921,6 @@ msgstr "Không Tìm Thấy Bản Ghi Nghỉ Cho Nhân Viên {0} Vào {1}"
 #: hrms/hr/doctype/leave_application/leave_application_dashboard.html:29
 msgid "No leaves have been allocated."
 msgstr "Chưa Có Ngày Nghỉ Nào Được Phân Bổ."
-
-#: frontend/src/views/Login.vue:91
-msgid "No login methods are available. Please contact your administrator."
-msgstr "Không Có Phương Thức Đăng Nhập Nào Khả Dụng. Vui Lòng Liên Hệ Quản Trị Viên Của Bạn."
 
 #: hrms/hr/page/team_updates/team_updates.js:49
 msgid "No more updates"
@@ -7389,18 +7200,9 @@ msgstr "Mở & Đã Duyệt"
 msgid "Open Feedback"
 msgstr "Phản Hồi Đang Mở"
 
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:417
-msgid "Open Full Form"
-msgstr ""
-
 #: hrms/hr/doctype/leave_application/leave_application_email_template.html:30
 msgid "Open Now"
 msgstr "Mở Ngay"
-
-#. Label of the open_resume_button (Button) field in DocType 'Job Applicant'
-#: hrms/hr/doctype/job_applicant/job_applicant.json
-msgid "Open Resume in New Tab"
-msgstr ""
 
 #: hrms/templates/generators/job_opening.html:38
 #: hrms/templates/generators/job_opening.html:218
@@ -7426,6 +7228,10 @@ msgstr "Sơ Đồ Tổ Chức"
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.json
 msgid "Other Taxes and Charges"
 msgstr "Thuế Và Phí Khác"
+
+#: hrms/setup.py:335
+msgid "Others"
+msgstr ""
 
 #. Label of the out_time (Datetime) field in DocType 'Attendance'
 #: hrms/hr/doctype/attendance/attendance.json
@@ -7594,10 +7400,6 @@ msgstr "Thu Nhập Tăng Ca Sẽ Được Ghi Nhận Theo Thành Phần Lương 
 msgid "Overwrite Salary Structure Amount"
 msgstr "Ghi Đè Số Tiền Cấu Trúc Lương"
 
-#: hrms/payroll/doctype/additional_salary/additional_salary.py:100
-msgid "Overwrite Salary Structure Amount is disabled as the Salary Component: {0} not part of the Salary Structure: {1}"
-msgstr "Ghi Đè Số Tiền Cấu Trúc Lương Bị Vô Hiệu Hóa Vì Thành Phần Lương: {0} Không Phải Là Phần Của Cấu Trúc Lương: {1}"
-
 #: hrms/payroll/report/income_tax_deductions/income_tax_deductions.py:41
 msgid "PAN Number"
 msgstr "Số PAN"
@@ -7657,18 +7459,6 @@ msgstr "Chính sách mật khẩu không được chứa dấu cách hoặc dấ
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.py:50
 msgid "Password policy for Salary Slips is not set"
 msgstr "Chính sách mật khẩu cho Phiếu Lương chưa được đặt"
-
-#: frontend/src/views/ForgotPassword.vue:74
-msgid "Password reset link has been sent to your email."
-msgstr ""
-
-#. Label of the pay_details_tab (Tab Break) field in DocType 'Job Opening'
-#. Label of the pay_details_section (Section Break) field in DocType 'Job
-#. Opening Template'
-#: hrms/hr/doctype/job_opening/job_opening.json
-#: hrms/hr/doctype/job_opening_template/job_opening_template.json
-msgid "Pay Details"
-msgstr ""
 
 #. Label of the pay_rate_multipliers_section (Section Break) field in DocType
 #. 'Overtime Type'
@@ -7785,6 +7575,11 @@ msgstr "Trung Tâm Chi Phí Lương"
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
 msgid "Payroll Cost Centers"
 msgstr "Trung Tâm Chi Phí Lương"
+
+#. Label of a shortcut in the HR Workspace
+#: hrms/hr/workspace/hr/hr.json
+msgid "Payroll Dashboard"
+msgstr ""
 
 #. Label of the payroll_date (Date) field in DocType 'Additional Salary'
 #. Label of the payroll_date (Date) field in DocType 'Arrear'
@@ -7908,10 +7703,6 @@ msgstr "Ngày tính lương không thể nhỏ hơn ngày vào làm của nhân 
 msgid "Payroll date cannot be in the past. This is to ensure that claims are made for the current or future payroll cycles."
 msgstr "Ngày tính lương không thể trong quá khứ. Điều này đảm bảo rằng các yêu cầu được thực hiện cho chu kỳ lương hiện tại hoặc tương lai."
 
-#: hrms/payroll/doctype/additional_salary/additional_salary.py:146
-msgid "Payroll date is mandatory for non-recurring type additional salaries."
-msgstr "Ngày tính lương là bắt buộc cho các khoản lương bổ sung không lặp lại."
-
 #. Description of the 'Pending Amount' (Currency) field in DocType 'Employee
 #. Advance'
 #: hrms/hr/doctype/employee_advance/employee_advance.json
@@ -7939,10 +7730,6 @@ msgstr "Bảng Hỏi Đang Chờ"
 #: hrms/payroll/doctype/taxable_salary_slab/taxable_salary_slab.json
 msgid "Percent Deduction"
 msgstr "Phần Trăm Khấu Trừ"
-
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:252
-msgid "Percent of CTC (%)"
-msgstr ""
 
 #. Label of a Desktop Icon
 #. Name of a Workspace
@@ -7982,6 +7769,10 @@ msgstr "Vui Lòng Chọn Công Ty Trước"
 msgid "Please assign a Salary Structure for Employee {0} applicable from or before {1} first"
 msgstr "Vui Lòng Gán Cấu Trúc Lương Cho Nhân Viên {0} Có Hiệu Lực Từ Hoặc Trước {1} Trước"
 
+#: hrms/hr/doctype/attendance_request/attendance_request.py:41
+msgid "Please check if employee is on leave or attendance with the same status exists for selected day(s)."
+msgstr ""
+
 #: hrms/templates/emails/training_event.html:17
 msgid "Please confirm once you have completed your training"
 msgstr "Vui Lòng Xác Nhận Khi Bạn Hoàn Thành Đào Tạo"
@@ -7998,21 +7789,9 @@ msgstr "Vui Lòng Xóa Nhân Viên {0} Để Hủy Tài Liệu Này"
 msgid "Please enable default incoming account before creating Daily Work Summary Group"
 msgstr "Vui Lòng Bật Tài Khoản Thu Mặc Định Trước Khi Tạo Nhóm Tổng Kết Công Việc Hàng Ngày"
 
-#: frontend/src/views/ForgotPassword.vue:109
-msgid "Please enter a valid email address"
-msgstr "Vui lòng nhập một địa chỉ email hợp lệ"
-
 #: hrms/hr/doctype/staffing_plan/staffing_plan.js:97
 msgid "Please enter the designation"
 msgstr "Vui Lòng Nhập Chức Danh"
-
-#: frontend/src/views/ForgotPassword.vue:104
-msgid "Please enter your email address"
-msgstr ""
-
-#: frontend/src/views/ChangePassword.vue:107
-msgid "Please fill all fields"
-msgstr ""
 
 #: hrms/hr/doctype/overtime_slip/overtime_slip.js:11
 msgid "Please fill in Employee, Posting Date, and Company before fetching overtime details."
@@ -8080,10 +7859,6 @@ msgstr "Vui Lòng Chọn Một Ngày."
 msgid "Please select an Applicant"
 msgstr "Vui Lòng Chọn Một Ứng Viên"
 
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:488
-msgid "Please select an Employee before continuing."
-msgstr ""
-
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:287
 msgid "Please select at least one Shift Request to perform this action."
 msgstr "Vui Lòng Chọn Ít Nhất Một Yêu Cầu Ca Để Thực Hiện Hành Động Này."
@@ -8145,10 +7920,6 @@ msgstr "Vui Lòng Đặt Thành Phần Lương Cơ Bản Và HRA Trong Công Ty 
 msgid "Please set Earning Component for Leave type: {0}."
 msgstr "Vui Lòng Đặt Thành Phần Thu Nhập Cho Loại Nghỉ: {0}."
 
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:494
-msgid "Please set Leave Approver for the Employee: {0}"
-msgstr ""
-
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:588
 msgid "Please set Payroll based on in Payroll settings"
 msgstr "Vui Lòng Đặt Lương Dựa Trên Trong Cài Đặt Lương"
@@ -8166,10 +7937,6 @@ msgstr "Vui Lòng Đặt Phạm Vi Ngày Nhỏ Hơn 90 Ngày."
 msgid "Please set account in Salary Component {0}"
 msgstr "Vui Lòng Đặt Tài Khoản Trong Thành Phần Lương {0}"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:54
-msgid "Please set cost to company(CTC) for employee {0} in the {1}"
-msgstr ""
-
 #: hrms/hr/doctype/leave_application/leave_application.py:712
 msgid "Please set default template for Leave Approval Notification in HR Settings."
 msgstr "Vui Lòng Đặt Mẫu Mặc Định Cho Thông Báo Duyệt Nghỉ Phép Trong Cài Đặt HR."
@@ -8177,10 +7944,6 @@ msgstr "Vui Lòng Đặt Mẫu Mặc Định Cho Thông Báo Duyệt Nghỉ Phé
 #: hrms/hr/doctype/leave_application/leave_application.py:694
 msgid "Please set default template for Leave Status Notification in HR Settings."
 msgstr "Vui Lòng Đặt Mẫu Mặc Định Cho Thông Báo Trạng Thái Nghỉ Phép Trong Cài Đặt HR."
-
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:78
-msgid "Please set employee's total cost to company to see CTC breakup."
-msgstr ""
 
 #: hrms/hr/doctype/employee_advance/employee_advance.py:81
 msgid "Please set the Advance Account {0} or in {1}"
@@ -8222,10 +7985,6 @@ msgstr "Vui Lòng Đặt {0} Cho Nhân Viên {1}"
 #: hrms/hr/doctype/department_approver/department_approver.py:98
 msgid "Please set {0} for the Employee: {1}"
 msgstr "Vui Lòng Đặt {0} Cho Nhân Viên: {1}"
-
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:312
-msgid "Please set {0} to get CTC report"
-msgstr ""
 
 #: hrms/hr/doctype/shift_type/shift_type.js:21
 #: hrms/hr/doctype/shift_type/shift_type.js:26
@@ -8401,6 +8160,18 @@ msgstr "Thành thạo"
 msgid "Profit"
 msgstr "Lợi nhuận"
 
+#. Name of a report
+#. Label of a Link in the Shift & Attendance Workspace
+#: hrms/hr/report/project_profitability/project_profitability.json
+#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+msgid "Project Profitability"
+msgstr "Khả năng sinh lời của dự án"
+
+#. Label of a Card Break in the Performance Workspace
+#: hrms/hr/workspace/performance/performance.json
+msgid "Promotion"
+msgstr ""
+
 #. Label of the promotion_date (Date) field in DocType 'Employee Promotion'
 #: hrms/hr/doctype/employee_promotion/employee_promotion.json
 msgid "Promotion Date"
@@ -8409,10 +8180,6 @@ msgstr "Ngày thăng chức"
 #: hrms/hr/employee_property_update.js:172
 msgid "Property already added"
 msgstr "Thuộc tính đã được thêm"
-
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:51
-msgid "Provide a short reason for leave."
-msgstr ""
 
 #. Name of a report
 #. Label of a Link in the Payroll Workspace
@@ -8908,6 +8675,11 @@ msgstr "Lịch trực"
 msgid "Roster Color"
 msgstr "Màu lịch trực"
 
+#. Label of the round_name (Data) field in DocType 'Interview Round'
+#: hrms/hr/doctype/interview_round/interview_round.json
+msgid "Round Name"
+msgstr ""
+
 #. Option for the 'Work Experience Calculation Method' (Select) field in
 #. DocType 'Gratuity Rule'
 #: hrms/payroll/doctype/gratuity_rule/gratuity_rule.json
@@ -9278,10 +9050,6 @@ msgstr "Cấu trúc lương chưa được phân bổ cho nhân viên {0} cho ng
 msgid "Salary Structure {0} does not belong to company {1}"
 msgstr "Cấu trúc lương {0} không thuộc về công ty {1}"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:106
-msgid "Salary Structure: "
-msgstr "Cấu trúc lương: "
-
 #: hrms/payroll/doctype/salary_component/salary_component.js:150
 msgid "Salary Structures updated successfully"
 msgstr "Cấu trúc lương đã được cập nhật thành công"
@@ -9371,10 +9139,6 @@ msgstr "Điểm số"
 msgid "Search for Jobs"
 msgstr "Tìm việc làm"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:73
-msgid "See CTC Break-up"
-msgstr ""
-
 #: hrms/hr/doctype/overtime_type/overtime_type.py:40
 msgid "Select Applicable Components for Overtime Type"
 msgstr "Chọn các thành phần áp dụng cho loại tăng ca"
@@ -9429,12 +9193,6 @@ msgstr "Chọn người dùng"
 msgid "Select an employee to get the employee advance."
 msgstr "Chọn một nhân viên để nhận tạm ứng."
 
-#. Description of the 'Include Holidays' (Check) field in DocType 'Attendance
-#. Request'
-#: hrms/hr/doctype/attendance_request/attendance_request.json
-msgid "Select if any of the days selected for request are holidays"
-msgstr ""
-
 #: hrms/hr/doctype/leave_allocation/leave_allocation.js:237
 msgid "Select the Employee for which you want to allocate leaves."
 msgstr "Chọn nhân viên bạn muốn phân bổ ngày nghỉ."
@@ -9482,14 +9240,6 @@ msgstr "Chọn loại nghỉ phép nhân viên muốn đăng ký, như Nghỉ �
 #: hrms/hr/doctype/leave_application/leave_application.js:345
 msgid "Select your Leave Approver i.e. the person who approves or rejects your leaves."
 msgstr "Chọn người phê duyệt nghỉ phép tức là người phê duyệt hoặc từ chối nghỉ phép của bạn."
-
-#: hrms/hr/doctype/expense_claim/expense_claim.js:595
-msgid "Selected employee advance is not of employee {0}"
-msgstr ""
-
-#: hrms/hr/doctype/expense_claim/expense_claim.py:545
-msgid "Selected employee advance is not of employee {}"
-msgstr ""
 
 #. Label of the self_appraisal_tab (Tab Break) field in DocType 'Appraisal'
 #: hrms/hr/doctype/appraisal/appraisal.json
@@ -9557,10 +9307,6 @@ msgstr "Gửi nhắc phỏng vấn"
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Send Leave Notification"
 msgstr "Gửi thông báo nghỉ phép"
-
-#: frontend/src/views/ForgotPassword.vue:45
-msgid "Send Reset Link"
-msgstr ""
 
 #. Label of the sender_copy (Link) field in DocType 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
@@ -9897,12 +9643,6 @@ msgstr "Công cụ ca"
 msgid "Shift Type"
 msgstr "Loại ca"
 
-#. Label of the shift_and_attendance_tab (Tab Break) field in DocType 'HR
-#. Settings'
-#: hrms/hr/doctype/hr_settings/hr_settings.json
-msgid "Shift and Attendance"
-msgstr "Ca và Chấm công"
-
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:39
 msgid "Shift assignments for {0} after {1} are already created. Please change {2} date to a date later than {3} {4}"
 msgstr "Phân ca cho {0} sau {1} đã được tạo. Vui lòng thay đổi ngày {2} thành ngày muộn hơn {3} {4}"
@@ -9999,6 +9739,12 @@ msgstr "Bỏ qua chấm công tự động"
 #: hrms/payroll/doctype/salary_structure/salary_structure.py:359
 msgid "Skipping Salary Structure Assignment for the following employees, as Salary Structure Assignment records already exists against them. {0}"
 msgstr "Bỏ qua phân bổ cấu trúc lương cho các nhân viên sau vì hồ sơ phân bổ cấu trúc lương đã tồn tại. {0}"
+
+#. Label of the source_and_rating_section (Section Break) field in DocType 'Job
+#. Applicant'
+#: hrms/hr/doctype/job_applicant/job_applicant.json
+msgid "Source and Rating"
+msgstr ""
 
 #: hrms/api/roster.py:137
 msgid "Source and target shifts cannot be the same"
@@ -10429,10 +10175,6 @@ msgstr "Lý thuyết"
 msgid "There are more holidays than working days this month."
 msgstr "Có nhiều ngày lễ hơn ngày làm việc trong tháng này."
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:87
-msgid "There are multiple shifts assigned to the employee for the same period. Please mention the shift"
-msgstr ""
-
 #: hrms/payroll/doctype/arrear/arrear.py:410
 msgid "There are no arrear differences between existing and new salary structure components."
 msgstr "Không có chênh lệch lương giữa các thành phần cấu trúc lương hiện có và mới."
@@ -10557,7 +10299,7 @@ msgstr "Ngày đến phải lớn hơn Ngày từ"
 #. Label of the to_user (Link) field in DocType 'PWA Notification'
 #: hrms/hr/doctype/pwa_notification/pwa_notification.json
 msgid "To User"
-msgstr ""
+msgstr "Đến người dùng"
 
 #: hrms/hr/doctype/shift_assignment/shift_assignment.py:127
 msgid "To allow this, enable {0} under {1}."
@@ -10677,11 +10419,6 @@ msgstr "Tổng số tiền đã claim"
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Total Claimed Amount (Company Currency)"
 msgstr "Tổng số tiền đã claim (Tiền tệ công ty)"
-
-#. Label of the ctc (Currency) field in DocType 'Salary Structure Assignment'
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-msgid "Total Cost To Company (CTC)"
-msgstr ""
 
 #. Label of the lwp_days (Float) field in DocType 'Payroll Correction'
 #: hrms/payroll/doctype/payroll_correction/payroll_correction.json
@@ -11128,10 +10865,6 @@ msgstr "Loại công tác"
 msgid "Type of Proof"
 msgstr "Loại bằng chứng"
 
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:349
-msgid "Unable to load leave allocation details right now."
-msgstr ""
-
 #: hrms/public/js/utils/index.js:208
 msgid "Unable to retrieve your location"
 msgstr "Không thể lấy vị trí của bạn"
@@ -11157,6 +10890,12 @@ msgstr "Số tiền chưa claim (Tiền tệ công ty)"
 #: hrms/hr/doctype/interview/interview.json
 msgid "Under Review"
 msgstr "Đang xem xét"
+
+#. Label of the unlink_payment_section (Section Break) field in DocType 'HR
+#. Settings'
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgid "Unlink Payment"
+msgstr ""
 
 #: hrms/hr/doctype/attendance/attendance.py:268
 msgid "Unlinked Attendance record from Employee Checkins: {}"
@@ -11275,10 +11014,6 @@ msgstr "Cập nhật trạng thái"
 #: frontend/src/components/ExpenseTaxesTable.vue:118
 msgid "Update Tax"
 msgstr "Cập nhật thuế"
-
-#: hrms/hr/doctype/attendance_request/attendance_request.py:200
-msgid "Updated Status for Other Half from {0} to {1} for date {2} in the attendance record {3}"
-msgstr ""
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:183
 msgid "Updated status from {0} to {1} for date {2} in the attendance record {3}"
@@ -11431,10 +11166,6 @@ msgstr "Mục dịch vụ phương tiện"
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.js:22
 msgid "View Goals"
 msgstr "Xem mục tiêu"
-
-#: hrms/hr/doctype/job_applicant/job_applicant.js:78
-msgid "View Job Offer"
-msgstr ""
 
 #: frontend/src/components/LeaveBalance.vue:14
 msgid "View Leave History"
@@ -11679,10 +11410,6 @@ msgstr "Bạn chỉ có thể tải lên tài liệu JPG, PNG, PDF, TXT hoặc M
 msgid "You cannot reverse more than the total LWP days {0}. You have already reversed {1} days for this employee."
 msgstr "Bạn không thể đảo ngược nhiều hơn tổng số ngày LWP {0}. Bạn đã đảo ngược {1} ngày cho nhân viên này."
 
-#: hrms/hr/doctype/shift_request/shift_request.py:165
-msgid "You do not have permission to change the Status of a Shift Request."
-msgstr ""
-
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:458
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:621
 msgid "You do not have permission to complete this action"
@@ -11712,10 +11439,6 @@ msgstr "Bạn không có ngày lễ sắp tới"
 msgid "You have no upcoming shifts"
 msgstr "Bạn không có ca sắp tới"
 
-#: hrms/public/js/templates/hierarchy_empty_state.html:9
-msgid "You haven't created a {0} for {1} yet."
-msgstr ""
-
 #: hrms/overrides/employee_master.py:83
 msgid "You may add additional details, if any, and submit the offer."
 msgstr "Bạn có thể thêm chi tiết bổ sung nếu có, và nộp đề nghị."
@@ -11731,10 +11454,6 @@ msgstr "Bạn chỉ có mặt nửa ngày vào {}. Không thể đăng ký ngh�
 #: hrms/hr/doctype/interview/interview.py:133
 msgid "Your Interview session is rescheduled from {0} {1} - {2} to {3} {4} - {5}"
 msgstr "Phiên phỏng vấn của bạn đã được đổi lịch từ {0} {1} - {2} sang {3} {4} - {5}"
-
-#: frontend/src/views/ChangePassword.vue:85
-msgid "Your password has been updated."
-msgstr ""
 
 #: frontend/src/views/Login.vue:22
 msgid "Your password has expired. Please reset your password to continue"
@@ -11768,10 +11487,6 @@ msgstr "tạo/nộp"
 msgid "created"
 msgstr "đã tạo"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.py:82
-msgid "here"
-msgstr "tại đây"
-
 #: frontend/src/views/Login.vue:46
 msgid "johndoe@mail.com"
 msgstr "nguyenvan@mail.com"
@@ -11793,6 +11508,10 @@ msgstr "xử lý"
 msgid "processed"
 msgstr "đã xử lý"
 
+#: hrms/www/jobs/index.html:122
+msgid "result"
+msgstr ""
+
 #: hrms/hr/doctype/attendance_request/attendance_request.py:68
 msgid "reason"
 msgstr "lý do"
@@ -11808,10 +11527,6 @@ msgstr "đánh giá"
 #: frontend/src/components/RequestActionSheet.vue:291
 msgid "submitted"
 msgstr "đã nộp"
-
-#: hrms/hr/page/organizational_chart/organizational_chart.js:30
-msgid "the selected company"
-msgstr ""
 
 #: hrms/payroll/doctype/salary_component/salary_component.py:187
 msgid "via Salary Component sync"
@@ -11996,6 +11711,33 @@ msgstr "{0}: Từ {0} Loại {1}"
 #: frontend/src/components/ShiftRequestItem.vue:17
 msgid "{0}d"
 msgstr "{0}ng"
+
+#. Count format of shortcut in the Shift & Attendance Workspace
+#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+msgid "{} "
+msgstr ""
+
+#. Count format of shortcut in the Recruitment Workspace
+#: hrms/hr/workspace/recruitment/recruitment.json
+msgid "{} Accepted"
+msgstr ""
+
+#. Count format of shortcut in the HR Workspace
+#: hrms/hr/workspace/hr/hr.json
+msgid "{} Active"
+msgstr ""
+
+#. Count format of shortcut in the Payroll Workspace
+#. Count format of shortcut in the Tax & Benefits Workspace
+#: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
+msgid "{} Draft"
+msgstr ""
+
+#. Count format of shortcut in the Expenses Workspace
+#: hrms/hr/workspace/expenses/expenses.json
+msgid "{} Unclaimed"
+msgstr ""
 
 #: hrms/hr/doctype/job_requisition/job_requisition.js:22
 msgid "{} {} open for this position."
