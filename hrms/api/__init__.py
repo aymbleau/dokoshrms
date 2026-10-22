@@ -465,14 +465,6 @@ def get_holidays_for_employee(employee: str) -> list[dict]:
 	if not holiday_list:
 		return []
 
-	# @dokos: Self-service: if the requested employee is the session employee, allow access
-	# without requiring explicit Holiday List read permission. Upstream removed this check
-	# and dropped the Holiday List read gate for every caller, so colleagues' holidays became
-	# readable by anyone with Employee read. Keep the gate for non-self requests.
-	session_employee = _session_employee()
-	if employee != session_employee:
-		frappe.has_permission("Holiday List", "read", holiday_list, throw=True)
-
 	Holiday = frappe.qb.DocType("Holiday")
 	holidays = (
 		frappe.qb.from_(Holiday)

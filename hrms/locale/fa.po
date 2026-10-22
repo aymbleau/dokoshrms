@@ -871,10 +871,6 @@ msgstr "تخصیص سالانه"
 msgid "Annual Allocation Exceeded"
 msgstr "تخصیص سالانه بیش از حد است"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:123
-msgid "Annual CTC"
-msgstr ""
-
 #. Label of the annual_gross_earning (Currency) field in DocType 'Salary
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
@@ -1625,16 +1621,6 @@ msgstr "مزایا"
 msgid "Benefit Amount"
 msgstr "مبلغ مزیت"
 
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/tax_&_benefits.json
-msgid "Benefit Application"
-msgstr "درخواست مزایا"
-
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/tax_&_benefits.json
-msgid "Benefit Claim"
-msgstr "مطالبه مزایا"
-
 #. Label of the employee_benefit_details_section (Section Break) field in
 #. DocType 'Employee Benefit Ledger'
 #: hrms/payroll/doctype/employee_benefit_ledger/employee_benefit_ledger.json
@@ -1908,9 +1894,9 @@ msgstr "مرخصی اضطراری"
 msgid "Cause of Grievance"
 msgstr "علت شکایت"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:194
-msgid "Changed the Status for Other Half from {0} to {1} via Attendance Request as the status is Half Day"
-msgstr ""
+#: hrms/hr/doctype/attendance_request/attendance_request.py:105
+msgid "Changed the status from {0} to {1} and Status for Other Half to {2} via Attendance Request"
+msgstr "وضعیت از {0} به {1} تغییر کرد و وضعیت نیمه دیگر به {2} از طریق درخواست حضور و غیاب"
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:173
 msgid "Changed the status from {0} to {1} and Status for Other Half to {2} via Attendance Request"
@@ -3503,16 +3489,6 @@ msgstr "کارمندان نمی‌توانند به خودشان بازخورد 
 #: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.json
 msgid "Employees on Half Day HTML"
 msgstr "کارمندان در نیم‌روز HTML"
-
-#. Label of a number card in the Leaves Workspace
-#: hrms/hr/workspace/leaves/leaves.json
-msgid "Employees on leave this month"
-msgstr "کارمندانی که این ماه در مرخصی هستند"
-
-#. Label of a number card in the Leaves Workspace
-#: hrms/hr/workspace/leaves/leaves.json
-msgid "Employees on leave today"
-msgstr ""
 
 #: hrms/hr/doctype/hr_settings/hr_settings.py:125
 msgid "Employees will miss holiday reminders from {} until {}. <br> Do you want to proceed with this change?"
@@ -7394,10 +7370,6 @@ msgstr "باز و تأیید شده"
 msgid "Open Feedback"
 msgstr "باز کردن بازخورد"
 
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:417
-msgid "Open Full Form"
-msgstr "باز کردن فرم کامل"
-
 #: hrms/hr/doctype/leave_application/leave_application_email_template.html:30
 msgid "Open Now"
 msgstr "اکنون باز کنید"
@@ -7912,10 +7884,6 @@ msgstr "تاریخ حقوق و دستمزد نمی‌تواند کمتر از ت
 #: hrms/payroll/doctype/employee_benefit_claim/employee_benefit_claim.py:46
 msgid "Payroll date cannot be in the past. This is to ensure that claims are made for the current or future payroll cycles."
 msgstr "تاریخ حقوق و دستمزد نمی‌تواند در گذشته باشد. این کار برای اطمینان از ثبت درخواست‌ها برای چرخه‌های حقوق و دستمزد فعلی یا آینده است."
-
-#: hrms/payroll/doctype/additional_salary/additional_salary.py:146
-msgid "Payroll date is mandatory for non-recurring type additional salaries."
-msgstr ""
 
 #. Description of the 'Pending Amount' (Currency) field in DocType 'Employee
 #. Advance'
@@ -9376,9 +9344,9 @@ msgstr "امتیازات"
 msgid "Search for Jobs"
 msgstr "جستجو برای مشاغل"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:73
-msgid "See CTC Break-up"
-msgstr ""
+#: hrms/hr/doctype/overtime_type/overtime_type.py:16
+msgid "Select Applicable Components for Overtime Type"
+msgstr "اجزای قابل اعمال برای نوع اضافه کاری را انتخاب کنید"
 
 #: hrms/hr/doctype/overtime_type/overtime_type.py:40
 msgid "Select Applicable Components for Overtime Type"
@@ -10434,9 +10402,9 @@ msgstr "تئوری"
 msgid "There are more holidays than working days this month."
 msgstr "تعداد روزهای تعطیل در این ماه بیشتر از روزهای کاری است."
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:87
-msgid "There are multiple shifts assigned to the employee for the same period. Please mention the shift"
-msgstr ""
+#: hrms/payroll/doctype/arrear/arrear.py:384
+msgid "There are no arrear differences between existing and new salary structure components."
+msgstr "هیچ مغایرت معوقه‌ای بین اجزای ساختار حقوق موجود و جدید وجود ندارد."
 
 #: hrms/payroll/doctype/arrear/arrear.py:410
 msgid "There are no arrear differences between existing and new salary structure components."
@@ -10682,11 +10650,6 @@ msgstr "کل مبلغ مطالبه شده"
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Total Claimed Amount (Company Currency)"
 msgstr "کل مبلغ مطالبه‌شده (ارز شرکت)"
-
-#. Label of the ctc (Currency) field in DocType 'Salary Structure Assignment'
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-msgid "Total Cost To Company (CTC)"
-msgstr ""
 
 #. Label of the lwp_days (Float) field in DocType 'Payroll Correction'
 #: hrms/payroll/doctype/payroll_correction/payroll_correction.json
@@ -11688,10 +11651,6 @@ msgstr "شما فقط می‌توانید اسناد JPG، PNG، PDF، TXT یا 
 msgid "You cannot reverse more than the total LWP days {0}. You have already reversed {1} days for this employee."
 msgstr "نمی‌توانید بیش از مجموع روزهای مرخصی بدون حقوق {0} را برگردانید. قبلاً {1} روز برای این کارمند برگردانده‌اید."
 
-#: hrms/hr/doctype/shift_request/shift_request.py:165
-msgid "You do not have permission to change the Status of a Shift Request."
-msgstr "شما اجازه تغییر وضعیت درخواست شیفت را ندارید."
-
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:458
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:621
 msgid "You do not have permission to complete this action"
@@ -11801,6 +11760,10 @@ msgstr "پردازش"
 #: hrms/public/js/utils/index.js:135
 msgid "processed"
 msgstr "پردازش‌شده"
+
+#: hrms/www/jobs/index.html:122
+msgid "result"
+msgstr "نتیجه"
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:68
 msgid "reason"

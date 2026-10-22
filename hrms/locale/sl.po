@@ -1460,10 +1460,6 @@ msgstr "Prisotnost je na čakanju za te zaposlene med izbranimi datumi plače. O
 msgid "Attendance marked successfully"
 msgstr "Prisotnost je bila uspešno označena"
 
-#: hrms/hr/doctype/attendance/attendance.py:404
-msgid "Attendance marked successfully."
-msgstr ""
-
 #: hrms/hr/doctype/attendance_request/attendance_request.py:227
 msgid "Attendance not submitted for {0} as it is a Holiday."
 msgstr "Prisotnost za {0} ni bila oddana, ker je praznik."
@@ -1714,11 +1710,6 @@ msgstr "Blokirani dnevi"
 msgid "Block Holidays on important days."
 msgstr "Blokiraj praznike na pomembnih dnevih."
 
-#. Label of the boarding_status (Select) field in DocType 'Employee Onboarding'
-#: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
-msgid "Boarding Status"
-msgstr ""
-
 #. Label of the bonus_section (Section Break) field in DocType 'Retention
 #. Bonus'
 #: hrms/payroll/doctype/retention_bonus/retention_bonus.json
@@ -1758,14 +1749,6 @@ msgstr "Množična dodelitev politike odsotnosti"
 #: hrms/payroll/workspace/payroll/payroll.json
 msgid "Bulk Salary Structure Assignment"
 msgstr "Množična dodelitev strukture plač"
-
-#: hrms/hr/doctype/attendance/attendance.py:398
-msgid "Bulk attendance marking is already in progress for employee {0}. You can monitor the job status {1}"
-msgstr ""
-
-#: hrms/hr/doctype/attendance/attendance.py:394
-msgid "Bulk attendance marking is queued with a background job. It may take a while. You can monitor the job status {0}"
-msgstr ""
 
 #. Description of the 'Calculate Final Score based on Formula' (Check) field in
 #. DocType 'Appraisal Cycle'
@@ -1904,10 +1887,6 @@ msgstr "Priložnostni Dopust"
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
 msgid "Cause of Grievance"
 msgstr "Vzrok za pritožbo"
-
-#: hrms/hr/doctype/attendance_request/attendance_request.py:194
-msgid "Changed the Status for Other Half from {0} to {1} via Attendance Request as the status is Half Day"
-msgstr ""
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:173
 msgid "Changed the status from {0} to {1} and Status for Other Half to {2} via Attendance Request"
@@ -2597,6 +2576,10 @@ msgstr "Privzeta Izmena"
 #: frontend/src/components/FileUploaderView.vue:49
 msgid "Delete Attachment"
 msgstr "Izbriši priponko"
+
+#: frontend/src/components/FormView.vue:224
+msgid "Delete {0}"
+msgstr "Izbriši {0}"
 
 #. Name of a DocType
 #: hrms/hr/doctype/department_approver/department_approver.json
@@ -3671,10 +3654,6 @@ msgstr "Vnesite število odsotnosti, ki jih želite dodeliti za obdobje."
 msgid "Enter yearly benefit amounts"
 msgstr "Vnesite letne zneske ugodnosti"
 
-#: frontend/src/views/ForgotPassword.vue:22
-msgid "Enter your email address and we'll send you a link to reset your password."
-msgstr ""
-
 #: frontend/src/components/FormField.vue:40
 #: frontend/src/components/FormField.vue:52
 msgid "Enter {0}"
@@ -4070,12 +4049,6 @@ msgstr "Vrsta stroška"
 msgid "Expenses & Advances"
 msgstr "Stroški in predplačila"
 
-#. Label of the expenses_settings_section (Section Break) field in DocType 'HR
-#. Settings'
-#: hrms/hr/doctype/hr_settings/hr_settings.json
-msgid "Expenses Settings"
-msgstr ""
-
 #: hrms/hr/doctype/leave_allocation/leave_allocation.js:42
 msgid "Expire Allocation"
 msgstr "Potečenje dodelitve"
@@ -4120,10 +4093,6 @@ msgstr "Privzetih nastavitev za državo {0} ni bilo mogoče izbrisati."
 msgid "Failed to download PDF: {0}"
 msgstr "Prenos PDF ni uspel: {0}"
 
-#: frontend/src/views/ForgotPassword.vue:83
-msgid "Failed to send reset link"
-msgstr ""
-
 #: hrms/hr/doctype/interview/interview.py:146
 msgid "Failed to send the Interview Reschedule notification. Please configure your email account."
 msgstr "Obvestila o preložitvi intervjuja ni bilo mogoče poslati. Nastavite svoj e-poštni račun."
@@ -4135,10 +4104,6 @@ msgstr "Privzetih nastavitev za državo {0} ni bilo mogoče nastaviti."
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:485
 msgid "Failed to submit some leave policy assignments:"
 msgstr "Neuspešno oddajanje nekaterih dodelitev politike odsotnosti:"
-
-#: frontend/src/views/ChangePassword.vue:94
-msgid "Failed to update password"
-msgstr ""
 
 #: hrms/hr/doctype/interview/interview.py:239
 msgid "Failed to update the Job Applicant status"
@@ -4449,10 +4414,6 @@ msgstr "Datum od {0} ne sme biti pred začetnim datumom obračunskega obdobja {1
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:120
 msgid "From Date {0} cannot be before employee's joining Date {1}"
 msgstr "Datum od {0} ne sme biti pred datumom zaposlitve zaposlenega {1}"
-
-#: hrms/payroll/doctype/additional_salary/additional_salary.py:144
-msgid "From and to dates are madatory for recurring type additional salaries."
-msgstr ""
 
 #: hrms/hr/utils.py:199
 msgid "From date can not be less than employee's joining date"
@@ -4901,11 +4862,6 @@ msgstr ""
 msgid "Holiday List for Optional Leave"
 msgstr "Seznam praznikov za izbirni dopust"
 
-#. Label of a number card in the Leaves Workspace
-#: hrms/hr/workspace/leaves/leaves.json
-msgid "Holidays in this month"
-msgstr ""
-
 #: hrms/controllers/employee_reminders.py:65
 msgid "Holidays this Month."
 msgstr "Prazniki ta mesec."
@@ -5137,10 +5093,6 @@ msgstr "Vključi podjetja potomce"
 #: hrms/hr/doctype/attendance_request/attendance_request.json
 msgid "Include Holidays"
 msgstr "Vključi praznike"
-
-#: hrms/hr/report/shift_attendance/shift_attendance.js:64
-msgid "Include Shift Attendance Without Checkins"
-msgstr ""
 
 #. Label of the include_holidays_in_total_working_days (Check) field in DocType
 #. 'Payroll Settings'
@@ -5374,6 +5326,22 @@ msgstr "Predloga obvestila za opomnik za intervju"
 msgid "Interview Rescheduled successfully"
 msgstr "Intervju je bil uspešno preložen"
 
+#. Label of the interview_round (Link) field in DocType 'Interview'
+#. Label of the interview_round (Link) field in DocType 'Interview Feedback'
+#. Name of a DocType
+#. Label of a Link in the Recruitment Workspace
+#: hrms/hr/doctype/interview/interview.json
+#: hrms/hr/doctype/interview_feedback/interview_feedback.json
+#: hrms/hr/doctype/interview_round/interview_round.json
+#: hrms/hr/doctype/job_applicant/job_applicant_dashboard.html:8
+#: hrms/hr/workspace/recruitment/recruitment.json
+msgid "Interview Round"
+msgstr ""
+
+#: hrms/hr/doctype/job_applicant/job_applicant.py:72
+msgid "Interview Round {0} is only applicable for the Designation {1}"
+msgstr ""
+
 #: hrms/hr/doctype/interview_feedback/interview_feedback.py:61
 msgid "Interview Scheduled Date"
 msgstr "Načrtovani datum intervjuja"
@@ -5406,18 +5374,9 @@ msgstr "Povzetek intervjuja"
 msgid "Interview Type"
 msgstr "Vrsta intervjuja"
 
-#. Label of the interview_type_name (Data) field in DocType 'Interview Type'
-#: hrms/hr/doctype/interview_type/interview_type.json
-msgid "Interview Type Name"
-msgstr ""
-
-#: hrms/hr/doctype/job_applicant/job_applicant.py:96
-msgid "Interview Type {0} is only applicable for the Designation {1}"
-msgstr ""
-
-#: hrms/hr/doctype/interview/interview.py:79
-msgid "Interview Type {0} is only for Designation {1}. Job Applicant has applied for the role {2}"
-msgstr ""
+#: hrms/hr/doctype/interview/interview.py:103
+msgid "Interview: {0} Rescheduled"
+msgstr "Intervju: {0} preložen"
 
 #: hrms/hr/doctype/interview/interview.py:132
 msgid "Interview: {0} Rescheduled"
@@ -5502,10 +5461,6 @@ msgstr ""
 #: hrms/hr/doctype/expense_claim/expense_claim.py:883
 msgid "Invalid parameters provided. Please pass the required arguments."
 msgstr "Podani so neveljavni parametri. Posredujte zahtevane argumente."
-
-#: hrms/api/roster.py:40
-msgid "Invalid shift filter: {0}"
-msgstr ""
 
 #. Option for the 'Status' (Select) field in DocType 'Employee Grievance'
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
@@ -5665,6 +5620,11 @@ msgstr ""
 msgid "Job Application"
 msgstr "Prijava na delovno mesto"
 
+#. Label of the job_application_route (Data) field in DocType 'Job Opening'
+#: hrms/hr/doctype/job_opening/job_opening.json
+msgid "Job Application Route"
+msgstr ""
+
 #. Label of the job_description_tab (Tab Break) field in DocType 'Job
 #. Requisition'
 #. Label of the description (Text Editor) field in DocType 'Job Requisition'
@@ -5748,11 +5708,6 @@ msgstr "Prosta delovna mesta"
 #: hrms/hr/doctype/job_opening/job_opening.py:118
 msgid "Job Openings for the designation {0} are already open or the hiring is complete as per the Staffing Plan {1}"
 msgstr "Prosta delovna mesta za položaj {0} so že odprta ali je zaposlovanje zaključeno v skladu s kadrovskim načrtom {1}"
-
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/recruitment.json
-msgid "Job Portal"
-msgstr ""
 
 #. Label of the job_requisition (Link) field in DocType 'Job Opening'
 #. Name of a DocType
@@ -5995,10 +5950,6 @@ msgstr "Odobritelj dopusta"
 msgid "Leave Approver Mandatory In Leave Application"
 msgstr "Odobritelj dopusta je obvezen v zahtevku za dopust"
 
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:493
-msgid "Leave Approver Missing"
-msgstr ""
-
 #. Label of the leave_approver_name (Data) field in DocType 'Leave Application'
 #: hrms/hr/doctype/leave_application/leave_application.json
 msgid "Leave Approver Name"
@@ -6016,11 +5967,6 @@ msgstr "Stanje dopusta"
 #: hrms/hr/doctype/leave_application/leave_application.json
 msgid "Leave Balance Before Application"
 msgstr "Stanje dopusta pred vlogo"
-
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/leaves.json
-msgid "Leave Balance Summary"
-msgstr ""
 
 #. Name of a DocType
 #. Label of a Link in the Leaves Workspace
@@ -6178,12 +6124,6 @@ msgstr "Podrobnosti pravilnika o odsotnosti"
 msgid "Leave Policy: {0} already assigned for Employee {1} for period {2} to {3}"
 msgstr "Pravilnik o odsotnosti: {0} je že dodeljen zaposlenemu {1} za obdobje {2} do {3}"
 
-#. Label of the leave_settings_section (Section Break) field in DocType 'HR
-#. Settings'
-#: hrms/hr/doctype/hr_settings/hr_settings.json
-msgid "Leave Settings"
-msgstr ""
-
 #: hrms/setup.py:447 hrms/setup.py:449 hrms/setup.py:501
 msgid "Leave Status Notification"
 msgstr "Obvestilo o statusu dopusta"
@@ -6295,11 +6235,6 @@ msgstr "Dopusta ni mogoče dodeliti pred {0}, ker je stanje dopusta že prenesen
 msgid "Leave cannot be applied/cancelled before {0}, as leave balance has already been carry-forwarded in the future leave allocation record {1}"
 msgstr "Dopusta ni mogoče prijaviti ali preklicati pred {0}, ker je stanje dopusta že preneseno v prihodnji zapis dodelitve dopusta {1}"
 
-#. Label of the is_optional_leave (Check) field in DocType 'Leave Type'
-#: hrms/hr/doctype/leave_type/leave_type.json
-msgid "Leave for optional holiday"
-msgstr ""
-
 #: hrms/hr/doctype/leave_application/leave_application.py:557
 msgid "Leave of type {0} cannot be longer than {1}."
 msgstr "Dopust vrste {0} ne sme biti daljši od {1}."
@@ -6394,11 +6329,6 @@ msgstr "Življenjski cikel"
 #: hrms/hr/doctype/shift_type/shift_type.json
 msgid "Lime"
 msgstr "Limeta"
-
-#. Label of the limits_tab (Tab Break) field in DocType 'Leave Type'
-#: hrms/hr/doctype/leave_type/leave_type.json
-msgid "Limits"
-msgstr ""
 
 #. Description of the 'Appraisal Linking' (Section Break) field in DocType
 #. 'Goal'
@@ -6501,10 +6431,6 @@ msgstr "Obvezna vloga za ugodnost"
 #: hrms/public/js/utils/index.js:37
 msgid "Mandatory fields required for this action:"
 msgstr "Za to dejanje so potrebna naslednja obvezna polja:"
-
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.js:213
-msgid "Mandatory fields required in {0}"
-msgstr "Obvezna polja so zahtevana v {0}"
 
 #. Option for the 'KRA Evaluation Method' (Select) field in DocType 'Appraisal
 #. Cycle'
@@ -6774,10 +6700,6 @@ msgstr "Manjkajoče komponente plače"
 msgid "Missing Tax Slab"
 msgstr "Manjka davčni razred"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:313
-msgid "Missing value for filters"
-msgstr ""
-
 #. Label of the mode_of_travel (Select) field in DocType 'Travel Itinerary'
 #: hrms/hr/doctype/travel_itinerary/travel_itinerary.json
 msgid "Mode of Travel"
@@ -6947,10 +6869,6 @@ msgstr "Za podano vrednost polja zaposleni ni bil najden noben zaposleni. '{}': 
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:136 hrms/hr/utils.py:934
 msgid "No Employees Selected"
 msgstr "Nobeni zaposleni niso izbrani"
-
-#: hrms/utils/holiday_list.py:107
-msgid "No Holiday List was found for Employee {0} or their company {1} for date {2}. Please assign through {3}"
-msgstr ""
 
 #: hrms/hr/doctype/job_applicant/job_applicant_dashboard.html:53
 msgid "No Interview has been scheduled."
@@ -7383,18 +7301,9 @@ msgstr "Odprto in odobreno"
 msgid "Open Feedback"
 msgstr "Odpri povratne informacije"
 
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:417
-msgid "Open Full Form"
-msgstr ""
-
 #: hrms/hr/doctype/leave_application/leave_application_email_template.html:30
 msgid "Open Now"
 msgstr "Odpri zdaj"
-
-#. Label of the open_resume_button (Button) field in DocType 'Job Applicant'
-#: hrms/hr/doctype/job_applicant/job_applicant.json
-msgid "Open Resume in New Tab"
-msgstr ""
 
 #: hrms/templates/generators/job_opening.html:38
 #: hrms/templates/generators/job_opening.html:218
@@ -7420,6 +7329,10 @@ msgstr "Organigram"
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.json
 msgid "Other Taxes and Charges"
 msgstr "Drugi davki in stroški"
+
+#: hrms/setup.py:335
+msgid "Others"
+msgstr ""
 
 #. Label of the out_time (Datetime) field in DocType 'Attendance'
 #: hrms/hr/doctype/attendance/attendance.json
@@ -7588,10 +7501,6 @@ msgstr "Zaslužki za nadure bodo rezervirani pod to komponento plače za izplač
 msgid "Overwrite Salary Structure Amount"
 msgstr "Prepiši znesek strukture plače"
 
-#: hrms/payroll/doctype/additional_salary/additional_salary.py:100
-msgid "Overwrite Salary Structure Amount is disabled as the Salary Component: {0} not part of the Salary Structure: {1}"
-msgstr ""
-
 #: hrms/payroll/report/income_tax_deductions/income_tax_deductions.py:41
 msgid "PAN Number"
 msgstr "PAN število"
@@ -7651,18 +7560,6 @@ msgstr "Pravila za geslo ne smejo vsebovati presledkov ali zaporednih vezajev. F
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.py:50
 msgid "Password policy for Salary Slips is not set"
 msgstr "Pravila za geslo za plačilne liste niso nastavljena."
-
-#: frontend/src/views/ForgotPassword.vue:74
-msgid "Password reset link has been sent to your email."
-msgstr ""
-
-#. Label of the pay_details_tab (Tab Break) field in DocType 'Job Opening'
-#. Label of the pay_details_section (Section Break) field in DocType 'Job
-#. Opening Template'
-#: hrms/hr/doctype/job_opening/job_opening.json
-#: hrms/hr/doctype/job_opening_template/job_opening_template.json
-msgid "Pay Details"
-msgstr ""
 
 #. Label of the pay_rate_multipliers_section (Section Break) field in DocType
 #. 'Overtime Type'
@@ -7902,10 +7799,6 @@ msgstr "Datum plače ne sme biti pred datumom zaposlitve zaposlenega."
 msgid "Payroll date cannot be in the past. This is to ensure that claims are made for the current or future payroll cycles."
 msgstr "Datum plače ne sme biti v preteklosti. To zagotavlja, da se zahtevki vlagajo za trenutne ali prihodnje cikluse plač."
 
-#: hrms/payroll/doctype/additional_salary/additional_salary.py:146
-msgid "Payroll date is mandatory for non-recurring type additional salaries."
-msgstr ""
-
 #. Description of the 'Pending Amount' (Currency) field in DocType 'Employee
 #. Advance'
 #: hrms/hr/doctype/employee_advance/employee_advance.json
@@ -7933,10 +7826,6 @@ msgstr "Čakajoči vprašalniki"
 #: hrms/payroll/doctype/taxable_salary_slab/taxable_salary_slab.json
 msgid "Percent Deduction"
 msgstr "Odstotni odbitek"
-
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:252
-msgid "Percent of CTC (%)"
-msgstr ""
 
 #. Label of a Desktop Icon
 #. Name of a Workspace
@@ -7976,6 +7865,10 @@ msgstr "Najprej izberite podjetje"
 msgid "Please assign a Salary Structure for Employee {0} applicable from or before {1} first"
 msgstr "Prosimo, najprej dodelite strukturo plače zaposlenemu {0}, ki velja od {1} ali prej."
 
+#: hrms/hr/doctype/attendance_request/attendance_request.py:41
+msgid "Please check if employee is on leave or attendance with the same status exists for selected day(s)."
+msgstr ""
+
 #: hrms/templates/emails/training_event.html:17
 msgid "Please confirm once you have completed your training"
 msgstr "Po zaključku usposabljanja prosimo, da potrdite"
@@ -7992,21 +7885,9 @@ msgstr "Prosimo, izbrišite zaposlenega {0}, da prekličete ta dokument"
 msgid "Please enable default incoming account before creating Daily Work Summary Group"
 msgstr "Pred ustvarjanjem skupine dnevnega povzetka dela omogočite privzeti dohodni račun."
 
-#: frontend/src/views/ForgotPassword.vue:109
-msgid "Please enter a valid email address"
-msgstr "Prosimo, vnesite veljaven e-poštni naslov"
-
 #: hrms/hr/doctype/staffing_plan/staffing_plan.js:97
 msgid "Please enter the designation"
 msgstr "Vnesite naziv."
-
-#: frontend/src/views/ForgotPassword.vue:104
-msgid "Please enter your email address"
-msgstr ""
-
-#: frontend/src/views/ChangePassword.vue:107
-msgid "Please fill all fields"
-msgstr ""
 
 #: hrms/hr/doctype/overtime_slip/overtime_slip.js:11
 msgid "Please fill in Employee, Posting Date, and Company before fetching overtime details."
@@ -8074,10 +7955,6 @@ msgstr "Izberite datum."
 msgid "Please select an Applicant"
 msgstr "Izberite kandidata"
 
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:488
-msgid "Please select an Employee before continuing."
-msgstr ""
-
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:287
 msgid "Please select at least one Shift Request to perform this action."
 msgstr "Izberite vsaj eno Zahtevo za izmeno, da lahko izvedete to dejanje."
@@ -8139,10 +8016,6 @@ msgstr "Prosimo, nastavite komponenti Basic in HRA v podjetju {0}."
 msgid "Please set Earning Component for Leave type: {0}."
 msgstr "Nastavite komponento zaslužka za vrsto odsotnosti: {0}."
 
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:494
-msgid "Please set Leave Approver for the Employee: {0}"
-msgstr ""
-
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:587
 msgid "Please set Payroll based on in Payroll settings"
 msgstr "Nastavite „Plače na podlagi“ v nastavitvah plač."
@@ -8160,10 +8033,6 @@ msgstr "Nastavite datumski razpon, krajši od 90 dni."
 msgid "Please set account in Salary Component {0}"
 msgstr "Nastavite račun v Komponenti plače {0}"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:54
-msgid "Please set cost to company(CTC) for employee {0} in the {1}"
-msgstr ""
-
 #: hrms/hr/doctype/leave_application/leave_application.py:712
 msgid "Please set default template for Leave Approval Notification in HR Settings."
 msgstr "Prosimo, nastavite privzeto predlogo za obvestilo o odobritvi dopusta v nastavitvah HR."
@@ -8172,13 +8041,9 @@ msgstr "Prosimo, nastavite privzeto predlogo za obvestilo o odobritvi dopusta v 
 msgid "Please set default template for Leave Status Notification in HR Settings."
 msgstr "Nastavite privzeto predlogo za obvestilo o statusu dopusta v nastavitvah HR."
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:78
-msgid "Please set employee's total cost to company to see CTC breakup."
-msgstr ""
-
-#: hrms/hr/doctype/employee_advance/employee_advance.py:81
-msgid "Please set the Advance Account {0} or in {1}"
-msgstr ""
+#: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:137
+msgid "Please set the Appraisal Template for all the {0} or select the template in the Employees table below."
+msgstr "Nastavite predlogo ocenjevanja za vse {0} ali izberite predlogo v spodnji tabeli Zaposleni."
 
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:162
 msgid "Please set the Appraisal Template for all the {0} or select the template in the Employees table below."
@@ -8216,10 +8081,6 @@ msgstr "Nastavite {0} za zaposlenega {1}"
 #: hrms/hr/doctype/department_approver/department_approver.py:98
 msgid "Please set {0} for the Employee: {1}"
 msgstr "Nastavite {0} za zaposlenega: {1}"
-
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:312
-msgid "Please set {0} to get CTC report"
-msgstr ""
 
 #: hrms/hr/doctype/shift_type/shift_type.js:21
 #: hrms/hr/doctype/shift_type/shift_type.js:26
@@ -8415,10 +8276,6 @@ msgstr "Datum napredovanja"
 #: hrms/hr/employee_property_update.js:172
 msgid "Property already added"
 msgstr "Lastnost je že dodana."
-
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:51
-msgid "Provide a short reason for leave."
-msgstr ""
 
 #. Name of a report
 #. Label of a Link in the Payroll Workspace
@@ -8914,6 +8771,11 @@ msgstr "Razpored"
 msgid "Roster Color"
 msgstr "Barva urnika"
 
+#. Label of the round_name (Data) field in DocType 'Interview Round'
+#: hrms/hr/doctype/interview_round/interview_round.json
+msgid "Round Name"
+msgstr ""
+
 #. Option for the 'Work Experience Calculation Method' (Select) field in
 #. DocType 'Gratuity Rule'
 #: hrms/payroll/doctype/gratuity_rule/gratuity_rule.json
@@ -9284,10 +9146,6 @@ msgstr "Struktura plače ni dodeljena zaposlenemu {0} za datum {1}"
 msgid "Salary Structure {0} does not belong to company {1}"
 msgstr "Struktura plače {0} ne pripada podjetju {1}"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:106
-msgid "Salary Structure: "
-msgstr ""
-
 #: hrms/payroll/doctype/salary_component/salary_component.js:150
 msgid "Salary Structures updated successfully"
 msgstr "Strukture plač so bile uspešno posodobljene"
@@ -9377,10 +9235,6 @@ msgstr "Ocene"
 msgid "Search for Jobs"
 msgstr "Iskanje delovnih mest"
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:73
-msgid "See CTC Break-up"
-msgstr ""
-
 #: hrms/hr/doctype/overtime_type/overtime_type.py:40
 msgid "Select Applicable Components for Overtime Type"
 msgstr "Izberite veljavne komponente za vrsto nadurnega dela"
@@ -9435,12 +9289,6 @@ msgstr "Izberi uporabnike"
 msgid "Select an employee to get the employee advance."
 msgstr "Izberite zaposlenega, da pridobite predujem zaposlenega."
 
-#. Description of the 'Include Holidays' (Check) field in DocType 'Attendance
-#. Request'
-#: hrms/hr/doctype/attendance_request/attendance_request.json
-msgid "Select if any of the days selected for request are holidays"
-msgstr ""
-
 #: hrms/hr/doctype/leave_allocation/leave_allocation.js:237
 msgid "Select the Employee for which you want to allocate leaves."
 msgstr "Izberite zaposlenega, za katerega želite dodeliti odsotnosti."
@@ -9488,14 +9336,6 @@ msgstr "Izberite vrsto dopusta, za katerega želi zaposleni zaprositi, na primer
 #: hrms/hr/doctype/leave_application/leave_application.js:345
 msgid "Select your Leave Approver i.e. the person who approves or rejects your leaves."
 msgstr "Izberite odobravalca dopusta, tj. osebo, ki odobri ali zavrne dopuste."
-
-#: hrms/hr/doctype/expense_claim/expense_claim.js:595
-msgid "Selected employee advance is not of employee {0}"
-msgstr ""
-
-#: hrms/hr/doctype/expense_claim/expense_claim.py:545
-msgid "Selected employee advance is not of employee {}"
-msgstr ""
 
 #. Label of the self_appraisal_tab (Tab Break) field in DocType 'Appraisal'
 #: hrms/hr/doctype/appraisal/appraisal.json
@@ -9563,10 +9403,6 @@ msgstr "Pošlji opomnik za intervju"
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Send Leave Notification"
 msgstr "Pošlji obvestilo o dopustu"
-
-#: frontend/src/views/ForgotPassword.vue:45
-msgid "Send Reset Link"
-msgstr ""
 
 #. Label of the sender_copy (Link) field in DocType 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
@@ -9903,11 +9739,9 @@ msgstr "Orodja za izmene"
 msgid "Shift Type"
 msgstr "Tip Izmene"
 
-#. Label of the shift_and_attendance_tab (Tab Break) field in DocType 'HR
-#. Settings'
-#: hrms/hr/doctype/hr_settings/hr_settings.json
-msgid "Shift and Attendance"
-msgstr ""
+#: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:21
+msgid "Shift assignments for {0} after {1} are already created. Please change {2} date to a date later than {3} {4}"
+msgstr "Dodelitve izmen za {0} po {1} so že ustvarjene. Spremenite datum {2} na datum, poznejši od {3} {4}"
 
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:39
 msgid "Shift assignments for {0} after {1} are already created. Please change {2} date to a date later than {3} {4}"
@@ -9921,15 +9755,6 @@ msgstr "Izmena je bila uspešno posodobljena na {0}."
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Shifts"
 msgstr "Izmene"
-
-#: hrms/hr/doctype/job_applicant/job_applicant.js:56
-msgid "Shortlist"
-msgstr ""
-
-#. Option for the 'Status' (Select) field in DocType 'Job Applicant'
-#: hrms/hr/doctype/job_applicant/job_applicant.json
-msgid "Shortlisted"
-msgstr ""
 
 #: hrms/hr/doctype/job_offer/job_offer.js:51
 msgid "Show Employee"
@@ -10005,6 +9830,12 @@ msgstr "Preskoči samodejno prisotnost"
 #: hrms/payroll/doctype/salary_structure/salary_structure.py:359
 msgid "Skipping Salary Structure Assignment for the following employees, as Salary Structure Assignment records already exists against them. {0}"
 msgstr "Dodelitev strukture plače za naslednje zaposlene se preskoči, ker zanje že obstajajo zapisi o dodelitvi strukture plače. {0}"
+
+#. Label of the source_and_rating_section (Section Break) field in DocType 'Job
+#. Applicant'
+#: hrms/hr/doctype/job_applicant/job_applicant.json
+msgid "Source and Rating"
+msgstr ""
 
 #: hrms/api/roster.py:137
 msgid "Source and target shifts cannot be the same"
@@ -10435,10 +10266,6 @@ msgstr "Teorija"
 msgid "There are more holidays than working days this month."
 msgstr "Ta mesec je praznikov več kot delovnih dni."
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:87
-msgid "There are multiple shifts assigned to the employee for the same period. Please mention the shift"
-msgstr ""
-
 #: hrms/payroll/doctype/arrear/arrear.py:410
 msgid "There are no arrear differences between existing and new salary structure components."
 msgstr "Med obstoječimi in novimi komponentami strukture plače ni razlik v zaostankih."
@@ -10683,11 +10510,6 @@ msgstr "Skupni zahtevani znesek"
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Total Claimed Amount (Company Currency)"
 msgstr "Skupni zahtevani znesek (valuta podjetja)"
-
-#. Label of the ctc (Currency) field in DocType 'Salary Structure Assignment'
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-msgid "Total Cost To Company (CTC)"
-msgstr ""
 
 #. Label of the lwp_days (Float) field in DocType 'Payroll Correction'
 #: hrms/payroll/doctype/payroll_correction/payroll_correction.json
@@ -11134,10 +10956,6 @@ msgstr "Vrsta potovanja"
 msgid "Type of Proof"
 msgstr "Vrsta dokazila"
 
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:349
-msgid "Unable to load leave allocation details right now."
-msgstr ""
-
 #: hrms/public/js/utils/index.js:208
 msgid "Unable to retrieve your location"
 msgstr "Vaše lokacije ni mogoče pridobiti"
@@ -11163,6 +10981,12 @@ msgstr "Neuveljavljen znesek (valuta podjetja)"
 #: hrms/hr/doctype/interview/interview.json
 msgid "Under Review"
 msgstr "V pregledu"
+
+#. Label of the unlink_payment_section (Section Break) field in DocType 'HR
+#. Settings'
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgid "Unlink Payment"
+msgstr ""
 
 #: hrms/hr/doctype/attendance/attendance.py:268
 msgid "Unlinked Attendance record from Employee Checkins: {}"
@@ -11281,10 +11105,6 @@ msgstr "Posodobi status"
 #: frontend/src/components/ExpenseTaxesTable.vue:118
 msgid "Update Tax"
 msgstr "Posodobi davek"
-
-#: hrms/hr/doctype/attendance_request/attendance_request.py:200
-msgid "Updated Status for Other Half from {0} to {1} for date {2} in the attendance record {3}"
-msgstr ""
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:183
 msgid "Updated status from {0} to {1} for date {2} in the attendance record {3}"
@@ -11437,10 +11257,6 @@ msgstr "Servisna postavka vozila"
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.js:22
 msgid "View Goals"
 msgstr "Poglej cilje"
-
-#: hrms/hr/doctype/job_applicant/job_applicant.js:78
-msgid "View Job Offer"
-msgstr ""
 
 #: frontend/src/components/LeaveBalance.vue:14
 msgid "View Leave History"
@@ -11685,10 +11501,6 @@ msgstr "Naložite lahko samo dokumente JPG, PNG, PDF, TXT ali Microsoft."
 msgid "You cannot reverse more than the total LWP days {0}. You have already reversed {1} days for this employee."
 msgstr "Ne morete razveljaviti več kot skupnega števila dni LWP {0}. Za tega zaposlenega ste že razveljavili {1} dni."
 
-#: hrms/hr/doctype/shift_request/shift_request.py:165
-msgid "You do not have permission to change the Status of a Shift Request."
-msgstr ""
-
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:458
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:621
 msgid "You do not have permission to complete this action"
@@ -11718,10 +11530,6 @@ msgstr "Nimate prihajajočih praznikov"
 msgid "You have no upcoming shifts"
 msgstr "Nimate prihajajočih izmen"
 
-#: hrms/public/js/templates/hierarchy_empty_state.html:9
-msgid "You haven't created a {0} for {1} yet."
-msgstr ""
-
 #: hrms/overrides/employee_master.py:83
 msgid "You may add additional details, if any, and submit the offer."
 msgstr "Dodate lahko dodatne podrobnosti, če obstajajo, in oddate ponudbo."
@@ -11737,10 +11545,6 @@ msgstr "Na dan {} ste bili prisotni le za pol dneva. Za celodnevni nadomestni do
 #: hrms/hr/doctype/interview/interview.py:133
 msgid "Your Interview session is rescheduled from {0} {1} - {2} to {3} {4} - {5}"
 msgstr "Vaša seja intervjuja je prestavljena z {0} {1} - {2} na {3} {4} - {5}"
-
-#: frontend/src/views/ChangePassword.vue:85
-msgid "Your password has been updated."
-msgstr ""
 
 #: frontend/src/views/Login.vue:22
 msgid "Your password has expired. Please reset your password to continue"
@@ -11773,10 +11577,6 @@ msgstr "ustvari/oddaj"
 #: hrms/public/js/utils/index.js:132
 msgid "created"
 msgstr "Ustvarjeno"
-
-#: hrms/hr/doctype/employee_advance/employee_advance.py:82
-msgid "here"
-msgstr ""
 
 #: frontend/src/views/Login.vue:46
 msgid "johndoe@mail.com"
@@ -11814,10 +11614,6 @@ msgstr "Pregledi"
 #: frontend/src/components/RequestActionSheet.vue:291
 msgid "submitted"
 msgstr "oddano"
-
-#: hrms/hr/page/organizational_chart/organizational_chart.js:30
-msgid "the selected company"
-msgstr ""
 
 #: hrms/payroll/doctype/salary_component/salary_component.py:187
 msgid "via Salary Component sync"
@@ -12002,6 +11798,33 @@ msgstr "{0}: Od {0}, vrsta {1}"
 #: frontend/src/components/ShiftRequestItem.vue:17
 msgid "{0}d"
 msgstr "{0} d"
+
+#. Count format of shortcut in the Shift & Attendance Workspace
+#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+msgid "{} "
+msgstr ""
+
+#. Count format of shortcut in the Recruitment Workspace
+#: hrms/hr/workspace/recruitment/recruitment.json
+msgid "{} Accepted"
+msgstr ""
+
+#. Count format of shortcut in the HR Workspace
+#: hrms/hr/workspace/hr/hr.json
+msgid "{} Active"
+msgstr ""
+
+#. Count format of shortcut in the Payroll Workspace
+#. Count format of shortcut in the Tax & Benefits Workspace
+#: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
+msgid "{} Draft"
+msgstr ""
+
+#. Count format of shortcut in the Expenses Workspace
+#: hrms/hr/workspace/expenses/expenses.json
+msgid "{} Unclaimed"
+msgstr ""
 
 #: hrms/hr/doctype/job_requisition/job_requisition.js:22
 msgid "{} {} open for this position."

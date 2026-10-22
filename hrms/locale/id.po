@@ -871,10 +871,6 @@ msgstr "Alokasi Tahunan"
 msgid "Annual Allocation Exceeded"
 msgstr "Alokasi tahunan terlampaui"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:123
-msgid "Annual CTC"
-msgstr ""
-
 #. Label of the annual_gross_earning (Currency) field in DocType 'Salary
 #. Structure Assignment'
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
@@ -1296,10 +1292,6 @@ msgstr ""
 msgid "Assignment based on"
 msgstr "Penugasan berdasarkan"
 
-#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.py:66
-msgid "Assignment start date cannot be outside holiday list dates"
-msgstr ""
-
 #: hrms/hr/doctype/job_requisition/job_requisition.js:50
 #: hrms/hr/doctype/job_requisition/job_requisition.js:74
 msgid "Associate Job Opening"
@@ -1625,16 +1617,6 @@ msgstr "Manfaat"
 msgid "Benefit Amount"
 msgstr "Jumlah tunjangan"
 
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/tax_&_benefits.json
-msgid "Benefit Application"
-msgstr ""
-
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/tax_&_benefits.json
-msgid "Benefit Claim"
-msgstr ""
-
 #. Label of the employee_benefit_details_section (Section Break) field in
 #. DocType 'Employee Benefit Ledger'
 #: hrms/payroll/doctype/employee_benefit_ledger/employee_benefit_ledger.json
@@ -1717,11 +1699,6 @@ msgstr "Hari Blok"
 msgid "Block Holidays on important days."
 msgstr "Blokir Hari Libur pada hari-hari penting."
 
-#. Label of the boarding_status (Select) field in DocType 'Employee Onboarding'
-#: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
-msgid "Boarding Status"
-msgstr ""
-
 #. Label of the bonus_section (Section Break) field in DocType 'Retention
 #. Bonus'
 #: hrms/payroll/doctype/retention_bonus/retention_bonus.json
@@ -1762,14 +1739,6 @@ msgstr "Penetapan Kebijakan Cuti Massal"
 msgid "Bulk Salary Structure Assignment"
 msgstr "Penetapan Struktur Gaji Massal"
 
-#: hrms/hr/doctype/attendance/attendance.py:398
-msgid "Bulk attendance marking is already in progress for employee {0}. You can monitor the job status {1}"
-msgstr ""
-
-#: hrms/hr/doctype/attendance/attendance.py:394
-msgid "Bulk attendance marking is queued with a background job. It may take a while. You can monitor the job status {0}"
-msgstr ""
-
 #. Description of the 'Calculate Final Score based on Formula' (Check) field in
 #. DocType 'Appraisal Cycle'
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
@@ -1780,10 +1749,6 @@ msgstr "Secara bawaan, Skor Akhir dihitung sebagai rata-rata Skor Sasaran, Skor 
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "CTC"
 msgstr "CTC"
-
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:62
-msgid "CTC Missing for Employee"
-msgstr ""
 
 #. Label of the calculate_final_score_based_on_formula (Check) field in DocType
 #. 'Appraisal Cycle'
@@ -1907,10 +1872,6 @@ msgstr "Santai Cuti"
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
 msgid "Cause of Grievance"
 msgstr "Penyebab keluhan"
-
-#: hrms/hr/doctype/attendance_request/attendance_request.py:194
-msgid "Changed the Status for Other Half from {0} to {1} via Attendance Request as the status is Half Day"
-msgstr ""
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:173
 msgid "Changed the status from {0} to {1} and Status for Other Half to {2} via Attendance Request"
@@ -2230,10 +2191,6 @@ msgstr "Buat wawancara"
 msgid "Create Job Applicant"
 msgstr "Buat pelamar kerja"
 
-#: hrms/hr/doctype/job_applicant/job_applicant.js:84
-msgid "Create Job Offer"
-msgstr ""
-
 #: hrms/hr/doctype/job_opening_template/job_opening_template.js:7
 #: hrms/hr/doctype/job_requisition/job_requisition.js:39
 msgid "Create Job Opening"
@@ -2269,10 +2226,6 @@ msgstr "Buat Slip Gaji"
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.json
 msgid "Create Shifts After"
 msgstr "Buat Sif Setelah"
-
-#: hrms/public/js/templates/hierarchy_empty_state.html:25
-msgid "Create {0}"
-msgstr ""
 
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:217
 msgid "Creating Appraisals"
@@ -2361,10 +2314,6 @@ msgstr "Nilai Odometer Saat Ini "
 #: hrms/hr/doctype/staffing_plan_detail/staffing_plan_detail.json
 msgid "Current Openings"
 msgstr "Lowongan Saat Ini"
-
-#: frontend/src/views/ChangePassword.vue:22
-msgid "Current Password"
-msgstr ""
 
 #. Label of the current_payroll_period (Link) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
@@ -3000,12 +2949,6 @@ msgstr "Lapor masuk karyawan"
 msgid "Employee Checkin History"
 msgstr "Riwayat Check-in Karyawan"
 
-#. Label of the employee_company (Link) field in DocType 'Holiday List
-#. Assignment'
-#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
-msgid "Employee Company"
-msgstr ""
-
 #. Name of a DocType
 #: hrms/payroll/doctype/employee_cost_center/employee_cost_center.json
 msgid "Employee Cost Center"
@@ -3162,6 +3105,11 @@ msgstr "Info Karyawan"
 msgid "Employee Information"
 msgstr "Informasi Karyawan"
 
+#. Label of a Card Break in the Tenure Workspace
+#: hrms/hr/workspace/tenure/tenure.json
+msgid "Employee Journey"
+msgstr ""
+
 #. Name of a report
 #. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Leaves Workspace
@@ -3268,10 +3216,6 @@ msgstr "Referensi Karyawan {0} tidak berlaku untuk bonus rujukan."
 #: hrms/hr/doctype/job_requisition/job_requisition.js:15
 msgid "Employee Referrals"
 msgstr "Referensi Karyawan"
-
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:487
-msgid "Employee Required"
-msgstr ""
 
 #. Label of the employee_responsible (Link) field in DocType 'Employee
 #. Grievance'
@@ -3504,15 +3448,9 @@ msgstr "Karyawan tidak dapat memberikan umpan balik kepada diri mereka sendiri. 
 msgid "Employees on Half Day HTML"
 msgstr "Karyawan Setengah Hari HTML"
 
-#. Label of a number card in the Leaves Workspace
-#: hrms/hr/workspace/leaves/leaves.json
-msgid "Employees on leave this month"
-msgstr ""
-
-#. Label of a number card in the Leaves Workspace
-#: hrms/hr/workspace/leaves/leaves.json
-msgid "Employees on leave today"
-msgstr ""
+#: hrms/hr/doctype/hr_settings/hr_settings.py:81
+msgid "Employees will miss holiday reminders from {} until {}. <br> Do you want to proceed with this change?"
+msgstr "Karyawan akan melewatkan pengingat hari libur dari {} hingga {}. <br> Apakah Anda ingin melanjutkan perubahan ini?"
 
 #: hrms/hr/doctype/hr_settings/hr_settings.py:125
 msgid "Employees will miss holiday reminders from {} until {}. <br> Do you want to proceed with this change?"
@@ -3678,10 +3616,6 @@ msgstr "Masukkan jumlah cuti yang ingin Anda alokasikan untuk periode tersebut."
 msgid "Enter yearly benefit amounts"
 msgstr "Masukkan jumlah tunjangan tahunan"
 
-#: frontend/src/views/ForgotPassword.vue:22
-msgid "Enter your email address and we'll send you a link to reset your password."
-msgstr ""
-
 #: frontend/src/components/FormField.vue:40
 #: frontend/src/components/FormField.vue:52
 msgid "Enter {0}"
@@ -3844,11 +3778,6 @@ msgstr "Pembebasan"
 msgid "Exemption Category"
 msgstr "Kategori Pembebasan"
 
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/tax_&_benefits.json
-msgid "Exemption Declaration"
-msgstr ""
-
 #. Label of the exemption_proofs_details_tab (Tab Break) field in DocType
 #. 'Employee Tax Exemption Proof Submission'
 #: hrms/payroll/doctype/employee_tax_exemption_proof_submission/employee_tax_exemption_proof_submission.json
@@ -3863,11 +3792,6 @@ msgstr "Bukti pembebasan"
 #: hrms/payroll/doctype/employee_tax_exemption_proof_submission_detail/employee_tax_exemption_proof_submission_detail.json
 msgid "Exemption Sub Category"
 msgstr "Sub Kategori Pembebasan"
-
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/tax_&_benefits.json
-msgid "Exemption Submission Proof"
-msgstr ""
 
 #: hrms/hr/doctype/attendance_request/attendance_warnings.html:10
 msgid "Existing Record"
@@ -4077,12 +4001,6 @@ msgstr "Jenis Beban"
 msgid "Expenses & Advances"
 msgstr "Beban & Uang Muka"
 
-#. Label of the expenses_settings_section (Section Break) field in DocType 'HR
-#. Settings'
-#: hrms/hr/doctype/hr_settings/hr_settings.json
-msgid "Expenses Settings"
-msgstr ""
-
 #: hrms/hr/doctype/leave_allocation/leave_allocation.js:42
 msgid "Expire Allocation"
 msgstr "Kedaluwarsa Alokasi"
@@ -4127,10 +4045,6 @@ msgstr "Gagal menghapus default untuk negara {0}."
 msgid "Failed to download PDF: {0}"
 msgstr "Gagal mengunduh PDF: {0}"
 
-#: frontend/src/views/ForgotPassword.vue:83
-msgid "Failed to send reset link"
-msgstr ""
-
 #: hrms/hr/doctype/interview/interview.py:146
 msgid "Failed to send the Interview Reschedule notification. Please configure your email account."
 msgstr "Gagal mengirim notifikasi penjadwalan ulang wawancara. Silakan konfigurasikan akun email Anda."
@@ -4142,10 +4056,6 @@ msgstr "Gagal mengatur default untuk negara {0}."
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.py:485
 msgid "Failed to submit some leave policy assignments:"
 msgstr "Gagal mengirim beberapa Penetapan Kebijakan Cuti:"
-
-#: frontend/src/views/ChangePassword.vue:94
-msgid "Failed to update password"
-msgstr "Gagal memperbarui kata sandi"
 
 #: hrms/hr/doctype/interview/interview.py:239
 msgid "Failed to update the Job Applicant status"
@@ -4400,10 +4310,6 @@ msgstr "Untuk satu hari cuti yang diambil, jika Anda tetap membayar (misalnya) 5
 #: hrms/payroll/doctype/salary_detail/salary_detail.json
 msgid "Formula"
 msgstr "Rumus"
-
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:229
-msgid "Formula/Amount"
-msgstr ""
 
 #. Label of the fraction_of_applicable_earnings (Float) field in DocType
 #. 'Gratuity Rule Slab'
@@ -4763,6 +4669,11 @@ msgstr "SDM & Penggajian"
 msgid "HR & Payroll Settings"
 msgstr "Pengaturan SDM & Penggajian"
 
+#. Label of a shortcut in the HR Workspace
+#: hrms/hr/workspace/hr/hr.json
+msgid "HR Dashboard"
+msgstr ""
+
 #. Name of a DocType
 #. Label of a Link in the HR Setup Workspace
 #: hrms/hr/doctype/hr_settings/hr_settings.json
@@ -4808,10 +4719,6 @@ msgstr "Setengah Hari"
 #: hrms/hr/doctype/leave_application/leave_application.json
 msgid "Half Day Date"
 msgstr "Tanggal Setengah Hari"
-
-#: hrms/hr/doctype/leave_application/leave_application.py:916
-msgid "Half Day Date cannot be a holiday"
-msgstr ""
 
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py:48
 msgid "Half Day Date is mandatory"
@@ -4880,38 +4787,10 @@ msgstr "Jumlah Perekrutan"
 msgid "Hiring Settings"
 msgstr "Pengaturan Perekrutan"
 
-#. Name of a DocType
-#. Label of a Workspace Sidebar Item
-#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
-#: hrms/workspace_sidebar/leaves.json
-msgid "Holiday List Assignment"
-msgstr ""
-
-#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.py:51
-msgid "Holiday List Assignment for {0} already exists for date {1}: {2}"
-msgstr ""
-
-#. Label of the holiday_list_end (Date) field in DocType 'Holiday List
-#. Assignment'
-#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
-msgid "Holiday List End"
-msgstr ""
-
-#. Label of the holiday_list_start (Date) field in DocType 'Holiday List
-#. Assignment'
-#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
-msgid "Holiday List Start"
-msgstr ""
-
 #. Label of the optional_holiday_list (Link) field in DocType 'Leave Period'
 #: hrms/hr/doctype/leave_period/leave_period.json
 msgid "Holiday List for Optional Leave"
 msgstr "Daftar Hari Libur untuk Cuti Opsional"
-
-#. Label of a number card in the Leaves Workspace
-#: hrms/hr/workspace/leaves/leaves.json
-msgid "Holidays in this month"
-msgstr ""
 
 #: hrms/controllers/employee_reminders.py:65
 msgid "Holidays this Month."
@@ -5145,10 +5024,6 @@ msgstr "Sertakan Turunan Perusahaan"
 msgid "Include Holidays"
 msgstr "Sertakan Hari Libur"
 
-#: hrms/hr/report/shift_attendance/shift_attendance.js:64
-msgid "Include Shift Attendance Without Checkins"
-msgstr ""
-
 #. Label of the include_holidays_in_total_working_days (Check) field in DocType
 #. 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
@@ -5381,6 +5256,22 @@ msgstr "Templat Notifikasi Pengingat Wawancara"
 msgid "Interview Rescheduled successfully"
 msgstr "Wawancara berhasil dijadwalkan ulang"
 
+#. Label of the interview_round (Link) field in DocType 'Interview'
+#. Label of the interview_round (Link) field in DocType 'Interview Feedback'
+#. Name of a DocType
+#. Label of a Link in the Recruitment Workspace
+#: hrms/hr/doctype/interview/interview.json
+#: hrms/hr/doctype/interview_feedback/interview_feedback.json
+#: hrms/hr/doctype/interview_round/interview_round.json
+#: hrms/hr/doctype/job_applicant/job_applicant_dashboard.html:8
+#: hrms/hr/workspace/recruitment/recruitment.json
+msgid "Interview Round"
+msgstr ""
+
+#: hrms/hr/doctype/job_applicant/job_applicant.py:72
+msgid "Interview Round {0} is only applicable for the Designation {1}"
+msgstr ""
+
 #: hrms/hr/doctype/interview_feedback/interview_feedback.py:61
 msgid "Interview Scheduled Date"
 msgstr "Tanggal wawancara terjadwal"
@@ -5413,18 +5304,9 @@ msgstr "Ringkasan Wawancara"
 msgid "Interview Type"
 msgstr "Jenis Wawancara"
 
-#. Label of the interview_type_name (Data) field in DocType 'Interview Type'
-#: hrms/hr/doctype/interview_type/interview_type.json
-msgid "Interview Type Name"
-msgstr ""
-
-#: hrms/hr/doctype/job_applicant/job_applicant.py:96
-msgid "Interview Type {0} is only applicable for the Designation {1}"
-msgstr ""
-
-#: hrms/hr/doctype/interview/interview.py:79
-msgid "Interview Type {0} is only for Designation {1}. Job Applicant has applied for the role {2}"
-msgstr ""
+#: hrms/hr/doctype/interview/interview.py:103
+msgid "Interview: {0} Rescheduled"
+msgstr "Wawancara: {0} dijadwalkan ulang"
 
 #: hrms/hr/doctype/interview/interview.py:132
 msgid "Interview: {0} Rescheduled"
@@ -5502,17 +5384,9 @@ msgstr "Akun Hutang Gaji tidak valid. Mata uang akun harus {0} atau {1}"
 msgid "Invalid Shift Times"
 msgstr "Waktu Shift Tidak Valid"
 
-#: hrms/api/roster.py:31
-msgid "Invalid employee filter: {0}"
-msgstr ""
-
 #: hrms/hr/doctype/expense_claim/expense_claim.py:883
 msgid "Invalid parameters provided. Please pass the required arguments."
 msgstr "Parameter yang diberikan tidak valid. Harap berikan argumen yang diperlukan."
-
-#: hrms/api/roster.py:40
-msgid "Invalid shift filter: {0}"
-msgstr ""
 
 #. Option for the 'Status' (Select) field in DocType 'Employee Grievance'
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
@@ -5677,6 +5551,11 @@ msgstr ""
 msgid "Job Application"
 msgstr "Lamaran pekerjaan"
 
+#. Label of the job_application_route (Data) field in DocType 'Job Opening'
+#: hrms/hr/doctype/job_opening/job_opening.json
+msgid "Job Application Route"
+msgstr ""
+
 #. Label of the job_description_tab (Tab Break) field in DocType 'Job
 #. Requisition'
 #. Label of the description (Text Editor) field in DocType 'Job Requisition'
@@ -5760,11 +5639,6 @@ msgstr "Lowongan Pekerjaan"
 #: hrms/hr/doctype/job_opening/job_opening.py:118
 msgid "Job Openings for the designation {0} are already open or the hiring is complete as per the Staffing Plan {1}"
 msgstr "Lowongan Pekerjaan untuk jabatan {0} sudah dibuka atau perekrutan sudah selesai sesuai Rencana Kepegawaian {1}"
-
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/recruitment.json
-msgid "Job Portal"
-msgstr ""
 
 #. Label of the job_requisition (Link) field in DocType 'Job Opening'
 #. Name of a DocType
@@ -6007,10 +5881,6 @@ msgstr "Penyetuju Cuti"
 msgid "Leave Approver Mandatory In Leave Application"
 msgstr "Penyetuju Cuti Wajib dalam Pengajuan Cuti"
 
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:493
-msgid "Leave Approver Missing"
-msgstr ""
-
 #. Label of the leave_approver_name (Data) field in DocType 'Leave Application'
 #: hrms/hr/doctype/leave_application/leave_application.json
 msgid "Leave Approver Name"
@@ -6028,11 +5898,6 @@ msgstr "Saldo Cuti"
 #: hrms/hr/doctype/leave_application/leave_application.json
 msgid "Leave Balance Before Application"
 msgstr "Saldo Cuti Sebelum Pengajuan"
-
-#. Label of a Workspace Sidebar Item
-#: hrms/workspace_sidebar/leaves.json
-msgid "Leave Balance Summary"
-msgstr ""
 
 #. Name of a DocType
 #. Label of a Link in the Leaves Workspace
@@ -6190,12 +6055,6 @@ msgstr "Detail Kebijakan Cuti"
 msgid "Leave Policy: {0} already assigned for Employee {1} for period {2} to {3}"
 msgstr "Kebijakan Cuti: {0} sudah ditetapkan untuk karyawan {1} untuk periode {2} sampai {3}"
 
-#. Label of the leave_settings_section (Section Break) field in DocType 'HR
-#. Settings'
-#: hrms/hr/doctype/hr_settings/hr_settings.json
-msgid "Leave Settings"
-msgstr ""
-
 #: hrms/setup.py:447 hrms/setup.py:449 hrms/setup.py:501
 msgid "Leave Status Notification"
 msgstr "Tinggalkan Pemberitahuan Status"
@@ -6307,10 +6166,9 @@ msgstr "Cuti tidak dapat dialokasikan sebelum {0}, saldo cuti sudah pernah memba
 msgid "Leave cannot be applied/cancelled before {0}, as leave balance has already been carry-forwarded in the future leave allocation record {1}"
 msgstr "Cuti tidak dapat diterapkan / dibatalkan sebelum {0}, saldo cuti sudah pernah membawa-diteruskan dalam catatan alokasi cuti masa depan {1}"
 
-#. Label of the is_optional_leave (Check) field in DocType 'Leave Type'
-#: hrms/hr/doctype/leave_type/leave_type.json
-msgid "Leave for optional holiday"
-msgstr ""
+#: hrms/hr/doctype/leave_application/leave_application.py:503
+msgid "Leave of type {0} cannot be longer than {1}."
+msgstr "Cuti jenis {0} tidak boleh lebih lama dari {1}."
 
 #: hrms/hr/doctype/leave_application/leave_application.py:557
 msgid "Leave of type {0} cannot be longer than {1}."
@@ -6406,11 +6264,6 @@ msgstr "Lingkaran kehidupan"
 #: hrms/hr/doctype/shift_type/shift_type.json
 msgid "Lime"
 msgstr "Lime"
-
-#. Label of the limits_tab (Tab Break) field in DocType 'Leave Type'
-#: hrms/hr/doctype/leave_type/leave_type.json
-msgid "Limits"
-msgstr ""
 
 #. Description of the 'Appraisal Linking' (Section Break) field in DocType
 #. 'Goal'
@@ -6513,10 +6366,6 @@ msgstr "Pengajuan Tunjangan Wajib"
 #: hrms/public/js/utils/index.js:37
 msgid "Mandatory fields required for this action:"
 msgstr "Kolom wajib berikut diperlukan untuk tindakan ini:"
-
-#: hrms/payroll/doctype/payroll_entry/payroll_entry.js:213
-msgid "Mandatory fields required in {0}"
-msgstr "Bidang wajib yang dibutuhkan dalam {0}"
 
 #. Option for the 'KRA Evaluation Method' (Select) field in DocType 'Appraisal
 #. Cycle'
@@ -6786,10 +6635,6 @@ msgstr "Komponen Gaji yang Hilang"
 msgid "Missing Tax Slab"
 msgstr "Lapisan pajak hilang"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:313
-msgid "Missing value for filters"
-msgstr ""
-
 #. Label of the mode_of_travel (Select) field in DocType 'Travel Itinerary'
 #: hrms/hr/doctype/travel_itinerary/travel_itinerary.json
 msgid "Mode of Travel"
@@ -6934,10 +6779,6 @@ msgstr "Cuti Baru yang Dialokasikan"
 msgid "New Leaves Allocated (In Days)"
 msgstr "Cuti Baru yang Dialokasikan (dalam Hari)"
 
-#: frontend/src/views/ChangePassword.vue:112
-msgid "New passwords do not match"
-msgstr ""
-
 #. Description of the 'Create Shifts After' (Date) field in DocType 'Shift
 #. Schedule Assignment'
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.json
@@ -6959,10 +6800,6 @@ msgstr "Karyawan tidak ditemukan untuk nilai bidang karyawan yang diberikan. &#3
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:136 hrms/hr/utils.py:934
 msgid "No Employees Selected"
 msgstr "Tidak ada karyawan yang dipilih"
-
-#: hrms/utils/holiday_list.py:107
-msgid "No Holiday List was found for Employee {0} or their company {1} for date {2}. Please assign through {3}"
-msgstr ""
 
 #: hrms/hr/doctype/job_applicant/job_applicant_dashboard.html:53
 msgid "No Interview has been scheduled."
@@ -7112,10 +6949,6 @@ msgstr "Tidak ada catatan cuti yang ditemukan untuk karyawan {0} di {1}"
 #: hrms/hr/doctype/leave_application/leave_application_dashboard.html:29
 msgid "No leaves have been allocated."
 msgstr "Belum ada cuti yang dialokasikan."
-
-#: frontend/src/views/Login.vue:91
-msgid "No login methods are available. Please contact your administrator."
-msgstr ""
 
 #: hrms/hr/page/team_updates/team_updates.js:49
 msgid "No more updates"
@@ -7395,18 +7228,9 @@ msgstr "Terbuka & Disetujui"
 msgid "Open Feedback"
 msgstr "Buka Umpan Balik"
 
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:417
-msgid "Open Full Form"
-msgstr ""
-
 #: hrms/hr/doctype/leave_application/leave_application_email_template.html:30
 msgid "Open Now"
 msgstr "Buka Sekarang"
-
-#. Label of the open_resume_button (Button) field in DocType 'Job Applicant'
-#: hrms/hr/doctype/job_applicant/job_applicant.json
-msgid "Open Resume in New Tab"
-msgstr ""
 
 #: hrms/templates/generators/job_opening.html:38
 #: hrms/templates/generators/job_opening.html:218
@@ -7432,6 +7256,10 @@ msgstr "Bagan Organisasi"
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.json
 msgid "Other Taxes and Charges"
 msgstr "Pajak dan Biaya Lainnya"
+
+#: hrms/setup.py:335
+msgid "Others"
+msgstr "Lainnya"
 
 #. Label of the out_time (Datetime) field in DocType 'Attendance'
 #: hrms/hr/doctype/attendance/attendance.json
@@ -7599,10 +7427,6 @@ msgstr "Pendapatan lembur akan dipesan di bawah komponen gaji ini untuk pembayar
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:244
 msgid "Overwrite Salary Structure Amount"
 msgstr "Timpa jumlah struktur gaji"
-
-#: hrms/payroll/doctype/additional_salary/additional_salary.py:100
-msgid "Overwrite Salary Structure Amount is disabled as the Salary Component: {0} not part of the Salary Structure: {1}"
-msgstr ""
 
 #: hrms/payroll/report/income_tax_deductions/income_tax_deductions.py:41
 msgid "PAN Number"
@@ -7792,6 +7616,11 @@ msgstr "Pusat Biaya Penggajian"
 msgid "Payroll Cost Centers"
 msgstr "Pusat Biaya Penggajian"
 
+#. Label of a shortcut in the HR Workspace
+#: hrms/hr/workspace/hr/hr.json
+msgid "Payroll Dashboard"
+msgstr ""
+
 #. Label of the payroll_date (Date) field in DocType 'Additional Salary'
 #. Label of the payroll_date (Date) field in DocType 'Arrear'
 #. Label of the payroll_date (Date) field in DocType 'Employee Benefit Claim'
@@ -7914,10 +7743,6 @@ msgstr "Tanggal penggajian tidak boleh kurang dari tanggal bergabung dengan kary
 msgid "Payroll date cannot be in the past. This is to ensure that claims are made for the current or future payroll cycles."
 msgstr "Tanggal Penggajian tidak boleh berada di masa lalu. Ini untuk memastikan klaim diajukan untuk siklus penggajian saat ini atau mendatang."
 
-#: hrms/payroll/doctype/additional_salary/additional_salary.py:146
-msgid "Payroll date is mandatory for non-recurring type additional salaries."
-msgstr ""
-
 #. Description of the 'Pending Amount' (Currency) field in DocType 'Employee
 #. Advance'
 #: hrms/hr/doctype/employee_advance/employee_advance.json
@@ -7945,10 +7770,6 @@ msgstr "Kuesioner Tertunda"
 #: hrms/payroll/doctype/taxable_salary_slab/taxable_salary_slab.json
 msgid "Percent Deduction"
 msgstr "Persen Potongan"
-
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:252
-msgid "Percent of CTC (%)"
-msgstr ""
 
 #. Label of a Desktop Icon
 #. Name of a Workspace
@@ -7987,6 +7808,10 @@ msgstr "Silakan Pilih Perusahaan Terlebih Dahulu"
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:907
 msgid "Please assign a Salary Structure for Employee {0} applicable from or before {1} first"
 msgstr "Harap tugaskan Struktur Gaji untuk Karyawan {0} yang berlaku dari atau sebelum {1} terlebih dahulu."
+
+#: hrms/hr/doctype/attendance_request/attendance_request.py:41
+msgid "Please check if employee is on leave or attendance with the same status exists for selected day(s)."
+msgstr ""
 
 #: hrms/templates/emails/training_event.html:17
 msgid "Please confirm once you have completed your training"
@@ -8086,10 +7911,6 @@ msgstr "Silakan pilih tanggal."
 msgid "Please select an Applicant"
 msgstr "Silakan pilih Pelamar"
 
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:488
-msgid "Please select an Employee before continuing."
-msgstr ""
-
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:287
 msgid "Please select at least one Shift Request to perform this action."
 msgstr "Silakan pilih setidaknya satu Permintaan Shift untuk melakukan tindakan ini."
@@ -8151,10 +7972,6 @@ msgstr "Harap atur komponen Basic dan HRA di Perusahaan {0}."
 msgid "Please set Earning Component for Leave type: {0}."
 msgstr "Harap atur Komponen Pendapatan untuk Jenis Cuti: {0}."
 
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:494
-msgid "Please set Leave Approver for the Employee: {0}"
-msgstr ""
-
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:587
 msgid "Please set Payroll based on in Payroll settings"
 msgstr "Harap setel Penggajian berdasarkan dalam pengaturan Penggajian"
@@ -8172,10 +7989,6 @@ msgstr "Harap tetapkan rentang tanggal kurang dari 90 hari."
 msgid "Please set account in Salary Component {0}"
 msgstr "Harap atur akun di Komponen Gaji {0}"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:54
-msgid "Please set cost to company(CTC) for employee {0} in the {1}"
-msgstr ""
-
 #: hrms/hr/doctype/leave_application/leave_application.py:712
 msgid "Please set default template for Leave Approval Notification in HR Settings."
 msgstr "Silakan mengatur template default untuk Meninggalkan Pemberitahuan Persetujuan di Pengaturan HR."
@@ -8184,13 +7997,9 @@ msgstr "Silakan mengatur template default untuk Meninggalkan Pemberitahuan Perse
 msgid "Please set default template for Leave Status Notification in HR Settings."
 msgstr "Silakan mengatur template default untuk Pemberitahuan Status Cuti di Pengaturan HR."
 
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:78
-msgid "Please set employee's total cost to company to see CTC breakup."
-msgstr ""
-
-#: hrms/hr/doctype/employee_advance/employee_advance.py:81
-msgid "Please set the Advance Account {0} or in {1}"
-msgstr ""
+#: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:137
+msgid "Please set the Appraisal Template for all the {0} or select the template in the Employees table below."
+msgstr "Silakan atur Templat Penilaian untuk semua {0} atau pilih templat di tabel Karyawan di bawah."
 
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:162
 msgid "Please set the Appraisal Template for all the {0} or select the template in the Employees table below."
@@ -8228,10 +8037,6 @@ msgstr "Harap atur {0} untuk Karyawan {1}"
 #: hrms/hr/doctype/department_approver/department_approver.py:98
 msgid "Please set {0} for the Employee: {1}"
 msgstr "Harap atur {0} untuk Karyawan: {1}"
-
-#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:312
-msgid "Please set {0} to get CTC report"
-msgstr ""
 
 #: hrms/hr/doctype/shift_type/shift_type.js:21
 #: hrms/hr/doctype/shift_type/shift_type.js:26
@@ -8926,6 +8731,11 @@ msgstr "Jadwal Shift"
 msgid "Roster Color"
 msgstr "Warna Jadwal"
 
+#. Label of the round_name (Data) field in DocType 'Interview Round'
+#: hrms/hr/doctype/interview_round/interview_round.json
+msgid "Round Name"
+msgstr ""
+
 #. Option for the 'Work Experience Calculation Method' (Select) field in
 #. DocType 'Gratuity Rule'
 #: hrms/payroll/doctype/gratuity_rule/gratuity_rule.json
@@ -9296,10 +9106,6 @@ msgstr "Struktur Gaji belum ditetapkan untuk karyawan {0} pada tanggal {1}"
 msgid "Salary Structure {0} does not belong to company {1}"
 msgstr "Struktur Gaji {0} tidak termasuk dalam perusahaan {1}"
 
-#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:106
-msgid "Salary Structure: "
-msgstr "Struktur Gaji: "
-
 #: hrms/payroll/doctype/salary_component/salary_component.js:150
 msgid "Salary Structures updated successfully"
 msgstr "Struktur Gaji berhasil diperbarui"
@@ -9388,10 +9194,6 @@ msgstr "Skor"
 #: hrms/www/jobs/index.html:64
 msgid "Search for Jobs"
 msgstr "Cari Pekerjaan"
-
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:73
-msgid "See CTC Break-up"
-msgstr ""
 
 #: hrms/hr/doctype/overtime_type/overtime_type.py:40
 msgid "Select Applicable Components for Overtime Type"
@@ -9501,14 +9303,6 @@ msgstr "Pilih jenis cuti yang ingin diajukan karyawan, seperti Cuti Sakit, Cuti 
 msgid "Select your Leave Approver i.e. the person who approves or rejects your leaves."
 msgstr "Pilih Penyetuju Cuti Anda, yaitu orang yang menyetujui atau menolak cuti Anda."
 
-#: hrms/hr/doctype/expense_claim/expense_claim.js:595
-msgid "Selected employee advance is not of employee {0}"
-msgstr ""
-
-#: hrms/hr/doctype/expense_claim/expense_claim.py:545
-msgid "Selected employee advance is not of employee {}"
-msgstr ""
-
 #. Label of the self_appraisal_tab (Tab Break) field in DocType 'Appraisal'
 #: hrms/hr/doctype/appraisal/appraisal.json
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.py:61
@@ -9575,10 +9369,6 @@ msgstr "Kirim Pengingat Wawancara"
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Send Leave Notification"
 msgstr "Kirim Notifikasi Cuti"
-
-#: frontend/src/views/ForgotPassword.vue:45
-msgid "Send Reset Link"
-msgstr ""
 
 #. Label of the sender_copy (Link) field in DocType 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
@@ -9915,11 +9705,9 @@ msgstr "Alat Shift"
 msgid "Shift Type"
 msgstr "Tipe Shift"
 
-#. Label of the shift_and_attendance_tab (Tab Break) field in DocType 'HR
-#. Settings'
-#: hrms/hr/doctype/hr_settings/hr_settings.json
-msgid "Shift and Attendance"
-msgstr ""
+#: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:21
+msgid "Shift assignments for {0} after {1} are already created. Please change {2} date to a date later than {3} {4}"
+msgstr "Penugasan shift untuk {0} setelah {1} sudah dibuat. Harap ubah tanggal {2} menjadi tanggal setelah {3} {4}"
 
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:39
 msgid "Shift assignments for {0} after {1} are already created. Please change {2} date to a date later than {3} {4}"
@@ -10447,9 +10235,9 @@ msgstr "Teori"
 msgid "There are more holidays than working days this month."
 msgstr "Ada lebih dari hari kerja libur bulan ini."
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:87
-msgid "There are multiple shifts assigned to the employee for the same period. Please mention the shift"
-msgstr ""
+#: hrms/payroll/doctype/arrear/arrear.py:384
+msgid "There are no arrear differences between existing and new salary structure components."
+msgstr "Tidak ada selisih tunggakan antara komponen struktur gaji yang ada dan yang baru."
 
 #: hrms/payroll/doctype/arrear/arrear.py:410
 msgid "There are no arrear differences between existing and new salary structure components."
@@ -10695,11 +10483,6 @@ msgstr "Total Jumlah Klaim"
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Total Claimed Amount (Company Currency)"
 msgstr "Total Jumlah Klaim (Mata Uang Perusahaan)"
-
-#. Label of the ctc (Currency) field in DocType 'Salary Structure Assignment'
-#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
-msgid "Total Cost To Company (CTC)"
-msgstr ""
 
 #. Label of the lwp_days (Float) field in DocType 'Payroll Correction'
 #: hrms/payroll/doctype/payroll_correction/payroll_correction.json
@@ -11146,10 +10929,6 @@ msgstr "Tipe Perjalanan"
 msgid "Type of Proof"
 msgstr "Jenis Bukti"
 
-#: hrms/hr/doctype/leave_application/leave_application_calendar.js:349
-msgid "Unable to load leave allocation details right now."
-msgstr ""
-
 #: hrms/public/js/utils/index.js:208
 msgid "Unable to retrieve your location"
 msgstr "Tidak dapat mengambil lokasi Anda"
@@ -11175,6 +10954,12 @@ msgstr "Jumlah Belum Diklaim (Mata Uang Perusahaan)"
 #: hrms/hr/doctype/interview/interview.json
 msgid "Under Review"
 msgstr "Sedang Ditinjau"
+
+#. Label of the unlink_payment_section (Section Break) field in DocType 'HR
+#. Settings'
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgid "Unlink Payment"
+msgstr ""
 
 #: hrms/hr/doctype/attendance/attendance.py:268
 msgid "Unlinked Attendance record from Employee Checkins: {}"
@@ -11293,10 +11078,6 @@ msgstr "Perbarui status"
 #: frontend/src/components/ExpenseTaxesTable.vue:118
 msgid "Update Tax"
 msgstr "Perbarui Pajak"
-
-#: hrms/hr/doctype/attendance_request/attendance_request.py:200
-msgid "Updated Status for Other Half from {0} to {1} for date {2} in the attendance record {3}"
-msgstr ""
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:183
 msgid "Updated status from {0} to {1} for date {2} in the attendance record {3}"
@@ -11449,10 +11230,6 @@ msgstr "Item servis kendaraan"
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.js:22
 msgid "View Goals"
 msgstr "Lihat Sasaran"
-
-#: hrms/hr/doctype/job_applicant/job_applicant.js:78
-msgid "View Job Offer"
-msgstr ""
 
 #: frontend/src/components/LeaveBalance.vue:14
 msgid "View Leave History"
@@ -11697,10 +11474,6 @@ msgstr "Anda hanya dapat mengunggah dokumen JPG, PNG, PDF, TXT, atau Microsoft."
 msgid "You cannot reverse more than the total LWP days {0}. You have already reversed {1} days for this employee."
 msgstr "Anda tidak dapat membalik lebih dari total hari LWP {0}. Anda telah membalik {1} hari untuk karyawan ini."
 
-#: hrms/hr/doctype/shift_request/shift_request.py:165
-msgid "You do not have permission to change the Status of a Shift Request."
-msgstr ""
-
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:458
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:621
 msgid "You do not have permission to complete this action"
@@ -11730,10 +11503,6 @@ msgstr "Anda tidak memiliki hari libur yang akan datang"
 msgid "You have no upcoming shifts"
 msgstr "Anda tidak memiliki sif yang akan datang"
 
-#: hrms/public/js/templates/hierarchy_empty_state.html:9
-msgid "You haven't created a {0} for {1} yet."
-msgstr ""
-
 #: hrms/overrides/employee_master.py:83
 msgid "You may add additional details, if any, and submit the offer."
 msgstr "Anda dapat menambahkan rincian tambahan, jika ada, dan mengirimkan penawaran."
@@ -11749,10 +11518,6 @@ msgstr "Anda hanya hadir setengah hari pada {}. Tidak dapat mengajukan cuti peng
 #: hrms/hr/doctype/interview/interview.py:133
 msgid "Your Interview session is rescheduled from {0} {1} - {2} to {3} {4} - {5}"
 msgstr "Sesi Wawancara Anda telah dijadwalkan ulang dari {0} {1} - {2} menjadi {3} {4} - {5}"
-
-#: frontend/src/views/ChangePassword.vue:85
-msgid "Your password has been updated."
-msgstr ""
 
 #: frontend/src/views/Login.vue:22
 msgid "Your password has expired. Please reset your password to continue"
@@ -11785,10 +11550,6 @@ msgstr "buat/kirim"
 #: hrms/public/js/utils/index.js:132
 msgid "created"
 msgstr "Dibuat"
-
-#: hrms/hr/doctype/employee_advance/employee_advance.py:82
-msgid "here"
-msgstr "di sini"
 
 #: frontend/src/views/Login.vue:46
 msgid "johndoe@mail.com"
@@ -11826,10 +11587,6 @@ msgstr "Tinjauan"
 #: frontend/src/components/RequestActionSheet.vue:291
 msgid "submitted"
 msgstr "terkirim"
-
-#: hrms/hr/page/organizational_chart/organizational_chart.js:30
-msgid "the selected company"
-msgstr ""
 
 #: hrms/payroll/doctype/salary_component/salary_component.py:187
 msgid "via Salary Component sync"
@@ -12014,6 +11771,33 @@ msgstr "{0}: Dari {0} tipe {1}"
 #: frontend/src/components/ShiftRequestItem.vue:17
 msgid "{0}d"
 msgstr "{0} hr"
+
+#. Count format of shortcut in the Shift & Attendance Workspace
+#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
+msgid "{} "
+msgstr ""
+
+#. Count format of shortcut in the Recruitment Workspace
+#: hrms/hr/workspace/recruitment/recruitment.json
+msgid "{} Accepted"
+msgstr ""
+
+#. Count format of shortcut in the HR Workspace
+#: hrms/hr/workspace/hr/hr.json
+msgid "{} Active"
+msgstr ""
+
+#. Count format of shortcut in the Payroll Workspace
+#. Count format of shortcut in the Tax & Benefits Workspace
+#: hrms/payroll/workspace/payroll/payroll.json
+#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
+msgid "{} Draft"
+msgstr ""
+
+#. Count format of shortcut in the Expenses Workspace
+#: hrms/hr/workspace/expenses/expenses.json
+msgid "{} Unclaimed"
+msgstr ""
 
 #: hrms/hr/doctype/job_requisition/job_requisition.js:22
 msgid "{} {} open for this position."
