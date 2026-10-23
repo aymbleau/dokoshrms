@@ -59,6 +59,11 @@ const quickLinks = [
 	// 	route: "EmployeeAdvanceFormView",
 	// },
 	{
+		icon: markRaw(LeaveIcon),
+		title: __("Request Compensatory Leave"),
+		route: "CompensatoryLeaveRequestFormView",
+	},
+	{
 		icon: markRaw(ExpenseIcon),
 		title: __("New Expense"),
 		route: "NewExpense",
