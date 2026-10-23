@@ -51,6 +51,16 @@ def _validate_shift_filters(shift_filters: dict[str, str]) -> None:
 			)
 
 
+FILTER_DOCTYPES = (
+	"Company",
+	"Department",
+	"Branch",
+	"Designation",
+	"Shift Type",
+	"Shift Location",
+)
+
+
 @frappe.whitelist()
 def get_default_company() -> str:
 	return frappe.defaults.get_user_default("Company")
@@ -89,6 +99,12 @@ def _ignoring_permissions():
 		yield
 	finally:
 		frappe.flags.ignore_permissions = previous
+
+
+@frappe.whitelist()
+def get_permitted_filter_doctypes() -> list[str]:
+	"""Return the filter doctypes the user can list, so the roster only loads those filters."""
+	return [doctype for doctype in FILTER_DOCTYPES if frappe.has_permission(doctype, "select")]
 
 
 @frappe.whitelist()
@@ -290,9 +306,7 @@ def break_shift(assignment: str | ShiftAssignment, date: str) -> None:
 		)
 
 
-def _assert_can_manage_shift(
-	permtype: str, employee: str, shift_assignment: str | None = None
-) -> None:
+def _assert_can_manage_shift(permtype: str, employee: str, shift_assignment: str | None = None) -> None:
 	"""Authorize an operation on a Shift Assignment of ``employee``.
 
 	Same contract as ``create_shift_assignment`` : a Manager is only allowed
@@ -380,9 +394,7 @@ def get_holidays(month_start: str, month_end: str, employee_filters: dict[str, s
 		"Employee", filters=scoped_filters, pluck="name", ignore_permissions=True
 	):
 		with _ignoring_permissions():
-			holiday_list = get_holiday_list_for_employee(
-				employee, raise_exception=False, as_on=month_end
-			)
+			holiday_list = get_holiday_list_for_employee(employee, raise_exception=False, as_on=month_end)
 		if not holiday_list:
 			continue
 		if holiday_list not in holiday_lists:
@@ -492,8 +504,8 @@ def get_shifts(
 		.on(ShiftAssignment.employee == Employee.name)
 	)
 
-# end_date is open-ended (None for shifts with no defined end) — must be
-# expressed as an OR, which the filters dict can't represent cleanly.
+	# end_date is open-ended (None for shifts with no defined end) — must be
+	# expressed as an OR, which the filters dict can't represent cleanly.
 	query = query.where((ShiftAssignment.end_date >= month_start) | (ShiftAssignment.end_date.isnull()))
 
 	if visible_employees is not None:
