@@ -500,33 +500,32 @@ class TestLeaveApplication(HRMSTestSuite):
 
 		from frappe.utils.user import add_role
 
-		# allocate leave covering today so the applications aren't rejected for
-		# being outside the allocation period. Create it as Administrator (before
-		# switching to the employee), like every other allocation setup in this
-		# file: make_allocation_record submits the Leave Allocation, which the
-		# plain Employee user isn't allowed to do.
-		date = getdate()
+		add_role("test@example.com", "Employee")
+		frappe.set_user("test@example.com")
+
+		# anchor to a working day so the leave is not rejected for falling on a holiday
+		# when the suite runs on a weekend
+		leave_date = self.get_non_holiday_date(get_employee().name, nowdate())
+
+		# allocate leave covering the date so the applications aren't rejected for
+		# being outside the allocation period
 		make_allocation_record(
 			employee=get_employee().name,
 			leave_type="_Test Leave Type",
-			from_date=get_year_start(date),
-			to_date=get_year_ending(date),
+			from_date=get_year_start(leave_date),
+			to_date=get_year_ending(leave_date),
 		)
 
-		# this test needs real "today" (see the comment below), which can land on the
-		# weekly off day: swap in a holiday-free list so validate_half_day_date doesn't
-		# reject the half day application before the overlap check it's here to exercise.
-		# Created as Administrator (before switching to the employee) since it requires
-		# create permission on Holiday List.
-		no_holiday_list = make_holiday_list(
-			list_name="_Test No Holiday List for Overlap Test",
-			from_date=get_year_start(date),
-			to_date=get_year_ending(date),
-			add_weekly_offs=False,
-		)
+		# full day leave on the date (half_day_date stays NULL)
+		application = self.get_application(self.leave_application)
+		application.from_date = application.to_date = leave_date
+		application.insert()
 
-		add_role("test@example.com", "Employee")
-		frappe.set_user("test@example.com")
+		# a half day leave on the same day must overlap the existing full day leave
+		application = self.get_application(self.leave_application)
+		application.from_date = application.to_date = leave_date
+		application.half_day = 1
+		application.half_day_date = leave_date
 
 		with assign_holiday_list(no_holiday_list, "_Test Company"):
 			# full day leave on today (half_day_date stays NULL)
@@ -1324,6 +1323,7 @@ class TestLeaveApplication(HRMSTestSuite):
 		)
 
 		create_carry_forwarded_allocation(employee, leave_type)
+		half_day_date = self.get_non_holiday_date(employee.name, nowdate())
 		# when existing attendance is half day
 		half_day_date = self.get_non_holiday_date(employee.name, nowdate())
 		attendance_name = mark_attendance(
@@ -1358,8 +1358,8 @@ class TestLeaveApplication(HRMSTestSuite):
 		)
 
 		create_carry_forwarded_allocation(employee, leave_type)
-		# when existing attendance is absent
 		half_day_date = self.get_non_holiday_date(employee.name, nowdate())
+		# when existing attendance is absent
 		attendance_name = mark_attendance(
 			employee=employee.name, attendance_date=half_day_date, status="Absent"
 		)
