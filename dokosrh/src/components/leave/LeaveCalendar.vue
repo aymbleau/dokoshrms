@@ -155,7 +155,7 @@ function onRequestSubmitted() {
 			{{ __("Leave calendar") }}
 		</h3>
 
-		<div class="rounded-lg border border-outline-gray-2 bg-white p-4">
+		<div class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4">
 			<!-- Month navigation -->
 			<div class="mb-4 flex items-center justify-between">
 				<Button variant="ghost" :aria-label="__('Previous month')" @click="prevMonth">

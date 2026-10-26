@@ -39,7 +39,7 @@ const cardClasses = computed(() => {
     compact: "bg-surface-gray-2 text-center",
     filled: "bg-surface-gray-2",
     subtle: isInteractive.value ? "hover:border-outline-gray-3" : "",
-    bordered: "border border-outline-gray-2 bg-surface-white rounded-2xl",
+    bordered: "border border-outline-gray-2 bg-[var(--surface-white)] rounded-2xl",
   };
   const interactive = isInteractive.value ? "cursor-pointer" : "";
   return `${base} ${variants[props.variant]} ${interactive}`;

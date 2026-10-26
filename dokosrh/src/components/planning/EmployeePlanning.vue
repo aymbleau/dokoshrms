@@ -139,7 +139,7 @@ function rangeLabel(from, to) {
 
 <template>
 	<SectionCard :title="__('Planning')" :subtitle="__('Congés et shifts')">
-		<div class="rounded-lg border border-outline-gray-2 bg-white p-4">
+		<div class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4">
 			<!-- Month navigation -->
 			<div class="mb-4 flex items-center justify-between">
 				<Button variant="ghost" :aria-label="__('Previous month')" @click="prevMonth">
@@ -168,7 +168,7 @@ function rangeLabel(from, to) {
 						class="relative flex h-9 w-9 items-center justify-center rounded-full text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
 						:class="[
 							eventsOn(day).leaves.length ? leaveColor(eventsOn(day).leaves[0].status) + ' font-medium' : '',
-							eventsOn(day).shifts.length ? 'bg-blue-50 border border-blue-200 font-medium' : '',
+							eventsOn(day).shifts.length ? 'bg-[var(--surface-white)] border border-blue-200 font-medium' : '',
 							!eventsOn(day).leaves.length && !eventsOn(day).shifts.length ? 'text-ink-gray-8 hover:bg-surface-gray-2' : '',
 							isToday(day) ? 'ring-2 ring-blue-500 ring-offset-1' : '',
 						]"

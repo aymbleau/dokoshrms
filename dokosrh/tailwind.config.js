@@ -11,7 +11,7 @@ export default {
 		"./node_modules/frappe-ui/src/components/**/*.{vue,js,ts,jsx,tsx}",
 		"./node_modules/dokos-ui/src/**/*.{vue,js,ts,jsx,tsx}",
 	],
-	safelist: ["visible", "invisible", "opacity-0", "opacity-100", "pointer-events-none", "pointer-events-auto"],
+	safelist: ["visible", "invisible", "opacity-0", "opacity-100", "pointer-events-none", "pointer-events-auto", "bg-[var(--surface-white)]"],
 	theme: {
 		extend: {
 			height: { 18: "68px" },
@@ -19,6 +19,9 @@ export default {
 			padding: { 2.5: "10px", 3.5: "14px" },
 			screens: {
 				standalone: { raw: "(display-mode: standalone)" },
+			},
+			colors: {
+				surfaceWhite: "var(--surface-white)",
 			},
 		},
 	},

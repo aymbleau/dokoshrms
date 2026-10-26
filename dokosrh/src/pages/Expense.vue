@@ -138,7 +138,7 @@ async function withdraw(claim) {
 		<template v-if="hasEmployee">
 			<!-- Summary -->
 			<section class="grid grid-cols-2 gap-3 sm:grid-cols-3 px-4 py-4">
-				<div class="rounded-lg border border-outline-gray-2 bg-white p-4">
+				<div class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4">
 					<div class="text-xs font-medium text-ink-gray-5">
 						{{ __("Pending") }}
 					</div>
@@ -147,7 +147,7 @@ async function withdraw(claim) {
 					</div>
 				</div>
 
-				<div class="rounded-lg border border-outline-gray-2 bg-white p-4">
+				<div class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4">
 					<div class="text-xs font-medium text-ink-gray-5">
 						{{ __("Approved") }}
 					</div>
@@ -156,7 +156,7 @@ async function withdraw(claim) {
 					</div>
 				</div>
 
-				<div class="rounded-lg border border-outline-gray-2 bg-white p-4">
+				<div class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4">
 					<div class="text-xs font-medium text-ink-gray-5">
 						{{ __("Rejected") }}
 					</div>
@@ -177,7 +177,7 @@ async function withdraw(claim) {
 						v-model="searchQuery"
 						type="search"
 						:placeholder="__('Rechercher...')"
-						class="w-full text-sm text-ink-gray-9 placeholder:text-ink-gray-4 bg-white border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
+						class="w-full text-sm text-ink-gray-9 placeholder:text-ink-gray-4 bg-[var(--surface-white)] border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
 					/>
 				</div>
 
@@ -189,7 +189,7 @@ async function withdraw(claim) {
 						id="expense-status-filter"
 						v-model="statusFilter"
 						:options="statusOptions"
-						class="w-full text-sm text-ink-gray-9 bg-white border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
+						class="w-full text-sm text-ink-gray-9 bg-[var(--surface-white)] border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
 					>
 						<option
 							v-for="opt in statusOptions"
@@ -209,7 +209,7 @@ async function withdraw(claim) {
 						id="expense-receipt-filter"
 						v-model="receiptFilter"
 						:options="receiptFilterOptions"
-						class="w-full text-sm text-ink-gray-9 bg-white border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
+						class="w-full text-sm text-ink-gray-9 bg-[var(--surface-white)] border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
 					>
 						<option
 							v-for="opt in receiptFilterOptions"
@@ -229,7 +229,7 @@ async function withdraw(claim) {
 						id="expense-sort-by"
 						v-model="sortBy"
 						:options="sortByOptions"
-						class="w-full text-sm text-ink-gray-9 bg-white border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
+						class="w-full text-sm text-ink-gray-9 bg-[var(--surface-white)] border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
 					>
 						<option
 							v-for="opt in sortByOptions"
@@ -249,7 +249,7 @@ async function withdraw(claim) {
 						id="expense-sort-order"
 						v-model="sortOrder"
 						:options="sortOrderOptions"
-						class="w-full text-sm text-ink-gray-9 bg-white border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
+						class="w-full text-sm text-ink-gray-9 bg-[var(--surface-white)] border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
 					>
 						<option
 							v-for="opt in sortOrderOptions"
@@ -286,7 +286,7 @@ async function withdraw(claim) {
 					<li
 						v-for="claim in claims"
 						:key="claim.name"
-						class="flex items-center justify-between gap-3 rounded-lg border border-outline-gray-2 bg-white px-3 py-2.5"
+						class="flex items-center justify-between gap-3 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] px-3 py-2.5"
 					>
 						<div class="min-w-0 flex flex-col">
 							<div class="truncate text-sm font-medium text-ink-gray-9 flex items-center gap-2">
