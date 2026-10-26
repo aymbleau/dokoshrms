@@ -180,8 +180,10 @@
 											: colors[shift.color as Color][200],
 									backgroundColor:
 										shift.status === 'Active'
-											? colors[shift.color as Color][50]
-											: 'white',
+											? currentTheme === 'dark'
+												? colors[shift.color as Color][800]
+												: colors[shift.color as Color][50]
+											: 'var(--surface-white)',
 								}"
 								@click="
 									shiftAssignment = shift.name;
@@ -195,7 +197,12 @@
 								</div>
 
 								<div
-									class="text-xs text-ink-gray-5 pointer-events-none space-y-1.5"
+									class="text-xs pointer-events-none space-y-1.5"
+									:class="
+										currentTheme === 'dark'
+											? 'text-ink-gray-8'
+											: 'text-ink-gray-5'
+									"
 								>
 									<div class="flex items-center space-x-1">
 										<FeatherIcon
@@ -345,6 +352,7 @@ import {
 	createResource,
 } from "frappe-ui";
 import { approveRequest, rejectRequest } from "@/data/requests";
+import { currentTheme } from "@/data/theme";
 import { Dayjs } from "dayjs";
 
 import { dayjs, raiseToast } from "./utils";
