@@ -2,7 +2,7 @@
 	<div class="rounded-lg border overflow-auto max-h-[45rem]" :class="loading && 'animate-pulse pointer-events-none'">
 		<table class="border-separate border-spacing-0">
 			<thead>
-				<tr class="sticky top-0 bg-white z-10">
+				<tr class="sticky top-0 bg-[var(--surface-white)] z-10">
 					<!-- Employee Search -->
 					<th class="p-2 border-b">
 						<Autocomplete
@@ -180,8 +180,10 @@
 											: colors[shift.color as Color][200],
 									backgroundColor:
 										shift.status === 'Active'
-											? colors[shift.color as Color][50]
-											: 'white',
+											? currentTheme === 'dark'
+												? colors[shift.color as Color][800]
+												: colors[shift.color as Color][50]
+											: 'var(--surface-white)',
 								}"
 								@click="
 									shiftAssignment = shift.name;
@@ -195,7 +197,12 @@
 								</div>
 
 								<div
-									class="text-xs text-ink-gray-5 pointer-events-none space-y-1.5"
+									class="text-xs pointer-events-none space-y-1.5"
+									:class="
+										currentTheme === 'dark'
+											? 'text-ink-gray-8'
+											: 'text-ink-gray-5'
+									"
 								>
 									<div class="flex items-center space-x-1">
 										<FeatherIcon
@@ -236,7 +243,7 @@
 							<Button
 								variant="outline"
 								icon="lucide-plus"
-								class="border-2 active:bg-white w-full"
+								class="border-2 active:bg-[var(--surface-white)] w-full"
 								:class="
 									hoveredCell.employee === employee.name &&
 									hoveredCell.date === day.date &&
@@ -345,6 +352,7 @@ import {
 	createResource,
 } from "frappe-ui";
 import { approveRequest, rejectRequest } from "@/data/requests";
+import { currentTheme } from "@/data/theme";
 import { Dayjs } from "dayjs";
 
 import { dayjs, raiseToast } from "./utils";
@@ -771,7 +779,7 @@ td {
 
 th:first-child,
 td:first-child {
-	@apply sticky left-0 max-w-64 min-w-64 bg-white border-r;
+	@apply sticky left-0 max-w-64 min-w-64 bg-[var(--surface-white)] border-r;
 }
 
 .blocked-cell {

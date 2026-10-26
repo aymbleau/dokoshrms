@@ -20,7 +20,7 @@ defineProps({
 </script>
 
 <template>
-	<div class="relative overflow-hidden rounded-2xl border border-outline-gray-2 bg-surface-white">
+	<div class="relative overflow-hidden rounded-2xl border border-outline-gray-2 bg-[var(--surface-white)]">
 		<!-- Decorative shapes -->
 		<div class="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-blue-50"></div>
 
