@@ -45,7 +45,7 @@ function openEmployee(name) {
 						class="rounded-md px-3 py-1 text-sm font-medium transition"
 						:class="
 							view === 'list'
-								? 'bg-white text-ink-gray-9 shadow-sm'
+								? 'bg-[var(--surface-white)] text-ink-gray-9 shadow-sm'
 								: 'text-ink-gray-5'
 						"
 						:aria-pressed="view === 'list'"
@@ -58,7 +58,7 @@ function openEmployee(name) {
 						class="rounded-md px-3 py-1 text-sm font-medium transition"
 						:class="
 							view === 'org'
-								? 'bg-white text-ink-gray-9 shadow-sm'
+								? 'bg-[var(--surface-white)] text-ink-gray-9 shadow-sm'
 								: 'text-ink-gray-5'
 						"
 						:aria-pressed="view === 'org'"
@@ -97,7 +97,7 @@ function openEmployee(name) {
 						:key="emp.name"
 						role="button"
 						tabindex="0"
-						class="flex cursor-pointer items-center gap-3 rounded-lg border border-outline-gray-2 bg-white p-3 transition hover:border-outline-gray-3 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+						class="flex cursor-pointer items-center gap-3 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-3 transition hover:border-outline-gray-3 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 						@click="openEmployee(emp.name)"
 						@keydown.enter.prevent="openEmployee(emp.name)"
 						@keydown.space.prevent="openEmployee(emp.name)"

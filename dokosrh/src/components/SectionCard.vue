@@ -8,7 +8,7 @@ defineProps({
 </script>
 
 <template>
-	<section class="rounded-lg border border-outline-gray-2 bg-white p-4">
+	<section class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4">
 		<div v-if="title || $slots.actions" class="flex items-center justify-between gap-3">
 			<h3 class="text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
 				{{ title }}

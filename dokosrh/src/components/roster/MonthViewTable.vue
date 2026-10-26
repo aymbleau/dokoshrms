@@ -2,7 +2,7 @@
 	<div class="rounded-lg border overflow-auto max-h-[45rem]" :class="loading && 'animate-pulse pointer-events-none'">
 		<table class="border-separate border-spacing-0">
 			<thead>
-				<tr class="sticky top-0 bg-white z-10">
+				<tr class="sticky top-0 bg-[var(--surface-white)] z-10">
 					<!-- Employee Search -->
 					<th class="p-2 border-b">
 						<Autocomplete
@@ -236,7 +236,7 @@
 							<Button
 								variant="outline"
 								icon="lucide-plus"
-								class="border-2 active:bg-white w-full"
+								class="border-2 active:bg-[var(--surface-white)] w-full"
 								:class="
 									hoveredCell.employee === employee.name &&
 									hoveredCell.date === day.date &&
@@ -771,7 +771,7 @@ td {
 
 th:first-child,
 td:first-child {
-	@apply sticky left-0 max-w-64 min-w-64 bg-white border-r;
+	@apply sticky left-0 max-w-64 min-w-64 bg-[var(--surface-white)] border-r;
 }
 
 .blocked-cell {

@@ -94,7 +94,7 @@ async function withdraw(leave) {
 					<div
 						v-for="[type, bal] in balances"
 						:key="type"
-						class="rounded-lg border border-outline-gray-2 bg-white p-4"
+						class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4"
 					>
 						<div class="truncate text-xs font-medium text-ink-gray-5" :title="type">
 							{{ __(type) }}
@@ -121,7 +121,7 @@ async function withdraw(leave) {
 					<li
 						v-for="leave in upcomingLeaves"
 						:key="leave.name"
-						class="flex items-center justify-between gap-3 rounded-lg border border-outline-gray-2 bg-white px-3 py-2.5"
+						class="flex items-center justify-between gap-3 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] px-3 py-2.5"
 					>
 						<div class="min-w-0">
 							<div class="truncate text-sm font-medium text-ink-gray-9">
@@ -157,7 +157,7 @@ async function withdraw(leave) {
 					<li
 						v-for="leave in leaves"
 						:key="leave.name"
-						class="flex items-center justify-between gap-3 rounded-lg border border-outline-gray-2 bg-white px-3 py-2.5"
+						class="flex items-center justify-between gap-3 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] px-3 py-2.5"
 					>
 						<div class="min-w-0">
 							<div class="truncate text-sm font-medium text-ink-gray-9">
