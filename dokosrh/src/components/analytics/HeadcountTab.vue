@@ -117,7 +117,7 @@ function drillDown(bucket) {
 				<SectionCard :title="__('By department')">
 					<!-- The list doubles as the drill-down affordance: a donut slice is a
 					     poor click target, so the buckets are also rendered as buttons. -->
-					<div class="h-64">
+					<div class="h-80">
 						<DonutChart :config="donutConfig(byDepartment, __('By department'))" />
 					</div>
 					<ul class="mt-2 divide-y divide-outline-gray-1">
@@ -139,7 +139,7 @@ function drillDown(bucket) {
 				</SectionCard>
 
 				<SectionCard :title="__('By contract type')">
-					<div class="h-64">
+					<div class="h-80">
 						<DonutChart
 							:config="donutConfig(byEmploymentType, __('By contract type'))"
 						/>
@@ -171,7 +171,7 @@ function drillDown(bucket) {
 						)
 					}}
 				</p>
-				<div class="h-64">
+				<div class="h-80">
 					<DonutChart :config="donutConfig(byGender, __('Gender split'))" />
 				</div>
 			</SectionCard>
