@@ -79,13 +79,13 @@ function drillDown(bucket) {
 </script>
 
 <template>
-	<div class="space-y-4">
+	<div class="min-w-0 space-y-4">
 		<div class="flex flex-wrap items-center gap-2">
 			<BFrappeLink
 				v-model="company"
 				doctype="Company"
 				:placeholder="__('All companies')"
-				class="w-64"
+				class="w-full max-w-full sm:w-64"
 			/>
 		</div>
 
@@ -102,22 +102,22 @@ function drillDown(bucket) {
 			<AreaSummaryRow :items="summaryItems" :loading="!!analytics.loading" />
 
 			<SectionCard :title="__('Movements')">
-				<div class="h-72">
+				<div class="headcount-chart h-72 min-w-0 w-full">
 					<AxisChart :config="movementConfig" />
 				</div>
 			</SectionCard>
 
 			<SectionCard :title="__('Headcount evolution')">
-				<div class="h-72">
+				<div class="headcount-chart h-72 min-w-0 w-full">
 					<AxisChart :config="headcountConfig" />
 				</div>
 			</SectionCard>
 
-			<div class="grid gap-4 md:grid-cols-2">
-				<SectionCard :title="__('By department')">
+			<div class="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2">
+				<SectionCard class="min-w-0" :title="__('By department')">
 					<!-- The list doubles as the drill-down affordance: a donut slice is a
 					     poor click target, so the buckets are also rendered as buttons. -->
-					<div class="h-64">
+					<div class="headcount-chart h-80 min-w-0 w-full">
 						<DonutChart :config="donutConfig(byDepartment, __('By department'))" />
 					</div>
 					<ul class="mt-2 divide-y divide-outline-gray-1">
@@ -138,8 +138,8 @@ function drillDown(bucket) {
 					</ul>
 				</SectionCard>
 
-				<SectionCard :title="__('By contract type')">
-					<div class="h-64">
+				<SectionCard class="min-w-0" :title="__('By contract type')">
+					<div class="headcount-chart h-80 min-w-0 w-full">
 						<DonutChart
 							:config="donutConfig(byEmploymentType, __('By contract type'))"
 						/>
@@ -171,10 +171,21 @@ function drillDown(bucket) {
 						)
 					}}
 				</p>
-				<div class="h-64">
+				<div class="headcount-chart h-80 min-w-0 w-full">
 					<DonutChart :config="donutConfig(byGender, __('Gender split'))" />
 				</div>
 			</SectionCard>
 		</template>
 	</div>
 </template>
+
+
+<style scoped>
+.headcount-chart :deep([dir="ltr"]) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+</style>
