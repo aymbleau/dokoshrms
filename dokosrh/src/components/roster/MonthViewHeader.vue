@@ -79,14 +79,19 @@ watch(
 	},
 );
 
+const departmentRoots = new Set<string>();
+
 watch(filters, (val) => {
+	const department = val.department.model?.value?.trim() || "";
+	const isAllDepartments =
+	  /^(all departments|tous les départements)(\s*-\s*.+)?$/i.test(department);
 	const newFilters = {
-		company: val.company.model?.value || "",
-		department: val.department.model?.value || "",
-		branch: val.branch.model?.value || "",
-		designation: val.designation.model?.value || "",
-		shift_type: val.shift_type.model?.value || "",
-		shift_location: val.shift_location.model?.value || "",
+	  company: val.company.model?.value || "",
+	  department: isAllDepartments ? "" : department,
+	  branch: val.branch.model?.value || "",
+	  designation: val.designation.model?.value || "",
+	  shift_type: val.shift_type.model?.value || "",
+	  shift_location: val.shift_location.model?.value || "",
 	};
 	emit("updateFilters", newFilters);
 });
@@ -112,11 +117,17 @@ const defaultCompany = createResource({
 const getFilterOptions = (field: FilterField, listFilters: { company?: string } = {}) => {
 	createListResource({
 		doctype: toTitleCase(field),
-		fields: ["name"],
+		fields: field === "department" ? ["name", "parent_department"] : ["name"],
 		filters: listFilters,
 		pageLength: 100,
 		auto: true,
-		onSuccess: (data: { name: string }[]) => {
+		onSuccess: (data: { name: string; parent_department?: string | null }[]) => {
+			if (field === "department") {
+				departmentRoots.clear();
+				data.forEach((item) => {
+					if (!item.parent_department) departmentRoots.add(item.name);
+				});
+			}
 			const value = field === "company" ? defaultCompany.data : "";
 			filters[field].model = { value };
 			filters[field].options = data.map((item) => item.name);
@@ -125,7 +136,7 @@ const getFilterOptions = (field: FilterField, listFilters: { company?: string } 
 			raiseToast("error", error.messages[0]);
 		},
 	});
-};
+	};
 
 /* FOR TRANSLATIONS */
 /*

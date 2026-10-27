@@ -416,7 +416,15 @@ class TestDokosRHVisibility(FrappeTestCase):
 		names = {e["name"] for e in get_employees()}
 		self.assertTrue({self.mgr, self.rep1, self.rep2, self.other, self.hr} <= names)
 
-	# -- drill-down authorisation -------------------------------------------
+	def test_get_employees_applies_filters(self):
+		frappe.set_user(self.hr_user)
+		self.assertEqual(get_employees({"status": "Inactive"}), [])
+
+	def test_get_employees_rejects_invalid_filter(self):
+		frappe.set_user(self.hr_user)
+		with self.assertRaises(frappe.PermissionError):get_employees({"name": self.other})
+
+    # -- drill-down authorisation -------------------------------------------
 
 	def test_assert_can_view_subordinate(self):
 		frappe.set_user(self.mgr_user)

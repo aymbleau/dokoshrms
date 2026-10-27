@@ -1150,19 +1150,36 @@ _DIRECTORY_FIELDS = (
 
 
 @frappe.whitelist()
-def get_employees() -> list[dict]:
-	"""Employees visible to the session user (self + managed subtree; all for HR/Admin)."""
-	visible = _visible_employee_names()
-	filters = {} if visible is None else {"name": ["in", visible]}
-	return frappe.get_list(
-		"Employee",
-		fields=list(_DIRECTORY_FIELDS),
-		filters=filters,
-		limit=999999,
-		ignore_permissions=True,  # access control is the visibility filter above
-		order_by="employee_name asc",
-	)
+def get_employees(filters: dict | str | None = None) -> list[dict]:
+    """Employees visible to the session user, optionally narrowed by Employee filters."""
+    if isinstance(filters, str):
+        filters = frappe.parse_json(filters)
 
+    if filters is None:
+        filters = {}
+    if not isinstance(filters, dict):
+        frappe.throw("Invalid employee filters", frappe.PermissionError)
+
+    filters = {key: value for key, value in filters.items() if value not in (None, "")}
+
+    # Reuse the roster allow-list to reject unsupported Employee fields.
+    from hrms.api.roster import _validate_employee_filters
+
+    _validate_employee_filters(filters)
+
+    visible = _visible_employee_names()
+    query_filters = dict(filters)
+    if visible is not None:
+        query_filters["name"] = ["in", visible]
+
+    return frappe.get_list(
+        "Employee",
+        fields=list(_DIRECTORY_FIELDS),
+        filters=query_filters,
+        limit=999999,
+        ignore_permissions=True,  # access control is the visibility filter above
+        order_by="employee_name asc",
+    )
 
 _ORG_NODE_FIELDS = (
 	"name as id",
