@@ -685,6 +685,15 @@ def make_fixtures():
 	make_records(records)
 
 
+# @dokos: shared by the 3 standard Leave Application Notifications (upstream PR #5178).
+LEAVE_APPLICATION_EMAIL_TEMPLATE = "Leave Application Notification"
+# @dokos: subject translated at render time, like the pre-#5178 per-template subjects were.
+LEAVE_APPLICATION_EMAIL_SUBJECT = (
+	'{{ _("Leave Application") }} {{ name }}: '
+	'{{ _("Pending Approval") if status == "Open" else _(status) }}'
+)
+
+
 def setup_notifications():
 	base_path = frappe.get_app_path("hrms", "hr", "doctype")
 
@@ -695,18 +704,11 @@ def setup_notifications():
 	records = [
 		{
 			"doctype": "Email Template",
-			"name": _("Leave Approval Notification"),
+			# @dokos: untranslated name — the 3 standard Leave Application Notifications link
+			# to it by this exact name, so a translated name (fr sites) breaks every send.
+			"name": LEAVE_APPLICATION_EMAIL_TEMPLATE,
 			"response": response,
-			"subject": _("Leave Approval Notification"),
-			"owner": frappe.session.user,
-		}
-	]
-	records += [
-		{
-			"doctype": "Email Template",
-			"name": _("Leave Status Notification"),
-			"response": response,
-			"subject": _("Leave Status Notification"),
+			"subject": LEAVE_APPLICATION_EMAIL_SUBJECT,
 			"owner": frappe.session.user,
 		}
 	]
@@ -757,8 +759,6 @@ def setup_notifications():
 def update_hr_defaults():
 	hr_settings = frappe.get_doc("HR Settings")
 	hr_settings.emp_created_by = "Naming Series"
-	hr_settings.leave_approval_notification_template = _("Leave Approval Notification")
-	hr_settings.leave_status_notification_template = _("Leave Status Notification")
 
 	hr_settings.send_interview_reminder = 1
 	hr_settings.interview_reminder_template = _("Interview Reminder")

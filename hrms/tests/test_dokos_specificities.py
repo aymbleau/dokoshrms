@@ -20,6 +20,13 @@ Expense Claim
   + inline // @dokos in dokosrh/src/data/statusColors.js
 
 Leave Application
+- Leave notifications (upstream PR #5178, ft-pr-5178 / MR !3023, moved to 3 standard
+  Notifications on one shared Email Template): (1) the shared template keeps the fork card
+  layout (c0b9826b10) and gains a Cancelled branch; (2) the template is created under its
+  untranslated name, the one the Notifications link to, and its subject is translated at
+  render time; (3) the upgrade patch treats every default the fork shipped as
+  *not customized* and also cleans the old templates under their translated names
+  -> HERE (TestLeaveNotificationTemplateDokos, TestLeaveNotificationMigrationDokos)
 - get_number_of_leave_days routes through the regional hook (FR jours ouvrables/ouvrés
   bookend counting) instead of a naive date_diff  -> HERE (TestLeaveDaysRegionalHookDokos)
 - LeaveApplication.validate_leave_overlap delegates to the module-level @allow_regional
@@ -174,6 +181,12 @@ setup.py app-install hooks
   Insights-dashboards port ft-pr-5320 (MR !2845) resolved its conflict by keeping upstream's
   shape, dropping the lms/helpdesk branches and stranding `setup_hr_desk()` behind the
   `return` (F821)  -> HERE (TestAfterAppInstallDokos)
+
+/dokosrh settings screens
+- every field a `kind: "single"` section lists must exist on that Single. Ports that remove
+  settings fields upstream (ft-pr-5178 dropped send_leave_notification and
+  leave_approval_notification_template from HR Settings) never touch dokosrh/src/data/config.js
+  -> HERE (TestDokosRHSingleSettingsFieldsDokos)
 
 hooks.py apps screen
 - add_to_apps_screen keeps the Dokos HR branding (dokos-hr-logo.svg, title "HR") and
@@ -1281,3 +1294,137 @@ class TestExpenseClaimDecisionScopeFlagDokos(FrappeTestCase):
 		claim, (p1, p2, p3) = self._claim(is_new=True)
 		with p1, p2, p3, self.assertRaises(frappe.PermissionError):
 			claim.validate_employee_scope()
+
+
+LEAVE_EMAIL_TEMPLATE_PATH = os.path.join(
+	os.path.dirname(hrms.__file__),
+	"hr",
+	"doctype",
+	"leave_application",
+	"leave_application_email_template.html",
+)
+
+
+def render_leave_email(status, lang="en"):
+	from hrms.setup import LEAVE_APPLICATION_EMAIL_SUBJECT
+
+	context = {
+		"name": "HR-LAP-TEST-0001",
+		"status": status,
+		"employee_name": "Jeanne Martin",
+		"leave_type": "Congés payés",
+		"from_date": "2026-11-02",
+		"to_date": "2026-11-06",
+		"total_leave_days": 5,
+		"description": "",
+	}
+	previous_lang = frappe.local.lang
+	frappe.local.lang = lang
+	try:
+		body = frappe.render_template(frappe.read_file(LEAVE_EMAIL_TEMPLATE_PATH), context)
+		subject = frappe.render_template(LEAVE_APPLICATION_EMAIL_SUBJECT, context)
+	finally:
+		frappe.local.lang = previous_lang
+	return subject, body
+
+
+class TestLeaveNotificationTemplateDokos(FrappeTestCase):
+	"""@dokos: the shared Leave Application email keeps the fork layout and stays French-safe."""
+
+	def test_template_keeps_the_fork_card_layout(self):
+		_subject, body = render_leave_email("Approved")
+		self.assertIn("View Leave Application", body)
+		self.assertIn("#e6f5ec", body, "fork status badge colours are gone — template clobbered")
+
+	def test_cancellation_has_its_own_wording(self):
+		_subject, body = render_leave_email("Cancelled")
+		self.assertIn("Leave Application Cancelled", body)
+		self.assertNotIn("awaiting review", body)
+
+	def test_subject_is_translated_at_render_time(self):
+		subject, _body = render_leave_email("Cancelled", lang="fr")
+		self.assertEqual(subject, "Demande de congés HR-LAP-TEST-0001: Annulé")
+
+	def test_template_name_matches_the_notifications_and_is_not_translated(self):
+		import hrms.setup as hrms_setup
+
+		with (
+			patch.object(hrms_setup, "_", lambda message: f"[fr] {message}"),
+			patch.object(hrms_setup, "make_records") as make_records,
+		):
+			hrms_setup.setup_notifications()
+
+		names = {record["name"] for record in make_records.call_args.args[0]}
+		self.assertIn(hrms_setup.LEAVE_APPLICATION_EMAIL_TEMPLATE, names)
+
+		notification_dir = os.path.join(os.path.dirname(hrms.__file__), "hr", "notification")
+		for notification in (
+			"leave_application_pending_approval",
+			"leave_application_status_update",
+			"leave_application_cancelled",
+		):
+			with open(os.path.join(notification_dir, notification, f"{notification}.json")) as f:
+				self.assertEqual(json.load(f)["email_template"], hrms_setup.LEAVE_APPLICATION_EMAIL_TEMPLATE)
+
+
+class TestLeaveNotificationMigrationDokos(FrappeTestCase):
+	"""@dokos: the #5178 upgrade patch must not mistake the fork defaults for customizations.
+
+	Otherwise every dokos site gets "(Custom)" clones on the old templates and the standard
+	Notifications disabled.
+	"""
+
+	def _insert_template(self, response):
+		return frappe.get_doc(
+			{
+				"doctype": "Email Template",
+				"name": f"Dokos legacy leave template {frappe.generate_hash(length=8)}",
+				"subject": "Leave Approval Notification",
+				"response": response,
+			}
+		).insert(ignore_permissions=True)
+
+	def test_every_fork_default_is_not_customized(self):
+		from hrms.patches.v16_0 import migrate_leave_notification_customizations as patch_module
+
+		legacy_dir = patch_module.DOKOS_LEGACY_TEMPLATES_DIR
+		filenames = sorted(f for f in os.listdir(legacy_dir) if f.endswith(".html"))
+		self.assertEqual(len(filenames), 3)
+
+		for filename in filenames:
+			template = self._insert_template(frappe.read_file(os.path.join(legacy_dir, filename)))
+			self.assertFalse(patch_module.is_customized(template.name), filename)
+
+		edited = self._insert_template("<p>Our own leave email</p>")
+		self.assertTrue(patch_module.is_customized(edited.name))
+
+	def test_old_templates_are_cleaned_under_their_french_names(self):
+		from hrms.patches.v16_0 import migrate_leave_notification_customizations as patch_module
+
+		with patch.object(frappe.db, "get_single_value", return_value="fr"):
+			names = patch_module.get_old_default_template_names()
+
+		self.assertIn("Leave Approval Notification", names)
+		self.assertIn("Notification d'approbation de congés", names)
+		self.assertIn("Notification de statut des congés", names)
+
+
+class TestDokosRHSingleSettingsFieldsDokos(FrappeTestCase):
+	"""@dokos: /dokosrh settings sections only list fields that exist on their Single."""
+
+	def test_single_sections_list_existing_fields(self):
+		path = os.path.join(
+			os.path.dirname(os.path.dirname(hrms.__file__)), "dokosrh", "src", "data", "config.js"
+		)
+		with open(path, encoding="utf-8") as f:
+			source = f.read()
+
+		sections = re.findall(r'kind: "single",\s*doctype: "([^"]+)",\s*fields: \[(.*?)\]', source, re.S)
+		self.assertTrue(sections, "no single settings section found in dokosrh/src/data/config.js")
+		for doctype, fields in sections:
+			meta = frappe.get_meta(doctype)
+			for fieldname in re.findall(r'"(\w+)"', fields):
+				self.assertTrue(
+					meta.has_field(fieldname),
+					f"dokosrh/src/data/config.js lists {doctype}.{fieldname}, which no longer exists",
+				)

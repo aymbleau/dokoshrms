@@ -1,3 +1,6 @@
+{#- @dokos: fork card layout, kept over upstream's plain table (c0b9826b10). Since
+    upstream PR #5178 this one template serves the 3 standard Notifications: pending
+    approval (Open), status update (Approved/Rejected) and cancellation (Cancelled). -#}
 {% if status == "Approved" %}
   {% set status_color = "#1a7f4b" %}
   {% set status_bg = "#e6f5ec" %}
@@ -8,6 +11,11 @@
   {% set status_bg = "#fef2f2" %}
   {% set status_border = "#fca5a5" %}
   {% set header_color = "#b91c1c" %}
+{% elif status == "Cancelled" %}
+  {% set status_color = "#4b5563" %}
+  {% set status_bg = "#f3f4f6" %}
+  {% set status_border = "#d1d5db" %}
+  {% set header_color = "#4b5563" %}
 {% else %}
   {% set status_color = "#b45309" %}
   {% set status_bg = "#fffbeb" %}
@@ -27,6 +35,7 @@
             <p style="margin: 0; color: #ffffff; font-size: 20px; font-weight: 700; line-height: 1.25;">
               {% if status == "Approved" %}{{ _("Your leave has been approved") }}
               {% elif status == "Rejected" %}{{ _("Your leave has been rejected") }}
+              {% elif status == "Cancelled" %}{{ _("Leave Application Cancelled") }}
               {% else %}{{ _("Leave application submitted") }}{% endif %}
             </p>
           </td>
@@ -48,6 +57,8 @@
             <p style="margin: 0 0 22px; font-size: 14px; color: #4b5563; line-height: 1.6;">{{ _("We are pleased to inform you that your leave request has been approved. The details are listed below.") }}</p>
             {% elif status == "Rejected" %}
             <p style="margin: 0 0 22px; font-size: 14px; color: #4b5563; line-height: 1.6;">{{ _("We regret to inform you that your leave request could not be approved. Please contact your manager or HR team for further information.") }}</p>
+            {% elif status == "Cancelled" %}
+            <p style="margin: 0 0 22px; font-size: 14px; color: #4b5563; line-height: 1.6;">{{ _("Your leave request has been cancelled. The details are listed below.") }}</p>
             {% else %}
             <p style="margin: 0 0 22px; font-size: 14px; color: #4b5563; line-height: 1.6;">{{ _("Your leave request has been successfully submitted and is awaiting review by your leave approver.") }}</p>
             {% endif %}

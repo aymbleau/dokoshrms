@@ -27077,3 +27077,15 @@ msgstr "En attente de validation"
 #: dokosrh/src/data/areas/expenses.js
 msgid "Validation"
 msgstr "Validation"
+
+#: hrms/hr/doctype/leave_application/leave_application_email_template.html
+msgid "Leave Application Cancelled"
+msgstr "Demande de congés annulée"
+
+#: hrms/hr/doctype/leave_application/leave_application_email_template.html
+msgid "Your leave request has been cancelled. The details are listed below."
+msgstr "Votre demande de congés a été annulée. Vous en trouverez le détail ci-dessous."
+
+#: hrms/setup.py
+msgid "Pending Approval"
+msgstr "En attente d'approbation"

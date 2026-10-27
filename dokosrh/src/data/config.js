@@ -26,14 +26,18 @@ export const configCategories = [
 			{
 				key: "leave-type",
 				label: __("Types de congés"),
-				description: __("Définit chaque type de congé (annual, maladie, RTT…) et ses règles."),
+				description: __(
+					"Définit chaque type de congé (annual, maladie, RTT…) et ses règles.",
+				),
 				kind: "config-master",
 				doctype: "Leave Type",
 			},
 			{
 				key: "leave-period",
 				label: __("Périodes de congés"),
-				description: __("Les fenêtres de dates sur lesquelles les congés sont comptabilisés."),
+				description: __(
+					"Les fenêtres de dates sur lesquelles les congés sont comptabilisés.",
+				),
 				kind: "config-master",
 				doctype: "Leave Period",
 			},
@@ -47,7 +51,9 @@ export const configCategories = [
 			{
 				key: "leave-block-list",
 				label: __("Jours bloqués"),
-				description: __("Dates pendant lesquelles certains types de congés sont interdits."),
+				description: __(
+					"Dates pendant lesquelles certains types de congés sont interdits.",
+				),
 				kind: "config-master",
 				doctype: "Leave Block List",
 			},
@@ -134,7 +140,9 @@ export const configCategories = [
 		label: __("Évaluation"),
 		icon: ClipboardCheck,
 		title: __("Évaluation"),
-		description: __("Modèles d'entretiens annuels, cycles, objectifs et critères de feedback."),
+		description: __(
+			"Modèles d'entretiens annuels, cycles, objectifs et critères de feedback.",
+		),
 		sections: [
 			{
 				key: "appraisal-template",
@@ -208,8 +216,6 @@ export const configCategories = [
 				doctype: "HR Settings",
 				fields: [
 					"leave_approver_mandatory_in_leave_application",
-					"leave_approval_notification_template",
-					"send_leave_notification",
 					"restrict_backdated_leave_application",
 					"auto_leave_encashment",
 					"expense_approver_mandatory_in_expense_claim",
