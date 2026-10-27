@@ -118,6 +118,7 @@ const updateFilters = (newFilters: EmployeeFilters & ShiftFilters) => {
 
 const employees = createResource({
 	url: "hrms.api.dokosrh.get_employees",
+	makeParams: () => ({ filters: { ...employeeFilters } }),
 	auto: true,
 	onSuccess(data: Array<{ company?: string }>) {
 		isCompanySelected.value = true;
