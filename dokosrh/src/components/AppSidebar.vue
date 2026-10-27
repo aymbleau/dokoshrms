@@ -1,6 +1,6 @@
 <script setup>
-import { computed } from "vue";
-import { BSidebarLink, BSidebarBrand } from "dokos-ui";
+import { computed, ref } from "vue";
+import { BSidebarLink, BSidebarBrand, BIcon } from "dokos-ui";
 
 import { session } from "@/data/session";
 import { useUserMenu } from "@/data/userMenu";
@@ -47,9 +47,38 @@ const visibleSections = computed(() =>
 		return s.visible ? s.visible(session) : true;
 	}),
 );
+
+const mobileMenuOpen = ref(false);
+
+const mobileLinks = computed(() => {
+        const links = [];
+
+        function addLink(item) {
+                if (item?.route) links.push(item);
+        }
+
+        for (const entry of visibleSections.value) {
+                if (isLink(entry)) {
+                        addLink(entry);
+                } else if (isGroup(entry)) {
+                        entry.items?.forEach(addLink);
+                } else if (isSection(entry)) {
+                        for (const child of entry.groups || []) {
+                                if (isLink(child)) {
+                                        addLink(child);
+                                } else {
+                                        child.items?.forEach(addLink);
+                                }
+                        }
+                }
+        }
+
+        return links;
+});
 </script>
 
 <template>
+        <div class="hidden md:contents">
 
 	<!-- ========================================================= -->
 	<!-- BRAND                                                     -->
@@ -186,5 +215,79 @@ const visibleSections = computed(() =>
 		</AppSidebarGroup>
 
 	</template>
+
+
+        </div>
+
+        <!-- Barre de navigation mobile -->
+        <div class="relative flex flex-1 items-stretch justify-around gap-1 md:hidden">
+                <RouterLink
+                        :to="{ name: 'Home' }"
+                        class="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-xs text-ink-gray-7 hover:bg-surface-gray-2"
+                        aria-label="Accueil"
+                >
+                        <BIcon name="lucide-home" class="size-5" />
+                        <span>Accueil</span>
+                </RouterLink>
+
+                <RouterLink
+                        :to="{ name: 'MyLeave' }"
+                        class="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-xs text-ink-gray-7 hover:bg-surface-gray-2"
+                        aria-label="Mon espace"
+                >
+                        <BIcon name="lucide-user" class="size-5" />
+                        <span>Mon espace</span>
+                </RouterLink>
+
+                <button
+                        type="button"
+                        class="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-xs text-ink-gray-7 hover:bg-surface-gray-2"
+                        :aria-expanded="mobileMenuOpen"
+                        aria-controls="dokosrh-mobile-menu"
+                        :aria-label="mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'"
+                        @click="mobileMenuOpen = !mobileMenuOpen"
+                >
+                        <BIcon
+                                :name="mobileMenuOpen ? 'lucide-x' : 'lucide-menu'"
+                                class="size-5"
+                        />
+                        <span>Menu</span>
+                </button>
+
+                <div
+                        v-if="mobileMenuOpen"
+                        id="dokosrh-mobile-menu"
+                        class="fixed inset-x-2 bottom-16 z-50 max-h-[70dvh] overflow-y-auto rounded-xl border border-outline-gray-2 bg-surface-base p-3 shadow-xl md:hidden"
+                >
+                        <div class="mb-2 flex items-center justify-between px-2">
+                                <span class="font-semibold text-ink-gray-9">Menu</span>
+                                <button
+                                        type="button"
+                                        class="rounded p-2 hover:bg-surface-gray-2"
+                                        aria-label="Fermer le menu"
+                                        @click="mobileMenuOpen = false"
+                                >
+                                        <BIcon name="lucide-x" class="size-5" />
+                                </button>
+                        </div>
+
+                        <nav aria-label="Navigation mobile" class="flex flex-col gap-1">
+                                <RouterLink
+                                        v-for="(item, index) in mobileLinks"
+                                        :key="`${String(item.route.name)}-${index}`"
+                                        :to="item.route"
+                                        class="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm text-ink-gray-8 hover:bg-surface-gray-2"
+                                        @click="mobileMenuOpen = false"
+                                >
+                                        <BIcon
+                                                v-if="item.icon"
+                                                :name="item.icon"
+                                                class="size-5 shrink-0"
+                                        />
+                                        <span>{{ item.label }}</span>
+                                </RouterLink>
+                        </nav>
+                </div>
+        </div>
 
 </template>
