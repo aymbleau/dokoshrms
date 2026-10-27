@@ -1,9 +1,12 @@
+import os
 import re
 
 import frappe
 from frappe.email.doctype.notification.notification import clear_notification_cache
 from frappe.utils import cint
 from frappe.utils.html_utils import sanitize_html
+
+from hrms.setup import LEAVE_APPLICATION_EMAIL_SUBJECT, LEAVE_APPLICATION_EMAIL_TEMPLATE
 
 # Pre-refactor default content, used to detect if a site customized it.
 ORIGINAL_EMAIL_CONTENT = """<h1>Leave Application Notification</h1>
@@ -37,10 +40,14 @@ ORIGINAL_EMAIL_CONTENT = """<h1>Leave Application Notification</h1>
 	<br><br>
 	<a class="btn btn-primary" href="{{ doc_link }}" target="_blank">{{ _('Open Now') }}</a>"""
 
-SHARED_TEMPLATE_NAME = "Leave Application Notification"
-SHARED_TEMPLATE_SUBJECT = (
-	'Leave Application {% if status == "Open" %}Pending Approval{% else %}{{ status }}{% endif %}: {{ name }}'
-)
+# @dokos: the fork shipped its own defaults (translated table, then dated table, then the
+# card layout of c0b9826b10). Comparing only with upstream's default flags every dokos site
+# as customized: it clones "(Custom)" notifications on the old templates and disables the
+# standard ones.
+DOKOS_LEGACY_TEMPLATES_DIR = os.path.join(os.path.dirname(__file__), "dokos_legacy_leave_email_templates")
+
+SHARED_TEMPLATE_NAME = LEAVE_APPLICATION_EMAIL_TEMPLATE  # @dokos
+SHARED_TEMPLATE_SUBJECT = LEAVE_APPLICATION_EMAIL_SUBJECT  # @dokos
 
 OLD_DEFAULT_TEMPLATES = ("Leave Approval Notification", "Leave Status Notification")
 
@@ -110,9 +117,27 @@ def is_customized(template_name):
 
 	# sanitize_html() alters saved content (adds <tbody>, rel="noopener"...) but not inter-tag
 	# whitespace, so sanitize both sides then normalize whitespace too before comparing.
-	response = frappe.db.get_value("Email Template", template_name, "response") or ""
-	canonical_original = sanitize_html(ORIGINAL_EMAIL_CONTENT, linkify=True)
-	return normalize(response) != normalize(canonical_original)
+	response = normalize(frappe.db.get_value("Email Template", template_name, "response") or "")
+	return all(
+		response != normalize(sanitize_html(default, linkify=True)) for default in get_default_contents()
+	)
+
+
+def get_default_contents():
+	# @dokos: upstream's default plus every default the fork shipped
+	defaults = [ORIGINAL_EMAIL_CONTENT]
+	for filename in sorted(os.listdir(DOKOS_LEGACY_TEMPLATES_DIR)):
+		if filename.endswith(".html"):
+			defaults.append(frappe.read_file(os.path.join(DOKOS_LEGACY_TEMPLATES_DIR, filename)))
+	return defaults
+
+
+def get_old_default_template_names():
+	# @dokos: setup_notifications() created the old templates under translated names
+	lang = frappe.db.get_single_value("System Settings", "language") or "en"
+	names = set(OLD_DEFAULT_TEMPLATES)
+	names.update(frappe._(name, lang=lang) for name in OLD_DEFAULT_TEMPLATES)
+	return sorted(names)
 
 
 def normalize(html):
@@ -137,7 +162,7 @@ def clone_with_custom_template(notification_name, template_name, enabled):
 
 
 def delete_unused_default_templates():
-	for template_name in OLD_DEFAULT_TEMPLATES:
+	for template_name in get_old_default_template_names():  # @dokos
 		if not frappe.db.exists("Email Template", template_name):
 			continue
 		if is_customized(template_name):

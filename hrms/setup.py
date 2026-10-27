@@ -685,6 +685,15 @@ def make_fixtures():
 	make_records(records)
 
 
+# @dokos: shared by the 3 standard Leave Application Notifications (upstream PR #5178).
+LEAVE_APPLICATION_EMAIL_TEMPLATE = "Leave Application Notification"
+# @dokos: subject translated at render time, like the pre-#5178 per-template subjects were.
+LEAVE_APPLICATION_EMAIL_SUBJECT = (
+	'{{ _("Leave Application") }} {{ name }}: '
+	'{{ _("Pending Approval") if status == "Open" else _(status) }}'
+)
+
+
 def setup_notifications():
 	base_path = frappe.get_app_path("hrms", "hr", "doctype")
 
@@ -695,12 +704,11 @@ def setup_notifications():
 	records = [
 		{
 			"doctype": "Email Template",
-			"name": _("Leave Application Notification"),
+			# @dokos: untranslated name — the 3 standard Leave Application Notifications link
+			# to it by this exact name, so a translated name (fr sites) breaks every send.
+			"name": LEAVE_APPLICATION_EMAIL_TEMPLATE,
 			"response": response,
-			"subject": (
-				'Leave Application {% if status == "Open" %}Pending Approval'
-				"{% else %}{{ status }}{% endif %}: {{ name }}"
-			),
+			"subject": LEAVE_APPLICATION_EMAIL_SUBJECT,
 			"owner": frappe.session.user,
 		}
 	]

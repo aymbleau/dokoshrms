@@ -1,35 +1,151 @@
-{% if status == "Open" %}
-<h2>{{ _("Leave Application Pending Approval") }}</h2>
+{#- @dokos: fork card layout, kept over upstream's plain table (c0b9826b10). Since
+    upstream PR #5178 this one template serves the 3 standard Notifications: pending
+    approval (Open), status update (Approved/Rejected) and cancellation (Cancelled). -#}
+{% if status == "Approved" %}
+  {% set status_color = "#1a7f4b" %}
+  {% set status_bg = "#e6f5ec" %}
+  {% set status_border = "#a3d9b8" %}
+  {% set header_color = "#1a7f4b" %}
+{% elif status == "Rejected" %}
+  {% set status_color = "#b91c1c" %}
+  {% set status_bg = "#fef2f2" %}
+  {% set status_border = "#fca5a5" %}
+  {% set header_color = "#b91c1c" %}
 {% elif status == "Cancelled" %}
-<h2>{{ _("Leave Application Cancelled") }}</h2>
+  {% set status_color = "#4b5563" %}
+  {% set status_bg = "#f3f4f6" %}
+  {% set status_border = "#d1d5db" %}
+  {% set header_color = "#4b5563" %}
 {% else %}
-<h2>{{ _("Your Leave Application has been") }} {{ status }}</h2>
+  {% set status_color = "#b45309" %}
+  {% set status_bg = "#fffbeb" %}
+  {% set status_border = "#fcd34d" %}
+  {% set header_color = "#2490EF" %}
 {% endif %}
 
-	<table class="table table-bordered small" style="max-width: 500px;">
-		<tr>
-			<td>Employee</td>
-			<td>{{employee_name}}</td>
-		</tr>
-		<tr>
-			<td>Leave Type</td>
-			<td>{{leave_type}}</td>
-		</tr>
-		<tr>
-			<td>From Date</td>
-			<td>{{from_date}}</td>
-		</tr>
-		<tr>
-			<td>To Date</td>
-			<td>{{to_date}}</td>
-		</tr>
-		<tr>
-			<td>Status</td>
-			<td>{{status}}</td>
-		</tr>
-	</table>
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+  <tr>
+    <td>
 
-	{% set doc_link = frappe.utils.get_url_to_form('Leave Application', name) %}
+      <!-- Header bar -->
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 0;">
+        <tr>
+          <td style="background-color: {{ header_color }}; border-radius: 8px 8px 0 0; padding: 24px 28px;">
+            <p style="margin: 0 0 4px; color: rgba(255,255,255,0.75); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">{{ _("Leave Application") }}</p>
+            <p style="margin: 0; color: #ffffff; font-size: 20px; font-weight: 700; line-height: 1.25;">
+              {% if status == "Approved" %}{{ _("Your leave has been approved") }}
+              {% elif status == "Rejected" %}{{ _("Your leave has been rejected") }}
+              {% elif status == "Cancelled" %}{{ _("Leave Application Cancelled") }}
+              {% else %}{{ _("Leave application submitted") }}{% endif %}
+            </p>
+          </td>
+        </tr>
+      </table>
 
-	<br><br>
-	<a class="btn btn-primary" href="{{ doc_link }}" target="_blank">{{ _('View Leave') }}</a>
+      <!-- Body card -->
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 8px 8px;">
+        <tr>
+          <td style="padding: 28px;">
+
+            <!-- Greeting -->
+            <p style="margin: 0 0 18px; font-size: 15px; color: #374151; line-height: 1.5;">
+              {{ _("Dear") }} <strong style="color: #111827;">{{ employee_name }}</strong>,
+            </p>
+
+            <!-- Status message -->
+            {% if status == "Approved" %}
+            <p style="margin: 0 0 22px; font-size: 14px; color: #4b5563; line-height: 1.6;">{{ _("We are pleased to inform you that your leave request has been approved. The details are listed below.") }}</p>
+            {% elif status == "Rejected" %}
+            <p style="margin: 0 0 22px; font-size: 14px; color: #4b5563; line-height: 1.6;">{{ _("We regret to inform you that your leave request could not be approved. Please contact your manager or HR team for further information.") }}</p>
+            {% elif status == "Cancelled" %}
+            <p style="margin: 0 0 22px; font-size: 14px; color: #4b5563; line-height: 1.6;">{{ _("Your leave request has been cancelled. The details are listed below.") }}</p>
+            {% else %}
+            <p style="margin: 0 0 22px; font-size: 14px; color: #4b5563; line-height: 1.6;">{{ _("Your leave request has been successfully submitted and is awaiting review by your leave approver.") }}</p>
+            {% endif %}
+
+            <!-- Details card -->
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 22px;">
+              <tr>
+                <td style="padding: 18px 22px;">
+
+                  <!-- Leave type -->
+                  <p style="margin: 0 0 2px; font-size: 11px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.8px;">{{ _("Leave Type") }}</p>
+                  <p style="margin: 0 0 14px; font-size: 16px; font-weight: 700; color: #111827;">{{ leave_type }}</p>
+
+                  <!-- Divider -->
+                  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 14px;"><tr><td style="border-top: 1px solid #e2e8f0; font-size: 0; line-height: 0;">&nbsp;</td></tr></table>
+
+                  <!-- Dates -->
+                  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td width="50%" style="padding-right: 10px; vertical-align: top;">
+                        <p style="margin: 0 0 2px; font-size: 11px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.8px;">{{ _("From") }}</p>
+                        <p style="margin: 0; font-size: 15px; font-weight: 600; color: #111827;">{{ frappe.utils.format_date(from_date) }}</p>
+                      </td>
+                      <td width="50%" style="padding-left: 10px; vertical-align: top; border-left: 1px solid #e2e8f0;">
+                        <p style="margin: 0 0 2px; font-size: 11px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.8px;">{{ _("To") }}</p>
+                        <p style="margin: 0; font-size: 15px; font-weight: 600; color: #111827;">{{ frappe.utils.format_date(to_date) }}</p>
+                      </td>
+                    </tr>
+                  </table>
+
+                  {% if total_leave_days %}
+                  <!-- Divider -->
+                  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 14px 0;"><tr><td style="border-top: 1px solid #e2e8f0; font-size: 0; line-height: 0;">&nbsp;</td></tr></table>
+
+                  <!-- Duration -->
+                  <p style="margin: 0 0 2px; font-size: 11px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.8px;">{{ _("Duration") }}</p>
+                  <p style="margin: 0; font-size: 15px; font-weight: 600; color: #111827;">{{ total_leave_days }} {{ _("day(s)") }}</p>
+                  {% endif %}
+
+                </td>
+              </tr>
+            </table>
+
+            <!-- Status badge -->
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 22px;">
+              <tr>
+                <td align="center">
+                  <span style="display: inline-block; background-color: {{ status_bg }}; color: {{ status_color }}; border: 1px solid {{ status_border }}; font-size: 12px; font-weight: 700; padding: 5px 18px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.8px;">{{ _(status) }}</span>
+                </td>
+              </tr>
+            </table>
+
+            {% if description %}
+            <!-- Reason -->
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 22px;">
+              <tr>
+                <td style="background-color: #fffbeb; border-left: 3px solid #fcd34d; padding: 10px 14px; border-radius: 0 4px 4px 0;">
+                  <p style="margin: 0 0 3px; font-size: 11px; font-weight: 600; color: #92400e; text-transform: uppercase; letter-spacing: 0.8px;">{{ _("Reason") }}</p>
+                  <p style="margin: 0; font-size: 13px; color: #374151; line-height: 1.5;">{{ description }}</p>
+                </td>
+              </tr>
+            </table>
+            {% endif %}
+
+            <!-- CTA button -->
+            {% set doc_link = frappe.utils.get_url_to_form('Leave Application', name) %}
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center">
+                  <a href="{{ doc_link }}" target="_blank" style="display: inline-block; background-color: #2490EF; color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 12px 30px; border-radius: 6px; letter-spacing: 0.3px;">{{ _("View Leave Application") }}</a>
+                </td>
+              </tr>
+            </table>
+
+          </td>
+        </tr>
+      </table>
+
+      <!-- Footer note -->
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td style="padding: 14px 0 0; text-align: center;">
+            <p style="margin: 0; font-size: 12px; color: #9ca3af; line-height: 1.5;">{{ _("This is an automated message. Please do not reply to this email.") }}</p>
+          </td>
+        </tr>
+      </table>
+
+    </td>
+  </tr>
+</table>
