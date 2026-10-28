@@ -176,6 +176,36 @@ def get_holiday_list_ranges_for_employees(
 	return employee_holiday_list_ranges
 
 
+def get_dates_without_holiday_list(
+	employee: str, start_date: date | str, end_date: date | str
+) -> list[tuple[date, date]]:
+	"""
+	Periods of [start_date, end_date] outside the dates of the employee's holiday lists.
+
+	An assignment stays in effect until the next one, so a list assigned for one year still
+	resolves for the next year, but holds none of its holidays.
+	"""
+	start_date, end_date = getdate(start_date), getdate(end_date)
+	holiday_list_ranges = get_holiday_list_ranges_for_employee(
+		employee, start_date, end_date, raise_exception=False
+	)
+	if not holiday_list_ranges:
+		return [(start_date, end_date)]
+
+	uncovered = []
+	for holiday_list_range in holiday_list_ranges:
+		range_start, range_end = getdate(holiday_list_range.from_date), getdate(holiday_list_range.to_date)
+		list_start, list_end = frappe.get_cached_value(
+			"Holiday List", holiday_list_range.holiday_list, ["from_date", "to_date"]
+		)
+		if range_start < getdate(list_start):
+			uncovered.append((range_start, min(range_end, add_days(list_start, -1))))
+		if range_end > getdate(list_end):
+			uncovered.append((max(range_start, add_days(list_end, 1)), range_end))
+
+	return uncovered
+
+
 def fill_uncovered_dates_with_assigned_holiday_list(
 	ranges: list[dict],
 	employee_assignments: list[dict],
