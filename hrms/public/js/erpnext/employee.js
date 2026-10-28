@@ -241,6 +241,16 @@ frappe.ui.form.on("Employee", {
 				};
 			});
 		}
+		frm.set_query("expense_claim_payable_account", function () {
+			return {
+				filters: {
+					report_type: "Balance Sheet",
+					account_type: "Payable",
+					company: frm.doc.company,
+					is_group: 0,
+				},
+			};
+		});
 		frm.set_df_property("holiday_list", "hidden", 1);
 
 		// hide naming series field based on hr settings

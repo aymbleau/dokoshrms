@@ -83,4 +83,5 @@ hrms.patches.v16_0.create_job_profile_field_in_employee_master #2026-07-28
 hrms.patches.v16_0.setup_training_plan_fields #2026-07-28
 hrms.patches.v16_0.create_employee_document_types #2026-07-28
 hrms.patches.v16_0.create_manager_role #2026-09-25
+hrms.patches.dokos.v5_0.create_expense_claim_payable_account_field
 #@dokos

@@ -457,6 +457,14 @@ def get_custom_fields():
 				"options": "Cost Center",
 				"insert_after": "salary_cb",
 			},
+			{
+				"fieldname": "expense_claim_payable_account",
+				"fieldtype": "Link",
+				"label": _("Expense Claim Payable Account"),
+				"options": "Account",
+				"insert_after": "payroll_cost_center",
+				"description": _("Used instead of the company default on this employee's expense claims"),
+			},
 		],
 		"Project": [
 			{
