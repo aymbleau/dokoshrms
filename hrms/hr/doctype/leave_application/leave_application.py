@@ -41,7 +41,7 @@ from hrms.hr.utils import (
 )
 from hrms.mixins.pwa_notifications import PWANotificationsMixin
 from hrms.utils import get_employee_email
-from hrms.utils.holiday_list import get_holiday_dates_between_range
+from hrms.utils.holiday_list import get_dates_without_holiday_list, get_holiday_dates_between_range
 
 
 class LeaveDayBlockedError(frappe.ValidationError):
@@ -116,6 +116,7 @@ class LeaveApplication(Document, PWANotificationsMixin):
 		set_employee_name(self)
 		self.employee_email = get_employee_email(self.employee)
 		self.validate_dates()
+		self.warn_dates_without_holiday_list()
 		self.validate_real_leave_dates()
 		self.validate_balance_leaves()
 		self.validate_leave_overlap()
@@ -227,6 +228,30 @@ class LeaveApplication(Document, PWANotificationsMixin):
 		if not is_lwp(self.leave_type):
 			self.validate_dates_across_allocation()
 			self.validate_back_dated_application()
+
+	def warn_dates_without_holiday_list(self):
+		"""Holidays are only known within a holiday list's dates: outside them, they count as leave days."""
+		if not (self.from_date and self.to_date):
+			return
+		if frappe.get_cached_value("Leave Type", self.leave_type, "include_holiday"):
+			return
+
+		periods = get_dates_without_holiday_list(self.employee, self.from_date, self.to_date)
+		if not periods:
+			return
+
+		frappe.msgprint(
+			_(
+				"No holiday list covers these dates for employee {0}: {1}. Public holidays and weekly offs in this period are not deducted from the leave days. Create a holiday list for this period and assign it to the employee or their company, then save the leave application again."
+			).format(
+				frappe.bold(self.employee_name or self.employee),
+				", ".join(
+					f"{formatdate(from_date)} - {formatdate(to_date)}" for from_date, to_date in periods
+				),
+			),
+			title=_("Missing Holiday List"),
+			indicator="orange",
+		)
 
 	def validate_real_leave_dates(self):
 		"""
