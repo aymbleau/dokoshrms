@@ -308,6 +308,11 @@ class EarnedLeaveCalculator:
 			flt(new_allocation) - flt(allocation.total_leaves_allocated) + flt(allocation.unused_leaves)
 		)
 
+		# On-demand runs (contract "Update leaves") can happen mid-month, before the month's
+		# attendance is known: they must not take back leaves already earned.
+		if self.allocate_immediately and allocation_difference < 0:
+			return
+
 		allocation.db_set(
 			"total_leaves_allocated",
 			flt(new_allocation, 2) + flt(allocation.unused_leaves, 2),
