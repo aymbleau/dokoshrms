@@ -8069,6 +8069,7 @@ msgstr "L'employé {0} est en congés le {1}"
 msgid "Employee {0} not found in Training Event Participants."
 msgstr "Employé {0} introuvable dans les participants à la formation."
 
+#: hrms/api/dokosrh.py
 #: hrms/hr/doctype/training_request/training_request.py:77
 #, python-brace-format
 msgid "Employee {0} not found."
@@ -16299,7 +16300,7 @@ msgstr "Seuls les documents complétés peuvent être validés"
 #: hrms/hr/doctype/employee_grievance/employee_grievance.py:42
 #, python-brace-format
 msgid "Only Employee Grievance with status {0} or {1} can be submitted"
-msgstr "Seules les Demandes de Congés avec le statut '{0}' ou '{0}' peuvent être soumises"
+msgstr "Seuls les griefs d'employé avec le statut '{0}' ou '{1}' peuvent être soumis"
 
 #: hrms/hr/doctype/employee_document/employee_document.py:75
 msgid "Only HR can mark a document confidential."
@@ -27021,10 +27022,6 @@ msgstr "Vous ne pouvez pas modifier vos propres rôles."
 #: hrms/api/security_utils.py
 msgid "You cannot manage the roles of a privileged user."
 msgstr "Vous ne pouvez pas gérer les rôles d'un utilisateur privilégié."
-
-#: hrms/api/dokosrh.py
-msgid "Employee {0} not found."
-msgstr "Employé {0} introuvable."
 
 #: hrms/api/dokosrh.py
 msgid "Employee {0} has no linked user account."
