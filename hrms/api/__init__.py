@@ -956,14 +956,21 @@ def get_currency_symbols() -> dict:
 
 
 @frappe.whitelist()
-def get_company_cost_center_and_expense_account(company: str) -> dict:
+def get_company_cost_center_and_expense_account(company: str, employee: str | None = None) -> dict:
+	from hrms.hr.doctype.expense_claim.expense_claim import get_employee_payable_account
+
 	frappe.has_permission("Company", "read", company, throw=True)
-	return frappe.db.get_value(
+	details = frappe.db.get_value(
 		"Company",
 		company,
 		["cost_center", "default_expense_claim_payable_account", "default_payroll_payable_account"],
 		as_dict=True,
 	)
+	if employee and frappe.has_permission("Employee", "read", employee):
+		if employee_account := get_employee_payable_account(employee, company):
+			details.default_expense_claim_payable_account = employee_account
+
+	return details
 
 
 # Form View APIs

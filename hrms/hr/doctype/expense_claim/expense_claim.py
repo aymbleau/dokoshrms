@@ -293,10 +293,21 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		hrms.refetch_resource("hrms:team_claims")
 
 	def set_payable_account(self):
-		if not self.payable_account and not self.is_paid:
-			self.payable_account = frappe.get_cached_value(
-				"Company", self.company, "default_expense_claim_payable_account"
-			)
+		if self.is_paid:
+			return
+
+		company_account = frappe.get_cached_value(
+			"Company", self.company, "default_expense_claim_payable_account"
+		)
+		# payable_account fetches the company default before validate runs: on a new claim, the
+		# employee's own account replaces it.
+		if self.is_new() and self.payable_account in (None, "", company_account):
+			if employee_account := get_employee_payable_account(self.employee, self.company):
+				self.payable_account = employee_account
+				return
+
+		if not self.payable_account:
+			self.payable_account = company_account
 
 	def set_cost_center(self):
 		if not self.cost_center:
@@ -1257,7 +1268,7 @@ def get_expense_claim(employee_advance: str | dict) -> Document:
 	expense_claim.currency = employee_advance.currency
 	expense_claim.employee = employee_advance.employee
 	expense_claim.payable_account = (
-		get_default_payable_account(company)
+		get_default_payable_account(company, employee_advance.employee)
 		if employee_advance.currency == erpnext.get_company_currency(company)
 		else None
 	)
@@ -1268,11 +1279,26 @@ def get_expense_claim(employee_advance: str | dict) -> Document:
 
 
 @frappe.whitelist()
-def get_default_payable_account(company: str) -> str | None:
+def get_default_payable_account(company: str, employee: str | None = None) -> str | None:
 	frappe.has_permission("Company", "read", company, throw=True)
-	return frappe.get_cached_value(
-		"Company", company, "default_expense_claim_payable_account"
-	) or frappe.get_cached_value("Company", company, "default_payroll_payable_account")
+	if employee and not frappe.has_permission("Employee", "read", employee):
+		employee = None
+
+	return (
+		get_employee_payable_account(employee, company)
+		or frappe.get_cached_value("Company", company, "default_expense_claim_payable_account")
+		or frappe.get_cached_value("Company", company, "default_payroll_payable_account")
+	)
+
+
+def get_employee_payable_account(employee: str | None, company: str) -> str | None:
+	"""Return the employee's own expense claim payable account, if it belongs to `company`."""
+	if not employee:
+		return None
+
+	account = frappe.db.get_value("Employee", employee, "expense_claim_payable_account")
+	if account and frappe.get_cached_value("Account", account, "company") == company:
+		return account
 
 
 def get_expense_claim_advances(expense_claim, employee_advance):

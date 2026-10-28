@@ -202,7 +202,7 @@ const employeeCurrency = createResource({
 
 const companyDetails = createResource({
 	url: "hrms.api.get_company_cost_center_and_expense_account",
-	params: { company: expenseClaim.value.company },
+	params: { company: expenseClaim.value.company, employee: expenseClaim.value.employee },
 	onSuccess(data) {
 		expenseClaim.value.cost_center = data?.cost_center
 		expenseClaim.value.payable_account =
@@ -229,6 +229,10 @@ watch(
 		currEmployee.value = employee_id
 		expenseApproverDetails.fetch({ employee: currEmployee.value })
 		employeeCurrency.fetch()
+		// the employee may have their own payable account
+		if (!props.id && expenseClaim.value.company) {
+			companyDetails.fetch({ company: expenseClaim.value.company, employee: employee_id })
+		}
 	},
 )
 
@@ -236,7 +240,7 @@ watch(
 	() => expenseClaim.value.company,
 	(company) => {
 		employeeCompany.value = company
-		companyDetails.fetch({ company: employeeCompany.value })
+		companyDetails.fetch({ company: employeeCompany.value, employee: expenseClaim.value.employee })
 	}
 )
 

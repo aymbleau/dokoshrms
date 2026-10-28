@@ -575,16 +575,29 @@ frappe.ui.form.on("Expense Claim", {
 	set_payable_account: async function (frm) {
 		if (!frm.is_new() || frm.doc.payable_account || !frm.doc.company) return;
 
-		const account = (
-			await frappe.call({
-				method: "hrms.hr.doctype.expense_claim.expense_claim.get_default_payable_account",
-				args: { company: frm.doc.company },
-			})
-		)?.message;
-
+		const account = await frm.events.get_default_payable_account(frm);
 		if (account && !frm.doc.payable_account) {
 			frm.set_value("payable_account", account);
 		}
+	},
+
+	// The employee may have their own payable account: refetch it when the employee changes
+	reset_payable_account: async function (frm) {
+		if (!frm.is_new() || !frm.doc.company || frm.doc.is_paid) return;
+
+		const account = await frm.events.get_default_payable_account(frm);
+		if (account) {
+			frm.set_value("payable_account", account);
+		}
+	},
+
+	get_default_payable_account: async function (frm) {
+		return (
+			await frappe.call({
+				method: "hrms.hr.doctype.expense_claim.expense_claim.get_default_payable_account",
+				args: { company: frm.doc.company, employee: frm.doc.employee },
+			})
+		)?.message;
 	},
 
 	set_employee: async function (frm) {
@@ -598,6 +611,7 @@ frappe.ui.form.on("Expense Claim", {
 
 	employee: function (frm) {
 		frm.events.get_advances(frm);
+		frm.events.reset_payable_account(frm);
 	},
 
 	cost_center: function (frm) {
