@@ -410,7 +410,10 @@ router.beforeEach(async (to) => {
 
         if (to.meta?.requiresApprover) {
                 const isLeaveApprover = session.roles.includes("Leave Approver");
-                return session.isHR || isLeaveApprover
+                // Mirror the sidebar predicate: Managers are approvers for their
+                // team (same gating as /manager/expenses) — the Leave Approver
+                // role alone misses document-based approvers (issue #86).
+                return session.isHR || session.isManager || isLeaveApprover
                         ? true
                         : { name: "Home" };
         }

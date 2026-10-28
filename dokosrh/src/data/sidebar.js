@@ -140,8 +140,15 @@ return [
                         route: { name: "Approvals" },
                         label: __("Mes validations"),
                         icon: "lucide-clipboard-check",
+                        // Approvers: HR users, Managers (same gating as
+                        // /manager/expenses) and users holding the Leave Approver
+                        // role — the latter is only auto-assigned via Employee
+                        // records, so Manager is what matches document-based
+                        // approvers (issue #86).
                         visible: (session) =>
-                                session.isHR || session.roles.includes("Leave Approver"),
+                                session.isHR ||
+                                session.isManager ||
+                                session.roles.includes("Leave Approver"),
                 },
 
                 		// ── HR section (visible to HR users only) ───────────────────────
