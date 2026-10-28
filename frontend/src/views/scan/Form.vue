@@ -219,6 +219,19 @@ watch(
 	{ immediate: true }
 )
 
+// Entries made after the fact: picking another start date moves the end to that date too
+watch(
+	[() => timeLogData.value.from_time, () => timeLogData.value.to_time],
+	([fromTime, toTime], [oldFromTime, oldToTime]) => {
+		if (!fromTime || !toTime || !oldFromTime || toTime !== oldToTime) return
+
+		const fromDate = fromTime.slice(0, 10)
+		if (fromDate === oldFromTime.slice(0, 10) || fromDate === toTime.slice(0, 10)) return
+
+		timeLogData.value.to_time = fromDate + toTime.slice(10)
+	}
+)
+
 const loading = ref(false)
 const submitError = ref("")
 
