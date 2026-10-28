@@ -438,7 +438,8 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 	When a port appends a new upstream patch by rewriting the file tail (ft-pr-4948, which
 	deprecated the Upload Attendance doctype, deleted the whole block while adding
 	delete_upload_attendance_doctype; ft-pr-5350 did it again while adding
-	delete_old_salary_slip_print_formats), the fork patches silently vanish from the registry
+	delete_old_salary_slip_print_formats; ft-pr-5536 again while adding
+	reset_salary_slip_print_format_renderer), the fork patches silently vanish from the registry
 	and never run on a fresh dokos install. Guard that every dokos patch is still listed."""
 
 	# The fork-only patches that must remain registered in patches.txt.
@@ -456,6 +457,9 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 		"hrms.patches.v16_0.create_manager_role",
 		"hrms.patches.dokos.v5_0.point_hr_icon_to_hr_setup",
 		"hrms.patches.dokos.v5_0.sync_permission_type_columns",
+		# Upstream patch whose fork behaviour is guarded in TestLeaveNotificationMigrationDokos;
+		# ft-pr-5536 dropped its registration together with the #@dokos block.
+		"hrms.patches.v16_0.migrate_leave_notification_customizations",
 	)
 
 	REPAIR_PATCH = "hrms.patches.dokos.v5_0.sync_permission_type_columns"
