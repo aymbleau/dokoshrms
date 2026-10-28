@@ -309,10 +309,26 @@ class EarnedLeaveCalculator:
 			),
 		)
 
-	def conges_payes_ouvrables(self):
-		months = month_diff(self.period_end, self.period_start) - (
-			1 if self.period_end != get_last_day(self.period_end) else 0
+	def get_elapsed_months(self):
+		# Months of presence in the period: bounded by the joining and relieving dates, so that an
+		# employee hired (or leaving) during the period is not credited for months outside the
+		# contract. The current month only counts once it is over.
+		start, end = getdate(self.period_start), getdate(self.period_end)
+		if end != get_last_day(end):
+			end = add_days(get_first_day(end), -1)
+
+		date_of_joining, relieving_date = frappe.db.get_value(
+			"Employee", self.allocation.employee, ["date_of_joining", "relieving_date"]
 		)
+		if date_of_joining:
+			start = max(start, getdate(date_of_joining))
+		if relieving_date:
+			end = min(end, getdate(relieving_date))
+
+		return month_diff(end, start) if end >= start else 0
+
+	def conges_payes_ouvrables(self):
+		months = self.get_elapsed_months()
 
 		self.earned_leaves = min(
 			self.earneable_leaves
@@ -322,9 +338,7 @@ class EarnedLeaveCalculator:
 		self.allocate_earned_leaves_based_on_formula()
 
 	def conges_payes_ouvres(self):
-		months = month_diff(self.period_end, self.period_start) - (
-			1 if self.period_end != get_last_day(self.period_end) else 0
-		)
+		months = self.get_elapsed_months()
 
 		self.earned_leaves = min(
 			self.earneable_leaves
@@ -357,6 +371,11 @@ class EarnedLeaveCalculator:
 		allocation_difference = (
 			flt(new_allocation) - flt(allocation.total_leaves_allocated) + flt(allocation.unused_leaves)
 		)
+
+		# On-demand runs (contract "Update leaves") can happen mid-month, before the month's
+		# attendance is known: they must not take back leaves already earned.
+		if self.allocate_immediately and allocation_difference < 0:
+			return
 
 		allocation.db_set(
 			"total_leaves_allocated",
@@ -432,6 +451,12 @@ class EarnedLeaveCalculator:
 			start_date = max(start_date, employee_doc.date_of_joining)
 		if employee_doc.relieving_date:
 			end_date = min(end_date, employee_doc.relieving_date)
+
+		# Not yet hired (or already gone) over the whole window: nothing to count, and an inverted
+		# range makes the holiday list lookup throw, aborting the run for every other contract.
+		if end_date < start_date:
+			self.attendance = {"dates": [], "weeks": 0, "leaves": []}
+			return
 
 		attendance_dates = [
 			x.attendance_date

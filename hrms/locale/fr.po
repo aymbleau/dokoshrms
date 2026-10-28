@@ -16819,7 +16819,7 @@ msgstr "Seuls les documents complétés peuvent être validés"
 #: hrms/hr/doctype/employee_grievance/employee_grievance.py:42
 #, python-brace-format
 msgid "Only Employee Grievance with status {0} or {1} can be submitted"
-msgstr "Seules les Demandes de Congés avec le statut '{0}' ou '{0}' peuvent être soumises"
+msgstr "Seuls les griefs d'employé avec le statut '{0}' ou '{1}' peuvent être soumis"
 
 #: hrms/hr/doctype/employee_document/employee_document.py:77
 msgid "Only HR can mark a document confidential."
