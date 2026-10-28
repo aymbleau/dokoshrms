@@ -13363,7 +13363,7 @@ Only CSV and Excel formats are supported for export,Seuls les formats CSV et Exc
 Only Completed documents can be submitted,Seuls les documents complétés peuvent être validés,
 Only Custom Modules can be renamed.,Seuls les modules personnalisés peuvent être renommés.,
 Only Deduct Tax On Excess Amount ,Déduire les taxes uniquement sur les montants en excès,
-Only Employee Grievance with status {0} or {1} can be submitted,Seules les Demandes de Congés avec le statut '{0}' ou '{0}' peuvent être soumises,
+Only Employee Grievance with status {0} or {1} can be submitted,Seuls les griefs d'employé avec le statut '{0}' ou '{1}' peuvent être soumis,
 Only Include Allocated Payments,Inclure uniquement les paiement alloués,
 Only Interviewer Are allowed to submit Interview Feedback,Seuls les interviewers sont autorisés à valider les retours d'entretien,
 Only Interviews with Cleared or Rejected status can be submitted.,"Seuls les entretiens avec un statut ""Approuvé"" ou ""Rejeté"" peuvent être validés.",
