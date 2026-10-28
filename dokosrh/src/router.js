@@ -346,7 +346,13 @@ const routes = [
 	// ---------------------------------------------------------------------------
 
 	{
+		// Area-style route (see /leaves, /expenses-admin): the right-sidebar
+		// tabs navigate through the `tab` param on the same page.
 		path: "/approvals",
+		redirect: "/approvals/pending"
+	},
+	{
+		path: "/approvals/:tab",
 		name: "Approvals",
 		component: () => import("@/pages/Approvals.vue"),
 		meta: {

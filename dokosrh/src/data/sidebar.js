@@ -21,13 +21,38 @@ export function getSidebarSections() {
 		label: __("My Space"),
 		icon: "lucide-user",
 		storageKey: "my-space",
-		routePrefixes: ["/leave", "/expenses", "/documents", "/my-training"],
+		routePrefixes: ["/leave", "/expenses", "/documents", "/my-training","/approvals",],
 		items: [
-			{ route: { name: "MyLeave" }, label: __("My Leave") },
-			{ route: { name: "MyExpenses" }, label: __("My Expenses") },
-			{ route: { name: "MyDocuments" }, label: __("My Documents") },
-			{ route: { name: "MyTraining" }, label: __("My Training") },
-		],
+    {
+        route: { name: "MyLeave" },
+        label: __("My Leave"),
+        icon: "lucide-calendar-days",
+    },
+    {
+        route: { name: "MyExpenses" },
+        label: __("My Expenses"),
+        icon: "lucide-receipt",
+    },
+    {
+        route: { name: "MyDocuments" },
+        label: __("My Documents"),
+        icon: "lucide-folder",
+    },
+    {
+        route: { name: "MyTraining" },
+        label: __("My Training"),
+        icon: "lucide-graduation-cap",
+    },
+    {
+        route: { name: "Approvals", params: { tab: "pending" } },
+        label: __("Mes validations"),
+        icon: "lucide-clipboard-check",
+        visible: (session) =>
+            session.isHR ||
+            session.isManager ||
+            session.roles.includes("Leave Approver"),
+    },
+],
 	};
 
 	// Team — visible only to users with explicit Manager role
@@ -135,21 +160,6 @@ return [
 
 		// ── Team ────────────────────────────────────────────────────────
 		teamSection,
-
-                {
-                        route: { name: "Approvals" },
-                        label: __("Mes validations"),
-                        icon: "lucide-clipboard-check",
-                        // Approvers: HR users, Managers (same gating as
-                        // /manager/expenses) and users holding the Leave Approver
-                        // role — the latter is only auto-assigned via Employee
-                        // records, so Manager is what matches document-based
-                        // approvers (issue #86).
-                        visible: (session) =>
-                                session.isHR ||
-                                session.isManager ||
-                                session.roles.includes("Leave Approver"),
-                },
 
                 		// ── HR section (visible to HR users only) ───────────────────────
 		{
