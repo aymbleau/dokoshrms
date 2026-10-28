@@ -50,7 +50,8 @@ export function getSidebarSections() {
         visible: (session) =>
             session.isHR ||
             session.isManager ||
-            session.roles.includes("Leave Approver"),
+            session.roles.includes("Leave Approver") ||
+			session.roles.includes("Expense Approver"),
     },
 ],
 	};
