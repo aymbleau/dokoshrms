@@ -7729,7 +7729,7 @@ msgstr "De l'employé"
 #: hrms/hr/doctype/interview/interview.json
 #: hrms/hr/doctype/job_applicant/job_applicant.js:161
 msgid "From Time"
-msgstr "De l'heure"
+msgstr "Heure de début"
 
 #. Label of the from_user (Link) field in DocType 'PWA Notification'
 #: hrms/hr/doctype/pwa_notification/pwa_notification.json
@@ -12127,7 +12127,7 @@ msgstr "Seuls les documents complétés peuvent être validés"
 #: hrms/hr/doctype/employee_grievance/employee_grievance.py:42
 #, python-brace-format
 msgid "Only Employee Grievance with status {0} or {1} can be submitted"
-msgstr "Seules les Demandes de Congés avec le statut '{0}' ou '{0}' peuvent être soumises"
+msgstr "Seuls les griefs d'employé avec le statut '{0}' ou '{1}' peuvent être soumis"
 
 #: hrms/hr/doctype/interview/interview.py:359
 msgid "Only Interviewer Are allowed to submit Interview Feedback"
