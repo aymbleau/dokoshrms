@@ -1,0 +1,11 @@
+<h2>{{ _("Expense Claim Pending Approval") }}</h2>
+
+<table class="table table-bordered small" style="max-width: 500px;">
+	<tr><td>{{ _("Employee") }}</td><td>{{ doc.employee_name }}</td></tr>
+	<tr><td>{{ _("Posting Date") }}</td><td>{{ frappe.utils.format_date(doc.posting_date) }}</td></tr>
+	<tr><td>{{ _("Total Claimed Amount") }}</td><td>{{ frappe.utils.fmt_money(doc.total_claimed_amount, currency=doc.currency) }}</td></tr>
+	{% if doc.remark %}<tr><td>{{ _("Remark") }}</td><td>{{ doc.remark }}</td></tr>{% endif %}
+</table>
+
+<p><br>
+<a class="btn btn-primary" href="{{ frappe.utils.get_url_to_form(doc.doctype, doc.name) }}" target="_blank">{{ _("View Expense Claim") }}</a></p>
