@@ -136,7 +136,15 @@ return [
 		// ── Team ────────────────────────────────────────────────────────
 		teamSection,
 
-		// ── HR section (visible to HR users only) ───────────────────────
+                {
+                        route: { name: "Approvals" },
+                        label: __("Mes validations"),
+                        icon: "lucide-clipboard-check",
+                        visible: (session) =>
+                                session.isHR || session.roles.includes("Leave Approver"),
+                },
+
+                		// ── HR section (visible to HR users only) ───────────────────────
 		{
 			section: true,
 			label: __("HR"),

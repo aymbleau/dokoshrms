@@ -351,7 +351,7 @@ const routes = [
 		component: () => import("@/pages/Approvals.vue"),
 		meta: {
 			title: "Approvals",
-			requiresHR: true,
+			requiresApprover: true,
 		},
 	},
 
@@ -408,11 +408,18 @@ router.beforeEach(async (to) => {
 		return false;
 	}
 
-	if (!to.meta?.requiresHR) {
-		return true;
-	}
+        if (to.meta?.requiresApprover) {
+                const isLeaveApprover = session.roles.includes("Leave Approver");
+                return session.isHR || isLeaveApprover
+                        ? true
+                        : { name: "Home" };
+        }
 
-	return session.isHR ? true : { name: "Home" };
+        if (!to.meta?.requiresHR) {
+                return true;
+        }
+
+        return session.isHR ? true : { name: "Home" };
 });
 
 router.beforeEach(async (to) => {
