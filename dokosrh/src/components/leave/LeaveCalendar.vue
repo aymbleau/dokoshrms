@@ -29,7 +29,7 @@ const myLeaves = createResource({
 	auto: true,
 });
 const holidays = createResource({
-	url: "hrms.api.get_holidays_for_employee",
+	url: "hrms.api.leave.get_holidays_for_employee",
 	makeParams: () => ({ employee: session.employee?.name }),
 	auto: true,
 });
