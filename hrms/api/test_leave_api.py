@@ -38,6 +38,8 @@ class TestLeaveReadRoutes(TestCase):
 			("get_leave_balance_map", ("EMP-1",)),
 			("get_holidays_for_employee", ("EMP-1",)),
 			("get_leave_types", ("EMP-1", "2026-01-01")),
+			("get_leave_applications", ("EMP-1",)),
+			("get_leave_approval_details", ("EMP-1",)),
 		):
 			old, new = getattr(legacy, name), getattr(leave, name)
 			self.assertIn(old, frappe.whitelisted)
@@ -45,4 +47,7 @@ class TestLeaveReadRoutes(TestCase):
 			self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[old], frappe.allowed_http_methods_for_whitelisted_func[new])
 			with patch.object(leave, name, return_value=[]) as delegated:
 				self.assertEqual(old(*args), [])
-				delegated.assert_called_once_with(*args)
+				if name == "get_leave_applications":
+					delegated.assert_called_once_with("EMP-1", None, False, None)
+				else:
+					delegated.assert_called_once_with(*args)

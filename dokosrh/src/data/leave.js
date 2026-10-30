@@ -11,13 +11,13 @@ export const leaveBalance = createResource({
 
 // The current employee's own leave history.
 export const myLeaves = createResource({
-	url: "hrms.api.get_leave_applications",
+	url: "hrms.api.leave.get_leave_applications",
 	makeParams: () => ({ employee: session.employee?.name, limit: 50 }),
 });
 
 // Approver + department approvers, used to populate the request dialog.
 export const leaveApprovalDetails = createResource({
-	url: "hrms.api.get_leave_approval_details",
+	url: "hrms.api.leave.get_leave_approval_details",
 	makeParams: () => ({ employee: session.employee?.name }),
 });
 

@@ -24,7 +24,7 @@ const requestDefaults = ref(null);
 // Resources — the endpoints return the full set (recent leaves / the employee's
 // holiday list), so we fetch once and map client-side as the month changes.
 const myLeaves = createResource({
-	url: "hrms.api.get_leave_applications",
+	url: "hrms.api.leave.get_leave_applications",
 	makeParams: () => ({ employee: session.employee?.name, limit: 200 }),
 	auto: true,
 });

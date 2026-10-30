@@ -90,7 +90,7 @@ const formFields = createResource({
 formFields.reload()
 
 const leaveApprovalDetails = createResource({
-	url: "hrms.api.get_leave_approval_details",
+	url: "hrms.api.leave.get_leave_approval_details",
 	params: { employee: currEmployee.value },
 	onSuccess(data) {
 		setLeaveApprovers(data)

@@ -6,7 +6,7 @@ from frappe.utils import cint, getdate, strip_html, today
 
 from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
 
-from hrms.api.security_utils import _require_employee, _session_employee
+from hrms.api.security_utils import _assert_can_view_employee, _require_employee, _session_employee
 
 
 @frappe.whitelist()
@@ -116,3 +116,102 @@ def get_leave_types(employee: str, date: str) -> list:
 	leave_types = list(leave_details["leave_allocation"].keys()) + leave_details["lwps"]
 
 	return leave_types
+
+
+@frappe.whitelist()
+def get_leave_applications(
+	employee: str | None = None,
+	approver_id: str | None = None,
+	for_approval: bool = False,
+	limit: int | None = None,
+) -> list[dict]:
+	from hrms.api import get_filters, get_workflow_state_field
+
+	# Self-service scope (/leave, /dashboard/leaves, planning): ALWAYS filter to the
+	# session user's own Employee. The HR role does NOT widen this scope.
+	# The client-side `employee` parameter is ignored for self-service.
+	if not for_approval:
+		employee = _session_employee()
+		if not employee:
+			return []
+	else:
+		# Approval inbox: employee is the approver; validate access if provided.
+		if employee:
+			_assert_can_view_employee(employee)
+
+	filters = get_filters("Leave Application", employee, approver_id, for_approval)
+	fields = [
+		"name",
+		"posting_date",
+		"employee",
+		"employee_name",
+		"leave_type",
+		"status",
+		"docstatus",
+		"from_date",
+		"to_date",
+		"half_day",
+		"half_day_date",
+		"description",
+		"total_leave_days",
+		"leave_balance",
+		"leave_approver",
+		"posting_date",
+		"creation",
+	]
+
+	if workflow_state_field := get_workflow_state_field("Leave Application"):
+		fields.append(workflow_state_field)
+
+	applications = frappe.get_list(
+		"Leave Application",
+		fields=fields,
+		filters=filters,
+		order_by="posting_date desc",
+		limit=limit,
+	)
+
+	# Defense-in-depth: ensure every returned row belongs to the session employee
+	# when in self-service mode. This guards against any future filter bypass.
+	if not for_approval and employee:
+		applications = [a for a in applications if a.get("employee") == employee]
+
+	if workflow_state_field:
+		for application in applications:
+			application["workflow_state_field"] = workflow_state_field
+
+	return applications
+
+
+@frappe.whitelist()
+def get_leave_approval_details(employee: str) -> dict:
+	from hrms.api import get_department_approvers
+
+	frappe.has_permission("Employee", "read", employee, throw=True)
+	leave_approver, department = frappe.get_cached_value(
+		"Employee",
+		employee,
+		["leave_approver", "department"],
+	)
+
+	if not leave_approver and department:
+		leave_approver = frappe.db.get_value(
+			"Department Approver",
+			{"parent": department, "parentfield": "leave_approvers", "idx": 1},
+			"approver",
+		)
+
+	leave_approver_name = frappe.db.get_value("User", leave_approver, "full_name", cache=True)
+	department_approvers = get_department_approvers(department, "leave_approvers")
+
+	if leave_approver and leave_approver not in [approver.name for approver in department_approvers]:
+		department_approvers.append({"name": leave_approver, "full_name": leave_approver_name})
+
+	return dict(
+		leave_approver=leave_approver,
+		leave_approver_name=leave_approver_name,
+		department_approvers=department_approvers,
+		is_mandatory=frappe.db.get_single_value(
+			"HR Settings", "leave_approver_mandatory_in_leave_application"
+		),
+	)
