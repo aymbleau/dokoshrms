@@ -11,5 +11,5 @@ export const saveRecord = createResource({ url: "hrms.api.dokosrh.save_area_doc"
 export function fetchRecord(doctype, name) {
 	recordResource.fetch({ doctype, name });
 	recordFigures.data = null;
-	recordFigures.fetch({ doctype, name }).catch(() => {});
+	if (doctype !== "Training Event") recordFigures.fetch({ doctype, name }).catch(() => {});
 }
