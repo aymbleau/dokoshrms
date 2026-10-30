@@ -38,5 +38,5 @@ export function fetchLeaveData() {
 }
 
 // Mutations
-export const applyLeave = createResource({ url: "hrms.api.dokosrh.apply_leave" });
+export const applyLeave = createResource({ url: "hrms.api.leave.apply_leave" });
 export { withdrawRequest } from "@/data/requests";

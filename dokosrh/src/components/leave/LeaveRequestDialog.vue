@@ -1,6 +1,6 @@
 <script setup>
 // Request-leave dialog. Creates a draft Leave Application (pending the
-// approver) via hrms.api.dokosrh.apply_leave.
+// approver) via hrms.api.leave.apply_leave.
 import { reactive, computed, watch } from "vue";
 import { Dialog, FormControl, ErrorMessage, toast } from "frappe-ui";
 import { leaveTypes, leaveApprovalDetails, applyLeave } from "@/data/leave";
