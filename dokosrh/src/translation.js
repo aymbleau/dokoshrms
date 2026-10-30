@@ -37,7 +37,7 @@ function translate(message, replace, context = null) {
 
 function fetchTranslations() {
 	createResource({
-		url: "hrms.api.dokosrh.get_translations",
+		url: "hrms.api.translations.get_translations",
 		cache: "dokosrh-translations",
 		auto: true,
 		transform: (data) => {

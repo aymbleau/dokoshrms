@@ -49,13 +49,14 @@ from hrms.api.security_utils import (
 	_session_employee,
 	_visible_employee_names,
 )
+from hrms.api.translations import get_translations as _get_translations
 from hrms.integrations import lms
 
 
 @frappe.whitelist()
 def get_translations() -> dict:
 	"""Return translated UI messages for the Dokos RH SPA."""
-	return frappe.translate.get_translations_from_apps(frappe.local.lang, ["frappe", "erpnext", "hrms"])
+	return _get_translations()
 
 
 # ---------------------------------------------------------------------------
