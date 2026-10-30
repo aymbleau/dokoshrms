@@ -11,6 +11,7 @@ from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employe
 
 if TYPE_CHECKING:
 	from frappe.workflow.doctype.workflow.workflow import Workflow
+from hrms.api import notifications as notifications_api
 from hrms.api import session as session_api
 from hrms.api.security_utils import (
 	HR_ROLES,
@@ -101,33 +102,20 @@ def get_hr_settings() -> dict:
 	)
 
 
-# Notifications
+# Notifications: legacy routes retained for existing clients.
 @frappe.whitelist()
 def get_unread_notifications_count() -> int:
-	return frappe.db.count(
-		"PWA Notification",
-		{"to_user": frappe.session.user, "read": 0},
-	)
+	return notifications_api.get_unread_notifications_count()
 
 
 @frappe.whitelist(methods=["POST"])
 def mark_all_notifications_as_read() -> None:
-	frappe.db.set_value(
-		"PWA Notification",
-		{"to_user": frappe.session.user, "read": 0},
-		"read",
-		1,
-		update_modified=False,
-	)
+	return notifications_api.mark_all_notifications_as_read()
 
 
 @frappe.whitelist()
 def are_push_notifications_enabled() -> bool:
-	try:
-		return frappe.db.get_single_value("Push Notification Settings", "enable_push_notification_relay")
-	except frappe.DoesNotExistError:
-		# push notifications are not supported in the current framework version
-		return False
+	return notifications_api.are_push_notifications_enabled()
 
 
 # Attendance
