@@ -25,6 +25,7 @@ import { ArrowDown, ArrowUp, Check, ExternalLink, X } from "lucide-vue-next";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import { approvalsInbox, approveRequest, rejectRequest } from "@/data/approvals";
+import { session } from "@/data/session";
 import { formatAmount, formatDate, formatDateRange, formatNumber } from "@/utils/format";
 
 const props = defineProps({
@@ -41,11 +42,14 @@ const search = ref("");
 
 const typeFilter = ref("all");
 
-const typeOptions = [
+const typeOptions = computed(() => [
     { label: __("All Approvals"), value: "all" },
-    { label: __("Expense Claims"), value: "Expense Claim" },
+    ...(session.isHR || session.roles.includes("Expense Approver") ||
+        (approvalsInbox.data || []).some((row) => row.doctype === "Expense Claim")
+        ? [{ label: __("Expense Claims"), value: "Expense Claim" }]
+        : []),
     { label: __("Leave Applications"), value: "Leave Application" },
-];
+]);
 
 // all | pending | Approved | Rejected | Cancelled — the validation DECISION.
 const statusFilter = ref("all");
