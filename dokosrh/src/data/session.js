@@ -34,14 +34,14 @@ const onError = (error) => {
 // These resources gate the whole app, so they must always reflect the live
 // session — they auto-fetch on load, which is cheap.
 export const userResource = createResource({
-	url: "/api/method/hrms.api.get_current_user_info",
+	url: "/api/method/hrms.api.session.get_current_user_info",
 	auto: true,
 	onError,
 });
 
 // Employee linked to the session user (empty object {} if none is linked).
 export const employeeResource = createResource({
-	url: "/api/method/hrms.api.get_current_employee_info",
+	url: "/api/method/hrms.api.session.get_current_employee_info",
 	auto: true,
 	onError,
 });

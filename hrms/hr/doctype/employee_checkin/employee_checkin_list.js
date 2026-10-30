@@ -48,7 +48,7 @@ function get_next_checkin(last_log_type) {
 }
 
 async function setup_checkin_action(listview) {
-	const employee = await frappe.xcall("hrms.api.get_current_employee_info");
+	const employee = await frappe.xcall("hrms.api.session.get_current_employee_info");
 	if (!employee) return;
 
 	if (frappe.perm.has_perm("Employee Checkin", 0, "create")) {
