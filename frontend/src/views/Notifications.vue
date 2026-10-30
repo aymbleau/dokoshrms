@@ -126,7 +126,7 @@ const allowPushNotifications = computed(
 )
 
 const markAllAsRead = createResource({
-	url: "hrms.api.mark_all_notifications_as_read",
+	url: "hrms.api.notifications.mark_all_notifications_as_read",
 	onSuccess() {
 		refreshNotifications()
 	},
