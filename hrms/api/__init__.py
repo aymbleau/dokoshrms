@@ -11,6 +11,7 @@ from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employe
 
 if TYPE_CHECKING:
 	from frappe.workflow.doctype.workflow.workflow import Workflow
+from hrms.api import session as session_api
 from hrms.api.security_utils import (
 	HR_ROLES,
 	_assert_can_view_employee,
@@ -41,41 +42,14 @@ SUPPORTED_FIELD_TYPES = [
 
 @frappe.whitelist()
 def get_current_user_info() -> dict:
-	current_user = frappe.session.user
-	user = frappe.db.get_value(
-		"User", current_user, ["name", "first_name", "full_name", "user_image"], as_dict=True
-	)
-	user["roles"] = frappe.get_roles(current_user)
-	user["hr_roles"] = list(HR_ROLES)
-
-	return user
+	"""Compatibility route for the session endpoint."""
+	return session_api.get_current_user_info()
 
 
 @frappe.whitelist()
 def get_current_employee_info() -> dict:
-	current_user = frappe.session.user
-	employee = frappe.db.get_value(
-		"Employee",
-		{"user_id": current_user, "status": "Active"},
-		[
-			"name",
-			"first_name",
-			"employee_name",
-			"designation",
-			"department",
-			"company",
-			"reports_to",
-			"user_id",
-		],
-		as_dict=True,
-	)
-	# No active employee linked to this user — return an empty payload rather than
-	# raising, so callers can cleanly distinguish "no employee" from a server error.
-	if not employee:
-		return {}
-
-	employee["country"] = frappe.db.get_value("Company", employee.company, "country")
-	return employee
+	"""Compatibility route for the session endpoint."""
+	return session_api.get_current_employee_info()
 
 
 @frappe.whitelist()
