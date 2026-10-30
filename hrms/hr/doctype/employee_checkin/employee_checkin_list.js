@@ -58,7 +58,7 @@ async function setup_checkin_action(listview) {
 	}
 
 	listview.checkin_employee = employee;
-	const { allow_geolocation_tracking } = await frappe.xcall("hrms.api.get_hr_settings");
+	const { allow_geolocation_tracking } = await frappe.xcall("hrms.api.settings.get_hr_settings");
 	listview.track_geolocation = allow_geolocation_tracking;
 	listview.set_primary_action = () => {
 		const next = listview.next_checkin;

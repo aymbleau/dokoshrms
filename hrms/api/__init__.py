@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 	from frappe.workflow.doctype.workflow.workflow import Workflow
 from hrms.api import notifications as notifications_api
 from hrms.api import session as session_api
+from hrms.api import settings as settings_api
 from hrms.api.security_utils import (
 	HR_ROLES,
 	_assert_can_view_employee,
@@ -90,16 +91,10 @@ def get_current_employee() -> str:
 	return employee
 
 
-# HR Settings
+# Legacy route retained for existing clients.
 @frappe.whitelist()
 def get_hr_settings() -> dict:
-	settings = frappe.db.get_singles_dict("HR Settings", cast=True)
-	return frappe._dict(
-		allow_employee_checkin_from_mobile_app=settings.allow_employee_checkin_from_mobile_app,
-		allow_geolocation_tracking=settings.allow_geolocation_tracking,
-		prevent_self_leave_approval=settings.prevent_self_leave_approval,
-		enable_multi_currency_expense_claim=settings.enable_multi_currency_expense_claim,
-	)
+	return settings_api.get_hr_settings()
 
 
 # Notifications: legacy routes retained for existing clients.
