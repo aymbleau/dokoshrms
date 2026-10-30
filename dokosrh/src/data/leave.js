@@ -4,7 +4,7 @@ import { session } from "@/data/session";
 
 // Balance per leave type for the current employee (resolved server-side).
 export const leaveBalance = createResource({
-	url: "hrms.api.get_leave_balance_map",
+	url: "hrms.api.leave.get_leave_balance_map",
 	cache: "dokosrh-leave-balance",
 	auto: true,
 });
@@ -23,7 +23,7 @@ export const leaveApprovalDetails = createResource({
 
 // Leave types the employee may apply for (as of today).
 export const leaveTypes = createResource({
-	url: "hrms.api.get_leave_types",
+	url: "hrms.api.leave.get_leave_types",
 	makeParams: () => ({
 		employee: session.employee?.name,
 		date: dayjs().format("YYYY-MM-DD"),

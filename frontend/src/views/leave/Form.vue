@@ -98,7 +98,7 @@ const leaveApprovalDetails = createResource({
 })
 
 const leaveTypes = createResource({
-	url: "hrms.api.get_leave_types",
+	url: "hrms.api.leave.get_leave_types",
 	params: {
 		employee: currEmployee.value,
 		date: today,

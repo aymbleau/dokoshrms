@@ -58,7 +58,7 @@ export const teamLeaves = createResource({
 })
 
 export const leaveBalance = createResource({
-	url: "hrms.api.get_leave_balance_map",
+	url: "hrms.api.leave.get_leave_balance_map",
 	auto: true,
 	cache: "hrms:leave_balance",
 	transform: (data) => {

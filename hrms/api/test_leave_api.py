@@ -3,6 +3,7 @@ from unittest.mock import Mock, patch
 
 import frappe
 
+import hrms.api as legacy
 from hrms.api import dokosrh, leave
 
 
@@ -29,3 +30,19 @@ class TestLeaveRoute(TestCase):
 			values = get_doc.call_args.args[0]
 			self.assertEqual((values["employee"], values["status"], values["half_day_date"]), ("EMP-1", "Open", "2026-01-01"))
 			doc.insert.assert_called_once_with()
+
+
+class TestLeaveReadRoutes(TestCase):
+	def test_legacy_routes_delegate_and_keep_http_methods(self):
+		for name, args in (
+			("get_leave_balance_map", ("EMP-1",)),
+			("get_holidays_for_employee", ("EMP-1",)),
+			("get_leave_types", ("EMP-1", "2026-01-01")),
+		):
+			old, new = getattr(legacy, name), getattr(leave, name)
+			self.assertIn(old, frappe.whitelisted)
+			self.assertIn(new, frappe.whitelisted)
+			self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[old], frappe.allowed_http_methods_for_whitelisted_func[new])
+			with patch.object(leave, name, return_value=[]) as delegated:
+				self.assertEqual(old(*args), [])
+				delegated.assert_called_once_with(*args)
