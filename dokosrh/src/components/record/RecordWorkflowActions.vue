@@ -37,8 +37,8 @@ async function callDecisionEndpoint(approve) {
 
 	try {
 		const endpoint = approve
-			? "hrms.api.dokosrh.approve_request"
-			: "hrms.api.dokosrh.reject_request";
+			? "hrms.api.approvals.approve_request"
+			: "hrms.api.approvals.reject_request";
 
 		const response = await fetch(`/api/method/${endpoint}`, {
 			method: "POST",
@@ -80,7 +80,7 @@ async function submitForApproval() {
 	error.value = "";
 
 	try {
-		const response = await fetch(`/api/method/hrms.api.dokosrh.approve_request`, {
+		const response = await fetch(`/api/method/hrms.api.approvals.approve_request`, {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",

@@ -218,8 +218,8 @@ const submitDecision = async (claimName, approve) => {
 		error.value = null
 
 		const endpoint = approve
-			? 'hrms.api.dokosrh.approve_request'
-			: 'hrms.api.dokosrh.reject_request'
+			? 'hrms.api.approvals.approve_request'
+			: 'hrms.api.approvals.reject_request'
 
 		const result = await fetch(`/api/method/${endpoint}`, {
 			method: 'POST',
