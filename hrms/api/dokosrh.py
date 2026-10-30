@@ -2218,7 +2218,7 @@ def _form_field_descriptors(meta, doc=None) -> list[dict]:
 	# Filter on `readable` too, not just `writable`: without it a permlevel-restricted
 	# field's VALUE reaches the dialog (rendered read-only, but present in the JSON).
 	readable = set(meta.get_permitted_fieldnames(permission_type="read"))
-	writable = set(meta.get_permitted_fieldnames(permission_type="write"))
+	writable = set(meta.get_permitted_fieldnames(permission_type="write" if doc else "create"))
 	fields = []
 	for df in meta.fields:
 		if df.fieldtype not in _EDITABLE_FIELD_TYPES:
@@ -2238,7 +2238,7 @@ def _attach_field_descriptor(meta, doc=None) -> dict | None:
 	so the frontend needs this separately to know the real fieldname to fill.
 	"""
 	readable = set(meta.get_permitted_fieldnames(permission_type="read"))
-	writable = set(meta.get_permitted_fieldnames(permission_type="write"))
+	writable = set(meta.get_permitted_fieldnames(permission_type="write" if doc else "create"))
 	for df in meta.fields:
 		if df.fieldtype != "Attach":
 			continue
@@ -2745,12 +2745,12 @@ def save_area_doc(
 	if name:
 		_assert_record_access(doctype, name, "write")
 	else:
-		_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, "write")
+		_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, "create")
 	values = frappe.parse_json(values) if values else {}
 	children = frappe.parse_json(children) if children else {}
 
 	meta = frappe.get_meta(doctype)
-	writable = set(meta.get_permitted_fieldnames(permission_type="write"))
+	writable = set(meta.get_permitted_fieldnames(permission_type="write" if name else "create"))
 	doc = frappe.get_doc(doctype, name) if name else frappe.new_doc(doctype)
 
 	if name and modified and str(doc.modified) != str(modified):
