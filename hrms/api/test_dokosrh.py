@@ -1270,6 +1270,14 @@ class TestDokosRHAreaProtections(FrappeTestCase):
 		self.assertEqual(result["child_tables"], [])
 		with self.assertRaises(frappe.PermissionError):
 			save_area_doc("Training Event", event.name, {"location": "Changed"})
+		# The Employee created for the HR user may have an automatic User
+		# Permission limiting access to events involving that employee. Remove
+		# it here so this check exercises the HR role's unrestricted access.
+		frappe.set_user("Administrator")
+		if frappe.db.exists(
+			"User Permission", {"user": self.hr_user, "allow": "Employee", "for_value": self.hr_employee}
+		):
+			remove_user_permission("Employee", self.hr_employee, self.hr_user)
 		frappe.set_user(self.hr_user)
 		hr_result = get_record("Training Event", event.name)
 		self.assertTrue(hr_result["permissions"]["write"])
