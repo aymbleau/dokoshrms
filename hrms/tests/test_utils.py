@@ -1,3 +1,5 @@
+import json
+
 import frappe
 from frappe.utils import add_months, get_first_day, get_last_day, getdate, now_datetime
 
@@ -32,9 +34,42 @@ def before_tests():
 			}
 		)
 
+	prepare_test_fiscal_years()
 	enable_all_roles_and_domains()
 	set_defaults()
 	frappe.db.commit()  # nosemgrep
+
+
+
+def prepare_test_fiscal_years():
+	"""Create ERPNext fiscal-year fixtures for the test company before fixture loading.
+
+	ERPNext's global fixtures overlap real global years on an existing site. Scoped
+	test years can coexist with those records without changing their companies.
+	"""
+	if not frappe.db.exists("Company", "_Test Company"):
+		create_company(abbr="_TC")
+
+	fixture_path = frappe.get_app_path("erpnext", "accounts", "doctype", "fiscal_year", "test_records.json")
+	with open(fixture_path, encoding="utf-8") as fixture_file:
+		records = json.load(fixture_file)
+
+	year = now_datetime().year
+	records.append({
+		"year": f"_Test Fiscal Year {year}",
+		"year_start_date": f"{year}-01-01",
+		"year_end_date": f"{year}-12-31",
+	})
+	for record in records:
+		if frappe.db.exists("Fiscal Year", record["year"]):
+			continue
+		frappe.get_doc({
+			"doctype": "Fiscal Year",
+			"year": record["year"],
+			"year_start_date": record["year_start_date"],
+			"year_end_date": record["year_end_date"],
+			"companies": [{"company": "_Test Company"}],
+		}).insert(ignore_permissions=True)
 
 
 def set_defaults():
