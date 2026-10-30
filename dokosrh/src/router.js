@@ -346,12 +346,18 @@ const routes = [
 	// ---------------------------------------------------------------------------
 
 	{
+		// Area-style route (see /leaves, /expenses-admin): the right-sidebar
+		// tabs navigate through the `tab` param on the same page.
 		path: "/approvals",
+		redirect: "/approvals/pending"
+	},
+	{
+		path: "/approvals/:tab",
 		name: "Approvals",
 		component: () => import("@/pages/Approvals.vue"),
 		meta: {
 			title: "Approvals",
-			requiresHR: true,
+			requiresApprover: true,
 		},
 	},
 
@@ -408,11 +414,21 @@ router.beforeEach(async (to) => {
 		return false;
 	}
 
-	if (!to.meta?.requiresHR) {
-		return true;
-	}
+        if (to.meta?.requiresApprover) {
+                const isLeaveApprover = session.roles.includes("Leave Approver");
+                // Mirror the sidebar predicate: Managers are approvers for their
+                // team (same gating as /manager/expenses) — the Leave Approver
+                // role alone misses document-based approvers (issue #86).
+                return session.isHR || session.isManager || isLeaveApprover
+                        ? true
+                        : { name: "Home" };
+        }
 
-	return session.isHR ? true : { name: "Home" };
+        if (!to.meta?.requiresHR) {
+                return true;
+        }
+
+        return session.isHR ? true : { name: "Home" };
 });
 
 router.beforeEach(async (to) => {

@@ -90,8 +90,12 @@ function toggle() {
                 :data-area="storageKey"
                 class="w-full"
         >
-                <div
-                        class="mb-1 flex items-center gap-2 px-2 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-ink-gray-5"
+                <button
+                        type="button"
+                        class="mb-1 flex w-full items-center gap-2 rounded px-2 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-ink-gray-5 transition-colors hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+                        :aria-expanded="open"
+                        :aria-controls="contentId"
+                        @click="toggle"
                 >
                         <BIcon
                                 v-if="icon"
@@ -100,16 +104,25 @@ function toggle() {
                                 aria-hidden="true"
                         />
 
-                        <span>
+                        <span class="flex-1 text-left">
                                 {{ label }}
                         </span>
-                </div>
 
-                <div class="flex flex-col gap-0.5">
+                        <ChevronRight
+                                aria-hidden="true"
+                                class="size-3 shrink-0 transition-transform motion-reduce:transition-none"
+                                :class="{ 'rotate-90': open }"
+                        />
+                </button>
+
+                <div
+                        v-show="open"
+                        :id="contentId"
+                        class="flex flex-col gap-0.5"
+                >
                         <slot />
                 </div>
         </div>
-
 
         <!-- ========================================================= -->
         <!-- GROUPE NORMAL                                             -->
