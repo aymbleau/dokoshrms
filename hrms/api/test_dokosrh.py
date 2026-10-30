@@ -1252,6 +1252,35 @@ class TestDokosRHAreaProtections(FrappeTestCase):
 	def tearDown(self):
 		frappe.set_user("Administrator")
 
+	def test_training_event_participant_read_only(self):
+		event = frappe.get_doc({
+			"doctype": "Training Event", "event_name": PREFIX + "participant-training",
+			"event_status": "Scheduled", "type": "Workshop", "location": "Paris",
+			"start_time": "2026-01-01 09:00:00", "end_time": "2026-01-01 10:00:00",
+			"introduction": "Training details", "cost": 123,
+			"employees": [{"employee": self.emp_employee}],
+		}).insert(ignore_permissions=True)
+		frappe.set_user(self.emp_user)
+		result = get_record("Training Event", event.name)
+		self.assertTrue(result["participant_view"])
+		self.assertFalse(result["permissions"]["write"])
+		fields = {field["fieldname"] for section in result["sections"] for field in section["fields"]}
+		self.assertIn("introduction", fields)
+		self.assertNotIn("cost", fields)
+		self.assertEqual(result["child_tables"], [])
+		with self.assertRaises(frappe.PermissionError):
+			save_area_doc("Training Event", event.name, {"location": "Changed"})
+		frappe.set_user(self.hr_user)
+		hr_result = get_record("Training Event", event.name)
+		self.assertTrue(hr_result["permissions"]["write"])
+		self.assertNotIn("participant_view", hr_result)
+		frappe.set_user("Administrator")
+		event.set("employees", [])
+		event.save(ignore_permissions=True)
+		frappe.set_user(self.emp_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_record("Training Event", event.name)
+
 	# -- get_onboarding_dashboard -------------------------------------------
 
 	def test_onboarding_dashboard_hr(self):

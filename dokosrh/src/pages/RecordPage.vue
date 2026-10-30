@@ -71,7 +71,7 @@ const BESPOKE_PAGES = {
 		() => import("@/components/training/TrainingEventDetail.vue"),
 	),
 };
-const bespokePage = computed(() => BESPOKE_PAGES[doctype.value] || null);
+const bespokePage = computed(() => record.value?.participant_view ? null : BESPOKE_PAGES[doctype.value] || null);
 
 // Bespoke pages that render their own richer sidebar inside the page keep the
 // generic comments+versions column out, along with the grid column it lives in.
@@ -292,7 +292,7 @@ watch(
 
 			<RecordFigures
 				v-if="!bespokePage"
-				:figures="view.figures || []"
+				:figures="record.participant_view ? (view.figures || []).filter((figure) => figure.key !== 'cost') : view.figures || []"
 				:values="values"
 				:server-figures="recordFigures.data || {}"
 				:currency="values.currency"
@@ -321,7 +321,7 @@ watch(
 						:desk-url="deskUrl"
 						@refresh="onBespokePanelRefresh"
 					/>
-					<RecordComments :doctype="doctype" :name="record.name" />
+					<RecordComments v-if="!record.participant_view" :doctype="doctype" :name="record.name" />
 				</div>
 				<RecordActivitySidebar
 					v-if="usesGenericActivity"
@@ -368,7 +368,7 @@ watch(
 						/>
 
 						<RecordRelatedPanel
-							v-for="panel in view.related || []"
+							v-for="panel in (record.participant_view ? [] : view.related || [])"
 							:key="`${panel.key}-${relatedRefreshToken}`"
 							:panel="panel"
 							:record="recordContext"
@@ -376,7 +376,7 @@ watch(
 					</div>
 				</div>
 
-				<RecordComments :doctype="doctype" :name="record.name" />
+				<RecordComments v-if="!record.participant_view" :doctype="doctype" :name="record.name" />
 			</template>
 		</div>
 
