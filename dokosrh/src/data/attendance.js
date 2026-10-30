@@ -25,7 +25,7 @@ export const myAttendanceRequests = createResource({
 });
 
 export const checkinStatus = createResource({
-	url: "hrms.api.dokosrh.get_checkin_status",
+	url: "hrms.api.attendance.get_checkin_status",
 	cache: "dokosrh-checkin-status",
 	auto: true,
 });
@@ -40,8 +40,8 @@ export function fetchAttendanceData() {
 }
 
 // Mutations
-export const checkin = createResource({ url: "hrms.api.dokosrh.employee_checkin" });
+export const checkin = createResource({ url: "hrms.api.attendance.employee_checkin" });
 export const createAttendanceRequest = createResource({
-	url: "hrms.api.dokosrh.create_attendance_request",
+	url: "hrms.api.attendance.create_attendance_request",
 });
 export { withdrawRequest } from "@/data/requests";
