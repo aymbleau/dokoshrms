@@ -27,7 +27,7 @@ export const getLeaveStatus = (leave) => {
 }
 
 export const myLeaves = createResource({
-	url: "hrms.api.get_leave_applications",
+	url: "hrms.api.leave.get_leave_applications",
 	params: {
 		employee: employeeResource.data.name,
 		limit: 10,
@@ -43,7 +43,7 @@ export const myLeaves = createResource({
 })
 
 export const teamLeaves = createResource({
-	url: "hrms.api.get_leave_applications",
+	url: "hrms.api.leave.get_leave_applications",
 	params: {
 		employee: employeeResource.data.name,
 		approver_id: employeeResource.data.user_id,

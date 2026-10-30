@@ -26,12 +26,11 @@ from hrms.api import leave as leave_api
 from hrms.api import (
 	get_attendance_requests,
 	get_expense_claims,
-	get_leave_applications,
-	get_leave_balance_map,
 	get_shift_requests,
 	get_shifts,
 )
 from hrms.api.employees import _DIRECTORY_FIELDS
+from hrms.api.leave import get_leave_applications, get_leave_balance_map
 from hrms.api.security_utils import (
 	_APPROVER_FIELDS,
 	_AREA_FORM_DOCTYPES,
