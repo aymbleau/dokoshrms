@@ -11,7 +11,7 @@
 // `no-shift-editing` only removes the shift WRITE affordances (create, edit,
 // drag-drop, swap) because the Manager role holds no write permission on
 // Shift Assignment. Leave approval/rejection stays fully enabled: leaveClicked()
-// is untouched and hrms.api.dokosrh.approve_request / reject_request keep their
+// is untouched and hrms.api.approvals.approve_request / reject_request keep their
 // own backend checks (_assert_can_approve -> leave_approver or HR Manager).
 import MonthView from "@/components/roster/MonthView.vue";
 </script>
