@@ -190,14 +190,14 @@ async function submit(e) {
 onMounted(async () => await websiteSettings.fetch()); // @dokos
 
 const user_pass_login_disabled = createResource({
-	url: "hrms.api.system_settings.get_user_pass_login_disabled",
+	url: "hrms.api.auth.get_user_pass_login_disabled",
 	method: 'GET',
 	initialData: 1,
 	auto: true,
 })
 
 const authProviders = createResource({
-	url: "hrms.api.oauth.oauth_providers",
+	url: "hrms.api.auth.oauth_providers",
 	auto: true,
 })
 </script>
