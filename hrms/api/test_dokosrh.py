@@ -1252,6 +1252,43 @@ class TestDokosRHAreaProtections(FrappeTestCase):
 	def tearDown(self):
 		frappe.set_user("Administrator")
 
+	def test_training_event_participant_read_only(self):
+		event = frappe.get_doc({
+			"doctype": "Training Event", "event_name": PREFIX + "participant-training",
+			"event_status": "Scheduled", "type": "Workshop", "location": "Paris",
+			"start_time": "2026-01-01 09:00:00", "end_time": "2026-01-01 10:00:00",
+			"introduction": "Training details", "cost": 123,
+			"employees": [{"employee": self.emp_employee}],
+		}).insert(ignore_permissions=True)
+		frappe.set_user(self.emp_user)
+		result = get_record("Training Event", event.name)
+		self.assertTrue(result["participant_view"])
+		self.assertFalse(result["permissions"]["write"])
+		fields = {field["fieldname"] for section in result["sections"] for field in section["fields"]}
+		self.assertIn("introduction", fields)
+		self.assertNotIn("cost", fields)
+		self.assertEqual(result["child_tables"], [])
+		with self.assertRaises(frappe.PermissionError):
+			save_area_doc("Training Event", event.name, {"location": "Changed"})
+		# The Employee created for the HR user may have an automatic User
+		# Permission limiting access to events involving that employee. Remove
+		# it here so this check exercises the HR role's unrestricted access.
+		frappe.set_user("Administrator")
+		if frappe.db.exists(
+			"User Permission", {"user": self.hr_user, "allow": "Employee", "for_value": self.hr_employee}
+		):
+			remove_user_permission("Employee", self.hr_employee, self.hr_user)
+		frappe.set_user(self.hr_user)
+		hr_result = get_record("Training Event", event.name)
+		self.assertTrue(hr_result["permissions"]["write"])
+		self.assertNotIn("participant_view", hr_result)
+		frappe.set_user("Administrator")
+		event.set("employees", [])
+		event.save(ignore_permissions=True)
+		frappe.set_user(self.emp_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_record("Training Event", event.name)
+
 	# -- get_onboarding_dashboard -------------------------------------------
 
 	def test_onboarding_dashboard_hr(self):

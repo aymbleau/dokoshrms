@@ -2325,6 +2325,34 @@ def _record_title(meta, doc) -> str:
 # DocTypes needing a row-level check beyond frappe.has_permission before a record
 # page may read or write them.
 #
+def _participant_training_record(name: str) -> dict | None:
+	"""Expose session details only to employees enrolled in this event."""
+	employee = _session_employee()
+	if not employee or not frappe.db.exists(
+		"Training Event Employee",
+		{"parent": name, "parenttype": "Training Event", "parentfield": "employees", "employee": employee},
+	):
+		return None
+	doc = frappe.get_doc("Training Event", name)
+	meta = frappe.get_meta("Training Event")
+	fields = (
+		"event_name", "training_program", "event_status", "has_certificate", "type", "level",
+		"trainer_name", "trainer_email", "contact_number", "course", "location", "delivery_mode",
+		"start_time", "end_time", "introduction",
+	)
+	return {
+		"doctype": "Training Event", "name": doc.name, "title": _record_title(meta, doc),
+		"docstatus": doc.docstatus, "is_submittable": True, "modified": str(doc.modified),
+		"permissions": {"read": True, "write": False, "submit": False, "cancel": False, "delete": False},
+		"participant_view": True,
+		"sections": [{"key": "_main", "label": None, "fields": [
+			_field_descriptor(meta.get_field(field), doc.get(field), False, extended=True)
+			for field in fields if meta.get_field(field)
+		]}],
+		"child_tables": [],
+	}
+
+
 @frappe.whitelist()
 def get_record(doctype: str, name: str) -> dict:
 	"""Full read projection of one allow-listed document, for a record page.
@@ -2335,6 +2363,9 @@ def get_record(doctype: str, name: str) -> dict:
 	the wider _DISPLAY_FIELD_TYPES. ``modified`` is the optimistic-concurrency token
 	the client hands back to ``save_area_doc``.
 	"""
+	if doctype == "Training Event" and not frappe.has_permission(doctype, ptype="read", doc=name):
+		if record := _participant_training_record(name):
+			return record
 	_assert_record_access(doctype, name, "read")
 	meta = frappe.get_meta(doctype)
 	doc = frappe.get_doc(doctype, name)
