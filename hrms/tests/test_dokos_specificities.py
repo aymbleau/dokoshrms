@@ -92,6 +92,10 @@ hooks.py doc_events
 Organizational Chart
 - The empty-state Add Employee action requires Employee create permission
   -> inline // @dokos in hrms/hr/page/organizational_chart/organizational_chart.vue
+- /dokosrh Directory (hrms.api.dokosrh.get_org_children) counts each node's active
+  descendants to mark it expandable. It imported get_connections from the org chart page,
+  which ft-pr-5535 (MR !3053) deleted when it rebuilt the chart; the count now lives in
+  dokosrh itself  -> HERE (TestDokosRHOrgChildrenDokos)
 
 patches.txt
 - The trailing `#@dokos` block registers fork-only migrations (hide payroll for France,
@@ -1438,3 +1442,22 @@ class TestDokosRHSingleSettingsFieldsDokos(FrappeTestCase):
 					meta.has_field(fieldname),
 					f"dokosrh/src/data/config.js lists {doctype}.{fieldname}, which no longer exists",
 				)
+
+
+class TestDokosRHOrgChildrenDokos(FrappeTestCase):
+	"""The /dokosrh Directory must not depend on helpers of the desk org chart page."""
+
+	def test_org_children_counts_active_descendants(self):
+		from hrms.api import dokosrh
+
+		node = frappe._dict(id="EMP-ROOT", name="Root", lft=1, rgt=6)
+		with (
+			patch.object(dokosrh, "_visible_employee_names", return_value=None),
+			patch.object(frappe, "get_all", return_value=[node]),
+			patch.object(frappe.db, "count", return_value=2) as count,
+		):
+			nodes = dokosrh.get_org_children()
+
+		self.assertEqual(nodes[0]["connections"], 2)
+		self.assertTrue(nodes[0]["expandable"])
+		count.assert_called_once_with("Employee", {"lft": [">", 1], "rgt": ["<", 6], "status": "Active"})

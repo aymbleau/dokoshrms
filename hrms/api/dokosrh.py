@@ -1259,35 +1259,36 @@ _DIRECTORY_FIELDS = (
 
 @frappe.whitelist()
 def get_employees(filters: dict | str | None = None) -> list[dict]:
-    """Employees visible to the session user, optionally narrowed by Employee filters."""
-    if isinstance(filters, str):
-        filters = frappe.parse_json(filters)
+	"""Employees visible to the session user, optionally narrowed by Employee filters."""
+	if isinstance(filters, str):
+		filters = frappe.parse_json(filters)
 
-    if filters is None:
-        filters = {}
-    if not isinstance(filters, dict):
-        frappe.throw("Invalid employee filters", frappe.PermissionError)
+	if filters is None:
+		filters = {}
+	if not isinstance(filters, dict):
+		frappe.throw("Invalid employee filters", frappe.PermissionError)
 
-    filters = {key: value for key, value in filters.items() if value not in (None, "")}
+	filters = {key: value for key, value in filters.items() if value not in (None, "")}
 
-    # Reuse the roster allow-list to reject unsupported Employee fields.
-    from hrms.api.roster import _validate_employee_filters
+	# Reuse the roster allow-list to reject unsupported Employee fields.
+	from hrms.api.roster import _validate_employee_filters
 
-    _validate_employee_filters(filters)
+	_validate_employee_filters(filters)
 
-    visible = _visible_employee_names()
-    query_filters = dict(filters)
-    if visible is not None:
-        query_filters["name"] = ["in", visible]
+	visible = _visible_employee_names()
+	query_filters = dict(filters)
+	if visible is not None:
+		query_filters["name"] = ["in", visible]
 
-    return frappe.get_list(
-        "Employee",
-        fields=list(_DIRECTORY_FIELDS),
-        filters=query_filters,
-        limit=999999,
-        ignore_permissions=True,  # access control is the visibility filter above
-        order_by="employee_name asc",
-    )
+	return frappe.get_list(
+		"Employee",
+		fields=list(_DIRECTORY_FIELDS),
+		filters=query_filters,
+		limit=999999,
+		ignore_permissions=True,  # access control is the visibility filter above
+		order_by="employee_name asc",
+	)
+
 
 _ORG_NODE_FIELDS = (
 	"name as id",
@@ -1300,6 +1301,12 @@ _ORG_NODE_FIELDS = (
 )
 
 
+# @dokos: ft-pr-5535 removed get_connections from the organizational chart page; the
+# dokosrh Directory still needs the active-descendant count to mark nodes expandable.
+def _count_active_descendants(lft: int, rgt: int) -> int:
+	return frappe.db.count("Employee", {"lft": [">", lft], "rgt": ["<", rgt], "status": "Active"})
+
+
 @frappe.whitelist()
 def get_org_children(parent: str | None = None) -> list[dict]:
 	"""Org-chart nodes for the Directory, scoped to who the caller may see.
@@ -1309,8 +1316,6 @@ def get_org_children(parent: str | None = None) -> list[dict]:
 	of their own subtree). With a ``parent`` we return that employee's direct
 	reports, restricted to the visible set.
 	"""
-	from hrms.hr.page.organizational_chart.organizational_chart import get_connections
-
 	visible = _visible_employee_names()  # None == all
 
 	if not parent:
@@ -1334,7 +1339,7 @@ def get_org_children(parent: str | None = None) -> list[dict]:
 		ignore_permissions=True,
 	)
 	for node in nodes:
-		node["connections"] = get_connections(node["id"], node["lft"], node["rgt"])
+		node["connections"] = _count_active_descendants(node["lft"], node["rgt"])
 		node["expandable"] = bool(node["connections"])
 	return nodes
 
@@ -2339,19 +2344,42 @@ def _participant_training_record(name: str) -> dict | None:
 	doc = frappe.get_doc("Training Event", name)
 	meta = frappe.get_meta("Training Event")
 	fields = (
-		"event_name", "training_program", "event_status", "has_certificate", "type", "level",
-		"trainer_name", "trainer_email", "contact_number", "course", "location", "delivery_mode",
-		"start_time", "end_time", "introduction",
+		"event_name",
+		"training_program",
+		"event_status",
+		"has_certificate",
+		"type",
+		"level",
+		"trainer_name",
+		"trainer_email",
+		"contact_number",
+		"course",
+		"location",
+		"delivery_mode",
+		"start_time",
+		"end_time",
+		"introduction",
 	)
 	return {
-		"doctype": "Training Event", "name": doc.name, "title": _record_title(meta, doc),
-		"docstatus": doc.docstatus, "is_submittable": True, "modified": str(doc.modified),
+		"doctype": "Training Event",
+		"name": doc.name,
+		"title": _record_title(meta, doc),
+		"docstatus": doc.docstatus,
+		"is_submittable": True,
+		"modified": str(doc.modified),
 		"permissions": {"read": True, "write": False, "submit": False, "cancel": False, "delete": False},
 		"participant_view": True,
-		"sections": [{"key": "_main", "label": None, "fields": [
-			_field_descriptor(meta.get_field(field), doc.get(field), False, extended=True)
-			for field in fields if meta.get_field(field)
-		]}],
+		"sections": [
+			{
+				"key": "_main",
+				"label": None,
+				"fields": [
+					_field_descriptor(meta.get_field(field), doc.get(field), False, extended=True)
+					for field in fields
+					if meta.get_field(field)
+				],
+			}
+		],
 		"child_tables": [],
 	}
 
