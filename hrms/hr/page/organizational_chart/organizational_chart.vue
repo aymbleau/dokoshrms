@@ -392,8 +392,9 @@ onMounted(async () => {
 			class="flex h-full flex-col items-center justify-center gap-3"
 		>
 			<p class="text-base text-ink-gray-6">{{ empty_text }}</p>
+			<!-- @dokos: only users who can create employees should see this action. -->
 			<Button
-				v-if="company"
+				v-if="company && frappe.model.can_create('Employee')"
 				:label="__('Add Employee')"
 				@click="frappe.new_doc('Employee', { company })"
 			/>

@@ -89,6 +89,10 @@ hooks.py doc_events
   ft-pr-4928 rewriting the doc_events dict, and by ft-pr-4912 replacing the Company entry
   with upstream's set_expense_claim_type_accounts  -> HERE (TestDocEventsHooksDokos)
 
+Organizational Chart
+- The empty-state Add Employee action requires Employee create permission
+  -> inline // @dokos in hrms/hr/page/organizational_chart/organizational_chart.vue
+
 patches.txt
 - The trailing `#@dokos` block registers fork-only migrations (hide payroll for France,
   expense-structure migration, employee self-service removal, redundant desktop-icon
@@ -456,6 +460,8 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 		"hrms.patches.v16_0.create_employee_document_types",
 		"hrms.patches.v16_0.create_manager_role",
 		"hrms.patches.dokos.v5_0.point_hr_icon_to_hr_setup",
+		"hrms.patches.dokos.v5_0.create_expense_claim_payable_account_field",
+		"hrms.patches.v16_0.reset_salary_slip_print_format_renderer",
 		"hrms.patches.dokos.v5_0.sync_permission_type_columns",
 		# Upstream patch whose fork behaviour is guarded in TestLeaveNotificationMigrationDokos;
 		# ft-pr-5536 dropped its registration together with the #@dokos block.
