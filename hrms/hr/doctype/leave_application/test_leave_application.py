@@ -1358,8 +1358,8 @@ class TestLeaveApplication(HRMSTestSuite):
 		)
 
 		create_carry_forwarded_allocation(employee, leave_type)
-		# when existing attendance is absent
 		half_day_date = self.get_non_holiday_date(employee.name, nowdate())
+		# when existing attendance is absent
 		attendance_name = mark_attendance(
 			employee=employee.name, attendance_date=half_day_date, status="Absent"
 		)
