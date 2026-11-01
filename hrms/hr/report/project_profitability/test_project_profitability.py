@@ -21,7 +21,7 @@ class TestProjectProfitability(HRMSTestSuite):
 		# the timesheet (and the slip built from it) is dated today; counting holidays
 		# keeps that single-day slip at one working day so the test does not fail when
 		# it happens to run on a weekend
-		frappe.db.set_single_value("Payroll Settings", "include_holidays_in_total_working_days", 1)
+		frappe.db.set_single_value("Payroll Settings", "include_holidays_in_total_working_days", 1)  # @dokos
 
 		if not frappe.db.exists("Salary Component", "Timesheet Component"):
 			frappe.get_doc(

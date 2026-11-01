@@ -496,23 +496,15 @@ class TestLeaveApplication(HRMSTestSuite):
 		application.insert()
 
 	def test_overlap_with_half_day_on_today(self):
-		from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
-
 		self._clear_roles()
 
 		from frappe.utils.user import add_role
 
-		# a NULL half_day_date on the full day leave coerces to today (getdate(None)), so
-		# the overlap must be exercised on today itself; make today a working day so the
-		# test still holds when the suite runs on a weekend
-		holiday_list = get_holiday_list_for_employee(get_employee().name)
-		frappe.db.delete("Holiday", {"parent": holiday_list, "holiday_date": nowdate()})
-
-		add_role("test@example.com", "Employee")
-		frappe.set_user("test@example.com")
-
 		# allocate leave covering today so the applications aren't rejected for
-		# being outside the allocation period
+		# being outside the allocation period. Create it as Administrator (before
+		# switching to the employee), like every other allocation setup in this
+		# file: make_allocation_record submits the Leave Allocation, which the
+		# plain Employee user isn't allowed to do.
 		date = getdate()
 		make_allocation_record(
 			employee=get_employee().name,
@@ -521,16 +513,20 @@ class TestLeaveApplication(HRMSTestSuite):
 			to_date=get_year_ending(date),
 		)
 
-		# full day leave on today (half_day_date stays NULL)
-		application = self.get_application(self.leave_application)
-		application.from_date = application.to_date = nowdate()
-		application.insert()
+		# this test needs real "today" (see the comment below), which can land on the
+		# weekly off day: swap in a holiday-free list so validate_half_day_date doesn't
+		# reject the half day application before the overlap check it's here to exercise.
+		# Created as Administrator (before switching to the employee) since it requires
+		# create permission on Holiday List.
+		no_holiday_list = make_holiday_list(
+			list_name="_Test No Holiday List for Overlap Test",
+			from_date=get_year_start(date),
+			to_date=get_year_ending(date),
+			add_weekly_offs=False,
+		)
 
-		# a half day leave on the same day must overlap the existing full day leave
-		application = self.get_application(self.leave_application)
-		application.from_date = application.to_date = nowdate()
-		application.half_day = 1
-		application.half_day_date = nowdate()
+		add_role("test@example.com", "Employee")
+		frappe.set_user("test@example.com")
 
 		with assign_holiday_list(no_holiday_list, "_Test Company"):
 			# full day leave on today (half_day_date stays NULL)
@@ -1328,7 +1324,6 @@ class TestLeaveApplication(HRMSTestSuite):
 		)
 
 		create_carry_forwarded_allocation(employee, leave_type)
-		half_day_date = self.get_non_holiday_date(employee.name, nowdate())
 		# when existing attendance is half day
 		half_day_date = self.get_non_holiday_date(employee.name, nowdate())
 		attendance_name = mark_attendance(
