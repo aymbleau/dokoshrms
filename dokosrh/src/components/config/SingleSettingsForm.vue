@@ -13,8 +13,8 @@ const props = defineProps({
 	fields: { type: Array, default: null },
 });
 
-const schema = createResource({ url: "hrms.api.dokosrh.get_single_settings" });
-const saveSingle = createResource({ url: "hrms.api.dokosrh.save_single_settings" });
+const schema = createResource({ url: "hrms.api.forms.get_single_settings" });
+const saveSingle = createResource({ url: "hrms.api.forms.save_single_settings" });
 const form = reactive({});
 const error = ref("");
 

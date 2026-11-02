@@ -21,8 +21,8 @@ const activeKey = ref(sections.value[0]?.key || "");
 const activeSection = computed(() => sections.value.find((s) => s.key === activeKey.value));
 
 // ---- Single settings panel state (lazy, per active 'single' section) ----------
-const singleSchema = createResource({ url: "hrms.api.dokosrh.get_single_settings" });
-const saveSingle = createResource({ url: "hrms.api.dokosrh.save_single_settings" });
+const singleSchema = createResource({ url: "hrms.api.forms.get_single_settings" });
+const saveSingle = createResource({ url: "hrms.api.forms.save_single_settings" });
 const singleForm = reactive({});
 const singleFields = computed(() => singleSchema.data?.fields || []);
 const error = ref("");
