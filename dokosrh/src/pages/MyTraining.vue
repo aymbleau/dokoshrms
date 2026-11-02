@@ -30,12 +30,12 @@ const router = useRouter();
 /* -------------------------------------------------------------------------- */
 
 const training = createResource({
-	url: "hrms.api.dokosrh.get_my_training",
+	url: "hrms.api.training.get_my_training",
 	auto: true,
 });
 
 const catalogue = createResource({
-	url: "hrms.api.dokosrh.get_training_catalogue",
+	url: "hrms.api.training.get_training_catalogue",
 	auto: true,
 });
 

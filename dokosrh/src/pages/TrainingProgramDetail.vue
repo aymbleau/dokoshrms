@@ -14,7 +14,7 @@ const route = useRoute();
 const programName = computed(() => route.params.name);
 
 const detail = createResource({
-	url: "hrms.api.dokosrh.get_training_program_detail",
+	url: "hrms.api.training.get_training_program_detail",
 	params: {
 		training_program: programName.value,
 	},
@@ -22,7 +22,7 @@ const detail = createResource({
 });
 
 const request = createResource({
-	url: "hrms.api.dokosrh.request_training",
+	url: "hrms.api.training.request_training",
 });
 
 const program = computed(() => detail.data?.program || null);

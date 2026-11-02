@@ -46,7 +46,7 @@ const onLeaveToday = computed(() => team.value?.on_leave_today || []);
 // The employee's training journey powers the "Your actions" and "Upcoming"
 // sections. Same endpoint as My Training, so the counts can never disagree.
 const myTraining = createResource({
-	url: "hrms.api.dokosrh.get_my_training",
+	url: "hrms.api.training.get_my_training",
 	auto: true,
 });
 
