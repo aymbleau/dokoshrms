@@ -11,6 +11,7 @@ class TestAnalyticsRoutes(TestCase):
 	def test_routes_preserve_contracts_and_delegate(self):
 		for name, args, expected in (
 			("get_hr_reports", (), ()),
+			("get_hr_summary", (), ()),
 			("get_hr_analytics", ("Company", 6), ("Company", 6)),
 			("get_hr_analytics", (), (None, 12)),
 		):

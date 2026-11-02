@@ -1,7 +1,7 @@
 import { createResource } from "frappe-ui";
 
 const hrSummary = createResource({
-    url: "hrms.api.dokosrh.get_hr_summary",
+    url: "hrms.api.analytics.get_hr_summary",
 });
 
 export const hrArea = {
