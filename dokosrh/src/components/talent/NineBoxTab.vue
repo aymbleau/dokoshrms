@@ -13,7 +13,7 @@ const router = useRouter();
 const reviewCycle = ref(null);
 
 const nineBox = createResource({
-	url: "hrms.api.dokosrh.get_nine_box",
+	url: "hrms.api.talent.get_nine_box",
 	makeParams: () => ({ review_cycle: reviewCycle.value }),
 	auto: true,
 });

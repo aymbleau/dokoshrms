@@ -1,6 +1,6 @@
 <script setup>
 // Skill Gap tab of the Skills area: what each employee is missing against the job
-// profile they are measured on. Rows come from hrms.api.dokosrh.get_skill_gap,
+// profile they are measured on. Rows come from hrms.api.skills.get_skill_gap,
 // which delegates to the Skill Gap Analysis report so the tab and the report can
 // never disagree.
 //
@@ -19,7 +19,7 @@ const filters = ref({
 });
 
 const gap = createResource({
-	url: "hrms.api.dokosrh.get_skill_gap",
+	url: "hrms.api.skills.get_skill_gap",
 	makeParams: () => ({ ...filters.value }),
 	auto: true,
 });

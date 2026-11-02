@@ -8,7 +8,7 @@
 import { createResource } from "frappe-ui";
 import NineBoxTab from "@/components/talent/NineBoxTab.vue";
 
-const talentSummary = createResource({ url: "hrms.api.dokosrh.get_talent_summary" });
+const talentSummary = createResource({ url: "hrms.api.talent.get_talent_summary" });
 
 export const talentArea = {
 	key: "talent",
