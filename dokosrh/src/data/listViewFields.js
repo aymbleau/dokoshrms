@@ -1,5 +1,5 @@
 // What each doctype may be filtered, sorted and searched on, from
-// hrms.api.dokosrh.get_list_view_fields.
+// hrms.api.forms.get_list_view_fields.
 //
 // Cached per doctype for the session: this is meta, it does not change while
 // someone walks an area's tab bar, and the search box needs it loaded before the
@@ -29,7 +29,7 @@ export async function fetchListViewFields(doctype) {
 	if (inFlight.has(doctype)) return inFlight.get(doctype);
 
 	schemaLoading[doctype] = true;
-	const request = createResource({ url: "hrms.api.dokosrh.get_list_view_fields" })
+	const request = createResource({ url: "hrms.api.forms.get_list_view_fields" })
 		.submit({ doctype })
 		.then((payload) => {
 			cache[doctype] = payload;

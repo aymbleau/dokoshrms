@@ -6,7 +6,7 @@
 import frappe
 from frappe.utils import cint
 
-from hrms.api.security_utils import _AREA_SINGLE_DOCTYPES, _assert_area_doctype
+from hrms.api.security_utils import _AREA_FORM_DOCTYPES, _AREA_SINGLE_DOCTYPES, _assert_area_doctype
 
 
 _EDITABLE_FIELD_TYPES = frozenset(
@@ -123,3 +123,191 @@ def save_single_settings(doctype: str, values: dict | str | None = None) -> dict
 	if changed:
 		doc.save()
 	return {"ok": True}
+
+
+def _attach_field_descriptor(meta, doc=None) -> dict | None:
+	"""The doctype's Attach field (fieldname, label, reqd), if any.
+
+	Attach fields are excluded from _form_field_descriptors' generic list —
+	they're rendered by the dialog's own uploader, not ProfileFieldControl —
+	so the frontend needs this separately to know the real fieldname to fill.
+	"""
+	readable = set(meta.get_permitted_fieldnames(permission_type="read"))
+	writable = set(meta.get_permitted_fieldnames(permission_type="write" if doc else "create"))
+	for df in meta.fields:
+		if df.fieldtype != "Attach":
+			continue
+		if df.hidden or df.fieldname not in readable:
+			continue
+		return {
+			"fieldname": df.fieldname,
+			"label": df.label,
+			"reqd": bool(df.reqd),
+			"read_only": df.fieldname not in writable,
+			"value": doc.get(df.fieldname) if doc else None,
+		}
+	return None
+
+
+def _child_table_descriptors(meta, doc=None) -> list[dict]:
+	"""Editable child-table (grid) specs for the form dialog.
+
+	One entry per non-hidden Table field: its column descriptors (the child
+	doctype's editable scalar fields) and, for edit, the current rows. Lets the
+	generic dialog handle config/transactions that require child rows (Leave
+	Policy details, Appraisal Template goals, …).
+	"""
+	# Table fields are NOT returned by get_permitted_fieldnames, so a child table's
+	# writability is judged by its own read_only/permlevel (the caller's doctype-level
+	# write permission is already checked by the endpoint).
+	tables = []
+	for df in meta.fields:
+		if df.fieldtype != "Table" or df.hidden or not df.options:
+			continue
+		child_meta = frappe.get_meta(df.options)
+		columns = [
+			_field_descriptor(cdf, None, True)
+			for cdf in child_meta.fields
+			if cdf.fieldtype in _EDITABLE_FIELD_TYPES and not cdf.hidden
+		]
+		colnames = [c["fieldname"] for c in columns]
+		rows = []
+		if doc:
+			for child in doc.get(df.fieldname) or []:
+				rows.append({fn: child.get(fn) for fn in colnames})
+		tables.append(
+			{
+				"fieldname": df.fieldname,
+				"label": frappe._(df.label) if df.label else df.fieldname,
+				"child_doctype": df.options,
+				"reqd": cint(df.reqd),
+				"read_only": bool(cint(df.read_only) or df.permlevel),
+				"columns": columns,
+				"rows": rows,
+			}
+		)
+	return tables
+
+
+@frappe.whitelist()
+def get_doctype_form_fields(doctype: str, name: str | None = None) -> dict:
+	"""Field schema (and, for ``name``, current values) for an area create/edit dialog.
+
+	Restricted to the HR/Recruitment ``_AREA_FORM_DOCTYPES`` allow-list and the
+	caller's read permission. Used by the generic ResourceFormDialog for the long
+	tail of simple masters; rich transactions use bespoke dialogs instead.
+	"""
+	# For edit (name given) the permission is checked against that record, so a
+	# User-Permission-restricted caller cannot read another record's values.
+	_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, "read", doc=name)
+	meta = frappe.get_meta(doctype)
+	doc = frappe.get_doc(doctype, name) if name else None
+	return {
+		"doctype": doctype,
+		"name": name,
+		"title_field": meta.title_field or "name",
+		"is_submittable": bool(meta.is_submittable),
+		"docstatus": doc.docstatus if doc else 0,
+		"fields": _form_field_descriptors(meta, doc),
+		"child_tables": _child_table_descriptors(meta, doc),
+		"attach_field": _attach_field_descriptor(meta, doc),
+	}
+
+
+_UNFILTERABLE_FIELD_TYPES = frozenset(
+	{
+		"Section Break",
+		"Column Break",
+		"Tab Break",
+		"Table",
+		"Table MultiSelect",
+		"HTML",
+		"Image",
+		"Button",
+		"Fold",
+		"Heading",
+		"Signature",
+		"Geolocation",
+		"Attach",
+		"Attach Image",
+		"Password",
+		"Barcode",
+	}
+)
+
+
+_MAX_SEARCH_FIELDS = 6
+
+
+_STANDARD_FILTER_FIELDS = (
+	("name", "ID", "Data", None),
+	("owner", "Created By", "Link", "User"),
+	("creation", "Created On", "Datetime", None),
+	("modified", "Last Modified On", "Datetime", None),
+)
+
+
+def _search_fieldnames(meta, readable: set) -> list[str]:
+	"""The columns free-text search LIKEs across, best first.
+
+	`name` and the title field are what people actually type; the doctype's own
+	search_fields are the schema's opinion of the rest. Anything left is filled in
+	from short text columns already shown in list view, so the box finds what the
+	table displays.
+	"""
+	ordered = ["name"]
+	if meta.title_field and meta.title_field in readable:
+		ordered.append(meta.title_field)
+	for fieldname in (meta.search_fields or "").split(","):
+		fieldname = fieldname.strip()
+		if fieldname and fieldname in readable:
+			ordered.append(fieldname)
+	for df in meta.fields:
+		if len(ordered) >= _MAX_SEARCH_FIELDS:
+			break
+		if df.fieldtype not in ("Data", "Small Text", "Link", "Select"):
+			continue
+		if df.hidden or not df.in_list_view or df.fieldname not in readable:
+			continue
+		ordered.append(df.fieldname)
+	# dict.fromkeys de-duplicates while keeping the priority order above.
+	return list(dict.fromkeys(ordered))[:_MAX_SEARCH_FIELDS]
+
+
+@frappe.whitelist()
+def get_list_view_fields(doctype: str) -> dict:
+	"""What a /dokosrh list tab may filter, sort and search on.
+
+	Separate from get_doctype_form_fields because the two answer different
+	questions: that one describes what may be WRITTEN, this one what may be
+	QUERIED, and the second set is the wider of the two.
+
+	Restricted to the same area allow-list, and to the caller's readable
+	fieldnames — so a permlevel-restricted field can never be used to probe values
+	the caller is not allowed to see.
+	"""
+	_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, "read")
+	meta = frappe.get_meta(doctype)
+	readable = set(meta.get_permitted_fieldnames(permission_type="read"))
+
+	fields = [
+		{
+			"fieldname": df.fieldname,
+			"label": frappe._(df.label) if df.label else df.fieldname,
+			"fieldtype": df.fieldtype,
+			"options": df.options,
+		}
+		for df in meta.fields
+		if df.fieldtype not in _UNFILTERABLE_FIELD_TYPES and not df.hidden and df.fieldname in readable
+	]
+	fields += [
+		{"fieldname": fieldname, "label": frappe._(label), "fieldtype": fieldtype, "options": options}
+		for fieldname, label, fieldtype, options in _STANDARD_FILTER_FIELDS
+	]
+
+	return {
+		"doctype": doctype,
+		"title_field": meta.title_field or "name",
+		"fields": fields,
+		"search_fields": _search_fieldnames(meta, readable),
+	}

@@ -83,7 +83,7 @@ const isEdit = computed(() => !!props.name);
 
 
 const schema = createResource({
-	url: "hrms.api.dokosrh.get_doctype_form_fields",
+	url: "hrms.api.forms.get_doctype_form_fields",
 });
 
 

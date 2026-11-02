@@ -11,6 +11,8 @@ class TestSingleSettingsRoutes(TestCase):
 	def test_routes_preserve_contracts_and_delegate(self):
 		for name, args, expected in (
 			("get_single_settings", ("HR Settings",), ("HR Settings",)),
+			("get_doctype_form_fields", ("Employee",), ("Employee", None)),
+			("get_list_view_fields", ("Employee",), ("Employee",)),
 			("save_single_settings", ("HR Settings",), ("HR Settings", None)),
 			("save_single_settings", ("HR Settings", {"field": 1}), ("HR Settings", {"field": 1})),
 		):

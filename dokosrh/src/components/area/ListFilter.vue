@@ -3,7 +3,7 @@
 // button carrying the active count, a popover holding one "Where … / And …" row
 // per condition, a searchable field picker, and a clear-all next to the button.
 //
-// Fields come from hrms.api.dokosrh.get_list_view_fields — every queryable field
+// Fields come from hrms.api.forms.get_list_view_fields — every queryable field
 // of the doctype, not just the columns on screen, and already narrowed to the
 // caller's readable set, so this can never offer a filter that probes a value its
 // user is not allowed to see.
