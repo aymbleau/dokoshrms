@@ -1842,6 +1842,7 @@ def get_job_openings(
 	return recruitment_api.get_job_openings(filters, fields, limit_start, limit_page_length)
 
 
+@frappe.whitelist()
 def get_manager_summary():
 	"""Manager dashboard summary.
 

@@ -735,6 +735,9 @@ class TestDokosRHVisibility(FrappeTestCase):
 
 	# -- get_manager_summary --------------------------------------------------
 
+	def test_manager_summary_is_available_as_frappe_route(self):
+		self.assertIn(get_manager_summary, frappe.whitelisted)
+
 	def test_get_manager_summary_no_employee(self):
 		"""User without linked Employee must get PermissionError."""
 		user = _make_user(f"{PREFIX}noemp@example.com", ["Employee"])
