@@ -16,7 +16,7 @@ const selectedEvent = ref(null);
 const selectedEventType = ref(null);
 
 const planning = createResource({
-	url: "hrms.api.dokosrh.get_employee_planning",
+	url: "hrms.api.planning.get_employee_planning",
 	makeParams: () => ({
 		month_start: firstOfMonth.value.format("YYYY-MM-DD"),
 		month_end: firstOfMonth.value.endOf("month").format("YYYY-MM-DD"),

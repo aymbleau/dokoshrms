@@ -795,6 +795,22 @@ class TestDokosRHVisibility(FrappeTestCase):
 		result = get_manager_summary()
 		self.assertEqual(result["team_members"], 0)
 
+	def test_employee_planning_uses_session_employee(self):
+		from hrms.api.planning import get_employee_planning
+
+		frappe.set_user(self.mgr_user)
+		result = get_employee_planning("2026-01-01", "2026-12-31")
+		self.assertTrue(all(row.employee == self.mgr for row in result["leaves"]))
+		self.assertTrue(all(row.employee == self.mgr for row in result["shifts"]))
+
+	def test_employee_planning_requires_employee(self):
+		from hrms.api.planning import get_employee_planning
+
+		user = _make_user(f"{PREFIX}planning-no-employee@example.com", ["Employee"])
+		frappe.set_user(user)
+		with self.assertRaises(frappe.PermissionError):
+			get_employee_planning("2026-01-01", "2026-12-31")
+
 	# -- get_my_training ------------------------------------------------------
 
 	def test_get_my_training_no_employee(self):
