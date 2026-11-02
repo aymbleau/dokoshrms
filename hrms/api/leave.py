@@ -1,7 +1,6 @@
 """Employee leave request endpoints."""
 
 import frappe
-from hrms.api.security_utils import _assert_hr_area
 from frappe.query_builder import Order
 from frappe.utils import cint, getdate, strip_html, today
 
@@ -83,7 +82,7 @@ def get_leave_balance_map(employee: str | None = None) -> dict[str, dict[str, fl
 
 @frappe.whitelist()
 def get_holidays_for_employee(employee: str) -> list[dict]:
-	# @dokos: self-service (/dokosrh leave calendar) — the session employee always gets
+	# @dokos: self-service (/leave, /dashboard/leaves, planning) — the session employee always gets
 	# their own holidays, whatever their Employee/Holiday List permissions (f472bcc61).
 	if employee != _session_employee():
 		frappe.has_permission("Employee", "read", employee, throw=True)
@@ -216,26 +215,3 @@ def get_leave_approval_details(employee: str) -> dict:
 			"HR Settings", "leave_approver_mandatory_in_leave_application"
 		),
 	)
-
-
-@frappe.whitelist()
-def get_leaves_summary() -> dict:
-	"""Number-card figures for the Leaves area header."""
-	_assert_hr_area()
-	t = getdate(today())
-	month_start = t.replace(day=1)
-
-	on_leave_today = frappe.db.count(
-		"Leave Application",
-		{"status": "Approved", "from_date": ["<=", t], "to_date": [">=", t], "docstatus": 1},
-	)
-	pending_applications = frappe.db.count("Leave Application", {"status": "Open", "docstatus": 0})
-	allocations_this_month = frappe.db.count("Leave Allocation", {"creation": [">=", month_start]})
-	encashments_this_month = frappe.db.count("Leave Encashment", {"creation": [">=", month_start]})
-
-	return {
-		"on_leave_today": on_leave_today,
-		"pending_applications": pending_applications,
-		"allocations_this_month": allocations_this_month,
-		"encashments_this_month": encashments_this_month,
-	}

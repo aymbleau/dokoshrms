@@ -1,8 +1,6 @@
 """Employee directory endpoints."""
 
 import frappe
-from hrms.api.security_utils import _assert_hr_area
-from frappe.utils import getdate, today
 from frappe import _
 
 from hrms.api.security_utils import (
@@ -41,7 +39,6 @@ def get_reports_to_employee_name(employee: str) -> str:
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 
 	return frappe.db.get_value("Employee", employee, "employee_name") or ""
-
 
 
 _DIRECTORY_FIELDS = (
@@ -89,6 +86,7 @@ def get_employees(filters: dict | str | None = None) -> list[dict]:
         order_by="employee_name asc",
     )
 
+
 _ORG_NODE_FIELDS = (
 	"name as id",
 	"employee_name as name",
@@ -100,8 +98,6 @@ _ORG_NODE_FIELDS = (
 )
 
 
-# @dokos: ft-pr-5535 removed get_connections from the organizational chart page; the
-# dokosrh Directory still needs the active-descendant count to mark nodes expandable.
 def _count_active_descendants(lft: int, rgt: int) -> int:
 	return frappe.db.count("Employee", {"lft": [">", lft], "rgt": ["<", rgt], "status": "Active"})
 

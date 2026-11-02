@@ -1,8 +1,6 @@
 """Employee check-in and attendance request endpoints."""
 
 import frappe
-from hrms.api.security_utils import _assert_hr_area
-from frappe.utils import getdate, today
 from frappe.utils import cint, now_datetime
 
 from hrms.api.security_utils import _require_employee, _session_employee
@@ -82,21 +80,3 @@ def create_attendance_request(
 	)
 	doc.insert()
 	return doc.name
-
-
-@frappe.whitelist()
-def get_attendance_summary() -> dict:
-	"""Number-card figures for the Shift & Attendance area header."""
-	_assert_hr_area()
-	t = getdate(today())
-	present_today = frappe.db.count("Attendance", {"attendance_date": t, "status": "Present", "docstatus": 1})
-	absent_today = frappe.db.count("Attendance", {"attendance_date": t, "status": "Absent", "docstatus": 1})
-	pending_requests = frappe.db.count("Attendance Request", {"docstatus": 0})
-	checkins_today = frappe.db.count("Employee Checkin", {"time": [">=", t]})
-
-	return {
-		"present_today": present_today,
-		"absent_today": absent_today,
-		"pending_requests": pending_requests,
-		"checkins_today": checkins_today,
-	}
