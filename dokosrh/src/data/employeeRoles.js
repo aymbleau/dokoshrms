@@ -4,9 +4,9 @@ import { createResource } from "frappe-ui";
 // Employee file. HR Managers (non-privileged roles) and Administrators only —
 // access control is enforced server-side; this layer only calls the endpoints.
 export function makeEmployeeUserRoles() {
-	return createResource({ url: "hrms.api.dokosrh.get_employee_user_roles" });
+	return createResource({ url: "hrms.api.user_roles.get_employee_user_roles" });
 }
 
 export const setEmployeeUserRoles = createResource({
-	url: "hrms.api.dokosrh.set_employee_user_roles",
+	url: "hrms.api.user_roles.set_employee_user_roles",
 });
