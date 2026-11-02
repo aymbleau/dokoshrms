@@ -1,17 +1,14 @@
 # Copyright (c) 2026, Dokos SAS and contributors
 # For license information, please see license.txt
 
-"""Aggregation endpoints for the Dokos RH (/dokosrh) web frontend.
+"""Compatibility routes for the Dokos RH frontend.
 
-This module hosts only the screen-shaped endpoints that have no clean single
-source today (translations, dashboard, approvals inbox). Everything else reuses
-the per-domain endpoints already in ``hrms.api`` (built for the mobile PWA) or
-generic Frappe document/list resources.
+The implementations live in domain modules. Historical routes and imported
+symbols remain available while external clients migrate.
 """
 
 import frappe
 from frappe.utils import add_days, cint, flt, getdate, now_datetime, today
-
 from hrms.api import analytics as analytics_api
 from hrms.api import approvals as approvals_api
 from hrms.api import attendance as attendance_api
@@ -67,16 +64,6 @@ from hrms.integrations import lms
 def get_translations() -> dict:
 	"""Return translated UI messages for the Dokos RH SPA."""
 	return _get_translations()
-
-
-# ---------------------------------------------------------------------------
-# Request lifecycle
-#
-# In HRMS (without a custom workflow) a request is created as a DRAFT
-# (docstatus 0) and the approver SUBMITS it after setting the decision status.
-# That is exactly what hrms.api.get_filters(for_approval=True) matches, so the
-# create / approve / reject helpers below stay consistent with the inbox query.
-# ---------------------------------------------------------------------------
 
 
 @frappe.whitelist()
@@ -187,10 +174,6 @@ def get_approvals_inbox(include_history: bool = False) -> list[dict]:
 	return approvals_api.get_approvals_inbox(include_history)
 
 
-# ---------------------------------------------------------------------------
-# Directory, org chart and subordinate drill-down
-# ---------------------------------------------------------------------------
-
 @frappe.whitelist()
 def get_employees(filters: dict | str | None = None) -> list[dict]:
 	return employees_api.get_employees(filters)
@@ -206,25 +189,6 @@ def set_reports_to(employee: str, reports_to: str | None = None) -> dict:
 	return employees_api.set_reports_to(employee, reports_to)
 
 
-# ---------------------------------------------------------------------------
-# Employee file
-#
-# The one screen that recaps everything HR holds about a person. Two endpoints:
-# a cheap manifest (identity + per-tab counts) and a per-tab loader, because
-# fanning out over ~30 doctypes in a single payload would stall a page most
-# people open to read one tab.
-#
-# _EMPLOYEE_FILE_TABS is the security boundary for the loader: the client names a
-# TAB KEY, never a doctype and never a filter. Row-level access is
-# _assert_can_view_employee (self + reports_to subtree, or everything for HR) —
-# the dokosrh rule, which is why these lists cannot be built client-side from
-# frappe.client.get_list: that would return rows for any employee an HR User can
-# read, ignoring the hierarchy.
-#
-# Payroll is absent by construction: no Payroll doctype appears in any panel.
-# ---------------------------------------------------------------------------
-
-
 @frappe.whitelist()
 def get_employee_file(employee: str) -> dict:
 	return employee_file_api.get_employee_file(employee)
@@ -233,51 +197,6 @@ def get_employee_file(employee: str) -> dict:
 @frappe.whitelist()
 def get_employee_file_tab(employee: str, tab: str) -> dict:
 	return employee_file_api.get_employee_file_tab(employee, tab)
-
-
-# ---------------------------------------------------------------------------
-# My Profile settings dialog
-#
-# The /dokosrh "My Profile" entry opens a tabbed settings dialog (Frappe CRM /
-# Builder style): a curated "User" tab, then one tab per Employee Tab Break with
-# every field the caller may read. Writable fields are editable, the rest are
-# shown disabled. Both read and save operate ONLY on the session user's own User
-# and Employee records (names are derived from frappe.session.user, never taken
-# from the client) so there is no IDOR surface. Saves are clamped to the User
-# allow-list and the permission-derived Employee writable set.
-# ---------------------------------------------------------------------------
-
-# Curated, self-editable User fields for the dialog's first tab (display order).
-
-# Rendered disabled: full_name is computed from first/last; email is the login.
-
-# Employee fields that the session user may edit on their own Employee record,
-# regardless of role permissions. This enables self-service for address, contact,
-# and emergency details without granting global Employee write permission.
-
-# Employee fields that should NOT appear in the self-service profile dialog.
-# These are administrative fields that an employee should not see/edit.
-
-# Employee fields that should be displayed read-only (non-interactive) in the
-# self-service profile dialog. These are professional fields that are useful to
-# see but must not be interactive Links (no search_link).
-
-# Fieldtypes the dialog can render/edit. Everything else (Table, Section/Column/
-# Tab Break, HTML, Button, Geolocation, Signature, Code, Attach Image, …) is
-# skipped — Attach Image (user_image) shows as the avatar, not as an editor.
-
-# What a record PAGE may render. A superset of _EDITABLE_FIELD_TYPES: a page must
-# show everything the reader would see in desk, including fieldtypes the SPA has
-# no editor for (Rating, Attach, Text Editor, …). _EDITABLE_FIELD_TYPES stays the
-# write clamp — these extra types are display-only, flagged `editable: False`.
-
-# Layout-only fieldtypes. Never returned as fields; Section/Tab Breaks are what
-# _record_sections groups on, Column Breaks are dropped (the SPA lays out its own
-# responsive grid).
-
-
-
-
 
 
 @frappe.whitelist()
@@ -290,63 +209,9 @@ def save_profile_settings(user_values: dict | None = None, employee_values: dict
 	return profile_api.save_profile_settings(user_values, employee_values)
 
 
-# ---------------------------------------------------------------------------
-# Area pages: generic form schema + config-master / Single settings
-#
-# The /dokosrh area pages (Recruitment, Leaves, …) show transactions and core
-# masters as TABS (listed/created/edited directly through generic Frappe
-# document/list resources, which Frappe permission-checks). The "Setup" gear on
-# each area edits Type/Category/Template config masters and Single settings via
-# the dialogs below.
-#
-# The two generic, doctype-parameterised endpoints (``get_doctype_form_fields``
-# and the Single-settings pair) are guarded two ways: the ``doctype`` argument
-# must be in an explicit HRMS allow-list (no arbitrary-doctype introspection),
-# AND the caller must hold the matching Frappe permission. They never use
-# ignore_permissions.
-
-
-
-
-
-
-
-
-# DocTypes needing a row-level check beyond frappe.has_permission before a record
-# page may read or write them.
-#
-
-
 @frappe.whitelist()
 def get_record(doctype: str, name: str) -> dict:
 	return records_api.get_record(doctype, name)
-
-
-# ---------------------------------------------------------------------------
-# Record page key figures
-#
-# Only for figures that need AGGREGATION — anything readable straight off the
-# document is pulled from get_record's own sections by the client. Each callable
-# is written against exactly one doctype and takes no client input beyond the
-# record name, and every query inside goes through permission-checked
-# frappe.get_list so a figure can never widen what the caller may see.
-# ---------------------------------------------------------------------------
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 @frappe.whitelist()
@@ -354,25 +219,9 @@ def get_record_figures(doctype: str, name: str) -> dict:
 	return records_api.get_record_figures(doctype, name)
 
 
-
-
 @frappe.whitelist()
 def get_doctype_form_fields(doctype: str, name: str | None = None) -> dict:
 	return forms_api.get_doctype_form_fields(doctype, name)
-
-
-# What a list tab may filter and sort on. Wider than _EDITABLE_FIELD_TYPES on
-# purpose — a computed Percent or a Read Only field is perfectly good to filter by
-# even though no dialog will ever let you type into it. Only layout breaks, child
-# tables and blobs (which have no meaningful comparison) are out.
-
-# Free-text search LIKEs every field it is given, so the set has to stay short:
-# each extra column is another OR against an unindexed string on every keystroke.
-
-# Standard columns every doctype carries. Offered last — useful ("created this
-# month", "owned by me") but never what someone reaches for first.
-
-
 
 
 @frappe.whitelist()
@@ -404,11 +253,6 @@ def get_single_settings(doctype: str) -> dict:
 @frappe.whitelist()
 def save_single_settings(doctype: str, values: dict | str | None = None) -> dict:
 	return forms_api.save_single_settings(doctype, values)
-
-
-# ---------------------------------------------------------------------------
-# Recruitment area summary widgets
-# ---------------------------------------------------------------------------
 
 
 @frappe.whitelist()
@@ -562,16 +406,6 @@ def get_training_program_detail(training_program: str) -> dict:
 @frappe.whitelist()
 def request_training(training_program: str) -> str:
 	return training_api.request_training(training_program)
-
-
-# ---------------------------------------------------------------------------
-# Employee-file user roles
-#
-# Lets HR Managers (non-privileged roles) and Administrators (all roles)
-# grant or revoke roles on the User linked to a visible Employee, from the
-# Employee file. The allow-list and every guard live server-side in
-# security_utils; the SPA only renders what the read endpoint returns.
-# ---------------------------------------------------------------------------
 
 
 @frappe.whitelist()
