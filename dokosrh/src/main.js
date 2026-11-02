@@ -2,7 +2,7 @@ import { createApp } from "vue";
 
 import App from "./App.vue";
 import router from "./router";
-import translationPlugin from "./translation";
+import translationPlugin, { isReady } from "./translation";
 
 import {
 	Badge,
@@ -67,4 +67,10 @@ for (const key in globalComponents) {
 // Apply the stored/system theme before mount to avoid a flash of the wrong theme.
 initTheme();
 
-app.mount("#app");
+// Mount the app once translations are loaded, with fallback on error.
+isReady().then(() => {
+	app.mount("#app");
+}).catch((error) => {
+	console.warn("Translation loading failed, mounting app anyway:", error);
+	app.mount("#app");
+});
