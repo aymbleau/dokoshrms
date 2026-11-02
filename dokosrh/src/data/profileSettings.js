@@ -10,10 +10,10 @@ export function openProfileSettings() {
 
 // Field schema + current values for the session user's own User + Employee.
 export const profileSettings = createResource({
-	url: "hrms.api.dokosrh.get_profile_settings",
+	url: "hrms.api.profile.get_profile_settings",
 });
 
 // Persists edits; the endpoint clamps the payload to permitted fields.
 export const saveProfileSettings = createResource({
-	url: "hrms.api.dokosrh.save_profile_settings",
+	url: "hrms.api.profile.save_profile_settings",
 });
