@@ -835,7 +835,14 @@ class TestExpenseClaim(HRMSTestSuite):
 			"GL Entry", filters={"account": expense_claim.payable_account, "voucher_no": expense_claim.name}
 		)
 		self.assertEqual(len(gl_entries), 1)
-		frappe.db.set_value("GL Entry", gl_entries[0].name, "credit", 0)
+		# @dokos: zero the credit in every currency. The dokos repost reverses the stored GL
+		# rows, and since erpnext cd478262c7e a row with a credit left in account currency
+		# gets a reversal that fails validation, so the repost rolls back and fixes nothing.
+		frappe.db.set_value(
+			"GL Entry",
+			gl_entries[0].name,
+			{"credit": 0, "credit_in_account_currency": 0, "credit_in_transaction_currency": 0},
+		)
 
 		ledger_balance = frappe.db.get_all(
 			"GL Entry",
