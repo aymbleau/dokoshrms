@@ -28,3 +28,13 @@ class TestAreaSummaryRoutes(TestCase):
 				with patch.object(frappe, "conf", frappe._dict(read_from_replica=False)), patch.object(module, name, return_value={"result": 1}) as endpoint:
 					self.assertEqual(old(), {"result": 1})
 					endpoint.assert_called_once_with()
+
+	def test_onboarding_dashboard_route_preserves_contract_and_delegates(self):
+		old, new = dokosrh.get_onboarding_dashboard, lifecycle.get_onboarding_dashboard
+		self.assertEqual(signature(old), signature(new))
+		self.assertIn(old, frappe.whitelisted)
+		self.assertIn(new, frappe.whitelisted)
+		self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[old], frappe.allowed_http_methods_for_whitelisted_func[new])
+		with patch.object(lifecycle, "get_onboarding_dashboard", return_value={"onboardings": []}) as endpoint:
+			self.assertEqual(old(), {"onboardings": []})
+			endpoint.assert_called_once_with()

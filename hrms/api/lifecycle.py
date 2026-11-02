@@ -26,3 +26,52 @@ def get_lifecycle_summary() -> dict:
 		"grievances_open": grievances_open,
 		"trainings_this_month": trainings_this_month,
 	}
+
+
+@frappe.whitelist()
+def get_onboarding_dashboard():
+	_assert_hr_area()
+	onboardings = frappe.get_all(
+		"Employee Onboarding",
+		fields=[
+			"name",
+			"employee_name",
+			"designation",
+			"department",
+			"boarding_status",
+			"date_of_joining",
+		],
+		order_by="date_of_joining desc",
+	)
+
+	pipeline_counts = {}
+	tasks_pending_total = 0
+
+	for ob in onboardings:
+		activities = frappe.get_all(
+			"Employee Boarding Activity",
+			filters={"parent": ob.name, "task": ["is", "set"]},
+			pluck="task",
+		)
+
+		if not activities:
+			ob["completed_tasks"] = 0
+			ob["total_tasks"] = 0
+		else:
+			statuses = frappe.get_all("Task", filters={"name": ["in", activities]}, pluck="status")
+			ob["total_tasks"] = len(statuses)
+			ob["completed_tasks"] = len([s for s in statuses if s == "Completed"])
+			tasks_pending_total += ob["total_tasks"] - ob["completed_tasks"]
+
+		pipeline_counts[ob.boarding_status] = pipeline_counts.get(ob.boarding_status, 0) + 1
+
+	pending_statuses = {"Pending", "In Process"}
+
+	return {
+		"new_joiners": len(onboardings),
+		"pending": len([o for o in onboardings if o.boarding_status in pending_statuses]),
+		"tasks_pending": tasks_pending_total,
+		"completed": len([o for o in onboardings if o.boarding_status == "Completed"]),
+		"pipeline": [{"status": k, "count": v} for k, v in pipeline_counts.items()],
+		"onboardings": onboardings,
+	}

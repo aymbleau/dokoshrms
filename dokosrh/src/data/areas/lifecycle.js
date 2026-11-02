@@ -57,7 +57,7 @@ export const lifecycleArea = {
 		widgets: [
 			{
 				type: "onboarding",
-				resource: "hrms.api.dokosrh.get_onboarding_dashboard",
+				resource: "hrms.api.lifecycle.get_onboarding_dashboard",
 			},
 		],
 	},
