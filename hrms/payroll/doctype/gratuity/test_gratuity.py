@@ -40,6 +40,9 @@ class TestGratuity(HRMSTestSuite):
 		make_holiday_list()
 
 	@assign_holiday_list("Salary Slip Test Holiday List", "_Test Company")
+	# The employee is relieved today. When today is the 1st and a Sunday (a weekly off in the
+	# test holiday list), the final slip has no payment day and drops the prorated gratuity.
+	@HRMSTestSuite.change_settings("Payroll Settings", {"include_holidays_in_total_working_days": True})
 	def test_gratuity_based_on_current_slab_via_additional_salary(self):
 		"""
 		Range	|	Fraction
