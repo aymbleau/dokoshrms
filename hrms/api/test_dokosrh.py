@@ -1428,71 +1428,86 @@ class TestDokosRHAreaProtections(FrappeTestCase):
 			send.assert_not_called()
 
 
-# -- Self-service document visibility ------------------------------------------
+class TestEmployeeDocumentVisibility(FrappeTestCase):
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		ensure_manager_role()
+		company = _company()
+		cls.emp_user = _make_user(f"{PREFIX}document-employee@example.com", ["Employee"])
+		cls.mgr_user = _make_user(f"{PREFIX}document-manager@example.com", ["Employee", "Manager"])
+		cls.hr_user = _make_user(f"{PREFIX}document-hr@example.com", ["Employee", "HR User"])
+		cls.emp_employee = _make_employee(cls.emp_user, company)
+		cls.mgr = _make_employee(cls.mgr_user, company)
+		_make_employee(cls.hr_user, company)
+		frappe.db.commit()  # nosemgrep
 
-def test_get_my_documents_self_service(self):
-	"""A plain employee can retrieve their own documents and missing mandatory docs."""
-	frappe.set_user(self.emp_user)
+	def tearDown(self):
+		frappe.set_user("Administrator")
 
-	# Create a mandatory document type on Employee side
-	doc_type = _mandatory_document_type()
+	def test_get_my_documents_self_service(self):
+		"""A plain employee can retrieve their own documents and missing mandatory docs."""
+		frappe.set_user(self.emp_user)
 
-	result = get_my_documents()
+		# Create a mandatory document type on Employee side
+		doc_type = _mandatory_document_type()
 
-	# Employee info present
-	self.assertEqual(result["employee"], self.emp_employee)
-	self.assertIsInstance(result["documents"], list)
-	self.assertIsInstance(result["missing_employee"], list)
-	self.assertIsInstance(result["missing_employer"], list)
+		result = get_my_documents()
 
-	# Missing mandatory docs (Employee side only) are returned
-	missing = [row["document_type"] for row in result["missing_employee"]]
-	self.assertIn(doc_type, missing)
+		# Employee info present
+		self.assertEqual(result["employee"], self.emp_employee)
+		self.assertIsInstance(result["documents"], list)
+		self.assertIsInstance(result["missing_employee"], list)
+		self.assertIsInstance(result["missing_employer"], list)
 
-	# Employer-side missing is empty for self-service
-	self.assertEqual(result["missing_employer"], [])
+		# Missing mandatory docs (Employee side only) are returned
+		missing = [row["document_type"] for row in result["missing_employee"]]
+		self.assertIn(doc_type, missing)
 
-
-def test_get_my_documents_returns_only_own_missing(self):
-	"""Self-service missing docs only include the session employee, never others."""
-	frappe.set_user(self.emp_user)
-
-	result = get_my_documents()
-
-	# All missing docs should be for the current employee only
-	for row in result["missing_employee"]:
-		self.assertEqual(row["employee"], self.emp_employee)
-		self.assertEqual(row["side"], "Employee")
-
-
-def test_get_missing_mandatory_documents_hr_still_requires_hr_role(self):
-	"""The org-wide function still blocks non-HR users."""
-	frappe.set_user(self.emp_user)
-	with self.assertRaises(frappe.PermissionError):
-		get_missing_mandatory_documents(self.emp_employee)
-
-	frappe.set_user(self.mgr_user)  # Manager but not HR
-	with self.assertRaises(frappe.PermissionError):
-		get_missing_mandatory_documents(self.emp_employee)
-
-	# HR user can access
-	frappe.set_user(self.hr_user)
-	result = get_missing_mandatory_documents(self.emp_employee)
-	self.assertIsInstance(result, list)
+		# Employer-side missing is empty for self-service
+		self.assertEqual(result["missing_employer"], [])
 
 
-def test_get_missing_mandatory_documents_hr_sees_all_employees(self):
-	"""HR can see missing docs for any employee via the org-wide function."""
-	frappe.set_user(self.hr_user)
+	def test_get_my_documents_returns_only_own_missing(self):
+		"""Self-service missing docs only include the session employee, never others."""
+		frappe.set_user(self.emp_user)
 
-	# Should be able to query missing docs for another employee
-	result = get_missing_mandatory_documents(self.mgr)
-	self.assertIsInstance(result, list)
+		result = get_my_documents()
 
-	# With no employee param, should return missing for all active employees
-	result_all = get_missing_mandatory_documents()
-	self.assertIsInstance(result_all, list)
-	self.assertTrue(len(result_all) >= 0)
+		# All missing docs should be for the current employee only
+		for row in result["missing_employee"]:
+			self.assertEqual(row["employee"], self.emp_employee)
+			self.assertEqual(row["side"], "Employee")
+
+
+	def test_get_missing_mandatory_documents_hr_still_requires_hr_role(self):
+		"""The org-wide function still blocks non-HR users."""
+		frappe.set_user(self.emp_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_missing_mandatory_documents(self.emp_employee)
+
+		frappe.set_user(self.mgr_user)  # Manager but not HR
+		with self.assertRaises(frappe.PermissionError):
+			get_missing_mandatory_documents(self.emp_employee)
+
+		# HR user can access
+		frappe.set_user(self.hr_user)
+		result = get_missing_mandatory_documents(self.emp_employee)
+		self.assertIsInstance(result, list)
+
+
+	def test_get_missing_mandatory_documents_hr_sees_all_employees(self):
+		"""HR can see missing docs for any employee via the org-wide function."""
+		frappe.set_user(self.hr_user)
+
+		# Should be able to query missing docs for another employee
+		result = get_missing_mandatory_documents(self.mgr)
+		self.assertIsInstance(result, list)
+
+		# With no employee param, should return missing for all active employees
+		result_all = get_missing_mandatory_documents()
+		self.assertIsInstance(result_all, list)
+		self.assertTrue(len(result_all) >= 0)
 
 
 # -- Self-service holidays -----------------------------------------------------
