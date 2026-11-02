@@ -65,3 +65,12 @@ class TestRecruitmentRoutes(TestCase):
 			with self.assertRaises(frappe.PermissionError):
 				recruitment.get_applicant_onboarding("ONBOARD-1")
 			get_list.assert_not_called()
+
+	def test_job_openings_checks_hr_access_before_querying(self):
+		with (
+			patch.object(dokosrh, "_assert_hr_area", side_effect=frappe.PermissionError),
+			patch.object(dokosrh.frappe, "get_all") as get_all,
+		):
+			with self.assertRaises(frappe.PermissionError):
+				dokosrh.get_job_openings()
+			get_all.assert_not_called()

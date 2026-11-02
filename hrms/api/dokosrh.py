@@ -2904,6 +2904,7 @@ def get_job_openings(
 	limit_start: int = 0,
 	limit_page_length: int = 20,
 ) -> list[dict]:
+	_assert_hr_area()
 	if not filters:
 		filters = {}
 

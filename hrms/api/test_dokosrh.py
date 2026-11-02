@@ -36,6 +36,7 @@ from hrms.api.dokosrh import (
 	get_hr_documents_overview,
 	get_hr_reports,
 	get_hr_summary,
+	get_job_openings,
 	get_leaves_summary,
 	get_lifecycle_summary,
 	get_list_view_fields,
@@ -1302,6 +1303,15 @@ class TestDokosRHAreaProtections(FrappeTestCase):
 		frappe.set_user(self.emp_user)
 		with self.assertRaises(frappe.PermissionError):
 			get_onboarding_dashboard()
+
+	def test_job_openings_hr(self):
+		frappe.set_user(self.hr_user)
+		self.assertIsInstance(get_job_openings(), list)
+
+	def test_job_openings_employee_forbidden(self):
+		frappe.set_user(self.emp_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_job_openings()
 
 	# -- get_recruitment_pipeline -------------------------------------------
 
