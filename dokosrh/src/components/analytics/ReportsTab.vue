@@ -11,7 +11,7 @@ import { createResource } from "frappe-ui";
 import SectionCard from "@/components/SectionCard.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 
-const reports = createResource({ url: "hrms.api.dokosrh.get_hr_reports", auto: true });
+const reports = createResource({ url: "hrms.api.analytics.get_hr_reports", auto: true });
 
 const groups = computed(() => reports.data?.groups || []);
 

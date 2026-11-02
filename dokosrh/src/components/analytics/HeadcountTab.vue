@@ -16,7 +16,7 @@ const router = useRouter();
 const company = ref(null);
 
 const analytics = createResource({
-	url: "hrms.api.dokosrh.get_hr_analytics",
+	url: "hrms.api.analytics.get_hr_analytics",
 	makeParams: () => ({ company: company.value }),
 	auto: true,
 });
