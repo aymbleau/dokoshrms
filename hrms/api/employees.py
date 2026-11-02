@@ -138,7 +138,7 @@ def get_org_children(parent: str | None = None) -> list[dict]:
 		ignore_permissions=True,
 	)
 	for node in nodes:
-		node["connections"] = get_connections(node["id"], node["lft"], node["rgt"])
+		node["connections"] = _count_active_descendants(node["lft"], node["rgt"])
 		node["expandable"] = bool(node["connections"])
 	return nodes
 
