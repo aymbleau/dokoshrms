@@ -44,25 +44,32 @@ def get_onboarding_dashboard():
 		order_by="date_of_joining desc",
 	)
 
-	pipeline_counts = {}
-	tasks_pending_total = 0
-
-	for ob in onboardings:
+	# Fetch activities and tasks in batches; the old per-onboarding query counted
+	# each existing Task once even when several activities referenced it.
+	tasks_by_onboarding = {}
+	statuses_by_task = {}
+	if onboardings:
 		activities = frappe.get_all(
 			"Employee Boarding Activity",
-			filters={"parent": ob.name, "task": ["is", "set"]},
-			pluck="task",
+			filters={"parent": ["in", [ob.name for ob in onboardings]], "task": ["is", "set"]},
+			fields=["parent", "task"],
 		)
+		for activity in activities:
+			tasks_by_onboarding.setdefault(activity.parent, set()).add(activity.task)
+		task_names = {activity.task for activity in activities}
+		if task_names:
+			statuses_by_task = {
+				task.name: task.status
+				for task in frappe.get_all("Task", filters={"name": ["in", list(task_names)]}, fields=["name", "status"])
+			}
 
-		if not activities:
-			ob["completed_tasks"] = 0
-			ob["total_tasks"] = 0
-		else:
-			statuses = frappe.get_all("Task", filters={"name": ["in", activities]}, pluck="status")
-			ob["total_tasks"] = len(statuses)
-			ob["completed_tasks"] = len([s for s in statuses if s == "Completed"])
-			tasks_pending_total += ob["total_tasks"] - ob["completed_tasks"]
-
+	pipeline_counts = {}
+	tasks_pending_total = 0
+	for ob in onboardings:
+		statuses = [statuses_by_task[name] for name in tasks_by_onboarding.get(ob.name, set()) if name in statuses_by_task]
+		ob["total_tasks"] = len(statuses)
+		ob["completed_tasks"] = sum(status == "Completed" for status in statuses)
+		tasks_pending_total += ob["total_tasks"] - ob["completed_tasks"]
 		pipeline_counts[ob.boarding_status] = pipeline_counts.get(ob.boarding_status, 0) + 1
 
 	pending_statuses = {"Pending", "In Process"}
