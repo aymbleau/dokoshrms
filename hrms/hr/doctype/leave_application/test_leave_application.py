@@ -1349,17 +1349,11 @@ class TestLeaveApplication(HRMSTestSuite):
 		)
 
 		create_carry_forwarded_allocation(employee, leave_type)
-<<<<<<< HEAD
-		# when existing attendance is absent
-		attendance_name = mark_attendance(employee=employee.name, attendance_date=nowdate(), status="Absent")
-
-=======
 		half_day_date = self.get_non_holiday_date(employee.name, nowdate())
 		# when existing attendance is absent
 		attendance_name = mark_attendance(
 			employee=employee.name, attendance_date=half_day_date, status="Absent"
 		)
->>>>>>> bd2e045 (test: stop attendance and leave tests failing on weekends)
 		leave_application = make_leave_application(
 			employee.name,
 			add_days(half_day_date, -3),
@@ -1389,6 +1383,7 @@ class TestLeaveApplication(HRMSTestSuite):
 			expire_carry_forwarded_leaves_after_days=90,
 		)
 		create_carry_forwarded_allocation(employee, leave_type)
+		half_day_date = self.get_non_holiday_date(employee.name, nowdate())
 		# attendance from one half leave
 		half_day_date = self.get_non_holiday_date(employee.name, nowdate())
 		first_leave_application = make_leave_application(
