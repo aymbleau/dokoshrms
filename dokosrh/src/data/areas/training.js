@@ -9,7 +9,7 @@
 import { createResource } from "frappe-ui";
 import TrainingPlansBudgetTab from "@/components/training/TrainingPlansBudgetTab.vue";
 
-const trainingSummary = createResource({ url: "hrms.api.dokosrh.get_training_summary" });
+const trainingSummary = createResource({ url: "hrms.api.training.get_training_summary" });
 
 export const trainingArea = {
 	key: "training",

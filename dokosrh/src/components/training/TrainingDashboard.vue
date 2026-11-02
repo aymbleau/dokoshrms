@@ -14,7 +14,7 @@ const router = useRouter();
 /* -------------------------------------------------------------------------- */
 
 const dashboard = createResource({
-	url: "hrms.api.dokosrh.get_training_dashboard",
+	url: "hrms.api.training.get_training_dashboard",
 	auto: true,
 });
 
