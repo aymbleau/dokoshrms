@@ -14,6 +14,7 @@ cascade rolls the request back as a whole.
 """
 
 import base64
+from uuid import uuid4
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
@@ -37,15 +38,13 @@ PNG = base64.b64decode(
 	"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
 )
 
-_receipt_counter = 0
-
-
 def _receipt(name="receipt.png", content=PNG):
-	"""A {file_name, content} pair, the non-multipart form of a receipt."""
-	global _receipt_counter
-	_receipt_counter += 1
-	unique_name = f"receipt_{_receipt_counter}.png"
-	return {"file_name": unique_name, "content": base64.b64encode(content).decode()}
+	"""Make receipt contents unique to avoid sharing private files across tests."""
+	# Frappe deduplicates private files by content, even when their names differ.
+	# PNG readers ignore trailing bytes, so each upload keeps a valid image while
+	# remaining independent of files left by earlier test runs.
+	content = content + uuid4().hex.encode()
+	return {"file_name": name, "content": base64.b64encode(content).decode()}
 
 
 def _line(amount=100, **kwargs):

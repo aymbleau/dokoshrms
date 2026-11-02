@@ -24,6 +24,8 @@
 
 Tester les chemins historique et canonique, leurs réponses et leurs autorisations ; vérifier les mutations et les retours arrière en cas d'échec ; lancer les tests Frappe sur un site de test disponible ainsi que les contrôles statiques appropriés. Signaler explicitement toute validation impossible.
 
-## Blocage observé : tests des justificatifs
+## Tests des justificatifs
 
 Sur la copie de `hrms.dev`, `hrms.tests.test_fe12_expense_claims` a réussi une première fois (34 tests), puis une exécution répétée a échoué dès le deuxième test avec `PermissionError: You do not have permission to access this file` lors de la création d'un justificatif privé. L'échec se reproduit avec le code API inchangé. Avant d'extraire les notes de frais, rendre ces tests reproductibles sur une copie isolée et vérifier la gestion des fichiers existants et des permissions ; conserver la couverture des transactions et des justificatifs.
+
+La fixture crée désormais un contenu distinct pour chaque justificatif, évitant la déduplication de fichiers privés entre tests et entre exécutions. La suite a réussi deux fois de suite sur la base de test isolée (34 tests par passage).
