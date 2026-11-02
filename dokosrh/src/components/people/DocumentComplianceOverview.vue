@@ -36,7 +36,7 @@ const overviewResource = createResource({
 	url:
 		props.dashboard.widgets?.find(
 			(widget) => widget.type === "compliance",
-		)?.resource || "hrms.api.dokosrh.get_hr_documents_overview",
+		)?.resource || "hrms.api.documents.get_hr_documents_overview",
 	auto: true,
 });
 
@@ -119,7 +119,7 @@ function resetDepartment() {
 watch(selectedDepartment, () => resetCollapsedGroups());
 
 const documentsResource = createResource({
-	url: "hrms.api.dokosrh.get_hr_documents",
+	url: "hrms.api.documents.get_hr_documents",
 	auto: false,
 });
 

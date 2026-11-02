@@ -40,7 +40,7 @@ export const peopleArea = {
 	dashboard: {
 		title: __("People"),
 		widgets: [
-			{ type: "compliance", resource: "hrms.api.dokosrh.get_hr_documents_overview" },
+			{ type: "compliance", resource: "hrms.api.documents.get_hr_documents_overview" },
 				],
 	},
 	tabs: [

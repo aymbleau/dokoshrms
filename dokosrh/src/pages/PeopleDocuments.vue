@@ -5,7 +5,7 @@ const dashboard = {
         widgets: [
                 {
                         type: "compliance",
-                        resource: "hrms.api.dokosrh.get_hr_documents_overview",
+                        resource: "hrms.api.documents.get_hr_documents_overview",
                 },
         ],
 };

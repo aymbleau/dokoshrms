@@ -13,7 +13,7 @@ import ResourceFormDialog from "@/components/area/ResourceFormDialog.vue";
 import { formatDate } from "@/utils/format";
 import AppBackButton from "@/components/AppBackButton.vue";
 
-const myDocuments = createResource({ url: "hrms.api.dokosrh.get_my_documents", auto: true });
+const myDocuments = createResource({ url: "hrms.api.documents.get_my_documents", auto: true });
 const showUpload = ref(false);
 const documents = computed(() => myDocuments.data?.documents || []);
 const missingEmployee = computed(() => myDocuments.data?.missing_employee || []);
@@ -24,7 +24,7 @@ const fromEmployer = computed(() => documents.value.filter((doc) => doc.side ===
 const selectedDocumentType = ref(null);
 const documentTypeRules = ref(null);
 const documentTypeRulesResource = createResource({
-	url: "hrms.api.dokosrh.get_employee_document_type",
+	url: "hrms.api.documents.get_employee_document_type",
 });
 
 const documentFieldVisibility = computed(() => {
