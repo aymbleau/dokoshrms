@@ -1364,68 +1364,7 @@ def save_area_doc(
 	children: dict | str | None = None,
 	modified: str | None = None,
 ) -> dict:
-	"""Create or update an allow-listed area document, including its child tables.
-
-	Loads the existing record on edit (so fields the dialog doesn't expose are
-	preserved — a partial ``frappe.client.save`` would blank them) and clamps every
-	scalar/child value to the caller's writable, editable-type fields. Permission is
-	checked (write, against the record on edit); the normal insert/save then enforces
-	Frappe's rules — no ignore_permissions.
-
-	``modified`` is an optional optimistic-concurrency token. The record page edits
-	one section at a time and sends only that section's changed fields, so two people
-	editing two different sections would otherwise clobber each other silently. The
-	create/edit dialog sends the whole form and omits the token, which stays valid.
-	"""
-	if name:
-		_assert_record_access(doctype, name, "write")
-	else:
-		_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, "create")
-	values = frappe.parse_json(values) if values else {}
-	children = frappe.parse_json(children) if children else {}
-
-	meta = frappe.get_meta(doctype)
-	writable = set(meta.get_permitted_fieldnames(permission_type="write" if name else "create"))
-	doc = frappe.get_doc(doctype, name) if name else frappe.new_doc(doctype)
-
-	if name and modified and str(doc.modified) != str(modified):
-		frappe.throw(
-			frappe._("This record was changed by someone else. Reload the page and try again."),
-			frappe.TimestampMismatchError,
-		)
-
-	for fieldname, value in values.items():
-		df = meta.get_field(fieldname)
-		if (
-			df
-			and fieldname in writable
-			and (df.fieldtype in _EDITABLE_FIELD_TYPES or df.fieldtype == "Attach")
-		):
-			doc.set(fieldname, value)
-
-	for table_fieldname, rows in children.items():
-		df = meta.get_field(table_fieldname)
-		# Tables aren't in `writable`; gate on the table field's own read_only/permlevel.
-		if not df or df.fieldtype != "Table" or cint(df.read_only) or df.permlevel:
-			continue
-		child_meta = frappe.get_meta(df.options)
-		cleaned = []
-		for row in rows or []:
-			crow = {
-				cfn: cval
-				for cfn, cval in row.items()
-				if child_meta.get_field(cfn) and child_meta.get_field(cfn).fieldtype in _EDITABLE_FIELD_TYPES
-			}
-			if crow:
-				cleaned.append(crow)
-		doc.set(table_fieldname, cleaned)
-
-	if name:
-		doc.save()
-	else:
-		doc.insert()
-	# The refreshed token lets the record page keep editing without a full refetch.
-	return {"name": doc.name, "modified": str(doc.modified)}
+	return forms_api.save_area_doc(doctype, name, values, children, modified)
 
 
 @frappe.whitelist()

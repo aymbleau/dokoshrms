@@ -7,7 +7,7 @@ import { reactive, ref } from "vue";
 import { createResource } from "frappe-ui";
 
 export const employeeFile = createResource({ url: "hrms.api.dokosrh.get_employee_file" });
-export const saveEmployeeSection = createResource({ url: "hrms.api.dokosrh.save_area_doc" });
+export const saveEmployeeSection = createResource({ url: "hrms.api.forms.save_area_doc" });
 
 // employee -> { tabKey: payload }. Keyed by employee so navigating between two
 // people never shows the previous one's data.

@@ -4,7 +4,7 @@ import { createResource } from "frappe-ui";
 
 export const recordResource = createResource({ url: "hrms.api.dokosrh.get_record" });
 export const recordFigures = createResource({ url: "hrms.api.dokosrh.get_record_figures" });
-export const saveRecord = createResource({ url: "hrms.api.dokosrh.save_area_doc" });
+export const saveRecord = createResource({ url: "hrms.api.forms.save_area_doc" });
 
 // Fetch both in parallel; figures are optional decoration, so a failure there must
 // not blank the page. `get_record_figures` returns {} for uncurated doctypes.

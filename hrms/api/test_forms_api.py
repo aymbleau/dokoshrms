@@ -13,6 +13,7 @@ class TestSingleSettingsRoutes(TestCase):
 			("get_single_settings", ("HR Settings",), ("HR Settings",)),
 			("get_doctype_form_fields", ("Employee",), ("Employee", None)),
 			("get_list_view_fields", ("Employee",), ("Employee",)),
+			("save_area_doc", ("Employee",), ("Employee", None, None, None, None)),
 			("save_single_settings", ("HR Settings",), ("HR Settings", None)),
 			("save_single_settings", ("HR Settings", {"field": 1}), ("HR Settings", {"field": 1})),
 		):

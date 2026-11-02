@@ -98,7 +98,7 @@ const childTables = computed(() =>
 
 
 const saveDoc = createResource({
-	url: "hrms.api.dokosrh.save_area_doc",
+	url: "hrms.api.forms.save_area_doc",
 });
 
 
