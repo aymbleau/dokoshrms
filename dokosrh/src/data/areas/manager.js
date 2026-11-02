@@ -1,7 +1,7 @@
 import { createResource } from "frappe-ui";
 
 const managerSummary = createResource({
-    url: "hrms.api.dokosrh.get_manager_summary",
+    url: "hrms.api.dashboard.get_manager_summary",
     auto: true,
 });
 

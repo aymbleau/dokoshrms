@@ -11,7 +11,6 @@ generic Frappe document/list resources.
 
 import frappe
 from frappe.utils import add_days, cint, flt, getdate, now_datetime, today
-from frappe.utils.nestedset import get_descendants_of
 
 from hrms.api import analytics as analytics_api
 from hrms.api import approvals as approvals_api
@@ -41,7 +40,6 @@ from hrms.api.security_utils import (
 	_assert_area_doctype,
 	_assert_can_view_employee,
 	_assert_hr_area,
-	_assert_is_manager,
 	_assert_record_access,
 	_require_employee,
 	_sees_all_employees,
@@ -1844,26 +1842,7 @@ def get_job_openings(
 
 @frappe.whitelist()
 def get_manager_summary():
-	"""Manager dashboard summary.
-
-	Authorization: explicit Manager role only (Option A).
-	Scope: team members via reports_to hierarchy (descendants only, self excluded).
-	A Manager with zero subordinates gets a valid response with team_members=0.
-	"""
-	_assert_is_manager()
-	employee = _require_employee()
-
-	# Manager scope is purely the reports_to subtree (descendants), NOT the HR visibility model.
-	# HR roles do not expand Manager scope. ignore_permissions: the "Manager" role holds no
-	# doctype permission on Employee, and this subtree is the access boundary.
-	team_members = get_descendants_of("Employee", employee, ignore_permissions=True)
-
-	return {
-		"team_members": len(team_members),
-		"present_today": 0,
-		"on_leave_today": 0,
-		"pending_approvals": 0,
-	}
+	return dashboard_api.get_manager_summary()
 
 
 @frappe.whitelist()
