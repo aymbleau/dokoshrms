@@ -1,6 +1,6 @@
 <script setup>
 // Home dashboard — the Lucca/Payfit-style "everything I need today" landing.
-// Driven by hrms.api.dokosrh.get_dashboard.
+// Driven by hrms.api.dashboard.get_dashboard.
 import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { createResource } from "frappe-ui";
