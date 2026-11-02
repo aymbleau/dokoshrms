@@ -32,3 +32,36 @@ class TestRecruitmentRoutes(TestCase):
 		guard.assert_called_once_with()
 		self.assertEqual([group["status"] for group in result["pipeline"]], ["interviews_in_progress", "offer_accepted", "rejected"])
 		self.assertEqual(result["pipeline"][0]["applicants"][0]["interviews"], interviews)
+
+	def test_onboarding_checks_read_access_and_returns_only_visible_task_statuses(self):
+		from unittest.mock import Mock
+
+		doc = Mock()
+		doc.name = "ONBOARD-1"
+		doc.employee_name = "Employee"
+		doc.boarding_status = "In Process"
+		doc.date_of_joining = "2026-01-01"
+		doc.get.return_value = [frappe._dict(activity_name="First", task="TASK-1"), frappe._dict(activity_name="Second", task="TASK-2")]
+		with (
+			patch.object(recruitment, "_assert_hr_area") as guard,
+			patch.object(recruitment.frappe, "get_doc", return_value=doc),
+			patch.object(recruitment.frappe, "get_list", return_value=[frappe._dict(name="TASK-1", status="Completed")]),
+		):
+			result = recruitment.get_applicant_onboarding("ONBOARD-1")
+		guard.assert_called_once_with()
+		doc.check_permission.assert_called_once_with("read")
+		self.assertEqual([row["status"] for row in result["activities"]], ["Completed", None])
+
+	def test_onboarding_stops_before_loading_tasks_when_access_is_denied(self):
+		from unittest.mock import Mock
+
+		doc = Mock()
+		doc.check_permission.side_effect = frappe.PermissionError
+		with (
+			patch.object(recruitment, "_assert_hr_area"),
+			patch.object(recruitment.frappe, "get_doc", return_value=doc),
+			patch.object(recruitment.frappe, "get_list") as get_list,
+		):
+			with self.assertRaises(frappe.PermissionError):
+				recruitment.get_applicant_onboarding("ONBOARD-1")
+			get_list.assert_not_called()

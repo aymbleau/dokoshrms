@@ -349,7 +349,7 @@ const onboarding = createResource({
 });
 
 const onboardingDetail = createResource({
-	url: "hrms.api.dokosrh.get_applicant_onboarding",
+	url: "hrms.api.recruitment.get_applicant_onboarding",
 	params: {
 		name: null,
 	},

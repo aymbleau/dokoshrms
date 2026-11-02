@@ -298,3 +298,28 @@ def get_recruitment_pipeline():
 	}
 
 
+
+@frappe.whitelist()
+def get_applicant_onboarding(name: str) -> dict:
+	"""Return a readable onboarding and the statuses of its visible tasks."""
+	_assert_hr_area()
+	doc = frappe.get_doc("Employee Onboarding", name)
+	doc.check_permission("read")
+	activities = doc.get("activities") or []
+	task_names = [row.task for row in activities if row.task]
+	statuses = {}
+	if task_names:
+		statuses = {
+			row.name: row.status
+			for row in frappe.get_list("Task", filters={"name": ["in", task_names]}, fields=["name", "status"])
+		}
+	return {
+		"name": doc.name,
+		"employee_name": doc.employee_name,
+		"boarding_status": doc.boarding_status,
+		"date_of_joining": doc.date_of_joining,
+		"activities": [
+			{"name": row.activity_name, "task": row.task, "status": statuses.get(row.task)}
+			for row in activities
+		],
+	}
