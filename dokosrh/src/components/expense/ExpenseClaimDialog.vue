@@ -1,7 +1,7 @@
 <script setup>
 // Create / edit dialog for a DRAFT Expense Claim (pending the approver).
 //
-// Server: hrms.api.dokosrh.create_expense_claim_ex | update_expense_claim_ex.
+// Server: hrms.api.expenses.create_expense_claim_ex | update_expense_claim_ex.
 // Under FE-12 the server owns the Expense documents — the dialog never sends an
 // Expense name, and every Expense it creates stays a DRAFT until the claim is
 // submitted (which cascades into the Expenses server-side). That is what lets a

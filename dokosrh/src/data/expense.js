@@ -58,7 +58,7 @@ export function fetchExpenseData(filters = {}) {
 
 // Draft Expense Claim being edited: its lines, their Expenses and receipt URLs.
 export const claimLines = createResource({
-	url: "hrms.api.dokosrh.get_expense_claim_lines",
+	url: "hrms.api.expenses.get_expense_claim_lines",
 	makeParams: (name) => ({ name }),
 	auto: false,
 });
@@ -128,7 +128,7 @@ function serialisableLines(expenses) {
 }
 
 export function createClaim({ expenses, expense_approver, cost_center }) {
-	return postClaim("hrms.api.dokosrh.create_expense_claim_ex", {
+	return postClaim("hrms.api.expenses.create_expense_claim_ex", {
 		expenses: serialisableLines(expenses),
 		expense_approver,
 		cost_center,
@@ -136,7 +136,7 @@ export function createClaim({ expenses, expense_approver, cost_center }) {
 }
 
 export function createDraftClaim({ expenses, expense_approver, cost_center }) {
-	return postClaim("hrms.api.dokosrh.create_expense_claim_ex", {
+	return postClaim("hrms.api.expenses.create_expense_claim_ex", {
 		expenses: serialisableLines(expenses),
 		expense_approver,
 		cost_center,
@@ -145,7 +145,7 @@ export function createDraftClaim({ expenses, expense_approver, cost_center }) {
 }
 
 export function updateClaim({ name, expenses, expense_approver }) {
-	return postClaim("hrms.api.dokosrh.update_expense_claim_ex", {
+	return postClaim("hrms.api.expenses.update_expense_claim_ex", {
 		name,
 		expenses: serialisableLines(expenses),
 		expense_approver,

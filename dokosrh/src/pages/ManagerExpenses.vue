@@ -14,7 +14,7 @@ const managerClaims = createResource({
 
 // Pour le détail d'un claim individuel
 const claimLinesResource = createResource({
-	url: 'hrms.api.dokosrh.get_expense_claim_lines',
+	url: 'hrms.api.expenses.get_expense_claim_lines',
 	makeParams: ({ name }) => ({ name }),
 	auto: false,
 })
