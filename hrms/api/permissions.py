@@ -142,7 +142,9 @@ def get_company_permission_query_conditions(user: str | None = None) -> str:
 	- Administrator / HR Manager / HR User: all companies (no restriction)
 	- Manager: companies in their organizational scope (via visible employees)
 	- Employee: their own company only
-	- No Employee record / no company: no access (1=0)
+	- No Employee record / no company: no access (1=0), UNLESS the user has
+	  explicit read/select permission on the Company doctype (e.g. Accounts User,
+	  Accounts Manager, Auditor, System Manager with Company-level access).
 	"""
 	user = user or frappe.session.user
 
@@ -164,6 +166,11 @@ def get_company_permission_query_conditions(user: str | None = None) -> str:
 		return f"`tabCompany`.`name` IN ({', '.join(escaped)})"
 
 	# Regular employee: only their own company
+	# But if the user has read permission on Company doctype (e.g. accounting/audit roles),
+	# don't restrict them — let them see all companies via their DocPerm entries.
+	if frappe.has_permission("Company", "read"):
+		return ""
+
 	companies = _get_user_companies(user)
 	if not companies:
 		return "1 = 0"
