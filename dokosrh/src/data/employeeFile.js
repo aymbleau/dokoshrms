@@ -6,7 +6,7 @@
 import { reactive, ref } from "vue";
 import { createResource } from "frappe-ui";
 
-export const employeeFile = createResource({ url: "hrms.api.dokosrh.get_employee_file" });
+export const employeeFile = createResource({ url: "hrms.api.employee_file.get_employee_file" });
 export const saveEmployeeSection = createResource({ url: "hrms.api.forms.save_area_doc" });
 
 // employee -> { tabKey: payload }. Keyed by employee so navigating between two
@@ -29,7 +29,7 @@ export async function fetchEmployeeTab(employee, tab, { force = false } = {}) {
 	tabError.value = null;
 	try {
 		const payload = await createResource({
-			url: "hrms.api.dokosrh.get_employee_file_tab",
+			url: "hrms.api.employee_file.get_employee_file_tab",
 		}).submit({ employee, tab });
 		if (!cache[employee]) cache[employee] = {};
 		cache[employee][tab] = payload;
