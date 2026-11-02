@@ -23,3 +23,15 @@ class TestRecordComments(TestCase):
 			with self.assertRaises(frappe.PermissionError):
 				records.get_record_comments("Expense Claim", "CLAIM-1")
 			query.assert_not_called()
+
+	def test_record_routes_preserve_contracts_and_delegate(self):
+		for name in ("get_record", "get_record_figures"):
+			with self.subTest(name=name):
+				old, new = getattr(dokosrh, name), getattr(records, name)
+				self.assertEqual(signature(old), signature(new))
+				self.assertIn(old, frappe.whitelisted)
+				self.assertIn(new, frappe.whitelisted)
+				self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[old], frappe.allowed_http_methods_for_whitelisted_func[new])
+				with patch.object(records, name, return_value={}) as endpoint:
+					self.assertEqual(old("Employee", "EMP-1"), {})
+					endpoint.assert_called_once_with("Employee", "EMP-1")

@@ -2,8 +2,8 @@
 // data/*.js modules — RecordPage is only ever mounted once at a time.
 import { createResource } from "frappe-ui";
 
-export const recordResource = createResource({ url: "hrms.api.dokosrh.get_record" });
-export const recordFigures = createResource({ url: "hrms.api.dokosrh.get_record_figures" });
+export const recordResource = createResource({ url: "hrms.api.records.get_record" });
+export const recordFigures = createResource({ url: "hrms.api.records.get_record_figures" });
 export const saveRecord = createResource({ url: "hrms.api.forms.save_area_doc" });
 
 // Fetch both in parallel; figures are optional decoration, so a failure there must
