@@ -120,7 +120,7 @@ export const recruitmentArea = {
 		widgets: [
 			{
 				type: "pipeline",
-				resource: "hrms.api.dokosrh.get_recruitment_pipeline",
+				resource: "hrms.api.recruitment.get_recruitment_pipeline",
 			},
 		],
 	},
