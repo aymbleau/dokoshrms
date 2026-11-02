@@ -44,3 +44,25 @@ def get_skill_gap(
 		"truncated": len(rows) > limit,
 		"summary": summary,
 	}
+
+
+@frappe.whitelist()
+def get_skills_summary() -> dict:
+	"""Number-card figures for the Skills area header.
+
+	``employees_with_gaps`` runs the same comparison as the Skill Gap Analysis report
+	rather than a second implementation of it, so the card and the report can never
+	disagree.
+	"""
+	_assert_hr_area()
+
+	from hrms.hr.report.skill_gap_analysis.skill_gap_analysis import execute as skill_gap
+
+	_columns, gaps, *_rest = skill_gap(frappe._dict(only_gaps=1))
+
+	return {
+		"skills": frappe.db.count("Skill"),
+		"job_profiles": frappe.db.count("Job Profile", {"is_active": 1}),
+		"employees_with_gaps": len({row["employee"] for row in gaps}),
+		"essential_gaps": sum(1 for row in gaps if row["is_essential"]),
+	}

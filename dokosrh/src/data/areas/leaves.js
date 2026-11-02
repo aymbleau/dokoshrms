@@ -1,9 +1,9 @@
 // Leaves area configuration (HR admin view — distinct from employee self-service
 // /leave). Transactions + Holiday List are tabs; leave configuration lives behind
-// the Setup gear. Summary cards come from hrms.api.dokosrh.get_leaves_summary.
+// the Setup gear. Summary cards come from hrms.api.leave.get_leaves_summary.
 import { createResource } from "frappe-ui";
 
-const leavesSummary = createResource({ url: "hrms.api.dokosrh.get_leaves_summary" });
+const leavesSummary = createResource({ url: "hrms.api.leave.get_leaves_summary" });
 
 export const leavesArea = {
 	key: "leaves",

@@ -8,7 +8,7 @@
 import { createResource } from "frappe-ui";
 import SkillGapTab from "@/components/skills/SkillGapTab.vue";
 
-const skillsSummary = createResource({ url: "hrms.api.dokosrh.get_skills_summary" });
+const skillsSummary = createResource({ url: "hrms.api.skills.get_skills_summary" });
 
 export const skillsArea = {
 	key: "skills",

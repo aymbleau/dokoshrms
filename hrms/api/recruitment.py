@@ -4,6 +4,7 @@
 """Recruitment endpoints for Dokos RH."""
 
 import frappe
+from frappe.utils import add_days, getdate, today
 
 from hrms.api.security_utils import _assert_hr_area
 
@@ -393,3 +394,38 @@ def get_job_openings(
 		)
 
 	return job_openings
+
+
+@frappe.whitelist()
+@frappe.read_only()
+def get_recruitment_summary() -> dict:
+	"""Number-card figures for the Recruitment area header.
+
+	Returns recruitment KPIs used by the SPA SummaryWidget cards.
+	"""
+	_assert_hr_area()
+
+	month_start = getdate(today()).replace(day=1)
+	next_week = add_days(today(), 7)
+
+	open_openings = frappe.db.count("Job Opening", {"status": "Open"})
+
+	applicants_this_month = frappe.db.count("Job Applicant", {"creation": [">=", month_start]})
+
+	interviews_next_7_days = frappe.db.sql(
+		"""
+    SELECT COUNT(DISTINCT job_applicant)
+    FROM `tabInterview`
+    WHERE scheduled_on BETWEEN %s AND %s
+    """,
+		(today(), next_week),
+	)[0][0]
+
+	offers_awaiting_response = frappe.db.count("Job Offer", {"status": "Awaiting Response"})
+
+	return {
+		"open_openings": open_openings,
+		"applicants_this_month": applicants_this_month,
+		"interviews_next_7_days": interviews_next_7_days,
+		"offers_awaiting_response": offers_awaiting_response,
+	}

@@ -1,6 +1,8 @@
 """Employee directory endpoints."""
 
 import frappe
+from hrms.api.security_utils import _assert_hr_area
+from frappe.utils import getdate, today
 from frappe import _
 
 from hrms.api.security_utils import (
@@ -180,3 +182,21 @@ def set_reports_to(employee: str, reports_to: str | None = None) -> dict:
 	return {"employee": employee, "reports_to": reports_to}
 
 
+@frappe.whitelist()
+def get_people_summary() -> dict:
+	"""Number-card figures for the People (HR Setup) area header."""
+	_assert_hr_area()
+	t = getdate(today())
+	year_start = t.replace(month=1, day=1)
+
+	total_employees = frappe.db.count("Employee", {"status": "Active"})
+	departments = frappe.db.count("Department")
+	designations = frappe.db.count("Designation")
+	new_this_year = frappe.db.count("Employee", {"date_of_joining": [">=", year_start]})
+
+	return {
+		"total_employees": total_employees,
+		"departments": departments,
+		"designations": designations,
+		"new_this_year": new_this_year,
+	}

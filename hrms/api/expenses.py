@@ -6,6 +6,7 @@
 import mimetypes
 
 import frappe
+from hrms.api.security_utils import _assert_hr_area
 from frappe.utils import flt, getdate, today
 from frappe.utils.file_manager import safe_b64decode, save_file
 
@@ -676,3 +677,22 @@ def update_expense_claim_ex(
 	return get_expense_claim_lines(claim.name)
 
 
+@frappe.whitelist()
+def get_expenses_summary() -> dict:
+	"""Number-card figures for the Expenses area header."""
+	_assert_hr_area()
+	month_start = getdate(today()).replace(day=1)
+
+	pending_claims = frappe.db.count("Expense Claim", {"approval_status": "Draft", "docstatus": 0})
+	approved_this_month = frappe.db.count(
+		"Expense Claim", {"approval_status": "Approved", "posting_date": [">=", month_start]}
+	)
+	advances_this_month = frappe.db.count("Employee Advance", {"creation": [">=", month_start]})
+	travel_pending = frappe.db.count("Travel Request", {"docstatus": 0})
+
+	return {
+		"pending_claims": pending_claims,
+		"approved_this_month": approved_this_month,
+		"advances_this_month": advances_this_month,
+		"travel_pending": travel_pending,
+	}

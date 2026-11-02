@@ -3,7 +3,7 @@
 // programs live behind the Setup gear. Summary from get_lifecycle_summary.
 import { createResource } from "frappe-ui";
 
-const lifecycleSummary = createResource({ url: "hrms.api.dokosrh.get_lifecycle_summary" });
+const lifecycleSummary = createResource({ url: "hrms.api.lifecycle.get_lifecycle_summary" });
 
 export const lifecycleArea = {
 	key: "lifecycle",

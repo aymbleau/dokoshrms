@@ -20,6 +20,8 @@ from hrms.api import documents as documents_api
 from hrms.api import employees as employees_api
 from hrms.api import expenses as expenses_api
 from hrms.api import leave as leave_api
+from hrms.api import lifecycle as lifecycle_api
+from hrms.api import performance as performance_api
 from hrms.api import recruitment as recruitment_api
 from hrms.api import skills as skills_api
 from hrms.api import talent as talent_api
@@ -2016,188 +2018,42 @@ def save_single_settings(doctype: str, values: dict | str | None = None) -> dict
 @frappe.whitelist()
 @frappe.read_only()
 def get_recruitment_summary() -> dict:
-	"""Number-card figures for the Recruitment area header.
-
-	Returns recruitment KPIs used by the SPA SummaryWidget cards.
-	"""
-	_assert_hr_area()
-
-	month_start = getdate(today()).replace(day=1)
-	next_week = add_days(today(), 7)
-
-	open_openings = frappe.db.count("Job Opening", {"status": "Open"})
-
-	applicants_this_month = frappe.db.count("Job Applicant", {"creation": [">=", month_start]})
-
-	interviews_next_7_days = frappe.db.sql(
-		"""
-    SELECT COUNT(DISTINCT job_applicant)
-    FROM `tabInterview`
-    WHERE scheduled_on BETWEEN %s AND %s
-    """,
-		(today(), next_week),
-	)[0][0]
-
-	offers_awaiting_response = frappe.db.count("Job Offer", {"status": "Awaiting Response"})
-
-	return {
-		"open_openings": open_openings,
-		"applicants_this_month": applicants_this_month,
-		"interviews_next_7_days": interviews_next_7_days,
-		"offers_awaiting_response": offers_awaiting_response,
-	}
+	return recruitment_api.get_recruitment_summary()
 
 
 @frappe.whitelist()
 def get_leaves_summary() -> dict:
-	"""Number-card figures for the Leaves area header."""
-	_assert_hr_area()
-	t = getdate(today())
-	month_start = t.replace(day=1)
-
-	on_leave_today = frappe.db.count(
-		"Leave Application",
-		{"status": "Approved", "from_date": ["<=", t], "to_date": [">=", t], "docstatus": 1},
-	)
-	pending_applications = frappe.db.count("Leave Application", {"status": "Open", "docstatus": 0})
-	allocations_this_month = frappe.db.count("Leave Allocation", {"creation": [">=", month_start]})
-	encashments_this_month = frappe.db.count("Leave Encashment", {"creation": [">=", month_start]})
-
-	return {
-		"on_leave_today": on_leave_today,
-		"pending_applications": pending_applications,
-		"allocations_this_month": allocations_this_month,
-		"encashments_this_month": encashments_this_month,
-	}
+	return leave_api.get_leaves_summary()
 
 
 @frappe.whitelist()
 def get_attendance_summary() -> dict:
-	"""Number-card figures for the Shift & Attendance area header."""
-	_assert_hr_area()
-	t = getdate(today())
-	present_today = frappe.db.count("Attendance", {"attendance_date": t, "status": "Present", "docstatus": 1})
-	absent_today = frappe.db.count("Attendance", {"attendance_date": t, "status": "Absent", "docstatus": 1})
-	pending_requests = frappe.db.count("Attendance Request", {"docstatus": 0})
-	checkins_today = frappe.db.count("Employee Checkin", {"time": [">=", t]})
-
-	return {
-		"present_today": present_today,
-		"absent_today": absent_today,
-		"pending_requests": pending_requests,
-		"checkins_today": checkins_today,
-	}
+	return attendance_api.get_attendance_summary()
 
 
 @frappe.whitelist()
 def get_people_summary() -> dict:
-	"""Number-card figures for the People (HR Setup) area header."""
-	_assert_hr_area()
-	t = getdate(today())
-	year_start = t.replace(month=1, day=1)
-
-	total_employees = frappe.db.count("Employee", {"status": "Active"})
-	departments = frappe.db.count("Department")
-	designations = frappe.db.count("Designation")
-	new_this_year = frappe.db.count("Employee", {"date_of_joining": [">=", year_start]})
-
-	return {
-		"total_employees": total_employees,
-		"departments": departments,
-		"designations": designations,
-		"new_this_year": new_this_year,
-	}
+	return employees_api.get_people_summary()
 
 
 @frappe.whitelist()
 def get_expenses_summary() -> dict:
-	"""Number-card figures for the Expenses area header."""
-	_assert_hr_area()
-	month_start = getdate(today()).replace(day=1)
-
-	pending_claims = frappe.db.count("Expense Claim", {"approval_status": "Draft", "docstatus": 0})
-	approved_this_month = frappe.db.count(
-		"Expense Claim", {"approval_status": "Approved", "posting_date": [">=", month_start]}
-	)
-	advances_this_month = frappe.db.count("Employee Advance", {"creation": [">=", month_start]})
-	travel_pending = frappe.db.count("Travel Request", {"docstatus": 0})
-
-	return {
-		"pending_claims": pending_claims,
-		"approved_this_month": approved_this_month,
-		"advances_this_month": advances_this_month,
-		"travel_pending": travel_pending,
-	}
+	return expenses_api.get_expenses_summary()
 
 
 @frappe.whitelist()
 def get_lifecycle_summary() -> dict:
-	"""Number-card figures for the Lifecycle (Tenure) area header."""
-	_assert_hr_area()
-	t = getdate(today())
-	year_start = t.replace(month=1, day=1)
-	month_start = t.replace(day=1)
-
-	new_hires_this_year = frappe.db.count("Employee", {"date_of_joining": [">=", year_start]})
-	separations_this_year = frappe.db.count("Employee Separation", {"creation": [">=", year_start]})
-	grievances_open = frappe.db.count("Employee Grievance", {"status": "Open"})
-	trainings_this_month = frappe.db.count("Training Event", {"creation": [">=", month_start]})
-
-	return {
-		"new_hires_this_year": new_hires_this_year,
-		"separations_this_year": separations_this_year,
-		"grievances_open": grievances_open,
-		"trainings_this_month": trainings_this_month,
-	}
+	return lifecycle_api.get_lifecycle_summary()
 
 
 @frappe.whitelist()
 def get_performance_summary() -> dict:
-	"""Number-card figures for the Performance area header."""
-	_assert_hr_area()
-	t = getdate(today())
-	month_start = t.replace(day=1)
-
-	active_appraisals = frappe.db.count("Appraisal", {"docstatus": 0})
-	goals_in_progress = frappe.db.count("Goal", {"status": "In Progress"})
-	feedback_this_month = frappe.db.count("Employee Performance Feedback", {"creation": [">=", month_start]})
-	appraisal_cycles = frappe.db.count("Appraisal Cycle")
-	campaigns_in_progress = frappe.db.count("Feedback Campaign", {"status": "In Progress"})
-
-	from hrms.hr.report.professional_reviews_due.professional_reviews_due import execute as reviews_due
-
-	_columns, overdue_rows, *_rest = reviews_due(frappe._dict(overdue_only=1))
-
-	return {
-		"active_appraisals": active_appraisals,
-		"goals_in_progress": goals_in_progress,
-		"feedback_this_month": feedback_this_month,
-		"appraisal_cycles": appraisal_cycles,
-		"campaigns_in_progress": campaigns_in_progress,
-		"professional_reviews_overdue": len(overdue_rows),
-	}
+	return performance_api.get_performance_summary()
 
 
 @frappe.whitelist()
 def get_skills_summary() -> dict:
-	"""Number-card figures for the Skills area header.
-
-	``employees_with_gaps`` runs the same comparison as the Skill Gap Analysis report
-	rather than a second implementation of it, so the card and the report can never
-	disagree.
-	"""
-	_assert_hr_area()
-
-	from hrms.hr.report.skill_gap_analysis.skill_gap_analysis import execute as skill_gap
-
-	_columns, gaps, *_rest = skill_gap(frappe._dict(only_gaps=1))
-
-	return {
-		"skills": frappe.db.count("Skill"),
-		"job_profiles": frappe.db.count("Job Profile", {"is_active": 1}),
-		"employees_with_gaps": len({row["employee"] for row in gaps}),
-		"essential_gaps": sum(1 for row in gaps if row["is_essential"]),
-	}
+	return skills_api.get_skills_summary()
 
 
 # HR report catalogue for the Analytics area, grouped the way an HR user thinks

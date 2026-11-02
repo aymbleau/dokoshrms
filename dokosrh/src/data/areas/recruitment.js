@@ -2,13 +2,13 @@
 // Transactions are tabs (ResourceListTab, or a bespoke dialog for Job Opening);
 // all config masters live behind the Setup gear.
 // Summary number-cards come from the curated
-// hrms.api.dokosrh.get_recruitment_summary endpoint.
+// hrms.api.recruitment.get_recruitment_summary endpoint.
 
 import { createResource } from "frappe-ui";
 import JobOpeningDialog from "@/components/recruitment/JobOpeningDialog.vue";
 
 const recruitmentSummary = createResource({
-	url: "hrms.api.dokosrh.get_recruitment_summary",
+	url: "hrms.api.recruitment.get_recruitment_summary",
 });
 
 export const recruitmentArea = {

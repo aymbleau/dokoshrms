@@ -3,7 +3,7 @@
 // Setup gear. Summary from get_performance_summary.
 import { createResource } from "frappe-ui";
 
-const performanceSummary = createResource({ url: "hrms.api.dokosrh.get_performance_summary" });
+const performanceSummary = createResource({ url: "hrms.api.performance.get_performance_summary" });
 
 export const performanceArea = {
 	key: "performance",

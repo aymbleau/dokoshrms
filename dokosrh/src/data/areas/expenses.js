@@ -1,10 +1,10 @@
 // Expenses area configuration (HR admin — distinct from self-service /expenses).
 // Transactions are tabs; expense/travel/vehicle configuration lives behind the
-// Setup gear. Summary cards from hrms.api.dokosrh.get_expenses_summary.
+// Setup gear. Summary cards from hrms.api.expenses.get_expenses_summary.
 import { createResource } from "frappe-ui";
 import ExpenseClaimsAdminList from "@/components/expenses/ExpenseClaimsAdminList.vue";
 
-const expensesSummary = createResource({ url: "hrms.api.dokosrh.get_expenses_summary" });
+const expensesSummary = createResource({ url: "hrms.api.expenses.get_expenses_summary" });
 
 // Shared claims table: `status` (not `approval_status`) is the primary badge —
 // it already carries the accounting cascade (Submitted → Unpaid / Partially

@@ -1,10 +1,10 @@
 // Shift & Attendance area configuration (HR admin — distinct from self-service
 // /attendance). Transactions are tabs; shift/activity/overtime configuration lives
-// behind the Setup gear. Summary cards from hrms.api.dokosrh.get_attendance_summary.
+// behind the Setup gear. Summary cards from hrms.api.attendance.get_attendance_summary.
 import { createResource } from "frappe-ui";
 import AttendanceToolDialog from "@/components/attendance/AttendanceToolDialog.vue";
 
-const attendanceSummary = createResource({ url: "hrms.api.dokosrh.get_attendance_summary" });
+const attendanceSummary = createResource({ url: "hrms.api.attendance.get_attendance_summary" });
 
 export const attendanceArea = {
 	key: "attendance-admin",

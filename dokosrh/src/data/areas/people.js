@@ -7,7 +7,7 @@ import EmployeeDialog from "@/components/people/EmployeeDialog.vue";
 import PeopleDocuments from "@/pages/PeopleDocuments.vue";
 import { recordRoute } from "@/utils/recordRoute";
 
-const peopleSummary = createResource({ url: "hrms.api.dokosrh.get_people_summary" });
+const peopleSummary = createResource({ url: "hrms.api.employees.get_people_summary" });
 
 export const peopleArea = {
 	key: "people",
