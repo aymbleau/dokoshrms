@@ -25,7 +25,7 @@ const router = useRouter();
 /* -------------------------------------------------------------------------- */
 
 const jobOpenings = createResource({
-    url: "hrms.api.dokosrh.get_job_openings",
+    url: "hrms.api.recruitment.get_job_openings",
     params: {
         limit_page_length: 100,
     },

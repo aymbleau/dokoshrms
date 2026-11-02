@@ -68,9 +68,19 @@ class TestRecruitmentRoutes(TestCase):
 
 	def test_job_openings_checks_hr_access_before_querying(self):
 		with (
-			patch.object(dokosrh, "_assert_hr_area", side_effect=frappe.PermissionError),
+			patch.object(recruitment, "_assert_hr_area", side_effect=frappe.PermissionError),
 			patch.object(dokosrh.frappe, "get_all") as get_all,
 		):
 			with self.assertRaises(frappe.PermissionError):
 				dokosrh.get_job_openings()
 			get_all.assert_not_called()
+
+	def test_job_openings_legacy_route_preserves_contract(self):
+		old, new = dokosrh.get_job_openings, recruitment.get_job_openings
+		self.assertEqual(signature(old), signature(new))
+		self.assertIn(old, frappe.whitelisted)
+		self.assertIn(new, frappe.whitelisted)
+		self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[old], frappe.allowed_http_methods_for_whitelisted_func[new])
+		with patch.object(recruitment, "get_job_openings", return_value=[]) as endpoint:
+			self.assertEqual(old({"status": "Open"}, None, 2, 10), [])
+			endpoint.assert_called_once_with({"status": "Open"}, None, 2, 10)

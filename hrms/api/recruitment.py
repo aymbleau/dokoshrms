@@ -323,3 +323,73 @@ def get_applicant_onboarding(name: str) -> dict:
 			for row in activities
 		],
 	}
+
+
+@frappe.whitelist()
+def get_job_openings(
+	filters: dict | None = None,
+	fields: list[str] | None = None,
+	limit_start: int = 0,
+	limit_page_length: int = 20,
+) -> list[dict]:
+	_assert_hr_area()
+	if not filters:
+		filters = {}
+
+	if not fields:
+		fields = [
+			"name",
+			"job_title",
+			"designation",
+			"department",
+			"location",
+			"status",
+			"posted_on",
+			"employment_type",
+			"company",
+		]
+
+	job_openings = frappe.get_all(
+		"Job Opening",
+		filters=filters,
+		fields=fields,
+		limit_start=limit_start,
+		limit_page_length=limit_page_length,
+		order_by="posted_on desc",
+	)
+
+	if not job_openings:
+		return []
+
+	# Le Job Applicant est lié au Job Opening via son champ `job_title`.
+	# Ici, `job_title` contient donc le nom de l'offre (name),
+	# pas le titre affiché de l'offre.
+	job_opening_names = list({opening.get("name") for opening in job_openings if opening.get("name")})
+
+	applicant_counts = {}
+
+	if job_opening_names:
+		rows = frappe.db.sql(
+			"""
+            SELECT
+                job_title,
+                COUNT(*) AS applicants_count
+            FROM `tabJob Applicant`
+            WHERE job_title IN %(job_openings)s
+            GROUP BY job_title
+            """,
+			{
+				"job_openings": tuple(job_opening_names),
+			},
+			as_dict=True,
+		)
+
+		applicant_counts = {row["job_title"]: row["applicants_count"] for row in rows}
+
+	for opening in job_openings:
+		opening["applicants_count"] = applicant_counts.get(
+			opening.get("name"),
+			0,
+		)
+
+	return job_openings
