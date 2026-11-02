@@ -10,7 +10,7 @@ import { createResource } from "frappe-ui";
 // caches per-origin and never clears them, so the same key would keep serving
 // the pre-history payload.
 export const approvalsInbox = createResource({
-	url: "hrms.api.dokosrh.get_approvals_inbox",
+	url: "hrms.api.approvals.get_approvals_inbox",
 	params: { include_history: true },
 	cache: "dokosrh-approvals-history",
 	auto: true,
