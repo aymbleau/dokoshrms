@@ -23,7 +23,7 @@ const props = defineProps({
 
 const draft = ref("");
 
-const comments = createResource({ url: "hrms.api.dokosrh.get_record_comments" });
+const comments = createResource({ url: "hrms.api.records.get_record_comments" });
 
 function reload() {
 	if (!props.doctype || !props.name) return;

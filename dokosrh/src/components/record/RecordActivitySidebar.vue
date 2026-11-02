@@ -10,7 +10,7 @@ const props = defineProps({
 });
 
 // ── Comments (reuses the same whitelisted endpoint as RecordComments) ────────
-const comments = createResource({ url: "hrms.api.dokosrh.get_record_comments" });
+const comments = createResource({ url: "hrms.api.records.get_record_comments" });
 
 function fetchComments() {
 	if (!props.doctype || !props.name) return;
