@@ -169,7 +169,7 @@ class TestShiftAssignment(HRMSTestSuite):
 		events = get_events(
 			start=date,
 			end=add_days(date, 30),
-			filters=[["Shift Assignment", "employee", "!=", employee2]],
+			filters=[["Shift Assignment", "employee", "in", [employee1, employee3]]],
 		)
 		self.assertEqual(len(events), 6)
 		for shift in events:

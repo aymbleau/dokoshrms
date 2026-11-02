@@ -1,6 +1,8 @@
 # Copyright (c) 2015, Frappe Technologies Pvt. Ltd. and Contributors and Contributors
 # See license.txt
 
+from uuid import uuid4
+
 import frappe
 from frappe.utils import add_days, get_weekday, getdate, nowdate
 
@@ -71,19 +73,23 @@ class TestJobOffer(HRMSTestSuite):
 		frappe.db.set_single_value("HR Settings", "check_vacancies", 1)
 
 	def test_recruitment_metrics(self):
-		job_applicant1 = create_job_applicant(email_id="test_job_applicant1@example.com")
-		job_applicant2 = create_job_applicant(email_id="test_job_applicant2@example.com")
+		applicants_before = frappe.db.count("Job Applicant")
+		hired_before = frappe.db.count("Job Applicant", {"status": "Accepted"})
+		offers_before = frappe.db.count("Job Offer", {"docstatus": 1})
+		accepted_before = frappe.db.count("Job Offer", {"docstatus": 1, "status": "Accepted"})
+		job_applicant1 = create_job_applicant(email_id=f"test_job_applicant1_{uuid4().hex}@example.com")
+		job_applicant2 = create_job_applicant(email_id=f"test_job_applicant2_{uuid4().hex}@example.com")
 		job_offer = create_job_offer(job_applicant=job_applicant1.name)
 		job_offer.status = "Accepted"
 		job_offer.submit()
 
-		self.assertEqual(get_applicant_to_hire_percentage().get("value"), 50)
+		self.assertAlmostEqual(get_applicant_to_hire_percentage().get("value"), (hired_before + 1) / (applicants_before + 2) * 100)
 
 		job_offer = create_job_offer(job_applicant=job_applicant2.name)
 		job_offer.status = "Rejected"
 		job_offer.submit()
 
-		self.assertEqual(get_offer_acceptance_rate().get("value"), 50)
+		self.assertAlmostEqual(get_offer_acceptance_rate().get("value"), (accepted_before + 1) / (offers_before + 2) * 100)
 
 	def test_status_on_save(self):
 		job_applicant = create_job_applicant(email_id="test_job_offer_status@example.com")
