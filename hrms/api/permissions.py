@@ -168,7 +168,13 @@ def get_company_permission_query_conditions(user: str | None = None) -> str:
 	# Regular employee: only their own company
 	# But if the user has read permission on Company doctype (e.g. accounting/audit roles),
 	# don't restrict them — let them see all companies via their DocPerm entries.
-	if frappe.has_permission("Company", "read"):
+	if any(
+		perm.role in roles - {"Employee", "All", "Guest", "Desk User"}
+		and perm.permlevel == 0
+		and not perm.if_owner
+		and (perm.read or perm.select)
+		for perm in frappe.get_meta("Company").permissions
+	):
 		return ""
 
 	companies = _get_user_companies(user)
