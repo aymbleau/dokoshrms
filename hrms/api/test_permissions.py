@@ -25,9 +25,9 @@ class TestDepartmentCompanyPQC(FrappeTestCase):
 			{"doctype": "Department", "department_name": "Root", "company": cls.company, "is_group": 1}
 		)
 
-		cls.dept_a = _get_or_create_department(
+		cls.dept_a = frappe.get_doc(
 			{"doctype": "Department", "department_name": "Dept A", "company": cls.company, "parent_department": cls.root_dept.name, "is_group": 1}
-		)
+		).insert(ignore_permissions=True)
 
 		cls.dept_a1 = _get_or_create_department(
 			{"doctype": "Department", "department_name": "Dept A1", "company": cls.company, "parent_department": cls.dept_a.name}
