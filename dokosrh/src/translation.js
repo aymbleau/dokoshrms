@@ -38,10 +38,33 @@ function translate(message, replace, context = null) {
 function fetchTranslations() {
 	createResource({
 		url: "hrms.api.dokosrh.get_translations",
-		cache: "dokosrh-translations",
 		auto: true,
 		transform: (data) => {
 			window.translatedMessages = data;
 		},
+		// Remove cache: the key doesn't depend on language,
+		// it only pre-filled during waiting, not avoiding the request.
+	});
+}
+
+export async function isReady() {
+	// Wait for translations to be fetched
+	// If already fetched, return immediately
+	if (window.translatedMessages) {
+		return Promise.resolve();
+	}
+	// Otherwise wait for the resource to resolve
+	return new Promise((resolve) => {
+		const check = setInterval(() => {
+			if (window.translatedMessages) {
+				clearInterval(check);
+				resolve();
+			}
+		}, 100);
+		// Timeout after 10 seconds
+		setTimeout(() => {
+			clearInterval(check);
+			resolve(); // mount anyway, i18n will fall back to keys
+		}, 10000);
 	});
 }
