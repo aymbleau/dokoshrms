@@ -1150,11 +1150,15 @@ HR_ROLE_PERMISSIONS = {
 	"HR User": {
 		"Role": {"read": 1},
 		"Currency": {"read": 1},
+		"Account": {"read": 1, "select": 1},
+		"Payment Entry": {"read": 1, "write": 1, "create": 1, "submit": 1},
 		**_PROJECT_TASK_PERMS,
 	},
 	"HR Manager": {
 		"Role": {"read": 1},
 		"Currency": {"read": 1},
+		"Account": {"read": 1, "select": 1},
+		"Payment Entry": {"read": 1, "write": 1, "create": 1, "submit": 1},
 		"Email Account": {"read": 1},
 		**_PROJECT_TASK_PERMS,
 	},
