@@ -14,6 +14,7 @@ cascade rolls the request back as a whole.
 """
 
 import base64
+from uuid import uuid4
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
@@ -45,7 +46,7 @@ def _receipt(name="receipt.png", content=PNG):
 	global _receipt_counter
 	_receipt_counter += 1
 	unique_name = f"receipt_{_receipt_counter}.png"
-	return {"file_name": unique_name, "content": base64.b64encode(content).decode()}
+	return {"file_name": unique_name, "content": base64.b64encode(content + uuid4().bytes).decode()}
 
 
 def _line(amount=100, **kwargs):

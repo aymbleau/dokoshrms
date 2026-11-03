@@ -21,21 +21,21 @@ class TestDepartmentCompanyPQC(FrappeTestCase):
 		cls.company = create_company("PQC Test Company").name
 
 		# Create department tree
-		cls.root_dept = frappe.get_doc(
+		cls.root_dept = _get_or_create_department(
 			{"doctype": "Department", "department_name": "Root", "company": cls.company, "is_group": 1}
-		).insert(ignore_permissions=True)
+		)
 
-		cls.dept_a = frappe.get_doc(
-			{"doctype": "Department", "department_name": "Dept A", "company": cls.company, "parent_department": cls.root_dept.name}
-		).insert(ignore_permissions=True)
+		cls.dept_a = _get_or_create_department(
+			{"doctype": "Department", "department_name": "Dept A", "company": cls.company, "parent_department": cls.root_dept.name, "is_group": 1}
+		)
 
-		cls.dept_a1 = frappe.get_doc(
+		cls.dept_a1 = _get_or_create_department(
 			{"doctype": "Department", "department_name": "Dept A1", "company": cls.company, "parent_department": cls.dept_a.name}
-		).insert(ignore_permissions=True)
+		)
 
-		cls.dept_b = frappe.get_doc(
+		cls.dept_b = _get_or_create_department(
 			{"doctype": "Department", "department_name": "Dept B", "company": cls.company, "parent_department": cls.root_dept.name}
-		).insert(ignore_permissions=True)
+		)
 
 		# Create users with different roles
 		cls.admin = "Administrator"
@@ -156,6 +156,13 @@ class TestDepartmentCompanyPQC(FrappeTestCase):
 		# For now test user without employee
 		cond = get_company_permission_query_conditions(self.no_emp_user)
 		self.assertEqual(cond, "1 = 0")
+
+
+def _get_or_create_department(values):
+	name = frappe.db.get_value("Department", {"department_name": values["department_name"], "company": values["company"]})
+	if name:
+		return frappe.get_doc("Department", name)
+	return frappe.get_doc(values).insert(ignore_permissions=True)
 
 
 def _make_user(email: str, roles: list[str]) -> str:

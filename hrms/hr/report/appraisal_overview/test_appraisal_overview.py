@@ -41,8 +41,8 @@ class TestAppraisalOverview(HRMSTestSuite):
 		appraisal = frappe.get_doc("Appraisal", appraisal.name)
 
 		self.create_appraisal_data(appraisal)
-		report = execute()
-		data = report[1]
+		report = execute({"appraisal_cycle": cycle.name})
+		data = [row for row in report[1] if row.employee in {self.employee1, self.employee2, self.reviewer}]
 
 		expected_data = {
 			"employee": self.employee1,
@@ -59,14 +59,14 @@ class TestAppraisalOverview(HRMSTestSuite):
 		}
 
 		self.assertEqual(len(data), 3)
-		self.assertEqual(data[0], expected_data)
+		self.assertEqual(next(row for row in data if row.employee == self.employee1), expected_data)
 
 	def test_appraisal_filters(self):
 		cycle = create_appraisal_cycle(kra_evaluation_method="Manual Rating")
 		cycle.create_appraisals()
 
-		report = execute({"designation": "Consultant"})
-		data = report[1]
+		report = execute({"designation": "Consultant", "appraisal_cycle": cycle.name})
+		data = [row for row in report[1] if row.employee in {self.employee1, self.employee2, self.reviewer}]
 
 		self.assertEqual(len(data), 1)
 		self.assertEqual(data[0].employee, self.employee2)
