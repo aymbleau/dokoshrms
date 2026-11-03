@@ -1,6 +1,8 @@
+from contextlib import contextmanager, nullcontext
+
 import frappe
 from frappe import _
-from frappe.utils import add_days, date_diff
+from frappe.utils import add_days, date_diff, getdate
 
 from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
 
@@ -190,7 +192,42 @@ def swap_shift(
 		)
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
+def update_shift_status_for_date(assignment: str, date: str, status: str) -> None:
+	"""Change one calendar day without changing the rest of an assignment."""
+	if not date:
+		frappe.throw(_("Shift date is required"))
+	if status not in ("Active", "Inactive"):
+		frappe.throw(_("Invalid shift status"))
+	date = getdate(date)
+	doc = frappe.get_doc("Shift Assignment", assignment)
+	frappe.has_permission("Employee", "read", doc.employee, throw=True)
+	_assert_can_manage_shift("write", doc.employee, doc.name)
+	if doc.docstatus != 1 or date < getdate(doc.start_date) or (doc.end_date and date > getdate(doc.end_date)):
+		frappe.throw(_("Date must be within a submitted shift assignment"))
+	if doc.status == status:
+		return
+
+	if doc.end_date and getdate(doc.start_date) == date == getdate(doc.end_date):
+		doc.status = status
+		doc.save()
+		return
+
+	_assert_can_manage_shift("create", doc.employee)
+	if date == getdate(doc.start_date):
+		_assert_can_manage_shift("cancel", doc.employee, doc.name)
+		_assert_can_manage_shift("delete", doc.employee, doc.name)
+
+	# All changes remain in the request transaction; a failed validation rolls them back.
+	with _ignoring_permissions() if _is_manager_acting_in_scope(doc.employee) else nullcontext():
+		break_shift(doc, str(date))
+		create_shift_assignment(
+			doc.employee, doc.company, doc.shift_type, str(date), str(date), status,
+			doc.shift_location, doc.shift_schedule_assignment,
+		)
+
+
+@frappe.whitelist(methods=["POST"])
 def break_shift(assignment: str | ShiftAssignment, date: str) -> None:
 	if isinstance(assignment, str):
 		assignment = frappe.get_doc("Shift Assignment", assignment)
@@ -209,6 +246,7 @@ def break_shift(assignment: str | ShiftAssignment, date: str) -> None:
 	status = assignment.status
 	end_date = assignment.end_date
 	shift_location = assignment.shift_location
+	shift_schedule_assignment = assignment.shift_schedule_assignment
 
 	if date_diff(date, assignment.start_date) == 0:
 		assignment.cancel()
@@ -219,7 +257,7 @@ def break_shift(assignment: str | ShiftAssignment, date: str) -> None:
 
 	if not end_date or date_diff(end_date, date) > 0:
 		create_shift_assignment(
-			employee, company, shift_type, add_days(date, 1), end_date, status, shift_location
+			employee, company, shift_type, add_days(date, 1), end_date, status, shift_location, shift_schedule_assignment
 		)
 
 
