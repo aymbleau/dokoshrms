@@ -2,10 +2,12 @@
 import { ref, computed } from "vue";
 import { toast } from "frappe-ui";
 import { session } from "@/data/session";
+import ExpensePaymentButton from "@/components/expenses/ExpensePaymentButton.vue";
 
 const props = defineProps({
 	record: { type: Object, required: true },
 	values: { type: Object, default: () => ({}) },
+	reload: { type: Function, default: null },
 });
 
 const emit = defineEmits(["edit-expense-claim"]);
@@ -115,6 +117,8 @@ async function submitForApproval() {
 </script>
 
 <template>
+	<ExpensePaymentButton :name="record.name" :status="values.status" :docstatus="record.docstatus"
+		:approval-status="values.approval_status" @paid="props.reload?.()" />
 	<div
 		v-if="props.record && props.record.doctype === 'Expense Claim' && isDraft && canAct"
 		class="rounded-lg border border-[var(--area-line,theme(colors.outline.gray.2))] bg-[var(--area-tint,theme(colors.surface.white))] p-4 space-y-3"
