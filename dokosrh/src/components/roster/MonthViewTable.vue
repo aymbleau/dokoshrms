@@ -187,6 +187,7 @@
 								}"
 								@click="
 									shiftAssignment = shift.name;
+									selectedShiftCell = { employee: employee.name, date: day.date };
 									showShiftAssignmentDialog = true;
 								"
 							>
@@ -253,6 +254,7 @@
 								"
 								@click="
 									shiftAssignment = '';
+									selectedShiftCell = { employee: employee.name, date: day.date };
 									showShiftAssignmentDialog = true;
 								"
 							/>
@@ -267,7 +269,7 @@
 		v-model="showShiftAssignmentDialog"
 		:isDialogOpen="showShiftAssignmentDialog"
 		:shiftAssignmentName="shiftAssignment"
-		:selectedCell="{ employee: hoveredCell.employee, date: hoveredCell.date }"
+		:selectedCell="selectedShiftCell"
 		:employees="employees"
 		@fetchEvents="
 			events.fetch();
@@ -433,6 +435,7 @@ const props = defineProps<{
 const loading = ref(true);
 const employeeSearch = ref<{ value: string; label: string }[]>();
 const shiftAssignment = ref<string>();
+const selectedShiftCell = ref({ employee: "", date: "" });
 const showShiftAssignmentDialog = ref(false);
 const showLeaveDialog = ref(false);
 const selectedLeave = ref<Leave | null>(null);
