@@ -374,7 +374,7 @@ watch(
 );
 
 const updateShiftAssigment = () => {
-	shiftAssignment.value.setValue.submit({ status: form.status, end_date: form.end_date });
+	updateShiftStatus.submit();
 };
 
 const createShiftAssigment = () => {
@@ -400,6 +400,20 @@ const createShiftAssigment = () => {
 };
 
 // RESOURCES
+
+// Change only the day selected in the month grid, even when the assignment spans several days.
+const updateShiftStatus = createResource({
+	url: "hrms.api.roster.update_shift_status_for_date",
+	makeParams: () => ({ assignment: props.shiftAssignmentName, date: selectedDate.value, status: form.status }),
+	onSuccess() {
+		raiseToast("success", __("Shift Assignment updated successfully!"));
+		emit("fetchEvents");
+	},
+	onError(error: { messages: string[] }) {
+		raiseToast("error", error.messages?.[0] || __("Unable to update shift"));
+	},
+});
+
 
 const getShiftAssignment = (name: string) =>
 	createDocumentResource({

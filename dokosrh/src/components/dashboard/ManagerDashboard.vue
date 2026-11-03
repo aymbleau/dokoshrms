@@ -47,7 +47,7 @@ const teamMembers = computed(() =>
 		.slice(0, TEAM_LIMIT),
 );
 
-const approvals = computed(() => approvalsInbox.data || []);
+const approvals = computed(() => (approvalsInbox.data || []).filter((item) => item.pending === true));
 
 const kpis = computed(() => [
 	{ key: "team", label: __("Team"), value: team.value?.headcount ?? 0 },
