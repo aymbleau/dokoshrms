@@ -1,6 +1,7 @@
+from unittest.mock import patch
+
 import frappe
 from frappe.utils import add_months, flt, get_year_start, getdate
-
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
 from hrms.payroll.doctype.employee_tax_exemption_declaration.test_employee_tax_exemption_declaration import (
@@ -72,7 +73,8 @@ class TestEmployeeCTCBreakup(HRMSTestSuite):
 
 			ctc_breakup = SalaryBreakupReport(employee, salary_structure_assignment.name)
 
-			self.assertEqual(ctc_breakup.format_currency(ctc_breakup.ctc), data["annual_ctc"])
+			with patch("frappe.utils.data.get_number_format", return_value=frappe.utils.data.NumberFormat.from_string("#,###.##")):
+				self.assertEqual(ctc_breakup.format_currency(ctc_breakup.ctc), data["annual_ctc"])
 			self.assertEqual(ctc_breakup.get_per_cycle_ctc(), data["per_cycle_ctc"])
 			self.assertEqual(ctc_breakup.gross_pay, data["gross_pay"])
 			self.assertEqual(ctc_breakup.net_pay, data["net_pay"])
