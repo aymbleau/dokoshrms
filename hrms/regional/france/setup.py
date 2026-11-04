@@ -134,8 +134,15 @@ def setup_document_permissions():
 		doc.save()
 
 
+# @dokos: Tax & Benefits moved from Payroll to its own module (per-module sidebars),
+# French companies do not use it either
+HIDDEN_PAYROLL_MODULES = ("Payroll", "Tax and Benefits")
+
+
 def hide_payroll_workspace():
-	for workspace in frappe.get_all("Workspace", filters={"module": "Payroll"}, pluck="name"):
+	for workspace in frappe.get_all(
+		"Workspace", filters={"module": ("in", HIDDEN_PAYROLL_MODULES)}, pluck="name"
+	):
 		frappe.db.set_value("Workspace", workspace, "is_hidden", 1)
 
 
