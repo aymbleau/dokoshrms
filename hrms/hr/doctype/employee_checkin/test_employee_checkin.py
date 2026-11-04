@@ -15,7 +15,6 @@ from frappe.utils import (
 	nowdate,
 )
 
-from erpnext.setup.doctype.employee.employee import is_holiday
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
 from hrms.hr.doctype.attendance.attendance import mark_attendance
@@ -29,6 +28,7 @@ from hrms.hr.doctype.employee_checkin.employee_checkin import (
 from hrms.hr.doctype.leave_type.test_leave_type import create_leave_type
 from hrms.hr.doctype.shift_type.test_shift_type import make_shift_assignment, setup_shift_type
 from hrms.payroll.doctype.salary_slip.test_salary_slip import make_holiday_list, make_leave_application
+from hrms.tests.test_utils import get_non_holiday_date
 from hrms.tests.utils import HRMSTestSuite
 
 
@@ -38,12 +38,6 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		frappe.db.delete("Shift Assignment")
 		frappe.db.delete("Employee Checkin")
 		frappe.db.set_single_value("HR Settings", "allow_geolocation_tracking", 0)
-
-	def get_test_date(self, employee):
-		date = getdate()
-		while is_holiday(employee, date):
-			date = add_days(date, 1)
-		return date
 
 	def test_geolocation_tracking(self):
 		employee = make_employee("test_add_log_based_on_employee_field@example.com", company="_Test Company")
@@ -673,9 +667,10 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		shift = setup_shift_type(working_hours_threshold_for_half_day=3)
 		emp = make_employee("testhalfday@example.com", company="_Test Company", default_shift=shift.name)
 		employee = frappe.get_doc("Employee", emp)
-		date = self.get_test_date(emp)
-		# ensure checkins on the (possibly holiday-shifted) test date fall within the sync window
-		shift.db_set("last_sync_of_checkin", datetime.combine(add_days(date, 1), get_time("00:00:00")))
+		# anchor to a working day so the half day leave is not rejected on a weekend
+		date = get_non_holiday_date(emp, nowdate())
+		shift.process_attendance_after = add_days(date, -1)
+		shift.save()
 		# create attendance from leave
 		leave_type = create_leave_type(leave_type_name="_Test Half Day", include_holidays=0)
 		create_leave_allocation(
@@ -728,7 +723,10 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		shift = setup_shift_type(working_hours_threshold_for_half_day=1)
 		emp = make_employee("testhalfday2@example.com", company="_Test Company", default_shift=shift.name)
 		employee = frappe.get_doc("Employee", emp)
-		date = self.get_test_date(emp)
+		# anchor to a working day so the half day leave is not rejected on a weekend
+		date = get_non_holiday_date(emp, nowdate())
+		shift.process_attendance_after = add_days(date, -1)
+		shift.save()
 		# create attendance from leave
 		leave_type = create_leave_type(leave_type_name="_Test Half Day", include_holidays=0)
 		create_leave_allocation(
@@ -780,9 +778,10 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		)
 		emp = make_employee("testhalfday3@example.com", company="_Test Company", default_shift=shift.name)
 		employee = frappe.get_doc("Employee", emp)
-		date = self.get_test_date(emp)
-		# ensure checkins on the (possibly holiday-shifted) test date fall within the sync window
-		shift.db_set("last_sync_of_checkin", datetime.combine(add_days(date, 1), get_time("00:00:00")))
+		# anchor to a working day so the half day leave is not rejected on a weekend
+		date = get_non_holiday_date(emp, nowdate())
+		shift.process_attendance_after = add_days(date, -1)
+		shift.save()
 		# create attendance from leave
 		leave_type = create_leave_type(leave_type_name="_Test Half Day", include_holidays=0)
 		create_leave_allocation(
@@ -840,9 +839,10 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		)
 		emp = make_employee("testhalfday4@example.com", company="_Test Company", default_shift=shift.name)
 		employee = frappe.get_doc("Employee", emp)
-		date = self.get_test_date(emp)
-		# ensure checkins on the (possibly holiday-shifted) test date fall within the sync window
-		shift.db_set("last_sync_of_checkin", datetime.combine(add_days(date, 1), get_time("00:00:00")))
+		# anchor to a working day so the half day leave is not rejected on a weekend
+		date = get_non_holiday_date(emp, nowdate())
+		shift.process_attendance_after = add_days(date, -1)
+		shift.save()
 		# create attendance from leave
 		leave_type = create_leave_type(leave_type_name="_Test Half Day", include_holidays=0)
 		create_leave_allocation(
@@ -891,19 +891,23 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		self.assertEqual(attendance[0].out_time, out_log.time)
 
 	def test_half_day_attendance_not_closed_before_shift_actually_ends(self):
-		# @dokos
+		today = getdate()
 		shift = setup_shift_type(
 			shift_type="_Test Half Day Premature Close",
 			start_time="08:00:00",
 			end_time="12:00:00",
 			allow_check_out_after_shift_end_time=630,
 			working_hours_threshold_for_half_day=3,
+			last_sync_of_checkin=datetime.combine(today, get_time("15:00:00")),
 		)
 		emp = make_employee("testhalfday5@example.com", company="_Test Company", default_shift=shift.name)
 		employee = frappe.get_doc("Employee", emp)
-		# @dokos: a half day leave can't land on a holiday, so work on the next non-holiday date
-		today = self.get_test_date(emp)
-		shift.db_set("last_sync_of_checkin", datetime.combine(today, get_time("15:00:00")))
+		# anchor to the employee's working day so the half day leave is not rejected on a
+		# weekend, and align the shift's sync/processing window to that day
+		today = get_non_holiday_date(emp, getdate())
+		shift.last_sync_of_checkin = datetime.combine(today, get_time("15:00:00"))
+		shift.process_attendance_after = add_days(today, -1)
+		shift.save()
 		# create attendance from leave
 		leave_type = create_leave_type(leave_type_name="_Test Half Day", include_holidays=0)
 		create_leave_allocation(

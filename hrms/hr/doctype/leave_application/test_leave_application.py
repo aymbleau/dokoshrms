@@ -43,7 +43,7 @@ from hrms.payroll.doctype.salary_slip.test_salary_slip import (
 	make_holiday_list,
 	make_leave_application,
 )
-from hrms.tests.test_utils import add_date_to_holiday_list, get_first_sunday
+from hrms.tests.test_utils import add_date_to_holiday_list, get_first_sunday, get_non_holiday_date
 from hrms.tests.utils import HRMSTestSuite
 
 
@@ -86,11 +86,6 @@ class TestLeaveApplication(HRMSTestSuite):
 		application.from_date = "2013-01-01"
 		application.to_date = "2013-01-05"
 		return application
-
-	def get_non_holiday_date(self, employee, date):
-		while is_holiday(employee=employee, date=date):
-			date = add_days(date, -1)
-		return date
 
 	@assign_holiday_list("Salary Slip Test Holiday List", "_Test Company")
 	def test_validate_application_across_allocations(self):
@@ -496,9 +491,17 @@ class TestLeaveApplication(HRMSTestSuite):
 		application.insert()
 
 	def test_overlap_with_half_day_on_today(self):
+		from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
+
 		self._clear_roles()
 
 		from frappe.utils.user import add_role
+
+		# a NULL half_day_date on the full day leave coerces to today (getdate(None)), so
+		# the overlap must be exercised on today itself; make today a working day so the
+		# test still holds when the suite runs on a weekend
+		holiday_list = get_holiday_list_for_employee(get_employee().name)
+		frappe.db.delete("Holiday", {"parent": holiday_list, "holiday_date": nowdate()})
 
 		add_role("test@example.com", "Employee")
 		frappe.set_user("test@example.com")
@@ -514,22 +517,16 @@ class TestLeaveApplication(HRMSTestSuite):
 			to_date=get_year_ending(date),
 		)
 
-		# a half day leave can't land on a holiday, so pick the closest date to
-		# today that isn't one (today itself may be a weekly off)
-		date = self.get_non_holiday_date(employee, date)
-
-		# full day leave on that day (half_day_date stays NULL)
+		# full day leave on today (half_day_date stays NULL)
 		application = self.get_application(self.leave_application)
-		application.from_date = application.to_date = date
+		application.from_date = application.to_date = nowdate()
 		application.insert()
 
-		# half day leave on the same day must overlap regardless of the date:
-		# a NULL half_day_date on the existing full day leave coerces to today via
-		# getdate(None), so the date must not be the only thing distinguishing them
+		# a half day leave on the same day must overlap the existing full day leave
 		application = self.get_application(self.leave_application)
-		application.from_date = application.to_date = date
+		application.from_date = application.to_date = nowdate()
 		application.half_day = 1
-		application.half_day_date = date
+		application.half_day_date = nowdate()
 
 		self.assertRaises(OverlapError, application.insert)
 
@@ -1313,8 +1310,8 @@ class TestLeaveApplication(HRMSTestSuite):
 		)
 
 		create_carry_forwarded_allocation(employee, leave_type)
+		half_day_date = get_non_holiday_date(employee.name, nowdate())
 		# when existing attendance is half day
-		half_day_date = self.get_non_holiday_date(employee.name, nowdate())
 		attendance_name = mark_attendance(
 			employee=employee.name, attendance_date=half_day_date, status="Half Day", half_day_status="Absent"
 		)
@@ -1347,8 +1344,8 @@ class TestLeaveApplication(HRMSTestSuite):
 		)
 
 		create_carry_forwarded_allocation(employee, leave_type)
+		half_day_date = get_non_holiday_date(employee.name, nowdate())
 		# when existing attendance is absent
-		half_day_date = self.get_non_holiday_date(employee.name, nowdate())
 		attendance_name = mark_attendance(
 			employee=employee.name, attendance_date=half_day_date, status="Absent"
 		)
@@ -1381,8 +1378,8 @@ class TestLeaveApplication(HRMSTestSuite):
 			expire_carry_forwarded_leaves_after_days=90,
 		)
 		create_carry_forwarded_allocation(employee, leave_type)
+		half_day_date = get_non_holiday_date(employee.name, nowdate())
 		# attendance from one half leave
-		half_day_date = self.get_non_holiday_date(employee.name, nowdate())
 		first_leave_application = make_leave_application(
 			employee.name,
 			half_day_date,
