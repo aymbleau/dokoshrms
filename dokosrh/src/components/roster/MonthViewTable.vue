@@ -1,5 +1,8 @@
 <template>
-	<div class="rounded-lg border overflow-auto max-h-[45rem]" :class="loading && 'animate-pulse pointer-events-none'">
+	<div
+		class="rounded-lg border overflow-auto max-h-[45rem]"
+		:class="loading && 'animate-pulse pointer-events-none'"
+	>
 		<table class="border-separate border-spacing-0">
 			<thead>
 				<tr class="sticky top-0 bg-[var(--surface-white)] z-10">
@@ -138,9 +141,8 @@
 
 							<!-- Shifts -->
 							<div
-								v-for="
-									shift in events.data?.[employee.name]?.[day.date]?.shift || []
-								"
+								v-for="shift in events.data?.[employee.name]?.[day.date]?.shift ||
+								[]"
 								@mouseenter="
 									hoveredCell.shift = shift.name;
 									hoveredCell.shift_type = shift.shift_type;
@@ -187,6 +189,10 @@
 								}"
 								@click="
 									shiftAssignment = shift.name;
+									selectedShiftCell = {
+										employee: employee.name,
+										date: day.date,
+									};
 									showShiftAssignmentDialog = true;
 								"
 							>
@@ -253,6 +259,10 @@
 								"
 								@click="
 									shiftAssignment = '';
+									selectedShiftCell = {
+										employee: employee.name,
+										date: day.date,
+									};
 									showShiftAssignmentDialog = true;
 								"
 							/>
@@ -267,7 +277,7 @@
 		v-model="showShiftAssignmentDialog"
 		:isDialogOpen="showShiftAssignmentDialog"
 		:shiftAssignmentName="shiftAssignment"
-		:selectedCell="{ employee: hoveredCell.employee, date: hoveredCell.date }"
+		:selectedCell="selectedShiftCell"
 		:employees="employees"
 		@fetchEvents="
 			events.fetch();
@@ -343,14 +353,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from "vue";
 import colors from "tailwindcss/colors";
-import {
-	Avatar,
-	Autocomplete,
-	Button,
-	Dialog,
-	FeatherIcon,
-	createResource,
-} from "frappe-ui";
+import { Avatar, Autocomplete, Button, Dialog, FeatherIcon, createResource } from "frappe-ui";
 import { approveRequest, rejectRequest } from "@/data/requests";
 import { currentTheme } from "@/data/theme";
 import { Dayjs } from "dayjs";
@@ -392,13 +395,7 @@ type Color =
 	| "yellow";
 
 type Shift = {
-	[K in
-		| "name"
-		| "shift_type"
-		| "status"
-		| "start_time"
-		| "end_time"
-		| "shift_location"]: string;
+	[K in "name" | "shift_type" | "status" | "start_time" | "end_time" | "shift_location"]: string;
 } & {
 	color: Color;
 };
@@ -408,10 +405,7 @@ interface ShiftAssignment extends Shift {
 	end_date: string;
 }
 
-type Events = Record<
-	string,
-	(HolidayWithDate | LeaveApplication | ShiftAssignment)[]
->;
+type Events = Record<string, (HolidayWithDate | LeaveApplication | ShiftAssignment)[]>;
 
 interface DateEvents {
 	holiday?: Holiday;
@@ -433,6 +427,7 @@ const props = defineProps<{
 const loading = ref(true);
 const employeeSearch = ref<{ value: string; label: string }[]>();
 const shiftAssignment = ref<string>();
+const selectedShiftCell = ref({ employee: "", date: "" });
 const showShiftAssignmentDialog = ref(false);
 const showLeaveDialog = ref(false);
 const selectedLeave = ref<Leave | null>(null);
@@ -457,7 +452,7 @@ const dropCell = ref({
 
 const onDragstart = (event: DragEvent, shiftName: string, date: string) => {
 	if (event.dataTransfer) {
-		event.dataTransfer.effectAllowed = 'move';
+		event.dataTransfer.effectAllowed = "move";
 	}
 	sourceShift.value = shiftName;
 	sourceDate.value = date;
@@ -495,12 +490,10 @@ const daysOfMonth = computed(() => {
 });
 
 const employeeSearchOptions = computed(() => {
-	return props.employees.map(
-		(employee: { name: string; employee_name: string }) => ({
-			value: employee.name,
-			label: `${employee.name}: ${employee.employee_name}`,
-		}),
-	);
+	return props.employees.map((employee: { name: string; employee_name: string }) => ({
+		value: employee.name,
+		label: `${employee.name}: ${employee.employee_name}`,
+	}));
 });
 
 watch(
@@ -551,10 +544,7 @@ const approveLeave = async () => {
 		await events.fetch();
 		closeLeaveDialog();
 	} catch (error: any) {
-		raiseToast(
-			"error",
-			error?.messages?.[0] || __("Error approving leave"),
-		);
+		raiseToast("error", error?.messages?.[0] || __("Error approving leave"));
 	}
 };
 
@@ -572,10 +562,7 @@ const rejectLeave = async () => {
 		await events.fetch();
 		closeLeaveDialog();
 	} catch (error: any) {
-		raiseToast(
-			"error",
-			error?.messages?.[0] || __("Error rejecting leave"),
-		);
+		raiseToast("error", error?.messages?.[0] || __("Error rejecting leave"));
 	}
 };
 
@@ -629,12 +616,7 @@ const swapShift = createResource({
 	},
 
 	onSuccess: () => {
-		raiseToast(
-			"success",
-			`Shift ${
-				dropCell.value.shift ? "swapped" : "moved"
-			} successfully!`,
-		);
+		raiseToast("success", `Shift ${dropCell.value.shift ? "swapped" : "moved"} successfully!`);
 		events.fetch();
 	},
 
@@ -644,11 +626,7 @@ const swapShift = createResource({
 	},
 });
 
-const mapEventsToDates = (
-	data: Events,
-	mappedEvents: MappedEvents,
-	employee: string,
-) => {
+const mapEventsToDates = (data: Events, mappedEvents: MappedEvents, employee: string) => {
 	mappedEvents[employee] = {};
 
 	for (let d = 1; d <= props.firstOfMonth.daysInMonth(); d++) {
@@ -698,10 +676,7 @@ const handleHoliday = (event: HolidayWithDate, date: Dayjs) => {
 };
 
 const handleLeave = (event: LeaveApplication, date: Dayjs) => {
-	if (
-		dayjs(event.from_date).isSameOrBefore(date) &&
-		dayjs(event.to_date).isSameOrAfter(date)
-	) {
+	if (dayjs(event.from_date).isSameOrBefore(date) && dayjs(event.to_date).isSameOrAfter(date)) {
 		return {
 			leave: event.leave,
 			leave_type: event.leave_type,
@@ -739,22 +714,11 @@ const handleShifts = (
 	}
 };
 
-const sortShiftsByStartTime = (
-	mappedEvents: MappedEvents,
-	employee: string,
-	key: string,
-) => {
+const sortShiftsByStartTime = (mappedEvents: MappedEvents, employee: string, key: string) => {
 	const entry = mappedEvents[employee][key];
 
-	if (
-		entry &&
-		typeof entry === "object" &&
-		"shift" in entry &&
-		Array.isArray(entry.shift)
-	) {
-		entry.shift.sort((a: Shift, b: Shift) =>
-			a.start_time.localeCompare(b.start_time),
-		);
+	if (entry && typeof entry === "object" && "shift" in entry && Array.isArray(entry.shift)) {
+		entry.shift.sort((a: Shift, b: Shift) => a.start_time.localeCompare(b.start_time));
 	}
 };
 

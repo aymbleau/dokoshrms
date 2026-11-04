@@ -47,7 +47,9 @@ const teamMembers = computed(() =>
 		.slice(0, TEAM_LIMIT),
 );
 
-const approvals = computed(() => approvalsInbox.data || []);
+const approvals = computed(() =>
+	(approvalsInbox.data || []).filter((item) => item.pending === true),
+);
 
 const kpis = computed(() => [
 	{ key: "team", label: __("Team"), value: team.value?.headcount ?? 0 },
@@ -103,7 +105,9 @@ const failed = computed(
 
 <template>
 	<BPage>
-		<BHeader :title="greetingName ? __('Hello, {0}', [greetingName]) : __('Manager Dashboard')" />
+		<BHeader
+			:title="greetingName ? __('Hello, {0}', [greetingName]) : __('Manager Dashboard')"
+		/>
 
 		<p class="mb-6 text-sm text-ink-gray-5">
 			{{ __("Here's what needs your attention today") }}
@@ -162,14 +166,18 @@ const failed = computed(
 						class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-outline-gray-2 px-3 py-2.5 transition hover:bg-surface-gray-2 focus-visible:bg-surface-gray-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 						role="button"
 						tabindex="0"
-						:aria-label="__('Open {0} for {1}', [__(item.doctype), item.employee_name])"
+						:aria-label="
+							__('Open {0} for {1}', [__(item.doctype), item.employee_name])
+						"
 						@click="openApproval(item)"
 						@keydown.enter.prevent="openApproval(item)"
 						@keydown.space.prevent="openApproval(item)"
 					>
 						<div class="min-w-0 flex-1">
 							<div class="flex items-center gap-2">
-								<BBadge theme="gray" variant="subtle">{{ __(item.doctype) }}</BBadge>
+								<BBadge theme="gray" variant="subtle">{{
+									__(item.doctype)
+								}}</BBadge>
 
 								<span class="truncate text-sm font-medium text-ink-gray-9">
 									{{ item.employee_name || item.employee }}
@@ -182,7 +190,8 @@ const failed = computed(
 								<span v-if="item.title">{{ __(String(item.title)) }}</span>
 
 								<span v-if="item.from_date">
-									{{ item.title ? " · " : "" }}{{ formatDateRange(item.from_date, item.to_date) }}
+									{{ item.title ? " · " : ""
+									}}{{ formatDateRange(item.from_date, item.to_date) }}
 								</span>
 							</div>
 						</div>
@@ -192,7 +201,12 @@ const failed = computed(
 								theme="green"
 								variant="subtle"
 								:loading="busy === item.name"
-								:aria-label="__('Approve {0} for {1}', [__(item.doctype), item.employee_name])"
+								:aria-label="
+									__('Approve {0} for {1}', [
+										__(item.doctype),
+										item.employee_name,
+									])
+								"
 								@click.stop="decide(item, true)"
 							>
 								<template #prefix><Check class="h-4 w-4" /></template>
@@ -203,7 +217,12 @@ const failed = computed(
 								theme="red"
 								variant="subtle"
 								:loading="busy === item.name"
-								:aria-label="__('Reject {0} for {1}', [__(item.doctype), item.employee_name])"
+								:aria-label="
+									__('Reject {0} for {1}', [
+										__(item.doctype),
+										item.employee_name,
+									])
+								"
 								@click.stop="decide(item, false)"
 							>
 								<template #prefix><X class="h-4 w-4" /></template>
@@ -242,7 +261,11 @@ const failed = computed(
 				<AppEmptyState
 					v-else-if="!teamMembers.length"
 					icon="lucide-users"
-					:title="team?.is_manager_view ? __('No team members to show') : __('You have no direct reports')"
+					:title="
+						team?.is_manager_view
+							? __('No team members to show')
+							: __('You have no direct reports')
+					"
 					:description="
 						team?.is_manager_view
 							? __('Your team members will appear here once they report to you.')
@@ -270,7 +293,11 @@ const failed = computed(
 							</p>
 
 							<p class="truncate text-xs text-ink-gray-5">
-								{{ [member.designation, member.department].filter(Boolean).join(" · ") }}
+								{{
+									[member.designation, member.department]
+										.filter(Boolean)
+										.join(" · ")
+								}}
 							</p>
 						</div>
 

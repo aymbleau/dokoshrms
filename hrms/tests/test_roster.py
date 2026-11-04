@@ -1,7 +1,7 @@
 import frappe
 from frappe.utils import add_days, getdate
 
-from hrms.api.roster import get_shifts, insert_shift
+from hrms.api.roster import get_shifts, insert_shift, update_shift_status_for_date
 from hrms.tests.utils import HRMSTestSuite
 
 
@@ -145,6 +145,47 @@ class TestRosterManagerScope(HRMSTestSuite):
 			end_date=end_date,
 			status="Active",
 		)
+
+	def test_manager_changes_only_selected_day_of_shift_range(self):
+		shift = seed_shift_range(self.report, self.shift_type.name, "2026-10-10", "2026-10-12")
+		frappe.set_user(self.manager_user)
+		update_shift_status_for_date(shift.name, "2026-10-11", "Inactive")
+		rows = frappe.get_all(
+			"Shift Assignment",
+			filters={"employee": self.report, "shift_type": self.shift_type.name, "docstatus": 1},
+			fields=["start_date", "end_date", "status"],
+			order_by="start_date",
+		)
+		self.assertEqual(
+			[(str(r.start_date), str(r.end_date), r.status) for r in rows],
+			[
+				("2026-10-10", "2026-10-10", "Active"),
+				("2026-10-11", "2026-10-11", "Inactive"),
+				("2026-10-12", "2026-10-12", "Active"),
+			],
+		)
+
+	def test_manager_changes_first_day_of_open_ended_shift(self):
+		shift = seed_shift_range(self.report, self.shift_type.name, "2026-10-20", None)
+		frappe.set_user(self.manager_user)
+		update_shift_status_for_date(shift.name, "2026-10-20", "Inactive")
+		rows = frappe.get_all(
+			"Shift Assignment",
+			filters={"employee": self.report, "shift_type": self.shift_type.name, "docstatus": 1},
+			fields=["start_date", "end_date", "status"],
+			order_by="start_date",
+		)
+		self.assertEqual(
+			[(str(r.start_date), str(r.end_date) if r.end_date else None, r.status) for r in rows],
+			[("2026-10-20", "2026-10-20", "Inactive"), ("2026-10-21", None, "Active")],
+		)
+
+	def test_manager_cannot_change_shift_outside_team(self):
+		shift = seed_shift_range(self.outsider, self.shift_type.name, "2026-10-10", "2026-10-12")
+		frappe.set_user(self.manager_user)
+		with self.assertRaises(frappe.PermissionError):
+			update_shift_status_for_date(shift.name, "2026-10-11", "Inactive")
+		self.assertEqual(frappe.db.get_value("Shift Assignment", shift.name, "status"), "Active")
 
 	def test_manager_can_insert_shift_for_report_in_scope(self):
 		frappe.set_user(self.manager_user)
