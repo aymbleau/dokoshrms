@@ -1240,7 +1240,7 @@ msgstr "Adoptée par le plan de formation {0}"
 #: dokosrh/src/data/recordViews.js:188
 #: hrms/hr/doctype/training_event/training_event.json
 msgid "Advance"
-msgstr "Avance"
+msgstr "Avancé"
 
 #. Label of the advance_account (Link) field in DocType 'Employee Advance'
 #. Label of the advance_account (Link) field in DocType 'Expense Claim Advance'
@@ -1340,7 +1340,7 @@ msgstr "Tous"
 #: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:273
 #: roster/src/components/ShiftAssignmentDialog.vue:257
 msgid "All Consecutive Shifts"
-msgstr "Tous les shifts consécutifs"
+msgstr "Tous les quarts consécutifs"
 
 #: hrms/hr/doctype/expense_claim/expense_claim.py:585
 #, python-brace-format
@@ -2145,7 +2145,7 @@ msgstr "Rendez-vous"
 #. Label of the appointment_date (Date) field in DocType 'Appointment Letter'
 #: hrms/hr/doctype/appointment_letter/appointment_letter.json
 msgid "Appointment Date"
-msgstr "Date de rendez-vous"
+msgstr "Date de la promesse d'embauche"
 
 #. Name of a DocType
 #. Label of a Link in the Recruitment Workspace
@@ -2532,7 +2532,7 @@ msgstr "Attribuer un quart"
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.js:121
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 msgid "Assign Shift Schedule"
-msgstr "Attribuer un calendrier de shifts"
+msgstr "Attribuer un planning de quarts"
 
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:53
 msgid "Assign Structure"
@@ -2544,7 +2544,7 @@ msgstr "Attribuer une politique"
 
 #: dokosrh/src/data/areas/attendance.js:113
 msgid "Assign shift"
-msgstr "Attribuer un poste"
+msgstr "Attribuer un quart"
 
 #. Label of the assigned_to (Dynamic Link) field in DocType 'Holiday List
 #. Assignment'
@@ -2554,7 +2554,7 @@ msgstr "Assigné à"
 
 #: dokosrh/src/components/attendance/AttendanceCalendar.vue:236
 msgid "Assigned shift"
-msgstr "Poste attribué"
+msgstr "Quart attribué"
 
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.js:298
 msgid "Assigning Salary Structure"
@@ -2770,7 +2770,7 @@ msgstr "Toutes les présences ont été enregistrées pour les employés sous ce
 #: hrms/hr/doctype/attendance/attendance.py:164
 #, python-brace-format
 msgid "Attendance for employee {0} is already marked for an overlapping shift {1}: {2}"
-msgstr "La présence de l'employé {0} est déjà marquée pour une équipe {1} qui se chevauche : {2}"
+msgstr "La présence de l'employé {0} est déjà marquée pour un quart {1} qui se chevauche : {2}"
 
 #: hrms/hr/doctype/attendance/attendance.py:118
 #, python-brace-format
@@ -2824,7 +2824,7 @@ msgstr "La présence n'a pas été validée pour le {0} car {1} est en congés."
 
 #: dokosrh/src/data/recordViews.js:275
 msgid "Attendance on this shift"
-msgstr "Présences sur ce poste"
+msgstr "Présences sur ce quart"
 
 #: dokosrh/src/components/attendance/AttendanceRequestDialog.vue:52
 msgid "Attendance request"
@@ -3618,12 +3618,12 @@ msgstr "Impossible de calculer la correction de paie pour le composant de salair
 #: hrms/hr/doctype/shift_assignment/shift_assignment.py:101
 #, python-brace-format
 msgid "Cannot cancel Shift Assignment: {0} as it is linked to Attendance: {1}"
-msgstr "Impossible d'annuler l'Affectation de Quart {0} car elle est liée à la Présence {1}"
+msgstr "Impossible d'annuler l'affectation de quart {0} car elle est liée à la présence {1}"
 
 #: hrms/hr/doctype/shift_assignment/shift_assignment.py:84
 #, python-brace-format
 msgid "Cannot cancel Shift Assignment: {0} as it is linked to Employee Checkin: {1}"
-msgstr "Impossible d'annuler l'Affectation de Quart {0} car elle est liée à la Enregistrement d'employé {1}"
+msgstr "Impossible d'annuler l'affectation de quart {0} car elle est liée au pointage {1}"
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:289
 msgid "Cannot create Salary Slip for Employee joining after Payroll Period"
@@ -3856,12 +3856,12 @@ msgstr "Consultez les journaux d'erreur {0} pour plus d'information."
 #: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:49
 #: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:95
 msgid "Check In"
-msgstr "Check In"
+msgstr "Pointer l'arrivée"
 
 #: frontend/src/components/CheckInPanel.vue:124
 #: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:43
 msgid "Check Out"
-msgstr "Check Out"
+msgstr "Pointer le départ"
 
 #. Label of the check_vacancies (Check) field in DocType 'HR Settings'
 #: hrms/hr/doctype/hr_settings/hr_settings.json
@@ -3902,7 +3902,7 @@ msgstr "Consultez {0} pour plus d'information"
 
 #: frontend/src/components/CheckInPanel.vue:161
 msgid "Check-in"
-msgstr "Check-in"
+msgstr "Pointage d’arrivée"
 
 # | msgid "Check-in Date"
 #. Label of the check_in_date (Date) field in DocType 'Travel Itinerary'
@@ -3933,7 +3933,7 @@ msgstr "Pointages aujourd’hui"
 
 #: frontend/src/components/CheckInPanel.vue:161
 msgid "Check-out"
-msgstr "Check-out"
+msgstr "Pointage de départ"
 
 #. Label of the check_out_date (Date) field in DocType 'Travel Itinerary'
 #: hrms/hr/doctype/travel_itinerary/travel_itinerary.json
@@ -4109,7 +4109,7 @@ msgstr "Effacer la recherche et les filtres"
 #. Label of the clearance_date (Date) field in DocType 'Expense Claim'
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Clearance Date"
-msgstr "Date de dédouanement"
+msgstr "Date de rapprochement"
 
 #. Option for the 'Status' (Select) field in DocType 'Interview'
 #. Option for the 'Result' (Select) field in DocType 'Interview Feedback'
@@ -4120,7 +4120,7 @@ msgstr "Date de dédouanement"
 #: hrms/hr/doctype/interview/interview.json
 #: hrms/hr/doctype/interview_feedback/interview_feedback.json
 msgid "Cleared"
-msgstr "Rapproché"
+msgstr "Validé"
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.js:296
 #, python-brace-format
@@ -5138,7 +5138,7 @@ msgstr "Créer les fiches de paie"
 #. Assignment'
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.json
 msgid "Create Shifts After"
-msgstr "Create les quarts après"
+msgstr "Créer les quarts après"
 
 #: dokosrh/src/pages/Expense.vue:101
 msgid "Create a claim to see it here."
@@ -5209,7 +5209,7 @@ msgstr "La création a échoué"
 # | msgid "Salary Slip creation is queued. It may take a few minutes"
 #: hrms/payroll/doctype/bulk_salary_structure_assignment/bulk_salary_structure_assignment.py:94
 msgid "Creation of Salary Structure Assignments has been queued. It may take a few minutes."
-msgstr "La création de la fiche de paie est en file d'attente. Cela peut prendre quelques minutes."
+msgstr "La création des attributions de grille de salaire est en file d'attente. Cela peut prendre quelques minutes."
 
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:228
 #, python-brace-format
@@ -5867,17 +5867,17 @@ msgstr "Supprimer la pièce jointe"
 #: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:279
 #: roster/src/components/ShiftAssignmentDialog.vue:263
 msgid "Delete Shift Assignment?"
-msgstr "Supprimer l'affectation de poste ?"
+msgstr "Supprimer l'affectation de quart ?"
 
 #: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:298
 #: roster/src/components/ShiftAssignmentDialog.vue:282
 msgid "Delete Shift Schedule Assignment?"
-msgstr "Supprimer l'affectation de planning de poste ?"
+msgstr "Supprimer l'affectation de planning de quarts ?"
 
 #: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:261
 #: roster/src/components/ShiftAssignmentDialog.vue:249
 msgid "Delete Shift?"
-msgstr "Supprimer le shift ?"
+msgstr "Supprimer le quart ?"
 
 #: frontend/src/components/FormView.vue:224
 #, python-brace-format
@@ -6088,7 +6088,7 @@ msgstr "Tour de livraison"
 #: hrms/templates/generators/job_opening.html:87
 #: hrms/workspace_sidebar/hr_setup.json
 msgid "Department"
-msgstr "Service"
+msgstr "Département"
 
 #. Name of a DocType
 #: hrms/hr/doctype/department_approver/department_approver.json
@@ -8294,7 +8294,7 @@ msgstr "L'employé {0} a déjà une demande de présence {1} qui chevauche cette
 #: hrms/hr/doctype/shift_assignment/shift_assignment.py:172
 #, python-brace-format
 msgid "Employee {0} already has an active Shift {1}: {2} that overlaps within this period."
-msgstr "L'employé {0} a déjà une équipe active {1} : {2} qui se chevauche dans cette période."
+msgstr "L'employé {0} a déjà un quart actif {1} : {2} qui chevauche cette période."
 
 # | msgid ""
 # | "Employee {0} already submited an apllication {1} for the payroll period "
@@ -8322,7 +8322,7 @@ msgstr "L'employé {0} n'existe pas."
 #: hrms/hr/doctype/shift_request/shift_request.py:155
 #, python-brace-format
 msgid "Employee {0} has already applied for Shift {1}: {2} that overlaps within this period"
-msgstr "L'employé {0} a déjà postulé pour le poste {1} : {2} qui se chevauchent dans cette période"
+msgstr "L'employé {0} a déjà demandé le quart {1} : {2} qui chevauche cette période"
 
 #: hrms/hr/doctype/leave_application/leave_application.py:1813
 #, python-brace-format
@@ -9189,7 +9189,7 @@ msgstr "Documents existants"
 
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:62
 msgid "Existing Shift Assignments"
-msgstr "Affectations de poste existantes"
+msgstr "Affectations de quart existantes"
 
 #. Option for the 'Final Decision' (Select) field in DocType 'Exit Interview'
 #: hrms/hr/doctype/exit_interview/exit_interview.json
@@ -9947,7 +9947,7 @@ msgstr "Liste de filtres"
 #. Tool'
 #: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.json
 msgid "Filter by Shift"
-msgstr "Filtrer par poste"
+msgstr "Filtrer par quart"
 
 #: dokosrh/src/components/training/TrainingPlansBudgetTab.vue:148
 msgid "Filter by status"
@@ -11859,7 +11859,7 @@ msgstr "Inclure les congés"
 
 #: hrms/hr/report/shift_attendance/shift_attendance.js:75
 msgid "Include Shift Attendance Without Checkins"
-msgstr "Inclure les présences de poste sans pointage"
+msgstr "Inclure les présences de quart sans pointage"
 
 # | msgid "Include holidays in Total no. of Working Days"
 #. Label of the include_holidays_in_total_working_days (Check) field in DocType
@@ -12424,7 +12424,7 @@ msgstr "Évaluateur invalide"
 #: hrms/hr/doctype/shift_type/shift_type.py:92
 #: hrms/hr/doctype/shift_type/shift_type.py:101
 msgid "Invalid Shift Times"
-msgstr "Heures de poste invalides"
+msgstr "Heures de quart invalides"
 
 #: hrms/hr/doctype/succession_plan/succession_plan.py:44
 msgid "Invalid Successor"
@@ -12455,7 +12455,7 @@ msgstr "Paramètres invalides fournis. Veuillez transmettre les arguments requis
 #: hrms/api/roster.py:49
 #, python-brace-format
 msgid "Invalid shift filter: {0}"
-msgstr "Filtre de shift invalide : {0}"
+msgstr "Filtre de quart invalide : {0}"
 
 # | msgid "Costing Details"
 #. Option for the 'Status' (Select) field in DocType 'Employee Grievance'
@@ -13952,7 +13952,7 @@ msgstr "Congés que vous pouvez réclamer pour un jour de congés pendant lequel
 #: dokosrh/src/components/employee/EmployeeDetail.vue:299
 #: hrms/hr/doctype/goal/goal.json
 msgid "Left"
-msgstr "Gauche"
+msgstr "Parti"
 
 #: hrms/hr/report/employee_leave_balance/employee_leave_balance.js:57
 #: hrms/hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js:54
@@ -14485,11 +14485,11 @@ msgstr "Tout marquer comme lu"
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.js:67
 #: hrms/hr/doctype/goal/goal_tree.js:257
 msgid "Mark as Completed"
-msgstr "Mettre Complété"
+msgstr "Marquer comme terminé"
 
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.js:67
 msgid "Mark as In Progress"
-msgstr "Mettre En cours"
+msgstr "Marquer comme en cours"
 
 #: hrms/hr/doctype/interview/interview.py:100
 #, python-brace-format
@@ -14519,7 +14519,7 @@ msgstr "Enregistrer les présences sur la base des 'Enregistrements des employé
 
 #: hrms/hr/doctype/shift_type/shift_type.py:141
 msgid "Mark attendance for existing check-in/out logs before changing shift settings"
-msgstr "Marquer la présence pour les journaux de pointage existants avant de modifier les paramètres de poste"
+msgstr "Marquer la présence pour les journaux de pointage existants avant de modifier les paramètres du quart"
 
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:231
 #, python-brace-format
@@ -15175,7 +15175,7 @@ msgstr "Mes demandes"
 
 #: dokosrh/src/pages/Attendance.vue:97
 msgid "My shifts"
-msgstr "Mes horaires"
+msgstr "Mes quarts"
 
 #: dokosrh/src/components/dashboard/ManagerDashboard.vue:218
 #: dokosrh/src/data/areas/manager.js:32
@@ -15393,7 +15393,7 @@ msgstr "Nouveau mot de passe"
 #: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:248
 #: roster/src/components/ShiftAssignmentDialog.vue:236
 msgid "New Shift Assignment"
-msgstr "Nouvelle attribution de shift"
+msgstr "Nouvelle affectation de quart"
 
 #: frontend/src/views/Home.vue:33
 #: frontend/src/views/scan/Dashboard.vue:9
@@ -15566,7 +15566,7 @@ msgstr "Les nouvelles affectations de quart seront crées après cette date."
 
 #: dokosrh/src/data/areas/attendance.js:132
 msgid "New shift request"
-msgstr "Nouvelle demande de changement d'horaire"
+msgstr "Nouvelle demande de quart"
 
 #: dokosrh/src/data/areas/skills.js:83
 msgid "New skill map"
@@ -16197,11 +16197,11 @@ msgstr "Aucune session planifiée pour ce programme pour le moment."
 
 #: dokosrh/src/components/attendance/AttendanceCalendar.vue:252
 msgid "No shift assigned for this day."
-msgstr "Aucun horaire n'est attribué pour ce jour."
+msgstr "Aucun quart n'est attribué pour ce jour."
 
 #: dokosrh/src/pages/Attendance.vue:165
 msgid "No shift requests"
-msgstr "Aucune demande de changement d'horaire"
+msgstr "Aucune demande de quart"
 
 #: hrms/integrations/esignature.py:93
 #, python-brace-format
@@ -16268,7 +16268,7 @@ msgstr "Aucun utilisateur trouvé pour cet employé"
 
 #: hrms/hr/doctype/employee_checkin/employee_checkin.js:51
 msgid "No valid shift found for log time"
-msgstr "Aucun poste valide trouvé pour l'heure de pointage"
+msgstr "Aucun quart valide trouvé pour l'heure de pointage"
 
 # | msgid "No items selected"
 #: hrms/public/js/utils/index.js:48
@@ -16642,12 +16642,12 @@ msgstr "Absent aujourd'hui"
 
 #: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:5
 msgid "Off-Shift"
-msgstr "Hors poste"
+msgstr "Hors quart"
 
 #. Label of the offshift (Check) field in DocType 'Employee Checkin'
 #: hrms/hr/doctype/employee_checkin/employee_checkin.json
 msgid "Off-shift"
-msgstr "Hors poste"
+msgstr "Hors quart"
 
 #: dokosrh/src/data/recordViews.js:490
 #: dokosrh/src/pages/ApplicantDetail.vue:827
@@ -16719,7 +16719,7 @@ msgstr "En service"
 #. Option for the 'Status' (Select) field in DocType 'Job Requisition'
 #: hrms/hr/doctype/job_requisition/job_requisition.json
 msgid "On Hold"
-msgstr "En attente"
+msgstr "Suspendu"
 
 # | msgid "On Leave"
 #. Option for the 'Status' (Select) field in DocType 'Attendance'
@@ -17207,15 +17207,15 @@ msgstr "Les demandes de présence se chevauchent"
 
 #: hrms/hr/doctype/attendance/attendance.py:169
 msgid "Overlapping Shift Attendance"
-msgstr "Présence des équipes chevauchantes"
+msgstr "Présences sur des quarts qui se chevauchent"
 
 #: hrms/hr/doctype/shift_request/shift_request.py:162
 msgid "Overlapping Shift Requests"
-msgstr "Demandes de chevauchement d'horaires"
+msgstr "Demandes de quart qui se chevauchent"
 
 #: hrms/hr/doctype/shift_assignment/shift_assignment.py:178
 msgid "Overlapping Shifts"
-msgstr "Chevauchement d'horaires"
+msgstr "Quarts qui se chevauchent"
 
 #. Label of the overtime_section (Section Break) field in DocType 'Attendance'
 #. Label of the overtime_section (Section Break) field in DocType 'Shift Type'
@@ -17365,7 +17365,7 @@ msgstr "Les gains des heures supplémentaires seront comptabilisés sous ce comp
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.json
 #: hrms/payroll/doctype/salary_component/salary_component.json
 msgid "Overview"
-msgstr "Aperçu"
+msgstr "Vue d'ensemble"
 
 #. Label of the overwrite_salary_structure_amount (Check) field in DocType
 #. 'Additional Salary'
@@ -17373,7 +17373,7 @@ msgstr "Aperçu"
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:220
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:248
 msgid "Overwrite Salary Structure Amount"
-msgstr "Remplacer le montant de la grile de salaire"
+msgstr "Remplacer le montant de la grille de salaire"
 
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:105
 #, python-brace-format
@@ -17935,7 +17935,7 @@ msgstr "Écriture de paie"
 # | msgid "Salary Slip creation is queued. It may take a few minutes"
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:147
 msgid "Payroll Entry cancellation is queued. It may take a few minutes"
-msgstr "L'annulation de la fiche de paie est en file d'attente. Cela peut prendre quelques minutes."
+msgstr "L'annulation de l'écriture de paie est en file d'attente. Cela peut prendre quelques minutes."
 
 # | msgid "Payroll Frequency"
 #. Label of the payroll_frequency (Select) field in DocType 'Payroll Entry'
@@ -18429,7 +18429,7 @@ msgstr "Veuillez lier cet employé à un utilisateur pour faire une attribution"
 #: hrms/hr/doctype/shift_type/shift_type.py:102
 #, python-brace-format
 msgid "Please reduce {0} to avoid shift time overlapping with itself"
-msgstr "Veuillez réduire {0} pour éviter le chevauchement du temps de poste avec lui-même"
+msgstr "Veuillez réduire {0} pour éviter que la durée du quart ne se chevauche avec elle-même"
 
 # | msgid "Resume Attachment"
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:2181
@@ -18463,7 +18463,7 @@ msgstr "Veuillez sélectionner une date de début."
 
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.js:174
 msgid "Please select Shift Schedule and assignment date(s)."
-msgstr "Veuillez sélectionner le planning de poste et la ou les date(s) d'affectation."
+msgstr "Veuillez sélectionner le planning de quarts et la ou les date(s) d'affectation."
 
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.js:167
 msgid "Please select Shift Type and assignment date(s)."
@@ -19526,7 +19526,7 @@ msgstr "Congés récents"
 
 #: frontend/src/views/attendance/Dashboard.vue:40
 msgid "Recent Shift Requests"
-msgstr "Demandes de poste récentes"
+msgstr "Demandes de quart récentes"
 
 #: dokosrh/src/pages/Home.vue:349
 msgid "Recent expenses"
@@ -20117,7 +20117,7 @@ msgstr "Demander un congé"
 #: frontend/src/views/Home.vue:43
 #: frontend/src/views/attendance/Dashboard.vue:35
 msgid "Request a Shift"
-msgstr "Demander un poste"
+msgstr "Demander un quart"
 
 #: frontend/src/components/EmployeeAdvanceBalance.vue:21
 #: frontend/src/views/Home.vue:58
@@ -20570,12 +20570,12 @@ msgstr "Rôle autorisé à créer des demandes de congés antidatées"
 #: hrms/workspace_sidebar/shift_&_attendance.json
 #: roster/src/components/NavBar.vue:9
 msgid "Roster"
-msgstr "Équipe"
+msgstr "Planning"
 
 #. Label of the color (Select) field in DocType 'Shift Type'
 #: hrms/hr/doctype/shift_type/shift_type.json
 msgid "Roster Color"
-msgstr "Couleur de l'équipe"
+msgstr "Couleur dans le planning"
 
 #: dokosrh/src/components/roster/MonthView.vue:5
 #: roster/src/views/MonthView.vue:5
@@ -21033,7 +21033,7 @@ msgstr "Structure salariale"
 #: hrms/payroll/workspace/payroll/payroll.json
 #: hrms/workspace_sidebar/payroll.json
 msgid "Salary Structure Assignment"
-msgstr "Attribution de la grile de salaire"
+msgstr "Attribution de la grille de salaire"
 
 # | msgid "Salary Structure Assignment"
 #: hrms/public/js/utils/payroll_utils.js:31
@@ -21056,7 +21056,7 @@ msgstr "La structure salariale est manquante"
 #: hrms/regional/india/utils.py:29
 #, python-brace-format
 msgid "Salary Structure must be submitted before submission of {0}"
-msgstr "La grile de salaire doit être validée avant la validation de {0}"
+msgstr "La grille de salaire doit être validée avant la validation de {0}"
 
 #: hrms/hr/doctype/overtime_slip/overtime_slip.py:117
 #, python-brace-format
@@ -21438,7 +21438,7 @@ msgstr "Veuillez sélectionner la propriété"
 # | msgid "Shift Request"
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.js:141
 msgid "Select Shift Requests"
-msgstr "Sélectionner les demander de quart"
+msgstr "Sélectionner les demandes de quart"
 
 #. Label of the select_terms (Link) field in DocType 'Job Offer'
 #: hrms/hr/doctype/job_offer/job_offer.json
@@ -22023,7 +22023,7 @@ msgstr "Document partagé avec l'utilisateur {0} avec la permission 'Soumettre'"
 #: hrms/overrides/dashboard_overrides.py:38
 #: hrms/public/js/erpnext/employee.js:47
 msgid "Shift"
-msgstr "Poste"
+msgstr "Quart"
 
 #. Label of a Desktop Icon
 #. Name of a Workspace
@@ -22038,7 +22038,7 @@ msgstr "Quarts & Présences"
 
 #: dokosrh/src/data/areas/attendance.js:196
 msgid "Shift & attendance setup"
-msgstr "Configuration des horaires et des présences"
+msgstr "Configuration des quarts et des présences"
 
 # | msgid "Shift Actual End"
 #. Label of the shift_actual_end (Datetime) field in DocType 'Employee Checkin'
@@ -22079,11 +22079,11 @@ msgstr "Répartition des affectations de quart"
 #. DocType 'Shift Assignment Tool'
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 msgid "Shift Assignment Details"
-msgstr "Détail des affectation de quart"
+msgstr "Détails des affectations de quart"
 
 #: frontend/src/views/attendance/ShiftAssignmentList.vue:5
 msgid "Shift Assignment History"
-msgstr "Historique d'affectation de poste"
+msgstr "Historique des affectations de quart"
 
 #. Name of a DocType
 #. Label of a Link in the Shift & Attendance Workspace
@@ -22097,21 +22097,21 @@ msgstr "Outil d'affectation de quart"
 #: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:419
 #: roster/src/components/ShiftAssignmentDialog.vue:382
 msgid "Shift Assignment updated successfully!"
-msgstr "Affectation de poste mise à jour avec succès !"
+msgstr "Affectation de quart mise à jour avec succès !"
 
 #: hrms/hr/doctype/shift_request/shift_request.py:82
 #, python-brace-format
 msgid "Shift Assignment: {0} created for Employee: {1}"
-msgstr "Affectation de quart: {0} créé pour l'employé: {1}"
+msgstr "Affectation de quart {0} créée pour l'employé {1}"
 
 #: dokosrh/src/data/areas/attendance.js:99
 msgid "Shift Assignments"
-msgstr "Affectations d'horaires"
+msgstr "Affectations de quart"
 
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:161
 #, python-brace-format
 msgid "Shift Assignments created for the schedule between {0} and {1} via background job"
-msgstr "Affectations de poste créées pour le planning entre {0} et {1} via une tâche en arrière-plan"
+msgstr "Affectations de quart créées pour le planning entre {0} et {1} via une tâche en arrière-plan"
 
 #. Name of a report
 #. Label of a Link in the Shift & Attendance Workspace
@@ -22155,11 +22155,11 @@ msgstr "Heure de fin du quart"
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Shift Location"
-msgstr "Emplacement de poste"
+msgstr "Lieu du quart"
 
 #: dokosrh/src/data/areas/attendance.js:206
 msgid "Shift Locations"
-msgstr "Lieux de travail"
+msgstr "Lieux des quarts"
 
 #. Label of the shift_request (Link) field in DocType 'Shift Assignment'
 #. Name of a DocType
@@ -22177,22 +22177,22 @@ msgstr "Demande de quart"
 #: hrms/setup.py:154
 #: hrms/setup.py:168
 msgid "Shift Request Approver"
-msgstr "Approbateur de demande de poste"
+msgstr "Approbateur de demande de quart"
 
 # | msgid "Shift Request"
 #. Label of the shift_request_filters_section (Section Break) field in DocType
 #. 'Shift Assignment Tool'
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.json
 msgid "Shift Request Filters"
-msgstr "Filtres pour les demande de quart"
+msgstr "Filtres des demandes de quart"
 
 #: frontend/src/views/attendance/ShiftRequestList.vue:5
 msgid "Shift Request History"
-msgstr "Historique des demandes d'heures supplémentaires"
+msgstr "Historique des demandes de quart"
 
 #: dokosrh/src/data/areas/attendance.js:125
 msgid "Shift Requests"
-msgstr "Demandes de changement d'horaires"
+msgstr "Demandes de quart"
 
 #. Description of the 'From Date' (Date) field in DocType 'Shift Assignment
 #. Tool'
@@ -22218,7 +22218,7 @@ msgstr "Les demandes de quart démarrant après cette date seront exclues."
 #: hrms/public/js/erpnext/employee.js:53
 #: hrms/workspace_sidebar/shift_&_attendance.json
 msgid "Shift Schedule"
-msgstr "Planning de poste"
+msgstr "Planning de quarts"
 
 #. Label of the shift_schedule_assignment (Link) field in DocType 'Shift
 #. Assignment'
@@ -22230,7 +22230,7 @@ msgstr "Planning de poste"
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 #: roster/src/components/ShiftAssignmentDialog.vue:279
 msgid "Shift Schedule Assignment"
-msgstr "Affectation de planning de poste"
+msgstr "Affectation de planning de quarts"
 
 #. Label of the shift_settings_section (Section Break) field in DocType 'HR
 #. Settings'
@@ -22252,7 +22252,7 @@ msgstr "Heure de début du quart"
 #. Assignment'
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.json
 msgid "Shift Status"
-msgstr "Statut de poste"
+msgstr "Statut du quart"
 
 #. Label of the shift_timings_section (Section Break) field in DocType
 #. 'Employee Checkin'
@@ -22265,7 +22265,7 @@ msgstr "Horaires des quarts"
 #: hrms/public/js/utils/index.js:291
 #: hrms/public/js/utils/index.js:298
 msgid "Shift Tools"
-msgstr "Outils de poste"
+msgstr "Outils des quarts"
 
 #. Label of the shift_type (Link) field in DocType 'Shift Assignment'
 #. Label of the shift_type (Link) field in DocType 'Shift Assignment Tool'
@@ -22294,32 +22294,32 @@ msgstr "Type de quart"
 
 #: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:390
 msgid "Shift Type is required"
-msgstr "Le type de vacation est obligatoire"
+msgstr "Le type de quart est obligatoire"
 
 #: dokosrh/src/data/areas/attendance.js:200
 msgid "Shift Types"
-msgstr "Types d'horaires"
+msgstr "Types de quart"
 
 #. Label of the shift_and_attendance_tab (Tab Break) field in DocType 'HR
 #. Settings'
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Shift and Attendance"
-msgstr "Poste et pointage"
+msgstr "Quarts et présences"
 
 #: dokosrh/src/data/areas/attendance.js:39
 msgid "Shift assignment tool (desk)"
-msgstr "Outil d'affectation des horaires (bureau)"
+msgstr "Outil d'affectation des quarts (bureau)"
 
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:47
 #, python-brace-format
 msgid "Shift assignments for {0} after {1} are already created. Please change {2} date to a date later than {3} {4}"
-msgstr "Les affectations de poste pour {0} après {1} sont déjà créées. Veuillez changer la date {2} à une date postérieure à {3} {4}"
+msgstr "Les affectations de quart pour {0} après {1} sont déjà créées. Veuillez changer la date {2} pour une date postérieure à {3} {4}"
 
 #: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:258
 #: roster/src/components/ShiftAssignmentDialog.vue:246
 #, python-brace-format
 msgid "Shift for {0}"
-msgstr "Poste pour {0}"
+msgstr "Quart pour {0}"
 
 #: hrms/hr/doctype/employee_checkin/employee_checkin.js:42
 #, python-brace-format
@@ -22328,16 +22328,16 @@ msgstr "Le quart a été mis à jour avec succès à {0}."
 
 #: dokosrh/src/pages/Attendance.vue:160
 msgid "Shift requests"
-msgstr "Demandes de changement d'horaires"
+msgstr "Demandes de quart"
 
 #: dokosrh/src/components/attendance/AttendanceCalendar.vue:239
 msgid "Shift type"
-msgstr "Type d'horaire"
+msgstr "Type de quart"
 
 #. Label of a Card Break in the Shift & Attendance Workspace
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Shifts"
-msgstr "Postes"
+msgstr "Quarts"
 
 #: hrms/hr/doctype/job_applicant/job_applicant.js:69
 msgid "Shortlist"
@@ -23916,7 +23916,7 @@ msgstr "Il y a plus de jours fériés que de jours travaillés ce mois-ci."
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:88
 msgid "There are multiple shifts assigned to the employee for the same period. Please mention the shift"
-msgstr "Plusieurs équipes sont assignées à l'employé pour la même période. Veuillez préciser l'équipe"
+msgstr "Plusieurs quarts sont attribués à l'employé pour la même période. Veuillez préciser le quart"
 
 #: hrms/payroll/doctype/arrear/arrear.py:410
 msgid "There are no arrear differences between existing and new salary structure components."
@@ -23997,7 +23997,7 @@ msgstr "Cette campagne a déjà été lancée."
 
 #: hrms/hr/doctype/employee_checkin/employee_checkin.js:9
 msgid "This check-in is outside assigned shift hours and will not be considered for attendance. If a shift is assigned, adjust its time window and Fetch Shift again."
-msgstr "Ce pointage est en dehors des heures de poste affectées et ne sera pas pris en compte pour la présence. Si un poste est affecté, ajustez sa fenêtre horaire et récupérez à nouveau le poste."
+msgstr "Ce pointage est en dehors des heures du quart attribué et ne sera pas pris en compte pour la présence. Si un quart est attribué, ajustez sa plage horaire et cliquez à nouveau sur Obtenir un quart."
 
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py:118
 #, python-brace-format
@@ -24111,13 +24111,13 @@ msgstr "Votre retour actuel sera annulé afin de permettre la soumission d'une v
 #: roster/src/components/ShiftAssignmentDialog.vue:264
 #, python-brace-format
 msgid "This will delete Shift Assignment: <a href='/app/shift-assignment/{0}' target='_blank'><u>{0}</u></a> (scheduled from <b>{1}</b>{2})."
-msgstr "Ceci supprimera l'affectation de poste : <a href='/app/shift-assignment/{0}' target='_blank'><u>{0}</u></a> (programmée à partir de <b>{1}</b>{2})."
+msgstr "Ceci supprimera l'affectation de quart : <a href='/app/shift-assignment/{0}' target='_blank'><u>{0}</u></a> (programmée à partir de <b>{1}</b>{2})."
 
 #: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:299
 #: roster/src/components/ShiftAssignmentDialog.vue:283
 #, python-brace-format
 msgid "This will delete Shift Schedule Assignment: <a href='/app/shift-schedule-assignment/{0}' target='_blank'><u>{0}</u></a> and all the shifts associated with it."
-msgstr "Ceci supprimera l'affectation de planning de poste : <a href='/app/shift-schedule-assignment/{0}' target='_blank'><u>{0}</u></a> et tous les postes qui y sont associés."
+msgstr "Ceci supprimera l'affectation de planning de quarts : <a href='/app/shift-schedule-assignment/{0}' target='_blank'><u>{0}</u></a> et tous les quarts qui y sont associés."
 
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:236
 #, python-brace-format
@@ -25668,7 +25668,7 @@ msgstr "Rappel de jours fériés à venir"
 
 #: frontend/src/views/attendance/Dashboard.vue:23
 msgid "Upcoming Shifts"
-msgstr "Postes à venir"
+msgstr "Quarts à venir"
 
 #: dokosrh/src/data/kpis/recruitment.js:22
 msgid "Upcoming interviews"
@@ -26124,7 +26124,7 @@ msgstr "ATTENTION: Le module de gestion des prêts à été séparé d'ERPNext."
 
 #: dokosrh/src/components/roster/MonthViewTable.vue:109
 msgid "WO"
-msgstr "CP"
+msgstr "Repos"
 
 #: dokosrh/src/pages/MyDocuments.vue:133
 msgid "Waiting"
@@ -26711,7 +26711,7 @@ msgstr "Vous n'avez pas accès à l'employé {0}"
 
 #: hrms/hr/doctype/shift_request/shift_request.py:170
 msgid "You do not have permission to change the Status of a Shift Request."
-msgstr "Vous n'avez pas la permission de modifier le statut d'une demande de shift."
+msgstr "Vous n'avez pas la permission de modifier le statut d'une demande de quart."
 
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:475
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:638
@@ -26752,7 +26752,7 @@ msgstr "Vous n'avez aucun jour férié prochainement"
 
 #: frontend/src/views/attendance/Dashboard.vue:29
 msgid "You have no upcoming shifts"
-msgstr "Vous n'avez aucun poste à venir"
+msgstr "Vous n'avez aucun quart à venir"
 
 #: dokosrh/src/components/employee/EmployeeOverviewTab.vue:28
 #: dokosrh/src/pages/RecordPage.vue:157
@@ -26771,7 +26771,7 @@ msgstr "Vous pouvez ajouter des détails additionnels, si besoin, et valider l'o
 #: hrms/hr/doctype/employee_checkin/employee_checkin.py:154
 #, python-brace-format
 msgid "You must be within {0} meters of your shift location to check in."
-msgstr "Vous devez être à moins de {0} mètres de votre emplacement de poste pour pointer."
+msgstr "Vous devez être à moins de {0} mètres du lieu de votre quart pour pointer."
 
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py:74
 #, python-brace-format
@@ -26842,7 +26842,7 @@ msgstr "Vos rôles ne vous donnent accès à aucun rapport RH."
 
 #: dokosrh/src/pages/Attendance.vue:166
 msgid "Your shift change requests appear here."
-msgstr "Vos demandes de changement d’horaire apparaîtront ici."
+msgstr "Vos demandes de quart apparaîtront ici."
 
 #: dokosrh/src/components/dashboard/ManagerDashboard.vue:248
 msgid "Your team members will appear here once they report to you."
@@ -27399,7 +27399,7 @@ msgstr "{0} existe déjà pour l'employé {1} et la période {2}"
 #: hrms/hr/doctype/shift_assignment/shift_assignment.py:130
 #, python-brace-format
 msgid "{0} already has an active Shift Assignment {1} for some/all of these dates."
-msgstr "L'employé {0} a déjà une demande de présence {1} pour quelques-unes ou toutes ces dates"
+msgstr "{0} a déjà une affectation de quart active {1} pour certaines ou toutes ces dates."
 
 #: hrms/hr/doctype/succession_plan/succession_plan.py:41
 #, python-brace-format
@@ -27621,7 +27621,7 @@ msgstr "{0} plans affichés"
 #: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:235
 #, python-brace-format
 msgid "{0} recorded outside shift hours. It will not be considered for attendance."
-msgstr "{0} enregistré en dehors des heures de travail. Il ne sera pas pris en compte pour la présence."
+msgstr "{0} enregistré en dehors des heures du quart. Il ne sera pas pris en compte pour la présence."
 
 #: dokosrh/src/components/area/ResourceListTab.vue:335
 #, python-brace-format
@@ -27894,3 +27894,78 @@ msgstr "Lancer votre première paie"
 #: hrms/payroll/onboarding_step/create_salary_structure/create_salary_structure.json
 msgid "The earnings and deductions that make up a salary, and how each is calculated. See [Salary Structure](https://docs.frappe.io/hr/salary-structure)."
 msgstr "Les gains et retenues qui composent un salaire, et le calcul de chacun. Voir [Structure salariale](https://docs.frappe.io/hr/salary-structure)."
+
+#: frontend/src/views/Home.vue:63
+msgid "Request Compensatory Leave"
+msgstr "Demander un congé compensatoire"
+
+#: frontend/src/views/leave/CompensatoryLeaveRequestList.vue:5
+msgid "Compensatory Leave Requests"
+msgstr "Demandes de congé compensatoire"
+
+#: hrms/hr/doctype/shift_type/shift_type.py:170
+msgid "Attendance has been marked as per employee check-ins."
+msgstr "Les présences ont été marquées d'après les pointages des employés."
+
+#: hrms/hr/doctype/shift_type/shift_type.py:165
+#, python-brace-format
+msgid "Attendance marking has been queued. It may take a few minutes. You can monitor the job status {0}"
+msgstr "Le marquage des présences est en file d'attente. Cela peut prendre quelques minutes. Vous pouvez suivre l'état de la tâche {0}"
+
+#: hrms/hr/doctype/shift_type/shift_type.py:174
+#, python-brace-format
+msgid "An error occurred during marking attendance. Refer the full error log {0}"
+msgstr "Une erreur s'est produite lors du marquage des présences. Consultez le journal d'erreurs complet {0}"
+
+#: hrms/hr/doctype/attendance_request/attendance_request.py:332
+msgid "Attendance already marked"
+msgstr "Présence déjà marquée"
+
+#: hrms/hr/doctype/attendance_request/attendance_request.py:324
+msgid "Attendance status unchanged"
+msgstr "Statut de présence inchangé"
+
+#: hrms/hr/doctype/attendance_request/attendance_warnings.html:18
+msgid "Overwrite"
+msgstr "Écraser"
+
+#: hrms/hr/doctype/attendance_request/attendance_warnings.html:18
+msgid "Skip"
+msgstr "Ignorer"
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:191
+msgid "Tax Deductions"
+msgstr "Retenues fiscales"
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:211
+msgid "Total Net Earnings"
+msgstr "Total des revenus nets"
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:222
+msgid "Total Gross Earnings"
+msgstr "Total des revenus bruts"
+
+#: dokosrh/src/data/recordViews.js:681
+msgctxt "Start Date"
+msgid "Start"
+msgstr "Début"
+
+#: dokosrh/src/data/recordViews.js:186
+msgctxt "Employee Advance"
+msgid "Advance"
+msgstr "Avance"
+
+#: hrms/hr/doctype/expense_claim/expense_claim.py:285
+#, python-brace-format
+msgid "Cannot submit the expense claim: a receipt is missing for row {0}."
+msgstr "Impossible de valider la note de frais : un justificatif est manquant pour la ligne {0}."
+
+#: hrms/hr/doctype/expense_claim/expense_claim.py:289
+#, python-brace-format
+msgid "Cannot submit the expense claim: receipts are missing for rows {0}."
+msgstr "Impossible de valider la note de frais : des justificatifs sont manquants pour les lignes {0}."
+
+#: hrms/hr/doctype/job_offer/job_offer.py:60
+#, python-brace-format
+msgid "Job Offer {0} already exists for {1}"
+msgstr "La proposition de poste {0} existe déjà pour {1}"
