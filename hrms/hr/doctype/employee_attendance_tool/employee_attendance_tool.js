@@ -8,6 +8,22 @@ frappe.ui.form.on("Employee Attendance Tool", {
 
 	onload(frm) {
 		frm.set_value("date", frappe.datetime.get_today());
+		frm.trigger("set_translated_headers");
+	},
+
+	set_translated_headers(frm) {
+		// @dokos: the header HTML fields hold a hard-coded English <h5> in the DocType
+		// options, which the translation extractor never sees. Rebuild them with __().
+		frm.set_df_property(
+			"unmarked_employee_header",
+			"options",
+			`<h5>${__("Unmarked Employees")}</h5>`,
+		);
+		frm.set_df_property(
+			"half_day_marked_employee_header",
+			"options",
+			`<h5>${__("Employees on Half Day")}</h5>`,
+		);
 	},
 
 	date: function (frm) {
