@@ -41,6 +41,12 @@
   "max_continuous_days_allowed",
   "column_break_bsas",
   "applicable_after",
+  "periods_section",
+  "period_start_day",
+  "period_start_month",
+  "column_break_32",
+  "period_end_day",
+  "period_end_month",
   "connections_tab"
  ],
  "fields": [
@@ -120,6 +126,12 @@
    "fieldname": "exclude_from_leave_acquisition",
    "fieldtype": "Check",
    "label": "Exclude from leave acquisition"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_compensatory",
+   "fieldtype": "Check",
+   "label": "Is Compensatory"
   },
   {
    "depends_on": "is_carry_forward",
@@ -260,6 +272,44 @@
   {
    "fieldname": "column_break_bsas",
    "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:[\"Congés payés sur jours ouvrables\", \"Congés payés sur jours ouvrés\"].includes(doc.earned_leave_frequency)",
+   "fieldname": "periods_section",
+   "fieldtype": "Section Break",
+   "label": "Periods"
+  },
+  {
+   "default": "1",
+   "fieldname": "period_start_day",
+   "fieldtype": "Int",
+   "label": "Period Start Day",
+   "non_negative": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "period_start_month",
+   "fieldtype": "Int",
+   "label": "Period Start Month",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_32",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "31",
+   "fieldname": "period_end_day",
+   "fieldtype": "Int",
+   "label": "Period End Day",
+   "non_negative": 1
+  },
+  {
+   "default": "12",
+   "fieldname": "period_end_month",
+   "fieldtype": "Int",
+   "label": "Period End Month",
+   "non_negative": 1
   }
  ],
  "icon": "tag",

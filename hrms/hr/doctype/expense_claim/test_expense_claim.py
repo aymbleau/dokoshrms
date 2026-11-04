@@ -942,16 +942,18 @@ class TestExpenseClaim(HRMSTestSuite):
 		other_employee = make_employee("test_ess_other_claim@example.com", company="_Test Company")
 		payable_account = get_payable_account("_Test Company")
 
-		ess_user = frappe.get_doc("User", "test_ess_claim@example.com")
-		ess_user.user_type = "Employee Self Service"
-		ess_user.save()
+		# @dokos: the "Employee Self Service" User Type is never created (see
+		# `after_install` in hrms/setup.py); self-service runs on the plain "Employee"
+		# role, which holds create/write on Expense Claim, so the controller check is
+		# what refuses the claim.
+		ess_user = "test_ess_claim@example.com"
 
 		# user permissions are bypassed so that the controller check is what gets exercised
-		frappe.db.delete("User Permission", {"user": ess_user.name})
-		frappe.clear_cache(user=ess_user.name)
+		frappe.db.delete("User Permission", {"user": ess_user})
+		frappe.clear_cache(user=ess_user)
 
-		frappe.set_user(ess_user.name)
-		self.assertIn("Employee Self Service", frappe.get_roles())
+		frappe.set_user(ess_user)
+		self.assertIn("Employee", frappe.get_roles())
 		expense_claim = make_expense_claim(
 			payable_account,
 			300,
@@ -961,7 +963,11 @@ class TestExpenseClaim(HRMSTestSuite):
 			do_not_submit=True,
 			employee=other_employee,
 		)
-		self.assertRaises(frappe.PermissionError, expense_claim.insert)
+		self.assertRaisesRegex(
+			frappe.PermissionError,
+			"not allowed to create or modify an Expense Claim",
+			expense_claim.insert,
+		)
 
 		frappe.set_user("Administrator")
 

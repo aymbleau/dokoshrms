@@ -871,9 +871,15 @@ msgstr "Éves felosztás"
 msgid "Annual Allocation Exceeded"
 msgstr "Éves felosztás túllépve"
 
-#: hrms/setup.py:404
-msgid "Annual Salary"
-msgstr "Éves bér"
+#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:123
+msgid "Annual CTC"
+msgstr ""
+
+#. Label of the annual_gross_earning (Currency) field in DocType 'Salary
+#. Structure Assignment'
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
+msgid "Annual Gross Earning"
+msgstr ""
 
 #: hrms/setup.py:410
 msgid "Annual Salary"
@@ -948,6 +954,11 @@ msgstr "Alkalmazás"
 #: hrms/hr/report/recruitment_analytics/recruitment_analytics.py:46
 msgid "Application Status"
 msgstr "Jelentkezés állapota"
+
+#. Label of the job_application_route (Data) field in DocType 'Job Opening'
+#: hrms/hr/doctype/job_opening/job_opening.json
+msgid "Application Web Form Route"
+msgstr ""
 
 #: hrms/hr/doctype/leave_application/leave_application.py:248
 msgid "Application period cannot be across two allocation records"
@@ -1270,11 +1281,24 @@ msgstr "Struktúra hozzárendelése..."
 msgid "Assigning Structures..."
 msgstr "Struktúrák hozzárendelése..."
 
+#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:108
+msgid "Assignment Date: "
+msgstr ""
+
+#. Label of the from_date (Date) field in DocType 'Holiday List Assignment'
+#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
+msgid "Assignment Starts From"
+msgstr ""
+
 #. Label of the assignment_based_on (Select) field in DocType 'Leave Policy
 #. Assignment'
 #: hrms/hr/doctype/leave_policy_assignment/leave_policy_assignment.json
 msgid "Assignment based on"
 msgstr "Hozzárendelés alapja"
+
+#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.py:66
+msgid "Assignment start date cannot be outside holiday list dates"
+msgstr ""
 
 #: hrms/hr/doctype/job_requisition/job_requisition.js:50
 #: hrms/hr/doctype/job_requisition/job_requisition.js:74
@@ -1439,6 +1463,10 @@ msgstr "A következő alkalmazottak jelenléte függőben van a kiválasztott b�
 msgid "Attendance marked successfully"
 msgstr "A jelenlét sikeresen rögzítve"
 
+#: hrms/hr/doctype/attendance/attendance.py:404
+msgid "Attendance marked successfully."
+msgstr ""
+
 #: hrms/hr/doctype/attendance_request/attendance_request.py:227
 msgid "Attendance not submitted for {0} as it is a Holiday."
 msgstr "A(z) {0} napra vonatkozó jelenlét nem lett beküldve, mert szabadnap."
@@ -1597,6 +1625,16 @@ msgstr "Juttatás"
 msgid "Benefit Amount"
 msgstr "Juttatás összege"
 
+#. Label of a Workspace Sidebar Item
+#: hrms/workspace_sidebar/tax_&_benefits.json
+msgid "Benefit Application"
+msgstr ""
+
+#. Label of a Workspace Sidebar Item
+#: hrms/workspace_sidebar/tax_&_benefits.json
+msgid "Benefit Claim"
+msgstr ""
+
 #. Label of the employee_benefit_details_section (Section Break) field in
 #. DocType 'Employee Benefit Ledger'
 #: hrms/payroll/doctype/employee_benefit_ledger/employee_benefit_ledger.json
@@ -1679,6 +1717,11 @@ msgstr "Zárolt napok"
 msgid "Block Holidays on important days."
 msgstr "Szabadnapok letiltása fontos napokon."
 
+#. Label of the boarding_status (Select) field in DocType 'Employee Onboarding'
+#: hrms/hr/doctype/employee_onboarding/employee_onboarding.json
+msgid "Boarding Status"
+msgstr ""
+
 #. Label of the bonus_section (Section Break) field in DocType 'Retention
 #. Bonus'
 #: hrms/payroll/doctype/retention_bonus/retention_bonus.json
@@ -1719,6 +1762,14 @@ msgstr "Tömeges szabadságszabályzat-hozzárendelés"
 msgid "Bulk Salary Structure Assignment"
 msgstr "Tömeges bérstruktúra-hozzárendelés"
 
+#: hrms/hr/doctype/attendance/attendance.py:398
+msgid "Bulk attendance marking is already in progress for employee {0}. You can monitor the job status {1}"
+msgstr ""
+
+#: hrms/hr/doctype/attendance/attendance.py:394
+msgid "Bulk attendance marking is queued with a background job. It may take a while. You can monitor the job status {0}"
+msgstr ""
+
 #. Description of the 'Calculate Final Score based on Formula' (Check) field in
 #. DocType 'Appraisal Cycle'
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.json
@@ -1729,6 +1780,10 @@ msgstr "Alapértelmezés szerint a végső pontszám a célpontszám, a visszaje
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "CTC"
 msgstr "CTC"
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:62
+msgid "CTC Missing for Employee"
+msgstr ""
 
 #. Label of the calculate_final_score_based_on_formula (Check) field in DocType
 #. 'Appraisal Cycle'
@@ -1852,6 +1907,10 @@ msgstr "Alkalmi szabadság"
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
 msgid "Cause of Grievance"
 msgstr "A panasz oka"
+
+#: hrms/hr/doctype/attendance_request/attendance_request.py:194
+msgid "Changed the Status for Other Half from {0} to {1} via Attendance Request as the status is Half Day"
+msgstr ""
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:173
 msgid "Changed the status from {0} to {1} and Status for Other Half to {2} via Attendance Request"
@@ -2171,6 +2230,10 @@ msgstr "Interjú létrehozása"
 msgid "Create Job Applicant"
 msgstr "Pályázó létrehozása"
 
+#: hrms/hr/doctype/job_applicant/job_applicant.js:84
+msgid "Create Job Offer"
+msgstr ""
+
 #: hrms/hr/doctype/job_opening_template/job_opening_template.js:7
 #: hrms/hr/doctype/job_requisition/job_requisition.js:39
 msgid "Create Job Opening"
@@ -2206,6 +2269,10 @@ msgstr "Bérjegyzékek létrehozása"
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.json
 msgid "Create Shifts After"
 msgstr "Műszakok létrehozása ettől a dátumtól"
+
+#: hrms/public/js/templates/hierarchy_empty_state.html:25
+msgid "Create {0}"
+msgstr ""
 
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:217
 msgid "Creating Appraisals"
@@ -2294,6 +2361,10 @@ msgstr "Jelenlegi kilométeróra-állás "
 #: hrms/hr/doctype/staffing_plan_detail/staffing_plan_detail.json
 msgid "Current Openings"
 msgstr "Jelenlegi nyitott pozíciók"
+
+#: frontend/src/views/ChangePassword.vue:22
+msgid "Current Password"
+msgstr "Jelenlegi jelszó"
 
 #. Label of the current_payroll_period (Link) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
@@ -2907,6 +2978,13 @@ msgstr "Alkalmazottak születésnapjai"
 msgid "Employee Boarding Activity"
 msgstr "Alkalmazotti beilleszkedési tevékenység"
 
+#. Name of a report
+#. Label of a Workspace Sidebar Item
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.json
+#: hrms/workspace_sidebar/payroll.json
+msgid "Employee CTC Break-up"
+msgstr ""
+
 #. Name of a DocType
 #. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Shift & Attendance Workspace
@@ -2921,6 +2999,12 @@ msgstr "Munkavállalói bejelentkezés"
 #: frontend/src/views/attendance/EmployeeCheckinList.vue:5
 msgid "Employee Checkin History"
 msgstr "Munkavállalói bejelentkezési előzmények"
+
+#. Label of the employee_company (Link) field in DocType 'Holiday List
+#. Assignment'
+#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
+msgid "Employee Company"
+msgstr ""
 
 #. Name of a DocType
 #: hrms/payroll/doctype/employee_cost_center/employee_cost_center.json
@@ -2964,6 +3048,10 @@ msgstr "Alkalmazott részletei"
 #: hrms/hr/doctype/training_result/training_result.json
 msgid "Employee Emails"
 msgstr "Alkalmazott e-mailjei"
+
+#: hrms/overrides/dashboard_overrides.py:25
+msgid "Employee Exit"
+msgstr ""
 
 #. Label of the employee_exit_settings_section (Section Break) field in DocType
 #. 'HR Settings'
@@ -3035,6 +3123,11 @@ msgstr "Alkalmazotti panasz"
 msgid "Employee Health Insurance"
 msgstr "Munkavállalói egészségbiztosítás"
 
+#. Label of a Workspace Sidebar Item
+#: hrms/workspace_sidebar/shift_&_attendance.json
+msgid "Employee Hours Utilization"
+msgstr ""
+
 #. Name of a report
 #. Label of a Link in the Shift & Attendance Workspace
 #: hrms/hr/report/employee_hours_utilization_based_on_timesheet/employee_hours_utilization_based_on_timesheet.json
@@ -3068,11 +3161,6 @@ msgstr "Alkalmazotti adatok"
 #: hrms/hr/workspace/tenure/tenure.json hrms/workspace_sidebar/tenure.json
 msgid "Employee Information"
 msgstr "Alkalmazotti információk"
-
-#. Label of a Card Break in the Tenure Workspace
-#: hrms/hr/workspace/tenure/tenure.json
-msgid "Employee Journey"
-msgstr ""
 
 #. Name of a report
 #. Label of a Link in the HR Setup Workspace
@@ -3180,6 +3268,10 @@ msgstr "A(z) {0} munkavállalói ajánlás nem alkalmazandó az ajánlási bónu
 #: hrms/hr/doctype/job_requisition/job_requisition.js:15
 msgid "Employee Referrals"
 msgstr "Munkavállalói ajánlások"
+
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:487
+msgid "Employee Required"
+msgstr ""
 
 #. Label of the employee_responsible (Link) field in DocType 'Employee
 #. Grievance'
@@ -3412,9 +3504,15 @@ msgstr "Az alkalmazottak nem adhatnak visszajelzést saját maguknak. Helyette h
 msgid "Employees on Half Day HTML"
 msgstr "Félnapos alkalmazottak HTML"
 
-#: hrms/hr/doctype/hr_settings/hr_settings.py:81
-msgid "Employees will miss holiday reminders from {} until {}. <br> Do you want to proceed with this change?"
-msgstr "A munkavállalók nem kapnak szabadnap-emlékeztetőket {} és {} között. <br> Szeretné folytatni ezt a módosítást?"
+#. Label of a number card in the Leaves Workspace
+#: hrms/hr/workspace/leaves/leaves.json
+msgid "Employees on leave this month"
+msgstr ""
+
+#. Label of a number card in the Leaves Workspace
+#: hrms/hr/workspace/leaves/leaves.json
+msgid "Employees on leave today"
+msgstr ""
 
 #: hrms/hr/doctype/hr_settings/hr_settings.py:125
 msgid "Employees will miss holiday reminders from {} until {}. <br> Do you want to proceed with this change?"
@@ -3436,6 +3534,17 @@ msgstr "Célok nélküli alkalmazottak: {0}"
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Employees working on a holiday"
 msgstr "Szabadnapon dolgozó alkalmazottak"
+
+#. Option for the 'Type' (Select) field in DocType 'Salary Component'
+#: hrms/payroll/doctype/salary_component/salary_component.json
+msgid "Employer Contribution"
+msgstr ""
+
+#. Label of the employer_contributions (Table) field in DocType 'Salary
+#. Structure'
+#: hrms/payroll/doctype/salary_structure/salary_structure.json
+msgid "Employer Contributions"
+msgstr ""
 
 #. Label of the employment_type (Link) field in DocType 'Employee Attendance
 #. Tool'
@@ -3568,6 +3677,10 @@ msgstr "Adja meg az időszakra hozzárendelni kívánt szabadságok számát."
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
 msgid "Enter yearly benefit amounts"
 msgstr "Adja meg az éves juttatási összegeket"
+
+#: frontend/src/views/ForgotPassword.vue:22
+msgid "Enter your email address and we'll send you a link to reset your password."
+msgstr ""
 
 #: frontend/src/components/FormField.vue:40
 #: frontend/src/components/FormField.vue:52
@@ -3731,6 +3844,11 @@ msgstr "Mentesség"
 msgid "Exemption Category"
 msgstr "Mentesség kategóriája"
 
+#. Label of a Workspace Sidebar Item
+#: hrms/workspace_sidebar/tax_&_benefits.json
+msgid "Exemption Declaration"
+msgstr ""
+
 #. Label of the exemption_proofs_details_tab (Tab Break) field in DocType
 #. 'Employee Tax Exemption Proof Submission'
 #: hrms/payroll/doctype/employee_tax_exemption_proof_submission/employee_tax_exemption_proof_submission.json
@@ -3745,6 +3863,11 @@ msgstr "Mentesség igazolásai"
 #: hrms/payroll/doctype/employee_tax_exemption_proof_submission_detail/employee_tax_exemption_proof_submission_detail.json
 msgid "Exemption Sub Category"
 msgstr "Mentesség alkategóriája"
+
+#. Label of a Workspace Sidebar Item
+#: hrms/workspace_sidebar/tax_&_benefits.json
+msgid "Exemption Submission Proof"
+msgstr ""
 
 #: hrms/hr/doctype/attendance_request/attendance_warnings.html:10
 msgid "Existing Record"
@@ -3954,6 +4077,12 @@ msgstr "Költségtípus"
 msgid "Expenses & Advances"
 msgstr "Költségek és előlegek"
 
+#. Label of the expenses_settings_section (Section Break) field in DocType 'HR
+#. Settings'
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgid "Expenses Settings"
+msgstr ""
+
 #: hrms/hr/doctype/leave_allocation/leave_allocation.js:42
 msgid "Expire Allocation"
 msgstr "Felosztás lejáratása"
@@ -3997,6 +4126,10 @@ msgstr "A(z) {0} ország alapértelmezett beállításait nem sikerült töröln
 #: hrms/api/__init__.py:796
 msgid "Failed to download PDF: {0}"
 msgstr "A PDF letöltése sikertelen: {0}"
+
+#: frontend/src/views/ForgotPassword.vue:83
+msgid "Failed to send reset link"
+msgstr ""
 
 #: hrms/hr/doctype/interview/interview.py:146
 msgid "Failed to send the Interview Reschedule notification. Please configure your email account."
@@ -4268,6 +4401,10 @@ msgstr "Egy kivett szabadságnap esetén, ha továbbra is (mondjuk) a napi bér 
 msgid "Formula"
 msgstr "Képlet"
 
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:229
+msgid "Formula/Amount"
+msgstr ""
+
 #. Label of the fraction_of_applicable_earnings (Float) field in DocType
 #. 'Gratuity Rule Slab'
 #: hrms/payroll/doctype/gratuity_rule_slab/gratuity_rule_slab.json
@@ -4319,6 +4456,10 @@ msgstr "A(z) {0} dátum nem lehet korábbi, mint a bérszámfejtési időszak ke
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.py:120
 msgid "From Date {0} cannot be before employee's joining Date {1}"
 msgstr "Az ettől dátum {0} nem lehet korábbi, mint az alkalmazott belépésének dátuma {1}"
+
+#: hrms/payroll/doctype/additional_salary/additional_salary.py:144
+msgid "From and to dates are madatory for recurring type additional salaries."
+msgstr ""
 
 #: hrms/hr/utils.py:199
 msgid "From date can not be less than employee's joining date"
@@ -4622,11 +4763,6 @@ msgstr "HR és bérszámfejtés"
 msgid "HR & Payroll Settings"
 msgstr "HR- és bérszámfejtési beállítások"
 
-#. Label of a shortcut in the HR Workspace
-#: hrms/hr/workspace/hr/hr.json
-msgid "HR Dashboard"
-msgstr ""
-
 #. Name of a DocType
 #. Label of a Link in the HR Setup Workspace
 #: hrms/hr/doctype/hr_settings/hr_settings.json
@@ -4636,6 +4772,14 @@ msgstr ""
 #: hrms/hr/workspace/hr_setup/hr_setup.json
 msgid "HR Settings"
 msgstr "HR beállítások"
+
+#. Label of a Desktop Icon
+#. Name of a Workspace
+#. Title of a Workspace Sidebar
+#: hrms/desktop_icon/hr_setup.json hrms/hr/workspace/hr_setup/hr_setup.json
+#: hrms/workspace_sidebar/hr_setup.json
+msgid "HR Setup"
+msgstr ""
 
 #: hrms/config/desktop.py:5
 msgid "HRMS"
@@ -4664,6 +4808,10 @@ msgstr "Félnap"
 #: hrms/hr/doctype/leave_application/leave_application.json
 msgid "Half Day Date"
 msgstr "Félnap dátuma"
+
+#: hrms/hr/doctype/leave_application/leave_application.py:916
+msgid "Half Day Date cannot be a holiday"
+msgstr ""
 
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py:48
 msgid "Half Day Date is mandatory"
@@ -4732,10 +4880,38 @@ msgstr "Toborzások száma"
 msgid "Hiring Settings"
 msgstr "Toborzási beállítások"
 
+#. Name of a DocType
+#. Label of a Workspace Sidebar Item
+#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
+#: hrms/workspace_sidebar/leaves.json
+msgid "Holiday List Assignment"
+msgstr ""
+
+#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.py:51
+msgid "Holiday List Assignment for {0} already exists for date {1}: {2}"
+msgstr ""
+
+#. Label of the holiday_list_end (Date) field in DocType 'Holiday List
+#. Assignment'
+#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
+msgid "Holiday List End"
+msgstr ""
+
+#. Label of the holiday_list_start (Date) field in DocType 'Holiday List
+#. Assignment'
+#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
+msgid "Holiday List Start"
+msgstr ""
+
 #. Label of the optional_holiday_list (Link) field in DocType 'Leave Period'
 #: hrms/hr/doctype/leave_period/leave_period.json
 msgid "Holiday List for Optional Leave"
 msgstr "Szabadnapok listája az opcionális szabadsághoz"
+
+#. Label of a number card in the Leaves Workspace
+#: hrms/hr/workspace/leaves/leaves.json
+msgid "Holidays in this month"
+msgstr ""
 
 #: hrms/controllers/employee_reminders.py:65
 msgid "Holidays this Month."
@@ -4969,6 +5145,10 @@ msgstr "Vállalat leszármazottainak belefoglalása"
 msgid "Include Holidays"
 msgstr "Szabadnapok belefoglalása"
 
+#: hrms/hr/report/shift_attendance/shift_attendance.js:64
+msgid "Include Shift Attendance Without Checkins"
+msgstr ""
+
 #. Label of the include_holidays_in_total_working_days (Check) field in DocType
 #. 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
@@ -5064,6 +5244,10 @@ msgstr "A jövedelemadó-sávnak a bérszámfejtési időszak kezdő dátumán v
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1940
 msgid "Income Tax Slab not set in Salary Structure Assignment: {0}"
 msgstr "A jövedelemadó-sáv nincs beállítva a bérstruktúra-hozzárendelésben: {0}"
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:107
+msgid "Income Tax Slab: "
+msgstr ""
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:1948
 msgid "Income Tax Slab: {0} is disabled"
@@ -5197,26 +5381,6 @@ msgstr "Interjú emlékeztető értesítési sablon"
 msgid "Interview Rescheduled successfully"
 msgstr "Interjú időpontja sikeresen módosítva"
 
-#. Label of the interview_round (Link) field in DocType 'Interview'
-#. Label of the interview_round (Link) field in DocType 'Interview Feedback'
-#. Name of a DocType
-#. Label of a Link in the Recruitment Workspace
-#: hrms/hr/doctype/interview/interview.json
-#: hrms/hr/doctype/interview_feedback/interview_feedback.json
-#: hrms/hr/doctype/interview_round/interview_round.json
-#: hrms/hr/doctype/job_applicant/job_applicant_dashboard.html:8
-#: hrms/hr/workspace/recruitment/recruitment.json
-msgid "Interview Round"
-msgstr ""
-
-#: hrms/hr/doctype/job_applicant/job_applicant.py:72
-msgid "Interview Round {0} is only applicable for the Designation {1}"
-msgstr ""
-
-#: hrms/hr/doctype/interview/interview.py:52
-msgid "Interview Round {0} is only for Designation {1}. Job Applicant has applied for the role {2}"
-msgstr ""
-
 #: hrms/hr/doctype/interview_feedback/interview_feedback.py:61
 msgid "Interview Scheduled Date"
 msgstr "Interjú ütemezett dátuma"
@@ -5249,9 +5413,18 @@ msgstr "Interjú összefoglalása"
 msgid "Interview Type"
 msgstr "Interjútípus"
 
-#: hrms/hr/doctype/interview/interview.py:103
-msgid "Interview: {0} Rescheduled"
-msgstr "Interjú: {0} időpontja módosítva"
+#. Label of the interview_type_name (Data) field in DocType 'Interview Type'
+#: hrms/hr/doctype/interview_type/interview_type.json
+msgid "Interview Type Name"
+msgstr ""
+
+#: hrms/hr/doctype/job_applicant/job_applicant.py:96
+msgid "Interview Type {0} is only applicable for the Designation {1}"
+msgstr ""
+
+#: hrms/hr/doctype/interview/interview.py:79
+msgid "Interview Type {0} is only for Designation {1}. Job Applicant has applied for the role {2}"
+msgstr ""
 
 #: hrms/hr/doctype/interview/interview.py:132
 msgid "Interview: {0} Rescheduled"
@@ -5329,9 +5502,17 @@ msgstr "Érvénytelen fizetendő bérek számla. A számla pénznemének {0} vag
 msgid "Invalid Shift Times"
 msgstr "Érvénytelen műszakidőpontok"
 
+#: hrms/api/roster.py:31
+msgid "Invalid employee filter: {0}"
+msgstr ""
+
 #: hrms/hr/doctype/expense_claim/expense_claim.py:883
 msgid "Invalid parameters provided. Please pass the required arguments."
 msgstr "Érvénytelen paramétereket adtak meg. Kérjük, adja meg a szükséges argumentumokat."
+
+#: hrms/api/roster.py:40
+msgid "Invalid shift filter: {0}"
+msgstr ""
 
 #. Option for the 'Status' (Select) field in DocType 'Employee Grievance'
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
@@ -5496,11 +5677,6 @@ msgstr ""
 msgid "Job Application"
 msgstr "Állásjelentkezés"
 
-#. Label of the job_application_route (Data) field in DocType 'Job Opening'
-#: hrms/hr/doctype/job_opening/job_opening.json
-msgid "Job Application Route"
-msgstr ""
-
 #. Label of the job_description_tab (Tab Break) field in DocType 'Job
 #. Requisition'
 #. Label of the description (Text Editor) field in DocType 'Job Requisition'
@@ -5584,6 +5760,11 @@ msgstr "Nyitott pozíciók"
 #: hrms/hr/doctype/job_opening/job_opening.py:118
 msgid "Job Openings for the designation {0} are already open or the hiring is complete as per the Staffing Plan {1}"
 msgstr "A(z) {0} beosztáshoz tartozó nyitott pozíciók már léteznek, vagy a toborzás a(z) {1} létszámterv szerint befejeződött"
+
+#. Label of a Workspace Sidebar Item
+#: hrms/workspace_sidebar/recruitment.json
+msgid "Job Portal"
+msgstr ""
 
 #. Label of the job_requisition (Link) field in DocType 'Job Opening'
 #. Name of a DocType
@@ -5826,6 +6007,10 @@ msgstr "Szabadságjóváhagyó"
 msgid "Leave Approver Mandatory In Leave Application"
 msgstr "Szabadságjóváhagyó kötelező a szabadságkérelemben"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:493
+msgid "Leave Approver Missing"
+msgstr ""
+
 #. Label of the leave_approver_name (Data) field in DocType 'Leave Application'
 #: hrms/hr/doctype/leave_application/leave_application.json
 msgid "Leave Approver Name"
@@ -5843,6 +6028,11 @@ msgstr "Szabadságegyenleg"
 #: hrms/hr/doctype/leave_application/leave_application.json
 msgid "Leave Balance Before Application"
 msgstr "Szabadságegyenleg a kérelem előtt"
+
+#. Label of a Workspace Sidebar Item
+#: hrms/workspace_sidebar/leaves.json
+msgid "Leave Balance Summary"
+msgstr ""
 
 #. Name of a DocType
 #. Label of a Link in the Leaves Workspace
@@ -6000,6 +6190,12 @@ msgstr "Szabadságszabályzat részletei"
 msgid "Leave Policy: {0} already assigned for Employee {1} for period {2} to {3}"
 msgstr "Szabadságszabályzat: {0} már hozzá van rendelve a(z) {1} alkalmazotthoz a(z) {2} – {3} közötti időszakra."
 
+#. Label of the leave_settings_section (Section Break) field in DocType 'HR
+#. Settings'
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgid "Leave Settings"
+msgstr ""
+
 #: hrms/setup.py:447 hrms/setup.py:449 hrms/setup.py:501
 msgid "Leave Status Notification"
 msgstr "Szabadság státusz értesítés"
@@ -6099,12 +6295,6 @@ msgstr "A(z) {0} szabadság-kiosztás a(z) {1} szabadságkérelemhez kapcsolódi
 msgid "Leave already have been assigned for this Leave Policy Assignment"
 msgstr "Ehhez a szabadságszabályzat-hozzárendeléshez már ki lettek osztva a szabadságok"
 
-#. Label of the leave_and_expense_claim_settings (Section Break) field in
-#. DocType 'HR Settings'
-#: hrms/hr/doctype/hr_settings/hr_settings.json
-msgid "Leave and Expense Claim Settings"
-msgstr ""
-
 #: hrms/hr/doctype/leave_type/leave_type.py:60
 msgid "Leave application is linked with leave allocations {0}. Leave application cannot be set as leave without pay"
 msgstr "A szabadságkérelem szabadság-kiosztásokhoz ({0}) kapcsolódik. A szabadságkérelem nem állítható be fizetés nélküli szabadságként"
@@ -6116,6 +6306,11 @@ msgstr "Szabadság nem osztható ki {0} előtt, mivel a szabadságegyenleg már 
 #: hrms/hr/doctype/leave_application/leave_application.py:286
 msgid "Leave cannot be applied/cancelled before {0}, as leave balance has already been carry-forwarded in the future leave allocation record {1}"
 msgstr "Szabadságot {0} előtt nem lehet benyújtani vagy visszavonni, mivel a szabadságegyenleg már át lett vezetve a(z) {1} jövőbeli szabadság-kiosztási rekordba"
+
+#. Label of the is_optional_leave (Check) field in DocType 'Leave Type'
+#: hrms/hr/doctype/leave_type/leave_type.json
+msgid "Leave for optional holiday"
+msgstr ""
 
 #: hrms/hr/doctype/leave_application/leave_application.py:557
 msgid "Leave of type {0} cannot be longer than {1}."
@@ -6211,6 +6406,11 @@ msgstr "Életciklus"
 #: hrms/hr/doctype/shift_type/shift_type.json
 msgid "Lime"
 msgstr "Lime"
+
+#. Label of the limits_tab (Tab Break) field in DocType 'Leave Type'
+#: hrms/hr/doctype/leave_type/leave_type.json
+msgid "Limits"
+msgstr ""
 
 #. Description of the 'Appraisal Linking' (Section Break) field in DocType
 #. 'Goal'
@@ -6313,6 +6513,10 @@ msgstr "Kötelező juttatási kérelem"
 #: hrms/public/js/utils/index.js:37
 msgid "Mandatory fields required for this action:"
 msgstr "Ehhez a művelethez az alábbi kötelező mezők szükségesek:"
+
+#: hrms/payroll/doctype/payroll_entry/payroll_entry.js:213
+msgid "Mandatory fields required in {0}"
+msgstr "Kötelező mezők szükséges ebben {0}"
 
 #. Option for the 'KRA Evaluation Method' (Select) field in DocType 'Appraisal
 #. Cycle'
@@ -6582,6 +6786,10 @@ msgstr "Hiányzó bérelemek"
 msgid "Missing Tax Slab"
 msgstr "Hiányzó adósáv"
 
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:313
+msgid "Missing value for filters"
+msgstr ""
+
 #. Label of the mode_of_travel (Select) field in DocType 'Travel Itinerary'
 #: hrms/hr/doctype/travel_itinerary/travel_itinerary.json
 msgid "Mode of Travel"
@@ -6726,6 +6934,10 @@ msgstr "Új kiosztott szabadságok"
 msgid "New Leaves Allocated (In Days)"
 msgstr "Új kiosztott szabadságok (napokban)"
 
+#: frontend/src/views/ChangePassword.vue:112
+msgid "New passwords do not match"
+msgstr ""
+
 #. Description of the 'Create Shifts After' (Date) field in DocType 'Shift
 #. Schedule Assignment'
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.json
@@ -6747,6 +6959,10 @@ msgstr "A megadott alkalmazott-mező értékéhez nem található alkalmazott. '
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:136 hrms/hr/utils.py:934
 msgid "No Employees Selected"
 msgstr "Nincs kiválasztott alkalmazott"
+
+#: hrms/utils/holiday_list.py:107
+msgid "No Holiday List was found for Employee {0} or their company {1} for date {2}. Please assign through {3}"
+msgstr ""
 
 #: hrms/hr/doctype/job_applicant/job_applicant_dashboard.html:53
 msgid "No Interview has been scheduled."
@@ -6896,6 +7112,10 @@ msgstr "A(z) {0} alkalmazotthoz tartozó, {1} napra vonatkozó szabadságrekord 
 #: hrms/hr/doctype/leave_application/leave_application_dashboard.html:29
 msgid "No leaves have been allocated."
 msgstr "Nincs hozzárendelt szabadság."
+
+#: frontend/src/views/Login.vue:91
+msgid "No login methods are available. Please contact your administrator."
+msgstr ""
 
 #: hrms/hr/page/team_updates/team_updates.js:49
 msgid "No more updates"
@@ -7175,9 +7395,18 @@ msgstr "Nyitott és jóváhagyva"
 msgid "Open Feedback"
 msgstr "Visszajelzés megnyitása"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:417
+msgid "Open Full Form"
+msgstr ""
+
 #: hrms/hr/doctype/leave_application/leave_application_email_template.html:30
 msgid "Open Now"
 msgstr "Megnyitás most"
+
+#. Label of the open_resume_button (Button) field in DocType 'Job Applicant'
+#: hrms/hr/doctype/job_applicant/job_applicant.json
+msgid "Open Resume in New Tab"
+msgstr ""
 
 #: hrms/templates/generators/job_opening.html:38
 #: hrms/templates/generators/job_opening.html:218
@@ -7203,10 +7432,6 @@ msgstr "Szervezeti diagram"
 #: hrms/payroll/doctype/income_tax_slab/income_tax_slab.json
 msgid "Other Taxes and Charges"
 msgstr "Egyéb adók és díjak"
-
-#: hrms/setup.py:335
-msgid "Others"
-msgstr ""
 
 #. Label of the out_time (Datetime) field in DocType 'Attendance'
 #: hrms/hr/doctype/attendance/attendance.json
@@ -7375,6 +7600,10 @@ msgstr "A túlóra-keresetek kifizetés céljából ezen bérelem alatt lesznek 
 msgid "Overwrite Salary Structure Amount"
 msgstr "Bérstruktúra összegének felülírása"
 
+#: hrms/payroll/doctype/additional_salary/additional_salary.py:100
+msgid "Overwrite Salary Structure Amount is disabled as the Salary Component: {0} not part of the Salary Structure: {1}"
+msgstr ""
+
 #: hrms/payroll/report/income_tax_deductions/income_tax_deductions.py:41
 msgid "PAN Number"
 msgstr "PAN szám"
@@ -7434,6 +7663,18 @@ msgstr "A jelszószabályzat nem tartalmazhat szóközt vagy egymás melletti k�
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.py:50
 msgid "Password policy for Salary Slips is not set"
 msgstr "A bérjegyzékek jelszószabályzata nincs beállítva."
+
+#: frontend/src/views/ForgotPassword.vue:74
+msgid "Password reset link has been sent to your email."
+msgstr ""
+
+#. Label of the pay_details_tab (Tab Break) field in DocType 'Job Opening'
+#. Label of the pay_details_section (Section Break) field in DocType 'Job
+#. Opening Template'
+#: hrms/hr/doctype/job_opening/job_opening.json
+#: hrms/hr/doctype/job_opening_template/job_opening_template.json
+msgid "Pay Details"
+msgstr ""
 
 #. Label of the pay_rate_multipliers_section (Section Break) field in DocType
 #. 'Overtime Type'
@@ -7550,11 +7791,6 @@ msgstr "Bérszámfejtési költséghely"
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
 msgid "Payroll Cost Centers"
 msgstr "Bérszámfejtési költséghelyek"
-
-#. Label of a shortcut in the HR Workspace
-#: hrms/hr/workspace/hr/hr.json
-msgid "Payroll Dashboard"
-msgstr ""
 
 #. Label of the payroll_date (Date) field in DocType 'Additional Salary'
 #. Label of the payroll_date (Date) field in DocType 'Arrear'
@@ -7678,6 +7914,10 @@ msgstr "A bérszámfejtés dátuma nem lehet korábbi, mint az alkalmazott belé
 msgid "Payroll date cannot be in the past. This is to ensure that claims are made for the current or future payroll cycles."
 msgstr "A bérszámfejtés dátuma nem lehet a múltban. Ez annak biztosítására szolgál, hogy az igénylések az aktuális vagy jövőbeli bérszámfejtési ciklusokra vonatkozzanak."
 
+#: hrms/payroll/doctype/additional_salary/additional_salary.py:146
+msgid "Payroll date is mandatory for non-recurring type additional salaries."
+msgstr ""
+
 #. Description of the 'Pending Amount' (Currency) field in DocType 'Employee
 #. Advance'
 #: hrms/hr/doctype/employee_advance/employee_advance.json
@@ -7705,6 +7945,10 @@ msgstr "Függőben lévő kérdőívek"
 #: hrms/payroll/doctype/taxable_salary_slab/taxable_salary_slab.json
 msgid "Percent Deduction"
 msgstr "Százalékos levonás"
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:252
+msgid "Percent of CTC (%)"
+msgstr ""
 
 #. Label of a Desktop Icon
 #. Name of a Workspace
@@ -7744,10 +7988,6 @@ msgstr "Kérjük, először válasszon vállalatot"
 msgid "Please assign a Salary Structure for Employee {0} applicable from or before {1} first"
 msgstr "Kérjük, először rendeljen hozzá bérstruktúrát a(z) {0} alkalmazotthoz, amely {1} napjától vagy korábbtól alkalmazandó."
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:41
-msgid "Please check if employee is on leave or attendance with the same status exists for selected day(s)."
-msgstr ""
-
 #: hrms/templates/emails/training_event.html:17
 msgid "Please confirm once you have completed your training"
 msgstr "Kérjük, erősítse meg, amint befejezte a képzést"
@@ -7764,9 +8004,21 @@ msgstr "Kérjük, törölje a(z) {0} alkalmazottat a dokumentum visszavonásáho
 msgid "Please enable default incoming account before creating Daily Work Summary Group"
 msgstr "Kérjük, engedélyezze az alapértelmezett bejövő fiókot a Napi munkaösszesítő csoport létrehozása előtt."
 
+#: frontend/src/views/ForgotPassword.vue:109
+msgid "Please enter a valid email address"
+msgstr "Kérjük, adjon meg egy érvényes e-mail címet"
+
 #: hrms/hr/doctype/staffing_plan/staffing_plan.js:97
 msgid "Please enter the designation"
 msgstr "Kérjük, adja meg a titulust."
+
+#: frontend/src/views/ForgotPassword.vue:104
+msgid "Please enter your email address"
+msgstr ""
+
+#: frontend/src/views/ChangePassword.vue:107
+msgid "Please fill all fields"
+msgstr ""
 
 #: hrms/hr/doctype/overtime_slip/overtime_slip.js:11
 msgid "Please fill in Employee, Posting Date, and Company before fetching overtime details."
@@ -7834,6 +8086,10 @@ msgstr "Kérjük, válasszon dátumot."
 msgid "Please select an Applicant"
 msgstr "Kérjük, válasszon jelentkezőt"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:488
+msgid "Please select an Employee before continuing."
+msgstr ""
+
 #: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.py:287
 msgid "Please select at least one Shift Request to perform this action."
 msgstr "Kérjük, legalább egy Műszakigénylést válasszon a művelet végrehajtásához."
@@ -7895,6 +8151,10 @@ msgstr "Kérjük, állítsa be a Basic és HRA komponenst a(z) {0} vállalatnál
 msgid "Please set Earning Component for Leave type: {0}."
 msgstr "Kérjük, állítsa be a Kereset komponenst a Szabadság típusához: {0}."
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:494
+msgid "Please set Leave Approver for the Employee: {0}"
+msgstr ""
+
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:587
 msgid "Please set Payroll based on in Payroll settings"
 msgstr "Kérjük, állítsa be a Bérszámfejtés alapját a Bérszámfejtési beállításokban."
@@ -7912,6 +8172,10 @@ msgstr "Kérjük, állítson be 90 napnál rövidebb dátumtartományt."
 msgid "Please set account in Salary Component {0}"
 msgstr "Kérjük, állítsa be a számlát a következő bérelemben: {0}"
 
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:54
+msgid "Please set cost to company(CTC) for employee {0} in the {1}"
+msgstr ""
+
 #: hrms/hr/doctype/leave_application/leave_application.py:712
 msgid "Please set default template for Leave Approval Notification in HR Settings."
 msgstr "Kérjük, állítsa be az alapértelmezett sablont a szabadságjóváhagyási értesítéshez a HR-beállításokban."
@@ -7920,9 +8184,13 @@ msgstr "Kérjük, állítsa be az alapértelmezett sablont a szabadságjóváhag
 msgid "Please set default template for Leave Status Notification in HR Settings."
 msgstr "Kérjük, állítsa be az alapértelmezett sablont a szabadság állapotértesítéshez a HR beállításokban."
 
-#: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:137
-msgid "Please set the Appraisal Template for all the {0} or select the template in the Employees table below."
-msgstr "Kérjük, állítsa be az Értékelési sablont az összes {0} számára, vagy válassza ki a sablont az alábbi Alkalmazottak táblázatban."
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:78
+msgid "Please set employee's total cost to company to see CTC breakup."
+msgstr ""
+
+#: hrms/hr/doctype/employee_advance/employee_advance.py:81
+msgid "Please set the Advance Account {0} or in {1}"
+msgstr ""
 
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:162
 msgid "Please set the Appraisal Template for all the {0} or select the template in the Employees table below."
@@ -7960,6 +8228,10 @@ msgstr "Kérjük, állítsa be a(z) {0} értékét a következő alkalmazotthoz:
 #: hrms/hr/doctype/department_approver/department_approver.py:98
 msgid "Please set {0} for the Employee: {1}"
 msgstr "Kérjük, állítsa be a(z) {0} értékét a következő alkalmazotthoz: {1}"
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:312
+msgid "Please set {0} to get CTC report"
+msgstr ""
 
 #: hrms/hr/doctype/shift_type/shift_type.js:21
 #: hrms/hr/doctype/shift_type/shift_type.js:26
@@ -8155,6 +8427,10 @@ msgstr "Előléptetés dátuma"
 #: hrms/hr/employee_property_update.js:172
 msgid "Property already added"
 msgstr "A tulajdonság már hozzá van adva."
+
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:51
+msgid "Provide a short reason for leave."
+msgstr ""
 
 #. Name of a report
 #. Label of a Link in the Payroll Workspace
@@ -8650,11 +8926,6 @@ msgstr "Beosztás"
 msgid "Roster Color"
 msgstr "Beosztás színe"
 
-#. Label of the round_name (Data) field in DocType 'Interview Round'
-#: hrms/hr/doctype/interview_round/interview_round.json
-msgid "Round Name"
-msgstr ""
-
 #. Option for the 'Work Experience Calculation Method' (Select) field in
 #. DocType 'Gratuity Rule'
 #: hrms/payroll/doctype/gratuity_rule/gratuity_rule.json
@@ -9025,6 +9296,10 @@ msgstr "A(z) {0} munkavállalóhoz {1} dátumra nincs bérstruktúra hozzárende
 msgid "Salary Structure {0} does not belong to company {1}"
 msgstr "A(z) {0} bérstruktúra nem a(z) {1} vállalathoz tartozik"
 
+#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:106
+msgid "Salary Structure: "
+msgstr ""
+
 #: hrms/payroll/doctype/salary_component/salary_component.js:150
 msgid "Salary Structures updated successfully"
 msgstr "A bérstruktúrák sikeresen frissítve"
@@ -9114,6 +9389,10 @@ msgstr "Pontszámok"
 msgid "Search for Jobs"
 msgstr "Állások keresése"
 
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:73
+msgid "See CTC Break-up"
+msgstr ""
+
 #: hrms/hr/doctype/overtime_type/overtime_type.py:40
 msgid "Select Applicable Components for Overtime Type"
 msgstr "Válassza ki a túlóra típusra alkalmazandó elemeket"
@@ -9168,6 +9447,12 @@ msgstr "Felhasználók kiválasztása"
 msgid "Select an employee to get the employee advance."
 msgstr "Válasszon ki egy alkalmazottat az alkalmazotti előleg lekéréséhez."
 
+#. Description of the 'Include Holidays' (Check) field in DocType 'Attendance
+#. Request'
+#: hrms/hr/doctype/attendance_request/attendance_request.json
+msgid "Select if any of the days selected for request are holidays"
+msgstr ""
+
 #: hrms/hr/doctype/leave_allocation/leave_allocation.js:237
 msgid "Select the Employee for which you want to allocate leaves."
 msgstr "Válassza ki azt az alkalmazottat, akinek szabadságot szeretne hozzárendelni."
@@ -9215,6 +9500,14 @@ msgstr "Válassza ki a munkavállaló által igényelni kívánt szabadság típ
 #: hrms/hr/doctype/leave_application/leave_application.js:345
 msgid "Select your Leave Approver i.e. the person who approves or rejects your leaves."
 msgstr "Válassza ki a Szabadságjóváhagyóját, azaz azt a személyt, aki jóváhagyja vagy elutasítja a szabadságait."
+
+#: hrms/hr/doctype/expense_claim/expense_claim.js:595
+msgid "Selected employee advance is not of employee {0}"
+msgstr ""
+
+#: hrms/hr/doctype/expense_claim/expense_claim.py:545
+msgid "Selected employee advance is not of employee {}"
+msgstr ""
 
 #. Label of the self_appraisal_tab (Tab Break) field in DocType 'Appraisal'
 #: hrms/hr/doctype/appraisal/appraisal.json
@@ -9282,6 +9575,10 @@ msgstr "Interjú-emlékeztető küldése"
 #: hrms/hr/doctype/hr_settings/hr_settings.json
 msgid "Send Leave Notification"
 msgstr "Szabadság-értesítés küldése"
+
+#: frontend/src/views/ForgotPassword.vue:45
+msgid "Send Reset Link"
+msgstr ""
 
 #. Label of the sender_copy (Link) field in DocType 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json
@@ -9618,6 +9915,12 @@ msgstr "Műszak eszközök"
 msgid "Shift Type"
 msgstr "Műszak típusa"
 
+#. Label of the shift_and_attendance_tab (Tab Break) field in DocType 'HR
+#. Settings'
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgid "Shift and Attendance"
+msgstr ""
+
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:39
 msgid "Shift assignments for {0} after {1} are already created. Please change {2} date to a date later than {3} {4}"
 msgstr "A(z) {0} műszakbeosztásai {1} után már létrehozásra kerültek. Kérjük, módosítsa a(z) {2} dátumát a(z) {3} {4} utáni dátumra"
@@ -9630,6 +9933,15 @@ msgstr "A műszak sikeresen frissítve lett erre: {0}."
 #: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
 msgid "Shifts"
 msgstr "Műszakok"
+
+#: hrms/hr/doctype/job_applicant/job_applicant.js:56
+msgid "Shortlist"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'Job Applicant'
+#: hrms/hr/doctype/job_applicant/job_applicant.json
+msgid "Shortlisted"
+msgstr ""
 
 #: hrms/hr/doctype/job_offer/job_offer.js:51
 msgid "Show Employee"
@@ -9705,12 +10017,6 @@ msgstr "Automatikus jelenlét kihagyása"
 #: hrms/payroll/doctype/salary_structure/salary_structure.py:359
 msgid "Skipping Salary Structure Assignment for the following employees, as Salary Structure Assignment records already exists against them. {0}"
 msgstr "Az alábbi alkalmazottak esetében a bérstruktúra-hozzárendelés kihagyásra kerül, mivel már léteznek hozzájuk tartozó bérstruktúra-hozzárendelési rekordok. {0}"
-
-#. Label of the source_and_rating_section (Section Break) field in DocType 'Job
-#. Applicant'
-#: hrms/hr/doctype/job_applicant/job_applicant.json
-msgid "Source and Rating"
-msgstr ""
 
 #: hrms/api/roster.py:137
 msgid "Source and target shifts cannot be the same"
@@ -10141,6 +10447,10 @@ msgstr "Elmélet"
 msgid "There are more holidays than working days this month."
 msgstr "Ebben a hónapban több a szabadnap, mint a munkanap."
 
+#: hrms/hr/doctype/attendance_request/attendance_request.py:87
+msgid "There are multiple shifts assigned to the employee for the same period. Please mention the shift"
+msgstr ""
+
 #: hrms/payroll/doctype/arrear/arrear.py:410
 msgid "There are no arrear differences between existing and new salary structure components."
 msgstr "A meglévő és az új bérstruktúra-összetevők között nincsenek hátralékos eltérések."
@@ -10385,6 +10695,11 @@ msgstr "Összes igényelt összeg"
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Total Claimed Amount (Company Currency)"
 msgstr "Összes igényelt összeg (vállalati pénznem)"
+
+#. Label of the ctc (Currency) field in DocType 'Salary Structure Assignment'
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
+msgid "Total Cost To Company (CTC)"
+msgstr ""
 
 #. Label of the lwp_days (Float) field in DocType 'Payroll Correction'
 #: hrms/payroll/doctype/payroll_correction/payroll_correction.json
@@ -10831,6 +11146,10 @@ msgstr "Utazás típusa"
 msgid "Type of Proof"
 msgstr "Igazolás típusa"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:349
+msgid "Unable to load leave allocation details right now."
+msgstr ""
+
 #: hrms/public/js/utils/index.js:208
 msgid "Unable to retrieve your location"
 msgstr "A helyzete nem határozható meg"
@@ -10974,6 +11293,10 @@ msgstr "Állapot frissítése"
 #: frontend/src/components/ExpenseTaxesTable.vue:118
 msgid "Update Tax"
 msgstr "Adó frissítése"
+
+#: hrms/hr/doctype/attendance_request/attendance_request.py:200
+msgid "Updated Status for Other Half from {0} to {1} for date {2} in the attendance record {3}"
+msgstr ""
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:183
 msgid "Updated status from {0} to {1} for date {2} in the attendance record {3}"
@@ -11126,6 +11449,10 @@ msgstr "Jármű szolgáltatási tétel"
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.js:22
 msgid "View Goals"
 msgstr "Célok megtekintése"
+
+#: hrms/hr/doctype/job_applicant/job_applicant.js:78
+msgid "View Job Offer"
+msgstr ""
 
 #: frontend/src/components/LeaveBalance.vue:14
 msgid "View Leave History"
@@ -11370,6 +11697,10 @@ msgstr "Csak JPG, PNG, PDF, TXT vagy Microsoft dokumentumokat tölthet fel."
 msgid "You cannot reverse more than the total LWP days {0}. You have already reversed {1} days for this employee."
 msgstr "Nem vonhatja vissza a teljes LWP-napok számát ({0}) meghaladóan. Ennél a munkavállalónál már {1} napot vont vissza."
 
+#: hrms/hr/doctype/shift_request/shift_request.py:165
+msgid "You do not have permission to change the Status of a Shift Request."
+msgstr ""
+
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:458
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:621
 msgid "You do not have permission to complete this action"
@@ -11399,6 +11730,10 @@ msgstr "Önnek nincsenek közelgő szabadnapjai"
 msgid "You have no upcoming shifts"
 msgstr "Önnek nincsenek közelgő műszakjai"
 
+#: hrms/public/js/templates/hierarchy_empty_state.html:9
+msgid "You haven't created a {0} for {1} yet."
+msgstr ""
+
 #: hrms/overrides/employee_master.py:83
 msgid "You may add additional details, if any, and submit the offer."
 msgstr "Szükség esetén további részleteket is megadhat, majd beküldheti az ajánlatot."
@@ -11415,9 +11750,17 @@ msgstr "Csak félnapos jelenléte volt ekkor: {}. Egész napos kompenzációs sz
 msgid "Your Interview session is rescheduled from {0} {1} - {2} to {3} {4} - {5}"
 msgstr "Az interjúja munkamenete {0} {1} – {2} időpontról {3} {4} – {5} időpontra lett áthelyezve"
 
+#: frontend/src/views/ChangePassword.vue:85
+msgid "Your password has been updated."
+msgstr ""
+
 #: frontend/src/views/Login.vue:22
 msgid "Your password has expired. Please reset your password to continue"
 msgstr "Jelszava lejárt. A folytatáshoz kérjük, állítsa vissza jelszavát"
+
+#: hrms/hr/doctype/attendance_request/attendance_request.py:69
+msgid "action"
+msgstr "művelet"
 
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py:121
 msgid "active"
@@ -11443,6 +11786,10 @@ msgstr "létrehozás/beküldés"
 msgid "created"
 msgstr "Létrehozva"
 
+#: hrms/hr/doctype/employee_advance/employee_advance.py:82
+msgid "here"
+msgstr "itt"
+
 #: frontend/src/views/Login.vue:46
 msgid "johndoe@mail.com"
 msgstr "johndoe@mail.com"
@@ -11464,10 +11811,6 @@ msgstr "feldolgozás"
 msgid "processed"
 msgstr "feldolgozva"
 
-#: hrms/www/jobs/index.html:122
-msgid "result"
-msgstr ""
-
 #: hrms/hr/doctype/attendance_request/attendance_request.py:68
 msgid "reason"
 msgstr "ok"
@@ -11484,9 +11827,9 @@ msgstr "Felülvizsgálatok"
 msgid "submitted"
 msgstr "benyújtva"
 
-#: hrms/payroll/doctype/salary_component/salary_component.py:139
-msgid "via Salary Component sync"
-msgstr "a bérelem szinkronizálásán keresztül"
+#: hrms/hr/page/organizational_chart/organizational_chart.js:30
+msgid "the selected company"
+msgstr ""
 
 #: hrms/payroll/doctype/salary_component/salary_component.py:187
 msgid "via Salary Component sync"
@@ -11671,33 +12014,6 @@ msgstr "{0}: {0}-tól, {1} típusú"
 #: frontend/src/components/ShiftRequestItem.vue:17
 msgid "{0}d"
 msgstr "{0} nap"
-
-#. Count format of shortcut in the Shift & Attendance Workspace
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
-msgid "{} "
-msgstr ""
-
-#. Count format of shortcut in the Recruitment Workspace
-#: hrms/hr/workspace/recruitment/recruitment.json
-msgid "{} Accepted"
-msgstr ""
-
-#. Count format of shortcut in the HR Workspace
-#: hrms/hr/workspace/hr/hr.json
-msgid "{} Active"
-msgstr ""
-
-#. Count format of shortcut in the Payroll Workspace
-#. Count format of shortcut in the Tax & Benefits Workspace
-#: hrms/payroll/workspace/payroll/payroll.json
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
-msgid "{} Draft"
-msgstr ""
-
-#. Count format of shortcut in the Expenses Workspace
-#: hrms/hr/workspace/expenses/expenses.json
-msgid "{} Unclaimed"
-msgstr ""
 
 #: hrms/hr/doctype/job_requisition/job_requisition.js:22
 msgid "{} {} open for this position."

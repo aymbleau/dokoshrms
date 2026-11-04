@@ -86,11 +86,18 @@ class LeaveAllocation(Document):
 		self.validate_back_dated_allocation()
 		self.validate_total_leaves_allocated()
 
+		if not self.flags.no_max_leaves_validation:
+			self.validate_leave_allocation_days()
+
 	def validate_leave_allocation_days(self):
-		max_leaves_allowed = frappe.db.get_value("Leave Type", self.leave_type, "max_leaves_allowed")
-		if max_leaves_allowed > 0:
+		max_leaves_allowed = frappe.get_cached_value("Leave Type", self.leave_type, "max_leaves_allowed")
+		# @dokos: a Leave Type with "Allow Over Allocation" also bypasses the max leaves cap (18292434d)
+		allow_over_allocation = frappe.get_cached_value(
+			"Leave Type", self.leave_type, "allow_over_allocation"
+		)
+		if max_leaves_allowed > 0 and not allow_over_allocation:
 			from_date, to_date = self.from_date, self.to_date
-			company = frappe.db.get_value("Employee", self.employee, "company")
+			company = frappe.get_cached_value("Employee", self.employee, "company")
 			for period in get_leave_period(self.from_date, self.to_date, company) or []:
 				if period.from_date <= getdate(self.from_date) and getdate(self.to_date) <= period.to_date:
 					from_date, to_date = period.from_date, period.to_date

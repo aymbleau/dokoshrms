@@ -1622,6 +1622,16 @@ msgstr "Yarar"
 msgid "Benefit Amount"
 msgstr "Yan Hak Tutarı"
 
+#. Label of a Workspace Sidebar Item
+#: hrms/workspace_sidebar/tax_&_benefits.json
+msgid "Benefit Application"
+msgstr ""
+
+#. Label of a Workspace Sidebar Item
+#: hrms/workspace_sidebar/tax_&_benefits.json
+msgid "Benefit Claim"
+msgstr ""
+
 #. Label of the employee_benefit_details_section (Section Break) field in
 #. DocType 'Employee Benefit Ledger'
 #: hrms/payroll/doctype/employee_benefit_ledger/employee_benefit_ledger.json
@@ -1895,9 +1905,9 @@ msgstr "Mazeret İzni"
 msgid "Cause of Grievance"
 msgstr "Şikayet Nedeni"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:105
-msgid "Changed the status from {0} to {1} and Status for Other Half to {2} via Attendance Request"
-msgstr "Devamlılık Talebi aracılığıyla durum {0} değerinden {1} değerine, diğer yarıya ait durum ise {2} olarak değiştirildi"
+#: hrms/hr/doctype/attendance_request/attendance_request.py:194
+msgid "Changed the Status for Other Half from {0} to {1} via Attendance Request as the status is Half Day"
+msgstr ""
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:173
 msgid "Changed the status from {0} to {1} and Status for Other Half to {2} via Attendance Request"
@@ -3487,9 +3497,15 @@ msgstr "Personel kendisine geri bildirim veremez. Bunun yerine {0} kullanın: {1
 msgid "Employees on Half Day HTML"
 msgstr "Yarım Gün Personel HTML"
 
-#: hrms/hr/doctype/hr_settings/hr_settings.py:81
-msgid "Employees will miss holiday reminders from {} until {}. <br> Do you want to proceed with this change?"
-msgstr "Personel, {} ile {} arasında tatil hatırlatıcılarını kaçıracak. <br> Bu değişiklikle devam etmek istiyor musunuz?"
+#. Label of a number card in the Leaves Workspace
+#: hrms/hr/workspace/leaves/leaves.json
+msgid "Employees on leave this month"
+msgstr ""
+
+#. Label of a number card in the Leaves Workspace
+#: hrms/hr/workspace/leaves/leaves.json
+msgid "Employees on leave today"
+msgstr ""
 
 #: hrms/hr/doctype/hr_settings/hr_settings.py:125
 msgid "Employees will miss holiday reminders from {} until {}. <br> Do you want to proceed with this change?"
@@ -3654,6 +3670,10 @@ msgstr "Dönem için tahsis etmek istediğiniz izin sayısını girin."
 #: hrms/payroll/doctype/salary_structure/salary_structure.json
 msgid "Enter yearly benefit amounts"
 msgstr "Yıllık yan hak tutarlarını girin"
+
+#: frontend/src/views/ForgotPassword.vue:22
+msgid "Enter your email address and we'll send you a link to reset your password."
+msgstr ""
 
 #: frontend/src/components/FormField.vue:40
 #: frontend/src/components/FormField.vue:52
@@ -4099,6 +4119,10 @@ msgstr "{0} ülkesinin varsayılanları silinemedi."
 #: hrms/api/__init__.py:796
 msgid "Failed to download PDF: {0}"
 msgstr "PDF indirilemedi: {0}"
+
+#: frontend/src/views/ForgotPassword.vue:83
+msgid "Failed to send reset link"
+msgstr ""
 
 #: hrms/hr/doctype/interview/interview.py:146
 msgid "Failed to send the Interview Reschedule notification. Please configure your email account."
@@ -5471,9 +5495,17 @@ msgstr "Geçersiz Bordro Borç Hesabı. Hesap para birimi {0} veya {1} olmalıd�
 msgid "Invalid Shift Times"
 msgstr "Geçersiz Vardiya Saatleri"
 
+#: hrms/api/roster.py:31
+msgid "Invalid employee filter: {0}"
+msgstr ""
+
 #: hrms/hr/doctype/expense_claim/expense_claim.py:883
 msgid "Invalid parameters provided. Please pass the required arguments."
 msgstr "Geçersiz parametreler sağlandı. Lütfen gerekli argümanları iletin."
+
+#: hrms/api/roster.py:40
+msgid "Invalid shift filter: {0}"
+msgstr ""
 
 #. Option for the 'Status' (Select) field in DocType 'Employee Grievance'
 #: hrms/hr/doctype/employee_grievance/employee_grievance.json
@@ -5632,11 +5664,6 @@ msgstr ""
 #: hrms/hr/web_form/job_application/job_application.json
 msgid "Job Application"
 msgstr "İş Başvurusu"
-
-#. Label of the job_application_route (Data) field in DocType 'Job Opening'
-#: hrms/hr/doctype/job_opening/job_opening.json
-msgid "Job Application Route"
-msgstr "İş Başvuru Yolu"
 
 #. Label of the job_description_tab (Tab Break) field in DocType 'Job
 #. Requisition'
@@ -6747,6 +6774,10 @@ msgstr "Eksik Maaş Bileşenleri"
 msgid "Missing Tax Slab"
 msgstr "Vergi dilimi eksik"
 
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:313
+msgid "Missing value for filters"
+msgstr ""
+
 #. Label of the mode_of_travel (Select) field in DocType 'Travel Itinerary'
 #: hrms/hr/doctype/travel_itinerary/travel_itinerary.json
 msgid "Mode of Travel"
@@ -7352,6 +7383,10 @@ msgstr "Açık & Onaylandı"
 msgid "Open Feedback"
 msgstr "Geri bildirimi aç"
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:417
+msgid "Open Full Form"
+msgstr ""
+
 #: hrms/hr/doctype/leave_application/leave_application_email_template.html:30
 msgid "Open Now"
 msgstr "Şimdi Açık"
@@ -7867,6 +7902,10 @@ msgstr "Bordro tarihi, çalışanların işe giriş işlemleri az olamaz."
 msgid "Payroll date cannot be in the past. This is to ensure that claims are made for the current or future payroll cycles."
 msgstr "Bordro tarihi geçmişte olamaz. Bu, taleplerin mevcut veya gelecekteki bordro döngüleri için yapılmasını sağlamaya yöneliktir."
 
+#: hrms/payroll/doctype/additional_salary/additional_salary.py:146
+msgid "Payroll date is mandatory for non-recurring type additional salaries."
+msgstr ""
+
 #. Description of the 'Pending Amount' (Currency) field in DocType 'Employee
 #. Advance'
 #: hrms/hr/doctype/employee_advance/employee_advance.json
@@ -7936,10 +7975,6 @@ msgstr "Lütfen Önce Firma Seçin"
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:907
 msgid "Please assign a Salary Structure for Employee {0} applicable from or before {1} first"
 msgstr "Lütfen önce {1} tarihinde veya öncesinden geçerli olacak şekilde {0} çalışanı için bir Maaş Yapısı atayın."
-
-#: hrms/hr/doctype/attendance_request/attendance_request.py:41
-msgid "Please check if employee is on leave or attendance with the same status exists for selected day(s)."
-msgstr ""
 
 #: hrms/templates/emails/training_event.html:17
 msgid "Please confirm once you have completed your training"
@@ -8104,6 +8139,10 @@ msgstr "Lütfen {0} Şirketindeki Basic ve HRA bileşenlerini ayarlayın."
 msgid "Please set Earning Component for Leave type: {0}."
 msgstr "Lütfen İzin Türü {0} için Kazanç Bileşenini ayarlayın."
 
+#: hrms/hr/doctype/leave_application/leave_application_calendar.js:494
+msgid "Please set Leave Approver for the Employee: {0}"
+msgstr ""
+
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:587
 msgid "Please set Payroll based on in Payroll settings"
 msgstr "Lütfen Bordro ayarlarına göre Bordro ayarı"
@@ -8120,6 +8159,10 @@ msgstr "Lütfen 90 günden az bir tarih aralığı ayarlayın."
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:403
 msgid "Please set account in Salary Component {0}"
 msgstr "Lütfen Maaş Bileşeni {0} için bir hesap ayarlayın."
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:54
+msgid "Please set cost to company(CTC) for employee {0} in the {1}"
+msgstr ""
 
 #: hrms/hr/doctype/leave_application/leave_application.py:712
 msgid "Please set default template for Leave Approval Notification in HR Settings."
@@ -8173,6 +8216,10 @@ msgstr "Lütfen {1} personeli için {0} ayarlayın."
 #: hrms/hr/doctype/department_approver/department_approver.py:98
 msgid "Please set {0} for the Employee: {1}"
 msgstr "Lütfen personel {1} için {0} ayarlayın."
+
+#: hrms/payroll/report/employee_ctc_break_up/employee_ctc_break_up.py:312
+msgid "Please set {0} to get CTC report"
+msgstr ""
 
 #: hrms/hr/doctype/shift_type/shift_type.js:21
 #: hrms/hr/doctype/shift_type/shift_type.js:26
@@ -9225,6 +9272,10 @@ msgstr "{1} tarihi için {0} personeline Maaş Yapısı atanmamış"
 msgid "Salary Structure {0} does not belong to company {1}"
 msgstr "{0} maaş yapısı {1} şirketine ait değil"
 
+#: hrms/payroll/report/employee_ctc_break_up/employee_profile_card.html:106
+msgid "Salary Structure: "
+msgstr "Maaş Yapısı: "
+
 #: hrms/payroll/doctype/salary_component/salary_component.js:150
 msgid "Salary Structures updated successfully"
 msgstr "Maaş Yapıları başarıyla güncellendi"
@@ -9314,9 +9365,9 @@ msgstr "Puanlar"
 msgid "Search for Jobs"
 msgstr "İş Ara"
 
-#: hrms/hr/doctype/overtime_type/overtime_type.py:16
-msgid "Select Applicable Components for Overtime Type"
-msgstr "Fazla Mesai Türü için Geçerli Bileşenleri Seçin"
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:73
+msgid "See CTC Break-up"
+msgstr ""
 
 #: hrms/hr/doctype/overtime_type/overtime_type.py:40
 msgid "Select Applicable Components for Overtime Type"
@@ -9840,9 +9891,11 @@ msgstr "Vardiya Araçları"
 msgid "Shift Type"
 msgstr "Vardiya Türü"
 
-#: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:21
-msgid "Shift assignments for {0} after {1} are already created. Please change {2} date to a date later than {3} {4}"
-msgstr "{1} sonrası {0} için vardiya atamaları zaten oluşturulmuş. Lütfen {2} tarihini {3} {4} tarihinden sonraki bir tarihe değiştirin"
+#. Label of the shift_and_attendance_tab (Tab Break) field in DocType 'HR
+#. Settings'
+#: hrms/hr/doctype/hr_settings/hr_settings.json
+msgid "Shift and Attendance"
+msgstr ""
 
 #: hrms/hr/doctype/shift_schedule_assignment/shift_schedule_assignment.py:39
 msgid "Shift assignments for {0} after {1} are already created. Please change {2} date to a date later than {3} {4}"
@@ -10370,9 +10423,9 @@ msgstr "Teori"
 msgid "There are more holidays than working days this month."
 msgstr "Bu aylık çalışma günlerinden daha fazla tatil vardır."
 
-#: hrms/payroll/doctype/arrear/arrear.py:384
-msgid "There are no arrear differences between existing and new salary structure components."
-msgstr "Mevcut ve yeni maaş yapısı bileşenleri arasında geriye dönük ödeme farkı bulunmamaktadır."
+#: hrms/hr/doctype/attendance_request/attendance_request.py:87
+msgid "There are multiple shifts assigned to the employee for the same period. Please mention the shift"
+msgstr ""
 
 #: hrms/payroll/doctype/arrear/arrear.py:410
 msgid "There are no arrear differences between existing and new salary structure components."
@@ -10618,6 +10671,11 @@ msgstr "Toplam İade Alınan Tutar"
 #: hrms/hr/doctype/expense_claim/expense_claim.json
 msgid "Total Claimed Amount (Company Currency)"
 msgstr "Toplam Talep Edilen Tutar (Şirket Para Birimi)"
+
+#. Label of the ctc (Currency) field in DocType 'Salary Structure Assignment'
+#: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.json
+msgid "Total Cost To Company (CTC)"
+msgstr ""
 
 #. Label of the lwp_days (Float) field in DocType 'Payroll Correction'
 #: hrms/payroll/doctype/payroll_correction/payroll_correction.json
@@ -11212,9 +11270,9 @@ msgstr "Durumu Güncelle"
 msgid "Update Tax"
 msgstr "Vergiyi Güncelle"
 
-#: hrms/hr/doctype/attendance_request/attendance_request.py:115
-msgid "Updated status from {0} to {1} for date {2} in the attendance record {3}"
-msgstr "{2} tarihi için devamlılık kaydı {3} içinde durum {0} değerinden {1} değerine güncellendi"
+#: hrms/hr/doctype/attendance_request/attendance_request.py:200
+msgid "Updated Status for Other Half from {0} to {1} for date {2} in the attendance record {3}"
+msgstr ""
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:183
 msgid "Updated status from {0} to {1} for date {2} in the attendance record {3}"
@@ -11615,6 +11673,10 @@ msgstr "Sadece JPG, PNG, PDF, TXT veya Microsoft belgelerini yükleyebilirsiniz.
 msgid "You cannot reverse more than the total LWP days {0}. You have already reversed {1} days for this employee."
 msgstr "Toplam LWP günü olan {0} değerinden fazlasını geri alamazsınız. Bu personel için zaten {1} gün geri aldınız."
 
+#: hrms/hr/doctype/shift_request/shift_request.py:165
+msgid "You do not have permission to change the Status of a Shift Request."
+msgstr ""
+
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:458
 #: hrms/hr/doctype/leave_allocation/leave_allocation.py:621
 msgid "You do not have permission to complete this action"
@@ -11644,6 +11706,10 @@ msgstr "Yaklaşan tatiliniz bulunmamaktadır"
 msgid "You have no upcoming shifts"
 msgstr "Yaklaşan vardiyanız bulunmamaktadır"
 
+#: hrms/public/js/templates/hierarchy_empty_state.html:9
+msgid "You haven't created a {0} for {1} yet."
+msgstr ""
+
 #: hrms/overrides/employee_master.py:83
 msgid "You may add additional details, if any, and submit the offer."
 msgstr "Varsa ek bilgilerinizi ekleyip teklifinizi kaydedebilirsiniz."
@@ -11659,6 +11725,10 @@ msgstr "{} günü yalnızca Yarım Gün için hazır bulundunuz. Tam gün telafi
 #: hrms/hr/doctype/interview/interview.py:133
 msgid "Your Interview session is rescheduled from {0} {1} - {2} to {3} {4} - {5}"
 msgstr "Görüşme oturumunuz {0} {1} - {2} tarihinden {3} {4} - {5} tarihine ertelenmiştir"
+
+#: frontend/src/views/ChangePassword.vue:85
+msgid "Your password has been updated."
+msgstr ""
 
 #: frontend/src/views/Login.vue:22
 msgid "Your password has expired. Please reset your password to continue"
@@ -11692,9 +11762,9 @@ msgstr "oluştur/gönder"
 msgid "created"
 msgstr "oluşturdu"
 
-#: frontend/src/views/Login.vue:16
-msgid "johndoe@mail.com"
-msgstr "johndoe@mail.com"
+#: hrms/hr/doctype/employee_advance/employee_advance.py:82
+msgid "here"
+msgstr ""
 
 #: frontend/src/views/Login.vue:46
 msgid "johndoe@mail.com"
@@ -11716,10 +11786,6 @@ msgstr "işle"
 #: hrms/public/js/utils/index.js:135
 msgid "processed"
 msgstr "işlendi"
-
-#: hrms/www/jobs/index.html:122
-msgid "result"
-msgstr "sonuç"
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:68
 msgid "reason"

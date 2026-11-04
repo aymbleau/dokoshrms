@@ -183,6 +183,20 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		if self.flags.ignore_permissions:
 			return
 
+		# @dokos: Manager decision workflow (FE-16, df347521d). `_decide_request()` runs
+		# `_assert_can_approve()` first, which authorises the caller against the employee's
+		# hierarchy scope, and only then sets this flag. It stands the ownership check below
+		# down without touching a single Frappe permission, so the "did you authorise the
+		# caller?" question stays with the endpoint and this validation keeps only its
+		# business meaning. The Manager role holds no Expense Claim DocPerm, so upstream's
+		# can_claim_for_others() alone would refuse it.
+		#
+		# `not self.is_new()` is the safety rail: the flag can only ever apply to a claim
+		# that already exists, so it cannot be used to insert a claim on somebody else's
+		# behalf, even if a future caller sets it more carelessly than the endpoint does.
+		if self.flags.ignore_employee_scope and not self.is_new():
+			return
+
 		if employee_user != frappe.session.user and not self.can_claim_for_others():
 			frappe.throw(
 				_("You are not allowed to create or modify an Expense Claim for Employee {0}").format(

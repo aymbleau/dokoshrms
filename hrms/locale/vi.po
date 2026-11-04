@@ -875,6 +875,10 @@ msgstr "Phân bổ hàng năm đã vượt quá"
 msgid "Annual Salary"
 msgstr "Lương hàng năm"
 
+#: hrms/setup.py:410
+msgid "Annual Salary"
+msgstr "Lương hàng năm"
+
 #. Label of the annual_taxable_amount (Currency) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "Annual Taxable Amount"
@@ -1265,6 +1269,11 @@ msgstr "Đang phân bổ cấu trúc..."
 #: hrms/payroll/doctype/salary_structure/salary_structure.py:290
 msgid "Assigning Structures..."
 msgstr "Đang Phân Bổ Cấu Trúc..."
+
+#. Label of the from_date (Date) field in DocType 'Holiday List Assignment'
+#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
+msgid "Assignment Starts From"
+msgstr "Phân bổ bắt đầu từ"
 
 #. Label of the assignment_based_on (Select) field in DocType 'Leave Policy
 #. Assignment'
@@ -4017,6 +4026,10 @@ msgstr "Không thể thiết lập mặc định cho quốc gia {0}."
 msgid "Failed to submit some leave policy assignments:"
 msgstr "Không thể gửi một số phân bổ chính sách nghỉ phép:"
 
+#: frontend/src/views/ChangePassword.vue:94
+msgid "Failed to update password"
+msgstr "Không cập nhật được mật khẩu"
+
 #: hrms/hr/doctype/interview/interview.py:239
 msgid "Failed to update the Job Applicant status"
 msgstr "Không thể cập nhật trạng thái Ứng viên"
@@ -5260,6 +5273,10 @@ msgstr "Loại phỏng vấn"
 msgid "Interview: {0} Rescheduled"
 msgstr "Phỏng vấn: {0} đã được đổi lịch"
 
+#: hrms/hr/doctype/interview/interview.py:132
+msgid "Interview: {0} Rescheduled"
+msgstr "Phỏng vấn: {0} đã được đổi lịch"
+
 #. Name of a role
 #. Label of the interviewer (Link) field in DocType 'Interview Detail'
 #. Label of the interviewer (Link) field in DocType 'Interview Feedback'
@@ -6119,6 +6136,11 @@ msgstr "Nghỉ phép không thể được phân bổ trước {0}, vì số dư
 #: hrms/hr/doctype/leave_application/leave_application.py:286
 msgid "Leave cannot be applied/cancelled before {0}, as leave balance has already been carry-forwarded in the future leave allocation record {1}"
 msgstr "Nghỉ phép không thể được nộp/hủy trước {0}, vì số dư nghỉ phép đã được cộng dồn trong bản ghi phân bổ nghỉ phép tương lai {1}"
+
+#. Label of the is_optional_leave (Check) field in DocType 'Leave Type'
+#: hrms/hr/doctype/leave_type/leave_type.json
+msgid "Leave for optional holiday"
+msgstr "Nghỉ phép cho ngày lễ tùy chọn"
 
 #: hrms/hr/doctype/leave_application/leave_application.py:557
 msgid "Leave of type {0} cannot be longer than {1}."

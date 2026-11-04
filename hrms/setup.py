@@ -30,9 +30,6 @@ def after_install():
 	if is_new_hr_site():
 		set_hrms_as_default_app()
 
-	if is_new_hr_site():
-		set_hrms_as_default_app()
-
 
 def before_uninstall():
 	delete_custom_fields(get_custom_fields())

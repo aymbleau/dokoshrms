@@ -875,6 +875,10 @@ msgstr "เกินการจัดสรรประจำปี"
 msgid "Annual Salary"
 msgstr "เงินเดือนประจำปี"
 
+#: hrms/setup.py:410
+msgid "Annual Salary"
+msgstr "เงินเดือนประจำปี"
+
 #. Label of the annual_taxable_amount (Currency) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json
 msgid "Annual Taxable Amount"
@@ -1265,6 +1269,11 @@ msgstr "กำลังมอบหมายโครงสร้าง..."
 #: hrms/payroll/doctype/salary_structure/salary_structure.py:290
 msgid "Assigning Structures..."
 msgstr "กำลังมอบหมายโครงสร้าง..."
+
+#. Label of the from_date (Date) field in DocType 'Holiday List Assignment'
+#: hrms/hr/doctype/holiday_list_assignment/holiday_list_assignment.json
+msgid "Assignment Starts From"
+msgstr "การบ้านเริ่มต้นจาก"
 
 #. Label of the assignment_based_on (Select) field in DocType 'Leave Policy
 #. Assignment'
@@ -3419,6 +3428,11 @@ msgstr "พนักงานไม่สามารถให้ข้อเส
 msgid "Employees on Half Day HTML"
 msgstr "พนักงานที่ทำงานครึ่งวัน HTML"
 
+#. Label of a number card in the Leaves Workspace
+#: hrms/hr/workspace/leaves/leaves.json
+msgid "Employees on leave today"
+msgstr "พนักงานที่ลาวันนี้"
+
 #: hrms/hr/doctype/hr_settings/hr_settings.py:125
 msgid "Employees will miss holiday reminders from {} until {}. <br> Do you want to proceed with this change?"
 msgstr "พนักงานจะไม่ได้รับการแจ้งเตือนวันหยุดจาก {} ถึง {} <br> คุณต้องการดำเนินการเปลี่ยนแปลงนี้หรือไม่?"
@@ -5255,6 +5269,10 @@ msgstr "ประเภทการสัมภาษณ์"
 #: hrms/hr/doctype/interview/interview.py:103
 msgid "Interview: {0} Rescheduled"
 msgstr "การสัมภาษณ์: {0} ถูกเลื่อน"
+
+#: hrms/hr/doctype/interview/interview.py:79
+msgid "Interview Type {0} is only for Designation {1}. Job Applicant has applied for the role {2}"
+msgstr ""
 
 #: hrms/hr/doctype/interview/interview.py:132
 msgid "Interview: {0} Rescheduled"
@@ -7923,6 +7941,10 @@ msgstr "โปรดตั้งค่าแม่แบบเริ่มต้
 msgid "Please set default template for Leave Status Notification in HR Settings."
 msgstr "โปรดตั้งค่าแม่แบบเริ่มต้นสำหรับการแจ้งเตือนสถานะการลาในการตั้งค่า HR"
 
+#: hrms/hr/doctype/employee_advance/employee_advance.py:81
+msgid "Please set the Advance Account {0} or in {1}"
+msgstr "กรุณาตั้งค่าบัญชีล่วงหน้าได้ที่ {0} หรือที่ {1}"
+
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.py:162
 msgid "Please set the Appraisal Template for all the {0} or select the template in the Employees table below."
 msgstr "โปรดตั้งค่าแม่แบบการประเมินผลสำหรับ {0} ทั้งหมดหรือเลือกแม่แบบในตารางพนักงานด้านล่าง"
@@ -9714,12 +9736,6 @@ msgstr "ข้ามการบันทึกการเข้างานอ
 msgid "Skipping Salary Structure Assignment for the following employees, as Salary Structure Assignment records already exists against them. {0}"
 msgstr "ข้ามการกำหนดโครงสร้างเงินเดือนสำหรับพนักงานต่อไปนี้ เนื่องจากมีบันทึกการกำหนดโครงสร้างเงินเดือนอยู่แล้ว {0}"
 
-#. Label of the source_and_rating_section (Section Break) field in DocType 'Job
-#. Applicant'
-#: hrms/hr/doctype/job_applicant/job_applicant.json
-msgid "Source and Rating"
-msgstr ""
-
 #: hrms/api/roster.py:137
 msgid "Source and target shifts cannot be the same"
 msgstr "กะต้นทางและเป้าหมายไม่สามารถเป็นกะเดียวกันได้"
@@ -11433,6 +11449,10 @@ msgstr "การสัมภาษณ์ของคุณถูกเลื่
 msgid "Your password has expired. Please reset your password to continue"
 msgstr "รหัสผ่านของคุณหมดอายุแล้ว โปรดรีเซ็ตรหัสผ่านเพื่อดำเนินการต่อ"
 
+#: hrms/hr/doctype/attendance_request/attendance_request.py:69
+msgid "action"
+msgstr "การดำเนินการ"
+
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py:121
 msgid "active"
 msgstr "ใช้งาน"
@@ -11477,10 +11497,6 @@ msgstr "ประมวลผล"
 #: hrms/public/js/utils/index.js:135
 msgid "processed"
 msgstr "ประมวลผลแล้ว"
-
-#: hrms/www/jobs/index.html:122
-msgid "result"
-msgstr ""
 
 #: hrms/hr/doctype/attendance_request/attendance_request.py:68
 msgid "reason"
