@@ -272,9 +272,7 @@ def remind_missing_document(employee: str, document_type: str) -> dict:
 			title=_("Invalid Document Type"),
 		)
 
-	still_missing = {
-		row["document_type"] for row in get_missing_mandatory_documents(employee)
-	}
+	still_missing = {row["document_type"] for row in get_missing_mandatory_documents(employee)}
 	if document_type not in still_missing:
 		return {"status": "already_filed"}
 
@@ -288,7 +286,7 @@ def remind_missing_document(employee: str, document_type: str) -> dict:
 		message=_(
 			"The mandatory document “{0}” is missing from your file. "
 			"Please upload it from your documents area: {1}"
-		).format(document_type, frappe.utils.get_url("/documents")),
+		).format(document_type, frappe.utils.get_url("/dokosrh/documents")),
 		reference_doctype="Employee Document",
 	)
 
