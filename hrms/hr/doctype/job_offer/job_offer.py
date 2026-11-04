@@ -19,6 +19,8 @@ from frappe.utils import (
 	split_emails,
 )
 
+from hrms import get_region
+
 
 class JobOffer(Document):
 	# begin: auto-generated types
@@ -362,7 +364,9 @@ def get_breakup_rows(assignment, periods: int, total_ctc: float) -> list[dict]:
 	breakup.append(row(_("Gross Pay"), gross, 1))
 	breakup += [row(r.salary_component, flt(r.default_amount), 0) for r in employer_contributions]
 	breakup.append(row(_("Total Cost to Company (CTC)"), flt(total_ctc) / periods, 1))
-	breakup.append(row(_("Take Home* (Income Tax applicable as per IT Act)"), gross - deductions, 1))
+	# @dokos: the take-home row refers to the Indian Income Tax Act, so it only applies to Indian companies
+	if get_region(assignment.company) == "India":
+		breakup.append(row(_("Take Home* (Income Tax applicable as per IT Act)"), gross - deductions, 1))
 
 	return breakup
 
