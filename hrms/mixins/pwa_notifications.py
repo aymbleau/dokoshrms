@@ -1,7 +1,8 @@
 # Copyright (c) 2023, Frappe Technologies Pvt. Ltd. and contributors
 # For license information, please see license.txt
 import frappe
-from frappe import bold
+from frappe import _, bold
+from frappe.translate import get_user_lang
 
 
 class PWANotificationsMixin:
@@ -24,7 +25,11 @@ class PWANotificationsMixin:
 			notification.from_user = from_user
 			notification.to_user = to_user
 
-			notification.message = f"{bold('Your')} {bold(self.doctype)} {self.name} has been {bold(status)} by {bold(from_user_name)}"
+			# @dokos: translate the message in the recipient's language, not the sender's
+			lang = get_user_lang(to_user)
+			notification.message = _("Your {0} {1} has been {2} by {3}", lang=lang).format(
+				bold(_(self.doctype, lang=lang)), self.name, bold(_(status, lang=lang)), bold(from_user_name)
+			)
 
 			notification.reference_document_type = self.doctype
 			notification.reference_document_name = self.name
@@ -39,8 +44,10 @@ class PWANotificationsMixin:
 			return
 
 		notification = frappe.new_doc("PWA Notification")
-		notification.message = (
-			f"{bold(self.employee_name)} raised a new {bold(self.doctype)} for approval: {self.name}"
+		# @dokos: translate the message in the recipient's language, not the sender's
+		lang = get_user_lang(to_user)
+		notification.message = _("{0} raised a new {1} for approval: {2}", lang=lang).format(
+			bold(self.employee_name), bold(_(self.doctype, lang=lang)), self.name
 		)
 		notification.from_user = from_user
 		notification.to_user = to_user
