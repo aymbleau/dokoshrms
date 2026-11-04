@@ -67,6 +67,10 @@ Employee dashboard (overrides/dashboard_overrides.py)
 Package metadata
 - hrms.__version__ stays on the fork's 3.x line; upstream release-bump commits carry a 16.x
   version that must not be replayed onto the fork  -> HERE (TestForkVersionLineDokos)
+- hooks.py branding: required_apps = ["erpnext"] (not "frappe/erpnext"), the GitLab
+  source_link and the Dokos HR logo / "HR" title on the apps screen. Release-merge ports
+  resolved with -Xtheirs put the Frappe HR values back (ddbf6e9b1, then MR !3124)
+  -> HERE (TestForkBrandingHooksDokos)
 
 patches.txt
 - The trailing `#@dokos` block registers fork-only migrations (hide payroll for France,
@@ -459,6 +463,23 @@ class TestForkVersionLineDokos(FrappeTestCase):
 			major, "16", f"hrms.__version__ was clobbered with an upstream version: {hrms.__version__}"
 		)
 
+
+class TestForkBrandingHooksDokos(FrappeTestCase):
+	"""@dokos: hooks.py carries the fork's identity. Upstream release merges replayed with
+	-Xtheirs rewrite it to Frappe HR (required_apps "frappe/erpnext", GitHub source link,
+	frappe-hr-logo.svg, "Frappe HR" title), which points the apps screen at a logo the fork
+	does not ship and declares a dependency name Dokos Cloud cannot resolve."""
+
+	def test_hooks_keep_dokos_branding(self):
+		from hrms import hooks
+
+		self.assertEqual(hooks.required_apps, ["erpnext"])
+		self.assertIn("gitlab.com/dokos/hrms", hooks.source_link)
+		self.assertEqual(hooks.app_logo_url, "/assets/hrms/images/dokos-hr-logo.svg")
+
+		apps_screen = hooks.add_to_apps_screen[0]
+		self.assertEqual(apps_screen["logo"], "/assets/hrms/images/dokos-hr-logo.svg")
+		self.assertEqual(apps_screen["title"], "HR")
 
 class TestProcessExpiredAllocationDokos(FrappeTestCase):
 	"""@dokos: process_expired_allocation's expiry query carries three fork specificities that

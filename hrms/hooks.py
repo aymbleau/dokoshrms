@@ -4,6 +4,8 @@ app_publisher = "Frappe Technologies Pvt. Ltd."
 app_description = "Modern HR and Payroll Software"
 app_email = "contact@frappe.io"
 app_license = "GNU General Public License (v3)"
+# @dokos: fork branding and dependency. Upstream ports rewrite these to frappe/erpnext,
+# github.com/frappe/hrms and the Frappe HR logo (ddbf6e9b1, MR !3124).
 required_apps = ["erpnext"]
 source_link = "http://gitlab.com/dokos/hrms"
 app_logo_url = "/assets/hrms/images/dokos-hr-logo.svg"
