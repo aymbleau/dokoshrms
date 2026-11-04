@@ -772,9 +772,9 @@ frappe.ui.form.on("Expense Taxes and Charges", {
 			if (frm.doc.tax_included) {
 				// TVA incluse : calcul du montant de la TVA à partir du montant TTC
 				child.tax_amount = flt(
-					frm.doc.total_sanctioned_amount
-					- (frm.doc.total_sanctioned_amount / (1 + flt(child.rate) / 100)),
-					child.precision("tax_amount"),
+					frm.doc.total_sanctioned_amount -
+						frm.doc.total_sanctioned_amount / (1 + flt(child.rate) / 100),
+					precision("tax_amount", child),
 				);
 			} else {
 				child.tax_amount = flt(frm.doc.total_sanctioned_amount) * (flt(child.rate) / 100);
