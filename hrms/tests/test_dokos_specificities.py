@@ -89,6 +89,13 @@ hooks.py doc_events
   ft-pr-4928 rewriting the doc_events dict, and by ft-pr-4912 replacing the Company entry
   with upstream's set_expense_claim_type_accounts  -> HERE (TestDocEventsHooksDokos)
 
+HR Setup sidebar (navigation)
+- The HR Setup Sidebar fixture (hrms/hr_setup/sidebar/hr_setup/hr_setup.json), the one the
+  dock opens, keeps an « Integrations » section with the PayFit link (Payfit Connection).
+  The per-module Sidebar fixtures (e149a6691) replaced the legacy Workspace Sidebar, and the
+  PayFit commit 063779a62 only added the link to the legacy file
+  -> HERE (TestHRSetupSidebarPayfitDokos)
+
 Organizational Chart
 - The empty-state Add Employee action requires Employee create permission
   -> inline // @dokos in hrms/hr/page/organizational_chart/organizational_chart.vue
@@ -1519,3 +1526,18 @@ class TestApprovalsRouteAllowsExpenseApprover(FrappeTestCase):
 		guard = re.search(r"if \(to\.meta\?\.requiresApprover\) \{[\s\S]*?\n\s*\}", content)
 		self.assertIsNotNone(guard, "The requiresApprover route guard is missing from router.js")
 		self.assertIn('"Expense Approver"', guard.group(0))
+
+
+class TestHRSetupSidebarPayfitDokos(FrappeTestCase):
+	"""@dokos: the HR Setup Sidebar fixture keeps the PayFit link in an Integrations section."""
+
+	def test_hr_setup_sidebar_links_payfit(self):
+		path = os.path.join(
+			os.path.dirname(hrms.__file__), "hr_setup", "sidebar", "hr_setup", "hr_setup.json"
+		)
+		with open(path) as f:
+			items = json.load(f)["items"]
+		labels = [item["label"] for item in items]
+		self.assertIn("Integrations", labels)
+		self.assertIn("Payfit Connection", [item.get("link_to") for item in items])
+		self.assertLess(labels.index("Integrations"), labels.index("PayFit"))
