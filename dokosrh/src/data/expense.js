@@ -63,6 +63,10 @@ export const claimLines = createResource({
 	auto: false,
 });
 
+export const submitExpenseClaim = createResource({
+	url: "hrms.api.dokosrh.submit_expense_claim_for_approval",
+});
+
 /*
  * FE-12 create/update, sent as multipart.
  *
@@ -86,6 +90,7 @@ async function postClaim(method, params, originalExpenses) {
 		body.append("expense_approver", params.expense_approver);
 	}
 	if (params.cost_center) body.append("cost_center", params.cost_center);
+	if (params.save_draft) body.append("save_draft", "1");
 
 	// Use originalExpenses (with receipt_file) for multipart upload
 	originalExpenses.forEach((row, idx) => {
@@ -105,7 +110,7 @@ async function postClaim(method, params, originalExpenses) {
 	if (!response.ok || data.exc) {
 		throw new Error(claimErrorMessage(data));
 	}
-	return data;
+	return data.message;
 }
 
 // A bare `raise frappe.PermissionError` carries no message; reporting

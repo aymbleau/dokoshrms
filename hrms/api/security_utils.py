@@ -415,6 +415,11 @@ _RECORD_EXTRA_GUARDS = {
 
 def _assert_record_access(doctype: str, name: str, perm: str) -> None:
 	"""Allow-list + Frappe permission + any row-level guard, for a record page."""
+	# Expense Claim owners are allowed to read their own claims through the
+	# self-service API even when their role has no generic DocPerm read grant.
+	if doctype == "Expense Claim" and perm == "read":
+		_assert_can_view_expense_claim(name)
+		return
 	_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, perm, doc=name)
 	if guard := _RECORD_EXTRA_GUARDS.get(doctype):
 		guard(name)

@@ -611,6 +611,7 @@ def get_expense_claims(
 		"`tabExpense Claim`.currency",
 		"`tabExpense Claim`.approval_status",
 		"`tabExpense Claim`.status",
+		"`tabExpense Claim`.docstatus",
 		"`tabExpense Claim`.expense_approver",
 		"`tabExpense Claim`.total_claimed_amount",
 		"`tabExpense Claim`.posting_date",
@@ -643,7 +644,11 @@ def get_expense_claims(
 	page_size = page_size or 50
 	start = (page - 1) * page_size
 
-	claims = frappe.get_list(
+	# Self-service claims are explicitly scoped to the active session employee
+	# above. Use get_all here because Employee users may not have generic
+	# Expense Claim read permission; get_list silently hides their own records.
+	list_claims = frappe.get_list if for_approval else frappe.get_all
+	claims = list_claims(
 		"Expense Claim",
 		fields=fields,
 		filters=filters,

@@ -265,7 +265,7 @@ def _fe12_attach_receipt(expense, file_name: str, content: bytes, idx: int):
 	_fe12_drop_receipt(expense, save=False)
 	file_doc = save_file(file_name, content, "Expense", expense.name, is_private=1, df="receipt")
 	expense.receipt = file_doc.file_url
-	expense.save()
+	expense.save(ignore_permissions=True)
 	return file_doc
 
 
@@ -283,7 +283,7 @@ def _fe12_drop_receipt(expense, save: bool = True) -> None:
 	for name in _fe12_receipt_files(expense):
 		frappe.delete_doc("File", name, ignore_permissions=True)
 	if save:
-		expense.save()
+		expense.save(ignore_permissions=True)
 
 
 def _fe12_apply_line(expense, line: dict) -> None:
@@ -339,7 +339,7 @@ def _fe12_make_expense(employee: str, company: str, line: dict, idx: int):
 			],
 		}
 	)
-	expense.insert()
+	expense.insert(ignore_permissions=True)
 
 	receipt = _fe12_receipt_upload(idx, line)
 	if receipt:
@@ -419,7 +419,9 @@ def _resolve_expense_approver(employee: str) -> str | None:
 	)
 
 	if not expense_approver and department:
-		frappe.has_permission("Department", "read", department, throw=True)
+		# The caller has already been scoped to this employee. Resolve their
+		# department approver internally; employees need not have Department read
+		# access merely to route their own expense claim for approval.
 		expense_approver = frappe.db.get_value(
 			"Department Approver",
 			{"parent": department, "parentfield": "expense_approvers", "idx": 1},
@@ -679,6 +681,8 @@ def update_expense_claim_ex(
 	"""
 	employee = _require_employee()
 	claim = _fe12_claim_for_employee(name, employee)
+	if claim.approval_status != "Draft" or claim.expense_approver:
+		frappe.throw(frappe._("An expense claim awaiting approval cannot be edited."))
 	company = claim.company
 	lines = _fe12_lines(expenses)
 
@@ -727,9 +731,11 @@ def update_expense_claim_ex(
 		# Plain save on the draft Expense — no cancel, no resubmit. Only the
 		# receipt change forces a write when the business fields are untouched.
 		expense = frappe.get_doc("Expense", expense_name)
+		if expense.employee != employee or expense.company != company or expense.docstatus != 0:
+			frappe.throw(frappe._("This expense cannot be edited."), frappe.PermissionError)
 		if _fe12_line_changed(expense, line):
 			_fe12_apply_line(expense, line)
-			expense.save()
+			expense.save(ignore_permissions=True)
 
 		if receipt:
 			_fe12_attach_receipt(expense, receipt[0], receipt[1], idx)
@@ -763,6 +769,25 @@ def update_expense_claim_ex(
 		_fe12_purge_expense(expense_name)
 
 	return get_expense_claim_lines(claim.name)
+
+
+@frappe.whitelist(methods=["POST"])
+def submit_expense_claim_for_approval(name: str) -> str:
+	"""Send an employee's complete draft to their expense approver."""
+	claim = _fe12_claim_for_employee(name, _require_employee())
+	if claim.approval_status != "Draft" or claim.expense_approver:
+		frappe.throw(frappe._("This expense claim has already been sent for approval."))
+	if not claim.expenses or any(
+		not row.expense or not frappe.db.get_value("Expense", row.expense, "receipt")
+		for row in claim.expenses
+	):
+		frappe.throw(frappe._("A receipt is required for every expense before submitting for approval."))
+	approver = _resolve_expense_approver(claim.employee)
+	if not approver:
+		frappe.throw(frappe._("Please set an expense approver before submitting this claim."))
+	claim.expense_approver = approver
+	claim.save()
+	return claim.name
 
 
 @frappe.whitelist()
