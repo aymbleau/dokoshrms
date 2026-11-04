@@ -294,7 +294,6 @@ frappe.ui.form.on("Employee Attendance Tool", {
 					late_entry: frm.doc.late_entry,
 					early_exit: frm.doc.early_exit,
 					shift: frm.doc.shift,
-					leave_type: frm.doc.leave_type, // @dokos
 					mark_half_day: employees_to_mark_half_day.length ? true : false,
 					half_day_status: frm.doc.half_day_status,
 					half_day_employee_list: employees_to_mark_half_day,
