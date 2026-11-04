@@ -196,6 +196,11 @@ setup.py app-install hooks
   leave_approval_notification_template from HR Settings) never touch dokosrh/src/data/config.js
   -> HERE (TestDokosRHSingleSettingsFieldsDokos)
 
+job_applicant.py web form
+- the web-form default source is the *translated* "Website Listing" fixture and is only
+  set when that record exists. develop lost it in a port (hard-coded english label, link
+  validation error on non-english sites)  -> HERE (TestJobApplicantWebFormSourceDokos)
+
 hooks.py apps screen
 - add_to_apps_screen keeps the Dokos HR branding (dokos-hr-logo.svg, title "HR") and
   points at a logo that actually ships in hrms/public/images. The setup-wizard-text port
@@ -214,6 +219,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import getdate
 
 import hrms
+import hrms.hr.doctype.job_applicant.job_applicant as job_applicant
 import hrms.hr.doctype.leave_application.leave_application as leave_application
 import hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry as leave_ledger_entry
 import hrms.patches.dokos.v5_0.sync_permission_type_columns as sync_permission_type_columns
@@ -439,6 +445,43 @@ class TestDocEventsHooksDokos(FrappeTestCase):
 			"Company.on_update no longer syncs the default Holiday List Assignment — "
 			"an upstream port replaced the dokos entry instead of appending to it.",
 		)
+
+
+class TestJobApplicantWebFormSourceDokos(FrappeTestCase):
+	"""@dokos: dokos installs the Job Applicant Source fixtures *translated*
+	(`frappe._("Website Listing")` in hrms/setup.py, commit f8ce727e5), so on a non-english
+	site the record is named e.g. "Annonce sur le site web" — "Website Listing" simply does
+	not exist. Upstream's web-form default (`self.source = "Website Listing"`) hardcodes the
+	english label and makes every web-form application fail link validation. The fork
+	translates the label and only assigns it if the record exists. develop lost this fix in a
+	port; it is restored here (already guarded on v5-dev)."""
+
+	@staticmethod
+	def _apply_web_form_source(translations, exists):
+		doc = frappe.new_doc("Job Applicant")
+		doc.job_title = None  # skip the Job Opening block, we only exercise the source default
+		doc.source = None
+		previous = frappe.flags.in_web_form
+		try:
+			frappe.flags.in_web_form = True
+			with (
+				patch.object(job_applicant, "_", side_effect=lambda text, *a, **kw: translations[text]),
+				patch.object(job_applicant.frappe.db, "exists", return_value=exists),
+			):
+				doc.before_insert()
+		finally:
+			frappe.flags.in_web_form = previous
+		return doc
+
+	def test_source_assigned_when_translated_fixture_exists(self):
+		doc = self._apply_web_form_source({"Website Listing": "Annonce sur le site web"}, exists=True)
+		self.assertEqual(doc.source, "Annonce sur le site web")
+
+	def test_source_left_unset_when_translated_fixture_missing(self):
+		# Upstream's hardcoded `self.source = "Website Listing"` would set this unconditionally,
+		# breaking link validation once the fixture is only installed under its translated name.
+		doc = self._apply_web_form_source({"Website Listing": "Annonce sur le site web"}, exists=False)
+		self.assertIsNone(doc.source)
 
 
 class TestPatchesTxtDokosBlock(FrappeTestCase):
