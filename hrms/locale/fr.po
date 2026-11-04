@@ -28087,3 +28087,21 @@ msgstr "Impossible de valider la note de frais : un justificatif est manquant po
 #, python-brace-format
 msgid "Cannot submit the expense claim: receipts are missing for rows {0}."
 msgstr "Impossible de valider la note de frais : des justificatifs sont manquants pour les lignes {0}."
+
+#: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.js
+msgid "Unmarked Employees"
+msgstr "Employés non pointés"
+
+#: hrms/hr/doctype/employee_attendance_tool/employee_attendance_tool.js
+msgid "Employees on Half Day"
+msgstr "Employés en demi-journée"
+
+#: hrms/mixins/pwa_notifications.py
+#, python-brace-format
+msgid "Your {0} {1} has been {2} by {3}"
+msgstr "Votre document {0} {1} a reçu le statut {2} de la part de {3}"
+
+#: hrms/mixins/pwa_notifications.py
+#, python-brace-format
+msgid "{0} raised a new {1} for approval: {2}"
+msgstr "{0} vous soumet pour approbation : {1} {2}"
