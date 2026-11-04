@@ -14557,7 +14557,7 @@ msgstr "Enregistrement de la présence"
 #. Label of a Card Break in the Payroll Workspace
 #: hrms/payroll/workspace/payroll/payroll.json
 msgid "Masters"
-msgstr "Maîtrises"
+msgstr "Données de base"
 
 #. Header text in the Expenses Workspace
 #. Header text in the Leaves Workspace
@@ -27822,3 +27822,75 @@ msgstr "En attente de validation"
 #: dokosrh/src/data/areas/expenses.js
 msgid "Validation"
 msgstr "Validation"
+
+#: hrms/payroll/onboarding_step/create_additional_salary/create_additional_salary.json
+msgid "A bonus, arrear or deduction for one payroll period. See [Additional Salary](https://docs.frappe.io/hr/additional-salary)."
+msgstr "Une prime, un rappel ou une retenue pour une période de paie. Voir [Salaire additionnel](https://docs.frappe.io/hr/additional-salary)."
+
+#: hrms/payroll/onboarding_step/create_salary_component/create_salary_component.json
+msgid "Add a salary component"
+msgstr "Ajouter une composante salariale"
+
+#: hrms/payroll/onboarding_step/create_salary_component/create_salary_component.json
+msgid "An earning or deduction on the salary slip, such as Basic or Provident Fund. See [Salary Component](https://docs.frappe.io/hr/salary-component)."
+msgstr "Un gain ou une retenue sur le bulletin de paie, par exemple le salaire de base ou une cotisation retraite. Voir [Composante salariale](https://docs.frappe.io/hr/salary-component)."
+
+#: hrms/payroll/onboarding_step/create_salary_structure_assignment/create_salary_structure_assignment.json
+msgid "Assign Salary Structure"
+msgstr "Affecter une structure salariale"
+
+#: hrms/payroll/onboarding_step/create_salary_structure_assignment/create_salary_structure_assignment.json
+msgid "Assign it to an employee"
+msgstr "L'affecter à un employé"
+
+#: hrms/payroll/onboarding_step/create_salary_structure/create_salary_structure.json
+msgid "Build a salary structure"
+msgstr "Créer une structure salariale"
+
+#: hrms/payroll/onboarding_step/create_payroll_entry/create_payroll_entry.json
+msgid "Create Payroll Entry"
+msgstr "Créer une écriture de paie"
+
+#: hrms/payroll/onboarding_step/create_salary_component/create_salary_component.json
+msgid "Create Salary Component"
+msgstr "Créer une composante salariale"
+
+#: hrms/payroll/onboarding_step/create_salary_structure/create_salary_structure.json
+msgid "Create Salary Structure"
+msgstr "Créer une structure salariale"
+
+#: hrms/payroll/onboarding_step/create_payroll_entry/create_payroll_entry.json
+msgid "Creates salary slips for everyone in a period and books the salary. See [Payroll Entry](https://docs.frappe.io/hr/payroll-entry)."
+msgstr "Crée les bulletins de paie de tous les employés pour une période et comptabilise les salaires. Voir [Écriture de paie](https://docs.frappe.io/hr/payroll-entry)."
+
+#: hrms/payroll/onboarding_step/view_salary_register/view_salary_register.json
+msgid "Every salary slip in a period, component by component."
+msgstr "Tous les bulletins de paie d'une période, composante par composante."
+
+#: hrms/payroll/onboarding_step/view_salary_register/view_salary_register.json
+msgid "Open Salary Register"
+msgstr "Ouvrir le registre des salaires"
+
+#: hrms/payroll/onboarding_step/create_additional_salary/create_additional_salary.json
+msgid "Pay a one-off amount"
+msgstr "Verser un montant ponctuel"
+
+#: hrms/payroll/onboarding_step/create_salary_structure_assignment/create_salary_structure_assignment.json
+msgid "Puts an employee on a salary structure with their base pay from a date. See [Salary Structure Assignment](https://docs.frappe.io/hr/salary-structure-assignment)."
+msgstr "Affecte un employé à une structure salariale avec son salaire de base à partir d'une date. Voir [Affectation de structure salariale](https://docs.frappe.io/hr/salary-structure-assignment)."
+
+#: hrms/payroll/onboarding_step/view_salary_register/view_salary_register.json
+msgid "Review the salary register"
+msgstr "Consulter le registre des salaires"
+
+#: hrms/payroll/onboarding_step/create_payroll_entry/create_payroll_entry.json
+msgid "Run payroll"
+msgstr "Lancer la paie"
+
+#: hrms/payroll/module_onboarding/payroll_onboarding/payroll_onboarding.json
+msgid "Run your first payroll"
+msgstr "Lancer votre première paie"
+
+#: hrms/payroll/onboarding_step/create_salary_structure/create_salary_structure.json
+msgid "The earnings and deductions that make up a salary, and how each is calculated. See [Salary Structure](https://docs.frappe.io/hr/salary-structure)."
+msgstr "Les gains et retenues qui composent un salaire, et le calcul de chacun. Voir [Structure salariale](https://docs.frappe.io/hr/salary-structure)."
