@@ -69,6 +69,7 @@ declare module 'vue' {
     OnboardingProgressRing: typeof import('./src/components/lifecycle/OnboardingProgressRing.vue')['default']
     OrgChart: typeof import('./src/components/org/OrgChart.vue')['default']
     OrgNode: typeof import('./src/components/org/OrgNode.vue')['default']
+    OwnExpenseDetail: typeof import('./src/components/expense/OwnExpenseDetail.vue')['default']
     ProfileFieldControl: typeof import('./src/components/profile/ProfileFieldControl.vue')['default']
     ProfileSettingsDialog: typeof import('./src/components/profile/ProfileSettingsDialog.vue')['default']
     RatingInput: typeof import('./src/components/interview/RatingInput.vue')['default']

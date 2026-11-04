@@ -12,6 +12,7 @@
 import { computed, defineAsyncComponent, ref, watch, onBeforeUnmount, onMounted } from "vue";
 import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
 import { createListResource, toast } from "frappe-ui";
+import AppBackButton from "@/components/AppBackButton.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import AppErrorState from "@/components/AppErrorState.vue";
 import RecordChildTable from "@/components/record/RecordChildTable.vue";
@@ -26,6 +27,8 @@ import { fetchRecord, recordFigures, recordResource, saveRecord } from "@/data/r
 import { areaOfDoctype } from "@/data/palette";
 import { recordView } from "@/data/recordViews";
 import { doctypeFromSlug } from "@/utils/recordRoute";
+import { session } from "@/data/session";
+import OwnExpenseDetail from "@/components/expense/OwnExpenseDetail.vue";
 import { errorMessage } from "@/utils/errors";
 
 const ExpenseClaimDialog = defineAsyncComponent(
@@ -55,15 +58,11 @@ const bespokePanel = computed(() => BESPOKE_PANELS[doctype.value] || null);
 // Doctypes whose entire page is replaced by a bespoke component rather than
 // the default hero + sections + child-tables + related layout.
 const BESPOKE_PAGES = {
-	Employee: defineAsyncComponent(
-		() => import("@/components/employee/EmployeeDetail.vue"),
-	),
+	Employee: defineAsyncComponent(() => import("@/components/employee/EmployeeDetail.vue")),
 	"Employee Skill Map": defineAsyncComponent(
 		() => import("@/components/employee/EmployeeSkillsTab.vue"),
 	),
-	Interview: defineAsyncComponent(
-		() => import("@/components/interview/InterviewDetail.vue"),
-	),
+	Interview: defineAsyncComponent(() => import("@/components/interview/InterviewDetail.vue")),
 	"Training Request": defineAsyncComponent(
 		() => import("@/components/training/TrainingRequestDetail.vue"),
 	),
@@ -71,7 +70,9 @@ const BESPOKE_PAGES = {
 		() => import("@/components/training/TrainingEventDetail.vue"),
 	),
 };
-const bespokePage = computed(() => record.value?.participant_view ? null : BESPOKE_PAGES[doctype.value] || null);
+const bespokePage = computed(() =>
+	record.value?.participant_view ? null : BESPOKE_PAGES[doctype.value] || null,
+);
 
 // Bespoke pages that render their own richer sidebar inside the page keep the
 // generic comments+versions column out, along with the grid column it lives in.
@@ -110,6 +111,13 @@ const values = computed(() => {
 
 // The record as the registry's filters(record) callbacks expect it: field values
 // plus `name`, so a panel can exclude the record it is displayed on.
+const isOwnExpense = computed(
+	() =>
+		doctype.value === "Expense Claim" &&
+		!!session.employee?.name &&
+		values.value.employee === session.employee.name,
+);
+
 const recordContext = computed(() => ({ ...values.value, name: record.value?.name }));
 
 // The registry can override which field drives the record's display title (e.g.
@@ -252,12 +260,22 @@ watch(
 
 <template>
 	<BPage>
-		<BHeader v-if="usesGenericActivity" :title="heroTitle" :back-to="true">
-			<Button
-				v-if="deskUrl && doctype !== 'Expense Claim'"
-				:link="deskUrl"
-				variant="solid"
-			>
+		<BHeader v-if="isOwnExpense" :title="__('Note de frais')">
+			<template #title>
+				<div class="space-y-2">
+					<AppBackButton
+						:to="{ name: 'MyExpenses' }"
+						:label="__('Mes notes de frais')"
+					/>
+					<h1 class="text-xl font-semibold text-ink-gray-9">
+						{{ __("Note de frais") }}
+						<span class="text-sm font-normal text-ink-gray-5">{{ record.name }}</span>
+					</h1>
+				</div>
+			</template>
+		</BHeader>
+		<BHeader v-else-if="usesGenericActivity" :title="heroTitle" :back-to="true">
+			<Button v-if="deskUrl && doctype !== 'Expense Claim'" :link="deskUrl" variant="solid">
 				{{ __("Edit") }}
 			</Button>
 		</BHeader>
@@ -286,6 +304,14 @@ watch(
 			:description="__('This record could not be loaded.')"
 		/>
 
+		<OwnExpenseDetail
+			v-else-if="isOwnExpense"
+			:key="record.name"
+			:record="record"
+			:values="values"
+			@edit="onEditExpenseClaim(record.name)"
+		/>
+
 		<div v-else :data-area="areaKey" class="space-y-4">
 			<RecordHero
 				v-if="!bespokePage"
@@ -297,7 +323,11 @@ watch(
 
 			<RecordFigures
 				v-if="!bespokePage"
-				:figures="record.participant_view ? (view.figures || []).filter((figure) => figure.key !== 'cost') : view.figures || []"
+				:figures="
+					record.participant_view
+						? (view.figures || []).filter((figure) => figure.key !== 'cost')
+						: view.figures || []
+				"
 				:values="values"
 				:server-figures="recordFigures.data || {}"
 				:currency="values.currency"
@@ -326,7 +356,11 @@ watch(
 						:desk-url="deskUrl"
 						@refresh="onBespokePanelRefresh"
 					/>
-					<RecordComments v-if="!record.participant_view" :doctype="doctype" :name="record.name" />
+					<RecordComments
+						v-if="!record.participant_view"
+						:doctype="doctype"
+						:name="record.name"
+					/>
 				</div>
 				<RecordActivitySidebar
 					v-if="usesGenericActivity"
@@ -373,7 +407,7 @@ watch(
 						/>
 
 						<RecordRelatedPanel
-							v-for="panel in (record.participant_view ? [] : view.related || [])"
+							v-for="panel in record.participant_view ? [] : view.related || []"
 							:key="`${panel.key}-${relatedRefreshToken}`"
 							:panel="panel"
 							:record="recordContext"
@@ -381,7 +415,11 @@ watch(
 					</div>
 				</div>
 
-				<RecordComments v-if="!record.participant_view" :doctype="doctype" :name="record.name" />
+				<RecordComments
+					v-if="!record.participant_view"
+					:doctype="doctype"
+					:name="record.name"
+				/>
 			</template>
 		</div>
 
