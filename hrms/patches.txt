@@ -74,7 +74,7 @@ hrms.patches.v16_0.reset_salary_slip_print_format_renderer
 hrms.patches.v16_0.hide_org_chart_from_employees_on_existing_sites
 
 #@dokos
-hrms.patches.v1_0.hide_payroll_module_for_france
+hrms.patches.v1_0.hide_payroll_module_for_france #2026-11-04
 hrms.patches.v2_0.migrate_expense_structure
 hrms.patches.v2_0.set_cancelled_expenses_status #2026-09-28
 hrms.patches.v2_0.migrate_leave_application_bookend_to_real_dates

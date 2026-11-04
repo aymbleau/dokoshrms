@@ -96,6 +96,12 @@ HR Setup sidebar (navigation)
   PayFit commit 063779a62 only added the link to the legacy file
   -> HERE (TestHRSetupSidebarPayfitDokos)
 
+France regional setup
+- hide_payroll_workspace hides every Workspace of the modules French companies do not use:
+  Payroll and Tax and Benefits. The per-module Sidebar fixtures (e149a6691) moved the
+  Tax & Benefits workspace from Payroll to its own module, so a filter on Payroll alone
+  shows it again  -> HERE (TestHidePayrollWorkspacesFranceDokos)
+
 Organizational Chart
 - The empty-state Add Employee action requires Employee create permission
   -> inline // @dokos in hrms/hr/page/organizational_chart/organizational_chart.vue
@@ -1541,3 +1547,22 @@ class TestHRSetupSidebarPayfitDokos(FrappeTestCase):
 		self.assertIn("Integrations", labels)
 		self.assertIn("Payfit Connection", [item.get("link_to") for item in items])
 		self.assertLess(labels.index("Integrations"), labels.index("PayFit"))
+
+
+class TestHidePayrollWorkspacesFranceDokos(FrappeTestCase):
+	"""@dokos: the France setup hides the Payroll and the Tax & Benefits workspaces."""
+
+	def test_tax_and_benefits_workspace_is_hidden(self):
+		from hrms.regional.france.setup import hide_payroll_workspace
+
+		workspaces = frappe.get_all(
+			"Workspace", filters={"module": ("in", ("Payroll", "Tax and Benefits"))}, pluck="name"
+		)
+		self.assertIn("Tax & Benefits", workspaces)
+		for workspace in workspaces:
+			frappe.db.set_value("Workspace", workspace, "is_hidden", 0)
+
+		hide_payroll_workspace()
+
+		for workspace in workspaces:
+			self.assertEqual(frappe.db.get_value("Workspace", workspace, "is_hidden"), 1, workspace)
