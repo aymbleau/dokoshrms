@@ -10,6 +10,7 @@ generic Frappe document/list resources.
 """
 
 import mimetypes
+import math
 
 import frappe
 from frappe.query_builder.functions import Count
@@ -794,6 +795,78 @@ def approve_request(doctype: str, name: str) -> str:
 def reject_request(doctype: str, name: str) -> str:
 	"""Reject a pending request (sets the decision status and submits it)."""
 	return _decide_request(doctype, name, approve=False)
+
+
+def _get_expense_claim_for_payment(name: str, lock: bool = False):
+	if not _sees_all_employees():
+		frappe.throw(frappe._("Only HR can record an expense claim payment."), frappe.PermissionError)
+	if lock:
+		frappe.db.get_value("Expense Claim", name, "name", for_update=True)
+	claim = frappe.get_doc("Expense Claim", name)
+	claim.check_permission("read")
+	if claim.docstatus != 1 or claim.approval_status != "Approved" or claim.status not in (
+		"Unpaid",
+		"Partially Paid",
+	):
+		frappe.throw(frappe._("Only approved expense claims with an outstanding balance can be paid."))
+	return claim
+
+
+@frappe.whitelist()
+def get_expense_payment_details(name: str) -> dict:
+	from hrms.hr.doctype.expense_claim.expense_claim import get_outstanding_amount_for_claim
+
+	claim = _get_expense_claim_for_payment(name)
+	accounts = frappe.get_all("Mode of Payment Account", filters={"company": claim.company}, fields=["parent", "default_account"])
+	modes = frappe.get_all("Mode of Payment", filters={"enabled": 1, "name": ["in", [a.parent for a in accounts if a.default_account]]}, pluck="name", order_by="name")
+	return {"outstanding": get_outstanding_amount_for_claim(claim), "currency": claim.currency, "modes": modes}
+
+
+@frappe.whitelist(methods=["POST"])
+def pay_expense_claim(name: str, reference: str, payment_date: str, mode_of_payment: str, amount: float) -> str:
+	"""Record a full or partial reimbursement using the selected payment method."""
+	claim = _get_expense_claim_for_payment(name, lock=True)
+	if not reference or not reference.strip() or not payment_date or not mode_of_payment:
+		frappe.throw(frappe._("A payment date, method and reference are required."))
+	from hrms.hr.doctype.expense_claim.expense_claim import get_outstanding_amount_for_claim
+
+	amount = flt(amount)
+	outstanding = get_outstanding_amount_for_claim(claim)
+	precision = claim.precision("grand_total")
+	if not math.isfinite(amount) or amount <= 0 or flt(amount, precision) != amount or amount > outstanding:
+		frappe.throw(frappe._("The reimbursement amount must be positive and cannot exceed the outstanding balance."))
+	if not frappe.db.exists("Mode of Payment", {"name": mode_of_payment, "enabled": 1}):
+		frappe.throw(frappe._("Please select an enabled payment method."))
+	account = frappe.db.get_value("Mode of Payment Account", {"parent": mode_of_payment, "company": claim.company}, "default_account")
+	if not account:
+		frappe.throw(frappe._("The payment method has no account configured for this company."))
+	if frappe.get_cached_value("Account", claim.payable_account, "account_currency") != claim.currency:
+		frappe.throw(frappe._("The payable account currency must match the expense claim currency."))
+
+	from hrms.overrides.employee_payment_entry import get_grand_total_and_outstanding_amount, get_payment_entry_for_employee
+
+	if not frappe.has_permission("Payment Entry", "read") or not frappe.has_permission("Account", "read", doc=account):
+		frappe.throw(
+			frappe._("Recording this payment requires access to Payment Entry and the payment account. Contact your administrator."),
+			frappe.PermissionError,
+		)
+	payment = get_payment_entry_for_employee("Expense Claim", name, party_amount=amount, bank_account=account)
+	if flt(payment.references[0].allocated_amount) <= 0:
+		frappe.throw(frappe._("This expense claim has no outstanding balance."))
+	grand_total, outstanding = get_grand_total_and_outstanding_amount(claim, None, claim.currency)
+	payment.references[0].total_amount = grand_total
+	payment.references[0].outstanding_amount = outstanding
+	payment.reference_no = reference.strip()
+	payment.reference_date = getdate(payment_date)
+	payment.posting_date = getdate(payment_date)
+	payment.mode_of_payment = mode_of_payment
+	payment.source_exchange_rate = 0
+	payment.target_exchange_rate = 0
+	payment.set_exchange_rate()
+	payment.set_amounts()
+	payment.insert()
+	payment.submit()
+	return payment.name
 
 
 @frappe.whitelist()
