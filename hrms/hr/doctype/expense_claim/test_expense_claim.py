@@ -834,7 +834,9 @@ class TestExpenseClaim(HRMSTestSuite):
 			"GL Entry", filters={"account": expense_claim.payable_account, "voucher_no": expense_claim.name}
 		)
 		self.assertEqual(len(gl_entries), 1)
-		frappe.db.set_value("GL Entry", gl_entries[0].name, "credit", 0)
+		# @dokos: zero both currencies; erpnext now reverses an entry whose account-currency
+		# amount is non-zero, so clearing only `credit` leaves an invalid 0/0 reversal row
+		frappe.db.set_value("GL Entry", gl_entries[0].name, {"credit": 0, "credit_in_account_currency": 0})
 
 		ledger_balance = frappe.db.get_all(
 			"GL Entry",
