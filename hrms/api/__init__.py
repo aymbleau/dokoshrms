@@ -611,6 +611,7 @@ def get_expense_claims(
 		"`tabExpense Claim`.currency",
 		"`tabExpense Claim`.approval_status",
 		"`tabExpense Claim`.status",
+		"`tabExpense Claim`.docstatus",
 		"`tabExpense Claim`.expense_approver",
 		"`tabExpense Claim`.total_claimed_amount",
 		"`tabExpense Claim`.posting_date",

@@ -679,6 +679,8 @@ def update_expense_claim_ex(
 	"""
 	employee = _require_employee()
 	claim = _fe12_claim_for_employee(name, employee)
+	if claim.approval_status != "Draft" or claim.expense_approver:
+		frappe.throw(frappe._("An expense claim awaiting approval cannot be edited."))
 	company = claim.company
 	lines = _fe12_lines(expenses)
 
@@ -763,6 +765,25 @@ def update_expense_claim_ex(
 		_fe12_purge_expense(expense_name)
 
 	return get_expense_claim_lines(claim.name)
+
+
+@frappe.whitelist(methods=["POST"])
+def submit_expense_claim_for_approval(name: str) -> str:
+	"""Send an employee's complete draft to their expense approver."""
+	claim = _fe12_claim_for_employee(name, _require_employee())
+	if claim.approval_status != "Draft" or claim.expense_approver:
+		frappe.throw(frappe._("This expense claim has already been sent for approval."))
+	if not claim.expenses or any(
+		not row.expense or not frappe.db.get_value("Expense", row.expense, "receipt")
+		for row in claim.expenses
+	):
+		frappe.throw(frappe._("A receipt is required for every expense before submitting for approval."))
+	approver = _resolve_expense_approver(claim.employee)
+	if not approver:
+		frappe.throw(frappe._("Please set an expense approver before submitting this claim."))
+	claim.expense_approver = approver
+	claim.save()
+	return claim.name
 
 
 @frappe.whitelist()
