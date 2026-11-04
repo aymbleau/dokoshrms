@@ -138,7 +138,7 @@ class TestFE12ExpenseClaimDraft(FrappeTestCase):
 				line = dict(line)
 				line["receipt"] = _receipt()
 			lines_with_receipts.append(line)
-		return create_expense_claim_ex(expenses=lines_with_receipts, **kwargs)
+		return create_expense_claim_ex(expenses=lines_with_receipts, save_draft=True, **kwargs)
 
 	def test_single_line_claim_and_expense_stay_draft(self):
 		"""A. The claim AND its Expense are drafts -- the whole point of Option B."""
@@ -389,7 +389,7 @@ class TestFE12ExpenseClaimDeletion(FrappeTestCase):
 	def test_remove_line_deletes_expense_and_receipt(self):
 		"""D. Unlink -> save -> delete; the draft Expense needs no cancel."""
 		result = create_expense_claim_ex(
-			expenses=[_line(100, receipt=_receipt()), _line(250, receipt=_receipt())]
+			expenses=[_line(100, receipt=_receipt()), _line(250, receipt=_receipt())], save_draft=True
 		)
 		claim = frappe.get_doc("Expense Claim", result["name"])
 		keep, drop = claim.expenses[0], claim.expenses[1]
@@ -768,7 +768,7 @@ class TestFE12ExpenseClaimSecurity(FrappeTestCase):
 
 	def _owner_claim(self):
 		"""Create a claim with a receipt on the line."""
-		result = create_expense_claim_ex(expenses=[_line(100, receipt=_receipt())])
+		result = create_expense_claim_ex(expenses=[_line(100, receipt=_receipt())], save_draft=True)
 		return frappe.get_doc("Expense Claim", result["name"])
 
 	def test_client_supplied_expense_is_ignored_on_create(self):

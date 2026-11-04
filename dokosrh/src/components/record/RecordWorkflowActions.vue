@@ -141,7 +141,7 @@ async function submitForApproval() {
 
 			<!-- Edit action for owner -->
 			<Button
-				v-if="isOwner"
+				v-if="isOwner && !props.values.expense_approver"
 				variant="outline"
 				:disabled="loading"
 				@click="() => emit('edit-expense-claim', props.record.name)"
