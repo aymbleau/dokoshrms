@@ -57,6 +57,18 @@
   {
    "child": 0,
    "collapsible": 1,
+   "icon": "arrow-right-left",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Employee Transfer",
+   "link_to": "Employee Transfer",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
    "icon": "user-lock",
    "indent": 0,
    "keep_closed": 0,
@@ -222,7 +234,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-08-07 12:00:00.000000",
+ "modified": "2026-11-04 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Tenure",
  "name": "Tenure",
