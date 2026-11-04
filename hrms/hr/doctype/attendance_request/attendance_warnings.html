@@ -15,7 +15,7 @@
 	{% for(var i=0; i < warnings.length; i++) { %}
 		<tr>
 			<td class="small">{{ frappe.datetime.str_to_user(warnings[i].date) }}</td>
-			<td class="small"> {{ __(warnings[i].action) }} </td>
+			<td class="small"> {{ warnings[i].action === "Overwrite" ? __("Overwrite") : __("Skip") }} </td>
 			<td class="small"> {{ __(warnings[i].reason) }} </td>
 			<td class="small"> {{ warnings[i].record }} </td>
 		</tr>

@@ -50,7 +50,7 @@ frappe.listview_settings["Attendance"] = {
 							hidden: 1,
 						},
 						{
-							label: __("Start"),
+							label: __("Start", null, "Start Date"),
 							fieldtype: "Date",
 							fieldname: "from_date",
 							reqd: 1,

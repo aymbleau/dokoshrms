@@ -278,13 +278,13 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 		if missing_lines:
 			if len(missing_lines) == 1:
-				msg = _(
-					"Impossible de soumettre la note de frais : un justificatif est manquant pour la ligne {0}."
-				).format(missing_lines[0])
+				msg = _("Cannot submit the expense claim: a receipt is missing for row {0}.").format(
+					missing_lines[0]
+				)
 			else:
-				msg = _(
-					"Impossible de soumettre la note de frais : des justificatifs sont manquants pour les lignes {0}."
-				).format(", ".join(missing_lines))
+				msg = _("Cannot submit the expense claim: receipts are missing for rows {0}.").format(
+					", ".join(missing_lines)
+				)
 			frappe.throw(msg, exc=frappe.ValidationError)
 
 	def publish_update(self):
