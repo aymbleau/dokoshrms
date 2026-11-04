@@ -305,15 +305,15 @@ const routes = [
 	},
 
 	// V0.9: Hidden from sidebar ("Talents") — kept for direct access
-// 	{
-// 		path: "/talent/:tab?",
-// 		name: "Talent",
-// 		component: () => import("@/pages/Talent.vue"),
-// 		meta: {
-// 			title: "Career & Succession",
-// 			requiresHR: true,
-// 		},
-// 	},
+	// 	{
+	// 		path: "/talent/:tab?",
+	// 		name: "Talent",
+	// 		component: () => import("@/pages/Talent.vue"),
+	// 		meta: {
+	// 			title: "Career & Succession",
+	// 			requiresHR: true,
+	// 		},
+	// 	},
 
 	{
 		path: "/analytics",
@@ -349,7 +349,7 @@ const routes = [
 		// Area-style route (see /leaves, /expenses-admin): the right-sidebar
 		// tabs navigate through the `tab` param on the same page.
 		path: "/approvals",
-		redirect: "/approvals/pending"
+		redirect: "/approvals/pending",
 	},
 	{
 		path: "/approvals/:tab",
@@ -382,9 +382,7 @@ const router = createRouter({
 // -----------------------------------------------------------------------------
 
 router.beforeEach((to, from, next) => {
-	const cookies = new URLSearchParams(
-		document.cookie.split("; ").join("&"),
-	);
+	const cookies = new URLSearchParams(document.cookie.split("; ").join("&"));
 
 	const user = cookies.get("user_id");
 
@@ -414,21 +412,23 @@ router.beforeEach(async (to) => {
 		return false;
 	}
 
-        if (to.meta?.requiresApprover) {
-                const isLeaveApprover = session.roles.includes("Leave Approver");
-                // Mirror the sidebar predicate: Managers are approvers for their
-                // team (same gating as /manager/expenses) — the Leave Approver
-                // role alone misses document-based approvers (issue #86).
-                return session.isHR || session.isManager || isLeaveApprover
-                        ? true
-                        : { name: "Home" };
-        }
+	if (to.meta?.requiresApprover) {
+		const isLeaveApprover = session.roles.includes("Leave Approver");
+		const isExpenseApprover = session.roles.includes("Expense Approver");
+		// Mirror the sidebar predicate: Managers are approvers for their
+		// team (same gating as /manager/expenses) — the Leave Approver
+		// role alone misses document-based approvers (issue #86), and
+		// Expense Approvers see the "Mes validations" entry too.
+		return session.isHR || session.isManager || isLeaveApprover || isExpenseApprover
+			? true
+			: { name: "Home" };
+	}
 
-        if (!to.meta?.requiresHR) {
-                return true;
-        }
+	if (!to.meta?.requiresHR) {
+		return true;
+	}
 
-        return session.isHR ? true : { name: "Home" };
+	return session.isHR ? true : { name: "Home" };
 });
 
 router.beforeEach(async (to) => {
