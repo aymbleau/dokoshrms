@@ -15,7 +15,6 @@ from frappe.utils import (
 	nowdate,
 )
 
-from erpnext.setup.doctype.employee.employee import is_holiday
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
 from hrms.hr.doctype.attendance.attendance import mark_attendance
@@ -39,12 +38,6 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		frappe.db.delete("Shift Assignment")
 		frappe.db.delete("Employee Checkin")
 		frappe.db.set_single_value("HR Settings", "allow_geolocation_tracking", 0)
-
-	def get_test_date(self, employee):
-		date = getdate()
-		while is_holiday(employee, date):
-			date = add_days(date, 1)
-		return date
 
 	def test_geolocation_tracking(self):
 		employee = make_employee("test_add_log_based_on_employee_field@example.com", company="_Test Company")

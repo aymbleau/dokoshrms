@@ -87,11 +87,6 @@ class TestLeaveApplication(HRMSTestSuite):
 		application.to_date = "2013-01-05"
 		return application
 
-	def get_non_holiday_date(self, employee, date):
-		while is_holiday(employee=employee, date=date):
-			date = add_days(date, -1)
-		return date
-
 	@assign_holiday_list("Salary Slip Test Holiday List", "_Test Company")
 	def test_validate_application_across_allocations(self):
 		# Test validation for application dates when negative balance is disabled
@@ -514,6 +509,7 @@ class TestLeaveApplication(HRMSTestSuite):
 		# allocate leave covering today so the applications aren't rejected for
 		# being outside the allocation period
 		date = getdate()
+		employee = get_employee().name
 		make_allocation_record(
 			employee=employee,
 			leave_type="_Test Leave Type",
@@ -1316,7 +1312,6 @@ class TestLeaveApplication(HRMSTestSuite):
 		create_carry_forwarded_allocation(employee, leave_type)
 		half_day_date = get_non_holiday_date(employee.name, nowdate())
 		# when existing attendance is half day
-		half_day_date = self.get_non_holiday_date(employee.name, nowdate())
 		attendance_name = mark_attendance(
 			employee=employee.name, attendance_date=half_day_date, status="Half Day", half_day_status="Absent"
 		)
@@ -1385,7 +1380,6 @@ class TestLeaveApplication(HRMSTestSuite):
 		create_carry_forwarded_allocation(employee, leave_type)
 		half_day_date = get_non_holiday_date(employee.name, nowdate())
 		# attendance from one half leave
-		half_day_date = self.get_non_holiday_date(employee.name, nowdate())
 		first_leave_application = make_leave_application(
 			employee.name,
 			half_day_date,
