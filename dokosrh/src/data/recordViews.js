@@ -183,12 +183,17 @@ export const recordViews = {
 	"Employee Advance": {
 		hero: { subtitle: ["employee_name", "purpose"], status: "status" },
 		figures: [
-			{ key: "advance_amount", label: __("Advance"), from: "field", type: "currency" },
+			{
+				key: "advance_amount",
+				label: __("Advance", null, "Employee Advance"),
+				from: "field",
+				type: "currency",
+			},
 			{ key: "paid_amount", label: __("Paid"), from: "field", type: "currency" },
 			{ key: "claimed_amount", label: __("Claimed"), from: "field", type: "currency" },
 			{ key: "return_amount", label: __("Returned"), from: "field", type: "currency" },
 		],
-		sections: { rename: { _main: __("Advance") } },
+		sections: { rename: { _main: __("Advance", null, "Employee Advance") } },
 		related: [
 			{
 				key: "claims",
@@ -678,7 +683,7 @@ recordViews.Goal = {
 	hero: { subtitle: ["employee_name", "kra"], status: "status" },
 	figures: [
 		{ key: "progress", label: __("Progress"), from: "field", type: "percent" },
-		{ key: "start_date", label: __("Start"), from: "field", type: "date" },
+		{ key: "start_date", label: __("Start", null, "Start Date"), from: "field", type: "date" },
 		{ key: "end_date", label: __("End"), from: "field", type: "date" },
 		{ key: "appraisal_cycle", label: __("Cycle"), from: "field" },
 	],

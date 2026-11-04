@@ -65,7 +65,7 @@ class AttendanceRequest(Document):
 				message_table.append(
 					[
 						format_date(warning["date"]),
-						_(warning["reason"]),
+						warning["reason"],
 						_(warning["action"]),
 					]
 				)
@@ -399,12 +399,16 @@ class AttendanceRequest(Document):
 		for day in range(request_days):
 			attendance_date = add_days(self.from_date, day)
 			if not self.include_holidays and is_holiday(self.employee, attendance_date):
-				attendance_warnings.append({"date": attendance_date, "reason": "Holiday", "action": "Skip"})
+				attendance_warnings.append(
+					{"date": attendance_date, "reason": _("Holiday"), "action": "Skip"}
+				)
 			elif self.has_leave_record(attendance_date):
-				attendance_warnings.append({"date": attendance_date, "reason": "On Leave", "action": "Skip"})
+				attendance_warnings.append(
+					{"date": attendance_date, "reason": _("On Leave"), "action": "Skip"}
+				)
 			elif self.status_unchanged(attendance_date):
 				attendance_warnings.append(
-					{"date": attendance_date, "reason": "Attendance status unchanged", "action": "Skip"}
+					{"date": attendance_date, "reason": _("Attendance status unchanged"), "action": "Skip"}
 				)
 			else:
 				attendance = self.get_attendance_doc(attendance_date)
@@ -412,7 +416,7 @@ class AttendanceRequest(Document):
 					attendance_warnings.append(
 						{
 							"date": attendance_date,
-							"reason": "Attendance already marked",
+							"reason": _("Attendance already marked"),
 							"record": attendance.name,
 							"action": "Overwrite",
 						}
