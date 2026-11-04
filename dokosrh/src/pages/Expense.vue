@@ -2,6 +2,7 @@
 // My Expenses — summary, claim history, and a new-claim dialog. Self-service.
 import { ref, computed, watch, onMounted } from "vue";
 import { toast } from "frappe-ui";
+import { useRouter } from "vue-router";
 import { Plus, Search, Filter } from "lucide-vue-next";
 import { session } from "@/data/session";
 import { myClaims, claimSummary, fetchExpenseData, withdrawRequest, expenseClaimFilters, submitExpenseClaim } from "@/data/expense";
@@ -10,9 +11,11 @@ import AppEmptyState from "@/components/AppEmptyState.vue";
 import AppBackButton from "@/components/AppBackButton.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import ExpenseClaimDialog from "@/components/expense/ExpenseClaimDialog.vue";
+import { detailRoute } from "@/utils/recordRoute";
 
 const showDialog = ref(false);
 const claimDialog = ref(null);
+const router = useRouter();
 
 const claims = computed(() => myClaims.data || []);
 const summary = computed(() => claimSummary.data || {});
@@ -108,6 +111,10 @@ function isPendingApproval(claim) {
 
 function editClaim(claim) {
 	claimDialog.value?.openDraft(claim.name);
+}
+
+function openClaim(claim) {
+	router.push(detailRoute("Expense Claim", claim.name));
 }
 
 async function submitClaim(claim) {
@@ -301,9 +308,9 @@ async function withdraw(claim) {
 					>
 						<div class="min-w-0 flex flex-col">
 							<div class="truncate text-sm font-medium text-ink-gray-9 flex items-center gap-2">
-								<span class="font-mono text-xs text-ink-gray-6">
+								<button class="font-mono text-xs text-theme-primary hover:underline" @click="openClaim(claim)">
 									{{ claim.name }}
-								</span>
+								</button>
 
 								<span class="text-sm font-medium text-ink-gray-9">
 									{{ formatAmount(claim.total_claimed_amount, claim.currency) }}
