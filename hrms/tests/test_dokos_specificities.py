@@ -1461,3 +1461,18 @@ class TestDokosRHOrgChildrenDokos(FrappeTestCase):
 		self.assertEqual(nodes[0]["connections"], 2)
 		self.assertTrue(nodes[0]["expandable"])
 		count.assert_called_once_with("Employee", {"lft": [">", 1], "rgt": ["<", 6], "status": "Active"})
+
+
+class TestApprovalsRouteAllowsExpenseApprover(FrappeTestCase):
+	"""@dokos: the "Mes validations" sidebar entry is visible to Expense Approvers, so the
+	`requiresApprover` route guard must let them in too. Without the role check, an Expense
+	Approver who opens the page is sent back to Home."""
+
+	def test_requires_approver_guard_checks_expense_approver(self):
+		router_path = os.path.join(os.path.dirname(hrms.__file__), "..", "dokosrh", "src", "router.js")
+		with open(router_path, encoding="utf-8") as f:
+			content = f.read()
+
+		guard = re.search(r"if \(to\.meta\?\.requiresApprover\) \{[\s\S]*?\n\s*\}", content)
+		self.assertIsNotNone(guard, "The requiresApprover route guard is missing from router.js")
+		self.assertIn('"Expense Approver"', guard.group(0))
