@@ -1,17 +1,21 @@
 <script setup>
 // My Expenses — summary, claim history, and a new-claim dialog. Self-service.
 import { ref, computed, watch, onMounted } from "vue";
+import { toast } from "frappe-ui";
+import { useRouter } from "vue-router";
 import { Plus, Search, Filter } from "lucide-vue-next";
 import { session } from "@/data/session";
-import { myClaims, claimSummary, fetchExpenseData, withdrawRequest, expenseClaimFilters } from "@/data/expense";
+import { myClaims, claimSummary, fetchExpenseData, withdrawRequest, expenseClaimFilters, submitExpenseClaim } from "@/data/expense";
 import { formatAmount, formatDate } from "@/utils/format";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import AppBackButton from "@/components/AppBackButton.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import ExpenseClaimDialog from "@/components/expense/ExpenseClaimDialog.vue";
+import { detailRoute } from "@/utils/recordRoute";
 
 const showDialog = ref(false);
 const claimDialog = ref(null);
+const router = useRouter();
 
 const claims = computed(() => myClaims.data || []);
 const summary = computed(() => claimSummary.data || {});
@@ -32,35 +36,35 @@ const hasMorePages = ref(true);
 
 // Status filter options
 const statusOptions = computed(() => [
-	{ label: __("Tous"), value: "all" },
-	{ label: __("Brouillon"), value: "Draft" },
-	{ label: __("Soumise"), value: "Submitted" },
-	{ label: __("Payée"), value: "Paid" },
-	{ label: __("Partiellement payée"), value: "Partially Paid" },
-	{ label: __("Non payée"), value: "Unpaid" },
-	{ label: __("Rejetée"), value: "Rejected" },
-	{ label: __("Annulée"), value: "Cancelled" },
+	{ label: __("All"), value: "all" },
+	{ label: __("Draft"), value: "Draft" },
+	{ label: __("Submitted"), value: "Submitted" },
+	{ label: __("Paid"), value: "Paid" },
+	{ label: __("Partially Paid"), value: "Partially Paid" },
+	{ label: __("Unpaid"), value: "Unpaid" },
+	{ label: __("Rejected"), value: "Rejected" },
+	{ label: __("Cancelled"), value: "Cancelled" },
 ]);
 
 // Receipt filter options
 const receiptFilterOptions = computed(() => [
-	{ label: __("Tous"), value: "all" },
-	{ label: __("Justificatifs manquants"), value: "missing" },
-	{ label: __("Justificatifs complets"), value: "complete" },
+	{ label: __("All"), value: "all" },
+	{ label: __("Missing receipts"), value: "missing" },
+	{ label: __("Complete receipts"), value: "complete" },
 ]);
 
 // Sort by options
 const sortByOptions = computed(() => [
 	{ label: __("Date"), value: "posting_date" },
-	{ label: __("Montant"), value: "total_claimed_amount" },
-	{ label: __("Numéro"), value: "name" },
-	{ label: __("Statut"), value: "status" },
+	{ label: __("Amount"), value: "total_claimed_amount" },
+	{ label: __("Number"), value: "name" },
+	{ label: __("Status"), value: "status" },
 ]);
 
 // Sort order options
 const sortOrderOptions = computed(() => [
-	{ label: __("Décroissant"), value: "desc" },
-	{ label: __("Croissant"), value: "asc" },
+	{ label: __("Descending"), value: "desc" },
+	{ label: __("Ascending"), value: "asc" },
 ]);
 
 // Watch filter/sort/page changes and reload claims
@@ -90,13 +94,13 @@ function onSubmitted() {
 }
 
 function canWithdraw(claim) {
-	return claim.approval_status === "Draft";
+	return claim.docstatus === 0 && claim.approval_status === "Draft";
 }
 
 // Only a docstatus-0 claim can be edited: the server's update endpoint refuses
 // anything else, and its Expenses are editable precisely while they are drafts.
 function canEdit(claim) {
-	return claim.approval_status === "Draft" && !claim.status?.includes("Cancel");
+	return claim.docstatus === 0 && claim.approval_status === "Draft" && !claim.expense_approver;
 }
 
 // A claim is "pending approval" when it's a draft with an approver assigned,
@@ -107,6 +111,20 @@ function isPendingApproval(claim) {
 
 function editClaim(claim) {
 	claimDialog.value?.openDraft(claim.name);
+}
+
+function openClaim(claim) {
+	router.push(detailRoute("Expense Claim", claim.name));
+}
+
+async function submitClaim(claim) {
+	try {
+		await submitExpenseClaim.submit({ name: claim.name });
+		toast.success(__("Expense claim submitted for approval"));
+		onSubmitted();
+	} catch (e) {
+		toast.error(submitExpenseClaim.error?.messages?.[0] || __("Could not submit expense claim"));
+	}
 }
 
 async function withdraw(claim) {
@@ -131,7 +149,7 @@ async function withdraw(claim) {
 		<template #prefix>
 			<Plus class="h-4 w-4" />
 		</template>
-		{{ __("Nouvelle demande") }}
+		{{ __("New claim") }}
 	</Button>
 </BHeader>
 
@@ -170,20 +188,20 @@ async function withdraw(claim) {
 			<div class="flex items-center gap-2 flex-wrap px-4 py-3 border-b border-outline-gray-2 bg-surface-gray-1">
 				<div class="w-48">
 					<label for="expense-search" class="sr-only">
-						{{ __("Rechercher...") }}
+						{{ __("Search...") }}
 					</label>
 					<input
 						id="expense-search"
 						v-model="searchQuery"
 						type="search"
-						:placeholder="__('Rechercher...')"
+						:placeholder="__('Search...')"
 						class="w-full text-sm text-ink-gray-9 placeholder:text-ink-gray-4 bg-[var(--surface-white)] border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
 					/>
 				</div>
 
 				<div class="w-36">
 					<label for="expense-status-filter" class="sr-only">
-						{{ __("Statut") }}
+						{{ __("Status") }}
 					</label>
 					<select
 						id="expense-status-filter"
@@ -203,7 +221,7 @@ async function withdraw(claim) {
 
 				<div class="w-40">
 					<label for="expense-receipt-filter" class="sr-only">
-						{{ __("Justificatifs") }}
+						{{ __("Receipts") }}
 					</label>
 					<select
 						id="expense-receipt-filter"
@@ -223,7 +241,7 @@ async function withdraw(claim) {
 
 				<div class="w-36">
 					<label for="expense-sort-by" class="sr-only">
-						{{ __("Trier par") }}
+						{{ __("Sort by") }}
 					</label>
 					<select
 						id="expense-sort-by"
@@ -243,7 +261,7 @@ async function withdraw(claim) {
 
 				<div class="w-28">
 					<label for="expense-sort-order" class="sr-only">
-						{{ __("Ordre") }}
+						{{ __("Order") }}
 					</label>
 					<select
 						id="expense-sort-order"
@@ -290,9 +308,9 @@ async function withdraw(claim) {
 					>
 						<div class="min-w-0 flex flex-col">
 							<div class="truncate text-sm font-medium text-ink-gray-9 flex items-center gap-2">
-								<span class="font-mono text-xs text-ink-gray-6">
+								<button class="font-mono text-xs text-theme-primary hover:underline" @click="openClaim(claim)">
 									{{ claim.name }}
-								</span>
+								</button>
 
 								<span class="text-sm font-medium text-ink-gray-9">
 									{{ formatAmount(claim.total_claimed_amount, claim.currency) }}
@@ -306,9 +324,13 @@ async function withdraw(claim) {
 								<span>{{ formatDate(claim.posting_date) }}</span>
 
 								<StatusBadge
-									:status="claim.approval_status || claim.status"
+									:status="isPendingApproval(claim) ? 'Pending Approval' : (claim.approval_status || claim.status)"
 									size="sm"
 									:class="claim.has_missing_receipts ? 'text-red-600' : ''"
+								/>
+								<StatusBadge
+									v-if="['Paid', 'Partially Paid', 'Unpaid'].includes(claim.status)"
+									:status="claim.status"
 								/>
 
 								<span
@@ -329,12 +351,20 @@ async function withdraw(claim) {
 											d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
 										></path>
 									</svg>
-									<span>{{ __("Justificatif manquant") }}</span>
+									<span>{{ __("Missing receipt") }}</span>
 								</span>
 							</div>
 						</div>
 
 						<div class="flex items-center gap-2">
+							<Button
+								v-if="canEdit(claim) && !isPendingApproval(claim)"
+								variant="solid"
+								:loading="submitExpenseClaim.loading"
+								@click="submitClaim(claim)"
+							>
+								{{ __("Submit for approval") }}
+							</Button>
 							<!-- Editing a draft reuses the same dialog: the server keeps
 							     every Expense in DRAFT until the claim is submitted, which
 							     is what makes the lines still editable. -->
@@ -376,7 +406,7 @@ async function withdraw(claim) {
 							:disabled="currentPage <= 1"
 							@click="currentPage--"
 						>
-							{{ __("Précédent") }}
+							{{ __("Previous") }}
 						</Button>
 
 						<Button
@@ -385,7 +415,7 @@ async function withdraw(claim) {
 							:disabled="claims.length < pageSize"
 							@click="currentPage++"
 						>
-							{{ __("Suivant") }}
+							{{ __("Next") }}
 						</Button>
 					</div>
 				</div>

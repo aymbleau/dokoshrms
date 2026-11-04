@@ -6,6 +6,7 @@ import { RouterLink, useRouter } from "vue-router";
 import { ArrowLeft } from "lucide-vue-next";
 
 const props = defineProps({
+	label: { type: String, default: "" },
 	to: { type: [Object, String], default: null },
 });
 
@@ -21,11 +22,11 @@ function onBack() {
 		:is="to ? RouterLink : 'button'"
 		:to="to || undefined"
 		:type="to ? undefined : 'button'"
-		:aria-label="__('Go back')"
+		:aria-label="label || __('Go back')"
 		class="inline-flex items-center gap-1 text-sm text-ink-gray-5 hover:text-ink-gray-7 flex-nowrap"
 		@click="onBack"
 	>
 		<ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
-		{{ __("Go back") }}
+		{{ label || __("Go back") }}
 	</component>
 </template>

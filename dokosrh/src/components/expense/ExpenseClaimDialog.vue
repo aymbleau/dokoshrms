@@ -118,6 +118,7 @@ function reset() {
 function openDraft(name = null) {
 	error.value = "";
 	if (name) {
+		editing.value = name;
 		claimLines
 			.fetch(name)
 			.then((data) => {
@@ -145,7 +146,7 @@ function openDraft(name = null) {
 }
 
 watch(open, (v) => {
-	if (v) openDraft(editing.value);
+	if (v && !editing.value) reset();
 });
 
 async function saveDraft() {
@@ -156,15 +157,14 @@ async function saveDraft() {
 			await updateClaim({
 				name: editing.value,
 				expenses: form.expenses,
-				expense_approver: form.expense_approver || null,
 			});
-			toast.success(__("Brouillon sauvegardé"));
+			toast.success(__("Draft saved"));
 		} else {
 			const result = await createDraftClaim({
 				expenses: form.expenses,
 				expense_approver: form.expense_approver || null,
 			});
-			toast.success(__("Brouillon créé"));
+			toast.success(__("Draft created"));
 			// Set editing to the new claim name so subsequent saves use updateClaim
 			if (result && result.name) {
 				editing.value = result.name;
@@ -183,6 +183,7 @@ async function saveDraft() {
 			remove_receipt: false,
 		}));
 		form.expense_approver = data.expense_approver || "";
+		emit("submitted");
 	} catch (e) {
 		error.value = e.message || String(e);
 	} finally {
