@@ -83,13 +83,18 @@ class TestJobOffer(HRMSTestSuite):
 		job_offer.status = "Accepted"
 		job_offer.submit()
 
-		self.assertAlmostEqual(get_applicant_to_hire_percentage().get("value"), (hired_before + 1) / (applicants_before + 2) * 100)
+		self.assertAlmostEqual(
+			get_applicant_to_hire_percentage().get("value"),
+			(hired_before + 1) / (applicants_before + 2) * 100,
+		)
 
 		job_offer = create_job_offer(job_applicant=job_applicant2.name)
 		job_offer.status = "Rejected"
 		job_offer.submit()
 
-		self.assertAlmostEqual(get_offer_acceptance_rate().get("value"), (accepted_before + 1) / (offers_before + 2) * 100)
+		self.assertAlmostEqual(
+			get_offer_acceptance_rate().get("value"), (accepted_before + 1) / (offers_before + 2) * 100
+		)
 
 	def test_status_on_save(self):
 		job_applicant = create_job_applicant(email_id="test_job_offer_status@example.com")
@@ -393,6 +398,34 @@ class TestJobOffer(HRMSTestSuite):
 		self.assertAlmostEqual(summaries[TAKE_HOME]["per_cycle"], gross - 200, places=2)
 
 		self.assertNotIn("JO Test PT", [row["fixed_components"] for row in details["components"]])
+
+	def test_take_home_row_is_only_shown_for_indian_companies(self):
+		# @dokos: the take-home row refers to the Indian Income Tax Act
+		from unittest.mock import patch
+
+		base = 50000
+		_make_component("JO Test Basic", "JOTB", "Earning", amount_based_on_formula=1, formula="base * 0.5")
+		structure = make_salary_structure(
+			"Test Offer Take Home Region Structure",
+			"Monthly",
+			currency="INR",
+			earnings=[
+				{
+					"salary_component": "JO Test Basic",
+					"abbr": "JOTB",
+					"amount_based_on_formula": 1,
+					"formula": "base * 0.5",
+				}
+			],
+		)
+
+		self.assertIn(TAKE_HOME, summary_rows(compute_from_base(structure.name, base)))
+
+		with patch("hrms.hr.doctype.job_offer.job_offer.get_region", return_value="France"):
+			summaries = summary_rows(compute_from_base(structure.name, base))
+
+		self.assertNotIn(TAKE_HOME, summaries)
+		self.assertIn("Gross Pay", summaries)
 
 	def test_take_home_ignores_deductions_not_included_in_total(self):
 		base = 50000
