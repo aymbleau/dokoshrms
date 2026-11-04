@@ -1,11 +1,5 @@
-<h3>{{_("Training Event")}}</h3>
+<p>{{ _("Hello") }},</p>
 
-<p>{{ message }}</p>
+<p>{{ _("You attended the training {0}.").format(frappe.utils.get_link_to_form("Training Event", doc.training_event)) }}</p>
 
-<h4>{{_("Details")}}</h4>
-
-<p>{{_("Event Name")}}: <a href="{{ event_link }}">{{ name }}</a>
-<br>{{_("Event Location")}}: {{ location }}
-<br>{{_("Start Time")}}: {{ start_time }}
-<br>{{_("End Time")}}: {{ end_time }}
-<br>{{_("Attendance")}}: {{ attendance }}</p>
+<p>{{ _("Please share your feedback to the training by clicking on 'Training Feedback' and then 'New'") }}</p>
