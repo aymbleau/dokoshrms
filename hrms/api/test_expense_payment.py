@@ -23,9 +23,10 @@ class TestExpensePayment(TestCase):
 			patch("hrms.api.dokosrh.frappe.get_doc", return_value=self.claim),
 			patch("hrms.api.dokosrh.frappe.get_cached_value", return_value="EUR"),
 			patch("hrms.api.dokosrh.flt", side_effect=lambda value, precision=None: round(float(value), precision) if precision is not None else float(value)),
-			patch("hrms.hr.doctype.expense_claim.expense_claim.get_outstanding_amount_for_claim", return_value=100),
+			# Import the payment module before mocking the function it imports from expense_claim.
 			patch("hrms.overrides.employee_payment_entry.get_grand_total_and_outstanding_amount", return_value=(100, 100)),
 			patch("hrms.overrides.employee_payment_entry.get_payment_entry_for_employee", return_value=self.payment),
+			patch("hrms.hr.doctype.expense_claim.expense_claim.get_outstanding_amount_for_claim", return_value=100),
 			patch("hrms.api.dokosrh.frappe.throw", side_effect=lambda message, exc=frappe.ValidationError: (_ for _ in ()).throw(exc(message))),
 		]
 		for p in self.patches:
