@@ -27987,3 +27987,11 @@ msgstr "Votre document {0} {1} a reçu le statut {2} de la part de {3}"
 #, python-brace-format
 msgid "{0} raised a new {1} for approval: {2}"
 msgstr "{0} vous soumet pour approbation : {1} {2}"
+
+#: hrms/hr/notification/training_feedback/training_feedback.html
+msgid "You attended the training {0}."
+msgstr "Vous avez participé à la formation {0}."
+
+#: hrms/hr/notification/training_feedback/training_feedback.html
+msgid "Please share your feedback to the training by clicking on 'Training Feedback' and then 'New'"
+msgstr "Merci de donner votre avis sur la formation en cliquant sur « Retour d'Expérience sur la Formation » puis sur « Nouveau »"
