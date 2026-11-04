@@ -165,9 +165,14 @@ function onEditExpenseClaim(name) {
 }
 
 async function onExpenseClaimSubmitted() {
+	await refreshExpenseClaim();
+	toast.success(__("Expense claim updated"));
+}
+
+async function refreshExpenseClaim() {
 	await recordResource.reload();
 	recordFigures.fetch({ doctype: doctype.value, name: record.value.name }).catch(() => {});
-	toast.success(__("Expense claim updated"));
+	relatedRefreshToken.value++;
 }
 
 const isDirty = () => {
@@ -303,7 +308,7 @@ watch(
 				v-if="!bespokePage && doctype === 'Expense Claim'"
 				:record="record"
 				:values="values"
-				:reload="() => recordResource.reload()"
+				:reload="refreshExpenseClaim"
 				@edit-expense-claim="onEditExpenseClaim"
 			/>
 

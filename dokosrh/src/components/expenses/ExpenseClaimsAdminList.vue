@@ -15,6 +15,7 @@ import { useRouter } from "vue-router";
 import { createListResource } from "frappe-ui";
 import { ArrowDown, ArrowUp } from "lucide-vue-next";
 import StatusBadge from "@/components/StatusBadge.vue";
+import ExpensePaymentButton from "@/components/expenses/ExpensePaymentButton.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import ListFilter from "@/components/area/ListFilter.vue";
 import { allEmployees } from "@/data/directory";
@@ -299,6 +300,7 @@ function cellValue(row, col) {
 								<ArrowDown v-else-if="sort.field === col.key" class="h-3 w-3" aria-hidden="true" />
 							</button>
 						</th>
+						<th scope="col" class="px-3 py-2">{{ __("Actions") }}</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -311,6 +313,10 @@ function cellValue(row, col) {
 							<StatusBadge v-if="config.statusField && col.key === config.statusField"
 								:status="row[col.key]" :doctype="config.doctype" />
 							<span v-else>{{ cellValue(row, col) }}</span>
+						</td>
+						<td class="px-3 py-2" @click.stop @keydown.stop>
+							<ExpensePaymentButton :name="row.name" :status="row.status" :docstatus="row.docstatus"
+								:approval-status="row.approval_status" @paid="runQuery" />
 						</td>
 					</tr>
 				</tbody>
