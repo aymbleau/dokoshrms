@@ -251,9 +251,7 @@ class TestFE12ExpenseClaimDraft(FrappeTestCase):
 
 		# Expense.validate() derives these from amount + the VAT rate.
 		self.assertAlmostEqual(flt_of(expense.grand_total), 120.0)
-		self.assertAlmostEqual(
-			flt_of(expense.net_amount + expense.tax_amount), flt_of(expense.grand_total)
-		)
+		self.assertAlmostEqual(flt_of(expense.net_amount + expense.tax_amount), flt_of(expense.grand_total))
 
 	def test_replace_receipt_leaves_exactly_one_file(self):
 		"""11. A replacement deletes the old File; no stale blob accumulates."""
@@ -414,9 +412,7 @@ class TestFE12ExpenseClaimDeletion(FrappeTestCase):
 		self.assertEqual(len(claim.expenses), 1)
 		self.assertEqual(claim.expenses[0].expense, keep.expense)
 
-		self.assertFalse(
-			frappe.db.exists("Expense", dropped_expense), "the dropped Expense must be gone"
-		)
+		self.assertFalse(frappe.db.exists("Expense", dropped_expense), "the dropped Expense must be gone")
 		self.assertEqual(
 			frappe.db.count(
 				"File",
@@ -448,9 +444,7 @@ class TestFE12ExpenseClaimDeletion(FrappeTestCase):
 
 		self.assertFalse(frappe.db.exists("Expense Claim", claim.name))
 		for name in expense_names:
-			self.assertFalse(
-				frappe.db.exists("Expense", name), f"{name} must not outlive its draft claim"
-			)
+			self.assertFalse(frappe.db.exists("Expense", name), f"{name} must not outlive its draft claim")
 			self.assertEqual(
 				frappe.db.count(
 					"File",
@@ -476,9 +470,7 @@ class TestFE12ExpenseClaimDeletion(FrappeTestCase):
 		frappe.delete_doc("Expense Claim", claim.name, ignore_permissions=True)
 
 		self.assertFalse(frappe.db.exists("Expense Claim", claim.name))
-		self.assertTrue(
-			frappe.db.exists("Expense", expense_name), "a submitted Expense must survive"
-		)
+		self.assertTrue(frappe.db.exists("Expense", expense_name), "a submitted Expense must survive")
 
 
 class TestFE12ExpenseClaimSubmit(FrappeTestCase):
@@ -508,7 +500,9 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 				line = dict(line)
 				line["receipt"] = _receipt()
 			lines_with_receipts.append(line)
-		cost_center = kwargs.pop("cost_center", None) or frappe.db.get_value("Company", company_name, "cost_center")
+		cost_center = kwargs.pop("cost_center", None) or frappe.db.get_value(
+			"Company", company_name, "cost_center"
+		)
 		return create_expense_claim_ex(expenses=lines_with_receipts, cost_center=cost_center, **kwargs)
 
 	def _submit_claim(self, name):
@@ -560,9 +554,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 		claim = self._submit_claim(result["name"])
 
 		self.assertEqual(
-			frappe.db.count(
-				"GL Entry", {"voucher_type": "Expense Claim", "voucher_no": claim.name}
-			),
+			frappe.db.count("GL Entry", {"voucher_type": "Expense Claim", "voucher_no": claim.name}),
 			2,
 			"one debit + one credit",
 		)
@@ -612,9 +604,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 
 		ExpenseClaim.submit_linked_expenses = exploding
 		try:
-			self.assertRaises(
-				frappe.ValidationError, frappe.get_doc("Expense Claim", claim.name).submit
-			)
+			self.assertRaises(frappe.ValidationError, frappe.get_doc("Expense Claim", claim.name).submit)
 		finally:
 			ExpenseClaim.submit_linked_expenses = original
 
@@ -632,9 +622,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 				frappe.get_doc("Expense", name).docstatus, 0, "every Expense must be back to draft"
 			)
 		self.assertEqual(
-			frappe.db.count(
-				"GL Entry", {"voucher_type": "Expense Claim", "voucher_no": claim.name}
-			),
+			frappe.db.count("GL Entry", {"voucher_type": "Expense Claim", "voucher_no": claim.name}),
 			0,
 			"no accounting entry survives",
 		)
@@ -682,8 +670,8 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 		with self.assertRaises(frappe.ValidationError) as ctx:
 			claim.submit()
 
-		self.assertIn("justificatif", str(ctx.exception).lower())
-		self.assertIn("ligne", str(ctx.exception).lower())
+		self.assertIn("receipt", str(ctx.exception).lower())
+		self.assertIn("row", str(ctx.exception).lower())
 
 	def test_submit_succeeds_when_all_lines_have_receipts(self):
 		"""Receipt validation: submit succeeds when every line has a receipt."""
@@ -710,8 +698,8 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 		with self.assertRaises(frappe.ValidationError) as ctx:
 			claim.submit()
 
-		self.assertIn("justificatif", str(ctx.exception).lower())
-		self.assertIn("ligne", str(ctx.exception).lower())
+		self.assertIn("receipt", str(ctx.exception).lower())
+		self.assertIn("row", str(ctx.exception).lower())
 
 	def test_draft_save_allowed_without_receipts(self):
 		"""Receipt validation: draft save must succeed even without receipts."""
@@ -740,7 +728,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 		with self.assertRaises(frappe.ValidationError) as ctx:
 			claim.submit()
 
-		self.assertIn("justificatif", str(ctx.exception).lower())
+		self.assertIn("receipt", str(ctx.exception).lower())
 
 	def test_submit_via_api_fails_without_receipt(self):
 		"""Receipt validation: API submit must also enforce the receipt rule."""
@@ -753,7 +741,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 		with self.assertRaises(frappe.ValidationError) as ctx:
 			claim.submit()
 
-		self.assertIn("justificatif", str(ctx.exception).lower())
+		self.assertIn("receipt", str(ctx.exception).lower())
 
 
 class TestFE12ExpenseClaimSecurity(FrappeTestCase):
@@ -872,9 +860,7 @@ class TestFE12ExpenseClaimSecurity(FrappeTestCase):
 		expense_name = frappe.get_doc("Expense Claim", result["name"]).expenses[0].expense
 
 		frappe.set_user(self.other_user)
-		self.assertFalse(
-			frappe.has_permission("Expense", "read", frappe.get_doc("Expense", expense_name))
-		)
+		self.assertFalse(frappe.has_permission("Expense", "read", frappe.get_doc("Expense", expense_name)))
 
 	def test_receipt_readable_by_owner_and_expense_approver(self):
 		"""J. The read perms FE-12 adds are what let approvers see the receipt."""
