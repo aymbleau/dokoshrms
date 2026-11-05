@@ -3,6 +3,7 @@ import { ref, computed } from "vue";
 import { toast } from "frappe-ui";
 import { session } from "@/data/session";
 import ExpensePaymentButton from "@/components/expenses/ExpensePaymentButton.vue";
+import { approvalsInbox } from "@/data/approvals";
 
 const props = defineProps({
 	record: { type: Object, required: true },
@@ -20,16 +21,16 @@ const isOwner = computed(() => {
 	return props.values.employee === session.employee?.name;
 });
 
-const isApprover = computed(() => {
-	if (!props.record || !props.values.expense_approver) return false;
-	return props.values.expense_approver === session.user?.name;
-});
-
-const isHR = computed(() => session.roles.includes("HR Manager") || session.roles.includes("HR User"));
-
-const canAct = computed(() => isOwner.value || isApprover.value || isHR.value);
-
 const isDraft = computed(() => props.record.docstatus === 0 && props.values.approval_status === "Draft");
+const isExpenseClaim = computed(() => props.record?.doctype === "Expense Claim");
+const isPendingForUser = computed(() =>
+	(approvalsInbox.data || []).some(
+		(row) =>
+			row.doctype === props.record?.doctype &&
+			row.name === props.record?.name &&
+			row.pending === true,
+	),
+);
 
 async function callDecisionEndpoint(approve) {
 	if (!props.record?.name) return;
@@ -49,7 +50,7 @@ async function callDecisionEndpoint(approve) {
 				"X-Frappe-CSRF-Token": window.csrf_token,
 			},
 			body: JSON.stringify({
-				doctype: "Expense Claim",
+				doctype: props.record.doctype,
 				name: props.record.name,
 			}),
 			credentials: "same-origin",
@@ -64,7 +65,8 @@ async function callDecisionEndpoint(approve) {
 			error.value = message ? message.replace(/<[^>]*>/g, "").trim() : __("Action failed");
 			toast.error(error.value);
 		} else {
-			toast.success(approve ? __("Expense claim approved") : __("Expense claim rejected"));
+			toast.success(approve ? __("Approved") : __("Rejected"));
+			await approvalsInbox.reload();
 			await props.reload?.();
 		}
 	} catch (e) {
@@ -117,10 +119,16 @@ async function submitForApproval() {
 </script>
 
 <template>
-	<ExpensePaymentButton :name="record.name" :status="values.status" :docstatus="record.docstatus"
-		:approval-status="values.approval_status" @paid="props.reload?.()" />
+	<ExpensePaymentButton
+		v-if="isExpenseClaim"
+		:name="record.name"
+		:status="values.status"
+		:docstatus="record.docstatus"
+		:approval-status="values.approval_status"
+		@paid="props.reload?.()"
+	/>
 	<div
-		v-if="props.record && props.record.doctype === 'Expense Claim' && isDraft && canAct"
+		v-if="isExpenseClaim && isDraft && (isOwner || isPendingForUser)"
 		class="rounded-lg border border-[var(--area-line,theme(colors.outline.gray.2))] bg-[var(--area-tint,theme(colors.surface.white))] p-4 space-y-3"
 	>
 		<p class="text-xs text-ink-gray-5">
@@ -150,7 +158,7 @@ async function submitForApproval() {
 			</Button>
 
 			<!-- Approver/HR actions -->
-			<template v-if="isApprover || isHR">
+			<template v-if="isPendingForUser">
 				<Button
 					variant="solid"
 					theme="green"
@@ -187,5 +195,32 @@ async function submitForApproval() {
 		<div v-if="error" class="text-sm text-red-600">
 			{{ error }}
 		</div>
+	</div>
+	<div
+		v-if="props.record && !isExpenseClaim && isPendingForUser"
+		class="rounded-lg border border-outline-gray-2 bg-surface-white p-4 space-y-3"
+	>
+		<p class="text-sm text-ink-gray-6">{{ __("This request is awaiting your decision.") }}</p>
+		<div class="flex flex-wrap gap-2">
+			<Button
+				variant="solid"
+				theme="green"
+				:loading="loading"
+				:disabled="loading"
+				@click="callDecisionEndpoint(true)"
+			>
+				{{ __("Approve") }}
+			</Button>
+			<Button
+				variant="outline"
+				theme="red"
+				:loading="loading"
+				:disabled="loading"
+				@click="callDecisionEndpoint(false)"
+			>
+				{{ __("Reject") }}
+			</Button>
+		</div>
+		<div v-if="error" class="text-sm text-red-600">{{ error }}</div>
 	</div>
 </template>
