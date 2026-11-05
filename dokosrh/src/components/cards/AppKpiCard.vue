@@ -26,6 +26,8 @@ const displayValue = computed(() => {
 });
 
 function handleClick() {
+	if (!isInteractive.value) return;
+
   if (props.route) {
     router.push(props.route);
   }
@@ -68,11 +70,11 @@ const labelClasses = computed(() => {
 <template>
   <Card
     :class="cardClasses"
-    @click="isInteractive && handleClick"
+    @click="handleClick"
     :role="isInteractive ? 'button' : undefined"
     :tabindex="isInteractive ? 0 : undefined"
-    @keydown.enter.prevent="isInteractive && handleClick"
-    @keydown.space.prevent="isInteractive && handleClick"
+    @keydown.enter.prevent="handleClick"
+    @keydown.space.prevent="handleClick"
   >
     <div class="flex flex-col items-center justify-between gap-3" :class="contentClasses">
       <div class="min-w-0 w-full" :class="props.variant === 'compact' ? 'text-center' : ''">

@@ -105,5 +105,6 @@ declare module 'vue' {
     TrainingEventDetail: typeof import('./src/components/training/TrainingEventDetail.vue')['default']
     TrainingPlansBudgetTab: typeof import('./src/components/training/TrainingPlansBudgetTab.vue')['default']
     TrainingRequestDetail: typeof import('./src/components/training/TrainingRequestDetail.vue')['default']
+    TrainingRequestDialog: typeof import('./src/components/training/TrainingRequestDialog.vue')['default']
   }
 }

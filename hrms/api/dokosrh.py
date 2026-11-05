@@ -4538,7 +4538,7 @@ def get_my_training() -> dict:
 
 @frappe.whitelist()
 def get_training_catalogue(search: str | None = None) -> dict:
-	"""Return active training programs with their next scheduled session."""
+	"""Return active training programs with all upcoming scheduled sessions."""
 
 	filters = {
 		"status": "Scheduled",
@@ -4574,7 +4574,7 @@ def get_training_catalogue(search: str | None = None) -> dict:
 	now = now_datetime()
 
 	for program in programs:
-		next_event = frappe.db.sql(
+		upcoming_events = frappe.db.sql(
 			"""
             SELECT
                 name,
@@ -4593,7 +4593,6 @@ def get_training_catalogue(search: str | None = None) -> dict:
                 AND event_status = 'Scheduled'
                 AND start_time >= %(now)s
             ORDER BY start_time ASC
-            LIMIT 1
             """,
 			{
 				"training_program": program.name,
@@ -4602,7 +4601,8 @@ def get_training_catalogue(search: str | None = None) -> dict:
 			as_dict=True,
 		)
 
-		program["next_event"] = next_event[0] if next_event else None
+		program["upcoming_events"] = upcoming_events
+		program["next_event"] = upcoming_events[0] if upcoming_events else None
 
 	return {
 		"programs": programs,
@@ -4664,27 +4664,51 @@ def get_training_program_detail(training_program: str) -> dict:
 
 
 @frappe.whitelist()
-def request_training(training_program: str) -> str:
-	"""Create a training request for the current employee."""
+def request_training(training_program: str, training_event: str | None = None) -> str:
+	"""Request a place in a session or join a programme's waiting list."""
 	employee = _require_employee()
+	program_status = frappe.db.get_value("Training Program", training_program, "status")
+	if not program_status:
+		frappe.throw(frappe._("Training programme {0} not found.").format(training_program))
+	if program_status != "Scheduled":
+		frappe.throw(frappe._("Only scheduled training programmes can be requested."))
 
-	if not frappe.db.exists("Training Program", training_program):
-		frappe.throw(frappe._("Training Program {0} not found.").format(training_program))
+	event = None
+	if training_event:
+		event = frappe.db.get_value(
+			"Training Event",
+			training_event,
+			["name", "event_name", "training_program", "event_status", "start_time"],
+			as_dict=True,
+		)
+		if not event:
+			frappe.throw(frappe._("Training session {0} not found.").format(training_event))
+		if event.training_program != training_program:
+			frappe.throw(frappe._("This session does not belong to the selected training programme."))
+		if event.event_status != "Scheduled" or not event.start_time or event.start_time < now_datetime():
+			frappe.throw(frappe._("Only upcoming scheduled sessions can be requested."))
 
 	company = frappe.db.get_value("Employee", employee, "company")
 
-	# Avoid duplicate active requests for the same programme.
+	# Avoid duplicate active requests or enrollment for the same session or waiting list.
 	existing = frappe.db.exists(
 		"Training Request",
 		{
 			"employee": employee,
 			"training_program": training_program,
+			"training_event": event.name if event else ("is", "not set"),
 			"status": ("in", ["Open", "Approved", "Planned"]),
 		},
 	)
 
 	if existing:
 		return existing
+
+	if event and frappe.db.exists(
+		"Training Event Employee",
+		{"parent": event.name, "parenttype": "Training Event", "employee": employee},
+	):
+		frappe.throw(frappe._("You are already enrolled in this session."))
 
 	request = frappe.get_doc(
 		{
@@ -4693,6 +4717,7 @@ def request_training(training_program: str) -> str:
 			"company": company,
 			"source": "Employee",
 			"training_program": training_program,
+			"training_event": event.name if event else None,
 			"status": "Open",
 			"priority": "Medium",
 		}
