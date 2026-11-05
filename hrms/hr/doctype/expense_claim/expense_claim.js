@@ -845,7 +845,16 @@ frappe.ui.form.on("Expense Taxes and Charges", {
 	rate: function (frm, cdt, cdn) {
 		var child = locals[cdt][cdn];
 		if (!child.amount) {
-			child.tax_amount = flt(frm.doc.total_sanctioned_amount) * (flt(child.rate) / 100);
+			if (frm.doc.tax_included) {
+				// TVA incluse : calcul du montant de la TVA à partir du montant TTC
+				child.tax_amount = flt(
+					frm.doc.total_sanctioned_amount -
+						frm.doc.total_sanctioned_amount / (1 + flt(child.rate) / 100),
+					precision("tax_amount", child),
+				);
+			} else {
+				child.tax_amount = flt(frm.doc.total_sanctioned_amount) * (flt(child.rate) / 100);
+			}
 		}
 		frm.trigger("calculate_total_tax", cdt, cdn);
 	},
