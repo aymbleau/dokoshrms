@@ -60,7 +60,7 @@ const programs = computed(() => catalogue.data?.programs || []);
 /* Current view                                                               */
 /* -------------------------------------------------------------------------- */
 
-const currentTab = computed(() => route.params.tab || "this-year");
+const currentTab = computed(() => route.params.tab || "upcoming");
 
 /* -------------------------------------------------------------------------- */
 /* KPI                                                                        */
@@ -139,6 +139,13 @@ function openProgram(program) {
 		},
 	});
 }
+
+const selectedProgram = ref(null);
+
+function requestParticipation(program) {
+	selectedProgram.value = program;
+	requestDialogOpen.value = true;
+}
 /* -------------------------------------------------------------------------- */
 /* Catalogue                                                                  */
 /* -------------------------------------------------------------------------- */
@@ -155,9 +162,6 @@ onMounted(() => {
 			<BHeader :title="employeeTrainingArea.label || employeeTrainingArea.header?.eyebrow">
 				<div class="flex flex-wrap items-center gap-2">
 					<AppBackButton :to="{ name: 'Home' }" />
-					<Button appearance="solid" @click="requestDialogOpen = true">
-						{{ __("Request training") }}
-					</Button>
 					<Button appearance="minimal" @click="refresh">
 						<template #prefix>
 							<FeatherIcon name="refresh-cw" class="h-4 w-4" />
@@ -420,13 +424,16 @@ onMounted(() => {
 				/>
 
 				<div v-else class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-					<button
+					<article
 						v-for="program in programs"
 						:key="program.name"
-						type="button"
-						class="group rounded-2xl border border-outline-gray-2 bg-surface-white p-5 text-left transition hover:-translate-y-0.5 hover:border-outline-gray-3 hover:shadow-sm"
-						@click="openProgram(program)"
+						class="rounded-2xl border border-outline-gray-2 bg-surface-white p-5 transition hover:border-outline-gray-3 hover:shadow-sm"
 					>
+						<button
+							type="button"
+							class="group w-full text-left"
+							@click="openProgram(program)"
+						>
 						<div class="flex items-start justify-between gap-4">
 							<div
 								class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-gray-2"
@@ -490,14 +497,22 @@ onMounted(() => {
 						>
 							{{ __("No scheduled session") }}
 						</div>
-					</button>
+						</button>
+						<Button
+							class="mt-4 w-full"
+							appearance="solid"
+							@click="requestParticipation(program)"
+						>
+							{{ program.upcoming_events?.length ? __("Request to participate") : __("Join waiting list") }}
+						</Button>
+					</article>
 				</div>
 			</template>
 		</div>
 
 		<TrainingRequestDialog
 			v-model="requestDialogOpen"
-			:programs="programs"
+			:program="selectedProgram"
 			@submitted="refresh"
 		/>
 	</BPage>

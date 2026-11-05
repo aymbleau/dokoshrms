@@ -1,14 +1,13 @@
 <script setup>
 import { computed } from "vue";
 import { useRoute } from "vue-router";
-import { createResource, Button, toast } from "frappe-ui";
+import { createResource } from "frappe-ui";
 import { Calendar, MapPin, Monitor, User, Building2, Award } from "lucide-vue-next";
 
 import SectionCard from "@/components/SectionCard.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import { formatDate } from "@/utils/format";
-import { errorMessage } from "@/utils/errors";
 
 const route = useRoute();
 
@@ -22,29 +21,8 @@ const detail = createResource({
 	auto: true,
 });
 
-const request = createResource({
-	url: "hrms.api.dokosrh.request_training",
-});
-
 const program = computed(() => detail.data?.program || null);
 const events = computed(() => detail.data?.upcoming_events || []);
-
-const requested = computed(() => !!request.data);
-
-async function requestTraining() {
-	if (!program.value?.name || request.loading || requested.value) {
-		return;
-	}
-
-	try {
-		await request.submit({
-			training_program: program.value.name,
-		});
-		toast.success(__("Training request submitted"));
-	} catch {
-		toast.error(errorMessage(request.error) || __("Could not submit training request"));
-	}
-}
 </script>
 
 <template>
@@ -118,43 +96,6 @@ async function requestTraining() {
 						</div>
 					</div>
 
-					<!-- REQUEST -->
-
-					<div class="mt-7 border-t border-outline-gray-2 pt-5">
-						<div v-if="requested" class="flex items-center justify-between gap-4">
-							<div>
-								<div class="text-sm font-semibold text-ink-gray-8">
-									{{ __("Request sent") }}
-								</div>
-
-								<div class="mt-1 text-xs text-ink-gray-5">
-									{{ __("Your request has been sent to HR.") }}
-								</div>
-							</div>
-
-							<StatusBadge status="Open" />
-						</div>
-
-						<div v-else class="flex items-center justify-between gap-4">
-							<div>
-								<div class="text-sm font-semibold text-ink-gray-8">
-									{{ __("Interested in this training?") }}
-								</div>
-
-								<div class="mt-1 text-xs text-ink-gray-5">
-									{{ __("Send a request to HR to participate.") }}
-								</div>
-							</div>
-
-							<Button
-								appearance="solid"
-								:loading="request.loading"
-								@click="requestTraining"
-							>
-								{{ __("Request this training") }}
-							</Button>
-						</div>
-					</div>
 				</SectionCard>
 
 				<!-- UPCOMING SESSIONS -->

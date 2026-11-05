@@ -2,33 +2,30 @@
 import { computed, reactive, ref, watch } from "vue";
 import { createResource, Dialog, ErrorMessage, FormControl, toast } from "frappe-ui";
 import { errorMessage } from "@/utils/errors";
+import { formatDate } from "@/utils/format";
 
 const open = defineModel({ type: Boolean, default: false });
 const props = defineProps({
-	programs: { type: Array, default: () => [] },
+	program: { type: Object, default: null },
 });
 const emit = defineEmits(["submitted"]);
 
 const request = createResource({ url: "hrms.api.dokosrh.request_training" });
 const error = ref("");
-const form = reactive({ training_program: "", training_need: "", justification: "" });
+const form = reactive({ training_event: "" });
 
-const programOptions = computed(() => [
-	{ label: __("No specific programme"), value: "" },
-	...props.programs.map((program) => ({
-		label: program.training_program,
-		value: program.name,
+const sessionOptions = computed(() =>
+	(props.program?.upcoming_events || []).map((event) => ({
+		label: `${formatDate(event.start_time)} · ${event.event_name}`,
+		value: event.name,
 	})),
-]);
-
-const canSubmit = computed(
-	() => !!form.training_program || !!form.training_need.trim(),
 );
 
+const hasUpcomingSessions = computed(() => sessionOptions.value.length > 0);
+const canSubmit = computed(() => !hasUpcomingSessions.value || !!form.training_event);
+
 function reset() {
-	form.training_program = "";
-	form.training_need = "";
-	form.justification = "";
+	form.training_event = "";
 	error.value = "";
 }
 
@@ -40,40 +37,39 @@ async function submit() {
 	error.value = "";
 	try {
 		await request.submit({
-			training_program: form.training_program || null,
-			training_need: form.training_need.trim() || null,
-			justification: form.justification.trim() || null,
+			training_program: props.program?.name,
+			training_event: form.training_event || null,
 		});
-		toast.success(__("Training request submitted"));
+		toast.success(
+			hasUpcomingSessions.value
+				? __("Participation request submitted")
+				: __("You are now on the waiting list"),
+		);
 		open.value = false;
 		emit("submitted");
 	} catch {
-		error.value = errorMessage(request.error) || __("Could not submit training request");
+		error.value = errorMessage(request.error) || __("Could not submit participation request");
 	}
 }
 </script>
 
 <template>
-	<Dialog v-model="open" :options="{ title: __('Request training') }">
+	<Dialog
+		v-model="open"
+		:options="{ title: __('Request to participate in {0}', [props.program?.training_program || '']) }"
+	>
 		<template #body-content>
 			<div class="space-y-4">
 				<FormControl
+					v-if="hasUpcomingSessions"
 					type="select"
-					:label="__('Training programme')"
-					:options="programOptions"
-					v-model="form.training_program"
+					:label="__('Upcoming session')"
+					:options="sessionOptions"
+					v-model="form.training_event"
 				/>
-				<FormControl
-					type="textarea"
-					:label="__('Training need')"
-					:placeholder="__('Describe the training you need')"
-					v-model="form.training_need"
-				/>
-				<FormControl
-					type="textarea"
-					:label="__('Justification')"
-					v-model="form.justification"
-				/>
+				<p v-else class="text-sm text-ink-gray-6">
+					{{ __("No sessions are currently scheduled. You can join the waiting list and HR will contact you when a session is planned.") }}
+				</p>
 				<ErrorMessage :message="error" />
 			</div>
 		</template>
@@ -86,7 +82,7 @@ async function submit() {
 					:disabled="!canSubmit"
 					@click="submit"
 				>
-					{{ __("Submit request") }}
+				{{ hasUpcomingSessions ? __("Request to participate") : __("Join waiting list") }}
 				</Button>
 			</div>
 		</template>
