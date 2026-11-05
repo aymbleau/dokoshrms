@@ -19,36 +19,40 @@
 // Filtering and sorting are client-side on purpose: the dataset is already
 // scoped server-side to the caller's own approver perimeter and bounded by it.
 import { computed, ref } from "vue";
+import { useRouter } from "vue-router";
+import { detailRoute } from "@/utils/recordRoute";
 import { toast } from "frappe-ui";
 import { BBadge } from "dokos-ui";
-import { ArrowDown, ArrowUp, Check, ExternalLink, X } from "lucide-vue-next";
+import { ArrowDown, ArrowUp, Check, Eye, X } from "lucide-vue-next";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import { approvalsInbox, approveRequest, rejectRequest } from "@/data/approvals";
 import { session } from "@/data/session";
 import { formatAmount, formatDate, formatDateRange, formatNumber } from "@/utils/format";
 
-const props = defineProps({
-    // The current view: pending decisions or read-only history.
-    view: {
-        type: String,
-        default: "pending",
-        validator: (value) => ["pending", "history"].includes(value),
-    },
-});
+const router = useRouter();
 
+const props = defineProps({
+	// The current view: pending decisions or read-only history.
+	view: {
+		type: String,
+		default: "pending",
+		validator: (value) => ["pending", "history"].includes(value),
+	},
+});
 
 const search = ref("");
 
 const typeFilter = ref("all");
 
 const typeOptions = computed(() => [
-    { label: __("All Approvals"), value: "all" },
-    ...(session.isHR || session.roles.includes("Expense Approver") ||
-        (approvalsInbox.data || []).some((row) => row.doctype === "Expense Claim")
-        ? [{ label: __("Expense Claims"), value: "Expense Claim" }]
-        : []),
-    { label: __("Leave Applications"), value: "Leave Application" },
+	{ label: __("All Approvals"), value: "all" },
+	...(session.isHR ||
+	session.roles.includes("Expense Approver") ||
+	(approvalsInbox.data || []).some((row) => row.doctype === "Expense Claim")
+		? [{ label: __("Expense Claims"), value: "Expense Claim" }]
+		: []),
+	{ label: __("Leave Applications"), value: "Leave Application" },
 ]);
 
 // all | pending | Approved | Rejected | Cancelled — the validation DECISION.
@@ -59,40 +63,37 @@ const sort = ref(null); // { key: "date" | "employee" | "decision" | "days" | "a
 const busy = ref("");
 
 const statusOptions = computed(() =>
-    props.view === "pending"
-        ? [
-              { label: __("All Statuses"), value: "all" },
-              { label: __("Pending"), value: "pending" },
-          ]
-        : [
-              { label: __("All Statuses"), value: "all" },
-              { label: __("Approved"), value: "Approved" },
-              { label: __("Rejected"), value: "Rejected" },
-              { label: __("Cancelled"), value: "Cancelled" },
-          ],
+	props.view === "pending"
+		? [
+				{ label: __("All Statuses"), value: "all" },
+				{ label: __("Pending"), value: "pending" },
+			]
+		: [
+				{ label: __("All Statuses"), value: "all" },
+				{ label: __("Approved"), value: "Approved" },
+				{ label: __("Rejected"), value: "Rejected" },
+				{ label: __("Cancelled"), value: "Cancelled" },
+			],
 );
 
 const allRows = computed(() => approvalsInbox.data || []);
 
 const scopedRows = computed(() =>
-    allRows.value.filter((row) => {
-        if (props.view === "pending" && row.pending !== true) {
-            return false;
-        }
+	allRows.value.filter((row) => {
+		if (props.view === "pending" && row.pending !== true) {
+			return false;
+		}
 
-        if (props.view === "history" && row.pending !== false) {
-            return false;
-        }
+		if (props.view === "history" && row.pending !== false) {
+			return false;
+		}
 
-        if (
-            typeFilter.value !== "all" &&
-            row.doctype !== typeFilter.value
-        ) {
-            return false;
-        }
+		if (typeFilter.value !== "all" && row.doctype !== typeFilter.value) {
+			return false;
+		}
 
-        return true;
-    }),
+		return true;
+	}),
 );
 
 // The validation decision, normalised across doctypes.
@@ -128,11 +129,12 @@ function amountOf(row) {
 const filteredRows = computed(() => {
 	const term = search.value.trim().toLowerCase();
 	let rows = scopedRows.value.filter((row) => {
-		if (statusFilter.value !== "all" && decisionOf(row) !== statusFilter.value)
-			return false;
+		if (statusFilter.value !== "all" && decisionOf(row) !== statusFilter.value) return false;
 		if (!term) return true;
 		return [row.employee_name, row.title, row.name, row.doctype].some((value) =>
-			String(value || "").toLowerCase().includes(term),
+			String(value || "")
+				.toLowerCase()
+				.includes(term),
 		);
 	});
 
@@ -149,34 +151,40 @@ const filteredRows = computed(() => {
 				return factor * (left - right);
 			}
 			const left =
-				key === "date" ? dateOf(a) : key === "employee" ? a.employee_name || "" : decisionOf(a);
+				key === "date"
+					? dateOf(a)
+					: key === "employee"
+						? a.employee_name || ""
+						: decisionOf(a);
 			const right =
-				key === "date" ? dateOf(b) : key === "employee" ? b.employee_name || "" : decisionOf(b);
+				key === "date"
+					? dateOf(b)
+					: key === "employee"
+						? b.employee_name || ""
+						: decisionOf(b);
 			return factor * String(left).localeCompare(String(right));
 		});
 	}
 	return rows;
 });
 
-const pendingCount = computed(
-	() => scopedRows.value.filter((row) => row.pending).length,
-);
+const pendingCount = computed(() => scopedRows.value.filter((row) => row.pending).length);
 
 const isNarrowed = computed(
-    () =>
-        !!(
-            search.value.trim() ||
-            typeFilter.value !== "all" ||
-            statusFilter.value !== "all" ||
-            sort.value
-        ),
+	() =>
+		!!(
+			search.value.trim() ||
+			typeFilter.value !== "all" ||
+			statusFilter.value !== "all" ||
+			sort.value
+		),
 );
 
 function resetView() {
-    search.value = "";
-    typeFilter.value = "all";
-    statusFilter.value = "all";
-    sort.value = null;
+	search.value = "";
+	typeFilter.value = "all";
+	statusFilter.value = "all";
+	sort.value = null;
 }
 
 function toggleSort(key) {
@@ -208,354 +216,425 @@ async function decide(row, approve) {
 </script>
 
 <template>
-    <div class="space-y-3">
-        <!-- Filter approvals by document type. -->
-        <div
-            class="flex flex-wrap gap-2"
-            role="group"
-            :aria-label="__('Filter by type')"
-        >
-            <button
-                v-for="opt in typeOptions"
-                :key="opt.value"
-                type="button"
-                class="rounded-full border px-3 py-1.5 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-                :class="
-                    typeFilter === opt.value
-                        ? 'border-outline-gray-4 bg-surface-gray-2 text-ink-gray-9 font-medium'
-                        : 'border-outline-gray-2 text-ink-gray-5 hover:text-ink-gray-8'
-                "
-                :aria-pressed="typeFilter === opt.value"
-                @click="typeFilter = opt.value"
-            >
-                {{ opt.label }}
-            </button>
-        </div>
+	<div class="approvals-list min-w-0 max-w-full space-y-3">
+		<!-- Filter approvals by document type. -->
+		<div class="flex flex-wrap gap-2" role="group" :aria-label="__('Filter by type')">
+			<button
+				v-for="opt in typeOptions"
+				:key="opt.value"
+				type="button"
+				class="shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+				:class="
+					typeFilter === opt.value
+						? 'border-outline-gray-4 bg-surface-gray-2 text-ink-gray-9 font-medium'
+						: 'border-outline-gray-2 text-ink-gray-5 hover:text-ink-gray-8'
+				"
+				:aria-pressed="typeFilter === opt.value"
+				@click="typeFilter = opt.value"
+			>
+				{{ opt.label }}
+			</button>
+		</div>
 
-        <!-- Search and status filters. -->
-        <div class="flex items-end gap-2 flex-wrap">
-            <div class="w-56">
-                <label for="approvals-search" class="sr-only">
-                    {{ __("Search this list") }}
-                </label>
-                <input
-                    id="approvals-search"
-                    v-model="search"
-                    type="search"
-                    :placeholder="__('Search…')"
-                    class="w-full text-sm text-ink-gray-9 placeholder:text-ink-gray-4 bg-white border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
-                />
-            </div>
+		<!-- Search and status filters. -->
+		<div class="flex items-end gap-2 flex-wrap">
+			<div class="w-56">
+				<label for="approvals-search" class="sr-only">
+					{{ __("Search this list") }}
+				</label>
+				<input
+					id="approvals-search"
+					v-model="search"
+					type="search"
+					:placeholder="__('Search…')"
+					class="w-full text-sm text-ink-gray-9 placeholder:text-ink-gray-4 bg-white border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
+				/>
+			</div>
 
-            <div class="w-48">
-                <label
-                    for="approvals-status-filter"
-                    class="mb-1 block text-xs font-medium text-ink-gray-5"
-                >
-                    {{ __("Decision") }}
-                </label>
-                <select
-                    id="approvals-status-filter"
-                    v-model="statusFilter"
-                    class="w-full text-sm text-ink-gray-9 bg-white border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
-                >
-                    <option
-                        v-for="opt in statusOptions"
-                        :key="opt.value"
-                        :value="opt.value"
-                    >
-                        {{ opt.label }}
-                    </option>
-                </select>
-            </div>
+			<div v-if="view === 'history'" class="w-48">
+				<label
+					for="approvals-status-filter"
+					class="mb-1 block text-xs font-medium text-ink-gray-5"
+				>
+					{{ __("Decision") }}
+				</label>
+				<select
+					id="approvals-status-filter"
+					v-model="statusFilter"
+					class="w-full text-sm text-ink-gray-9 bg-white border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
+				>
+					<option v-for="opt in statusOptions" :key="opt.value" :value="opt.value">
+						{{ opt.label }}
+					</option>
+				</select>
+			</div>
 
-            <Button v-if="isNarrowed" variant="ghost" @click="resetView">
-                {{ __("Reset") }}
-            </Button>
+			<Button v-if="isNarrowed" variant="ghost" @click="resetView">
+				{{ __("Reset") }}
+			</Button>
 
-            <p class="ml-auto text-xs text-ink-gray-5">
-                {{
-                    view === "pending"
-                        ? pendingCount === 1
-                            ? __("{0} request awaiting your decision", [pendingCount])
-                            : __("{0} requests awaiting your decision", [pendingCount])
-                        : scopedRows.length === 1
-                          ? __("{0} item in history", [scopedRows.length])
-                          : __("{0} items in history", [scopedRows.length])
-                }}
-            </p>
-        </div>
+			<p class="ml-auto text-xs text-ink-gray-5">
+				{{
+					view === "pending"
+						? pendingCount === 1
+							? __("{0} request awaiting your decision", [pendingCount])
+							: __("{0} requests awaiting your decision", [pendingCount])
+						: scopedRows.length === 1
+							? __("{0} item in history", [scopedRows.length])
+							: __("{0} items in history", [scopedRows.length])
+				}}
+			</p>
+		</div>
 
-        <p aria-live="polite" class="sr-only">
-            {{
-                approvalsInbox.loading
-                    ? __("Loading…")
-                    : __("{0} records shown", [filteredRows.length])
-            }}
-        </p>
+		<div class="compact-sort flex flex-wrap items-center gap-2">
+			<label for="approvals-sort" class="text-xs text-ink-gray-5">{{ __("Sort by") }}</label>
+			<select
+				id="approvals-sort"
+				class="rounded-md border border-outline-gray-3 bg-white text-sm"
+				:value="sort?.key || ''"
+				@change="
+					sort = $event.target.value
+						? { key: $event.target.value, direction: 'asc' }
+						: null
+				"
+			>
+				<option value="">{{ __("Default") }}</option>
+				<option value="employee">{{ __("Employee") }}</option>
+				<option value="date">{{ __("Period") }}</option>
+				<option value="days">{{ __("Days") }}</option>
+				<option value="amount">{{ __("Amount") }}</option>
+				<option value="decision">{{ __("Decision") }}</option>
+			</select>
+			<Button v-if="sort" variant="ghost" @click="toggleSort(sort.key)">
+				{{ sort.direction === "asc" ? __("Ascending") : __("Descending") }}
+			</Button>
+		</div>
 
-        <div
-            v-if="approvalsInbox.loading && !allRows.length"
-            class="py-8 text-center text-ink-gray-5"
-        >
-            {{ __("Loading…") }}
-        </div>
+		<p aria-live="polite" class="sr-only">
+			{{
+				approvalsInbox.loading
+					? __("Loading…")
+					: __("{0} records shown", [filteredRows.length])
+			}}
+		</p>
 
-        <AppEmptyState
-            v-else-if="!filteredRows.length && isNarrowed"
-            icon="lucide-search-x"
-            :title="__('No matching records')"
-            :description="__('No record matches this search and filters.')"
-        >
-            <Button variant="subtle" @click="resetView">
-                {{ __("Clear search and filters") }}
-            </Button>
-        </AppEmptyState>
+		<div
+			v-if="approvalsInbox.loading && !allRows.length"
+			class="py-8 text-center text-ink-gray-5"
+		>
+			{{ __("Loading…") }}
+		</div>
 
-        <AppEmptyState
-            v-else-if="!filteredRows.length"
-            :icon="view === 'pending' ? 'lucide-inbox' : 'lucide-history'"
-            :title="view === 'pending' ? __('All caught up') : __('No history yet')"
-            :description="
-                view === 'pending'
-                    ? __('Nothing is waiting for your approval.')
-                    : __('No decided requests match this view.')
-            "
-        />
+		<AppEmptyState
+			v-else-if="!filteredRows.length && isNarrowed"
+			icon="lucide-search-x"
+			:title="__('No matching records')"
+			:description="__('No record matches this search and filters.')"
+		>
+			<Button variant="subtle" @click="resetView">
+				{{ __("Clear search and filters") }}
+			</Button>
+		</AppEmptyState>
 
-        <div
-            v-else
-            class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white"
-        >
-            <table class="w-full text-sm">
-                <thead>
-                    <tr
-                        class="border-b border-outline-gray-2 bg-surface-gray-2 text-left text-xs uppercase tracking-wide text-ink-gray-5"
-                    >
-                        <th scope="col" class="font-medium px-3 py-2">
-                            {{ __("Type") }}
-                        </th>
+		<AppEmptyState
+			v-else-if="!filteredRows.length"
+			:icon="view === 'pending' ? 'lucide-inbox' : 'lucide-history'"
+			:title="view === 'pending' ? __('All caught up') : __('No history yet')"
+			:description="
+				view === 'pending'
+					? __('Nothing is waiting for your approval.')
+					: __('No decided requests match this view.')
+			"
+		/>
 
-                        <th
-                            scope="col"
-                            class="font-medium"
-                            :aria-sort="ariaSort('employee')"
-                        >
-                            <button
-                                type="button"
-                                class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-                                @click="toggleSort('employee')"
-                            >
-                                {{ __("Employee") }}
-                                <ArrowUp
-                                    v-if="sort?.key === 'employee' && sort.direction === 'asc'"
-                                    class="h-3 w-3"
-                                    aria-hidden="true"
-                                />
-                                <ArrowDown
-                                    v-else-if="sort?.key === 'employee'"
-                                    class="h-3 w-3"
-                                    aria-hidden="true"
-                                />
-                            </button>
-                        </th>
+		<div v-else class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
+			<table class="approvals-table w-full text-sm">
+				<thead>
+					<tr
+						class="border-b border-outline-gray-2 bg-surface-gray-2 text-left text-xs uppercase tracking-wide text-ink-gray-5"
+					>
+						<th scope="col" class="font-medium px-3 py-2">
+							{{ __("Type") }}
+						</th>
 
-                        <th
-                            scope="col"
-                            class="font-medium"
-                            :aria-sort="ariaSort('date')"
-                        >
-                            <button
-                                type="button"
-                                class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-                                @click="toggleSort('date')"
-                            >
-                                {{ __("Period") }}
-                                <ArrowUp
-                                    v-if="sort?.key === 'date' && sort.direction === 'asc'"
-                                    class="h-3 w-3"
-                                    aria-hidden="true"
-                                />
-                                <ArrowDown
-                                    v-else-if="sort?.key === 'date'"
-                                    class="h-3 w-3"
-                                    aria-hidden="true"
-                                />
-                            </button>
-                        </th>
+						<th scope="col" class="font-medium" :aria-sort="ariaSort('employee')">
+							<button
+								type="button"
+								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								@click="toggleSort('employee')"
+							>
+								{{ __("Employee") }}
+								<ArrowUp
+									v-if="sort?.key === 'employee' && sort.direction === 'asc'"
+									class="h-3 w-3"
+									aria-hidden="true"
+								/>
+								<ArrowDown
+									v-else-if="sort?.key === 'employee'"
+									class="h-3 w-3"
+									aria-hidden="true"
+								/>
+							</button>
+						</th>
 
-                        <th
-                            scope="col"
-                            class="font-medium"
-                            :aria-sort="ariaSort('days')"
-                        >
-                            <button
-                                type="button"
-                                class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-                                @click="toggleSort('days')"
-                            >
-                                {{ __("Days") }}
-                                <ArrowUp
-                                    v-if="sort?.key === 'days' && sort.direction === 'asc'"
-                                    class="h-3 w-3"
-                                    aria-hidden="true"
-                                />
-                                <ArrowDown
-                                    v-else-if="sort?.key === 'days'"
-                                    class="h-3 w-3"
-                                    aria-hidden="true"
-                                />
-                            </button>
-                        </th>
+						<th scope="col" class="font-medium" :aria-sort="ariaSort('date')">
+							<button
+								type="button"
+								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								@click="toggleSort('date')"
+							>
+								{{ __("Period") }}
+								<ArrowUp
+									v-if="sort?.key === 'date' && sort.direction === 'asc'"
+									class="h-3 w-3"
+									aria-hidden="true"
+								/>
+								<ArrowDown
+									v-else-if="sort?.key === 'date'"
+									class="h-3 w-3"
+									aria-hidden="true"
+								/>
+							</button>
+						</th>
 
-                        <th
-                            scope="col"
-                            class="font-medium"
-                            :aria-sort="ariaSort('amount')"
-                        >
-                            <button
-                                type="button"
-                                class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-                                @click="toggleSort('amount')"
-                            >
-                                {{ __("Amount") }}
-                                <ArrowUp
-                                    v-if="sort?.key === 'amount' && sort.direction === 'asc'"
-                                    class="h-3 w-3"
-                                    aria-hidden="true"
-                                />
-                                <ArrowDown
-                                    v-else-if="sort?.key === 'amount'"
-                                    class="h-3 w-3"
-                                    aria-hidden="true"
-                                />
-                            </button>
-                        </th>
+						<th scope="col" class="font-medium" :aria-sort="ariaSort('days')">
+							<button
+								type="button"
+								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								@click="toggleSort('days')"
+							>
+								{{ __("Days") }}
+								<ArrowUp
+									v-if="sort?.key === 'days' && sort.direction === 'asc'"
+									class="h-3 w-3"
+									aria-hidden="true"
+								/>
+								<ArrowDown
+									v-else-if="sort?.key === 'days'"
+									class="h-3 w-3"
+									aria-hidden="true"
+								/>
+							</button>
+						</th>
 
-                        <th
-                            scope="col"
-                            class="font-medium"
-                            :aria-sort="ariaSort('decision')"
-                        >
-                            <button
-                                type="button"
-                                class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-                                @click="toggleSort('decision')"
-                            >
-                                {{ __("Decision") }}
-                                <ArrowUp
-                                    v-if="sort?.key === 'decision' && sort.direction === 'asc'"
-                                    class="h-3 w-3"
-                                    aria-hidden="true"
-                                />
-                                <ArrowDown
-                                    v-else-if="sort?.key === 'decision'"
-                                    class="h-3 w-3"
-                                    aria-hidden="true"
-                                />
-                            </button>
-                        </th>
+						<th scope="col" class="font-medium" :aria-sort="ariaSort('amount')">
+							<button
+								type="button"
+								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								@click="toggleSort('amount')"
+							>
+								{{ __("Amount") }}
+								<ArrowUp
+									v-if="sort?.key === 'amount' && sort.direction === 'asc'"
+									class="h-3 w-3"
+									aria-hidden="true"
+								/>
+								<ArrowDown
+									v-else-if="sort?.key === 'amount'"
+									class="h-3 w-3"
+									aria-hidden="true"
+								/>
+							</button>
+						</th>
 
-                        <th scope="col" class="font-medium px-3 py-2">
-                            {{ __("Actions") }}
-                        </th>
-                    </tr>
-                </thead>
+						<th scope="col" class="font-medium" :aria-sort="ariaSort('decision')">
+							<button
+								type="button"
+								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								@click="toggleSort('decision')"
+							>
+								{{ __("Decision") }}
+								<ArrowUp
+									v-if="sort?.key === 'decision' && sort.direction === 'asc'"
+									class="h-3 w-3"
+									aria-hidden="true"
+								/>
+								<ArrowDown
+									v-else-if="sort?.key === 'decision'"
+									class="h-3 w-3"
+									aria-hidden="true"
+								/>
+							</button>
+						</th>
 
-                <tbody>
-                    <tr
-                        v-for="row in filteredRows"
-                        :key="`${row.doctype}:${row.name}`"
-                        class="border-b border-outline-gray-1 last:border-0"
-                    >
-                        <td class="px-3 py-2 text-ink-gray-8">
-                            <div class="flex items-center gap-2">
-                                <BBadge theme="gray" variant="subtle">
-                                    {{ __(row.doctype) }}
-                                </BBadge>
-                                <span v-if="row.title" class="truncate text-sm">
-                                    {{ __(row.title) }}
-                                </span>
-                            </div>
-                        </td>
+						<th scope="col" class="font-medium px-3 py-2">
+							{{ __("Actions") }}
+						</th>
+					</tr>
+				</thead>
 
-                        <td class="px-3 py-2 text-ink-gray-8">
-                            {{ row.employee_name || row.employee }}
-                        </td>
+				<tbody>
+					<tr
+						v-for="row in filteredRows"
+						:key="`${row.doctype}:${row.name}`"
+						class="border-b border-outline-gray-1 last:border-0"
+					>
+						<td :data-label="__('Type')" class="px-3 py-2 text-ink-gray-8">
+							<div class="flex min-w-0 flex-col items-start gap-1">
+								<BBadge
+									theme="gray"
+									variant="subtle"
+									class="shrink-0 whitespace-nowrap"
+								>
+									{{ __(row.doctype) }}
+								</BBadge>
+								<span v-if="row.title" class="max-w-full break-words text-sm">
+									{{ __(row.title) }}
+								</span>
+							</div>
+						</td>
 
-                        <td class="px-3 py-2 text-ink-gray-8 whitespace-nowrap">
-                            {{ periodOf(row) }}
-                        </td>
+						<td :data-label="__('Employee')" class="px-3 py-2 text-ink-gray-8">
+							{{ row.employee_name || row.employee }}
+						</td>
 
-                        <td class="px-3 py-2 text-ink-gray-8">
-                            {{ daysOf(row) != null ? formatNumber(daysOf(row)) : "" }}
-                        </td>
+						<td
+							:data-label="__('Period')"
+							class="px-3 py-2 text-ink-gray-8 whitespace-nowrap"
+						>
+							{{ periodOf(row) }}
+						</td>
 
-                        <td class="px-3 py-2 text-ink-gray-8 whitespace-nowrap">
-                            {{ amountOf(row) != null ? formatAmount(amountOf(row), row.currency) : "" }}
-                        </td>
+						<td :data-label="__('Days')" class="px-3 py-2 text-ink-gray-8">
+							{{ daysOf(row) != null ? formatNumber(daysOf(row)) : "" }}
+						</td>
 
-                        <td class="px-3 py-2 text-ink-gray-8">
-                            <div v-if="row.pending">
-                                <BBadge theme="orange" variant="subtle">
-                                    {{ __("Pending") }}
-                                </BBadge>
-                            </div>
-                            <div v-else class="flex flex-col gap-0.5">
-                                <StatusBadge
-                                    :status="row.approval_status || row.status"
-                                    :doctype="row.doctype"
-                                />
-                                <!-- Expense Claim status may reflect accounting, not approval. -->
-                                <span
-                                    v-if="row.doctype === 'Expense Claim' && row.status && row.status !== row.approval_status"
-                                    class="text-xs text-ink-gray-5"
-                                >
-                                    {{ __(row.status) }}
-                                </span>
-                            </div>
-                        </td>
+						<td
+							:data-label="__('Amount')"
+							class="px-3 py-2 text-ink-gray-8 whitespace-nowrap"
+						>
+							{{
+								amountOf(row) != null
+									? formatAmount(amountOf(row), row.currency)
+									: ""
+							}}
+						</td>
 
-                        <td class="px-3 py-2">
-                            <div class="flex items-center gap-1.5">
-                                <template v-if="view === 'pending' && row.pending === true">
-                                    <Button
-                                        theme="green"
-                                        variant="subtle"
-                                        :loading="busy === `${row.doctype}:${row.name}`"
-                                        @click="decide(row, true)"
-                                    >
-                                        <template #prefix>
-                                            <Check class="h-4 w-4" />
-                                        </template>
-                                        {{ __("Approve") }}
-                                    </Button>
+						<td :data-label="__('Decision')" class="px-3 py-2 text-ink-gray-8">
+							<div v-if="row.pending">
+								<BBadge theme="orange" variant="subtle">
+									{{ __("Pending") }}
+								</BBadge>
+							</div>
+							<div v-else class="flex flex-col gap-0.5">
+								<StatusBadge
+									:status="row.approval_status || row.status"
+									:doctype="row.doctype"
+								/>
+								<!-- Expense Claim status may reflect accounting, not approval. -->
+								<span
+									v-if="
+										row.doctype === 'Expense Claim' &&
+										row.status &&
+										row.status !== row.approval_status
+									"
+									class="text-xs text-ink-gray-5"
+								>
+									{{ __(row.status) }}
+								</span>
+							</div>
+						</td>
 
-                                    <Button
-                                        theme="red"
-                                        variant="subtle"
-                                        :loading="busy === `${row.doctype}:${row.name}`"
-                                        @click="decide(row, false)"
-                                    >
-                                        <template #prefix>
-                                            <X class="h-4 w-4" />
-                                        </template>
-                                        {{ __("Reject") }}
-                                    </Button>
-                                </template>
+						<td :data-label="__('Actions')" class="px-3 py-2">
+							<div class="flex flex-wrap items-center gap-1.5">
+								<Button
+									variant="subtle"
+									@click="router.push(detailRoute(row.doctype, row.name))"
+								>
+									<template #prefix>
+										<Eye class="h-4 w-4" />
+									</template>
+									{{ __("View Details") }}
+								</Button>
+								<template v-if="view === 'pending' && row.pending === true">
+									<Button
+										theme="green"
+										variant="subtle"
+										:loading="busy === `${row.doctype}:${row.name}`"
+										@click="decide(row, true)"
+									>
+										<template #prefix>
+											<Check class="h-4 w-4" />
+										</template>
+										{{ __("Approve") }}
+									</Button>
 
-                                <Button
-                                    :link="row.route"
-                                    variant="ghost"
-                                    :aria-label="__('Open in desk')"
-                                >
-                                    <ExternalLink class="h-4 w-4 text-ink-gray-4" />
-                                </Button>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
+									<Button
+										theme="red"
+										variant="subtle"
+										:loading="busy === `${row.doctype}:${row.name}`"
+										@click="decide(row, false)"
+									>
+										<template #prefix>
+											<X class="h-4 w-4" />
+										</template>
+										{{ __("Reject") }}
+									</Button>
+								</template>
+							</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
 </template>
+
+<style scoped>
+.approvals-list {
+	container-type: inline-size;
+}
+
+.compact-sort {
+	display: none;
+}
+
+/* Use the actual available width: the application has two sidebars. */
+@container (max-width: 1000px) {
+	.compact-sort {
+		display: flex;
+	}
+	.approvals-table,
+	.approvals-table tbody {
+		display: block;
+		width: 100%;
+	}
+
+	.approvals-table thead {
+		display: none;
+	}
+
+	.approvals-table tr {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.25rem 1rem;
+		padding: 0.75rem;
+	}
+
+	.approvals-table td {
+		display: block;
+		min-width: 0;
+		padding: 0.375rem;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+
+	.approvals-table td::before {
+		content: attr(data-label);
+		display: block;
+		margin-bottom: 0.375rem;
+		font-size: 0.75rem;
+		color: var(--ink-gray-5);
+	}
+
+	.approvals-table td:last-child {
+		grid-column: 1 / -1;
+	}
+}
+
+@container (max-width: 420px) {
+	.approvals-table tr {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+</style>

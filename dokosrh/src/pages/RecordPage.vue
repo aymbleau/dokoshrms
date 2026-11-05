@@ -114,6 +114,8 @@ const values = computed(() => {
 const isOwnExpense = computed(
 	() =>
 		doctype.value === "Expense Claim" &&
+		!!session.user &&
+		!session.isHR &&
 		!!session.employee?.name &&
 		values.value.employee === session.employee.name,
 );

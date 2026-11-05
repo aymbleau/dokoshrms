@@ -1,6 +1,10 @@
+import { shallowRef } from "vue";
 import { createResource } from "frappe-ui";
 
+const messages = shallowRef(window.translatedMessages || {});
+
 export default function translationPlugin(app) {
+	messages.value = window.translatedMessages || {};
 	app.config.globalProperties.__ = translate;
 	window.__ = translate;
 	if (!window.translatedMessages) fetchTranslations();
@@ -12,8 +16,8 @@ function format(message, replace) {
 	);
 }
 
-function translate(message, replace, context = null) {
-	const translatedMessages = window.translatedMessages || {};
+export function translate(message, replace = [], context = null) {
+	const translatedMessages = messages.value;
 	let translatedMessage = "";
 
 	if (context) {
@@ -41,6 +45,7 @@ function fetchTranslations() {
 		auto: true,
 		transform: (data) => {
 			window.translatedMessages = data;
+			messages.value = data;
 		},
 		// Remove cache: the key doesn't depend on language,
 		// it only pre-filled during waiting, not avoiding the request.
