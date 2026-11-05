@@ -570,17 +570,13 @@ def _validate_receipts_or_throw(lines: list) -> None:
 
 @frappe.whitelist()
 def get_expense_claim_lines(name: str) -> dict:
-	"""Current lines of a draft Expense Claim, with the receipt URL of each Expense.
+	"""Current lines of an Expense Claim, with the receipt URL of each Expense.
 
 	Reads the receipt through the Expense Claim (owner, or anyone who may read
 	the claim), never through a standalone Expense record page.
 	"""
+	_assert_record_access("Expense Claim", name, "read")
 	claim = frappe.get_doc("Expense Claim", name)
-	session_employee = _session_employee()
-	if claim.employee != session_employee and not frappe.has_permission(
-		"Expense Claim", ptype="read", doc=claim
-	):
-		frappe.throw(frappe._("Not permitted."), frappe.PermissionError)
 
 	lines = []
 	for d in claim.get("expenses") or []:
@@ -621,14 +617,8 @@ def get_expense_receipt(expense_claim: str, expense_detail: str) -> dict:
 	- The employee who owns the claim
 	- A manager/approver with read access to the Expense Claim
 	"""
+	_assert_record_access("Expense Claim", expense_claim, "read")
 	claim = frappe.get_doc("Expense Claim", expense_claim)
-	session_employee = _session_employee()
-
-	# Check permission: employee owner or has read access to claim
-	if claim.employee != session_employee and not frappe.has_permission(
-		"Expense Claim", ptype="read", doc=claim
-	):
-		frappe.throw(frappe._("Not permitted."), frappe.PermissionError)
 
 	# Find the expense detail line
 	detail = None
@@ -1278,6 +1268,11 @@ def get_approvals_inbox(include_history: bool = False) -> list[dict]:
 				"title": row.get(title_field),
 				"from_date": row.get("from_date"),
 				"to_date": row.get("to_date"),
+				"posting_date": row.get("posting_date"),
+				"total_leave_days": row.get("total_leave_days"),
+				"total_claimed_amount": row.get("total_claimed_amount"),
+				"currency": row.get("currency"),
+				"approval_status": row.get("approval_status"),
 				"status": row.get("status") or row.get("approval_status"),
 				"creation": row.get("creation"),
 				"route": f"/app/{route_slug}/{row.get('name')}",
@@ -2357,7 +2352,9 @@ def _attach_field_descriptor(meta, doc=None) -> dict | None:
 	return None
 
 
-def _record_sections(meta, doc) -> list[dict]:
+def _record_sections(
+	meta, doc, readable_fields: set[str] | None = None, writable_fields: set[str] | None = None
+) -> list[dict]:
 	"""Readable fields grouped by Tab Break > Section Break, in meta order.
 
 	Returns ``[{key, tab, label, collapsible, fields: [descriptor, …]}]``. The key
@@ -2367,8 +2364,16 @@ def _record_sections(meta, doc) -> list[dict]:
 	sections left with no visible field are dropped so a permlevel-restricted caller
 	never sees an empty heading.
 	"""
-	readable = set(meta.get_permitted_fieldnames(permission_type="read"))
-	writable = set(meta.get_permitted_fieldnames(permission_type="write"))
+	readable = (
+		readable_fields
+		if readable_fields is not None
+		else set(meta.get_permitted_fieldnames(permission_type="read"))
+	)
+	writable = (
+		writable_fields
+		if writable_fields is not None
+		else set(meta.get_permitted_fieldnames(permission_type="write"))
+	)
 
 	sections: list[dict] = []
 	current: dict | None = None
@@ -2498,6 +2503,18 @@ def get_record(doctype: str, name: str) -> dict:
 	_assert_record_access(doctype, name, "read")
 	meta = frappe.get_meta(doctype)
 	doc = frappe.get_doc(doctype, name)
+	approval_scope_read = doctype in _APPROVABLE_DOCTYPES and not frappe.has_permission(
+		doctype, ptype="read", doc=doc
+	)
+	approval_readable_fields = (
+		{
+			df.fieldname
+			for df in meta.fields
+			if df.fieldname and not df.hidden and not cint(df.permlevel)
+		}
+		if approval_scope_read
+		else None
+	)
 	return {
 		"doctype": doctype,
 		"name": doc.name,
@@ -2509,12 +2526,17 @@ def get_record(doctype: str, name: str) -> dict:
 		"creation": str(doc.creation),
 		"permissions": {
 			"read": True,  # implied by reaching here
-			"write": frappe.has_permission(doctype, ptype="write", doc=doc),
+			"write": not approval_scope_read and frappe.has_permission(doctype, ptype="write", doc=doc),
 			"submit": bool(meta.is_submittable) and frappe.has_permission(doctype, ptype="submit", doc=doc),
 			"cancel": bool(meta.is_submittable) and frappe.has_permission(doctype, ptype="cancel", doc=doc),
 			"delete": frappe.has_permission(doctype, ptype="delete", doc=doc),
 		},
-		"sections": _record_sections(meta, doc),
+		"sections": _record_sections(
+			meta,
+			doc,
+			readable_fields=approval_readable_fields,
+			writable_fields=set() if approval_scope_read else None,
+		),
 		"child_tables": _child_table_descriptors(meta, doc),
 	}
 

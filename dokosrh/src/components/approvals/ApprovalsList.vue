@@ -25,6 +25,7 @@ import { toast } from "frappe-ui";
 import { BBadge } from "dokos-ui";
 import { ArrowDown, ArrowUp, Check, Eye, X } from "lucide-vue-next";
 import AppEmptyState from "@/components/AppEmptyState.vue";
+import ExpenseApprovalsWorkspace from "@/components/approvals/ExpenseApprovalsWorkspace.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import { approvalsInbox, approveRequest, rejectRequest } from "@/data/approvals";
 import { session } from "@/data/session";
@@ -61,6 +62,23 @@ const statusFilter = ref("all");
 const sort = ref(null); // { key: "date" | "employee" | "decision" | "days" | "amount", direction }
 
 const busy = ref("");
+const selectedExpenseName = ref(null);
+
+function openDetails(row) {
+	if (!row?.doctype || !row?.name) return;
+	if (row.doctype === "Expense Claim") {
+		selectedExpenseName.value = row.name;
+		typeFilter.value = "Expense Claim";
+		return;
+	}
+	router.push(detailRoute(row.doctype, row.name));
+}
+
+function onRowKeydown(event, row) {
+	if (event.target !== event.currentTarget || event.key !== "Enter") return;
+	event.preventDefault();
+	openDetails(row);
+}
 
 const statusOptions = computed(() =>
 	props.view === "pending"
@@ -347,6 +365,13 @@ async function decide(row, approve) {
 			"
 		/>
 
+		<ExpenseApprovalsWorkspace
+			v-else-if="typeFilter === 'Expense Claim'"
+			:claims="filteredRows"
+			:view="view"
+			:initial-name="selectedExpenseName"
+		/>
+
 		<div v-else class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
 			<table class="approvals-table w-full text-sm">
 				<thead>
@@ -467,7 +492,11 @@ async function decide(row, approve) {
 					<tr
 						v-for="row in filteredRows"
 						:key="`${row.doctype}:${row.name}`"
-						class="border-b border-outline-gray-1 last:border-0"
+						class="cursor-pointer border-b border-outline-gray-1 last:border-0 hover:bg-surface-gray-1"
+						role="link"
+						tabindex="0"
+						@click="openDetails(row)"
+						@keydown="onRowKeydown($event, row)"
 					>
 						<td :data-label="__('Type')" class="px-3 py-2 text-ink-gray-8">
 							<div class="flex min-w-0 flex-col items-start gap-1">
@@ -539,7 +568,7 @@ async function decide(row, approve) {
 							<div class="flex flex-wrap items-center gap-1.5">
 								<Button
 									variant="subtle"
-									@click="router.push(detailRoute(row.doctype, row.name))"
+								@click.stop="openDetails(row)"
 								>
 									<template #prefix>
 										<Eye class="h-4 w-4" />
@@ -551,7 +580,7 @@ async function decide(row, approve) {
 										theme="green"
 										variant="subtle"
 										:loading="busy === `${row.doctype}:${row.name}`"
-										@click="decide(row, true)"
+										@click.stop="decide(row, true)"
 									>
 										<template #prefix>
 											<Check class="h-4 w-4" />
@@ -563,7 +592,7 @@ async function decide(row, approve) {
 										theme="red"
 										variant="subtle"
 										:loading="busy === `${row.doctype}:${row.name}`"
-										@click="decide(row, false)"
+										@click.stop="decide(row, false)"
 									>
 										<template #prefix>
 											<X class="h-4 w-4" />
