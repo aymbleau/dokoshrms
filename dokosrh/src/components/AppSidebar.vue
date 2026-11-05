@@ -27,6 +27,14 @@ function isLink(item) {
 	return !!item.route;
 }
 
+function isVisible(item) {
+	return !item.visible || item.visible(session);
+}
+
+function filterItems(items = []) {
+	return items.filter(isVisible);
+}
+
 // Groups rendered as flat Configuration-style rows (no chevron, no nesting).
 // "My Space" keeps its collapsible grouped layout, so it is excluded.
 function isFlatGroup(item) {
@@ -38,14 +46,29 @@ function primaryRoute(item) {
 	return item.items?.[0]?.route;
 }
 
-// Sections whose `visible` predicate returns false are filtered out.
+// Sections and links whose `visible` predicate returns false are filtered out.
 // getSidebarSections() must be called at render time (not import time) because
 // it invokes __() which is only available after the translation plugin runs.
 const visibleSections = computed(() =>
-	getSidebarSections().filter((s) => {
-		if (!isSection(s)) return true;
-		return s.visible ? s.visible(session) : true;
-	}),
+	getSidebarSections()
+		.filter(isVisible)
+		.map((entry) => {
+			if (entry.items) {
+				return { ...entry, items: filterItems(entry.items) };
+			}
+
+			if (entry.groups) {
+				return {
+					...entry,
+					groups: entry.groups.filter(isVisible).map((group) => ({
+						...group,
+						items: filterItems(group.items),
+					})),
+				};
+			}
+
+			return entry;
+		}),
 );
 
 const mobileMenuOpen = ref(false);
