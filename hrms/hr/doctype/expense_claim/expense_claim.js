@@ -442,6 +442,7 @@ frappe.ui.form.on("Expense Claim", {
 			"total_sanctioned_amount",
 			flt(total_sanctioned_amount, precision("total_sanctioned_amount")),
 		);
+		frm.trigger("calculate_claimed_amount");
 
 		frm.doc.expenses.forEach((row) => {
 			set_in_company_currency(frm, row, ["amount", "sanctioned_amount"]);
@@ -450,6 +451,23 @@ frappe.ui.form.on("Expense Claim", {
 			set_in_company_currency(frm, row, ["allocated_amount"]);
 			set_in_company_currency(frm, row, ["unclaimed_amount"], row.exchange_rate);
 		});
+	},
+
+	calculate_claimed_amount: function (frm) {
+		let total_claimed_amount = (frm.doc.expenses || []).reduce(
+			(total, row) => total + flt(row.amount),
+			0,
+		);
+
+		if (frm.doc.set_taxes_manually && !frm.doc.tax_included) {
+			const tax_rate = (frm.doc.taxes || []).reduce((total, tax) => total + flt(tax.rate), 0);
+			total_claimed_amount += total_claimed_amount * (tax_rate / 100);
+		}
+
+		frm.set_value(
+			"total_claimed_amount",
+			flt(total_claimed_amount, precision("total_claimed_amount")),
+		);
 	},
 
 	calculate_grand_total: function (frm) {
@@ -638,6 +656,7 @@ frappe.ui.form.on("Expense Claim", {
 			doc: frm.doc,
 			callback: () => {
 				refresh_field("taxes");
+				refresh_field("total_claimed_amount");
 				frm.trigger("update_employee_advance_claimed_amount");
 				frm.trigger("calculate_grand_total"); // @dokos
 			},
@@ -679,6 +698,11 @@ frappe.ui.form.on("Expense Claim", {
 	},
 	tax_included: function (frm) {
 		// @dokos: Grand total with tax included
+		frm.trigger("calculate_claimed_amount");
+		frm.trigger("get_taxes");
+	},
+	set_taxes_manually: function (frm) {
+		frm.trigger("calculate_claimed_amount");
 		frm.trigger("get_taxes");
 	},
 	set_form_buttons: async function (frm) {
@@ -857,10 +881,12 @@ frappe.ui.form.on("Expense Taxes and Charges", {
 			}
 		}
 		frm.trigger("calculate_total_tax", cdt, cdn);
+		frm.trigger("calculate_claimed_amount");
 	},
 
 	tax_amount: function (frm, cdt, cdn) {
 		frm.trigger("calculate_total_tax", cdt, cdn);
+		frm.trigger("calculate_claimed_amount");
 	},
 });
 
