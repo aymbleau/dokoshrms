@@ -49,12 +49,16 @@ class EmployeePaymentEntry(PaymentEntry):
 				):
 					continue
 
+				# @dokos: mirrors erpnext PaymentEntry.set_missing_ref_details (frappe/erpnext#62983).
+				# EmployeePaymentEntry replaces the class site-wide, so a journal reference only gets
+				# its booked rate when party_account reaches erpnext's get_reference_details.
 				ref_details = get_payment_reference_details(
 					d.reference_doctype,
 					d.reference_name,
 					self.party_account_currency,
 					self.party_type,
 					self.party,
+					party_account=self.party_account,
 				)
 
 				# Only update exchange rate when the reference is Journal Entry
@@ -66,7 +70,8 @@ class EmployeePaymentEntry(PaymentEntry):
 					ref_details.update({"exchange_rate": reference_exchange_details.exchange_rate})
 
 				for field, value in ref_details.items():
-					if d.exchange_gain_loss:
+					# @dokos: a draft (or a draft being submitted) refreshes its rate, as in erpnext #62983
+					if d.exchange_gain_loss and self.docstatus != 0 and self.get("_action") != "submit":
 						# for cases where gain/loss is booked into invoice
 						# exchange_gain_loss is calculated from invoice & populated
 						# and row.exchange_rate is already set to payment entry's exchange rate
@@ -263,6 +268,7 @@ def get_payment_reference_details(
 	party_account_currency: str,
 	party_type: str | None = None,
 	party: str | None = None,
+	party_account: str | None = None,  # @dokos: erpnext #62983 booked journal rates
 ):
 	# @dokos: mirrors the guard in erpnext's get_reference_details. Server-side callers that book a
 	# payment on behalf of a payer — PaymentRequest.create_payment_entry, reached from the portal
@@ -274,7 +280,12 @@ def get_payment_reference_details(
 		return get_reference_details_for_employee(reference_doctype, reference_name, party_account_currency)
 	else:
 		return get_reference_details(
-			reference_doctype, reference_name, party_account_currency, party_type, party
+			reference_doctype,
+			reference_name,
+			party_account_currency,
+			party_type,
+			party,
+			party_account=party_account,
 		)
 
 

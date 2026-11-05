@@ -218,6 +218,11 @@ Payment Entry override (employee_payment_entry.py)
   PaymentRequest.create_payment_entry settling a portal gateway payment as the Customer user,
   who reaches their own Sales Order via has_website_permission, not the desk permission this
   checks  -> HERE (TestReferenceDetailsIgnorePermissionsDokos)
+- EmployeePaymentEntry.set_missing_ref_details and get_payment_reference_details forward
+  party_account to erpnext's get_reference_details, and a draft refreshes its reference rate even
+  with an exchange gain/loss. Mirrors erpnext #62983 (booked journal rates, dokos!14469): the class
+  replaces Payment Entry site-wide, so without this a journal reference keeps the stale rate
+  -> HERE (TestEmployeePaymentEntryBookedJournalRateDokos)
 
 Employee Attendance Tool
 - mark_employee_attendance carries the chosen Leave Type onto every created Attendance, for
@@ -480,6 +485,7 @@ class TestForkBrandingHooksDokos(FrappeTestCase):
 		apps_screen = hooks.add_to_apps_screen[0]
 		self.assertEqual(apps_screen["logo"], "/assets/hrms/images/dokos-hr-logo.svg")
 		self.assertEqual(apps_screen["title"], "HR")
+
 
 class TestProcessExpiredAllocationDokos(FrappeTestCase):
 	"""@dokos: process_expired_allocation's expiry query carries three fork specificities that
@@ -2141,3 +2147,74 @@ class TestApprovalsRouteAllowsExpenseApprover(FrappeTestCase):
 		guard = re.search(r"if \(to\.meta\?\.requiresApprover\) \{[\s\S]*?\n\s*\}", content)
 		self.assertIsNotNone(guard, "The requiresApprover route guard is missing from router.js")
 		self.assertIn('"Expense Approver"', guard.group(0))
+
+
+class TestEmployeePaymentEntryBookedJournalRateDokos(FrappeTestCase):
+	"""@dokos: EmployeePaymentEntry copies erpnext's set_missing_ref_details. erpnext #62983 made it
+	pass party_account (booked journal rates) and refresh a draft's rate on submit; the copy must
+	follow, or every dokos Payment Entry against a multi-currency journal keeps a stale rate."""
+
+	def _payment(self, docstatus=0, action=None):
+		from hrms.overrides.employee_payment_entry import EmployeePaymentEntry
+
+		row = frappe._dict(
+			reference_doctype="Journal Entry",
+			reference_name="ACC-JV-X",
+			allocated_amount=100,
+			exchange_rate=85,
+			exchange_gain_loss=-500,
+		)
+		row.set = lambda field, value: row.__setitem__(field, value)
+		row.db_set = row.set
+		doc = frappe._dict(
+			references=[row],
+			party_account_currency="USD",
+			party_type="Customer",
+			party="_Test Customer USD",
+			party_account="_Test Receivable USD - _TC",
+			docstatus=docstatus,
+			_action=action,
+		)
+		doc.get = lambda key, default=None: dict.get(doc, key, default)
+		return EmployeePaymentEntry, doc, row
+
+	def test_set_missing_ref_details_forwards_party_account_and_refreshes_draft(self):
+		from hrms.overrides import employee_payment_entry
+
+		cls, doc, row = self._payment(docstatus=0)
+		with patch.object(
+			employee_payment_entry, "get_payment_reference_details", return_value={"exchange_rate": 80}
+		) as mock_details:
+			cls.set_missing_ref_details(doc, force=True)
+
+		self.assertEqual(mock_details.call_args.kwargs.get("party_account"), "_Test Receivable USD - _TC")
+		self.assertEqual(row.exchange_rate, 80)
+
+	def test_submitted_row_with_gain_loss_keeps_its_rate(self):
+		from hrms.overrides import employee_payment_entry
+
+		cls, doc, row = self._payment(docstatus=1, action="update_after_submit")
+		with patch.object(
+			employee_payment_entry, "get_payment_reference_details", return_value={"exchange_rate": 80}
+		):
+			cls.set_missing_ref_details(doc, force=True)
+
+		self.assertEqual(row.exchange_rate, 85)
+
+	def test_get_payment_reference_details_forwards_party_account(self):
+		from hrms.overrides import employee_payment_entry
+
+		with (
+			patch.dict(frappe.flags, {"ignore_permissions": True}),
+			patch.object(employee_payment_entry, "get_reference_details", return_value={}) as mock_details,
+		):
+			employee_payment_entry.get_payment_reference_details(
+				"Journal Entry",
+				"ACC-JV-X",
+				"USD",
+				"Customer",
+				"_Test Customer USD",
+				"_Test Receivable USD - _TC",
+			)
+
+		self.assertEqual(mock_details.call_args.kwargs.get("party_account"), "_Test Receivable USD - _TC")

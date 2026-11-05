@@ -86,6 +86,9 @@ frappe.ui.form.on("Payment Entry Reference", {
 							: frm.doc.paid_to_account_currency,
 					party_type: frm.doc.party_type,
 					party: frm.doc.party,
+					// @dokos: booked journal rates need the party account (erpnext #62983)
+					party_account:
+						frm.doc.payment_type == "Receive" ? frm.doc.paid_from : frm.doc.paid_to,
 				},
 				callback: function (r, rt) {
 					if (r.message) {
