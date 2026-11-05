@@ -420,6 +420,16 @@ def _assert_record_access(doctype: str, name: str, perm: str) -> None:
 	if doctype == "Expense Claim" and perm == "read":
 		_assert_can_view_expense_claim(name)
 		return
+	# Approvers and Managers may receive an inbox item through the scoped approval
+	# query even when the underlying DocType has not shared the record with them.
+	# Let that same server-side decision guard authorize reading its detail page.
+	if doctype in _APPROVABLE_DOCTYPES and perm == "read":
+		if doctype not in _AREA_FORM_DOCTYPES:
+			frappe.throw(frappe._("{0} is not available here.").format(doctype), frappe.PermissionError)
+		if frappe.has_permission(doctype, ptype="read", doc=name):
+			return
+		_assert_can_approve(frappe.get_doc(doctype, name))
+		return
 	_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, perm, doc=name)
 	if guard := _RECORD_EXTRA_GUARDS.get(doctype):
 		guard(name)
