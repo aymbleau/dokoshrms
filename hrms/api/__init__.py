@@ -14,9 +14,7 @@ if TYPE_CHECKING:
 from hrms.api.security_utils import (
 	HR_ROLES,
 	_assert_can_view_employee,
-	_assert_is_manager,
 	_session_employee,
-	_visible_employee_names,
 )
 
 SUPPORTED_FIELD_TYPES = [
@@ -693,65 +691,6 @@ def get_expense_claims(
 	# employee when in self-service mode, mirroring get_leave_applications.
 	if not for_approval and employee:
 		claims = [c for c in claims if c.get("employee") == employee]
-
-	return claims
-
-
-@frappe.whitelist()
-def get_manager_expense_claims(
-	for_approval: bool = False,
-	limit: int | None = None,
-) -> list[dict]:
-	"""Return expense claims visible to the Manager.
-
-	Limits results to the Manager's team scope via ``_visible_employee_names()``.
-	``for_approval=True`` returns draft claims awaiting the Manager's decision.
-	"""
-	_assert_is_manager()
-	visible = _visible_employee_names()
-	if visible is None:
-		# HR Admin: return all claims (same contract as get_employees)
-		filters = get_filters("Expense Claim", "", None, for_approval)
-	else:
-		filters = get_filters("Expense Claim", visible[0], None, for_approval)
-		filters.employee = ("in", visible)
-
-	if workflow_state_field := get_workflow_state_field("Expense Claim"):
-		# we add workflow state to the fields below; ensure it's in the select
-		pass
-
-	fields = [
-		"`tabExpense Claim`.name",
-		"`tabExpense Claim`.posting_date",
-		"`tabExpense Claim`.employee",
-		"`tabExpense Claim`.employee_name",
-		"`tabExpense Claim`.currency",
-		"`tabExpense Claim`.approval_status",
-		"`tabExpense Claim`.status",
-		"`tabExpense Claim`.expense_approver",
-		"`tabExpense Claim`.total_claimed_amount",
-		"`tabExpense Claim`.posting_date",
-		"`tabExpense Claim`.company",
-		"`tabExpense Claim`.creation",
-		"`tabExpense Claim Detail`.expense_type",
-		{"COUNT": "`tabExpense Claim Detail`.expense_type", "as": "total_expenses"},
-	]
-
-	if workflow_state_field:
-		fields.append(workflow_state_field)
-
-	claims = frappe.get_list(
-		"Expense Claim",
-		fields=fields,
-		filters=filters,
-		order_by="`tabExpense Claim`.posting_date desc",
-		group_by="`tabExpense Claim`.name",
-		limit=limit,
-	)
-
-	if workflow_state_field:
-		for claim in claims:
-			claim["workflow_state_field"] = workflow_state_field
 
 	return claims
 
