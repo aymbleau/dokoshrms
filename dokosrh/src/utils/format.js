@@ -1,10 +1,16 @@
 import dayjs from "@/utils/dayjs";
 
-// Short, locale-ish date — e.g. "12 Jun 2026". Falls back to the raw value.
+// Use the account language injected by Frappe, including regional variants.
 export function formatDate(value) {
 	if (!value) return "";
 	const d = dayjs(value);
-	return d.isValid() ? d.format("DD MMM YYYY") : String(value);
+	if (!d.isValid()) return String(value);
+	const language = (window.lang || "en").replaceAll("_", "-");
+	return new Intl.DateTimeFormat(language, {
+		day: "2-digit",
+		month: "short",
+		year: "numeric",
+	}).format(d.toDate());
 }
 
 // Compact date range used on request rows.
