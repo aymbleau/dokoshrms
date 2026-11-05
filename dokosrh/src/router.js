@@ -28,16 +28,6 @@ const routes = [
 		},
 	},
 
-	{
-		path: "/manager/expenses",
-		name: "ManagerExpenses",
-		component: () => import("@/pages/ManagerExpenses.vue"),
-		meta: {
-			title: "Expenses",
-			requiresManager: true,
-		},
-	},
-
 	// ---------------------------------------------------------------------------
 	// Employee / self-service
 	// ---------------------------------------------------------------------------
@@ -415,10 +405,9 @@ router.beforeEach(async (to) => {
 	if (to.meta?.requiresApprover) {
 		const isLeaveApprover = session.roles.includes("Leave Approver");
 		const isExpenseApprover = session.roles.includes("Expense Approver");
-		// Mirror the sidebar predicate: Managers are approvers for their
-		// team (same gating as /manager/expenses) — the Leave Approver
-		// role alone misses document-based approvers (issue #86), and
-		// Expense Approvers see the "Mes validations" entry too.
+		// Managers are approvers for their team; the Leave Approver role
+		// alone misses document-based approvers (issue #86), and Expense
+		// Approvers see the "Mes validations" entry too.
 		return session.isHR || session.isManager || isLeaveApprover || isExpenseApprover
 			? true
 			: { name: "Home" };
