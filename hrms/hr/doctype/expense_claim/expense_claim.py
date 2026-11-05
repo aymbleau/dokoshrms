@@ -614,6 +614,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		for tax in self.taxes:
 			self.set_base_fields_amount(tax, ["tax_amount", "total"])
 
+		self.calculate_total_claimed_amount()
 		self.round_floats_in(self, ["total_taxes_and_charges"])
 
 		if self.set_taxes_manually and self.tax_included:
@@ -631,6 +632,33 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 		self.round_floats_in(self, ["grand_total"])
 		self.set_base_fields_amount(self, ["grand_total"])
+
+	def calculate_total_claimed_amount(self):
+		"""Include applicable taxes in the employee's claimed total."""
+		claimed_total = 0
+
+		if self.set_taxes_manually:
+			tax_rate = sum(flt(tax.rate) for tax in self.taxes)
+			for expense in self.expenses:
+				claimed_total += flt(expense.amount)
+				if not self.tax_included:
+					claimed_total += flt(expense.amount) * tax_rate / 100
+		else:
+			for expense in self.expenses:
+				amount = flt(expense.amount)
+				claimed_total += amount
+				if not expense.tax_template:
+					continue
+
+				tax_template = frappe.get_cached_doc(
+					"Purchase Taxes and Charges Template", expense.tax_template
+				)
+				for tax in tax_template.taxes:
+					if not tax.included_in_print_rate:
+						claimed_total += amount * flt(tax.rate) / 100
+
+		self.total_claimed_amount = flt(claimed_total, self.precision("total_claimed_amount"))
+		self.set_base_fields_amount(self, ["total_claimed_amount"])
 
 	def calculate_manual_taxes(self):
 		for tax in self.taxes:
