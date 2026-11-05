@@ -29,6 +29,7 @@ import { recordView } from "@/data/recordViews";
 import { doctypeFromSlug } from "@/utils/recordRoute";
 import { session } from "@/data/session";
 import OwnExpenseDetail from "@/components/expense/OwnExpenseDetail.vue";
+import ExpenseClaimApprovalDetail from "@/components/expense/ExpenseClaimApprovalDetail.vue";
 import { errorMessage } from "@/utils/errors";
 
 const ExpenseClaimDialog = defineAsyncComponent(
@@ -43,6 +44,8 @@ const name = computed(() => route.params.name);
 const record = computed(() => recordResource.data || null);
 const view = computed(() => (doctype.value ? recordView(doctype.value) : {}));
 const areaKey = computed(() => (doctype.value ? areaOfDoctype[doctype.value] || null : null));
+const approvalDoctypes = ["Leave Application", "Expense Claim", "Shift Request", "Attendance Request"];
+const isApprovalRecord = computed(() => approvalDoctypes.includes(doctype.value));
 
 const editing = ref(null); // section key currently being edited, or null
 const saving = ref(false);
@@ -277,7 +280,7 @@ watch(
 			</template>
 		</BHeader>
 		<BHeader v-else-if="usesGenericActivity" :title="heroTitle" :back-to="true">
-			<Button v-if="deskUrl && doctype !== 'Expense Claim'" :link="deskUrl" variant="solid">
+			<Button v-if="deskUrl && !isApprovalRecord" :link="deskUrl" variant="solid">
 				{{ __("Edit") }}
 			</Button>
 		</BHeader>
@@ -337,11 +340,16 @@ watch(
 			/>
 
 			<RecordWorkflowActions
-				v-if="!bespokePage && doctype === 'Expense Claim'"
+				v-if="!bespokePage && isApprovalRecord"
 				:record="record"
 				:values="values"
 				:reload="refreshExpenseClaim"
 				@edit-expense-claim="onEditExpenseClaim"
+			/>
+			<ExpenseClaimApprovalDetail
+				v-if="!bespokePage && doctype === 'Expense Claim' && !isOwnExpense"
+				:record="record"
+				:values="values"
 			/>
 
 			<!-- Bespoke page: main content + activity sidebar -->
