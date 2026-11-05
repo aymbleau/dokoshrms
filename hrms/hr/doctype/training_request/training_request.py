@@ -32,6 +32,7 @@ class TrainingRequest(Document):
 		source: DF.Literal["Employee", "Manager", "Appraisal", "Skill Gap"]
 		status: DF.Literal["Open", "Approved", "Rejected", "Planned", "Completed"]
 		training_need: DF.SmallText | None
+		training_event: DF.Link | None
 		training_plan: DF.Link | None
 		training_program: DF.Link | None
 	# end: auto-generated types
@@ -43,6 +44,18 @@ class TrainingRequest(Document):
 	def validate(self):
 		self.validate_need_is_described()
 		self.validate_skill_gap_source()
+		self.validate_training_event()
+
+	def validate_training_event(self):
+		if not self.training_event:
+			return
+
+		program = frappe.db.get_value("Training Event", self.training_event, "training_program")
+		if not program:
+			frappe.throw(_("The requested session must be linked to a training programme."))
+		if self.training_program and self.training_program != program:
+			frappe.throw(_("The requested session must belong to the selected training programme."))
+		self.training_program = program
 
 	def validate_need_is_described(self):
 		"""A request with neither a programme nor a description cannot be acted on."""

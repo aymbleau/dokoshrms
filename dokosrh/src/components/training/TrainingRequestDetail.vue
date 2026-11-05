@@ -270,6 +270,16 @@ function eventTime(value) {
 									<ExternalLink class="h-3 w-3" aria-hidden="true" />
 								</router-link>
 							</div>
+							<div v-if="values.training_event">
+								<p class="text-[10px] uppercase text-ink-gray-4">{{ __("Requested session") }}</p>
+								<router-link
+									:to="recordRoute('Training Event', values.training_event)"
+									class="inline-flex items-center gap-1 text-sm text-ink-blue-5 hover:underline"
+								>
+									{{ values.training_event }}
+									<ExternalLink class="h-3 w-3" aria-hidden="true" />
+								</router-link>
+							</div>
 							<div v-if="values.linked_skill">
 								<p class="text-[10px] uppercase text-ink-gray-4">{{ __("Skill") }}</p>
 								<p class="text-sm text-ink-gray-8">{{ values.linked_skill }}</p>
