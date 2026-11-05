@@ -4671,24 +4671,42 @@ def get_training_program_detail(training_program: str) -> dict:
 
 
 @frappe.whitelist()
-def request_training(training_program: str) -> str:
+def request_training(
+	training_program: str | None = None,
+	training_need: str | None = None,
+	justification: str | None = None,
+) -> str:
 	"""Create a training request for the current employee."""
 	employee = _require_employee()
+	training_program = (training_program or "").strip() or None
+	training_need = (training_need or "").strip() or None
+	justification = (justification or "").strip() or None
 
-	if not frappe.db.exists("Training Program", training_program):
-		frappe.throw(frappe._("Training Program {0} not found.").format(training_program))
+	if not training_program and not training_need:
+		frappe.throw(frappe._("Select a Training Program or describe the training you need."))
+
+	if training_program:
+		program = frappe.db.get_value(
+			"Training Program", training_program, ["name", "status"], as_dict=True
+		)
+		if not program:
+			frappe.throw(frappe._("Training Program {0} not found.").format(training_program))
+		if program.status != "Scheduled":
+			frappe.throw(frappe._("Only scheduled training programmes can be requested."))
 
 	company = frappe.db.get_value("Employee", employee, "company")
 
 	# Avoid duplicate active requests for the same programme.
-	existing = frappe.db.exists(
-		"Training Request",
-		{
-			"employee": employee,
-			"training_program": training_program,
-			"status": ("in", ["Open", "Approved", "Planned"]),
-		},
-	)
+	existing = None
+	if training_program:
+		existing = frappe.db.exists(
+			"Training Request",
+			{
+				"employee": employee,
+				"training_program": training_program,
+				"status": ("in", ["Open", "Approved", "Planned"]),
+			},
+		)
 
 	if existing:
 		return existing
@@ -4700,6 +4718,8 @@ def request_training(training_program: str) -> str:
 			"company": company,
 			"source": "Employee",
 			"training_program": training_program,
+			"training_need": training_need,
+			"justification": justification,
 			"status": "Open",
 			"priority": "Medium",
 		}

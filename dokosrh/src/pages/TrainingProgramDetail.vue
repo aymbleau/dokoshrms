@@ -1,13 +1,14 @@
 <script setup>
 import { computed } from "vue";
 import { useRoute } from "vue-router";
-import { createResource, Button } from "frappe-ui";
+import { createResource, Button, toast } from "frappe-ui";
 import { Calendar, MapPin, Monitor, User, Building2, Award } from "lucide-vue-next";
 
 import SectionCard from "@/components/SectionCard.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import { formatDate } from "@/utils/format";
+import { errorMessage } from "@/utils/errors";
 
 const route = useRoute();
 
@@ -35,9 +36,14 @@ async function requestTraining() {
 		return;
 	}
 
-	await request.submit({
-		training_program: program.value.name,
-	});
+	try {
+		await request.submit({
+			training_program: program.value.name,
+		});
+		toast.success(__("Training request submitted"));
+	} catch {
+		toast.error(errorMessage(request.error) || __("Could not submit training request"));
+	}
 }
 </script>
 
