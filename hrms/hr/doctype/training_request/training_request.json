@@ -19,6 +19,7 @@
   "source",
   "linked_skill",
   "training_program",
+  "training_event",
   "column_break_need",
   "priority",
   "currency",
@@ -129,6 +130,14 @@
    "in_list_view": 1,
    "label": "Training Program",
    "options": "Training Program"
+  },
+  {
+    "description": "The upcoming session requested by the employee.",
+    "fieldname": "training_event",
+    "fieldtype": "Link",
+    "in_list_view": 1,
+    "label": "Requested Session",
+    "options": "Training Event"
   },
   {
    "fieldname": "column_break_need",
