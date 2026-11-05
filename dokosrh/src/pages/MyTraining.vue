@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { createResource, Button, FeatherIcon } from "frappe-ui";
 import {
@@ -21,9 +21,11 @@ import { formatDate } from "@/utils/format";
 import { detailRoute } from "@/utils/recordRoute";
 
 import { employeeTrainingArea } from "@/data/areas/employeeTraining";
+import TrainingRequestDialog from "@/components/training/TrainingRequestDialog.vue";
 
 const route = useRoute();
 const router = useRouter();
+const requestDialogOpen = ref(false);
 
 /* -------------------------------------------------------------------------- */
 /* Resources                                                                  */
@@ -151,8 +153,11 @@ onMounted(() => {
 		<div class="space-y-5">
 			<!-- TITLE -->
 			<BHeader :title="employeeTrainingArea.label || employeeTrainingArea.header?.eyebrow">
-				<template #actions>
-					<AppBackButton to="{ name: 'Home' }" />
+				<div class="flex flex-wrap items-center gap-2">
+					<AppBackButton :to="{ name: 'Home' }" />
+					<Button appearance="solid" @click="requestDialogOpen = true">
+						{{ __("Request training") }}
+					</Button>
 					<Button appearance="minimal" @click="refresh">
 						<template #prefix>
 							<FeatherIcon name="refresh-cw" class="h-4 w-4" />
@@ -160,7 +165,7 @@ onMounted(() => {
 
 						{{ __("refresh") }}
 					</Button>
-				</template>
+				</div>
 			</BHeader>
 
 			<!-- HERO + KPI -->
@@ -489,5 +494,11 @@ onMounted(() => {
 				</div>
 			</template>
 		</div>
+
+		<TrainingRequestDialog
+			v-model="requestDialogOpen"
+			:programs="programs"
+			@submitted="refresh"
+		/>
 	</BPage>
 </template>
