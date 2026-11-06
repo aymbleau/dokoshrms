@@ -244,7 +244,7 @@ function handleHeaderAction(action) {
 						class="whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 						:class="
 							activeTab && activeTab.name === tab.name
-								? 'border-[var(--area-ink,theme(colors.ink.gray.9))] text-[var(--area-ink,theme(colors.ink.gray.9))]'
+							? 'border-ink-gray-9 text-ink-gray-9'
 								: 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'
 						"
 					>
