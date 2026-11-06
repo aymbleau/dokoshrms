@@ -41,6 +41,7 @@ const blankRow = () => ({
 	receipt_file: null,
 	// Existing receipt URL on the backing Expense, for display only.
 	receipt: null,
+	receipt_name: "",
 	remove_receipt: false,
 });
 const form = reactive({ expense_approver: "", expenses: [blankRow()] });
@@ -103,6 +104,7 @@ function onFileChange(idx, event) {
 function clearReceipt(idx) {
 	form.expenses[idx].receipt_file = null;
 	form.expenses[idx].receipt = null;
+	form.expenses[idx].receipt_name = "";
 	form.expenses[idx].remove_receipt = true;
 }
 
@@ -131,6 +133,7 @@ function openDraft(name = null) {
 					description: l.description || "",
 					amount: Number(l.amount || 0),
 					receipt: l.receipt || null,
+					receipt_name: l.receipt_file?.file_name || "",
 					receipt_file: null,
 					remove_receipt: false,
 				}));
@@ -179,6 +182,7 @@ async function saveDraft() {
 			description: l.description || "",
 			amount: Number(l.amount || 0),
 			receipt: l.receipt || null,
+			receipt_name: l.receipt_file?.file_name || "",
 			receipt_file: null,
 			remove_receipt: false,
 		}));
@@ -288,15 +292,15 @@ defineExpose({ openDraft });
 								v-model="row.amount"
 							/>
 						</div>
-						<div class="col-span-3 flex items-center gap-1 pb-1">
-							<label class="flex cursor-pointer items-center gap-1 text-xs text-ink-gray-6">
-								<Paperclip class="h-3 w-3" />
-								<span class="truncate">
+						<div class="col-span-3 flex min-w-0 items-center gap-1 pb-1">
+							<label class="flex min-w-0 flex-1 cursor-pointer items-center gap-1 overflow-hidden text-xs text-ink-gray-6">
+								<Paperclip class="h-3 w-3 shrink-0" />
+								<span class="min-w-0 flex-1 truncate">
 									{{
 										row.receipt_file
 											? row.receipt_file.name
 											: row.receipt
-												? __("Justificatif joint")
+												? row.receipt_name || __("Justificatif joint")
 												: __("Justificatif")
 									}}
 								</span>
@@ -316,6 +320,7 @@ defineExpose({ openDraft });
 							</label>
 							<Button
 								v-if="row.receipt || row.receipt_file"
+								class="shrink-0"
 								variant="ghost"
 								theme="red"
 								:title="__('Retirer le justificatif')"
