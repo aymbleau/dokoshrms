@@ -74,11 +74,11 @@ function openRow(row) {
 </script>
 
 <template>
-	<section class="rounded-lg border border-outline-gray-2 bg-surface-white">
+	<section class="rounded-5 border border-outline-gray-1 bg-surface-white">
 		<div
 			class="flex items-center justify-between gap-3 border-b border-outline-gray-1 px-4 py-3"
 		>
-			<h3 class="text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
+			<h3 class="text-base font-medium text-ink-gray-9">
 				{{ panel.label }}
 			</h3>
 			<span v-if="rows.length" class="text-xs tabular-nums text-ink-gray-5">{{
@@ -103,13 +103,13 @@ function openRow(row) {
 			<table class="w-full text-sm">
 				<thead>
 					<tr
-						class="border-b border-outline-gray-2 bg-surface-gray-2 text-left text-xs uppercase tracking-wide text-ink-gray-5"
+						class="border-b border-outline-gray-1 bg-surface-gray-1 text-left text-sm text-ink-gray-6"
 					>
 						<th
 							v-for="col in columns"
 							:key="col.key"
 							scope="col"
-							class="whitespace-nowrap px-4 py-2 font-medium"
+							class="whitespace-nowrap px-4 py-3 font-medium"
 						>
 							{{ col.label }}
 						</th>
@@ -125,7 +125,7 @@ function openRow(row) {
 						class="border-b border-outline-gray-1 last:border-0"
 						:class="
 							canOpen
-								? 'cursor-pointer hover:bg-surface-gray-2 focus:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3'
+								? 'cursor-pointer hover:bg-surface-gray-1 focus:bg-surface-gray-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3'
 								: ''
 						"
 						@click="openRow(row)"
@@ -135,7 +135,7 @@ function openRow(row) {
 						<td
 							v-for="col in columns"
 							:key="col.key"
-							class="px-4 py-2 text-ink-gray-8"
+							class="px-4 py-3 text-ink-gray-8"
 						>
 							<StatusBadge
 								v-if="panel.statusField && col.key === panel.statusField"
