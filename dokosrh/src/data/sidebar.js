@@ -21,8 +21,19 @@ export function getSidebarSections() {
 		label: __("My Space"),
 		icon: "lucide-user",
 		storageKey: "my-space",
-		routePrefixes: ["/leave", "/expenses", "/documents", "/my-training","/approvals",],
+		routeNames: ["Home"],
+		routePrefixes: ["/leave", "/expenses", "/documents", "/my-training", "/directory"],
 		items: [
+    {
+        route: { name: "Home" },
+        label: __("Home"),
+        icon: "lucide-home",
+    },
+    {
+        route: { name: "Directory", query: { view: "org" } },
+        label: __("Organizational Chart"),
+        icon: "lucide-network",
+    },
     {
         route: { name: "MyLeave" },
         label: __("My Leave"),
@@ -43,36 +54,7 @@ export function getSidebarSections() {
         label: __("My Training"),
         icon: "lucide-graduation-cap",
     },
-    {
-        route: { name: "Approvals", params: { tab: "pending" } },
-        label: __("Mes validations"),
-        icon: "lucide-clipboard-check",
-        visible: (session) =>
-            session.isHR ||
-            session.isManager ||
-            session.roles.includes("Leave Approver") ||
-			session.roles.includes("Expense Approver"),
-    },
 ],
-	};
-
-	// Team — visible only to users with explicit Manager role
-	const teamSection = {
-		section: true,
-		label: __("Team"),
-		icon: "lucide-users",
-		storageKey: "team",
-		visible: (session) => session.isManager,
-		groups: [
-			{
-				routePrefixes: ["/manager", "/roster", "/directory"],
-				items: [
-					{ route: { name: "ManagerDashboard" }, label: __("Manager Dashboard"), icon: "lucide-layout-dashboard" },
-{ route: { name: "ManagerPlanning" }, label: __("Team Planning"), icon: "lucide-calendar" },
-				{ route: { name: "Directory" }, label: __("Directory") },
-				],
-			},
-		],
 	};
 
 	// People (standalone link: internal navigation via the right-side sidebar)
@@ -87,13 +69,6 @@ export function getSidebarSections() {
 		route: { name: "Recruitment", params: { tab: "openings" } },
 		label: __("Recruitment"),
 		icon: "lucide-user-plus",
-	};
-
-	// Lifecycle (standalone link: internal navigation via the right-side sidebar)
-	const lifecycleLink = {
-		route: { name: "Lifecycle", params: { tab: "onboarding" } },
-		label: __("Lifecycle"),
-		icon: "lucide-user-check",
 	};
 
 	// Leaves (standalone link: internal navigation via the right-side sidebar)
@@ -132,29 +107,24 @@ const performanceLink = {
 	icon: "lucide-trending-up",
 };
 
-	// Skills (standalone link — no group, no chevron)
-	const skillsLink = {
-		route: { name: "Skills", params: { tab: "job-profiles" } },
-		label: __("Skills"),
-		icon: "lucide-target",
-	};
-
-	// Analytics (standalone link: internal navigation via the right-side sidebar)
-	const analyticsLink = {
-		route: { name: "Analytics", params: { tab: "headcount" } },
-		label: __("Analytics"),
-		icon: "lucide-bar-chart-3",
-	};
-
 return [
-		// ── Standalone ──────────────────────────────────────────────────
-		{ route: { name: "Home" }, label: __("Home"), icon: "lucide-home" },
-
 		// ── Self-service ────────────────────────────────────────────────
 		selfServiceGroup,
-
-		// ── Team ────────────────────────────────────────────────────────
-		teamSection,
+		{
+			route: { name: "Planning" },
+			label: __("Planning"),
+			icon: "lucide-calendar",
+		},
+		{
+			route: { name: "Approvals", params: { tab: "pending" } },
+			label: __("Mes validations"),
+			icon: "lucide-clipboard-check",
+			visible: (session) =>
+				session.isHR ||
+				session.isManager ||
+				session.roles.includes("Leave Approver") ||
+				session.roles.includes("Expense Approver"),
+		},
 
                 		// ── HR section (visible to HR users only) ───────────────────────
 		{
@@ -176,14 +146,11 @@ return [
 					icon: "lucide-folder-open",
 				},
 				recruitmentLink,
-				lifecycleLink,
 				leavesLink,
 				attendanceLink,
 				expensesLink,
 				trainingLink,
 				performanceLink,
-				skillsLink,
-				analyticsLink,
 				{
 					route: { name: "HRConfiguration" },
 					label: __("Configuration RH"),

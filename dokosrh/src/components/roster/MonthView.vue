@@ -6,6 +6,7 @@
 			<span class="font-semibold text-2xl">{{ __("Month View") }}</span>
 			<div class="ml-auto space-x-2.5">
 				<Dropdown
+					v-if="!props.managerPlanning"
 					:options="VIEW_OPTIONS"
 					:button="{
 						label: __('View'),
@@ -15,6 +16,7 @@
 				>
 				</Dropdown>
 				<Dropdown
+					v-if="!readOnlyPlanning"
 					:options="[
 						{
 							label: __('Shift Assignment'),
@@ -44,10 +46,13 @@
 			:employees="employees.data || []"
 			:employeeFilters="employeeFilters"
 			:shiftFilters="shiftFilters"
+			:eventsUrl="eventsUrl"
+			:readOnly="readOnlyPlanning"
 		/>
 		<div v-else class="py-40 text-center">{{ __("Please select a company.") }}</div>
 	</div>
 	<ShiftAssignmentDialog
+		v-if="!readOnlyPlanning"
 		v-model="showShiftAssignmentDialog"
 		:isDialogOpen="showShiftAssignmentDialog"
 		:employees="employees.data"
@@ -63,12 +68,16 @@ import { ref, reactive } from "vue";
 import { Dropdown, FeatherIcon, createResource } from "frappe-ui";
 
 import { dayjs, goTo, raiseToast } from "./utils";
+import { session } from "@/data/session";
 import type { EmployeeFilters, ShiftFilters } from "./types";
 import MonthViewTable from "./MonthViewTable.vue";
 import MonthViewHeader from "./MonthViewHeader.vue";
 import ShiftAssignmentDialog from "./ShiftAssignmentDialog.vue";
 
 const __ = window.__;
+const props = defineProps<{ managerPlanning?: boolean }>();
+const restrictedPlanning = props.managerPlanning && !session.isHR;
+const readOnlyPlanning = props.managerPlanning && !session.isHR && !session.isManager;
 
 const monthViewTable = ref<InstanceType<typeof MonthViewTable>>();
 const isCompanySelected = ref(false);
@@ -78,6 +87,9 @@ const employeeFilters = reactive<EmployeeFilters>({
 	status: "Active",
 });
 const shiftFilters = reactive<ShiftFilters>({});
+const eventsUrl = restrictedPlanning
+	? "hrms.api.roster.get_planning_events"
+	: "hrms.api.roster.get_events";
 
 const VIEW_OPTIONS = [
 	"Shift Type",
@@ -117,7 +129,9 @@ const updateFilters = (newFilters: EmployeeFilters & ShiftFilters) => {
 // RESOURCES
 
 const employees = createResource({
-	url: "hrms.api.dokosrh.get_employees",
+	url: restrictedPlanning
+		? "hrms.api.dokosrh.get_planning_employees"
+		: "hrms.api.dokosrh.get_employees",
 	makeParams: () => ({ filters: { ...employeeFilters } }),
 	auto: true,
 	onSuccess(data: Array<{ company?: string }>) {

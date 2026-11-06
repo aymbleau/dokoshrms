@@ -13,7 +13,6 @@ import SetupDialog from "@/components/area/SetupDialog.vue";
 import AreaDashboard from "@/components/area/AreaDashboard.vue";
 import LifecycleDashboard from "@/components/lifecycle/LifecycleDashboard.vue";
 import TrainingDashboard from "@/components/training/TrainingDashboard.vue";
-import AreaHeader from "@/components/area/AreaHeader.vue";
 import AreaInternalSidebar from "@/components/area/AreaInternalSidebar.vue";
 import HRDashboard from "@/components/dashboard/HRDashboard.vue";
 
@@ -204,15 +203,8 @@ function handleHeaderAction(action) {
 			</AreaInternalSidebar>
 		</template>
 
-		<!-- Decorative hero card + KPI + tab bar (classic layout) -->
+			<!-- Area content for layouts without an internal sidebar -->
 		<template v-else>
-			<!-- Decorative hero card + KPI -->
-			<AreaHeader
-				:area="area"
-				:summary-items="summaryItems"
-				:loading="!!area.summary?.resource?.loading"
-			/>
-
 			<div :data-area="area.key" class="space-y-4">
 				<!-- Dashboard -->
 				<LifecycleDashboard

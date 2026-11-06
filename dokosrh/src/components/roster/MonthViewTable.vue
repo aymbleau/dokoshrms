@@ -88,7 +88,7 @@
 							dropCell.employee = employee.name;
 							dropCell.date = day.date;
 						"
-						@drop="onDrop(employee.name, day.date)"
+						@drop="handleDrop(employee.name, day.date)"
 					>
 						<div class="flex flex-col space-y-1.5 translate-x-0 translate-y-0">
 							<!-- Holiday -->
@@ -155,11 +155,12 @@
 								"
 								@dragenter="dropCell.shift = shift.name"
 								@dragleave="dropCell.shift = ''"
-								:draggable="true"
+								:draggable="!props.readOnly"
 								@dragstart="onDragstart($event, shift.name, day.date)"
 								@dragend="onDragend"
-								class="rounded border-2 p-2 cursor-pointer"
+								class="rounded border-2 p-2"
 								:class="[
+									!props.readOnly && 'cursor-pointer',
 									shift.status === 'Inactive' && 'border-dashed',
 									dropCell.employee === employee.name &&
 										dropCell.date === day.date &&
@@ -185,11 +186,7 @@
 												: colors[shift.color as Color][50]
 											: 'var(--surface-white)',
 								}"
-								@click="
-									shiftAssignment = shift.name;
-									selectedShiftCell = { employee: employee.name, date: day.date };
-									showShiftAssignmentDialog = true;
-								"
+								@click="openShiftAssignment(shift.name, employee.name, day.date)"
 							>
 								<div
 									class="truncate mb-1.5 pointer-events-none text-base font-medium"
@@ -242,6 +239,7 @@
 
 							<!-- Add Shift -->
 							<Button
+								v-if="!props.readOnly"
 								variant="outline"
 								icon="lucide-plus"
 								class="border-2 active:bg-[var(--surface-white)] w-full"
@@ -266,6 +264,7 @@
 	</div>
 
 	<ShiftAssignmentDialog
+		v-if="!props.readOnly"
 		v-model="showShiftAssignmentDialog"
 		:isDialogOpen="showShiftAssignmentDialog"
 		:shiftAssignmentName="shiftAssignment"
@@ -321,7 +320,7 @@
 		<template #actions>
 			<div class="flex justify-end gap-2">
 				<Button
-					v-if="selectedLeave?.status === 'Open'"
+					v-if="!props.readOnly && selectedLeave?.status === 'Open'"
 					variant="outline"
 					:loading="rejectRequest.loading"
 					@click="rejectLeave"
@@ -330,7 +329,7 @@
 				</Button>
 
 				<Button
-					v-if="selectedLeave?.status === 'Open'"
+					v-if="!props.readOnly && selectedLeave?.status === 'Open'"
 					variant="solid"
 					:loading="approveRequest.loading"
 					@click="approveLeave"
@@ -430,6 +429,8 @@ const props = defineProps<{
 	}[];
 	employeeFilters: { [K in keyof EmployeeFilters]?: string };
 	shiftFilters: { [K in keyof ShiftFilters]?: string };
+	eventsUrl?: string;
+	readOnly?: boolean;
 }>();
 
 const loading = ref(true);
@@ -465,6 +466,17 @@ const onDragstart = (event: DragEvent, shiftName: string, date: string) => {
 	sourceShift.value = shiftName;
 	sourceDate.value = date;
 };
+
+function openShiftAssignment(shiftName: string, employee: string, date: string) {
+	if (props.readOnly) return;
+	shiftAssignment.value = shiftName;
+	selectedShiftCell.value = { employee, date };
+	showShiftAssignmentDialog.value = true;
+}
+
+function handleDrop(employee: string, date: string) {
+	if (!props.readOnly) onDrop(employee, date);
+}
 
 const onDragend = () => {
 	dropCell.value = { employee: "", date: "", shift: "" };
@@ -585,7 +597,7 @@ const rejectLeave = async () => {
 // RESOURCES
 
 const events = createResource({
-	url: "hrms.api.roster.get_events",
+	url: props.eventsUrl || "hrms.api.roster.get_events",
 	auto: true,
 
 	makeParams() {
