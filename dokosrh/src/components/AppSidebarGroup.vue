@@ -98,7 +98,7 @@ function toggle() {
         >
                 <button
                         type="button"
-                        class="mb-1 flex w-full items-center gap-2 rounded px-2 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-ink-gray-5 transition-colors hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+                        class="mb-1 mt-3 flex w-full items-center gap-2 rounded px-2 py-2 text-sm font-medium text-ink-gray-7 transition-colors hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
                         :aria-expanded="open"
                         :aria-controls="contentId"
                         @click="toggle"
@@ -141,7 +141,7 @@ function toggle() {
         >
                 <button
                         type="button"
-                        class="flex w-full items-center gap-2 rounded px-2 py-2 text-base text-ink-gray-7 transition-colors hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+                        class="flex w-full items-center gap-2 rounded px-2 py-2 text-sm text-ink-gray-7 transition-colors hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
                         :aria-expanded="open"
                         :aria-controls="contentId"
                         @click="toggle"
