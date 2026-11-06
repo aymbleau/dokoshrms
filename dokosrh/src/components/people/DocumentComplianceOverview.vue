@@ -89,26 +89,6 @@ const departmentGroups = computed(() => {
 	return scoped;
 });
 
-const employeesTotal = computed(() => {
-	const department = selectedDepartment.value?.value;
-
-	if (!department) {
-		return overview.value.employees_total || 0;
-	}
-
-	const names = new Set();
-
-	for (const group of departmentGroups.value) {
-		for (const employee of group.employees || []) {
-			if (employee.employee_name) {
-				names.add(employee.employee_name);
-			}
-		}
-	}
-
-	return names.size;
-});
-
 function resetDepartment() {
 	selectedDepartment.value = null;
 	resetCollapsedGroups();
@@ -460,14 +440,6 @@ function onDocumentAdded() {
 							<h2 class="text-xl font-semibold text-ink-gray-9">
 								{{ __("Document compliance") }}
 							</h2>
-
-							<p class="text-sm text-ink-gray-5">
-								{{
-									__("{0} active employees", [
-										employeesTotal,
-									])
-								}}
-							</p>
 						</div>
 					</div>
 				</div>
