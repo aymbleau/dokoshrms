@@ -79,29 +79,6 @@ export const leavesArea = {
 			},
 		},
 		{
-			name: "policy-assignments",
-			label: __("Policy Assignments"),
-			icon: "lucide-clipboard",
-			config: {
-				doctype: "Leave Policy Assignment",
-				fields: [
-					"name",
-					"employee_name",
-					"leave_policy",
-					"effective_from",
-					"effective_to",
-				],
-				orderBy: "creation desc",
-				newLabel: __("Assign policy"),
-				columns: [
-					{ key: "employee_name", label: __("Employee") },
-					{ key: "leave_policy", label: __("Policy") },
-					{ key: "effective_from", label: __("From"), type: "date" },
-					{ key: "effective_to", label: __("To"), type: "date" },
-				],
-			},
-		},
-		{
 			name: "comp-requests",
 			label: __("Compensatory"),
 			icon: "lucide-clock",
