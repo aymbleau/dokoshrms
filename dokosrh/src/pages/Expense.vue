@@ -1,5 +1,5 @@
 <script setup>
-// My Expenses — summary, claim history, and a new-claim dialog. Self-service.
+// My Expenses — claim history, filters, and a new-claim dialog. Self-service.
 import { ref, computed, watch, onMounted } from "vue";
 import { toast } from "frappe-ui";
 import { useRouter } from "vue-router";
@@ -18,8 +18,6 @@ const claimDialog = ref(null);
 const router = useRouter();
 
 const claims = computed(() => myClaims.data || []);
-const summary = computed(() => claimSummary.data || {});
-const currency = computed(() => summary.value.currency);
 const hasEmployee = computed(() => !!session.employee?.name);
 
 // Filter state
@@ -154,36 +152,6 @@ async function withdraw(claim) {
 </BHeader>
 
 		<template v-if="hasEmployee">
-			<!-- Summary -->
-			<section class="grid grid-cols-2 gap-3 sm:grid-cols-3 px-4 py-4">
-				<div class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4">
-					<div class="text-xs font-medium text-ink-gray-5">
-						{{ __("Pending") }}
-					</div>
-					<div class="mt-1 text-xl font-semibold text-ink-gray-9">
-						{{ formatAmount(summary.total_pending_amount, currency) }}
-					</div>
-				</div>
-
-				<div class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4">
-					<div class="text-xs font-medium text-ink-gray-5">
-						{{ __("Approved") }}
-					</div>
-					<div class="mt-1 text-xl font-semibold text-ink-gray-9">
-						{{ formatAmount(summary.total_approved_amount, currency) }}
-					</div>
-				</div>
-
-				<div class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4">
-					<div class="text-xs font-medium text-ink-gray-5">
-						{{ __("Rejected") }}
-					</div>
-					<div class="mt-1 text-xl font-semibold text-ink-gray-9">
-						{{ formatAmount(summary.total_rejected_amount, currency) }}
-					</div>
-				</div>
-			</section>
-
 			<!-- Filters bar -->
 			<div class="flex items-center gap-2 flex-wrap px-4 py-3 border-b border-outline-gray-2 bg-surface-gray-1">
 				<div class="w-48">
