@@ -284,15 +284,16 @@ function cellValue(row, col) {
 		<AppEmptyState v-else-if="!rows.length" icon="lucide-inbox" :title="__('Nothing here yet')"
 			:description="__('Create the first record to get started.')" />
 
-		<div v-else class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
+		<div v-else class="overflow-hidden rounded-5 border border-outline-gray-1 bg-surface-white">
+			<div class="overflow-x-auto">
 			<table class="w-full text-sm">
 				<thead>
 					<tr
-						class="border-b border-outline-gray-2 bg-surface-gray-2 text-left text-xs uppercase tracking-wide text-ink-gray-5">
+						class="border-b border-outline-gray-1 bg-surface-gray-1 text-left text-sm text-ink-gray-6">
 						<th v-for="col in columns" :key="col.key" scope="col" :aria-sort="ariaSort(col)"
-							class="font-medium">
+							class="whitespace-nowrap font-medium">
 							<button type="button"
-								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								class="flex w-full items-center gap-1 px-4 py-3 text-left hover:text-ink-gray-9 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 								@click="toggleSort(col)">
 								{{ col.label }}
 								<ArrowUp v-if="sort.field === col.key && sort.direction === 'asc'" class="h-3 w-3"
@@ -300,27 +301,28 @@ function cellValue(row, col) {
 								<ArrowDown v-else-if="sort.field === col.key" class="h-3 w-3" aria-hidden="true" />
 							</button>
 						</th>
-						<th scope="col" class="px-3 py-2">{{ __("Actions") }}</th>
+						<th scope="col" class="whitespace-nowrap px-4 py-3 font-medium">{{ __("Actions") }}</th>
 					</tr>
 				</thead>
 				<tbody>
 					<tr v-for="row in rows" :key="row.name" role="button" tabindex="0"
 						:aria-label="`${__('Open')} ${row[columns[0].key] || row.name}`"
-						class="cursor-pointer border-b border-outline-gray-1 last:border-0 hover:bg-surface-gray-2 focus:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+						class="cursor-pointer border-b border-outline-gray-1 last:border-0 hover:bg-surface-gray-1 focus:bg-surface-gray-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 						@click="openRow(row)" @keydown.enter.prevent="openRow(row)"
 						@keydown.space.prevent="openRow(row)">
-						<td v-for="col in columns" :key="col.key" class="px-3 py-2 text-ink-gray-8">
+						<td v-for="col in columns" :key="col.key" class="whitespace-nowrap px-4 py-3 text-ink-gray-8">
 							<StatusBadge v-if="config.statusField && col.key === config.statusField"
 								:status="row[col.key]" :doctype="config.doctype" />
 							<span v-else>{{ cellValue(row, col) }}</span>
 						</td>
-						<td class="px-3 py-2" @click.stop @keydown.stop>
+						<td class="px-4 py-3" @click.stop @keydown.stop>
 							<ExpensePaymentButton :name="row.name" :status="row.status" :docstatus="row.docstatus"
 								:approval-status="row.approval_status" @paid="runQuery" />
 						</td>
 					</tr>
 				</tbody>
 			</table>
+			</div>
 		</div>
 	</div>
 </template>
