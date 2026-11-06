@@ -503,7 +503,8 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 	deprecated the Upload Attendance doctype, deleted the whole block while adding
 	delete_upload_attendance_doctype; ft-pr-5350 did it again while adding
 	delete_old_salary_slip_print_formats; ft-pr-5536 again while adding
-	reset_salary_slip_print_format_renderer), the fork patches silently vanish from the registry
+	reset_salary_slip_print_format_renderer; ft-pr-5607 again while adding
+	move_appointment_letter_terms_to_letter_body), the fork patches silently vanish from the registry
 	and never run on a fresh dokos install. Guard that every dokos patch is still listed."""
 
 	# The fork-only patches that must remain registered in patches.txt.
@@ -521,6 +522,8 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 		"hrms.patches.v16_0.create_manager_role",
 		"hrms.patches.dokos.v5_0.point_hr_icon_to_hr_setup",
 		"hrms.patches.dokos.v5_0.create_expense_claim_payable_account_field",
+		"hrms.patches.dokos.v5_0.add_hr_payment_permissions",
+		"hrms.patches.v16_0.hide_org_chart_from_employees_on_existing_sites",
 		"hrms.patches.v16_0.reset_salary_slip_print_format_renderer",
 		"hrms.patches.dokos.v5_0.sync_permission_type_columns",
 		# Upstream patch whose fork behaviour is guarded in TestLeaveNotificationMigrationDokos;
