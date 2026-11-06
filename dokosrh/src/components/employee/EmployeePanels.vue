@@ -47,12 +47,12 @@ function openRow(panel, row) {
 		<section
 			v-for="panel in visible"
 			:key="panel.key"
-			class="overflow-hidden rounded-lg border border-outline-gray-2 bg-surface-white"
+			class="overflow-hidden rounded-5 border border-outline-gray-1 bg-surface-white"
 		>
 			<div
 				class="flex items-center justify-between gap-3 border-b border-outline-gray-1 px-4 py-3"
 			>
-				<h3 class="text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
+				<h3 class="text-base font-medium text-ink-gray-9">
 					{{ panel.label }}
 				</h3>
 				<span class="text-xs tabular-nums text-ink-gray-5">{{ panel.rows.length }}</span>
@@ -68,13 +68,13 @@ function openRow(panel, row) {
 				<table class="w-full text-sm">
 					<thead>
 						<tr
-							class="border-b border-outline-gray-2 bg-surface-gray-2 text-left text-xs uppercase tracking-wide text-ink-gray-5"
+							class="border-b border-outline-gray-1 bg-surface-gray-1 text-left text-sm text-ink-gray-6"
 						>
 							<th
 								v-for="col in panel.columns"
 								:key="col.fieldname"
 								scope="col"
-								class="whitespace-nowrap px-4 py-2 font-medium"
+								class="whitespace-nowrap px-4 py-3 font-medium"
 							>
 								{{ col.label }}
 							</th>
@@ -94,7 +94,7 @@ function openRow(panel, row) {
 							class="border-b border-outline-gray-1 last:border-0"
 							:class="
 								hasDetailPage(panel.doctype)
-									? 'cursor-pointer hover:bg-surface-gray-2 focus:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3'
+								? 'cursor-pointer hover:bg-surface-gray-1 focus:bg-surface-gray-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3'
 									: ''
 							"
 							@click="openRow(panel, row)"
@@ -104,7 +104,7 @@ function openRow(panel, row) {
 							<td
 								v-for="col in panel.columns"
 								:key="col.fieldname"
-								class="px-4 py-2 text-ink-gray-8"
+								class="px-4 py-3 text-ink-gray-8"
 							>
 								<RecordFieldView
 									:field="{ ...col, value: row[col.fieldname] }"
