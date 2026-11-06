@@ -1436,6 +1436,33 @@ def get_employees(filters: dict | str | None = None) -> list[dict]:
         order_by="employee_name asc",
     )
 
+@frappe.whitelist()
+def get_manager_planning_employees(filters: dict | str | None = None) -> list[dict]:
+	"""Employees shown in Manager Planning: the caller and their reports_to subtree."""
+	_assert_is_manager()
+	if isinstance(filters, str):
+		filters = frappe.parse_json(filters)
+	if filters is None:
+		filters = {}
+	if not isinstance(filters, dict):
+		frappe.throw("Invalid employee filters", frappe.PermissionError)
+
+	filters = {key: value for key, value in filters.items() if value not in (None, "")}
+	from hrms.api.roster import _validate_employee_filters
+
+	_validate_employee_filters(filters)
+	employee = _require_employee()
+	visible = [employee, *get_descendants_of("Employee", employee, ignore_permissions=True)]
+	return frappe.get_list(
+		"Employee",
+		fields=list(_DIRECTORY_FIELDS),
+		filters={**filters, "name": ["in", visible]},
+		limit=999999,
+		ignore_permissions=True,
+		order_by="employee_name asc",
+	)
+
+
 _ORG_NODE_FIELDS = (
 	"name as id",
 	"employee_name as name",

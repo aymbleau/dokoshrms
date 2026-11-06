@@ -3,6 +3,7 @@ from contextlib import contextmanager, nullcontext
 import frappe
 from frappe import _
 from frappe.utils import add_days, date_diff, getdate
+from frappe.utils.nestedset import get_descendants_of
 
 from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
 
@@ -10,6 +11,7 @@ from hrms.api.security_utils import (
 	_assert_employee_in_manager_scope,
 	_assert_is_manager,
 	_is_manager_acting_in_scope,
+	_require_employee,
 	_visible_employee_names,
 )
 from hrms.hr.doctype.shift_assignment.shift_assignment import ShiftAssignment
@@ -73,6 +75,13 @@ def _visible_employee_scope() -> list[str] | None:
 	return _visible_employee_names(frappe.session.user)
 
 
+def _manager_planning_scope() -> list[str]:
+	"""Return the manager's own employee record and all reports_to descendants."""
+	_assert_is_manager()
+	employee = _require_employee()
+	return [employee, *get_descendants_of("Employee", employee, ignore_permissions=True)]
+
+
 @contextmanager
 def _ignoring_permissions():
 	"""Run a block with Frappe permission checks suspended.
@@ -117,13 +126,22 @@ def get_manager_events(
 ) -> dict[str, list[dict]]:
 	"""Month grid for the Manager Planning page (``/dokosrh/manager/planning``).
 
-	Same data as ``get_events`` -- shifts, holidays, approved leaves and the
-	leave requests still awaiting a decision -- but gated on the explicit Manager
-	role so the route guard in the SPA is not the only protection. Employee scope
-	is still enforced inside ``get_events``, by ``_visible_employee_names()``.
+	Same event types as ``get_events``, but always restricted to the manager's own
+	employee record and reports_to subtree, including when the manager also has
+	an HR role that normally grants global visibility.
 	"""
-	_assert_is_manager()
-	return get_events(month_start, month_end, employee_filters, shift_filters)
+	_validate_employee_filters(employee_filters)
+	_validate_shift_filters(shift_filters)
+	employee_scope = _manager_planning_scope()
+	events = {}
+	for event in (
+		get_holidays(month_start, month_end, employee_filters, employee_scope),
+		get_leaves(month_start, month_end, employee_filters, employee_scope),
+		get_shifts(month_start, month_end, employee_filters, shift_filters, employee_scope),
+	):
+		for employee, values in event.items():
+			events.setdefault(employee, []).extend(values)
+	return events
 
 
 @frappe.whitelist()
@@ -414,12 +432,17 @@ def insert_shift(
 		create_shift_assignment(employee, company, shift_type, start_date, end_date, status, shift_location)
 
 
-def get_holidays(month_start: str, month_end: str, employee_filters: dict[str, str]) -> dict[str, list[dict]]:
+def get_holidays(
+	month_start: str,
+	month_end: str,
+	employee_filters: dict[str, str],
+	employee_scope: list[str] | None = None,
+) -> dict[str, list[dict]]:
 	_validate_employee_filters(employee_filters)
 	holidays = {}
 	holiday_lists = {}
 
-	visible_employees = _visible_employee_scope()
+	visible_employees = employee_scope if employee_scope is not None else _visible_employee_scope()
 	if visible_employees is not None and not visible_employees:
 		return holidays
 
@@ -446,13 +469,18 @@ def get_holidays(month_start: str, month_end: str, employee_filters: dict[str, s
 	return holidays
 
 
-def get_leaves(month_start: str, month_end: str, employee_filters: dict[str, str]) -> dict[str, list[dict]]:
+def get_leaves(
+	month_start: str,
+	month_end: str,
+	employee_filters: dict[str, str],
+	employee_scope: list[str] | None = None,
+) -> dict[str, list[dict]]:
 	_validate_employee_filters(employee_filters)
 
 	LeaveApplication = frappe.qb.DocType("Leave Application")
 	Employee = frappe.qb.DocType("Employee")
 
-	visible_employees = _visible_employee_scope()
+	visible_employees = employee_scope if employee_scope is not None else _visible_employee_scope()
 	if visible_employees is not None and not visible_employees:
 		return {}
 
@@ -497,7 +525,11 @@ def get_leaves(month_start: str, month_end: str, employee_filters: dict[str, str
 
 
 def get_shifts(
-	month_start: str, month_end: str, employee_filters: dict[str, str], shift_filters: dict[str, str]
+	month_start: str,
+	month_end: str,
+	employee_filters: dict[str, str],
+	shift_filters: dict[str, str],
+	employee_scope: list[str] | None = None,
 ) -> dict[str, list[dict]]:
 	_validate_employee_filters(employee_filters)
 	_validate_shift_filters(shift_filters)
@@ -505,7 +537,7 @@ def get_shifts(
 	ShiftType = frappe.qb.DocType("Shift Type")
 	Employee = frappe.qb.DocType("Employee")
 
-	visible_employees = _visible_employee_scope()
+	visible_employees = employee_scope if employee_scope is not None else _visible_employee_scope()
 	if visible_employees is not None and not visible_employees:
 		return {}
 
