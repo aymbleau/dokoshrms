@@ -95,13 +95,13 @@ function openEmployee(name) {
 					:title="__('No employees')"
 					:description="__('No active employee matches your search.')"
 				/>
-				<div v-else class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+				<div v-else class="mt-3 divide-y divide-outline-gray-1">
 					<div
 						v-for="emp in employees"
 						:key="emp.name"
 						role="button"
 						tabindex="0"
-						class="flex cursor-pointer items-center gap-3 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-3 transition hover:border-outline-gray-3 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+						class="flex w-full cursor-pointer items-center gap-3 py-3 text-left transition-colors hover:bg-surface-gray-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 						@click="openEmployee(emp.name)"
 						@keydown.enter.prevent="openEmployee(emp.name)"
 						@keydown.space.prevent="openEmployee(emp.name)"
