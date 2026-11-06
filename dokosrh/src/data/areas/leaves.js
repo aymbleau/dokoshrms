@@ -20,7 +20,6 @@ export const leavesArea = {
 		tabs: {
 			applications: [{ key: "pending_applications", label: __("Pending applications") }],
 			allocations: [{ key: "allocations_this_month", label: __("Allocations this month") }],
-			encashments: [{ key: "encashments_this_month", label: __("Encashments this month") }],
 		},
 	},
 
@@ -99,24 +98,6 @@ export const leavesArea = {
 					{ key: "leave_type", label: __("Type") },
 					{ key: "work_from_date", label: __("Worked from"), type: "date" },
 					{ key: "work_end_date", label: __("Worked to"), type: "date" },
-				],
-			},
-		},
-		{
-			name: "encashments",
-			label: __("Encashments"),
-			icon: "lucide-wallet",
-			config: {
-				doctype: "Leave Encashment",
-				fields: ["name", "employee_name", "leave_type", "encashment_amount", "status"],
-				orderBy: "creation desc",
-				statusField: "status",
-				newLabel: __("New encashment"),
-				columns: [
-					{ key: "employee_name", label: __("Employee") },
-					{ key: "leave_type", label: __("Type") },
-					{ key: "encashment_amount", label: __("Amount"), type: "currency" },
-					{ key: "status", label: __("Status") },
 				],
 			},
 		},
