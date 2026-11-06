@@ -559,86 +559,45 @@ function onDocumentAdded() {
 				</Button>
 			</div>
 
-			<!-- KPI filters -->
-
-			<div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-				<button type="button"
-					class="rounded-lg border p-4 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-					:class="activeKpiFilter === null
-						? 'border-outline-gray-4 bg-white shadow-sm'
-						: 'border-outline-gray-2 bg-surface-gray-1 hover:bg-white'
-						" @click="applyKpiFilter(null)">
-					<div class="flex items-center gap-2">
-						<FileWarning class="h-4 w-4 text-ink-gray-6" />
-
-						<span class="text-sm font-medium text-ink-gray-6">
-							{{ __("Missing documents") }}
-						</span>
-					</div>
-
-					<div class="mt-2 text-2xl font-semibold text-ink-gray-9">
-						{{ totalGaps }}
-					</div>
-
-					<p class="mt-1 text-xs text-ink-gray-5">
-						{{ __("All outstanding mandatory requirements") }}
-					</p>
+			<!-- Compact filters keep the KPI cards' filtering actions. -->
+			<nav class="flex flex-wrap items-center gap-1 border-b border-outline-gray-1" :aria-label="__('Missing document filters')">
+				<button
+					type="button"
+					:title="__('All outstanding mandatory requirements')"
+					:aria-pressed="activeKpiFilter === null"
+					class="inline-flex items-center gap-2 border-b-2 px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+					:class="activeKpiFilter === null ? 'border-ink-gray-9 text-ink-gray-9' : 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'"
+					@click="applyKpiFilter(null)"
+				>
+					<FileWarning class="h-4 w-4" />
+					{{ __('Missing documents') }}
+					<BBadge theme="gray" variant="subtle">{{ totalGaps }}</BBadge>
 				</button>
-
-				<button type="button"
-					class="rounded-lg border p-4 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-					:class="activeKpiFilter === 'Employee'
-						? 'border-outline-orange-3 bg-surface-orange-1 shadow-sm'
-						: 'border-outline-gray-2 bg-surface-gray-1 hover:bg-white'
-						" @click="applyKpiFilter('Employee')">
-					<div class="flex items-center gap-2">
-						<AlertCircle class="h-4 w-4 text-ink-gray-6" />
-
-						<span class="text-sm font-medium text-ink-gray-6">
-							{{ __("From employees") }}
-						</span>
-					</div>
-
-					<div class="mt-2 text-2xl font-semibold text-ink-gray-9">
-						{{ employeeGaps }}
-					</div>
-
-					<p class="mt-1 text-xs text-ink-gray-5">
-						{{
-							__(
-								"Documents employees still need to provide",
-							)
-						}}
-					</p>
+				<button
+					type="button"
+					:title="__('Documents employees still need to provide')"
+					:aria-pressed="activeKpiFilter === 'Employee'"
+					class="inline-flex items-center gap-2 border-b-2 px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+					:class="activeKpiFilter === 'Employee' ? 'border-ink-gray-9 text-ink-gray-9' : 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'"
+					@click="applyKpiFilter('Employee')"
+				>
+					<AlertCircle class="h-4 w-4" />
+					{{ __('From employees') }}
+					<BBadge theme="orange" variant="subtle">{{ employeeGaps }}</BBadge>
 				</button>
-
-				<button type="button"
-					class="rounded-lg border p-4 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-					:class="activeKpiFilter === 'Employer'
-						? 'border-outline-blue-3 bg-surface-blue-1 shadow-sm'
-						: 'border-outline-gray-2 bg-surface-gray-1 hover:bg-white'
-						" @click="applyKpiFilter('Employer')">
-					<div class="flex items-center gap-2">
-						<FilePlus2 class="h-4 w-4 text-ink-gray-6" />
-
-						<span class="text-sm font-medium text-ink-gray-6">
-							{{ __("From employer") }}
-						</span>
-					</div>
-
-					<div class="mt-2 text-2xl font-semibold text-ink-gray-9">
-						{{ employerGaps }}
-					</div>
-
-					<p class="mt-1 text-xs text-ink-gray-5">
-						{{
-							__(
-								"Documents HR still needs to provide",
-							)
-						}}
-					</p>
+				<button
+					type="button"
+					:title="__('Documents HR still needs to provide')"
+					:aria-pressed="activeKpiFilter === 'Employer'"
+					class="inline-flex items-center gap-2 border-b-2 px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+					:class="activeKpiFilter === 'Employer' ? 'border-ink-gray-9 text-ink-gray-9' : 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'"
+					@click="applyKpiFilter('Employer')"
+				>
+					<FilePlus2 class="h-4 w-4" />
+					{{ __('From employer') }}
+					<BBadge theme="blue" variant="subtle">{{ employerGaps }}</BBadge>
 				</button>
-			</div>
+			</nav>
 
 			<!-- Loading -->
 
