@@ -93,14 +93,14 @@ async function withdraw(doctype, name) {
 
 			<!-- Shifts -->
 			<section v-if="shifts.length">
-				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
+				<h3 class="mb-2 text-base font-medium text-ink-gray-9">
 					{{ __("My shifts") }}
 				</h3>
-				<ul class="space-y-2">
+				<ul class="divide-y divide-outline-gray-1">
 					<li
 						v-for="shift in shifts"
 						:key="shift.name"
-						class="flex items-center justify-between rounded-lg border border-outline-gray-2 bg-white px-3 py-2.5"
+						class="flex items-center justify-between gap-3 py-3"
 					>
 						<div>
 							<div class="text-sm font-medium text-ink-gray-9">
@@ -120,7 +120,7 @@ async function withdraw(doctype, name) {
 			<!-- Requests -->
 			<section class="grid grid-cols-1 gap-6 lg:grid-cols-2">
 				<div>
-					<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
+					<h3 class="mb-2 text-base font-medium text-ink-gray-9">
 						{{ __("Attendance requests") }}
 					</h3>
 					<AppEmptyState
@@ -129,11 +129,11 @@ async function withdraw(doctype, name) {
 						:title="__('No requests')"
 						:description="__('Work-from-home / on-duty requests appear here.')"
 					/>
-					<ul v-else class="space-y-2">
+					<ul v-else class="divide-y divide-outline-gray-1">
 						<li
 							v-for="req in attendanceRequests"
 							:key="req.name"
-							class="flex items-center justify-between gap-2 rounded-lg border border-outline-gray-2 bg-white px-3 py-2.5"
+							class="flex items-center justify-between gap-2 py-3"
 						>
 							<div class="min-w-0">
 								<div class="truncate text-sm font-medium text-ink-gray-9">
@@ -156,7 +156,7 @@ async function withdraw(doctype, name) {
 				</div>
 
 				<div>
-					<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
+					<h3 class="mb-2 text-base font-medium text-ink-gray-9">
 						{{ __("Shift requests") }}
 					</h3>
 					<AppEmptyState
@@ -165,11 +165,11 @@ async function withdraw(doctype, name) {
 						:title="__('No shift requests')"
 						:description="__('Your shift change requests appear here.')"
 					/>
-					<ul v-else class="space-y-2">
+					<ul v-else class="divide-y divide-outline-gray-1">
 						<li
 							v-for="req in shiftRequests"
 							:key="req.name"
-							class="flex items-center justify-between gap-2 rounded-lg border border-outline-gray-2 bg-white px-3 py-2.5"
+							class="flex items-center justify-between gap-2 py-3"
 						>
 							<div class="min-w-0">
 								<div class="truncate text-sm font-medium text-ink-gray-9">
