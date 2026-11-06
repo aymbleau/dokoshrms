@@ -3,7 +3,7 @@
 // Driven by hrms.api.dokosrh.get_dashboard.
 import { computed } from "vue";
 import { useRouter } from "vue-router";
-import { createResource } from "frappe-ui";
+import { Button, createResource } from "frappe-ui";
 import {
 	Plus,
 	Calendar,
@@ -109,16 +109,17 @@ const quickActions = computed(() => {
 		<template v-else>
 			<!-- Quick actions -->
 			<section class="flex flex-wrap gap-2">
-				<button
+				<Button
 					v-for="action in quickActions"
 					:key="action.label"
-					type="button"
-					class="inline-flex items-center gap-2 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] px-3.5 py-2 text-sm font-medium text-ink-gray-8 transition hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+					variant="outline"
 					@click="router.push(action.to)"
 				>
-					<component :is="action.icon" class="h-4 w-4 text-ink-gray-5" />
+					<template #prefix>
+						<component :is="action.icon" class="h-4 w-4" />
+					</template>
 					{{ action.label }}
-				</button>
+				</Button>
 			</section>
 
 			<!-- Your actions -->
