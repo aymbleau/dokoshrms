@@ -309,13 +309,22 @@ watch(
 			:description="__('This record could not be loaded.')"
 		/>
 
-		<OwnExpenseDetail
-			v-else-if="isOwnExpense"
-			:key="record.name"
-			:record="record"
-			:values="values"
-			@edit="onEditExpenseClaim(record.name)"
-		/>
+		<div v-else-if="isOwnExpense" class="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_300px]">
+			<div class="min-w-0 space-y-4">
+				<OwnExpenseDetail
+					:key="record.name"
+					:record="record"
+					:values="values"
+					@edit="onEditExpenseClaim(record.name)"
+				/>
+				<RecordComments
+					v-if="!record.participant_view"
+					:doctype="doctype"
+					:name="record.name"
+				/>
+			</div>
+			<RecordActivitySidebar :doctype="doctype" :name="record.name" />
+		</div>
 
 		<div v-else :data-area="areaKey" class="space-y-4">
 			<RecordHero
