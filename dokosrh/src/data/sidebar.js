@@ -68,7 +68,6 @@ export function getSidebarSections() {
 				routePrefixes: ["/manager", "/roster", "/directory"],
 				items: [
 					{ route: { name: "ManagerDashboard" }, label: __("Manager Dashboard"), icon: "lucide-layout-dashboard" },
-{ route: { name: "ManagerPlanning" }, label: __("Team Planning"), icon: "lucide-calendar" },
 				{ route: { name: "Directory" }, label: __("Directory") },
 				],
 			},
@@ -132,6 +131,12 @@ return [
 			route: { name: "Directory", query: { view: "org" } },
 			label: __("Organizational Chart"),
 			icon: "lucide-network",
+		},
+		{
+			route: { name: "ManagerPlanning" },
+			label: __("Team Planning"),
+			icon: "lucide-calendar",
+			visible: (session) => session.isManager,
 		},
 
 		// ── Self-service ────────────────────────────────────────────────
