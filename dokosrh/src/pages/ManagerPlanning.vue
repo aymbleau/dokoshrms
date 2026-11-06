@@ -19,6 +19,6 @@ import MonthView from "@/components/roster/MonthView.vue";
 <template>
 	<BPage>
 		<BHeader :title="__('Team Planning')" />
-		<MonthView />
+		<MonthView manager-planning />
 	</BPage>
 </template>

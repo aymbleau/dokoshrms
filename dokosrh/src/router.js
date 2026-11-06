@@ -24,7 +24,6 @@ const routes = [
 		component: () => import("@/pages/ManagerPlanning.vue"),
 		meta: {
 			title: "Team Planning",
-			requiresManager: true,
 		},
 	},
 

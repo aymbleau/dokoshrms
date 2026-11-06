@@ -9,7 +9,9 @@ from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employe
 from hrms.api.security_utils import (
 	_assert_employee_in_manager_scope,
 	_assert_is_manager,
+	_is_manager,
 	_is_manager_acting_in_scope,
+	_require_employee,
 	_visible_employee_names,
 )
 from hrms.hr.doctype.shift_assignment.shift_assignment import ShiftAssignment
@@ -73,6 +75,16 @@ def _visible_employee_scope() -> list[str] | None:
 	return _visible_employee_names(frappe.session.user)
 
 
+def _planning_employee_scope() -> list[str] | None:
+	"""Scope Planning to self, a Manager's modifiable team, or all employees for HR."""
+	visible = _visible_employee_scope()
+	if visible is None:
+		return None
+	if _is_manager():
+		return visible
+	return [_require_employee()]
+
+
 @contextmanager
 def _ignoring_permissions():
 	"""Run a block with Frappe permission checks suspended.
@@ -124,6 +136,25 @@ def get_manager_events(
 	"""
 	_assert_is_manager()
 	return get_events(month_start, month_end, employee_filters, shift_filters)
+
+
+@frappe.whitelist()
+def get_planning_events(
+	month_start: str, month_end: str, employee_filters: dict[str, str], shift_filters: dict[str, str]
+) -> dict[str, list[dict]]:
+	"""Planning events scoped to the current user's visible, modifiable employees."""
+	_validate_employee_filters(employee_filters)
+	_validate_shift_filters(shift_filters)
+	employee_scope = _planning_employee_scope()
+	events = {}
+	for event in (
+		get_holidays(month_start, month_end, employee_filters, employee_scope),
+		get_leaves(month_start, month_end, employee_filters, employee_scope),
+		get_shifts(month_start, month_end, employee_filters, shift_filters, employee_scope),
+	):
+		for employee, values in event.items():
+			events.setdefault(employee, []).extend(values)
+	return events
 
 
 @frappe.whitelist()
@@ -414,12 +445,17 @@ def insert_shift(
 		create_shift_assignment(employee, company, shift_type, start_date, end_date, status, shift_location)
 
 
-def get_holidays(month_start: str, month_end: str, employee_filters: dict[str, str]) -> dict[str, list[dict]]:
+def get_holidays(
+	month_start: str,
+	month_end: str,
+	employee_filters: dict[str, str],
+	employee_scope: list[str] | None = None,
+) -> dict[str, list[dict]]:
 	_validate_employee_filters(employee_filters)
 	holidays = {}
 	holiday_lists = {}
 
-	visible_employees = _visible_employee_scope()
+	visible_employees = employee_scope if employee_scope is not None else _visible_employee_scope()
 	if visible_employees is not None and not visible_employees:
 		return holidays
 
@@ -446,13 +482,18 @@ def get_holidays(month_start: str, month_end: str, employee_filters: dict[str, s
 	return holidays
 
 
-def get_leaves(month_start: str, month_end: str, employee_filters: dict[str, str]) -> dict[str, list[dict]]:
+def get_leaves(
+	month_start: str,
+	month_end: str,
+	employee_filters: dict[str, str],
+	employee_scope: list[str] | None = None,
+) -> dict[str, list[dict]]:
 	_validate_employee_filters(employee_filters)
 
 	LeaveApplication = frappe.qb.DocType("Leave Application")
 	Employee = frappe.qb.DocType("Employee")
 
-	visible_employees = _visible_employee_scope()
+	visible_employees = employee_scope if employee_scope is not None else _visible_employee_scope()
 	if visible_employees is not None and not visible_employees:
 		return {}
 
@@ -497,7 +538,11 @@ def get_leaves(month_start: str, month_end: str, employee_filters: dict[str, str
 
 
 def get_shifts(
-	month_start: str, month_end: str, employee_filters: dict[str, str], shift_filters: dict[str, str]
+	month_start: str,
+	month_end: str,
+	employee_filters: dict[str, str],
+	shift_filters: dict[str, str],
+	employee_scope: list[str] | None = None,
 ) -> dict[str, list[dict]]:
 	_validate_employee_filters(employee_filters)
 	_validate_shift_filters(shift_filters)
@@ -505,7 +550,7 @@ def get_shifts(
 	ShiftType = frappe.qb.DocType("Shift Type")
 	Employee = frappe.qb.DocType("Employee")
 
-	visible_employees = _visible_employee_scope()
+	visible_employees = employee_scope if employee_scope is not None else _visible_employee_scope()
 	if visible_employees is not None and not visible_employees:
 		return {}
 

@@ -38,7 +38,6 @@ export function getSidebarSections() {
         route: { name: "ManagerPlanning" },
         label: __("Team Planning"),
         icon: "lucide-calendar",
-        visible: (session) => session.isManager,
     },
     {
         route: { name: "MyLeave" },
