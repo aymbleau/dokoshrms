@@ -45,6 +45,7 @@ from hrms.api.security_utils import (
 	_assert_is_manager,
 	_assert_record_access,
 	_explicit_user_roles,
+	_is_manager,
 	_require_employee,
 	_sees_all_employees,
 	_session_employee,
@@ -1426,6 +1427,36 @@ def get_employees(filters: dict | str | None = None) -> list[dict]:
 		filters=query_filters,
 		limit=999999,
 		ignore_permissions=True,  # access control is the visibility filter above
+		order_by="employee_name asc",
+	)
+
+
+@frappe.whitelist()
+def get_planning_employees(filters: dict | str | None = None) -> list[dict]:
+	"""Employees available in Planning: self, modifiable team, or all for HR."""
+	if isinstance(filters, str):
+		filters = frappe.parse_json(filters)
+	if filters is None:
+		filters = {}
+	if not isinstance(filters, dict):
+		frappe.throw("Invalid employee filters", frappe.PermissionError)
+
+	filters = {key: value for key, value in filters.items() if value not in (None, "")}
+	from hrms.api.roster import _validate_employee_filters
+
+	_validate_employee_filters(filters)
+	visible = _visible_employee_names()
+	if visible is None:
+		return get_employees(filters)
+
+	employee = _require_employee()
+	visible = visible if _is_manager() else [employee]
+	return frappe.get_list(
+		"Employee",
+		fields=list(_DIRECTORY_FIELDS),
+		filters={**filters, "name": ["in", visible]},
+		limit=999999,
+		ignore_permissions=True,
 		order_by="employee_name asc",
 	)
 
