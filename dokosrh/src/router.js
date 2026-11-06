@@ -237,6 +237,10 @@ const routes = [
 	},
 
 	{
+		path: "/lifecycle/onboarding",
+		redirect: "/recruitment/onboarding",
+	},
+	{
 		path: "/lifecycle",
 		redirect: "/lifecycle/onboarding",
 	},
