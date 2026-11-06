@@ -56,24 +56,6 @@ export function getSidebarSections() {
 ],
 	};
 
-	// Team — visible only to users with explicit Manager role
-	const teamSection = {
-		section: true,
-		label: __("Team"),
-		icon: "lucide-users",
-		storageKey: "team",
-		visible: (session) => session.isManager,
-		groups: [
-			{
-				routePrefixes: ["/manager", "/roster", "/directory"],
-				items: [
-					{ route: { name: "ManagerDashboard" }, label: __("Manager Dashboard"), icon: "lucide-layout-dashboard" },
-				{ route: { name: "Directory" }, label: __("Directory") },
-				],
-			},
-		],
-	};
-
 	// People (standalone link: internal navigation via the right-side sidebar)
 	const peopleLink = {
 		route: { name: "People", params: { tab: "employees" } },
@@ -141,9 +123,6 @@ return [
 
 		// ── Self-service ────────────────────────────────────────────────
 		selfServiceGroup,
-
-		// ── Team ────────────────────────────────────────────────────────
-		teamSection,
 
                 		// ── HR section (visible to HR users only) ───────────────────────
 		{
