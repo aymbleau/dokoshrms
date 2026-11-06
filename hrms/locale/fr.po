@@ -6290,7 +6290,7 @@ msgstr "Subordonnés directs"
 #: dokosrh/src/data/sidebar.js:46
 #: dokosrh/src/pages/Directory.vue:36
 msgid "Directory"
-msgstr "Organigramme"
+msgstr "Annuaire"
 
 #. Label of the disable (Check) field in DocType 'Gratuity Rule'
 #: hrms/payroll/doctype/gratuity_rule/gratuity_rule.json
@@ -28113,3 +28113,30 @@ msgstr "Vous avez participé à la formation {0}."
 #: hrms/hr/notification/training_feedback/training_feedback.html
 msgid "Please share your feedback to the training by clicking on 'Training Feedback' and then 'New'"
 msgstr "Merci de donner votre avis sur la formation en cliquant sur « Retour d'Expérience sur la Formation » puis sur « Nouveau »"
+
+msgid "Creating your holiday list"
+msgstr "Création de votre liste de jours fériés"
+
+msgid "Failed to create your holiday list"
+msgstr "Échec de la création de votre liste de jours fériés"
+
+msgid "Find a person"
+msgstr "Rechercher une personne"
+
+msgid "Find me"
+msgstr "Me trouver"
+
+msgid "Export as image"
+msgstr "Exporter en image"
+
+msgid "Top to bottom"
+msgstr "De haut en bas"
+
+msgid "Left to right"
+msgstr "De gauche à droite"
+
+msgid "On leave"
+msgstr "En congé"
+
+msgid "Celebrating"
+msgstr "Anniversaires du jour"
