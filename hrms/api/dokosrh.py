@@ -252,6 +252,44 @@ def _fe12_receipt_files(expense) -> list[str]:
 	)
 
 
+def _fe12_receipt_file_name(expense) -> str | None:
+	if not expense.receipt:
+		return None
+	return frappe.db.get_value(
+		"File",
+		{
+			"attached_to_doctype": "Expense",
+			"attached_to_name": expense.name,
+			"file_url": expense.receipt,
+		},
+		"file_name",
+	)
+
+
+def _fe12_log_receipt_change(claim, detail, row_index: int, old_name: str | None, new_name: str | None):
+	"""Record receipt changes against the claim, whose activity sidebar is shown to employees."""
+	version = frappe.get_doc(
+		{
+			"doctype": "Version",
+			"ref_doctype": claim.doctype,
+			"docname": claim.name,
+			"data": frappe.as_json(
+				{
+					"row_changed": [
+						[
+							"expenses",
+							row_index,
+							detail.name,
+							[["receipt", old_name or "", new_name or ""]],
+						]
+					]
+				}
+			),
+		}
+	)
+	version.insert(ignore_permissions=True)
+
+
 def _fe12_attach_receipt(expense, file_name: str, content: bytes, idx: int):
 	"""Attach a receipt to a DRAFT Expense and return the File document.
 
@@ -539,7 +577,7 @@ def create_expense_claim_ex(
 	return {"name": doc.name, "expenses": rows}
 
 
-def _validate_receipts_or_throw(lines: list) -> None:
+def _validate_receipts_or_throw(lines: list, indices: list[int] | None = None) -> None:
 	"""Validate that every expense line has a receipt.
 
 	Receipt can be provided as:
@@ -549,7 +587,8 @@ def _validate_receipts_or_throw(lines: list) -> None:
 	request = getattr(frappe.local, "request", None)
 	uploaded_files = getattr(request, "files", None) or {}
 	missing = []
-	for idx, line in enumerate(lines):
+	line_indices = indices if indices is not None else range(len(lines))
+	for idx, line in zip(line_indices, lines):
 		# Check for base64 receipt in line data
 		has_base64_receipt = isinstance(line.get("receipt"), dict) and line["receipt"].get("file_name") and line["receipt"].get("content")
 		# Check for multipart upload
@@ -678,12 +717,14 @@ def update_expense_claim_ex(
 	lines = _fe12_lines(expenses)
 
 	# Validate receipts for new lines being added (those without a 'name' field)
-	new_lines = [line for line in lines if not line.get("name")]
+	new_line_indices = [idx for idx, line in enumerate(lines) if not line.get("name")]
+	new_lines = [lines[idx] for idx in new_line_indices]
 	if new_lines:
-		_validate_receipts_or_throw(new_lines)
+		_validate_receipts_or_throw(new_lines, indices=new_line_indices)
 
 	existing = {d.name: d for d in claim.get("expenses") or [] if d.name}
 	kept: set[str] = set()
+	receipt_changes = []
 
 	for idx, line in enumerate(lines):
 		detail_name = line.get("name")
@@ -728,14 +769,18 @@ def update_expense_claim_ex(
 		expense = frappe.get_doc("Expense", expense_name)
 		if expense.employee != employee or expense.company != company or expense.docstatus != 0:
 			frappe.throw(frappe._("This expense cannot be edited."), frappe.PermissionError)
+		old_receipt_name = _fe12_receipt_file_name(expense)
 		if _fe12_line_changed(expense, line):
 			_fe12_apply_line(expense, line)
 			expense.save(ignore_permissions=True)
 
 		if receipt:
 			_fe12_attach_receipt(expense, receipt[0], receipt[1], idx)
+			receipt_changes.append((detail, idx, old_receipt_name, receipt[0]))
 		elif line.get("remove_receipt"):
 			_fe12_drop_receipt(expense)
+			if old_receipt_name:
+				receipt_changes.append((detail, idx, old_receipt_name, None))
 
 		detail.expense_date = getdate(line.get("expense_date") or today())
 		detail.expense_type = line.get("expense_type")
@@ -757,6 +802,8 @@ def update_expense_claim_ex(
 	if expense_approver is not None:
 		claim.expense_approver = expense_approver or None
 	claim.save()
+	for detail, idx, old_receipt_name, new_receipt_name in receipt_changes:
+		_fe12_log_receipt_change(claim, detail, idx, old_receipt_name, new_receipt_name)
 
 	# Only after the claim has saved and its dropped rows are gone from the DB:
 	# Frappe deletes orphaned child rows inside db_update, in this transaction.
@@ -2956,6 +3003,65 @@ def get_record_comments(doctype: str, name: str) -> list[dict]:
 		fields=["name", "creation", "content", "owner", "comment_by"],
 		order_by="creation asc",
 	)
+
+
+@frappe.whitelist()
+def get_record_versions(doctype: str, name: str) -> list[dict]:
+	"""Field-change summaries for an authorized record, without Version read access."""
+	_assert_record_access(doctype, name, "read")
+	record = frappe.db.get_value(doctype, name, ["creation", "owner"], as_dict=True)
+	versions = frappe.get_all(
+		"Version",
+		filters={"ref_doctype": doctype, "docname": name},
+		fields=["name", "creation", "owner", "data"],
+		order_by="creation desc",
+		limit_page_length=20,
+	)
+	result = [
+		{
+			"name": f"created-{doctype}-{name}",
+			"creation": record.creation,
+			"owner": record.owner,
+			"action": "created",
+		}
+	]
+	for version in versions:
+		try:
+			data = frappe.parse_json(version.data) if version.data else {}
+		except (TypeError, ValueError):
+			data = {}
+		fields = []
+		changed = data.get("changed")
+		if isinstance(changed, dict):
+			fields.extend(changed.keys())
+		elif isinstance(changed, list):
+			fields.extend(row[0] for row in changed if isinstance(row, (list, tuple)) and row)
+		for operation, label in (("added", "added"), ("removed", "removed")):
+			rows = data.get(operation)
+			if isinstance(rows, list):
+				fields.extend(
+					f"{row[0]} ({label})"
+					for row in rows
+					if isinstance(row, (list, tuple)) and row
+				)
+		for row_change in data.get("row_changed") or []:
+			if not isinstance(row_change, (list, tuple)) or len(row_change) < 4:
+				continue
+			fields.extend(
+				f"{row_change[0]} ({change[0]})"
+				for change in row_change[3]
+				if isinstance(change, (list, tuple)) and change
+			)
+		if fields:
+			result.append(
+				{
+					"name": version.name,
+					"creation": version.creation,
+					"owner": version.owner,
+					"fields": ", ".join(dict.fromkeys(fields)),
+				}
+			)
+	return result
 
 
 @frappe.whitelist()
