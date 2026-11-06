@@ -111,8 +111,8 @@ return [
 		// ── Self-service ────────────────────────────────────────────────
 		selfServiceGroup,
 		{
-			route: { name: "ManagerPlanning" },
-			label: __("Team Planning"),
+			route: { name: "Planning" },
+			label: __("Planning"),
 			icon: "lucide-calendar",
 		},
 		{
