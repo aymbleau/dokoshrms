@@ -1,6 +1,6 @@
 <script setup>
 import { computed, watch } from "vue";
-import { createResource, createListResource } from "frappe-ui";
+import { createResource } from "frappe-ui";
 import { BAvatar } from "dokos-ui";
 import { formatDate } from "@/utils/format";
 
@@ -20,52 +20,16 @@ function fetchComments() {
 watch(() => [props.doctype, props.name], fetchComments, { immediate: true });
 
 // ── Versions (document field-level changes, native Frappe doctype) ──────────
-const versions = createListResource({
-	doctype: "Version",
-	filters: {
-		ref_doctype: props.doctype,
-		docname: props.name,
-	},
-	fields: ["name", "creation", "owner", "data"],
-	orderBy: "creation desc",
-	pageLength: 20,
-	auto: false,
-});
+const versions = createResource({ url: "hrms.api.dokosrh.get_record_versions" });
 
 function fetchVersions() {
 	if (!props.doctype || !props.name) return;
-	versions.filters = { ref_doctype: props.doctype, docname: props.name };
-	versions.reload();
+	versions.fetch({ doctype: props.doctype, name: props.name });
 }
 
 watch(() => [props.doctype, props.name], fetchVersions, { immediate: true });
 
 // ── Merge into a unified timeline ───────────────────────────────────────────
-function parseVersionData(raw) {
-	try {
-		const d = typeof raw === "string" ? JSON.parse(raw) : raw;
-		const parts = [];
-		if (d.changed) {
-			for (const [field] of d.changed) {
-				parts.push(field);
-			}
-		}
-		if (d.added) {
-			for (const key of Object.keys(d.added)) {
-				parts.push(key);
-			}
-		}
-		if (d.removed) {
-			for (const key of Object.keys(d.removed)) {
-				parts.push(key);
-			}
-		}
-		return parts.length ? parts.join(", ") : null;
-	} catch {
-		return null;
-	}
-}
-
 const timeline = computed(() => {
 	const items = [];
 
@@ -80,13 +44,22 @@ const timeline = computed(() => {
 	}
 
 	for (const v of versions.data || []) {
-		const fields = parseVersionData(v.data);
-		if (!fields) continue;
+		if (v.action === "created") {
+			items.push({
+				key: `v-${v.name}`,
+				type: "version",
+				owner: v.owner,
+				content: __("Created this record"),
+				creation: v.creation,
+			});
+			continue;
+		}
+		if (!v.fields) continue;
 		items.push({
 			key: `v-${v.name}`,
 			type: "version",
 			owner: v.owner,
-			content: __("Modified {0}", [fields]),
+			content: __("Modified {0}", [v.fields]),
 			creation: v.creation,
 		});
 	}
