@@ -29,6 +29,12 @@ export function formatNumber(value, fractions = 2) {
 	});
 }
 
+export function formatPercent(value) {
+	const n = Number(value);
+	if (!Number.isFinite(n)) return "";
+	return `${n.toLocaleString(undefined, { maximumFractionDigits: 2 })} %`;
+}
+
 export function formatAmount(value, currency) {
 	const amount = formatNumber(value);
 	return currency ? `${amount} ${currency}` : amount;

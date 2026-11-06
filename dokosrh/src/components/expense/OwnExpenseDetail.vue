@@ -2,7 +2,7 @@
 import { computed, watch } from "vue";
 import { createResource, ErrorMessage } from "frappe-ui";
 import StatusBadge from "@/components/StatusBadge.vue";
-import { formatAmount, formatDate } from "@/utils/format";
+import { formatAmount, formatDate, formatPercent } from "@/utils/format";
 
 const props = defineProps({ record: Object, values: Object });
 defineEmits(["edit"]);
@@ -68,9 +68,12 @@ const status = computed(() =>
 							{{ line.description }}
 						</p>
 					</div>
-					<span class="shrink-0 font-medium">{{
-						formatAmount(line.amount, values.currency)
-					}}</span>
+					<div class="shrink-0 text-right">
+						<p class="font-medium">{{ formatAmount(line.amount, values.currency) }}</p>
+						<p v-if="line.tax_rate != null" class="text-xs text-ink-gray-5">
+							{{ formatPercent(line.tax_rate) }} TVA
+						</p>
+					</div>
 				</div>
 				<Button
 					v-if="line.receipt"

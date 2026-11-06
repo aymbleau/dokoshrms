@@ -42,6 +42,12 @@ export const expenseTypes = createResource({
 	auto: true,
 });
 
+// VAT rates for the current employee's company and each expense type's default.
+export const expenseTaxOptions = createResource({
+	url: "hrms.api.dokosrh.get_expense_tax_options",
+	auto: false,
+});
+
 // Approver + department approvers for the request dialog.
 export const expenseApprovalDetails = createResource({
 	url: "hrms.api.get_expense_approval_details",

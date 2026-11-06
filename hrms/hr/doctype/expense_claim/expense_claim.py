@@ -40,6 +40,20 @@ class ExpenseApproverIdentityError(frappe.ValidationError):
 SELF_SERVICE_ROLES = {"Employee", "Employee Self Service"}
 
 
+def _get_custom_expense_tax_rate(expense_name):
+	if not expense_name:
+		return None
+	row = frappe.db.get_value(
+		"Expense Tax Row",
+		{"parent": expense_name, "parenttype": "Expense", "parentfield": "expense_details"},
+		["tax_rate", "tax_rate_is_custom"],
+		as_dict=True,
+	)
+	if not row or not row.tax_rate_is_custom:
+		return None
+	return flt(row.tax_rate)
+
+
 class MismatchError(frappe.ValidationError):
 	pass
 
@@ -756,7 +770,10 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 			d.net_expense_amount = d.sanctioned_amount
 
 		self.total_taxes_and_charges = 0
-		if self.set_taxes_manually:
+		has_custom_expense_tax_rate = any(
+			d.expense and _get_custom_expense_tax_rate(d.expense) is not None for d in self.expenses
+		)
+		if self.set_taxes_manually and not has_custom_expense_tax_rate:
 			self.calculate_manual_taxes()
 		else:
 			self.auto_set_taxes()
@@ -794,17 +811,25 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 	def calculate_total_claimed_amount(self):
 		"""Include applicable taxes in the employee's claimed total."""
 		claimed_total = 0
+		has_custom_expense_tax_rate = any(
+			d.expense and _get_custom_expense_tax_rate(d.expense) is not None for d in self.expenses
+		)
 
-		if self.set_taxes_manually:
+		if self.set_taxes_manually and not has_custom_expense_tax_rate:
 			tax_rate = sum(flt(tax.rate) for tax in self.taxes)
 			for expense in self.expenses:
 				claimed_total += flt(expense.amount)
+				if expense.expense and _get_custom_expense_tax_rate(expense.expense) is not None:
+					continue
 				if not self.tax_included:
 					claimed_total += flt(expense.amount) * tax_rate / 100
 		else:
 			for expense in self.expenses:
 				amount = flt(expense.amount)
 				claimed_total += amount
+				if expense.expense and _get_custom_expense_tax_rate(expense.expense) is not None:
+					# FE-12 lines store the amount entered by the employee inclusive of tax.
+					continue
 				if not expense.tax_template:
 					continue
 
@@ -861,16 +886,19 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		self.set("taxes", [])
 		for expense in self.expenses:
 			if expense.tax_template:
+				custom_rate = _get_custom_expense_tax_rate(expense.expense) if expense.expense else None
 				tax_template = frappe.get_cached_doc(
 					"Purchase Taxes and Charges Template", expense.tax_template
 				)
-				for row in tax_template.taxes:
+				for row_idx, row in enumerate(tax_template.taxes):
+					use_custom_rate = custom_rate is not None and row_idx == 0
+					rate = custom_rate if use_custom_rate else flt(row.rate)
 					if row.account_head not in [tax.account_head for tax in self.taxes]:
 						self.append(
 							"taxes",
 							{
 								"account_head": row.account_head,
-								"rate": row.rate or 0.0,
+								"rate": rate or 0.0,
 								"tax_amount": row.tax_amount or 0.0,
 								"cost_center": row.cost_center,
 								"description": row.description,
@@ -878,24 +906,22 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 							},
 						)
 
-					if row.included_in_print_rate and row.rate:
+					if (row.included_in_print_rate or use_custom_rate) and rate:
 						tax_amount = flt(
 							(expense.sanctioned_amount or 0.0)
-							- (expense.sanctioned_amount or 0.0) / (1 + (row.rate or 0.0) / 100.0),
+							- (expense.sanctioned_amount or 0.0) / (1 + rate / 100.0),
 							row.precision("tax_amount"),
 						)
 
 						expense.net_expense_amount = flt(
-							(expense.sanctioned_amount or 0.0) / (1 + row.rate / 100.0),
+							(expense.sanctioned_amount or 0.0) / (1 + rate / 100.0),
 							row.precision("tax_amount"),
 						)
 
 						total = expense.sanctioned_amount or 0.0
 
 					else:
-						tax_amount = flt(
-							expense.sanctioned_amount * row.rate / 100, row.precision("tax_amount")
-						)
+						tax_amount = flt(expense.sanctioned_amount * rate / 100, row.precision("tax_amount"))
 
 						total = tax_amount + expense.sanctioned_amount
 

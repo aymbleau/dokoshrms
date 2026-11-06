@@ -168,6 +168,47 @@ def create_expense_claim(
 
 # Mirrors the Desk uploader restrictions (expense.js: allowed_file_types).
 FE12_RECEIPT_CONTENT_TYPES = ("application/pdf", "image/")
+# Mainland rates plus reduced/particular rates used in Corsica and the VAT-bearing DOM.
+FRANCE_VAT_RATES = (0.0, 0.9, 1.05, 1.75, 2.1, 5.5, 8.5, 10.0, 13.0, 20.0)
+
+
+def _fe12_available_tax_rates(company: str) -> list[float]:
+	"""French VAT choices plus rates configured in this company's expense tax templates."""
+	rates = set(FRANCE_VAT_RATES)
+	templates = frappe.get_all(
+		"Expense Claim Account",
+		filters={"company": company, "tax_template": ("is", "set")},
+		pluck="tax_template",
+	)
+	for template in templates:
+		for raw_rate in frappe.get_all(
+			"Purchase Taxes and Charges",
+			filters={"parent": template, "idx": 1},
+			pluck="rate",
+		):
+			rate = flt(raw_rate, 2)
+			if 0 <= rate <= 100:
+				rates.add(rate)
+	return sorted(rates)
+
+
+def _fe12_line_tax_rate(line: dict, available_rates: list[float]) -> float:
+	raw_rate = line.get("tax_rate")
+	if raw_rate in (None, ""):
+		return 20.0
+
+	rate = flt(raw_rate, 2)
+	if rate not in available_rates:
+		frappe.throw(frappe._("The selected VAT rate is not available for this company."))
+	return rate
+
+
+@frappe.whitelist()
+def get_expense_tax_options() -> dict:
+	"""Rates available for employee expense lines."""
+	employee = _require_employee()
+	company = frappe.db.get_value("Employee", employee, "company")
+	return {"rates": _fe12_available_tax_rates(company)}
 
 
 def _fe12_lines(expenses) -> list[dict]:
@@ -289,10 +330,9 @@ def _fe12_drop_receipt(expense, save: bool = True) -> None:
 def _fe12_apply_line(expense, line: dict) -> None:
 	"""Write a claim line's business fields onto its DRAFT Expense.
 
-	Amounts and tax rates are never taken from the client as truth: only
-	``expense_type`` and ``amount`` are written, and ``Expense.validate()``
-	recomputes tax_rate / net_amount / tax_amount / grand_total server-side on
-	the save that follows.
+	The TTC amount is the employee's input. The tax rate is checked against
+	French rates and this company's configured templates, then Expense.validate()
+	recomputes net_amount / tax_amount / grand_total on the save that follows.
 
 	There is deliberately no cancel/resubmit path: under FE-12 the Expense is a
 	draft, which is the only docstatus that accepts these writes (no Expense
@@ -311,7 +351,12 @@ def _fe12_apply_line(expense, line: dict) -> None:
 	expense.expense_details = []
 	expense.append(
 		"expense_details",
-		{"expense_type": line.get("expense_type"), "amount": flt(line.get("amount"))},
+		{
+			"expense_type": line.get("expense_type"),
+			"amount": flt(line.get("amount")),
+			"tax_rate": flt(line.get("tax_rate")),
+			"tax_rate_is_custom": 1,
+		},
 	)
 
 
@@ -335,6 +380,8 @@ def _fe12_make_expense(employee: str, company: str, line: dict, idx: int):
 				{
 					"expense_type": line.get("expense_type"),
 					"amount": flt(line.get("amount")),
+					"tax_rate": flt(line.get("tax_rate")),
+					"tax_rate_is_custom": 1,
 				}
 			],
 		}
@@ -376,6 +423,7 @@ def _fe12_line_changed(expense, line: dict) -> bool:
 		or not detail
 		or detail.expense_type != line.get("expense_type")
 		or flt(detail.amount) != flt(line.get("amount"))
+		or flt(detail.tax_rate) != flt(line.get("tax_rate"))
 		or (
 			line.get("cost_center") is not None and (expense.cost_center or "") != (line["cost_center"] or "")
 		)
@@ -487,6 +535,7 @@ def create_expense_claim_ex(
 	employee = _require_employee()
 	company = frappe.db.get_value("Employee", employee, "company")
 	lines = _fe12_lines(expenses)
+	available_tax_rates = _fe12_available_tax_rates(company)
 
 	# Resolve approver if not saving as draft.
 	# An explicitly provided approver satisfies the mandatory requirement on its
@@ -509,6 +558,7 @@ def create_expense_claim_ex(
 
 	rows = []
 	for idx, line in enumerate(lines):
+		line["tax_rate"] = _fe12_line_tax_rate(line, available_tax_rates)
 		expense = _fe12_make_expense(employee, company, line, idx)
 		rows.append(
 			{
@@ -516,6 +566,7 @@ def create_expense_claim_ex(
 				"expense_type": line.get("expense_type"),
 				"description": expense.description,
 				"amount": flt(line.get("amount")),
+				"tax_rate": flt(expense.expense_details[0].tax_rate),
 				"sanctioned_amount": flt(line.get("amount")),
 				"cost_center": expense.cost_center,
 				"project": expense.project,
@@ -581,6 +632,13 @@ def get_expense_claim_lines(name: str) -> dict:
 	lines = []
 	for d in claim.get("expenses") or []:
 		receipt_url = frappe.db.get_value("Expense", d.expense, "receipt") if d.expense else None
+		tax_rate = None
+		if d.expense:
+			tax_rate = frappe.db.get_value(
+				"Expense Tax Row",
+				{"parent": d.expense, "parenttype": "Expense", "parentfield": "expense_details"},
+				"tax_rate",
+			)
 		receipt_file = None
 		if receipt_url:
 			receipt_file = frappe.db.get_value(
@@ -597,6 +655,7 @@ def get_expense_claim_lines(name: str) -> dict:
 				"expense_type": d.expense_type,
 				"description": d.description,
 				"amount": d.amount,
+				"tax_rate": tax_rate,
 				"receipt": receipt_url,
 				"receipt_file": receipt_file,
 			}
@@ -675,6 +734,7 @@ def update_expense_claim_ex(
 		frappe.throw(frappe._("An expense claim awaiting approval cannot be edited."))
 	company = claim.company
 	lines = _fe12_lines(expenses)
+	available_tax_rates = _fe12_available_tax_rates(company)
 
 	# Validate receipts for new lines being added (those without a 'name' field)
 	new_lines = [line for line in lines if not line.get("name")]
@@ -685,6 +745,7 @@ def update_expense_claim_ex(
 	kept: set[str] = set()
 
 	for idx, line in enumerate(lines):
+		line["tax_rate"] = _fe12_line_tax_rate(line, available_tax_rates)
 		detail_name = line.get("name")
 		detail = existing.get(detail_name) if detail_name else None
 		if detail_name and detail is None:

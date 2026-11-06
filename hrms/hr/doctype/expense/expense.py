@@ -32,6 +32,8 @@ class Expense(Document):
 
 	def validate_tax_rates(self):
 		for expense in self.expense_details:
+			if expense.tax_rate_is_custom:
+				continue
 			tax_rate = get_vat_rate(expense.expense_type, self.company)
 			expense.tax_rate = tax_rate.get("tax_rate", 0.0)
 

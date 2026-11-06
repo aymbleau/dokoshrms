@@ -16,6 +16,7 @@ import { Plus, Trash2, Paperclip, X } from "lucide-vue-next";
 import dayjs from "@/utils/dayjs";
 import {
 	expenseTypes,
+	expenseTaxOptions,
 	expenseApprovalDetails,
 	claimLines,
 	createClaim,
@@ -24,6 +25,7 @@ import {
 	refreshClaimLines,
 } from "@/data/expense";
 import { formatNumber } from "@/utils/format";
+import { session } from "@/data/session";
 
 const open = defineModel({ type: Boolean, default: false });
 const emit = defineEmits(["submitted"]);
@@ -32,10 +34,12 @@ const emit = defineEmits(["submitted"]);
 const editing = ref(null);
 const saving = ref(false);
 const error = ref("");
+const DEFAULT_TAX_RATE = 20;
 
 const blankRow = () => ({
 	expense_date: dayjs().format("YYYY-MM-DD"),
 	expense_type: "",
+	tax_rate: DEFAULT_TAX_RATE,
 	description: "",
 	amount: 0,
 	receipt_file: null,
@@ -54,10 +58,21 @@ const approverOptions = computed(() =>
 		value: a.name,
 	})),
 );
+const taxRateOptions = computed(() =>
+	(expenseTaxOptions.data?.rates || [0, 0.9, 1.05, 1.75, 2.1, 5.5, 8.5, 10, 13, 20]).map((rate) => ({
+		label: `${Number(rate).toLocaleString(undefined, { maximumFractionDigits: 2 })} %`,
+		value: Number(rate),
+	})),
+);
+
+function onExpenseTypeChange(idx) {
+	form.expenses[idx].tax_rate = DEFAULT_TAX_RATE;
+}
 const total = computed(() => form.expenses.reduce((sum, r) => sum + Number(r.amount || 0), 0));
 const hasAllReceipts = computed(() =>
 	form.expenses.every((r) => r.receipt || r.receipt_file),
 );
+
 // Validation for saving a draft: requires expense_type and amount > 0 only.
 // Receipts are NOT required for drafts.
 const canSaveDraft = computed(
@@ -117,6 +132,7 @@ function reset() {
 // caller passes the claim name it wants edited.
 function openDraft(name = null) {
 	error.value = "";
+	if (session.employee?.name) expenseTaxOptions.fetch();
 	if (name) {
 		editing.value = name;
 		claimLines
@@ -128,6 +144,7 @@ function openDraft(name = null) {
 					name: l.name,
 					expense_date: l.expense_date,
 					expense_type: l.expense_type,
+					tax_rate: l.tax_rate == null ? DEFAULT_TAX_RATE : Number(l.tax_rate),
 					description: l.description || "",
 					amount: Number(l.amount || 0),
 					receipt: l.receipt || null,
@@ -176,6 +193,7 @@ async function saveDraft() {
 			name: l.name,
 			expense_date: l.expense_date,
 			expense_type: l.expense_type,
+			tax_rate: l.tax_rate == null ? DEFAULT_TAX_RATE : Number(l.tax_rate),
 			description: l.description || "",
 			amount: Number(l.amount || 0),
 			receipt: l.receipt || null,
@@ -227,11 +245,11 @@ defineExpose({ openDraft });
 		v-model="open"
 		:options="{
 			title: editing ? __('Modifier la note de frais') : __('Nouvelle demande'),
-			size: '3xl',
+			size: '4xl',
 		}"
 	>
 		<template #body-content>
-			<div class="space-y-4">
+			<div class="max-h-[70dvh] space-y-4 overflow-y-auto px-1">
 				<FormControl
 					type="select"
 					:label="__('Approbateur')"
@@ -257,46 +275,61 @@ defineExpose({ openDraft });
 					<div
 						v-for="(row, idx) in form.expenses"
 						:key="idx"
-						class="grid grid-cols-12 items-end gap-2 rounded-lg border border-outline-gray-2 p-2"
+						class="grid min-w-0 grid-cols-1 items-end gap-3 rounded-lg border border-outline-gray-2 p-3 sm:grid-cols-2 lg:grid-cols-12"
 					>
-						<div class="col-span-2">
+						<div class="col-span-1 min-w-0 sm:col-span-1 lg:col-span-2">
 							<FormControl
 								type="date"
 								:label="__('Date')"
 								v-model="row.expense_date"
 							/>
 						</div>
-						<div class="col-span-2">
+						<div class="col-span-1 min-w-0 sm:col-span-1 lg:col-span-2">
 							<FormControl
 								type="select"
 								:label="__('Type de frais')"
 								:options="typeOptions"
 								v-model="row.expense_type"
+								@update:model-value="onExpenseTypeChange(idx)"
 							/>
 						</div>
-						<div class="col-span-2">
+						<div class="col-span-1 min-w-0 sm:col-span-1 lg:col-span-2">
 							<FormControl
 								type="text"
 								:label="__('Description')"
 								v-model="row.description"
 							/>
 						</div>
-						<div class="col-span-2">
+						<div class="col-span-1 min-w-0 sm:col-span-1 lg:col-span-2">
 							<FormControl
 								type="number"
-								:label="__('Montant')"
+								:label="__('Montant TTC')"
 								v-model="row.amount"
 							/>
 						</div>
-						<div class="col-span-3 flex items-center gap-1 pb-1">
-							<label class="flex cursor-pointer items-center gap-1 text-xs text-ink-gray-6">
-								<Paperclip class="h-3 w-3" />
-								<span class="truncate">
+						<div class="col-span-1 min-w-0 sm:col-span-1 lg:col-span-2">
+							<FormControl
+								type="select"
+								:label="__('TVA (%)')"
+								:options="taxRateOptions"
+								:model-value="row.tax_rate"
+								@update:model-value="row.tax_rate = Number($event)"
+							/>
+						</div>
+						<div class="col-span-1 flex justify-end pb-1 sm:col-span-2 lg:col-span-2 lg:justify-center">
+							<Button variant="ghost" theme="red" @click="removeRow(idx)">
+								<Trash2 class="h-4 w-4" />
+							</Button>
+						</div>
+						<div class="col-span-1 flex min-w-0 items-center gap-1 pb-1 sm:col-span-2 lg:col-span-10">
+							<label class="flex min-w-0 flex-1 cursor-pointer items-center gap-1 overflow-hidden text-xs text-ink-gray-6">
+								<Paperclip class="h-3 w-3 shrink-0" />
+								<span class="min-w-0 flex-1 truncate">
 									{{
 										row.receipt_file
 											? row.receipt_file.name
 											: row.receipt
-												? __("Justificatif joint")
+											? __("Justificatif joint")
 												: __("Justificatif")
 									}}
 								</span>
@@ -316,6 +349,7 @@ defineExpose({ openDraft });
 							</label>
 							<Button
 								v-if="row.receipt || row.receipt_file"
+								class="shrink-0"
 								variant="ghost"
 								theme="red"
 								:title="__('Retirer le justificatif')"
@@ -324,11 +358,7 @@ defineExpose({ openDraft });
 								<X class="h-3 w-3" />
 							</Button>
 						</div>
-						<div class="col-span-1 flex justify-center pb-1">
-							<Button variant="ghost" theme="red" @click="removeRow(idx)">
-								<Trash2 class="h-4 w-4" />
-							</Button>
-						</div>
+						<div class="hidden lg:col-span-2 lg:block" />
 					</div>
 
 					<Button variant="subtle" @click="addRow">

@@ -10,7 +10,8 @@
   "amount",
   "net_amount",
   "tax_rate",
-  "tax_amount"
+  "tax_amount",
+  "tax_rate_is_custom"
  ],
  "fields": [
   {
@@ -45,6 +46,13 @@
    "fieldtype": "Currency",
    "label": "Tax Amount",
    "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "tax_rate_is_custom",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Custom Tax Rate"
   }
  ],
  "index_web_pages_for_search": 1,
