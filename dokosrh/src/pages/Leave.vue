@@ -112,14 +112,14 @@ async function withdraw(leave) {
 
 			<!-- Upcoming -->
 			<section v-if="upcomingLeaves.length">
-				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
+				<h3 class="mb-2 text-base font-medium text-ink-gray-9">
 					{{ __("Upcoming leaves") }}
 				</h3>
-				<ul class="space-y-2">
+				<ul class="divide-y divide-outline-gray-1">
 					<li
 						v-for="leave in upcomingLeaves"
 						:key="leave.name"
-						class="flex items-center justify-between gap-3 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] px-3 py-2.5"
+						class="flex items-center justify-between gap-3 py-3"
 					>
 						<div class="min-w-0">
 							<div class="truncate text-sm font-medium text-ink-gray-9">
@@ -136,7 +136,7 @@ async function withdraw(leave) {
 
 			<!-- History -->
 			<section>
-				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
+				<h3 class="mb-2 text-base font-medium text-ink-gray-9">
 					{{ __("My requests") }}
 				</h3>
 				<div
@@ -151,11 +151,11 @@ async function withdraw(leave) {
 					:title="__('No leave requests')"
 					:description="__('Request leave to see it here.')"
 				/>
-				<ul v-else class="space-y-2">
+				<ul v-else class="divide-y divide-outline-gray-1">
 					<li
 						v-for="leave in leaves"
 						:key="leave.name"
-						class="flex items-center justify-between gap-3 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] px-3 py-2.5"
+						class="flex items-center justify-between gap-3 py-3"
 					>
 						<div class="min-w-0">
 							<div class="truncate text-sm font-medium text-ink-gray-9">
