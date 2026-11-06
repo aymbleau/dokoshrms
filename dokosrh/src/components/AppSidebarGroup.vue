@@ -31,6 +31,11 @@ const props = defineProps({
                 default: undefined,
         },
 
+        routeNames: {
+                type: Array,
+                default: () => [],
+        },
+
         // Section = conteneur visuel qui ne possède pas
         // son propre système d'ouverture/fermeture.
         section: {
@@ -44,6 +49,7 @@ const route = useRoute();
 const STORAGE = `dokosrh-sidebar-group:${props.storageKey}`;
 
 function isActive() {
+        if (props.routeNames.includes(route.name)) return true;
         const prefixes = props.routePrefixes || (props.routePrefix ? [props.routePrefix] : []);
         return prefixes.some((p) => route.path.startsWith(p));
 }

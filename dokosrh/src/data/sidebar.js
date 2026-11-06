@@ -21,8 +21,25 @@ export function getSidebarSections() {
 		label: __("My Space"),
 		icon: "lucide-user",
 		storageKey: "my-space",
-		routePrefixes: ["/leave", "/expenses", "/documents", "/my-training","/approvals",],
+		routeNames: ["Home"],
+		routePrefixes: ["/leave", "/expenses", "/documents", "/my-training", "/approvals", "/directory", "/manager/planning"],
 		items: [
+    {
+        route: { name: "Home" },
+        label: __("Home"),
+        icon: "lucide-home",
+    },
+    {
+        route: { name: "Directory", query: { view: "org" } },
+        label: __("Organizational Chart"),
+        icon: "lucide-network",
+    },
+    {
+        route: { name: "ManagerPlanning" },
+        label: __("Team Planning"),
+        icon: "lucide-calendar",
+        visible: (session) => session.isManager,
+    },
     {
         route: { name: "MyLeave" },
         label: __("My Leave"),
@@ -107,20 +124,6 @@ export function getSidebarSections() {
 	};
 
 return [
-		// ── Standalone ──────────────────────────────────────────────────
-		{ route: { name: "Home" }, label: __("Home"), icon: "lucide-home" },
-		{
-			route: { name: "Directory", query: { view: "org" } },
-			label: __("Organizational Chart"),
-			icon: "lucide-network",
-		},
-		{
-			route: { name: "ManagerPlanning" },
-			label: __("Team Planning"),
-			icon: "lucide-calendar",
-			visible: (session) => session.isManager,
-		},
-
 		// ── Self-service ────────────────────────────────────────────────
 		selfServiceGroup,
 
