@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from "vue";
+import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { createResource, Button, FeatherIcon } from "frappe-ui";
 import {
@@ -11,7 +11,6 @@ import {
 	ExternalLink,
 } from "lucide-vue-next";
 
-import AreaHeader from "@/components/area/AreaHeader.vue";
 import SectionCard from "@/components/SectionCard.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
@@ -47,8 +46,6 @@ const catalogue = createResource({
 
 const data = computed(() => training.data || {});
 
-const stats = computed(() => data.value.stats || {});
-
 const upcoming = computed(() => data.value.upcoming || []);
 const ongoing = computed(() => data.value.ongoing || []);
 const completed = computed(() => data.value.completed || []);
@@ -62,25 +59,12 @@ const programs = computed(() => catalogue.data?.programs || []);
 
 const currentTab = computed(() => route.params.tab || "upcoming");
 
-/* -------------------------------------------------------------------------- */
-/* KPI                                                                        */
-/* -------------------------------------------------------------------------- */
-
-const summaryItems = computed(() => {
-	const widgets = employeeTrainingArea.summary?.widgets || [];
-
-	return widgets.map((widget) => ({
-		key: widget.key,
-		label: widget.label,
-		value: stats.value[widget.key] ?? 0,
-		icon: widget.icon,
-		description: widget.description,
-		trend: widget.trend,
-		variant: widget.variant,
-
-		route: widget.route,
-	}));
-});
+const trainingViews = [
+	{ label: __("Upcoming"), tab: "upcoming" },
+	{ label: __("This year"), tab: "this-year" },
+	{ label: __("To evaluate"), tab: "to-evaluate" },
+	{ label: __("Catalogue"), tab: "catalog" },
+];
 
 /* -------------------------------------------------------------------------- */
 /* Navigation                                                                 */
@@ -146,13 +130,6 @@ function requestParticipation(program) {
 	selectedProgram.value = program;
 	requestDialogOpen.value = true;
 }
-/* -------------------------------------------------------------------------- */
-/* Catalogue                                                                  */
-/* -------------------------------------------------------------------------- */
-
-onMounted(() => {
-	employeeTrainingArea.summary?.resource?.fetch?.();
-});
 </script>
 
 <template>
@@ -172,12 +149,23 @@ onMounted(() => {
 				</div>
 			</BHeader>
 
-			<!-- HERO + KPI -->
-			<AreaHeader
-				:area="employeeTrainingArea"
-				:summary-items="summaryItems"
-				:loading="training.loading"
-			/>
+			<nav
+				class="flex gap-1 overflow-x-auto border-b border-outline-gray-1"
+				:aria-label="__('Training views')"
+			>
+				<RouterLink
+					v-for="view in trainingViews"
+					:key="view.tab"
+					:to="{ name: 'MyTraining', params: { tab: view.tab } }"
+					:aria-current="currentTab === view.tab ? 'page' : undefined"
+					class="whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors"
+					:class="currentTab === view.tab
+						? 'border-ink-gray-9 text-ink-gray-9'
+						: 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'"
+				>
+					{{ view.label }}
+				</RouterLink>
+			</nav>
 
 			<!-- ============================================================= -->
 			<!-- THIS YEAR                                                     -->
