@@ -89,13 +89,6 @@ export function getSidebarSections() {
 		icon: "lucide-user-plus",
 	};
 
-	// Lifecycle (standalone link: internal navigation via the right-side sidebar)
-	const lifecycleLink = {
-		route: { name: "Lifecycle", params: { tab: "onboarding" } },
-		label: __("Lifecycle"),
-		icon: "lucide-user-check",
-	};
-
 	// Leaves (standalone link: internal navigation via the right-side sidebar)
 	const leavesLink = {
 		route: { name: "Leaves", params: { tab: "applications" } },
@@ -162,7 +155,6 @@ return [
 					icon: "lucide-folder-open",
 				},
 				recruitmentLink,
-				lifecycleLink,
 				leavesLink,
 				attendanceLink,
 				expensesLink,
