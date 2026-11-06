@@ -417,6 +417,12 @@ watch(
 
 					<!-- Its context -->
 					<div class="space-y-4">
+						<RecordActivitySidebar
+							v-if="doctype === 'Expense Claim'"
+							:doctype="doctype"
+							:name="record.name"
+						/>
+
 						<component
 							:is="bespokePanel"
 							v-if="bespokePanel"
