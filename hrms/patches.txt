@@ -89,3 +89,6 @@ hrms.patches.v16_0.create_manager_role #2026-09-25
 hrms.patches.dokos.v5_0.create_expense_claim_payable_account_field
 hrms.patches.dokos.v5_0.add_hr_payment_permissions
 #@dokos
+
+hrms.patches.v16_0.move_appointment_letter_terms_to_letter_body
+hrms.patches.v16_0.create_default_appointment_letter_template
