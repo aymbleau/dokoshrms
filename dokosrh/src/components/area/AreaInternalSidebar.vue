@@ -3,7 +3,6 @@ import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { Icon } from "frappe-ui";
 import ResourceListTab from "@/components/area/ResourceListTab.vue";
-import AreaSummaryRow from "@/components/area/AreaSummaryRow.vue";
 
 const props = defineProps({
   area: { type: Object, required: true },
@@ -28,10 +27,8 @@ function isActive(tab) {
 
 <template>
   <div class="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-hidden md:flex-row">
-    <!-- Central content: KPI row + dashboard (no tab) or active tab -->
+    <!-- Dashboard (no tab) or active tab -->
     <div class="order-2 flex min-h-0 min-w-0 flex-1 flex-col space-y-4 overflow-auto md:order-1">
-      <AreaSummaryRow v-if="summaryItems.length" :items="summaryItems" :loading="loading" />
-
       <slot v-if="!activeTab" />
 
       <component

@@ -10,7 +10,6 @@ import { createResource, AxisChart, DonutChart } from "frappe-ui";
 import { useRouter } from "vue-router";
 import SectionCard from "@/components/SectionCard.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
-import AreaSummaryRow from "@/components/area/AreaSummaryRow.vue";
 
 const router = useRouter();
 const company = ref(null);
@@ -25,15 +24,6 @@ watch(company, () => analytics.reload());
 
 const movements = computed(() => analytics.data?.movements || []);
 const hasData = computed(() => movements.value.some((row) => row.closing > 0));
-
-// The report's own summary row, reused verbatim so the cards and the report agree.
-const summaryItems = computed(() =>
-	(analytics.data?.summary || []).map((entry) => ({
-		key: entry.label,
-		label: entry.label,
-		value: entry.value,
-	})),
-);
 
 const movementConfig = computed(() => ({
 	data: movements.value,
@@ -99,8 +89,6 @@ function drillDown(bucket) {
 		/>
 
 		<template v-else>
-			<AreaSummaryRow :items="summaryItems" :loading="!!analytics.loading" />
-
 			<SectionCard :title="__('Movements')">
 				<div class="headcount-chart h-72 min-w-0 w-full">
 					<AxisChart :config="movementConfig" />
