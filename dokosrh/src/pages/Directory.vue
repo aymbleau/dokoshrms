@@ -3,7 +3,7 @@
 // Both views are scoped server-side to who the user may see. Read-only; opening
 // an employee drills into their detail page.
 import { ref, computed } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { BAvatar } from "dokos-ui";
 import { allEmployees } from "@/data/directory";
 import AppEmptyState from "@/components/AppEmptyState.vue";
@@ -12,8 +12,12 @@ import OrgChart from "@/components/org/OrgChart.vue";
 import { recordRoute } from "@/utils/recordRoute";
 
 const router = useRouter();
+const route = useRoute();
 const query = ref("");
-const view = ref("list"); // "list" | "org"
+const view = computed({
+	get: () => (route.query.view === "org" ? "org" : "list"),
+	set: (value) => router.replace({ query: value === "org" ? { view: "org" } : {} }),
+});
 
 const employees = computed(() => {
 	const all = (allEmployees.data || []).filter((e) => e.status === "Active");
@@ -33,7 +37,7 @@ function openEmployee(name) {
 
 <template>
 	<BPage>
-		<BHeader :title="__('Directory')" />
+		<BHeader :title="view === 'org' ? __('Organizational Chart') : __('Directory')" />
 
 		<SectionCard>
 			<template #actions>
