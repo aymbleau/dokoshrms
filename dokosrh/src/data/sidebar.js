@@ -22,7 +22,7 @@ export function getSidebarSections() {
 		icon: "lucide-user",
 		storageKey: "my-space",
 		routeNames: ["Home"],
-		routePrefixes: ["/leave", "/expenses", "/documents", "/my-training", "/approvals", "/directory", "/manager/planning"],
+		routePrefixes: ["/leave", "/expenses", "/documents", "/my-training", "/directory", "/manager/planning"],
 		items: [
     {
         route: { name: "Home" },
@@ -58,16 +58,6 @@ export function getSidebarSections() {
         route: { name: "MyTraining" },
         label: __("My Training"),
         icon: "lucide-graduation-cap",
-    },
-    {
-        route: { name: "Approvals", params: { tab: "pending" } },
-        label: __("Mes validations"),
-        icon: "lucide-clipboard-check",
-        visible: (session) =>
-            session.isHR ||
-            session.isManager ||
-            session.roles.includes("Leave Approver") ||
-			session.roles.includes("Expense Approver"),
     },
 ],
 	};
@@ -125,6 +115,16 @@ export function getSidebarSections() {
 return [
 		// ── Self-service ────────────────────────────────────────────────
 		selfServiceGroup,
+		{
+			route: { name: "Approvals", params: { tab: "pending" } },
+			label: __("Mes validations"),
+			icon: "lucide-clipboard-check",
+			visible: (session) =>
+				session.isHR ||
+				session.isManager ||
+				session.roles.includes("Leave Approver") ||
+				session.roles.includes("Expense Approver"),
+		},
 
                 		// ── HR section (visible to HR users only) ───────────────────────
 		{
