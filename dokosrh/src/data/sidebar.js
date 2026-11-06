@@ -128,6 +128,11 @@ export function getSidebarSections() {
 return [
 		// ── Standalone ──────────────────────────────────────────────────
 		{ route: { name: "Home" }, label: __("Home"), icon: "lucide-home" },
+		{
+			route: { name: "Directory", query: { view: "org" } },
+			label: __("Organizational Chart"),
+			icon: "lucide-network",
+		},
 
 		// ── Self-service ────────────────────────────────────────────────
 		selfServiceGroup,
