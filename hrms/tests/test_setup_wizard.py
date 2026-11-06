@@ -41,6 +41,19 @@ class TestDefaultHolidayList(HRMSTestSuite):
 		self.assertIn(getdate("2027-08-15"), public)
 		self.assertIn(getdate("2028-01-26"), public)
 
+	def test_assigns_the_list_to_the_company(self):
+		create_default_holiday_list(self.wizard_args())
+
+		holiday_list = self.default_holiday_list()
+		assignment = frappe.get_all(
+			"Holiday List Assignment",
+			filters={"applicable_for": "Company", "assigned_to": COMPANY, "holiday_list": holiday_list.name},
+			fields=["docstatus", "from_date"],
+		)
+		self.assertEqual(len(assignment), 1)
+		self.assertEqual(assignment[0].docstatus, 1)
+		self.assertEqual(getdate(assignment[0].from_date), getdate("2027-04-01"))
+
 	def test_public_holiday_on_a_weekly_off_keeps_its_name(self):
 		create_default_holiday_list(self.wizard_args())
 
@@ -98,6 +111,9 @@ class TestDefaultHolidayList(HRMSTestSuite):
 
 		self.assertIsNone(self.default_holiday_list())
 		self.assertFalse(frappe.db.exists("Holiday List", f"{COMPANY} 2027-2028"))
+		self.assertFalse(
+			frappe.db.exists("Holiday List Assignment", {"holiday_list": f"{COMPANY} 2027-2028"})
+		)
 
 	def test_skips_a_company_that_does_not_exist(self):
 		create_default_holiday_list(self.wizard_args(company="Nonexistent Company"))
