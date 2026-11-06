@@ -22,7 +22,7 @@ export function getSidebarSections() {
 		icon: "lucide-user",
 		storageKey: "my-space",
 		routeNames: ["Home"],
-		routePrefixes: ["/leave", "/expenses", "/documents", "/my-training", "/directory", "/manager/planning"],
+		routePrefixes: ["/leave", "/expenses", "/documents", "/my-training", "/directory"],
 		items: [
     {
         route: { name: "Home" },
@@ -33,11 +33,6 @@ export function getSidebarSections() {
         route: { name: "Directory", query: { view: "org" } },
         label: __("Organizational Chart"),
         icon: "lucide-network",
-    },
-    {
-        route: { name: "ManagerPlanning" },
-        label: __("Team Planning"),
-        icon: "lucide-calendar",
     },
     {
         route: { name: "MyLeave" },
@@ -115,6 +110,11 @@ export function getSidebarSections() {
 return [
 		// ── Self-service ────────────────────────────────────────────────
 		selfServiceGroup,
+		{
+			route: { name: "ManagerPlanning" },
+			label: __("Team Planning"),
+			icon: "lucide-calendar",
+		},
 		{
 			route: { name: "Approvals", params: { tab: "pending" } },
 			label: __("Mes validations"),
