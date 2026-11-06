@@ -91,14 +91,14 @@ defineExpose({ dirty });
 </script>
 
 <template>
-	<section class="rounded-lg border border-outline-gray-2 bg-surface-white">
+	<section class="rounded-5 border border-outline-gray-1 bg-surface-white">
 		<!-- The header row always renders: it carries the Edit button, so hiding it
 		     when a section has no label (the pre-break "_main" group, which is most
 		     doctypes' first section) made those fields silently uneditable. -->
 		<div
-			class="flex items-center justify-between gap-2 border-b border-outline-gray-1 px-3 py-1.5"
+			class="flex items-center justify-between gap-2 border-b border-outline-gray-1 px-4 py-2.5"
 		>
-			<h3 class="truncate text-xs font-semibold uppercase tracking-wide text-ink-gray-6">
+			<h3 class="truncate text-sm font-medium text-ink-gray-9">
 				{{ section.label || __("Details") }}
 			</h3>
 			<div class="flex items-center gap-2">
@@ -125,12 +125,12 @@ defineExpose({ dirty });
 			<div
 				v-for="field in visibleFields"
 				:key="field.fieldname"
-				class="flex items-start justify-between gap-3 px-3 py-1.5"
+				class="flex items-start justify-between gap-3 px-4 py-2.5"
 			>
-				<dt class="w-2/5 shrink-0 truncate text-xs text-ink-gray-5" :title="field.label">
+				<dt class="w-2/5 shrink-0 truncate text-sm text-ink-gray-5" :title="field.label">
 					{{ field.label }}
 				</dt>
-				<dd class="min-w-0 flex-1 text-xs font-medium text-ink-gray-9">
+				<dd class="min-w-0 flex-1 text-sm font-medium text-ink-gray-9">
 					<RecordFieldView
 						:field="field"
 						:record="record"
