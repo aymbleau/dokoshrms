@@ -4,9 +4,9 @@
 // This is the exact same month view as the HR Roster (/dokosrh/roster), so shifts,
 // holidays, approved leaves and pending leave requests are rendered by the same
 // components (MonthView -> MonthViewTable) and stay in sync with the HR screen.
-// Scope comes from the backend: get_employees() and hrms.api.roster.get_events()
-// both apply _visible_employee_names(), so the grid is limited to the manager's
-// own record plus their reports_to subtree.
+// The manager-specific employee and event endpoints apply the same explicit
+// scope: the signed-in employee plus their reports_to subtree, even when they
+// also hold an HR role with broader access elsewhere.
 //
 // `no-shift-editing` only removes the shift WRITE affordances (create, edit,
 // drag-drop, swap) because the Manager role holds no write permission on
@@ -19,6 +19,6 @@ import MonthView from "@/components/roster/MonthView.vue";
 <template>
 	<BPage>
 		<BHeader :title="__('Team Planning')" />
-		<MonthView />
+		<MonthView manager-planning />
 	</BPage>
 </template>
