@@ -372,20 +372,20 @@ async function decide(row, approve) {
 			:initial-name="selectedExpenseName"
 		/>
 
-		<div v-else class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
+		<div v-else class="overflow-hidden rounded-5 border border-outline-gray-1 bg-surface-white">
 			<table class="approvals-table w-full text-sm">
 				<thead>
 					<tr
-						class="border-b border-outline-gray-2 bg-surface-gray-2 text-left text-xs uppercase tracking-wide text-ink-gray-5"
+						class="border-b border-outline-gray-1 bg-surface-gray-1 text-left text-sm text-ink-gray-6"
 					>
-						<th scope="col" class="font-medium px-3 py-2">
+						<th scope="col" class="whitespace-nowrap px-4 py-3 font-medium">
 							{{ __("Type") }}
 						</th>
 
 						<th scope="col" class="font-medium" :aria-sort="ariaSort('employee')">
 							<button
 								type="button"
-								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								class="flex w-full items-center gap-1 px-4 py-3 text-left hover:text-ink-gray-9 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 								@click="toggleSort('employee')"
 							>
 								{{ __("Employee") }}
@@ -405,7 +405,7 @@ async function decide(row, approve) {
 						<th scope="col" class="font-medium" :aria-sort="ariaSort('date')">
 							<button
 								type="button"
-								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								class="flex w-full items-center gap-1 px-4 py-3 text-left hover:text-ink-gray-9 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 								@click="toggleSort('date')"
 							>
 								{{ __("Period") }}
@@ -425,7 +425,7 @@ async function decide(row, approve) {
 						<th scope="col" class="font-medium" :aria-sort="ariaSort('days')">
 							<button
 								type="button"
-								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								class="flex w-full items-center gap-1 px-4 py-3 text-left hover:text-ink-gray-9 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 								@click="toggleSort('days')"
 							>
 								{{ __("Days") }}
@@ -445,7 +445,7 @@ async function decide(row, approve) {
 						<th scope="col" class="font-medium" :aria-sort="ariaSort('amount')">
 							<button
 								type="button"
-								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								class="flex w-full items-center gap-1 px-4 py-3 text-left hover:text-ink-gray-9 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 								@click="toggleSort('amount')"
 							>
 								{{ __("Amount") }}
@@ -465,7 +465,7 @@ async function decide(row, approve) {
 						<th scope="col" class="font-medium" :aria-sort="ariaSort('decision')">
 							<button
 								type="button"
-								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+								class="flex w-full items-center gap-1 px-4 py-3 text-left hover:text-ink-gray-9 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 								@click="toggleSort('decision')"
 							>
 								{{ __("Decision") }}
@@ -482,7 +482,7 @@ async function decide(row, approve) {
 							</button>
 						</th>
 
-						<th scope="col" class="font-medium px-3 py-2">
+						<th scope="col" class="whitespace-nowrap px-4 py-3 font-medium">
 							{{ __("Actions") }}
 						</th>
 					</tr>
@@ -498,7 +498,7 @@ async function decide(row, approve) {
 						@click="openDetails(row)"
 						@keydown="onRowKeydown($event, row)"
 					>
-						<td :data-label="__('Type')" class="px-3 py-2 text-ink-gray-8">
+						<td :data-label="__('Type')" class="px-4 py-3 text-ink-gray-8">
 							<div class="flex min-w-0 flex-col items-start gap-1">
 								<BBadge
 									theme="gray"
@@ -513,24 +513,24 @@ async function decide(row, approve) {
 							</div>
 						</td>
 
-						<td :data-label="__('Employee')" class="px-3 py-2 text-ink-gray-8">
+						<td :data-label="__('Employee')" class="px-4 py-3 text-ink-gray-8">
 							{{ row.employee_name || row.employee }}
 						</td>
 
 						<td
 							:data-label="__('Period')"
-							class="px-3 py-2 text-ink-gray-8 whitespace-nowrap"
+							class="px-4 py-3 text-ink-gray-8 whitespace-nowrap"
 						>
 							{{ periodOf(row) }}
 						</td>
 
-						<td :data-label="__('Days')" class="px-3 py-2 text-ink-gray-8">
+						<td :data-label="__('Days')" class="px-4 py-3 text-ink-gray-8">
 							{{ daysOf(row) != null ? formatNumber(daysOf(row)) : "" }}
 						</td>
 
 						<td
 							:data-label="__('Amount')"
-							class="px-3 py-2 text-ink-gray-8 whitespace-nowrap"
+							class="px-4 py-3 text-ink-gray-8 whitespace-nowrap"
 						>
 							{{
 								amountOf(row) != null
@@ -539,7 +539,7 @@ async function decide(row, approve) {
 							}}
 						</td>
 
-						<td :data-label="__('Decision')" class="px-3 py-2 text-ink-gray-8">
+						<td :data-label="__('Decision')" class="px-4 py-3 text-ink-gray-8">
 							<div v-if="row.pending">
 								<BBadge theme="orange" variant="subtle">
 									{{ __("Pending") }}
@@ -564,7 +564,7 @@ async function decide(row, approve) {
 							</div>
 						</td>
 
-						<td :data-label="__('Actions')" class="px-3 py-2">
+						<td :data-label="__('Actions')" class="px-4 py-3">
 							<div class="flex flex-wrap items-center gap-1.5">
 								<Button
 									variant="subtle"
