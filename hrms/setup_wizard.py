@@ -3,6 +3,7 @@ from frappe import _
 from frappe.utils import getdate
 from frappe.utils.telemetry import capture
 
+from hrms.overrides.company import sync_default_holiday_list_assignment
 from hrms.subscription_utils import is_new_hr_site, set_hrms_as_default_app
 
 
@@ -140,6 +141,10 @@ def create_default_holiday_list(details: dict | None):
 			company, details.get("country"), details.get("from_date"), details.get("to_date")
 		)
 		frappe.db.set_value("Company", company, "default_holiday_list", holiday_list.name)
+		# set_value skips Company.on_update, which assigns the list to the company.
+		# Employees, attendance and payroll find their holidays through that
+		# assignment, not through default_holiday_list.
+		sync_default_holiday_list_assignment(frappe.get_doc("Company", company))
 	except Exception:
 		frappe.db.rollback(save_point="default_holiday_list")
 		frappe.log_error(title="Failed to create the default holiday list")
