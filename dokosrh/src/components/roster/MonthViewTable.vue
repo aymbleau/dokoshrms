@@ -422,7 +422,6 @@ const props = defineProps<{
 	}[];
 	employeeFilters: { [K in keyof EmployeeFilters]?: string };
 	shiftFilters: { [K in keyof ShiftFilters]?: string };
-	eventsUrl?: string;
 }>();
 
 const loading = ref(true);
@@ -570,7 +569,7 @@ const rejectLeave = async () => {
 // RESOURCES
 
 const events = createResource({
-	url: props.eventsUrl || "hrms.api.roster.get_events",
+	url: "hrms.api.roster.get_events",
 	auto: true,
 
 	makeParams() {
