@@ -45,6 +45,7 @@ const blankRow = () => ({
 	receipt_file: null,
 	// Existing receipt URL on the backing Expense, for display only.
 	receipt: null,
+	receipt_name: "",
 	remove_receipt: false,
 });
 const form = reactive({ expense_approver: "", expenses: [blankRow()] });
@@ -118,6 +119,7 @@ function onFileChange(idx, event) {
 function clearReceipt(idx) {
 	form.expenses[idx].receipt_file = null;
 	form.expenses[idx].receipt = null;
+	form.expenses[idx].receipt_name = "";
 	form.expenses[idx].remove_receipt = true;
 }
 
@@ -148,6 +150,7 @@ function openDraft(name = null) {
 					description: l.description || "",
 					amount: Number(l.amount || 0),
 					receipt: l.receipt || null,
+					receipt_name: l.receipt_file?.file_name || "",
 					receipt_file: null,
 					remove_receipt: false,
 				}));
@@ -197,6 +200,7 @@ async function saveDraft() {
 			description: l.description || "",
 			amount: Number(l.amount || 0),
 			receipt: l.receipt || null,
+			receipt_name: l.receipt_file?.file_name || "",
 			receipt_file: null,
 			remove_receipt: false,
 		}));
@@ -329,7 +333,7 @@ defineExpose({ openDraft });
 										row.receipt_file
 											? row.receipt_file.name
 											: row.receipt
-											? __("Justificatif joint")
+												? row.receipt_name || __("Justificatif joint")
 												: __("Justificatif")
 									}}
 								</span>
