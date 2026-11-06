@@ -44,7 +44,6 @@ export const expensesArea = {
 				{ key: "pending_claims", label: __("Pending claims") },
 				{ key: "approved_this_month", label: __("Approved this month") },
 			],
-			advances: [{ key: "advances_this_month", label: __("Advances this month") }],
 			travel: [{ key: "travel_pending", label: __("Travel requests pending") }],
 		},
 	},
@@ -67,31 +66,6 @@ export const expensesArea = {
 				// when newLabel is exactly false.)
 				newLabel: false,
 				columns: claimColumns,
-			},
-		},
-		{
-			name: "advances",
-			label: __("Advances"),
-			icon: "lucide-wallet",
-			config: {
-				doctype: "Employee Advance",
-				fields: [
-					"name",
-					"employee_name",
-					"posting_date",
-					"advance_amount",
-					"currency",
-					"status",
-				],
-				orderBy: "posting_date desc",
-				statusField: "status",
-				newLabel: __("New advance"),
-				columns: [
-					{ key: "employee_name", label: __("Employee") },
-					{ key: "posting_date", label: __("Date"), type: "date" },
-					{ key: "advance_amount", label: __("Amount"), type: "currency" },
-					{ key: "status", label: __("Status") },
-				],
 			},
 		},
 		{
