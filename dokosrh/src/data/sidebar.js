@@ -132,13 +132,6 @@ const performanceLink = {
 	icon: "lucide-trending-up",
 };
 
-	// Analytics (standalone link: internal navigation via the right-side sidebar)
-	const analyticsLink = {
-		route: { name: "Analytics", params: { tab: "headcount" } },
-		label: __("Analytics"),
-		icon: "lucide-bar-chart-3",
-	};
-
 return [
 		// ── Standalone ──────────────────────────────────────────────────
 		{ route: { name: "Home" }, label: __("Home"), icon: "lucide-home" },
@@ -175,7 +168,6 @@ return [
 				expensesLink,
 				trainingLink,
 				performanceLink,
-				analyticsLink,
 				{
 					route: { name: "HRConfiguration" },
 					label: __("Configuration RH"),
