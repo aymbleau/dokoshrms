@@ -44,7 +44,6 @@
 			:employees="employees.data || []"
 			:employeeFilters="employeeFilters"
 			:shiftFilters="shiftFilters"
-			:eventsUrl="eventsUrl"
 		/>
 		<div v-else class="py-40 text-center">{{ __("Please select a company.") }}</div>
 	</div>
@@ -70,7 +69,6 @@ import MonthViewHeader from "./MonthViewHeader.vue";
 import ShiftAssignmentDialog from "./ShiftAssignmentDialog.vue";
 
 const __ = window.__;
-const props = defineProps<{ managerPlanning?: boolean }>();
 
 const monthViewTable = ref<InstanceType<typeof MonthViewTable>>();
 const isCompanySelected = ref(false);
@@ -80,9 +78,6 @@ const employeeFilters = reactive<EmployeeFilters>({
 	status: "Active",
 });
 const shiftFilters = reactive<ShiftFilters>({});
-const eventsUrl = props.managerPlanning
-	? "hrms.api.roster.get_manager_events"
-	: "hrms.api.roster.get_events";
 
 const VIEW_OPTIONS = [
 	"Shift Type",
@@ -122,9 +117,7 @@ const updateFilters = (newFilters: EmployeeFilters & ShiftFilters) => {
 // RESOURCES
 
 const employees = createResource({
-	url: props.managerPlanning
-		? "hrms.api.dokosrh.get_manager_planning_employees"
-		: "hrms.api.dokosrh.get_employees",
+	url: "hrms.api.dokosrh.get_employees",
 	makeParams: () => ({ filters: { ...employeeFilters } }),
 	auto: true,
 	onSuccess(data: Array<{ company?: string }>) {
