@@ -44,7 +44,6 @@ export const expensesArea = {
 				{ key: "pending_claims", label: __("Pending claims") },
 				{ key: "approved_this_month", label: __("Approved this month") },
 			],
-			travel: [{ key: "travel_pending", label: __("Travel requests pending") }],
 		},
 	},
 
@@ -66,29 +65,6 @@ export const expensesArea = {
 				// when newLabel is exactly false.)
 				newLabel: false,
 				columns: claimColumns,
-			},
-		},
-		{
-			name: "travel",
-			label: __("Travel Requests"),
-			icon: "lucide-calendar-days",
-			config: {
-				doctype: "Travel Request",
-				fields: [
-					"name",
-					"employee_name",
-					"travel_type",
-					"purpose_of_travel",
-					"travel_funding",
-				],
-				orderBy: "creation desc",
-				newLabel: __("New travel request"),
-				columns: [
-					{ key: "employee_name", label: __("Employee") },
-					{ key: "travel_type", label: __("Type") },
-					{ key: "purpose_of_travel", label: __("Purpose") },
-					{ key: "travel_funding", label: __("Funding") },
-				],
 			},
 		},
 		{
