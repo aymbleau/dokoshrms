@@ -250,7 +250,7 @@ async function withdraw(claim) {
 
 			<!-- Claims -->
 			<section>
-				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7 px-4">
+				<h3 class="mb-2 px-4 text-base font-medium text-ink-gray-9">
 					{{ __("My claims") }}
 				</h3>
 
@@ -268,11 +268,11 @@ async function withdraw(claim) {
 					:description="__('Create a claim to see it here.')"
 				/>
 
-				<ul v-else class="space-y-2 px-4">
+				<ul v-else class="divide-y divide-outline-gray-1 px-4">
 					<li
 						v-for="claim in claims"
 						:key="claim.name"
-						class="flex items-center justify-between gap-3 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] px-3 py-2.5"
+						class="flex flex-wrap items-center justify-between gap-3 py-3"
 					>
 						<div class="min-w-0 flex flex-col">
 							<div class="truncate text-sm font-medium text-ink-gray-9 flex items-center gap-2">
