@@ -151,11 +151,11 @@ function onRequestSubmitted() {
 
 <template>
 	<section>
-		<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
+		<h3 class="mb-2 text-base font-medium text-ink-gray-9">
 			{{ __("Leave calendar") }}
 		</h3>
 
-		<div class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4">
+		<div class="rounded-5 border border-outline-gray-1 bg-[var(--surface-white)] p-4 sm:p-5">
 			<!-- Month navigation -->
 			<div class="mb-4 flex items-center justify-between">
 				<Button variant="ghost" :aria-label="__('Previous month')" @click="prevMonth">
