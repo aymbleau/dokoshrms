@@ -31,7 +31,6 @@ export const lifecycleArea = {
 		resource: lifecycleSummary,
 		common: [],
 		tabs: {
-			onboarding: [{ key: "new_hires_this_year", label: __("New hires this year") }],
 			separations: [{ key: "separations_this_year", label: __("Separations this year") }],
 			grievances: [{ key: "grievances_open", label: __("Open grievances") }],
 			"training-events": [{ key: "trainings_this_month", label: __("Trainings this month") }],
@@ -62,31 +61,6 @@ export const lifecycleArea = {
 		],
 	},
 	tabs: [
-		{
-			name: "onboarding",
-			label: __("Onboarding"),
-			icon: "lucide-user-check",
-			config: {
-				doctype: "Employee Onboarding",
-				fields: [
-					"name",
-					"employee_name",
-					"job_applicant",
-					"date_of_joining",
-					"boarding_status",
-				],
-				orderBy: "creation desc",
-				statusField: "boarding_status",
-				newLabel: __("New onboarding"),
-				getRowRoute: (row) => ({ name: "OnboardingDetail", params: { name: row.name } }), // ← ajout ici
-				columns: [
-					{ key: "employee_name", label: __("Employee") },
-					{ key: "job_applicant", label: __("Applicant") },
-					{ key: "date_of_joining", label: __("Joining"), type: "date" },
-					{ key: "boarding_status", label: __("Status") },
-				],
-			},
-		},
 		{
 			name: "transfers",
 			label: __("Transfers"),
