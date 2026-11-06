@@ -127,7 +127,7 @@ def get_events(
 def get_manager_events(
 	month_start: str, month_end: str, employee_filters: dict[str, str], shift_filters: dict[str, str]
 ) -> dict[str, list[dict]]:
-	"""Month grid for the Manager Planning page (``/dokosrh/manager/planning``).
+	"""Month grid for Planning (``/dokosrh/planning``).
 
 	Same data as ``get_events`` -- shifts, holidays, approved leaves and the
 	leave requests still awaiting a decision -- but gated on the explicit Manager
