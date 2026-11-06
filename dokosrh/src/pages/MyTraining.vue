@@ -187,12 +187,12 @@ function requestParticipation(program) {
 						:description="__('Your training sessions for this year will appear here.')"
 					/>
 
-					<div v-else class="space-y-3">
+					<div v-else class="divide-y divide-outline-gray-1">
 						<button
 							v-for="event in thisYearEvents"
 							:key="event.name"
 							type="button"
-							class="group w-full rounded-xl border border-outline-gray-2 bg-surface-white p-4 text-left transition hover:border-outline-gray-3 hover:bg-surface-gray-1"
+							class="group w-full px-1 py-3 text-left transition-colors hover:bg-surface-gray-1"
 							@click="openTraining(event)"
 						>
 							<div class="flex items-start justify-between gap-4">
@@ -265,12 +265,12 @@ function requestParticipation(program) {
 						:description="__('Your upcoming training sessions will appear here.')"
 					/>
 
-					<div v-else class="space-y-3">
+					<div v-else class="divide-y divide-outline-gray-1">
 						<button
 							v-for="event in upcoming"
 							:key="event.name"
 							type="button"
-							class="group w-full rounded-xl border border-outline-gray-2 bg-surface-white p-4 text-left transition hover:border-outline-gray-3 hover:bg-surface-gray-1"
+							class="group w-full px-1 py-3 text-left transition-colors hover:bg-surface-gray-1"
 							@click="openTraining(event)"
 						>
 							<div class="flex items-start justify-between gap-4">
@@ -341,11 +341,11 @@ function requestParticipation(program) {
 						:description="__('You have no pending training evaluations.')"
 					/>
 
-					<div v-else class="space-y-3">
+					<div v-else class="divide-y divide-outline-gray-1">
 						<div
 							v-for="event in evaluateEvents"
 							:key="event.name"
-							class="rounded-xl border border-outline-gray-2 bg-surface-white p-4"
+							class="py-3"
 						>
 							<div class="flex items-start justify-between gap-4">
 								<div class="min-w-0">
