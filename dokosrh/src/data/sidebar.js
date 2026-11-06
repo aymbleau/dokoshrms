@@ -132,13 +132,6 @@ const performanceLink = {
 	icon: "lucide-trending-up",
 };
 
-	// Skills (standalone link — no group, no chevron)
-	const skillsLink = {
-		route: { name: "Skills", params: { tab: "job-profiles" } },
-		label: __("Skills"),
-		icon: "lucide-target",
-	};
-
 	// Analytics (standalone link: internal navigation via the right-side sidebar)
 	const analyticsLink = {
 		route: { name: "Analytics", params: { tab: "headcount" } },
@@ -182,7 +175,6 @@ return [
 				expensesLink,
 				trainingLink,
 				performanceLink,
-				skillsLink,
 				analyticsLink,
 				{
 					route: { name: "HRConfiguration" },
