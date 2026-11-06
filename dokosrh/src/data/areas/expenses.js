@@ -67,23 +67,6 @@ export const expensesArea = {
 				columns: claimColumns,
 			},
 		},
-		{
-			name: "vehicle-logs",
-			label: __("Vehicle Logs"),
-			icon: "lucide-wrench",
-			config: {
-				doctype: "Vehicle Log",
-				fields: ["name", "license_plate", "employee", "date", "odometer"],
-				orderBy: "date desc",
-				newLabel: __("New vehicle log"),
-				columns: [
-					{ key: "license_plate", label: __("Vehicle") },
-					{ key: "employee", label: __("Employee") },
-					{ key: "date", label: __("Date"), type: "date" },
-					{ key: "odometer", label: __("Odometer"), type: "number" },
-				],
-			},
-		},
 	],
 
 	setup: {
