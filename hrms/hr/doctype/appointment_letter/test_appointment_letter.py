@@ -1,6 +1,10 @@
 # Copyright (c) 2019, Frappe Technologies Pvt. Ltd. and Contributors
 # See license.txt
 
+import json
+from pathlib import Path
+from unittest import TestCase
+
 import frappe
 from frappe.utils import fmt_money
 
@@ -20,6 +24,19 @@ from hrms.hr.doctype.appointment_letter_template.appointment_letter_template imp
 from hrms.hr.doctype.job_offer.test_job_offer import create_job_offer
 from hrms.patches.v16_0.move_appointment_letter_terms_to_letter_body import get_letter_body
 from hrms.tests.utils import HRMSTestSuite
+
+
+class TestAppointmentLetterFields(TestCase):
+	def test_field_definitions_match_field_order(self):
+		path = Path(__file__).with_name("appointment_letter.json")
+		data = json.loads(path.read_text())
+		fields = [field["fieldname"] for field in data["fields"]]
+		self.assertEqual(len(fields), len(set(fields)))
+		self.assertEqual(len(data["field_order"]), len(set(data["field_order"])))
+		self.assertEqual(set(fields), set(data["field_order"]))
+		self.assertEqual(
+			next(field["options"] for field in data["fields"] if field["fieldname"] == "employee"), "Employee"
+		)
 
 
 class TestAppointmentLetter(HRMSTestSuite):

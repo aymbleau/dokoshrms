@@ -23,6 +23,13 @@ frappe.ui.form.on("Appointment Letter", {
 				email_appointment_letter(frm),
 			);
 		}
+		render_appointment_letter_preview(frm);
+	},
+
+	on_tab_change: function (frm) {
+		if (frm.get_active_tab()?.df?.fieldname === "printing_tab") {
+			render_appointment_letter_preview(frm);
+		}
 	},
 
 	appointment_letter_print_format: function (frm) {
