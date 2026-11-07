@@ -225,6 +225,26 @@ export const recruitmentArea = {
 		},
 
 		{
+			name: "onboarding",
+			label: __("Onboarding"),
+			icon: "lucide-user-check",
+			config: {
+				doctype: "Employee Onboarding",
+				fields: ["name", "employee_name", "job_applicant", "date_of_joining", "boarding_status"],
+				orderBy: "creation desc",
+				statusField: "boarding_status",
+				newLabel: __("New onboarding"),
+				getRowRoute: (row) => ({ name: "OnboardingDetail", params: { name: row.name } }),
+				columns: [
+					{ key: "employee_name", label: __("Employee") },
+					{ key: "job_applicant", label: __("Applicant") },
+					{ key: "date_of_joining", label: __("Joining"), type: "date" },
+					{ key: "boarding_status", label: __("Status") },
+				],
+			},
+		},
+
+		{
 			name: "interviews",
 			label: __("Interviews"),
 			icon: "lucide-calendar",
@@ -438,6 +458,12 @@ export const recruitmentArea = {
 				label: __("Appointment Letter Templates"),
 				kind: "config-master",
 				doctype: "Appointment Letter Template",
+			},
+			{
+				key: "onboarding-template",
+				label: __("Onboarding Templates"),
+				kind: "config-master",
+				doctype: "Employee Onboarding Template",
 			},
 		],
 	},

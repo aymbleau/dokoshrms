@@ -226,6 +226,7 @@ const mobileLinks = computed(() => {
 			:storage-key="entry.storageKey"
 			:route-prefix="entry.routePrefix"
 			:route-prefixes="entry.routePrefixes"
+			:route-names="entry.routeNames"
 		>
 			<BSidebarLink
 				v-for="(item, i) in entry.items"

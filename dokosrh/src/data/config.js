@@ -10,6 +10,7 @@ import {
 	GraduationCap,
 	ClipboardCheck,
 	FileText,
+	Receipt,
 	ShieldCheck,
 } from "lucide-vue-next";
 
@@ -50,6 +51,22 @@ export const configCategories = [
 				description: __("Dates pendant lesquelles certains types de congés sont interdits."),
 				kind: "config-master",
 				doctype: "Leave Block List",
+			},
+		],
+	},
+	{
+		key: "expenses",
+		label: __("Dépenses"),
+		icon: Receipt,
+		title: __("Dépenses"),
+		description: __("Types de dépenses et catégories de frais des employés."),
+		sections: [
+			{
+				key: "expense-claim-type",
+				label: __("Types de dépenses"),
+				description: __("Catégories de dépenses disponibles dans les notes de frais."),
+				kind: "config-master",
+				doctype: "Expense Claim Type",
 			},
 		],
 	},

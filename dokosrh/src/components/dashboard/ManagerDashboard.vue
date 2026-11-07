@@ -17,8 +17,6 @@ import AppEmptyState from "@/components/AppEmptyState.vue";
 import AppErrorState from "@/components/AppErrorState.vue";
 import SectionCard from "@/components/SectionCard.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
-import AppKpiCard from "@/components/cards/AppKpiCard.vue";
-import AppKpiGrid from "@/components/cards/AppKpiGrid.vue";
 import { session } from "@/data/session";
 import { dashboard } from "@/data/dashboard";
 import { allEmployees } from "@/data/directory";
@@ -51,12 +49,6 @@ const approvals = computed(() =>
 	(approvalsInbox.data || []).filter((item) => item.pending === true),
 );
 
-const kpis = computed(() => [
-	{ key: "team", label: __("Team"), value: team.value?.headcount ?? 0 },
-	{ key: "away", label: __("Away today"), value: awayToday.value.length },
-	{ key: "pending", label: __("Pending"), value: approvals.value.length },
-]);
-
 /* -------------------------------------------------------------------------- */
 /* Approvals — same flow as the Approvals inbox                                */
 /* -------------------------------------------------------------------------- */
@@ -69,8 +61,7 @@ async function decide(item, approve) {
 		const fn = approve ? approveRequest : rejectRequest;
 		await fn.submit({ doctype: item.doctype, name: item.name });
 		toast.success(approve ? __("Approved") : __("Rejected"));
-		// The Pending KPI derives from this same resource, so one reload
-		// refreshes both the list and the counter. The page stays mounted.
+		// Reload the inbox resource so the list reflects the decision.
 		approvalsInbox.reload();
 	} catch (e) {
 		const err = (approve ? approveRequest : rejectRequest).error;
@@ -116,16 +107,6 @@ const failed = computed(
 		<AppErrorState v-if="failed" :error="dashboard.error" :retry="retryAll" />
 
 		<template v-else>
-			<!-- KPIs -->
-			<AppKpiGrid v-if="team?.is_manager_view" cols="base-1 sm-3 lg-3" gap="3">
-				<AppKpiCard
-					v-for="kpi in kpis"
-					:key="kpi.key"
-					:label="kpi.label"
-					:value="kpi.value"
-				/>
-			</AppKpiGrid>
-
 			<!-- Needs your attention -->
 			<SectionCard :title="__('Needs your attention')">
 				<template #actions>

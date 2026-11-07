@@ -19,13 +19,14 @@ const routes = [
 	},
 
 	{
+		path: "/planning",
+		name: "Planning",
+		component: () => import("@/pages/Planning.vue"),
+		meta: { title: "Planning" },
+	},
+	{
 		path: "/manager/planning",
-		name: "ManagerPlanning",
-		component: () => import("@/pages/ManagerPlanning.vue"),
-		meta: {
-			title: "Team Planning",
-			requiresManager: true,
-		},
+		redirect: "/planning",
 	},
 
 	// ---------------------------------------------------------------------------
@@ -236,6 +237,10 @@ const routes = [
 		},
 	},
 
+	{
+		path: "/lifecycle/onboarding",
+		redirect: "/recruitment/onboarding",
+	},
 	{
 		path: "/lifecycle",
 		redirect: "/lifecycle/onboarding",
