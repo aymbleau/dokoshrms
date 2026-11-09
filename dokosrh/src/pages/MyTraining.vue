@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { createResource, Button, FeatherIcon } from "frappe-ui";
+import { createResource, Button, Tabs, TabList, TabTrigger } from "frappe-ui";
 import {
 	Calendar,
 	MapPin,
@@ -12,6 +12,7 @@ import {
 } from "lucide-vue-next";
 
 import SectionCard from "@/components/SectionCard.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import AppBackButton from "@/components/AppBackButton.vue";
@@ -141,7 +142,7 @@ function requestParticipation(program) {
 					<AppBackButton :to="{ name: 'Home' }" />
 					<Button appearance="minimal" @click="refresh">
 						<template #prefix>
-							<FeatherIcon name="refresh-cw" class="h-4 w-4" />
+							<AppIcon name="refresh-cw" class="h-4 w-4" />
 						</template>
 
 						{{ __("refresh") }}
@@ -149,23 +150,17 @@ function requestParticipation(program) {
 				</div>
 			</BHeader>
 
-			<nav
-				class="flex gap-1 overflow-x-auto border-b border-outline-gray-1"
-				:aria-label="__('Training views')"
-			>
-				<RouterLink
-					v-for="view in trainingViews"
-					:key="view.tab"
-					:to="{ name: 'MyTraining', params: { tab: view.tab } }"
-					:aria-current="currentTab === view.tab ? 'page' : undefined"
-					class="whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors"
-					:class="currentTab === view.tab
-						? 'border-ink-gray-9 text-ink-gray-9'
-						: 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'"
-				>
-					{{ view.label }}
-				</RouterLink>
-			</nav>
+			<Tabs class="min-w-0 overflow-x-auto border-b border-outline-gray-1" :aria-label="__('Training views')">
+				<TabList variant="underline">
+					<TabTrigger
+						v-for="view in trainingViews"
+						:key="view.tab"
+						:value="view.tab"
+						:label="view.label"
+						:route="{ name: 'MyTraining', params: { tab: view.tab } }"
+					/>
+				</TabList>
+			</Tabs>
 
 			<!-- ============================================================= -->
 			<!-- THIS YEAR                                                     -->

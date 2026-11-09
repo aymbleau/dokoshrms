@@ -10,10 +10,8 @@ import {
 	Dialog,
 	ErrorMessage,
 	FormControl,
-	Input,
 	TextInput,
 	frappeRequest,
-	pageMetaPlugin,
 	resourcesPlugin,
 	setConfig,
 } from "frappe-ui";
@@ -28,7 +26,6 @@ import "./index.css";
 const globalComponents = {
 	Button,
 	TextInput,
-	Input,
 	FormControl,
 	ErrorMessage,
 	Dialog,
@@ -54,7 +51,6 @@ setConfig("resourceFetcher", (options) =>
 
 app.use(router);
 app.use(resourcesPlugin);
-app.use(pageMetaPlugin);
 app.use(translationPlugin);
 
 // Register the curated dokos-ui B* components globally.

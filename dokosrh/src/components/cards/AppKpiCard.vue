@@ -1,5 +1,6 @@
 <script setup>
-import { Card, Icon } from "frappe-ui";
+import AppIcon from "@/components/AppIcon.vue";
+import AppCard from "@/components/AppCard.vue";
 import { useRouter } from "vue-router";
 import { computed } from "vue";
 
@@ -68,7 +69,7 @@ const labelClasses = computed(() => {
 </script>
 
 <template>
-  <Card
+  <AppCard
     :class="cardClasses"
     @click="handleClick"
     :role="isInteractive ? 'button' : undefined"
@@ -97,8 +98,8 @@ const labelClasses = computed(() => {
         v-if="icon && props.variant !== 'compact' && props.variant !== 'filled'"
         class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface-gray-2"
       >
-        <Icon :name="icon" class="h-6 w-6 text-ink-gray-7" aria-hidden="true" />
+        <AppIcon :name="icon" class="h-6 w-6 text-ink-gray-7" aria-hidden="true" />
       </div>
     </div>
-  </Card>
+  </AppCard>
 </template>

@@ -149,7 +149,11 @@ function openDraft(name = null) {
 }
 
 watch(open, (v) => {
-	if (v && !editing.value) reset();
+	if (!v) {
+		reset();
+		return;
+	}
+	if (!editing.value) reset();
 });
 
 async function saveDraft() {
@@ -229,12 +233,12 @@ defineExpose({ openDraft });
 <template>
 	<Dialog
 		v-model="open"
-		:options="{
-			title: editing ? __('Modifier la note de frais') : __('Nouvelle demande'),
-			size: '3xl',
-		}"
+		:title="editing ? __('Modifier la note de frais') : __('Nouvelle demande')"
+		size="3xl"
+		:dismissible="!saving"
+		:show-close-button="!saving"
 	>
-		<template #body-content>
+		<template #default>
 			<div class="space-y-4">
 				<FormControl
 					type="select"
@@ -261,16 +265,16 @@ defineExpose({ openDraft });
 					<div
 						v-for="(row, idx) in form.expenses"
 						:key="idx"
-						class="grid grid-cols-12 items-end gap-2 rounded-lg border border-outline-gray-2 p-2"
+						class="grid grid-cols-2 items-end gap-3 rounded-lg border border-outline-gray-2 p-3 md:grid-cols-12"
 					>
-						<div class="col-span-2">
+						<div class="col-span-1 md:col-span-2">
 							<FormControl
 								type="date"
 								:label="__('Date')"
 								v-model="row.expense_date"
 							/>
 						</div>
-						<div class="col-span-2">
+						<div class="col-span-1 md:col-span-2">
 							<FormControl
 								type="select"
 								:label="__('Type de frais')"
@@ -278,21 +282,21 @@ defineExpose({ openDraft });
 								v-model="row.expense_type"
 							/>
 						</div>
-						<div class="col-span-2">
+						<div class="col-span-2 md:col-span-2">
 							<FormControl
 								type="text"
 								:label="__('Description')"
 								v-model="row.description"
 							/>
 						</div>
-						<div class="col-span-2">
+						<div class="col-span-1 md:col-span-2">
 							<FormControl
 								type="number"
 								:label="__('Montant')"
 								v-model="row.amount"
 							/>
 						</div>
-						<div class="col-span-3 flex min-w-0 items-center gap-1 pb-1">
+						<div class="col-span-1 flex min-w-0 items-center gap-1 pb-1 md:col-span-3">
 							<label class="flex min-w-0 flex-1 cursor-pointer items-center gap-1 overflow-hidden text-xs text-ink-gray-6">
 								<Paperclip class="h-3 w-3 shrink-0" />
 								<span class="min-w-0 flex-1 truncate">
@@ -329,8 +333,13 @@ defineExpose({ openDraft });
 								<X class="h-3 w-3" />
 							</Button>
 						</div>
-						<div class="col-span-1 flex justify-center pb-1">
-							<Button variant="ghost" theme="red" @click="removeRow(idx)">
+						<div class="col-span-2 flex justify-end pb-1 md:col-span-1 md:justify-center">
+							<Button
+								variant="ghost"
+								theme="red"
+								:aria-label="__('Remove expense line {0}', [idx + 1])"
+								@click="removeRow(idx)"
+							>
 								<Trash2 class="h-4 w-4" />
 							</Button>
 						</div>
@@ -354,7 +363,7 @@ defineExpose({ openDraft });
 		</template>
 		<template #actions>
 			<div class="flex justify-end gap-2">
-				<Button @click="open = false">{{ __("Quitter") }}</Button>
+				<Button :disabled="saving" @click="open = false">{{ __("Quitter") }}</Button>
 				<Button
 					variant="subtle"
 					:loading="saving"

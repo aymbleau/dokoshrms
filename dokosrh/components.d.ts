@@ -12,8 +12,10 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     AppBackButton: typeof import('./src/components/AppBackButton.vue')['default']
+    AppCard: typeof import('./src/components/AppCard.vue')['default']
     AppEmptyState: typeof import('./src/components/AppEmptyState.vue')['default']
     AppErrorState: typeof import('./src/components/AppErrorState.vue')['default']
+    AppIcon: typeof import('./src/components/AppIcon.vue')['default']
     AppKpiCard: typeof import('./src/components/cards/AppKpiCard.vue')['default']
     AppKpiGrid: typeof import('./src/components/cards/AppKpiGrid.vue')['default']
     ApplicantCard: typeof import('./src/components/recruitment/ApplicantCard.vue')['default']

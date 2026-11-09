@@ -42,10 +42,10 @@ const items = computed(() =>
 		<div
 			v-for="item in items"
 			:key="item.key"
-			class="rounded-lg border border-[var(--area-line,theme(colors.outline.gray.2))] bg-[var(--area-tint,theme(colors.surface.white))] p-4"
+			class="rounded-lg border border-[color:var(--area-line,#e5e7eb)] bg-[color:var(--area-tint,#fff)] p-4"
 		>
 			<p
-				class="text-xs font-medium uppercase tracking-wide text-[var(--area-ink,theme(colors.ink.gray.5))]"
+				class="text-xs font-medium uppercase tracking-wide text-[color:var(--area-ink,#6b7280)]"
 			>
 				{{ item.label }}
 			</p>

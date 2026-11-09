@@ -3,11 +3,11 @@
 		<span class="block text-xs leading-5 text-ink-gray-6">
 			{{ props.label }}
 		</span>
-		<Autocomplete
-			ref="autocompleteRef"
+		<Combobox
 			size="sm"
 			v-model="value"
 			:options="options.data || []"
+			:filterable="false"
 			:class="disabled ? 'pointer-events-none' : ''"
 			:disabled="disabled"
 			@update:query="handleQueryUpdate"
@@ -16,7 +16,7 @@
 </template>
 
 <script setup>
-import { createResource, Autocomplete, debounce } from "frappe-ui";
+import { createResource, Combobox, debounce } from "frappe-ui";
 import { ref, computed, watch, onMounted } from "vue";
 
 const props = defineProps({
@@ -45,7 +45,6 @@ const props = defineProps({
 
 const emit = defineEmits(["update:modelValue"]);
 
-const autocompleteRef = ref(null);
 const searchText = ref("");
 
 const value = computed({

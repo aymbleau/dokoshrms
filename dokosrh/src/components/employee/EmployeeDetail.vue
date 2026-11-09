@@ -980,8 +980,8 @@ async function saveRoles() {
 		<LeaveRequestDialog v-model="showLeaveDialog" @submitted="onLeaveSubmitted" />
 
 		<!-- Edit Profile Dialog -->
-		<Dialog v-model="showEditDialog" :options="{ title: __('Edit profile') }">
-			<template #body-content>
+		<Dialog v-model="showEditDialog" :title="__('Edit profile')">
+			<template #default>
 				<div class="space-y-4">
 					<FormControl
 						v-model="editForm.designation"
@@ -1022,8 +1022,8 @@ async function saveRoles() {
 		</Dialog>
 
 		<!-- Change Status Dialog -->
-		<Dialog v-model="showStatusDialog" :options="{ title: __('Change employee status') }">
-			<template #body-content>
+		<Dialog v-model="showStatusDialog" :title="__('Change employee status')">
+			<template #default>
 				<div class="space-y-4">
 					<div>
 						<p class="mb-1 text-sm text-ink-gray-5">{{ __("Current status") }}</p>

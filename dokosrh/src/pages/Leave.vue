@@ -7,7 +7,6 @@ import { session } from "@/data/session";
 import { leaveBalance, myLeaves, withdrawRequest, fetchLeaveData } from "@/data/leave";
 import { formatNumber, formatDateRange, formatDate } from "@/utils/format";
 import dayjs from "@/utils/dayjs";
-import AppBackButton from "@/components/AppBackButton.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import LeaveCalendar from "@/components/leave/LeaveCalendar.vue";
@@ -61,18 +60,18 @@ async function withdraw(leave) {
 
 <template>
 	<BPage>
-		<BHeader :title="__('Leave')">
-			<template #actions>
-				<AppBackButton to="{ name: 'Home' }" />
-				<Button variant="solid" :disabled="!hasEmployee" @click="showDialog = true">
-					<template #prefix><Plus class="h-4 w-4" /></template>
-					{{ __("Request leave") }}
-				</Button>
-			</template>
+		<BHeader :title="__('Leave')" :back-to="{ name: 'Home' }">
+			<Button variant="solid" :disabled="!hasEmployee || session.employeeLoading" @click="showDialog = true">
+				<template #prefix><Plus class="h-4 w-4" /></template>
+				{{ __("Request leave") }}
+			</Button>
 		</BHeader>
 
+		<p v-if="session.employeeLoading" class="py-8 text-center text-sm text-ink-gray-5">
+			{{ __("Loading your employee profile…") }}
+		</p>
 		<AppEmptyState
-			v-if="!hasEmployee"
+			v-else-if="!hasEmployee"
 			icon="lucide-user"
 			:title="__('No employee profile')"
 			:description="__('Your user is not linked to an employee record yet.')"

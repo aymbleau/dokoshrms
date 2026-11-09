@@ -12,8 +12,17 @@
 // recordRoute, format) and the StatusBadge pill.
 import { ref, computed, watch, onMounted } from "vue";
 import { useRouter } from "vue-router";
-import { createListResource } from "frappe-ui";
-import { ArrowDown, ArrowUp } from "lucide-vue-next";
+import { createListResource, FormControl } from "frappe-ui";
+import { Search } from "lucide-vue-next";
+import {
+	List,
+	ListCell,
+	ListHeader,
+	ListHeaderCell,
+	ListHeaderCellSort,
+	ListRow,
+	ListRows,
+} from "frappe-ui/list";
 import StatusBadge from "@/components/StatusBadge.vue";
 import ExpensePaymentButton from "@/components/expenses/ExpensePaymentButton.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
@@ -162,11 +171,6 @@ function toggleSort(col) {
 			: { field: col.key, direction: "asc" };
 }
 
-function ariaSort(col) {
-	if (sort.value.field !== col.key) return "none";
-	return sort.value.direction === "asc" ? "ascending" : "descending";
-}
-
 function openRow(row) {
 	router.push(detailRoute(props.config.doctype, row.name));
 }
@@ -192,74 +196,46 @@ function cellValue(row, col) {
 	<div class="space-y-3">
 		<!-- Quick filters (Expense.vue pattern) + generic ListFilter: one query. -->
 		<div class="flex items-end gap-2 flex-wrap">
-			<div class="w-48">
-				<label for="claims-search" class="sr-only">
-					{{ __("Rechercher...") }}
-				</label>
-				<input
-					id="claims-search"
-					v-model="search"
-					type="search"
-					:placeholder="__('Rechercher...')"
-					class="w-full text-sm text-ink-gray-9 placeholder:text-ink-gray-4 bg-white border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
-				/>
+			<div role="search" class="w-48">
+				<FormControl v-model="search" type="text" :placeholder="__('Rechercher...')" :aria-label="__('Rechercher...')">
+					<template #prefix><Search class="h-4 w-4 text-ink-gray-5" /></template>
+				</FormControl>
 			</div>
 
 			<div class="w-40">
 				<label for="claims-status-filter" class="mb-1 block text-xs font-medium text-ink-gray-5">
 					{{ __("État de la note") }}
 				</label>
-				<select
-					id="claims-status-filter"
+				<FormControl
 					v-model="statusFilter"
-					class="w-full text-sm text-ink-gray-9 bg-white border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
-				>
-					<option
-						v-for="opt in statusOptions"
-						:key="opt.value"
-						:value="opt.value"
-					>
-						{{ opt.label }}
-					</option>
-				</select>
+					type="select"
+					:label="__('État de la note')"
+					:options="statusOptions"
+				/>
 			</div>
 
 			<div class="w-36">
 				<label for="claims-validation-filter" class="mb-1 block text-xs font-medium text-ink-gray-5">
 					{{ __("Décision de validation") }}
 				</label>
-				<select
-					id="claims-validation-filter"
+				<FormControl
 					v-model="validationFilter"
-					class="w-full text-sm text-ink-gray-9 bg-white border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
-				>
-					<option
-						v-for="opt in validationOptions"
-						:key="opt.value"
-						:value="opt.value"
-					>
-						{{ opt.label }}
-					</option>
-				</select>
+					type="select"
+					:label="__('Décision de validation')"
+					:options="validationOptions"
+				/>
 			</div>
 
 			<div class="w-48">
 				<label for="claims-employee-filter" class="mb-1 block text-xs font-medium text-ink-gray-5">
 					{{ __("Collaborateur") }}
 				</label>
-				<select
-					id="claims-employee-filter"
+				<FormControl
 					v-model="employeeFilter"
-					class="w-full text-sm text-ink-gray-9 bg-white border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
-				>
-					<option
-						v-for="opt in employeeOptions"
-						:key="opt.value"
-						:value="opt.value"
-					>
-						{{ opt.label }}
-					</option>
-				</select>
+					type="select"
+					:label="__('Collaborateur')"
+					:options="employeeOptions"
+				/>
 			</div>
 
 			<ListFilter v-model="filterRows" :fields="schema?.fields || []" :loading="schemaLoading" />
@@ -286,42 +262,37 @@ function cellValue(row, col) {
 
 		<div v-else class="overflow-hidden rounded-5 border border-outline-gray-1 bg-surface-white">
 			<div class="overflow-x-auto">
-			<table class="w-full text-sm">
-				<thead>
-					<tr
-						class="border-b border-outline-gray-1 bg-surface-gray-1 text-left text-sm text-ink-gray-6">
-						<th v-for="col in columns" :key="col.key" scope="col" :aria-sort="ariaSort(col)"
-							class="whitespace-nowrap font-medium">
-							<button type="button"
-								class="flex w-full items-center gap-1 px-4 py-3 text-left hover:text-ink-gray-9 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-								@click="toggleSort(col)">
-								{{ col.label }}
-								<ArrowUp v-if="sort.field === col.key && sort.direction === 'asc'" class="h-3 w-3"
-									aria-hidden="true" />
-								<ArrowDown v-else-if="sort.field === col.key" class="h-3 w-3" aria-hidden="true" />
-							</button>
-						</th>
-						<th scope="col" class="whitespace-nowrap px-4 py-3 font-medium">{{ __("Actions") }}</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr v-for="row in rows" :key="row.name" role="button" tabindex="0"
-						:aria-label="`${__('Open')} ${row[columns[0].key] || row.name}`"
-						class="cursor-pointer border-b border-outline-gray-1 last:border-0 hover:bg-surface-gray-1 focus:bg-surface-gray-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-						@click="openRow(row)" @keydown.enter.prevent="openRow(row)"
-						@keydown.space.prevent="openRow(row)">
-						<td v-for="col in columns" :key="col.key" class="whitespace-nowrap px-4 py-3 text-ink-gray-8">
-							<StatusBadge v-if="config.statusField && col.key === config.statusField"
-								:status="row[col.key]" :doctype="config.doctype" />
-							<span v-else>{{ cellValue(row, col) }}</span>
-						</td>
-						<td class="px-4 py-3" @click.stop @keydown.stop>
-							<ExpensePaymentButton :name="row.name" :status="row.status" :docstatus="row.docstatus"
-								:approval-status="row.approval_status" @paid="runQuery" />
-						</td>
-					</tr>
-				</tbody>
-			</table>
+				<List class="min-w-max w-full list-row-px-3 text-sm" :columns="[...columns.map(() => 'minmax(0, 1fr)'), 'auto']">
+					<ListHeader>
+						<ListHeaderCellSort
+							v-for="col in columns"
+							:key="col.key"
+							:direction="sort.field === col.key ? sort.direction : null"
+							@click="toggleSort(col)"
+						>{{ col.label }}</ListHeaderCellSort>
+						<ListHeaderCell>{{ __("Actions") }}</ListHeaderCell>
+					</ListHeader>
+					<ListRows :items="rows" v-slot="{ item: row, value }">
+						<ListRow :value="value" class="relative">
+							<ListCell v-for="col in columns" :key="col.key" class="whitespace-nowrap text-ink-gray-8">
+								<button
+									v-if="col === columns[0]"
+									type="button"
+									class="absolute inset-0"
+									:aria-label="`${__('Open')} ${row[col.key] || row.name}`"
+									@click="openRow(row)"
+								/>
+								<StatusBadge v-if="config.statusField && col.key === config.statusField"
+									:status="row[col.key]" :doctype="config.doctype" />
+								<span v-else>{{ cellValue(row, col) }}</span>
+							</ListCell>
+							<ListCell class="relative z-10">
+								<ExpensePaymentButton :name="row.name" :status="row.status" :docstatus="row.docstatus"
+									:approval-status="row.approval_status" @paid="runQuery" />
+							</ListCell>
+						</ListRow>
+					</ListRows>
+				</List>
 			</div>
 		</div>
 	</div>

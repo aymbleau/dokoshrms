@@ -1,6 +1,6 @@
 <template>
-	<Dialog :options="{ title: dialog.title, size: '4xl' }">
-		<template #body-content>
+	<Dialog v-model="isOpen" :title="dialog.title" size="4xl">
+		<template #default>
 			<div class="grid grid-cols-2 gap-6">
 				<RosterLink
 					doctype="Employee"
@@ -102,18 +102,15 @@
 
 			<Dialog
 				v-model="showDeleteDialog"
-				:options="{
-					title: deleteDialogOptions.title,
-					actions: [
+				:title="deleteDialogOptions.title" :actions="[
 						{
 							label: __('Confirm'),
 							variant: 'solid',
 							onClick: deleteDialogOptions.action,
 						},
-					],
-				}"
+					]"
 			>
-				<template #body-content>
+				<template #default>
 					<div v-html="deleteDialogOptions.message" />
 				</template>
 			</Dialog>
@@ -197,6 +194,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
 	employees: () => [],
 });
+const isOpen = defineModel<boolean>({ default: false });
 
 const emit = defineEmits<{
 	(e: "fetchEvents"): void;

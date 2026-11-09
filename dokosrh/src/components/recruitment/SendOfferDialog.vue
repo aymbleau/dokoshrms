@@ -88,12 +88,9 @@ async function submit() {
 <template>
     <Dialog
         v-model="show"
-        :options="{
-            title: __('Send offer'),
-            size: 'lg',
-        }"
+        :title="__('Send offer')" size="lg"
     >
-        <template #body-content>
+        <template #default>
             <div
                 v-if="applicant"
                 class="space-y-5"

@@ -401,12 +401,9 @@ async function save() {
 
 <template>
 
-	<Dialog v-model="open" :options="{
-		title: dialogTitle,
-		size: '3xl'
-	}">
+	<Dialog v-model="open" :title="dialogTitle" size="3xl">
 
-		<template #body-content>
+		<template #default>
 
 			<div v-if="schema.loading" class="py-8 text-center text-ink-gray-5">
 				{{ __("Loading…") }}

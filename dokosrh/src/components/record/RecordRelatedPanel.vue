@@ -9,6 +9,7 @@
 // filtered out by construction rather than by us remembering to.
 import { computed, watch } from "vue";
 import { createListResource } from "frappe-ui";
+import { List, ListCell, ListHeader, ListHeaderCell, ListRow, ListRows } from "frappe-ui/list";
 import { useRouter } from "vue-router";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
@@ -100,52 +101,26 @@ function openRow(row) {
 		/>
 
 		<div v-else class="overflow-x-auto">
-			<table class="w-full text-sm">
-				<thead>
-					<tr
-						class="border-b border-outline-gray-1 bg-surface-gray-1 text-left text-sm text-ink-gray-6"
-					>
-						<th
-							v-for="col in columns"
-							:key="col.key"
-							scope="col"
-							class="whitespace-nowrap px-4 py-3 font-medium"
-						>
-							{{ col.label }}
-						</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr
-						v-for="row in rows"
-						:key="row.name"
-						:role="canOpen ? 'button' : undefined"
-						:tabindex="canOpen ? 0 : undefined"
+			<List class="min-w-max w-full list-row-px-3 text-sm" :columns="columns.map(() => 'minmax(0, 1fr)')">
+				<ListHeader>
+					<ListHeaderCell v-for="col in columns" :key="col.key">{{ col.label }}</ListHeaderCell>
+				</ListHeader>
+				<ListRows :items="rows" v-slot="{ item: row, value }">
+					<ListRow
+						:value="value"
 						:aria-label="canOpen ? `${__('Open')} ${row.name}` : undefined"
-						class="border-b border-outline-gray-1 last:border-0"
-						:class="
-							canOpen
-								? 'cursor-pointer hover:bg-surface-gray-1 focus:bg-surface-gray-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3'
-								: ''
-						"
-						@click="openRow(row)"
-						@keydown.enter.prevent="openRow(row)"
-						@keydown.space.prevent="openRow(row)"
+						:on-click="canOpen ? () => openRow(row) : undefined"
 					>
-						<td
-							v-for="col in columns"
-							:key="col.key"
-							class="px-4 py-3 text-ink-gray-8"
-						>
+						<ListCell v-for="col in columns" :key="col.key" class="text-ink-gray-8">
 							<StatusBadge
 								v-if="panel.statusField && col.key === panel.statusField"
 								:status="row[col.key]"
 							/>
 							<span v-else>{{ cellValue(row, col) }}</span>
-						</td>
-					</tr>
-				</tbody>
-			</table>
+						</ListCell>
+					</ListRow>
+				</ListRows>
+			</List>
 		</div>
 	</section>
 </template>

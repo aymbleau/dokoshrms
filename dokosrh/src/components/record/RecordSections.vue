@@ -98,7 +98,7 @@ defineExpose({ isDirty });
 				class="whitespace-nowrap border-b-2 px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3 motion-reduce:transition-none"
 				:class="
 					group.key === activeGroup
-						? 'border-[var(--area-ink,theme(colors.ink.gray.9))] text-[var(--area-ink,theme(colors.ink.gray.9))]'
+						? 'border-[color:var(--area-ink,#1f2937)] text-[color:var(--area-ink,#1f2937)]'
 						: 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'
 				"
 				@click="activeGroup = group.key"

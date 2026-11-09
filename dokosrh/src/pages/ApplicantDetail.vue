@@ -1110,12 +1110,9 @@ function openInterview(interview) {
 
 		<Dialog
 			v-model="showScheduleInterview"
-			:options="{
-				title: _('Schedule interview'),
-				size: 'md',
-			}"
+			:title="_('Schedule interview')" size="md"
 		>
-			<template #body-content>
+			<template #default>
 				<div class="space-y-5">
 					<div class="rounded-lg border border-outline-gray-2 bg-surface-gray-1 p-4">
 						<p class="text-xs font-medium uppercase tracking-wide text-ink-gray-5">
@@ -1211,12 +1208,9 @@ function openInterview(interview) {
 
 		<Dialog
 			v-model="showDocumentUpload"
-			:options="{
-				title: _('Add candidate document'),
-				size: 'md',
-			}"
+			:title="_('Add candidate document')" size="md"
 		>
-			<template #body-content>
+			<template #default>
 				<div class="space-y-5">
 					<FormControl
 						type="select"

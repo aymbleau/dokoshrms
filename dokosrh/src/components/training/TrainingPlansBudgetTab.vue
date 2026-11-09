@@ -13,10 +13,11 @@
 // ResourceFormDialog — this view changes the list presentation, not the flow.
 import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
-import { Button, Card, FormControl, createListResource } from "frappe-ui";
+import { Button, FormControl, createListResource } from "frappe-ui";
 import { Plus, Search } from "lucide-vue-next";
 
 import StatusBadge from "@/components/StatusBadge.vue";
+import AppCard from "@/components/AppCard.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import ResourceFormDialog from "@/components/area/ResourceFormDialog.vue";
 import { detailRoute } from "@/utils/recordRoute";
@@ -200,7 +201,7 @@ function onSubmitted() {
 		/>
 
 		<div v-else class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-			<Card
+			<AppCard
 				v-for="plan in rows"
 				:key="plan.name"
 				class="cursor-pointer overflow-hidden !rounded-2xl transition hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
@@ -317,7 +318,7 @@ function onSubmitted() {
 						</p>
 					</div>
 				</div>
-			</Card>
+			</AppCard>
 		</div>
 
 		<ResourceFormDialog

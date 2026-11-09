@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import { createResource, FormControl, toast } from "frappe-ui";
+import { createResource, FormControl, TabButtons, toast } from "frappe-ui";
 import {
 	AlertCircle,
 	CheckCircle2,
@@ -464,38 +464,22 @@ function onDocumentAdded() {
 		<!-- Tabs                                                             -->
 		<!-- ---------------------------------------------------------------- -->
 
-		<div
-			class="grid grid-cols-1 gap-2 rounded-xl border border-outline-gray-2 bg-surface-gray-1 p-2 sm:grid-cols-2">
-			<button type="button"
-				class="flex min-h-[58px] items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-				:class="activeTab === 'missing'
-					? 'bg-white text-ink-gray-9 shadow-sm'
-					: 'text-ink-gray-6 hover:bg-white/70 hover:text-ink-gray-9'
-					" @click="selectTab('missing')">
-				<AlertCircle class="h-4 w-4" />
-
-				{{ __("Missing documents") }}
-
-				<BBadge :theme="activeTab === 'missing'
-					? 'orange'
-					: 'gray'
-					">
+		<TabButtons
+			:model-value="activeTab"
+			:options="[
+				{ label: __('Missing documents'), value: 'missing', iconLeft: 'lucide-triangle-alert' },
+				{ label: __('All documents'), value: 'all', iconLeft: 'lucide-file-text' },
+			]"
+			fluid
+			class="w-full rounded-xl border border-outline-gray-2 bg-surface-gray-1 p-2"
+			@update:model-value="selectTab"
+		>
+			<template #suffix="{ button, active }">
+				<BBadge v-if="button.value === 'missing'" :theme="active ? 'orange' : 'gray'">
 					{{ totalGaps }}
 				</BBadge>
-			</button>
-
-			<button type="button"
-				class="flex min-h-[58px] items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-				:class="activeTab === 'all'
-					? 'bg-white text-ink-gray-9 shadow-sm'
-					: 'text-ink-gray-6 hover:bg-white/70 hover:text-ink-gray-9'
-					" @click="selectTab('all')">
-				<FileText class="h-4 w-4" />
-
-				{{ __("All documents") }}
-			</button>
-
-		</div>
+			</template>
+		</TabButtons>
 
 		<!-- ================================================================= -->
 		<!-- MISSING DOCUMENTS TAB                                             -->
