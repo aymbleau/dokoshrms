@@ -196,22 +196,22 @@ onMounted(loadProfile);
     <div class="mx-auto w-full max-w-5xl py-6">
       <div v-if="loading" class="space-y-4">
         <div
-          class="h-32 animate-pulse rounded-xl border border-outline-gray-2 bg-surface-gray-1"
+			class="h-32 animate-pulse rounded-5 border border-outline-gray-1 bg-surface-gray-1"
         />
 
         <div class="grid gap-4 lg:grid-cols-[1fr_280px]">
           <div
-            class="h-64 animate-pulse rounded-xl border border-outline-gray-2 bg-surface-gray-1"
+			class="h-64 animate-pulse rounded-5 border border-outline-gray-1 bg-surface-gray-1"
           />
           <div
-            class="h-64 animate-pulse rounded-xl border border-outline-gray-2 bg-surface-gray-1"
+			class="h-64 animate-pulse rounded-5 border border-outline-gray-1 bg-surface-gray-1"
           />
         </div>
       </div>
 
       <div v-else class="space-y-6">
         <!-- Identity Header -->
-        <div class="rounded-xl border border-outline-gray-2 bg-surface-base px-6 py-5">
+		<div class="rounded-5 border border-outline-gray-1 bg-surface-white px-5 py-4 sm:px-6 sm:py-5">
           <div class="flex items-center gap-4">
             <BAvatar :image="avatarImage" :label="initials" size="xl" />
 

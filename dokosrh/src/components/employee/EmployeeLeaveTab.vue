@@ -17,7 +17,7 @@ const panels = computed(() => props.payload.panels || []);
 <template>
 	<div class="space-y-4">
 		<section>
-			<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
+			<h3 class="mb-2 text-base font-medium text-ink-gray-9">
 				{{ __("Leave balance") }}
 			</h3>
 			<AppEmptyState
@@ -26,26 +26,21 @@ const panels = computed(() => props.payload.panels || []);
 				:title="__('No leave balance')"
 				:description="__('No leave allocations for this employee.')"
 			/>
-			<div v-else class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-				<div
+			<ul v-else class="divide-y divide-outline-gray-1">
+				<li
 					v-for="[type, balance] in balances"
 					:key="type"
-					class="rounded-lg border border-[var(--area-line,theme(colors.outline.gray.2))] bg-[var(--area-tint,theme(colors.surface.white))] p-4"
+					class="flex items-center justify-between gap-4 py-3"
 				>
-					<p
-						class="truncate text-xs font-medium text-[var(--area-ink,theme(colors.ink.gray.5))]"
-						:title="type"
-					>
+					<span class="truncate text-sm font-medium text-ink-gray-8" :title="type">
 						{{ __(type) }}
-					</p>
-					<p class="mt-1 text-2xl font-semibold tabular-nums text-ink-gray-9">
+					</span>
+					<span class="shrink-0 text-sm text-ink-gray-6">
 						{{ formatNumber(balance.balance_leaves, 1) }}
-					</p>
-					<p class="text-xs text-ink-gray-5">
 						{{ __("of {0} allocated", [formatNumber(balance.allocated_leaves, 1)]) }}
-					</p>
-				</div>
-			</div>
+					</span>
+				</li>
+			</ul>
 		</section>
 
 		<EmployeePanels :panels="panels" />

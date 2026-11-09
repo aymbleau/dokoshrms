@@ -49,8 +49,8 @@ async function submit() {
 </script>
 
 <template>
-	<Dialog v-model="open" :options="{ title: __('Attendance request') }">
-		<template #body-content>
+	<Dialog v-model="open" :title="__('Attendance request')">
+		<template #default>
 			<div class="space-y-4">
 				<FormControl
 					type="select"

@@ -52,6 +52,7 @@ export const employeeResource = createResource({
 export const session = reactive({
 	user: computed(() => userResource.data?.message),
 	employee: computed(() => employeeResource.data?.message),
+	employeeLoading: computed(() => employeeResource.loading),
 	roles: computed(() => userResource.data?.message?.roles || []),
 	// Anyone with an HR role — and Administrator — gets the admin/approval surfaces.
 	// Mirrors the backend _sees_all_employees(), which special-cases Administrator;

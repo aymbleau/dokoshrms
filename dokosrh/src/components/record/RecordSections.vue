@@ -21,6 +21,7 @@ const props = defineProps({
 	saving: { type: Boolean, default: false },
 	error: { type: String, default: "" },
 	statusField: { type: String, default: "" },
+	lockedFields: { type: Array, default: () => [] },
 	// Section columns on wide screens. The record page gives us two thirds of the
 	// width, the Employee file the whole of it.
 	columns: { type: Number, default: 2 },
@@ -98,7 +99,7 @@ defineExpose({ isDirty });
 				class="whitespace-nowrap border-b-2 px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3 motion-reduce:transition-none"
 				:class="
 					group.key === activeGroup
-						? 'border-[var(--area-ink,theme(colors.ink.gray.9))] text-[var(--area-ink,theme(colors.ink.gray.9))]'
+						? 'border-[color:var(--area-ink,#1f2937)] text-[color:var(--area-ink,#1f2937)]'
 						: 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'
 				"
 				@click="activeGroup = group.key"
@@ -115,6 +116,7 @@ defineExpose({ isDirty });
 				:section="section"
 				:record="record"
 				:status-field="statusField"
+				:locked-fields="lockedFields"
 				:editable="editable"
 				:editing="editing === section.key"
 				:saving="saving"

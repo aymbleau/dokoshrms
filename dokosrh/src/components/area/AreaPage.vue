@@ -4,9 +4,10 @@
 // router-driven tab bar, and the active tab's content.
 import { ref, reactive, computed, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { Button, Dropdown, FeatherIcon } from "frappe-ui";
-import { Settings, Wrench } from "lucide-vue-next";
+import { Button, Dropdown, Tabs, TabList, TabTrigger } from "frappe-ui";
+import { Settings } from "lucide-vue-next";
 
+import AppIcon from "@/components/AppIcon.vue";
 import AppBackButton from "@/components/AppBackButton.vue";
 import ResourceListTab from "@/components/area/ResourceListTab.vue";
 import SetupDialog from "@/components/area/SetupDialog.vue";
@@ -183,10 +184,25 @@ function handleHeaderAction(action) {
 					@click="action.key === 'refresh' ? refreshSummary() : handleHeaderAction(action)"
 				>
 					<template #prefix>
-						<FeatherIcon v-if="action.icon" :name="action.icon" class="h-4 w-4" />
+						<AppIcon v-if="action.icon" :name="action.icon" class="h-4 w-4" />
 					</template>
 
 					{{ action.label }}
+				</Button>
+
+				<Dropdown
+					v-if="tools.length"
+					:options="toolOptions"
+					:button="{ label: __('Tools'), iconRight: 'chevron-down', size: 'md' }"
+				/>
+
+				<Button
+					v-if="area.setup"
+					variant="subtle"
+					@click="showSetup = true"
+				>
+					<template #prefix><Settings class="h-4 w-4" /></template>
+					{{ __("Setup") }}
 				</Button>
 			</div>
 		</BHeader>
@@ -228,29 +244,21 @@ function handleHeaderAction(action) {
 
 				<!-- Tab bar (never for internal-sidebar layouts: those navigate
 				     exclusively through the right-side sidebar) -->
-				<nav
+				<Tabs
 					v-if="!isDashboard && area.layout !== 'internal-sidebar'"
-					class="flex gap-1 overflow-x-auto border-b border-outline-gray-2"
 					:aria-label="area.label"
+					class="min-w-0 overflow-x-auto border-b border-outline-gray-2"
 				>
-					<router-link
-						v-for="tab in tabs"
-						:key="tab.name"
-						:to="{
-							name: area.routeName,
-							params: { tab: tab.name },
-						}"
-						:aria-current="activeTab && activeTab.name === tab.name ? 'page' : undefined"
-						class="whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-						:class="
-							activeTab && activeTab.name === tab.name
-								? 'border-[var(--area-ink,theme(colors.ink.gray.9))] text-[var(--area-ink,theme(colors.ink.gray.9))]'
-								: 'border-transparent text-ink-gray-5 hover:text-ink-gray-8'
-						"
-					>
-						{{ tab.label }}
-					</router-link>
-				</nav>
+					<TabList variant="underline">
+						<TabTrigger
+							v-for="tab in tabs"
+							:key="tab.name"
+							:value="tab.name"
+							:label="tab.label"
+							:route="{ name: area.routeName, params: { tab: tab.name } }"
+						/>
+					</TabList>
+				</Tabs>
 
 				<!-- Active tab content -->
 				<component

@@ -65,7 +65,7 @@ function onFiled() {
 	<BPage>
 		<BHeader :title="__('My Documents')">
 			<template #actions>
-				<AppBackButton to="{ name: 'Home' }" />
+				<AppBackButton :to="{ name: 'Home' }" />
 				<Button v-if="employee" variant="solid" @click="showUpload = true">
 					{{ __("Add a document") }}
 				</Button>

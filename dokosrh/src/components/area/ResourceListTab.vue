@@ -19,7 +19,15 @@
 //     filters, orderBy, dialog?, newLabel?, getRowRoute?, rowOpensDialog? }
 import { ref, computed, onBeforeUnmount, onMounted, watch } from "vue";
 import { createListResource } from "frappe-ui";
-import { ArrowDown, ArrowUp, Plus, Search } from "lucide-vue-next";
+import { Plus, Search } from "lucide-vue-next";
+import {
+	List,
+	ListCell,
+	ListHeader,
+	ListHeaderCellSort,
+	ListRow,
+	ListRows,
+} from "frappe-ui/list";
 import StatusBadge from "@/components/StatusBadge.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import ListFilter from "@/components/area/ListFilter.vue";
@@ -215,11 +223,6 @@ function toggleSort(col) {
 			: { field: col.key, direction: "asc" };
 }
 
-function ariaSort(col) {
-	if (sort.value.field !== col.key) return "none";
-	return sort.value.direction === "asc" ? "ascending" : "descending";
-}
-
 const showDialog = ref(false);
 const editName = ref(null);
 const editReadonly = ref(false);
@@ -349,40 +352,41 @@ watch(
 		<AppEmptyState v-else-if="!rows.length" icon="lucide-inbox" :title="__('Nothing here yet')"
 			:description="config.newLabel || __('Create the first record to get started.')" />
 
-		<div v-else class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
-			<table class="w-full text-sm">
-				<thead>
-					<tr
-						class="border-b border-outline-gray-2 bg-surface-gray-2 text-left text-xs uppercase tracking-wide text-ink-gray-5">
-						<th v-for="col in columns" :key="col.key" scope="col" :aria-sort="ariaSort(col)"
-							class="font-medium">
-							<button type="button"
-								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-								@click="toggleSort(col)">
-								{{ col.label }}
-								<!-- The arrow repeats aria-sort for sighted users; the
-								     header stays readable without it. -->
-								<ArrowUp v-if="sort.field === col.key && sort.direction === 'asc'" class="h-3 w-3"
-									aria-hidden="true" />
-								<ArrowDown v-else-if="sort.field === col.key" class="h-3 w-3" aria-hidden="true" />
-							</button>
-						</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr v-for="row in rows" :key="row.name" role="button" tabindex="0"
-						:aria-label="`${__('Open')} ${row[columns[0].key] || row.name}`"
-						class="cursor-pointer border-b border-outline-gray-1 last:border-0 hover:bg-surface-gray-2 focus:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-						@click="openRow(row)" @keydown.enter.prevent="openRow(row)"
-						@keydown.space.prevent="openRow(row)">
-						<td v-for="col in columns" :key="col.key" class="px-3 py-2 text-ink-gray-8">
-							<StatusBadge v-if="config.statusField && col.key === config.statusField"
-								:status="row[col.key]" :doctype="config.doctype" />
-							<span v-else>{{ cellValue(row, col) }}</span>
-						</td>
-					</tr>
-				</tbody>
-			</table>
+		<div v-else class="overflow-hidden rounded-5 border border-outline-gray-1 bg-surface-white">
+			<div class="overflow-x-auto">
+				<List
+					class="min-w-max w-full list-row-px-3 text-sm"
+					:columns="columns.map(() => 'minmax(0, 1fr)')"
+					:row-height="56"
+				>
+					<ListHeader>
+						<ListHeaderCellSort
+							v-for="col in columns"
+							:key="col.key"
+							:direction="sort.field === col.key ? sort.direction : null"
+							@click="toggleSort(col)"
+						>
+							{{ col.label }}
+						</ListHeaderCellSort>
+					</ListHeader>
+					<ListRows :items="rows" v-slot="{ item: row, value }">
+						<ListRow
+							:value="value"
+							:aria-label="`${__('Open')} ${row[columns[0].key] || row.name}`"
+							@click="openRow(row)"
+						>
+							<ListCell v-for="col in columns" :key="col.key" class="whitespace-nowrap text-ink-gray-8">
+								<StatusBadge
+									v-if="config.statusField && col.key === config.statusField"
+									:status="row[col.key]"
+									:doctype="config.doctype"
+								/>
+								<span v-else>{{ cellValue(row, col) }}</span>
+							</ListCell>
+						</ListRow>
+					</ListRows>
+				</List>
+			</div>
 		</div>
 
 		<component :is="dialogComponent" v-model="showDialog" :doctype="config.doctype" :name="editName"

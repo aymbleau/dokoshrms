@@ -1,6 +1,6 @@
 <script setup>
 // The identity band at the top of a record page: what this document is, who it
-// concerns, and where it stands. Tinted with the area hue.
+// concerns, and where it stands.
 import { computed } from "vue";
 import { BBadge } from "dokos-ui";
 import StatusBadge from "@/components/StatusBadge.vue";
@@ -29,6 +29,10 @@ const status = computed(() => {
 	const fieldname = props.view.hero?.status;
 	return fieldname ? props.values[fieldname] : null;
 });
+const approvalStatus = computed(() => {
+	if (props.record.doctype !== "Expense Claim") return null;
+	return props.values.approval_status || null;
+});
 
 // Draft / Cancelled are docstatus, not a status field — surface them separately
 // so a submitted document never looks editable.
@@ -45,12 +49,12 @@ const docstatusTheme = computed(
 
 <template>
 	<div
-		class="rounded-lg border border-[var(--area-line,theme(colors.outline.gray.2))] bg-[var(--area-tint,theme(colors.surface.white))] p-4"
+		class="rounded-5 border border-outline-gray-1 bg-surface-white p-4 sm:p-5"
 	>
 		<div class="flex flex-wrap items-start justify-between gap-3">
 			<div class="min-w-0">
 				<p
-					class="text-xs font-medium uppercase tracking-wide text-[var(--area-ink,theme(colors.ink.gray.5))]"
+					class="text-sm font-medium text-ink-gray-6"
 				>
 					{{ __(record.doctype) }}
 				</p>
@@ -60,10 +64,26 @@ const docstatusTheme = computed(
 			</div>
 
 			<div class="flex flex-wrap items-center gap-2">
-				<StatusBadge v-if="status" :status="String(status)" :doctype="record.doctype" />
-				<BBadge v-if="docstatusLabel" :theme="docstatusTheme" variant="subtle">
-					{{ docstatusLabel }}
-				</BBadge>
+				<template v-if="record.doctype === 'Expense Claim'">
+					<span v-if="status" class="inline-flex items-center gap-1.5">
+						<span class="text-xs text-ink-gray-5">{{ __('Statut :') }}</span>
+						<StatusBadge :status="String(status)" :doctype="record.doctype" />
+					</span>
+					<span v-if="approvalStatus" class="inline-flex items-center gap-1.5">
+						<span class="text-xs text-ink-gray-5">{{ __('Validation :') }}</span>
+						<StatusBadge :status="String(approvalStatus)" :doctype="record.doctype" />
+					</span>
+					<span v-if="docstatusLabel" class="inline-flex items-center gap-1.5">
+						<span class="text-xs text-ink-gray-5">{{ __('Comptable :') }}</span>
+						<BBadge :theme="docstatusTheme" variant="subtle">{{ docstatusLabel }}</BBadge>
+					</span>
+				</template>
+				<template v-else>
+					<StatusBadge v-if="status" :status="String(status)" :doctype="record.doctype" />
+					<BBadge v-if="docstatusLabel" :theme="docstatusTheme" variant="subtle">
+						{{ docstatusLabel }}
+					</BBadge>
+				</template>
 			</div>
 		</div>
 

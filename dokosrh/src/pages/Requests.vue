@@ -56,7 +56,7 @@ async function submitRequest() {
 	<BPage>
 		<BHeader :title="__('HR Requests')">
 			<template #actions>
-				<AppBackButton to="{ name: 'Home' }" />
+				<AppBackButton :to="{ name: 'Home' }" />
 				<Button v-if="available" variant="solid" @click="openNew">
 					{{ __("New request") }}
 				</Button>
@@ -130,8 +130,8 @@ async function submitRequest() {
 			</SectionCard>
 		</div>
 
-		<Dialog v-model="showNew" :options="{ title: __('New HR request') }">
-			<template #body-content>
+		<Dialog v-model="showNew" :title="__('New HR request')">
+			<template #default>
 				<div class="space-y-3">
 					<FormControl
 						v-model="form.subject"

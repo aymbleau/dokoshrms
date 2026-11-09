@@ -6,7 +6,8 @@
 //
 // Charts come from frappe-ui's echarts wrappers; no extra dependency is involved.
 import { computed, ref, watch } from "vue";
-import { createResource, AxisChart, DonutChart } from "frappe-ui";
+import { createResource } from "frappe-ui";
+import { BarChart, DonutChart, LineChart } from "frappe-ui/charts";
 import { useRouter } from "vue-router";
 import SectionCard from "@/components/SectionCard.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
@@ -25,32 +26,8 @@ watch(company, () => analytics.reload());
 const movements = computed(() => analytics.data?.movements || []);
 const hasData = computed(() => movements.value.some((row) => row.closing > 0));
 
-const movementConfig = computed(() => ({
-	data: movements.value,
-	title: __("Joiners and leavers"),
-	xAxis: { key: "month", type: "category" },
-	yAxis: {},
-	series: [
-		{ name: "joiners", type: "bar" },
-		{ name: "leavers", type: "bar" },
-	],
-}));
-
-const headcountConfig = computed(() => ({
-	data: movements.value,
-	title: __("Headcount"),
-	xAxis: { key: "month", type: "category" },
-	yAxis: {},
-	series: [{ name: "closing", type: "line", showDataPoints: true }],
-}));
-
-function donutConfig(buckets, title) {
-	return {
-		data: buckets.map((bucket) => ({ label: bucket.label, value: bucket.value })),
-		title,
-		categoryColumn: "label",
-		valueColumn: "value",
-	};
+function donutData(buckets) {
+	return buckets.map((bucket) => ({ label: bucket.label, value: bucket.value }));
 }
 
 const byDepartment = computed(() => analytics.data?.by_department || []);
@@ -91,13 +68,26 @@ function drillDown(bucket) {
 		<template v-else>
 			<SectionCard :title="__('Movements')">
 				<div class="headcount-chart h-72 min-w-0 w-full">
-					<AxisChart :config="movementConfig" />
+					<BarChart
+						:data="movements"
+						x="month"
+						:y="['joiners', 'leavers']"
+						:x-axis="{ type: 'category' }"
+						:title="__('Joiners and leavers')"
+					/>
 				</div>
 			</SectionCard>
 
 			<SectionCard :title="__('Headcount evolution')">
 				<div class="headcount-chart h-72 min-w-0 w-full">
-					<AxisChart :config="headcountConfig" />
+					<LineChart
+						:data="movements"
+						x="month"
+						y="closing"
+						:x-axis="{ type: 'category' }"
+						:series-config="{ closing: { showDataPoints: true } }"
+						:title="__('Headcount')"
+					/>
 				</div>
 			</SectionCard>
 
@@ -106,7 +96,12 @@ function drillDown(bucket) {
 					<!-- The list doubles as the drill-down affordance: a donut slice is a
 					     poor click target, so the buckets are also rendered as buttons. -->
 					<div class="headcount-chart h-80 min-w-0 w-full">
-						<DonutChart :config="donutConfig(byDepartment, __('By department'))" />
+						<DonutChart
+							:data="donutData(byDepartment)"
+							category-column="label"
+							value-column="value"
+							:title="__('By department')"
+						/>
 					</div>
 					<ul class="mt-2 divide-y divide-outline-gray-1">
 						<li v-for="bucket in byDepartment" :key="bucket.label">
@@ -129,7 +124,10 @@ function drillDown(bucket) {
 				<SectionCard class="min-w-0" :title="__('By contract type')">
 					<div class="headcount-chart h-80 min-w-0 w-full">
 						<DonutChart
-							:config="donutConfig(byEmploymentType, __('By contract type'))"
+							:data="donutData(byEmploymentType)"
+							category-column="label"
+							value-column="value"
+							:title="__('By contract type')"
 						/>
 					</div>
 					<ul class="mt-2 divide-y divide-outline-gray-1">
@@ -160,7 +158,12 @@ function drillDown(bucket) {
 					}}
 				</p>
 				<div class="headcount-chart h-80 min-w-0 w-full">
-					<DonutChart :config="donutConfig(byGender, __('Gender split'))" />
+					<DonutChart
+						:data="donutData(byGender)"
+						category-column="label"
+						value-column="value"
+						:title="__('Gender split')"
+					/>
 				</div>
 			</SectionCard>
 		</template>

@@ -5,28 +5,35 @@ import { BHeader } from "dokos-ui";
 import { configCategories } from "@/data/config";
 import ConfigPanel from "@/components/config/ConfigPanel.vue";
 
-const activeTab = ref(0);
+const activeTab = ref(configCategories[0]?.key || "");
 
-const tabs = configCategories.map((c) => ({ label: c.label, icon: c.icon }));
-const currentCategory = computed(() => configCategories[activeTab.value]);
+const tabs = configCategories.map((category) => ({
+	value: category.key,
+	label: category.label,
+	icon: category.icon,
+}));
+const currentCategory = computed(
+	() => configCategories.find((category) => category.key === activeTab.value) || configCategories[0],
+);
 </script>
 
 <template>
   <BPage>
     <BHeader :title="__('Configuration RH')" />
 
-    <div class="flex flex-1 overflow-hidden">
-      <!-- Vertical category navigation, on the right -->
+    <div class="flex min-h-0 flex-1 overflow-hidden">
       <Tabs
         v-model="activeTab"
         :tabs="tabs"
         vertical
-        class="tabs-right flex-1"
+        variant="ghost"
+        class="tabs-right min-h-0 flex-1"
       >
-        <template #tab-panel>
-          <div class="flex flex-col flex-1 overflow-hidden">
+        <template #tab-panel="{ tab }">
+          <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
             <div class="flex-1 overflow-auto p-6">
               <ConfigPanel
+                v-if="currentCategory && tab.value === currentCategory.key"
                 :title="currentCategory.title"
                 :description="currentCategory.description"
                 :sections="currentCategory.sections"

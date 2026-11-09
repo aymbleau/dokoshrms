@@ -401,10 +401,10 @@ async function saveRoles() {
 		<AppBackButton />
 
 		<!-- Main card -->
-		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
+		<div class="overflow-hidden rounded-5 border border-outline-gray-1 bg-surface-white">
 			<!-- Card header -->
 			<div
-				class="flex items-start justify-between gap-4 border-b border-outline-gray-2 p-4 sm:p-5"
+				class="flex items-start justify-between gap-4 border-b border-outline-gray-1 p-4 sm:p-5"
 			>
 				<div class="flex items-start gap-3">
 					<BAvatar :label="initials || '?'" :image="image" size="lg" />
@@ -449,9 +449,9 @@ async function saveRoles() {
 				<!-- Main content -->
 				<div>
 					<!-- Employment -->
-					<section class="border-b border-outline-gray-2 p-4 sm:p-5">
+					<section class="border-b border-outline-gray-1 p-4 sm:p-5">
 						<h4
-							class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+							class="mb-3 text-sm font-medium text-ink-gray-7"
 						>
 							{{ __("Employment") }}
 						</h4>
@@ -518,10 +518,10 @@ async function saveRoles() {
 					<!-- Roles (HR Managers + Administrator only) -->
 					<section
 						v-if="canManageRoles"
-						class="border-b border-outline-gray-2 p-4 sm:p-5"
+						class="border-b border-outline-gray-1 p-4 sm:p-5"
 					>
 						<h4
-							class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+							class="mb-3 text-sm font-medium text-ink-gray-7"
 						>
 							{{ __("Roles") }}
 						</h4>
@@ -570,9 +570,9 @@ async function saveRoles() {
 					</section>
 
 					<!-- Skills -->
-					<section class="border-b border-outline-gray-2 p-4 sm:p-5">
+					<section class="border-b border-outline-gray-1 p-4 sm:p-5">
 						<h4
-							class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+							class="mb-3 text-sm font-medium text-ink-gray-7"
 						>
 							{{ __("Skills") }}
 						</h4>
@@ -634,9 +634,9 @@ async function saveRoles() {
 					</section>
 
 					<!-- Trainings -->
-					<section class="border-b border-outline-gray-2 p-4 sm:p-5">
+					<section class="border-b border-outline-gray-1 p-4 sm:p-5">
 						<h4
-							class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+							class="mb-3 text-sm font-medium text-ink-gray-7"
 						>
 							{{ __("Trainings") }}
 						</h4>
@@ -680,9 +680,9 @@ async function saveRoles() {
 					</section>
 
 					<!-- Leave -->
-					<section class="border-b border-outline-gray-2 p-4 sm:p-5">
+					<section class="border-b border-outline-gray-1 p-4 sm:p-5">
 						<h4
-							class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+							class="mb-3 text-sm font-medium text-ink-gray-7"
 						>
 							{{ __("Leave") }}
 						</h4>
@@ -761,7 +761,7 @@ async function saveRoles() {
 					<!-- Documents -->
 					<section class="p-4 sm:p-5">
 						<h4
-							class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+							class="mb-3 text-sm font-medium text-ink-gray-7"
 						>
 							{{ __("Documents") }}
 						</h4>
@@ -874,7 +874,7 @@ async function saveRoles() {
 
 				<!-- Sidebar: activity first, then context -->
 				<div
-					class="border-t border-outline-gray-2 bg-surface-gray-1 p-4 sm:border-l sm:border-t-0 sm:p-5"
+					class="border-t border-outline-gray-1 bg-surface-white p-4 sm:border-l sm:border-t-0 sm:p-5"
 				>
 					<div class="space-y-5">
 						<EmployeeActivitySidebar
@@ -890,7 +890,7 @@ async function saveRoles() {
 						<!-- Contact -->
 						<div v-if="companyEmail || personalEmail || cellNumber">
 							<h4
-								class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+								class="mb-3 text-sm font-medium text-ink-gray-7"
 							>
 								{{ __("Contact") }}
 							</h4>
@@ -923,7 +923,7 @@ async function saveRoles() {
 						<!-- Manager -->
 						<div v-if="manager">
 							<h4
-								class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+								class="mb-3 text-sm font-medium text-ink-gray-7"
 							>
 								{{ __("Reports to") }}
 							</h4>
@@ -951,7 +951,7 @@ async function saveRoles() {
 						<!-- Direct reports -->
 						<div v-if="directReports.length">
 							<h4
-								class="mb-3 text-xs font-medium uppercase tracking-wide text-ink-gray-5"
+								class="mb-3 text-sm font-medium text-ink-gray-7"
 							>
 								{{ __("Direct reports") }} ({{ directReports.length }})
 							</h4>
@@ -980,8 +980,8 @@ async function saveRoles() {
 		<LeaveRequestDialog v-model="showLeaveDialog" @submitted="onLeaveSubmitted" />
 
 		<!-- Edit Profile Dialog -->
-		<Dialog v-model="showEditDialog" :options="{ title: __('Edit profile') }">
-			<template #body-content>
+		<Dialog v-model="showEditDialog" :title="__('Edit profile')">
+			<template #default>
 				<div class="space-y-4">
 					<FormControl
 						v-model="editForm.designation"
@@ -1022,8 +1022,8 @@ async function saveRoles() {
 		</Dialog>
 
 		<!-- Change Status Dialog -->
-		<Dialog v-model="showStatusDialog" :options="{ title: __('Change employee status') }">
-			<template #body-content>
+		<Dialog v-model="showStatusDialog" :title="__('Change employee status')">
+			<template #default>
 				<div class="space-y-4">
 					<div>
 						<p class="mb-1 text-sm text-ink-gray-5">{{ __("Current status") }}</p>

@@ -3,7 +3,7 @@
 // Driven by hrms.api.dokosrh.get_dashboard.
 import { computed } from "vue";
 import { useRouter } from "vue-router";
-import { createResource } from "frappe-ui";
+import { Button, createResource } from "frappe-ui";
 import {
 	Plus,
 	Calendar,
@@ -79,46 +79,26 @@ const quickActions = computed(() => {
 	<BPage>
 		<BHeader :title="greetingName ? __('Hello, {0}', [greetingName]) : __('Home')" />
 
-		<div class="mb-6">
-			<div class="flex items-center gap-2 text-sm text-ink-gray-5">
-				<span
-					class="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-gray-2"
-				>
-					<svg
-						class="h-4 w-4"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-					>
-						<path d="M20 21a8 8 0 0 0-16 0" />
-						<circle cx="12" cy="7" r="4" />
-					</svg>
-				</span>
-
-				{{ __("My Space") }}
-			</div>
-
-			<p class="mt-1 text-sm text-ink-gray-5">
-				{{ __("Here's what's happening today") }}
-			</p>
-		</div>
+		<p class="mb-6 text-sm text-ink-gray-5">
+			{{ __("Here's what's happening today") }}
+		</p>
 
 		<AppErrorState v-if="failed" :error="dashboard.error" :retry="() => dashboard.fetch()" />
 
 		<template v-else>
 			<!-- Quick actions -->
 			<section class="flex flex-wrap gap-2">
-				<button
+				<Button
 					v-for="action in quickActions"
 					:key="action.label"
-					type="button"
-					class="inline-flex items-center gap-2 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] px-3.5 py-2 text-sm font-medium text-ink-gray-8 transition hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+					variant="outline"
 					@click="router.push(action.to)"
 				>
-					<component :is="action.icon" class="h-4 w-4 text-ink-gray-5" />
+					<template #prefix>
+						<component :is="action.icon" class="h-4 w-4" />
+					</template>
 					{{ action.label }}
-				</button>
+				</Button>
 			</section>
 
 			<!-- Your actions -->
@@ -162,11 +142,11 @@ const quickActions = computed(() => {
 					</RouterLink>
 				</template>
 
-				<ul class="space-y-2">
+				<ul class="divide-y divide-outline-gray-1">
 					<li
 						v-for="event in upcomingTrainings"
 						:key="event.name"
-						class="flex items-center justify-between gap-3 rounded-lg border border-outline-gray-2 px-3 py-2"
+						class="flex items-center justify-between gap-3 py-3"
 					>
 						<div class="min-w-0">
 							<div class="truncate text-sm font-medium text-ink-gray-9">
@@ -203,17 +183,17 @@ const quickActions = computed(() => {
 				</template>
 
 				<div class="mt-4">
-					<h4 class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-gray-5">
+					<h4 class="mb-2 text-sm font-medium text-ink-gray-7">
 						{{ __("Off today") }}
 					</h4>
 					<p v-if="!onLeaveToday.length" class="text-sm text-ink-gray-5">
 						{{ __("No one is off today.") }}
 					</p>
-					<ul v-else class="space-y-2">
+					<ul v-else class="divide-y divide-outline-gray-1">
 						<li
 							v-for="leave in onLeaveToday"
 							:key="leave.name || leave.employee"
-							class="flex items-center justify-between rounded-lg border border-outline-gray-2 px-3 py-2"
+							class="flex items-center justify-between gap-3 py-3"
 						>
 							<span class="truncate text-sm font-medium text-ink-gray-9">
 								{{ leave.employee_name }}
@@ -309,11 +289,11 @@ const quickActions = computed(() => {
 						:title="__('No leave yet')"
 						:description="__('Your leave requests will appear here.')"
 					/>
-					<ul v-else class="space-y-2">
+					<ul v-else class="divide-y divide-outline-gray-1">
 						<li
 							v-for="leave in recentLeaves"
 							:key="leave.name"
-							class="flex items-center justify-between rounded-lg border border-outline-gray-2 px-3 py-2"
+							class="flex items-center justify-between gap-3 py-3"
 						>
 							<div class="min-w-0">
 								<div class="truncate text-sm font-medium text-ink-gray-9">
@@ -343,11 +323,11 @@ const quickActions = computed(() => {
 						:title="__('No expenses yet')"
 						:description="__('Your expense claims will appear here.')"
 					/>
-					<ul v-else class="space-y-2">
+					<ul v-else class="divide-y divide-outline-gray-1">
 						<li
 							v-for="claim in recentExpenses"
 							:key="claim.name"
-							class="flex items-center justify-between rounded-lg border border-outline-gray-2 px-3 py-2"
+							class="flex items-center justify-between gap-3 py-3"
 						>
 							<div class="min-w-0">
 								<div class="truncate text-sm font-medium text-ink-gray-9">
