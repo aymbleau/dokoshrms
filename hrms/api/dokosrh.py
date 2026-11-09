@@ -2807,6 +2807,15 @@ def _child_table_descriptors(meta, doc=None) -> list[dict]:
 		if doc:
 			for child in doc.get(df.fieldname) or []:
 				rows.append({fn: child.get(fn) for fn in colnames})
+		table_defaults = {}
+		if meta.name == "Expense Claim Type" and df.fieldname == "accounts":
+			company = frappe.defaults.get_user_default("Company")
+			if company and frappe.has_permission("Company", ptype="read", doc=company):
+				table_defaults["company"] = company
+				default_account = frappe.db.get_value("Company", company, "default_expense_account")
+				if default_account:
+					table_defaults["default_account"] = default_account
+
 		tables.append(
 			{
 				"fieldname": df.fieldname,
@@ -2816,9 +2825,80 @@ def _child_table_descriptors(meta, doc=None) -> list[dict]:
 				"read_only": bool(cint(df.read_only) or df.permlevel),
 				"columns": columns,
 				"rows": rows,
+				"defaults": table_defaults,
 			}
 		)
 	return tables
+
+
+@frappe.whitelist()
+def get_expense_claim_type_account_settings() -> dict[str, list[dict]]:
+	"""Return each readable expense type's accounting and tax setup by company."""
+	_assert_area_doctype("Expense Claim Type", _AREA_FORM_DOCTYPES, "read")
+
+	expense_types = frappe.get_list("Expense Claim Type", pluck="name")
+	if not expense_types:
+		return {}
+
+	accounts = frappe.get_all(
+		"Expense Claim Account",
+		filters={
+			"parenttype": "Expense Claim Type",
+			"parentfield": "accounts",
+			"parent": ["in", expense_types],
+		},
+		fields=["parent", "company", "default_account", "tax_template"],
+		order_by="parent asc, company asc",
+	)
+
+	result = {expense_type: [] for expense_type in expense_types}
+	for account in accounts:
+		result[account.parent].append(
+			{
+				"company": account.company,
+				"default_account": account.default_account,
+				"tax_template": account.tax_template,
+			}
+		)
+	return result
+
+
+@frappe.whitelist()
+def search_expense_claim_tax_templates(
+	doctype: str, txt: str = "", filters: dict | str | None = None
+) -> list[dict]:
+	"""Search purchase-tax templates for a company from the HR expense-type editor.
+
+	HR roles can write Expense Claim Type but do not have direct read permission on
+	Purchase Taxes and Charges Template. Keep this narrow lookup behind the parent
+	doctype's write permission and only return templates for the selected company.
+	"""
+	if doctype != "Purchase Taxes and Charges Template":
+		raise frappe.PermissionError
+	_assert_area_doctype("Expense Claim Type", _AREA_FORM_DOCTYPES, "write")
+	if isinstance(filters, str):
+		filters = frappe.parse_json(filters)
+	company = filters.get("company") if isinstance(filters, dict) else None
+	if not company or not frappe.has_permission("Company", ptype="read", doc=company):
+		return []
+
+	pattern = f"%{txt.strip()}%" if txt and txt.strip() else None
+	query = {
+		"filters": {"company": company, "disabled": 0},
+		"fields": ["name", "title"],
+		"order_by": "title asc",
+		"limit": 50,
+	}
+	if pattern:
+		query["or_filters"] = [
+			["name", "like", pattern],
+			["title", "like", pattern],
+		]
+
+	return [
+		{"value": template.name, "description": template.title}
+		for template in frappe.get_all("Purchase Taxes and Charges Template", **query)
+	]
 
 
 @frappe.whitelist()
@@ -3017,6 +3097,19 @@ def save_area_doc(
 			}
 			if crow:
 				cleaned.append(crow)
+		if doctype == "Expense Claim Type" and table_fieldname == "accounts":
+			for row in cleaned:
+				tax_template = row.get("tax_template")
+				if not tax_template:
+					continue
+				template_company = frappe.db.get_value(
+					"Purchase Taxes and Charges Template", tax_template, "company"
+				)
+				if template_company != row.get("company"):
+					frappe.throw(
+						frappe._("The tax template must belong to the same company as the expense account."),
+						frappe.ValidationError,
+					)
 		doc.set(table_fieldname, cleaned)
 
 	if name:
