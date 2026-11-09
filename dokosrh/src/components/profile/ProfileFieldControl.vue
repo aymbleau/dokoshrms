@@ -89,17 +89,35 @@ const searchFilteredOptions = debounce(
 	300,
 );
 
+function loadFilteredOptions(txt = model.value || "") {
+	filteredOptions.submit({ txt });
+}
+
 onMounted(() => {
 	if (props.field.fieldtype === "Link" && props.filters) {
-		filteredOptions.submit({ txt: "" });
+		loadFilteredOptions();
 	}
 });
 
 watch(filterKey, () => {
 	if (props.field.fieldtype === "Link" && props.filters) {
-		filteredOptions.submit({ txt: "" });
+		loadFilteredOptions();
 	}
 });
+
+watch(
+	() => model.value,
+	(value, previous) => {
+		if (
+			!previous &&
+			value &&
+			props.field.fieldtype === "Link" &&
+			props.filters
+		) {
+			loadFilteredOptions(value);
+		}
+	},
+);
 </script>
 
 <template>
@@ -112,14 +130,18 @@ watch(filterKey, () => {
 			</span>
 		</div>
 		<!-- Filtered Link field (with search) -->
-		<BAutocomplete
-			v-else-if="field.fieldtype === 'Link' && filters"
-			v-model="model"
-			:options="filteredOptions.data || []"
-			:placeholder="field.label"
-			:disabled="!!field.read_only"
-			@update:query="searchFilteredOptions"
-		/>
+		<div v-else-if="field.fieldtype === 'Link' && filters" class="min-w-0">
+			<label class="mb-1 block text-xs font-medium text-ink-gray-6">
+				{{ field.label }}
+			</label>
+			<BAutocomplete
+				v-model="model"
+				:options="filteredOptions.data || []"
+				:placeholder="field.label"
+				:disabled="!!field.read_only"
+				@update:query="searchFilteredOptions"
+			/>
+		</div>
 		<!-- Regular Link field (non-filtered) -->
 		<BFrappeLink
 			v-else-if="field.fieldtype === 'Link'"
