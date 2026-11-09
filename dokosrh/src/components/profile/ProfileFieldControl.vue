@@ -12,6 +12,7 @@ const props = defineProps({
 	filters: { type: Object, default: null },
 	searchMethod: { type: String, default: "frappe.desk.search.search_link" },
 	description: { type: String, default: "" },
+	hideLabel: { type: Boolean, default: false },
 	hideLabelOnDesktop: { type: Boolean, default: false },
 });
 const model = defineModel();
@@ -65,7 +66,9 @@ const selectOptions = computed(() => {
 		.map((o) => o.trim())
 		.filter((o) => o.length)
 		.map((o) => ({ label: __(o), value: o }));
-	return props.field.reqd ? opts : [{ label: "", value: "" }, ...opts];
+	return props.field.reqd
+		? opts
+		: [{ label: props.field.filterPlaceholder || "", value: "" }, ...opts];
 });
 
 // BFrappeLink drops its `filters` prop on every reload (mount and keystrokes),
@@ -190,7 +193,9 @@ watch(
 			v-else
 			v-model="model"
 			:type="controlType"
-			:label="field.label"
+			:label="hideLabel ? undefined : field.label"
+			:aria-label="hideLabel ? field.label : undefined"
+			:placeholder="hideLabel ? field.label : undefined"
 			:options="field.fieldtype === 'Select' ? selectOptions : undefined"
 			:disabled="!!field.read_only"
 			:required="!!field.reqd"
