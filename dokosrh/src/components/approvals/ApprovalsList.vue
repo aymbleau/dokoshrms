@@ -374,6 +374,7 @@ async function decide(row, approve) {
 						base: ['minmax(0,1fr)'],
 						lg: ['minmax(8rem,1fr)', 'minmax(8rem,1fr)', 'minmax(10rem,1fr)', '5rem', '8rem', '8rem', 'auto'],
 					}"
+					:row-height="56"
 				>
 					<ListHeader>
 						<ListHeaderCell class="lg:hidden">{{ __('Approvals') }}</ListHeaderCell>
@@ -446,3 +447,13 @@ async function decide(row, approve) {
 		</div>
 	</div>
 </template>
+
+<style scoped>
+@media (max-width: 1023px) {
+	.approvals-list :deep([data-slot="list-row"]) {
+		height: auto;
+		min-height: 56px;
+		padding-block: 0.75rem;
+	}
+}
+</style>
