@@ -302,7 +302,6 @@ def get_leaves(month_start: str, month_end: str, employee_filters: dict[str, str
 			LeaveApplication.leave_type,
 			LeaveApplication.from_date,
 			LeaveApplication.to_date,
-			LeaveApplication.status.as_("status"),
 			LeaveType.include_holiday.as_("include_holiday"),
 		],
 		filters={

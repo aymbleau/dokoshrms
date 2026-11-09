@@ -396,11 +396,6 @@ def get_leave_applications(
 	for application in applications:
 		application["include_holiday"] = include_holiday_by_type.get(application.get("leave_type"), False)
 
-	# Defense-in-depth: ensure every returned row belongs to the session employee
-	# when in self-service mode. This guards against any future filter bypass.
-	if not for_approval and employee:
-		applications = [a for a in applications if a.get("employee") == employee]
-
 	if workflow_state_field:
 		for application in applications:
 			application["workflow_state_field"] = workflow_state_field
