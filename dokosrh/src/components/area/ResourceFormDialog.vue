@@ -59,6 +59,12 @@ const props = defineProps({
 		default: null,
 	},
 
+	// Per-fieldname link filters for child-table rows: `(row, parentForm) => filters`.
+	childFieldFilters: {
+		type: Object,
+		default: null,
+	},
+
 	fieldHelp: {
 		type: Object,
 		default: null,
@@ -529,7 +535,8 @@ async function save() {
 										read_only: true
 									}
 									: col
-								" v-model="row[col.fieldname]" />
+								" v-model="row[col.fieldname]"
+								:filters="childFieldFilters?.[col.fieldname]?.(row, form)" />
 
 						</div>
 

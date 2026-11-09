@@ -2822,6 +2822,34 @@ def _child_table_descriptors(meta, doc=None) -> list[dict]:
 
 
 @frappe.whitelist()
+def get_expense_claim_type_tax_templates() -> dict[str, list[dict]]:
+	"""Return each readable expense type's tax template by company."""
+	_assert_area_doctype("Expense Claim Type", _AREA_FORM_DOCTYPES, "read")
+
+	expense_types = frappe.get_list("Expense Claim Type", pluck="name")
+	if not expense_types:
+		return {}
+
+	accounts = frappe.get_all(
+		"Expense Claim Account",
+		filters={
+			"parenttype": "Expense Claim Type",
+			"parentfield": "accounts",
+			"parent": ["in", expense_types],
+		},
+		fields=["parent", "company", "tax_template"],
+		order_by="parent asc, company asc",
+	)
+
+	result = {expense_type: [] for expense_type in expense_types}
+	for account in accounts:
+		result[account.parent].append(
+			{"company": account.company, "tax_template": account.tax_template}
+		)
+	return result
+
+
+@frappe.whitelist()
 def get_doctype_form_fields(doctype: str, name: str | None = None) -> dict:
 	"""Field schema (and, for ``name``, current values) for an area create/edit dialog.
 

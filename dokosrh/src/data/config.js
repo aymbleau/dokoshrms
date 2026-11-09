@@ -59,14 +59,25 @@ export const configCategories = [
 		label: __("Dépenses"),
 		icon: Receipt,
 		title: __("Dépenses"),
-		description: __("Types de dépenses et catégories de frais des employés."),
+		description: __("Types de dépenses et modèles de taxes par entreprise."),
 		sections: [
 			{
 				key: "expense-claim-type",
 				label: __("Types de dépenses"),
-				description: __("Catégories de dépenses disponibles dans les notes de frais."),
+				description: __(
+					"Catégories de dépenses et modèles de taxes associés à chaque entreprise.",
+				),
 				kind: "config-master",
 				doctype: "Expense Claim Type",
+				showExpenseTaxes: true,
+				childFieldFilters: {
+					default_account: (row, parent) => ({
+						is_group: 0,
+						root_type: parent.deferred_expense_account ? "Asset" : "Expense",
+						company: row.company,
+					}),
+					tax_template: (row) => ({ company: row.company }),
+				},
 			},
 		],
 	},

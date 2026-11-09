@@ -36,6 +36,8 @@ defineProps({
 					v-if="section.kind === 'config-master'"
 					:doctype="section.doctype"
 					:fields="section.fields || ['name']"
+					:show-expense-taxes="section.showExpenseTaxes || false"
+					:child-field-filters="section.childFieldFilters || null"
 				/>
 
 				<SingleSettingsForm

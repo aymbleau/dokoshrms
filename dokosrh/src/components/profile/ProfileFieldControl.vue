@@ -5,7 +5,7 @@
 // Link fields). Link fields given a `filters` prop render as a BAutocomplete
 // instead, because BFrappeLink cannot keep filters across its searches.
 // Two-way bound via v-model.
-import { computed, onMounted } from "vue";
+import { computed, onMounted, watch } from "vue";
 import { FormControl, createResource, debounce } from "frappe-ui";
 import { BAutocomplete, BFrappeLink } from "dokos-ui";
 
@@ -15,6 +15,7 @@ const props = defineProps({
 	description: { type: String, default: "" },
 });
 const model = defineModel();
+const filterKey = computed(() => JSON.stringify(props.filters || {}));
 
 const isDisplayOnly = computed(() => !!props.field.display_only);
 
@@ -88,6 +89,12 @@ const searchFilteredOptions = debounce(
 );
 
 onMounted(() => {
+	if (props.field.fieldtype === "Link" && props.filters) {
+		filteredOptions.submit({ txt: "" });
+	}
+});
+
+watch(filterKey, () => {
 	if (props.field.fieldtype === "Link" && props.filters) {
 		filteredOptions.submit({ txt: "" });
 	}
