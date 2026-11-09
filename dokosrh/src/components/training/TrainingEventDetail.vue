@@ -686,8 +686,8 @@ function durationLabel() {
 		</div>
 
 		<!-- Add Participant Dialog -->
-		<Dialog v-model="showAddDialog" :options="{ title: __('Add participant') }">
-			<template #body-content>
+		<Dialog v-model="showAddDialog" :title="__('Add participant')">
+			<template #default>
 				<div class="space-y-4">
 					<BFrappeLink
 						v-model="newEmployee"
@@ -719,8 +719,8 @@ function durationLabel() {
 		</Dialog>
 
 		<!-- Edit Details Dialog -->
-		<Dialog v-model="showEditDialog" :options="{ title: __('Edit session') }">
-			<template #body-content>
+		<Dialog v-model="showEditDialog" :title="__('Edit session')">
+			<template #default>
 				<div class="space-y-4">
 					<FormControl
 						v-model="editForm.event_status"

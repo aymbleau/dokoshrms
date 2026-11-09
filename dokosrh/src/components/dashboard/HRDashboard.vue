@@ -3,11 +3,11 @@ import { watch } from "vue";
 
 import {
     Badge,
-    Card,
     createResource,
 } from "frappe-ui";
 
 import { useRouter } from "vue-router";
+import AppCard from "@/components/AppCard.vue";
 
 const router = useRouter();
 
@@ -186,7 +186,7 @@ watch(
         <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <!-- Job applications -->
 
-            <Card>
+            <AppCard>
                 <div class="p-5">
                     <h3 class="font-semibold">
                         {{ __("Latest job applications") }}
@@ -213,11 +213,11 @@ watch(
                         </div>
                     </div>
                 </div>
-            </Card>
+            </AppCard>
 
             <!-- Onboarding -->
 
-            <Card>
+            <AppCard>
                 <div class="p-5">
                     <h3 class="font-semibold">
                         {{ __("Active onboardings") }}
@@ -247,11 +247,11 @@ watch(
                         </div>
                     </div>
                 </div>
-            </Card>
+            </AppCard>
 
             <!-- HR actions -->
 
-            <Card>
+            <AppCard>
                 <div class="p-5">
                     <h3 class="font-semibold">
                         {{ __("Priority HR actions") }}
@@ -280,7 +280,7 @@ watch(
                         </div>
                     </div>
                 </div>
-            </Card>
+            </AppCard>
         </div>
     </div>
 </template>

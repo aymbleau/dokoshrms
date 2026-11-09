@@ -393,8 +393,8 @@ function eventTime(value) {
 		</div>
 
 		<!-- Change Status Dialog -->
-		<Dialog v-model="showStatusDialog" :options="{ title: __('Change request status') }">
-			<template #body-content>
+		<Dialog v-model="showStatusDialog" :title="__('Change request status')">
+			<template #default>
 				<div class="space-y-4">
 					<div>
 						<p class="mb-1 text-sm text-ink-gray-5">{{ __("Current status") }}</p>

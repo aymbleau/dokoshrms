@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from "vue";
 import { useRoute } from "vue-router";
-import { Icon } from "frappe-ui";
+import AppIcon from "@/components/AppIcon.vue";
 import ResourceListTab from "@/components/area/ResourceListTab.vue";
 
 const props = defineProps({
@@ -57,7 +57,7 @@ function isActive(tab) {
             v-if="isActive(tab)"
             class="absolute bottom-0 start-0 h-[2px] w-full rounded-full bg-surface-gray-10 md:bottom-auto md:start-auto md:end-0 md:top-0 md:h-full md:w-[2px]"
           />
-          <Icon v-if="tab.icon" :name="tab.icon" class="size-4" />
+          <AppIcon v-if="tab.icon" :name="tab.icon" class="size-4" />
           {{ tab.label }}
         </router-link>
       </div>

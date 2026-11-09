@@ -8,11 +8,10 @@
 				<tr class="sticky top-0 bg-[var(--surface-white)] z-10">
 					<!-- Employee Search -->
 					<th class="p-2 border-b">
-						<Autocomplete
+						<MultiSelect
 							:options="employeeSearchOptions"
 							v-model="employeeSearch"
 							:placeholder="__('Search Employee')"
-							:multiple="true"
 						/>
 					</th>
 
@@ -33,8 +32,7 @@
 					<!-- Employee Column -->
 					<td
 						v-if="
-							!employeeSearch?.length ||
-							employeeSearch?.some((item) => item.value === employee?.name)
+						!employeeSearch?.length || employeeSearch.includes(employee?.name)
 						"
 						class="px-2 py-7 z-[5]"
 						:class="{ 'border-t': rowIdx }"
@@ -59,8 +57,7 @@
 					<!-- Events -->
 					<td
 						v-if="
-							!employeeSearch?.length ||
-							employeeSearch?.some((item) => item.value === employee?.name)
+						!employeeSearch?.length || employeeSearch.includes(employee?.name)
 						"
 						v-for="(day, colIdx) in daysOfMonth"
 						:key="colIdx"
@@ -205,7 +202,7 @@
 									"
 								>
 									<div class="flex items-center space-x-1">
-										<FeatherIcon
+										<AppIcon
 											name="clock"
 											class="stroke-gray-400"
 											style="
@@ -224,7 +221,7 @@
 										v-if="shift['shift_location']"
 										class="flex items-center space-x-1"
 									>
-										<FeatherIcon
+										<AppIcon
 											name="map-pin"
 											class="stroke-gray-400"
 											style="
@@ -283,9 +280,9 @@
 
 	<Dialog
 		v-model="showLeaveDialog"
-		:options="{ title: selectedLeave?.leave_type || __('Leave') }"
+		:title="selectedLeave?.leave_type || __('Leave')"
 	>
-		<template #body-content>
+		<template #default>
 			<div v-if="selectedLeave" class="space-y-4">
 				<div class="flex items-center gap-2">
 					<span class="text-sm font-medium text-ink-gray-5">
@@ -349,7 +346,14 @@
 <script setup lang="ts">
 import { ref, computed, watch } from "vue";
 import colors from "tailwindcss/colors";
-import { Avatar, Autocomplete, Button, Dialog, FeatherIcon, createResource } from "frappe-ui";
+import {
+	Avatar,
+	MultiSelect,
+	Button,
+	Dialog,
+	createResource,
+} from "frappe-ui";
+import AppIcon from "@/components/AppIcon.vue";
 import { approveRequest, rejectRequest } from "@/data/requests";
 import { currentTheme } from "@/data/theme";
 import { Dayjs } from "dayjs";
@@ -423,7 +427,7 @@ const props = defineProps<{
 }>();
 
 const loading = ref(true);
-const employeeSearch = ref<{ value: string; label: string }[]>();
+const employeeSearch = ref<string[]>([]);
 const shiftAssignment = ref<string>();
 const selectedShiftCell = ref({ employee: "", date: "" });
 const showShiftAssignmentDialog = ref(false);

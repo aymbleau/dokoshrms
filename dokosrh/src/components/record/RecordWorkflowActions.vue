@@ -129,7 +129,7 @@ async function submitForApproval() {
 	/>
 	<div
 		v-if="isExpenseClaim && isDraft && (isOwner || isPendingForUser)"
-		class="rounded-lg border border-[var(--area-line,theme(colors.outline.gray.2))] bg-[var(--area-tint,theme(colors.surface.white))] p-4 space-y-3"
+		class="rounded-lg border border-[color:var(--area-line,#e5e7eb)] bg-[color:var(--area-tint,#fff)] p-4 space-y-3"
 	>
 		<p class="text-xs text-ink-gray-5">
 			{{ __("This expense claim is awaiting approval.") }}

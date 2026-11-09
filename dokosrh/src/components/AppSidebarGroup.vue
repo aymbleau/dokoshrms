@@ -169,7 +169,7 @@ function toggle() {
                 <div
                         v-show="open"
                         :id="contentId"
-                        class="ml-3 flex flex-col gap-0.5 border-l border-[var(--area-line,theme(colors.outline.gray.2))] py-0.5 pl-1.5"
+                        class="ml-3 flex flex-col gap-0.5 border-l border-[color:var(--area-line,#e5e7eb)] py-0.5 pl-1.5"
                 >
                         <slot />
                 </div>

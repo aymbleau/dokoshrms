@@ -222,8 +222,8 @@ function onRequestSubmitted() {
 		</div>
 
 		<!-- Day detail dialog -->
-		<Dialog v-model="detailOpen" :options="{ title: selectedDateLabel }">
-			<template #body-content>
+		<Dialog v-model="detailOpen" :title="selectedDateLabel">
+			<template #default>
 				<!-- Leave -->
 				<div v-if="selectedLeave" class="space-y-4">
 					<div class="flex items-center gap-2">
