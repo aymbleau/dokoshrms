@@ -59,7 +59,7 @@ export const configCategories = [
 		label: __("Dépenses"),
 		icon: Receipt,
 		title: __("Dépenses"),
-		description: __("Types de dépenses et catégories de frais des employés."),
+		description: __("Types de dépenses, motifs de déplacement et frais véhicule."),
 		sections: [
 			{
 				key: "expense-claim-type",
@@ -67,6 +67,20 @@ export const configCategories = [
 				description: __("Catégories de dépenses disponibles dans les notes de frais."),
 				kind: "config-master",
 				doctype: "Expense Claim Type",
+			},
+			{
+				key: "purpose-of-travel",
+				label: __("Motifs de déplacement"),
+				description: __("Motifs proposés lors de la création d'une demande de déplacement."),
+				kind: "config-master",
+				doctype: "Purpose of Travel",
+			},
+			{
+				key: "vehicle-service-item",
+				label: __("Types d'entretien véhicule"),
+				description: __("Types d'entretien proposés dans les frais de véhicule."),
+				kind: "config-master",
+				doctype: "Vehicle Service Item",
 			},
 		],
 	},
