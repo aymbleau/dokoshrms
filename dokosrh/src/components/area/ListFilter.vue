@@ -171,7 +171,7 @@ function clearAll() {
 			<div
 				role="group"
 				:aria-label="__('Filters')"
-				class="my-2 max-h-[70vh] min-w-80 overflow-y-auto rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-3 shadow-xl sm:min-w-[34rem]"
+				class="my-2 max-h-[70vh] w-[min(30rem,calc(100vw-2rem))] overflow-y-auto rounded-lg border border-outline-gray-2 bg-white p-3 shadow-xl"
 			>
 				<p v-if="loading && !fields.length" class="py-2 text-sm text-ink-gray-5">
 					{{ __("Loading…") }}
@@ -195,7 +195,7 @@ function clearAll() {
 								{{ index === 0 ? __("Where") : __("And") }}
 							</span>
 
-							<div class="w-44">
+							<div class="w-32">
 								<Combobox
 									v-model="row.fieldname"
 									:options="fieldOptions"
@@ -210,23 +210,23 @@ function clearAll() {
 								type="select"
 								:label="__('Condition')"
 								:options="operatorOptions(row)"
-								class="w-40"
+								class="w-32"
 								@update:model-value="() => onOperatorChange(row)"
 							/>
 
-							<div v-if="kindOf(row) === 'range'" class="flex gap-2">
+							<div v-if="kindOf(row) === 'range'" class="flex gap-1.5">
 								<FormControl
 									:type="dateInputType(row)"
 									:label="__('From')"
 									:model-value="row.value?.[0]"
-									class="w-36"
+								class="w-32"
 									@update:model-value="(v) => setBound(row, 0, v)"
 								/>
 								<FormControl
 									:type="dateInputType(row)"
 									:label="__('To')"
 									:model-value="row.value?.[1]"
-									class="w-36"
+									class="w-32"
 									@update:model-value="(v) => setBound(row, 1, v)"
 								/>
 							</div>
@@ -236,7 +236,7 @@ function clearAll() {
 								type="select"
 								:label="__('Period')"
 								:options="timespanOptions()"
-								class="w-44"
+								class="w-32"
 							/>
 							<FormControl
 								v-else-if="kindOf(row) === 'check'"
@@ -244,7 +244,7 @@ function clearAll() {
 								type="select"
 								:label="__('Value')"
 								:options="checkOptions()"
-								class="w-44"
+								class="w-32"
 							/>
 							<FormControl
 								v-else-if="kindOf(row) === 'text'"
@@ -253,7 +253,7 @@ function clearAll() {
 								:label="__('Value')"
 								class="w-44"
 							/>
-							<div v-else-if="kindOf(row) === 'field'" class="w-44">
+							<div v-else-if="kindOf(row) === 'field'" class="w-32">
 								<ProfileFieldControl
 									v-model="row.value"
 									:field="valueField(row)"
