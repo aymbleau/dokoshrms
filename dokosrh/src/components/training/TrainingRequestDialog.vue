@@ -56,9 +56,9 @@ async function submit() {
 <template>
 	<Dialog
 		v-model="open"
-		:options="{ title: __('Request to participate in {0}', [props.program?.training_program || '']) }"
+		:title="__('Request to participate in {0}', [props.program?.training_program || ''])"
 	>
-		<template #body-content>
+		<template #default>
 			<div class="space-y-4">
 				<FormControl
 					v-if="hasUpcomingSessions"

@@ -1,7 +1,7 @@
 <script setup>
-import { computed, onMounted, ref } from "vue";
+import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { createResource, Button, FeatherIcon } from "frappe-ui";
+import { createResource, Button, Tabs, TabList, TabTrigger } from "frappe-ui";
 import {
 	Calendar,
 	MapPin,
@@ -11,8 +11,8 @@ import {
 	ExternalLink,
 } from "lucide-vue-next";
 
-import AreaHeader from "@/components/area/AreaHeader.vue";
 import SectionCard from "@/components/SectionCard.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import AppBackButton from "@/components/AppBackButton.vue";
@@ -47,8 +47,6 @@ const catalogue = createResource({
 
 const data = computed(() => training.data || {});
 
-const stats = computed(() => data.value.stats || {});
-
 const upcoming = computed(() => data.value.upcoming || []);
 const ongoing = computed(() => data.value.ongoing || []);
 const completed = computed(() => data.value.completed || []);
@@ -62,25 +60,12 @@ const programs = computed(() => catalogue.data?.programs || []);
 
 const currentTab = computed(() => route.params.tab || "upcoming");
 
-/* -------------------------------------------------------------------------- */
-/* KPI                                                                        */
-/* -------------------------------------------------------------------------- */
-
-const summaryItems = computed(() => {
-	const widgets = employeeTrainingArea.summary?.widgets || [];
-
-	return widgets.map((widget) => ({
-		key: widget.key,
-		label: widget.label,
-		value: stats.value[widget.key] ?? 0,
-		icon: widget.icon,
-		description: widget.description,
-		trend: widget.trend,
-		variant: widget.variant,
-
-		route: widget.route,
-	}));
-});
+const trainingViews = [
+	{ label: __("Upcoming"), tab: "upcoming" },
+	{ label: __("This year"), tab: "this-year" },
+	{ label: __("To evaluate"), tab: "to-evaluate" },
+	{ label: __("Catalogue"), tab: "catalog" },
+];
 
 /* -------------------------------------------------------------------------- */
 /* Navigation                                                                 */
@@ -146,13 +131,6 @@ function requestParticipation(program) {
 	selectedProgram.value = program;
 	requestDialogOpen.value = true;
 }
-/* -------------------------------------------------------------------------- */
-/* Catalogue                                                                  */
-/* -------------------------------------------------------------------------- */
-
-onMounted(() => {
-	employeeTrainingArea.summary?.resource?.fetch?.();
-});
 </script>
 
 <template>
@@ -164,7 +142,7 @@ onMounted(() => {
 					<AppBackButton :to="{ name: 'Home' }" />
 					<Button appearance="minimal" @click="refresh">
 						<template #prefix>
-							<FeatherIcon name="refresh-cw" class="h-4 w-4" />
+							<AppIcon name="refresh-cw" class="h-4 w-4" />
 						</template>
 
 						{{ __("refresh") }}
@@ -172,12 +150,17 @@ onMounted(() => {
 				</div>
 			</BHeader>
 
-			<!-- HERO + KPI -->
-			<AreaHeader
-				:area="employeeTrainingArea"
-				:summary-items="summaryItems"
-				:loading="training.loading"
-			/>
+			<Tabs class="min-w-0 overflow-x-auto border-b border-outline-gray-1" :aria-label="__('Training views')">
+				<TabList variant="underline">
+					<TabTrigger
+						v-for="view in trainingViews"
+						:key="view.tab"
+						:value="view.tab"
+						:label="view.label"
+						:route="{ name: 'MyTraining', params: { tab: view.tab } }"
+					/>
+				</TabList>
+			</Tabs>
 
 			<!-- ============================================================= -->
 			<!-- THIS YEAR                                                     -->
@@ -199,12 +182,12 @@ onMounted(() => {
 						:description="__('Your training sessions for this year will appear here.')"
 					/>
 
-					<div v-else class="space-y-3">
+					<div v-else class="divide-y divide-outline-gray-1">
 						<button
 							v-for="event in thisYearEvents"
 							:key="event.name"
 							type="button"
-							class="group w-full rounded-xl border border-outline-gray-2 bg-surface-white p-4 text-left transition hover:border-outline-gray-3 hover:bg-surface-gray-1"
+							class="group w-full px-1 py-3 text-left transition-colors hover:bg-surface-gray-1"
 							@click="openTraining(event)"
 						>
 							<div class="flex items-start justify-between gap-4">
@@ -277,12 +260,12 @@ onMounted(() => {
 						:description="__('Your upcoming training sessions will appear here.')"
 					/>
 
-					<div v-else class="space-y-3">
+					<div v-else class="divide-y divide-outline-gray-1">
 						<button
 							v-for="event in upcoming"
 							:key="event.name"
 							type="button"
-							class="group w-full rounded-xl border border-outline-gray-2 bg-surface-white p-4 text-left transition hover:border-outline-gray-3 hover:bg-surface-gray-1"
+							class="group w-full px-1 py-3 text-left transition-colors hover:bg-surface-gray-1"
 							@click="openTraining(event)"
 						>
 							<div class="flex items-start justify-between gap-4">
@@ -353,11 +336,11 @@ onMounted(() => {
 						:description="__('You have no pending training evaluations.')"
 					/>
 
-					<div v-else class="space-y-3">
+					<div v-else class="divide-y divide-outline-gray-1">
 						<div
 							v-for="event in evaluateEvents"
 							:key="event.name"
-							class="rounded-xl border border-outline-gray-2 bg-surface-white p-4"
+							class="py-3"
 						>
 							<div class="flex items-start justify-between gap-4">
 								<div class="min-w-0">

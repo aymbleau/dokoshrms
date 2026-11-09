@@ -3,11 +3,11 @@
 		<span class="block text-xs leading-5 text-ink-gray-6">
 			{{ props.label }}
 		</span>
-		<Autocomplete
-			ref="autocompleteRef"
+		<Combobox
 			size="sm"
 			v-model="value"
-			:options="options.data || []"
+			:options="displayOptions"
+			:filterable="false"
 			:class="disabled ? 'pointer-events-none' : ''"
 			:disabled="disabled"
 			@update:query="handleQueryUpdate"
@@ -16,7 +16,7 @@
 </template>
 
 <script setup>
-import { createResource, Autocomplete, debounce } from "frappe-ui";
+import { createResource, Combobox, debounce } from "frappe-ui";
 import { ref, computed, watch, onMounted } from "vue";
 
 const props = defineProps({
@@ -45,8 +45,17 @@ const props = defineProps({
 
 const emit = defineEmits(["update:modelValue"]);
 
-const autocompleteRef = ref(null);
 const searchText = ref("");
+const selectedOption = ref(null);
+const displayOptions = computed(() => {
+	const results = options.data || [];
+	if (!props.modelValue || results.some((option) => option.value === props.modelValue)) {
+		return results;
+	}
+	return selectedOption.value?.value === props.modelValue
+		? [selectedOption.value, ...results]
+		: results;
+});
 
 const value = computed({
 	get: () => props.modelValue,
@@ -83,11 +92,25 @@ const options = createResource({
 	},
 });
 
+watch(
+	() => [props.modelValue, options.data],
+	([modelValue, results]) => {
+		if (!modelValue) {
+			selectedOption.value = null;
+			return;
+		}
+		const selected = (results || []).find((option) => option.value === modelValue);
+		if (selected) selectedOption.value = selected;
+	},
+	{ immediate: true },
+);
+
 const reloadOptions = (searchTextVal) => {
 	options.update({
 		params: {
 			txt: searchTextVal,
 			doctype: props.doctype,
+			filters: props.filters,
 		},
 	});
 	options.reload();

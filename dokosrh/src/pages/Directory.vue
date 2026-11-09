@@ -4,6 +4,7 @@
 // an employee drills into their detail page.
 import { ref, computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import { TabButtons } from "frappe-ui";
 import { BAvatar } from "dokos-ui";
 import { allEmployees } from "@/data/directory";
 import AppEmptyState from "@/components/AppEmptyState.vue";
@@ -18,6 +19,10 @@ const view = computed({
 	get: () => (route.query.view === "org" ? "org" : "list"),
 	set: (value) => router.replace({ query: value === "org" ? { view: "org" } : {} }),
 });
+const viewOptions = [
+	{ label: __("List"), value: "list", iconLeft: "lucide-list" },
+	{ label: __("Org chart"), value: "org", iconLeft: "lucide-network" },
+];
 
 const employees = computed(() => {
 	const all = (allEmployees.data || []).filter((e) => e.status === "Active");
@@ -41,36 +46,7 @@ function openEmployee(name) {
 
 		<SectionCard>
 			<template #actions>
-				<div
-					class="inline-flex rounded-lg border border-outline-gray-2 bg-surface-gray-2 p-0.5"
-				>
-					<button
-						type="button"
-						class="rounded-md px-3 py-1 text-sm font-medium transition"
-						:class="
-							view === 'list'
-								? 'bg-[var(--surface-white)] text-ink-gray-9 shadow-sm'
-								: 'text-ink-gray-5'
-						"
-						:aria-pressed="view === 'list'"
-						@click="view = 'list'"
-					>
-						{{ __("List") }}
-					</button>
-					<button
-						type="button"
-						class="rounded-md px-3 py-1 text-sm font-medium transition"
-						:class="
-							view === 'org'
-								? 'bg-[var(--surface-white)] text-ink-gray-9 shadow-sm'
-								: 'text-ink-gray-5'
-						"
-						:aria-pressed="view === 'org'"
-						@click="view = 'org'"
-					>
-						{{ __("Org chart") }}
-					</button>
-				</div>
+				<TabButtons v-model="view" :options="viewOptions" />
 			</template>
 
 			<div class="max-w-sm" v-show="view === 'list'">
@@ -95,13 +71,13 @@ function openEmployee(name) {
 					:title="__('No employees')"
 					:description="__('No active employee matches your search.')"
 				/>
-				<div v-else class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+				<div v-else class="mt-3 divide-y divide-outline-gray-1">
 					<div
 						v-for="emp in employees"
 						:key="emp.name"
 						role="button"
 						tabindex="0"
-						class="flex cursor-pointer items-center gap-3 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-3 transition hover:border-outline-gray-3 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+						class="flex w-full cursor-pointer items-center gap-3 py-3 text-left transition-colors hover:bg-surface-gray-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 						@click="openEmployee(emp.name)"
 						@keydown.enter.prevent="openEmployee(emp.name)"
 						@keydown.space.prevent="openEmployee(emp.name)"

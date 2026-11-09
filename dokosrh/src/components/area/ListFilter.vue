@@ -16,7 +16,7 @@
 // v-model is the array of `{ fieldname, operator, value }` rows; ResourceListTab
 // owns turning them into a query.
 import { computed, nextTick, ref } from "vue";
-import { Autocomplete, FormControl, Popover } from "frappe-ui";
+import { Combobox, FormControl, Popover } from "frappe-ui";
 import { ListFilter as ListFilterIcon, Plus, X } from "lucide-vue-next";
 import ProfileFieldControl from "@/components/profile/ProfileFieldControl.vue";
 import {
@@ -196,12 +196,12 @@ function clearAll() {
 							</span>
 
 							<div class="w-44">
-								<Autocomplete
-									:model-value="row.fieldname"
+								<Combobox
+									v-model="row.fieldname"
 									:options="fieldOptions"
 									:label="__('Field')"
 									:placeholder="__('Choose a field')"
-									@change="(option) => onFieldChange(row, option)"
+									@update:model-value="(option) => onFieldChange(row, option)"
 								/>
 							</div>
 
@@ -271,23 +271,18 @@ function clearAll() {
 					</ul>
 
 					<div ref="footerEl" class="flex items-center justify-between gap-2 pt-3">
-						<Autocomplete
+						<Combobox
 							:model-value="null"
 							:options="unusedFieldOptions"
-							:placeholder="__('Choose a field')"
-							@change="addRow"
+							:placeholder="__('Add filter')"
+							:disabled="!fields.length"
+							trigger="button"
+							variant="ghost"
+							size="sm"
+							@update:model-value="addRow"
 						>
-							<template #target="{ togglePopover }">
-								<Button
-									variant="ghost"
-									:disabled="!fields.length"
-									@click="togglePopover()"
-								>
-									<template #prefix><Plus class="h-4 w-4" /></template>
-									{{ __("Add filter") }}
-								</Button>
-							</template>
-						</Autocomplete>
+							<template #prefix><Plus class="h-4 w-4" /></template>
+						</Combobox>
 
 						<Button v-if="rows.length" variant="ghost" @click="clearAll">
 							{{ __("Clear all") }}

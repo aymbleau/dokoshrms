@@ -18,8 +18,6 @@ const selectedDate = ref(null); // "YYYY-MM-DD"
 const showRequestDialog = ref(false);
 const requestDefaults = ref(null);
 
-const summaryStatuses = ["Present", "Half Day", "Absent", "On Leave"];
-
 // Resources — events are month-scoped, so refetch on navigation. Shifts span a
 // range and are fetched once. Check-in state is shared with the page.
 const calendarEvents = createResource({
@@ -41,14 +39,6 @@ const shifts = createResource({
 });
 
 const events = computed(() => calendarEvents.data || {});
-const summary = computed(() => {
-	const counts = {};
-	for (const status of Object.values(events.value)) {
-		const key = status === "Work From Home" ? "Present" : status;
-		counts[key] = (counts[key] || 0) + 1;
-	}
-	return counts;
-});
 
 const monthLabel = computed(() => firstOfMonth.value.format("MMMM YYYY"));
 const leadingSpacers = computed(() => firstOfMonth.value.day());
@@ -140,11 +130,11 @@ function onRequestSubmitted() {
 
 <template>
 	<section v-if="calendarEvents.data">
-		<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
+		<h3 class="mb-2 text-base font-medium text-ink-gray-9">
 			{{ __("Attendance calendar") }}
 		</h3>
 
-		<div class="rounded-lg border border-outline-gray-2 bg-white p-4">
+		<div class="rounded-5 border border-outline-gray-1 bg-surface-white p-4 sm:p-5">
 			<!-- Month navigation -->
 			<div class="mb-4 flex items-center justify-between">
 				<Button variant="ghost" :aria-label="__('Previous month')" @click="prevMonth">
@@ -194,31 +184,18 @@ function onRequestSubmitted() {
 
 			<hr class="my-4 border-outline-gray-1" />
 
-			<!-- Summary -->
-			<div class="grid grid-cols-4">
-				<div
-					v-for="status in summaryStatuses"
-					:key="status"
-					class="flex flex-col items-center gap-1"
-				>
-					<div class="flex items-center gap-1.5">
-						<span
-							class="h-3 w-3 rounded-full"
-							:class="statusDot(status)"
-							aria-hidden="true"
-						/>
-						<span class="text-xs font-medium text-ink-gray-5">{{ __(status) }}</span>
-					</div>
-					<span class="text-base font-semibold text-ink-gray-9">{{
-						summary[status] || 0
-					}}</span>
+			<!-- Status legend; the calendar itself provides each day's details. -->
+			<div class="flex flex-wrap gap-x-5 gap-y-2">
+				<div v-for="status in ['Present', 'Half Day', 'Absent', 'On Leave']" :key="status" class="flex items-center gap-2">
+					<span class="h-2.5 w-2.5 rounded-full" :class="statusDot(status)" aria-hidden="true" />
+					<span class="text-xs text-ink-gray-6">{{ __(status) }}</span>
 				</div>
 			</div>
 		</div>
 
 		<!-- Day detail dialog -->
-		<Dialog v-model="detailOpen" :options="{ title: selectedDateLabel }">
-			<template #body-content>
+		<Dialog v-model="detailOpen" :title="selectedDateLabel">
+			<template #default>
 				<div class="space-y-4">
 					<!-- Status -->
 					<div class="flex items-center justify-between">

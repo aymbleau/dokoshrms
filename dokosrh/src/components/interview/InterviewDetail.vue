@@ -974,8 +974,8 @@ function initialsOf(name) {
 		</div>
 
 		<!-- Add Interviewer Dialog -->
-		<Dialog v-model="showAddDialog" :options="{ title: __('Add interviewer') }">
-			<template #body-content>
+		<Dialog v-model="showAddDialog" :title="__('Add interviewer')">
+			<template #default>
 				<BFrappeLink
 					v-model="newInterviewer"
 					doctype="User"
@@ -1000,8 +1000,8 @@ function initialsOf(name) {
 		</Dialog>
 
 		<!-- Edit Interview Dialog -->
-		<Dialog v-model="showEditDialog" :options="{ title: __('Edit interview') }">
-			<template #body-content>
+		<Dialog v-model="showEditDialog" :title="__('Edit interview')">
+			<template #default>
 				<div class="space-y-4">
 					<BFrappeLink
 						v-model="editForm.interview_type"
@@ -1032,8 +1032,8 @@ function initialsOf(name) {
 		</Dialog>
 
 		<!-- Reschedule Interview Dialog -->
-		<Dialog v-model="showRescheduleDialog" :options="{ title: __('Reschedule interview') }">
-			<template #body-content>
+		<Dialog v-model="showRescheduleDialog" :title="__('Reschedule interview')">
+			<template #default>
 				<div class="space-y-4">
 					<FormControl
 						v-model="rescheduleForm.scheduled_on"
@@ -1071,8 +1071,8 @@ function initialsOf(name) {
 		</Dialog>
 
 		<!-- Change Status Dialog -->
-		<Dialog v-model="showStatusDialog" :options="{ title: __('Change interview status') }">
-			<template #body-content>
+		<Dialog v-model="showStatusDialog" :title="__('Change interview status')">
+			<template #default>
 				<div class="space-y-4">
 					<div>
 						<p class="mb-1 text-sm text-ink-gray-5">{{ __("Current status") }}</p>

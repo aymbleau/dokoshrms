@@ -80,8 +80,8 @@ async function submit() {
 </script>
 
 <template>
-	<Dialog v-model="open" :options="{ title: __('Request leave') }">
-		<template #body-content>
+	<Dialog v-model="open" :title="__('Request leave')">
+		<template #default>
 			<div class="space-y-4">
 				<FormControl
 					type="select"

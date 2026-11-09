@@ -59,6 +59,24 @@ const props = defineProps({
 		default: null,
 	},
 
+	// Per-fieldname link filters for child-table rows: `(row, parentForm) => filters`.
+	childFieldFilters: {
+		type: Object,
+		default: null,
+	},
+	childFieldSearchMethods: {
+		type: Object,
+		default: null,
+	},
+	childTableLabels: {
+		type: Object,
+		default: null,
+	},
+	childFieldLabels: {
+		type: Object,
+		default: null,
+	},
+
 	fieldHelp: {
 		type: Object,
 		default: null,
@@ -93,8 +111,19 @@ const scalarFields = computed(() =>
 
 
 const childTables = computed(() =>
-	schema.data?.child_tables || []
+	(schema.data?.child_tables || []).filter(
+		(table) =>
+			!(props.doctype === "Expense Claim Type" && table.fieldname === "accounts"),
+	)
 );
+
+function childFieldDescriptor(field) {
+	return {
+		...field,
+		label: props.childFieldLabels?.[field.fieldname] || field.label,
+		read_only: props.readonly || field.read_only,
+	};
+}
 
 
 const saveDoc = createResource({
@@ -294,12 +323,12 @@ watch(
 
 
 function blankRow(table) {
-	return Object.fromEntries(
-		table.columns.map((c) => [
-			c.fieldname,
-			null,
-		])
-	);
+	return {
+		...Object.fromEntries(
+			table.columns.map((c) => [c.fieldname, null])
+		),
+		...(table.defaults || {}),
+	};
 }
 
 
@@ -401,12 +430,9 @@ async function save() {
 
 <template>
 
-	<Dialog v-model="open" :options="{
-		title: dialogTitle,
-		size: '3xl'
-	}">
+	<Dialog v-model="open" :title="dialogTitle" size="3xl">
 
-		<template #body-content>
+		<template #default>
 
 			<div v-if="schema.loading" class="py-8 text-center text-ink-gray-5">
 				{{ __("Loading…") }}
@@ -515,21 +541,39 @@ async function save() {
 					class="rounded-lg border border-outline-gray-2 p-3">
 
 					<legend class="px-1 text-sm font-semibold text-ink-gray-7">
-						{{ table.label }}
+						{{ childTableLabels?.[table.fieldname] || table.label }}
 					</legend>
 
+
+					<div
+						v-if="table.fieldname === 'accounts' && table.columns.length"
+						class="mb-2 flex items-end gap-2"
+					>
+						<div class="hidden flex-1 grid-cols-1 gap-2 sm:grid sm:grid-cols-3">
+							<div
+								v-for="col in table.columns"
+								:key="col.fieldname"
+								class="text-xs font-medium text-ink-gray-6"
+							>
+								{{ childFieldDescriptor(col).label }}
+							</div>
+						</div>
+						<div class="w-9 shrink-0" />
+					</div>
 
 					<div v-for="(row, idx) in childForms[table.fieldname]" :key="idx" class="mb-2 flex items-end gap-2">
 
 						<div class="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-3">
 
-							<ProfileFieldControl v-for="col in table.columns" :key="col.fieldname" :field="readonly
-									? {
-										...col,
-										read_only: true
-									}
-									: col
-								" v-model="row[col.fieldname]" />
+							<ProfileFieldControl
+								v-for="col in table.columns"
+								:key="col.fieldname"
+								:field="childFieldDescriptor(col)"
+								v-model="row[col.fieldname]"
+								:filters="childFieldFilters?.[col.fieldname]?.(row, form)"
+								:search-method="childFieldSearchMethods?.[col.fieldname]"
+								:hide-label-on-desktop="table.fieldname === 'accounts'"
+							/>
 
 						</div>
 

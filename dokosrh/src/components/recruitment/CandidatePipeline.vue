@@ -718,7 +718,7 @@ function closeSendOfferDialog() {
                 :class="
                     dragOverStatus ===
                     column.status
-                        ? 'border-[var(--area-ink,theme(colors.ink.gray.9))] bg-surface-gray-2'
+                        ? 'border-[color:var(--area-ink,#1f2937)] bg-surface-gray-2'
                         : 'border-outline-gray-2 bg-surface-gray-1'
                 "
                 @dragover.prevent="

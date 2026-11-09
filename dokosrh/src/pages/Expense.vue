@@ -1,14 +1,13 @@
 <script setup>
-// My Expenses — summary, claim history, and a new-claim dialog. Self-service.
+// My Expenses — claim history, filters, and a new-claim dialog. Self-service.
 import { ref, computed, watch, onMounted } from "vue";
-import { toast } from "frappe-ui";
+import { FormControl, toast } from "frappe-ui";
 import { useRouter } from "vue-router";
-import { Plus, Search, Filter } from "lucide-vue-next";
+import { Plus } from "lucide-vue-next";
 import { session } from "@/data/session";
 import { myClaims, claimSummary, fetchExpenseData, withdrawRequest, expenseClaimFilters, submitExpenseClaim } from "@/data/expense";
 import { formatAmount, formatDate } from "@/utils/format";
 import AppEmptyState from "@/components/AppEmptyState.vue";
-import AppBackButton from "@/components/AppBackButton.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import ExpenseClaimDialog from "@/components/expense/ExpenseClaimDialog.vue";
 import { detailRoute } from "@/utils/recordRoute";
@@ -18,8 +17,6 @@ const claimDialog = ref(null);
 const router = useRouter();
 
 const claims = computed(() => myClaims.data || []);
-const summary = computed(() => claimSummary.data || {});
-const currency = computed(() => summary.value.currency);
 const hasEmployee = computed(() => !!session.employee?.name);
 
 // Filter state
@@ -30,9 +27,6 @@ const sortBy = ref("posting_date");
 const sortOrder = ref("desc");
 const currentPage = ref(1);
 const pageSize = 50;
-
-// Track if there are more pages
-const hasMorePages = ref(true);
 
 // Status filter options
 const statusOptions = computed(() => [
@@ -140,149 +134,40 @@ async function withdraw(claim) {
 
 <template>
 	<BPage>
-<BHeader :title="__('Expenses')">
-	<template #title>
-		<AppBackButton to="{ name: 'Home' }" class="mr-2" />
-	</template>
-
-	<Button variant="solid" :disabled="!hasEmployee" @click="showDialog = true">
-		<template #prefix>
-			<Plus class="h-4 w-4" />
-		</template>
-		{{ __("New claim") }}
-	</Button>
-</BHeader>
+		<BHeader :title="__('Expenses')" :back-to="{ name: 'Home' }">
+			<Button variant="solid" :disabled="!hasEmployee" @click="showDialog = true">
+				<template #prefix><Plus class="h-4 w-4" /></template>
+				{{ __("New claim") }}
+			</Button>
+		</BHeader>
 
 		<template v-if="hasEmployee">
-			<!-- Summary -->
-			<section class="grid grid-cols-2 gap-3 sm:grid-cols-3 px-4 py-4">
-				<div class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4">
-					<div class="text-xs font-medium text-ink-gray-5">
-						{{ __("Pending") }}
-					</div>
-					<div class="mt-1 text-xl font-semibold text-ink-gray-9">
-						{{ formatAmount(summary.total_pending_amount, currency) }}
-					</div>
-				</div>
-
-				<div class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4">
-					<div class="text-xs font-medium text-ink-gray-5">
-						{{ __("Approved") }}
-					</div>
-					<div class="mt-1 text-xl font-semibold text-ink-gray-9">
-						{{ formatAmount(summary.total_approved_amount, currency) }}
-					</div>
-				</div>
-
-				<div class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4">
-					<div class="text-xs font-medium text-ink-gray-5">
-						{{ __("Rejected") }}
-					</div>
-					<div class="mt-1 text-xl font-semibold text-ink-gray-9">
-						{{ formatAmount(summary.total_rejected_amount, currency) }}
-					</div>
-				</div>
-			</section>
-
 			<!-- Filters bar -->
-			<div class="flex items-center gap-2 flex-wrap px-4 py-3 border-b border-outline-gray-2 bg-surface-gray-1">
-				<div class="w-48">
-					<label for="expense-search" class="sr-only">
-						{{ __("Search...") }}
-					</label>
-					<input
-						id="expense-search"
-						v-model="searchQuery"
-						type="search"
-						:placeholder="__('Search...')"
-						class="w-full text-sm text-ink-gray-9 placeholder:text-ink-gray-4 bg-[var(--surface-white)] border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
-					/>
+			<div class="flex flex-wrap items-end gap-3 border-b border-outline-gray-2 bg-surface-gray-1 px-4 py-3">
+				<div class="w-full sm:w-48">
+					<FormControl v-model="searchQuery" type="text" :label="__('Search')" />
 				</div>
 
 				<div class="w-36">
-					<label for="expense-status-filter" class="sr-only">
-						{{ __("Status") }}
-					</label>
-					<select
-						id="expense-status-filter"
-						v-model="statusFilter"
-						:options="statusOptions"
-						class="w-full text-sm text-ink-gray-9 bg-[var(--surface-white)] border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
-					>
-						<option
-							v-for="opt in statusOptions"
-							:key="opt.value"
-							:value="opt.value"
-						>
-							{{ opt.label }}
-						</option>
-					</select>
+					<FormControl v-model="statusFilter" type="select" :label="__('Status')" :options="statusOptions" />
 				</div>
 
 				<div class="w-40">
-					<label for="expense-receipt-filter" class="sr-only">
-						{{ __("Receipts") }}
-					</label>
-					<select
-						id="expense-receipt-filter"
-						v-model="receiptFilter"
-						:options="receiptFilterOptions"
-						class="w-full text-sm text-ink-gray-9 bg-[var(--surface-white)] border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
-					>
-						<option
-							v-for="opt in receiptFilterOptions"
-							:key="opt.value"
-							:value="opt.value"
-						>
-							{{ opt.label }}
-						</option>
-					</select>
+					<FormControl v-model="receiptFilter" type="select" :label="__('Receipts')" :options="receiptFilterOptions" />
 				</div>
 
 				<div class="w-36">
-					<label for="expense-sort-by" class="sr-only">
-						{{ __("Sort by") }}
-					</label>
-					<select
-						id="expense-sort-by"
-						v-model="sortBy"
-						:options="sortByOptions"
-						class="w-full text-sm text-ink-gray-9 bg-[var(--surface-white)] border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
-					>
-						<option
-							v-for="opt in sortByOptions"
-							:key="opt.value"
-							:value="opt.value"
-						>
-							{{ opt.label }}
-						</option>
-					</select>
+					<FormControl v-model="sortBy" type="select" :label="__('Sort by')" :options="sortByOptions" />
 				</div>
 
 				<div class="w-28">
-					<label for="expense-sort-order" class="sr-only">
-						{{ __("Order") }}
-					</label>
-					<select
-						id="expense-sort-order"
-						v-model="sortOrder"
-						:options="sortOrderOptions"
-						class="w-full text-sm text-ink-gray-9 bg-[var(--surface-white)] border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
-					>
-						<option
-							v-for="opt in sortOrderOptions"
-							:key="opt.value"
-							:value="opt.value"
-						>
-							{{ opt.label }}
-						</option>
-					</select>
+					<FormControl v-model="sortOrder" type="select" :label="__('Order')" :options="sortOrderOptions" />
 				</div>
 			</div>
 
 			<!-- Claims -->
 			<section>
-				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7 px-4">
+				<h3 class="mb-2 px-4 text-base font-medium text-ink-gray-9">
 					{{ __("My claims") }}
 				</h3>
 
@@ -300,11 +185,11 @@ async function withdraw(claim) {
 					:description="__('Create a claim to see it here.')"
 				/>
 
-				<ul v-else class="space-y-2 px-4">
+				<ul v-else class="divide-y divide-outline-gray-1 px-4">
 					<li
 						v-for="claim in claims"
 						:key="claim.name"
-						class="flex items-center justify-between gap-3 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] px-3 py-2.5"
+						class="flex flex-wrap items-center justify-between gap-3 py-3"
 					>
 						<div class="min-w-0 flex flex-col">
 							<div class="truncate text-sm font-medium text-ink-gray-9 flex items-center gap-2">
@@ -391,12 +276,11 @@ async function withdraw(claim) {
 
 				<!-- Pagination -->
 				<div
-					v-if="claims.length >= pageSize"
+					v-if="currentPage > 1 || claims.length >= pageSize"
 					class="flex items-center justify-between px-4 pt-4 border-t border-outline-gray-2"
 				>
 					<div class="text-sm text-ink-gray-5">
-						{{ __("Page") }} {{ currentPage }} /
-						{{ Math.ceil(claims.length / pageSize) }}
+						{{ __("Page") }} {{ currentPage }}
 					</div>
 
 					<div class="flex items-center gap-2">

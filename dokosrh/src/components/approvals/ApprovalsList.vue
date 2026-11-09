@@ -21,9 +21,18 @@
 import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 import { detailRoute } from "@/utils/recordRoute";
-import { toast } from "frappe-ui";
+import { FormControl, toast } from "frappe-ui";
 import { BBadge } from "dokos-ui";
-import { ArrowDown, ArrowUp, Check, Eye, X } from "lucide-vue-next";
+import { Check, Eye, X } from "lucide-vue-next";
+import {
+	List,
+	ListCell,
+	ListHeader,
+	ListHeaderCell,
+	ListHeaderCellSort,
+	ListRow,
+	ListRows,
+} from "frappe-ui/list";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import ExpenseApprovalsWorkspace from "@/components/approvals/ExpenseApprovalsWorkspace.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
@@ -72,12 +81,6 @@ function openDetails(row) {
 		return;
 	}
 	router.push(detailRoute(row.doctype, row.name));
-}
-
-function onRowKeydown(event, row) {
-	if (event.target !== event.currentTarget || event.key !== "Enter") return;
-	event.preventDefault();
-	openDetails(row);
 }
 
 const statusOptions = computed(() =>
@@ -212,11 +215,6 @@ function toggleSort(key) {
 			: { key, direction: key === "employee" ? "asc" : "desc" };
 }
 
-function ariaSort(key) {
-	if (!sort.value || sort.value.key !== key) return "none";
-	return sort.value.direction === "asc" ? "ascending" : "descending";
-}
-
 async function decide(row, approve) {
 	busy.value = `${row.doctype}:${row.name}`;
 	try {
@@ -304,25 +302,21 @@ async function decide(row, approve) {
 			</p>
 		</div>
 
-		<div class="compact-sort flex flex-wrap items-center gap-2">
-			<label for="approvals-sort" class="text-xs text-ink-gray-5">{{ __("Sort by") }}</label>
-			<select
-				id="approvals-sort"
-				class="rounded-md border border-outline-gray-3 bg-white text-sm"
-				:value="sort?.key || ''"
-				@change="
-					sort = $event.target.value
-						? { key: $event.target.value, direction: 'asc' }
-						: null
-				"
-			>
-				<option value="">{{ __("Default") }}</option>
-				<option value="employee">{{ __("Employee") }}</option>
-				<option value="date">{{ __("Period") }}</option>
-				<option value="days">{{ __("Days") }}</option>
-				<option value="amount">{{ __("Amount") }}</option>
-				<option value="decision">{{ __("Decision") }}</option>
-			</select>
+		<div class="flex flex-wrap items-center gap-2 lg:hidden">
+			<FormControl
+				:model-value="sort?.key || ''"
+				type="select"
+				:label="__('Sort by')"
+				:options="[
+					{ label: __('Default'), value: '' },
+					{ label: __('Employee'), value: 'employee' },
+					{ label: __('Period'), value: 'date' },
+					{ label: __('Days'), value: 'days' },
+					{ label: __('Amount'), value: 'amount' },
+					{ label: __('Decision'), value: 'decision' },
+				]"
+				@update:model-value="sort = $event ? { key: $event, direction: 'asc' } : null"
+			/>
 			<Button v-if="sort" variant="ghost" @click="toggleSort(sort.key)">
 				{{ sort.direction === "asc" ? __("Ascending") : __("Descending") }}
 			</Button>
@@ -372,298 +366,94 @@ async function decide(row, approve) {
 			:initial-name="selectedExpenseName"
 		/>
 
-		<div v-else class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
-			<table class="approvals-table w-full text-sm">
-				<thead>
-					<tr
-						class="border-b border-outline-gray-2 bg-surface-gray-2 text-left text-xs uppercase tracking-wide text-ink-gray-5"
-					>
-						<th scope="col" class="font-medium px-3 py-2">
-							{{ __("Type") }}
-						</th>
-
-						<th scope="col" class="font-medium" :aria-sort="ariaSort('employee')">
-							<button
-								type="button"
-								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-								@click="toggleSort('employee')"
-							>
-								{{ __("Employee") }}
-								<ArrowUp
-									v-if="sort?.key === 'employee' && sort.direction === 'asc'"
-									class="h-3 w-3"
-									aria-hidden="true"
-								/>
-								<ArrowDown
-									v-else-if="sort?.key === 'employee'"
-									class="h-3 w-3"
-									aria-hidden="true"
-								/>
-							</button>
-						</th>
-
-						<th scope="col" class="font-medium" :aria-sort="ariaSort('date')">
-							<button
-								type="button"
-								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-								@click="toggleSort('date')"
-							>
-								{{ __("Period") }}
-								<ArrowUp
-									v-if="sort?.key === 'date' && sort.direction === 'asc'"
-									class="h-3 w-3"
-									aria-hidden="true"
-								/>
-								<ArrowDown
-									v-else-if="sort?.key === 'date'"
-									class="h-3 w-3"
-									aria-hidden="true"
-								/>
-							</button>
-						</th>
-
-						<th scope="col" class="font-medium" :aria-sort="ariaSort('days')">
-							<button
-								type="button"
-								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-								@click="toggleSort('days')"
-							>
-								{{ __("Days") }}
-								<ArrowUp
-									v-if="sort?.key === 'days' && sort.direction === 'asc'"
-									class="h-3 w-3"
-									aria-hidden="true"
-								/>
-								<ArrowDown
-									v-else-if="sort?.key === 'days'"
-									class="h-3 w-3"
-									aria-hidden="true"
-								/>
-							</button>
-						</th>
-
-						<th scope="col" class="font-medium" :aria-sort="ariaSort('amount')">
-							<button
-								type="button"
-								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-								@click="toggleSort('amount')"
-							>
-								{{ __("Amount") }}
-								<ArrowUp
-									v-if="sort?.key === 'amount' && sort.direction === 'asc'"
-									class="h-3 w-3"
-									aria-hidden="true"
-								/>
-								<ArrowDown
-									v-else-if="sort?.key === 'amount'"
-									class="h-3 w-3"
-									aria-hidden="true"
-								/>
-							</button>
-						</th>
-
-						<th scope="col" class="font-medium" :aria-sort="ariaSort('decision')">
-							<button
-								type="button"
-								class="flex w-full items-center gap-1 px-3 py-2 text-left uppercase tracking-wide hover:text-ink-gray-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-								@click="toggleSort('decision')"
-							>
-								{{ __("Decision") }}
-								<ArrowUp
-									v-if="sort?.key === 'decision' && sort.direction === 'asc'"
-									class="h-3 w-3"
-									aria-hidden="true"
-								/>
-								<ArrowDown
-									v-else-if="sort?.key === 'decision'"
-									class="h-3 w-3"
-									aria-hidden="true"
-								/>
-							</button>
-						</th>
-
-						<th scope="col" class="font-medium px-3 py-2">
-							{{ __("Actions") }}
-						</th>
-					</tr>
-				</thead>
-
-				<tbody>
-					<tr
-						v-for="row in filteredRows"
-						:key="`${row.doctype}:${row.name}`"
-						class="cursor-pointer border-b border-outline-gray-1 last:border-0 hover:bg-surface-gray-1"
-						role="link"
-						tabindex="0"
-						@click="openDetails(row)"
-						@keydown="onRowKeydown($event, row)"
-					>
-						<td :data-label="__('Type')" class="px-3 py-2 text-ink-gray-8">
-							<div class="flex min-w-0 flex-col items-start gap-1">
-								<BBadge
-									theme="gray"
-									variant="subtle"
-									class="shrink-0 whitespace-nowrap"
-								>
-									{{ __(row.doctype) }}
-								</BBadge>
-								<span v-if="row.title" class="max-w-full break-words text-sm">
-									{{ __(row.title) }}
-								</span>
-							</div>
-						</td>
-
-						<td :data-label="__('Employee')" class="px-3 py-2 text-ink-gray-8">
-							{{ row.employee_name || row.employee }}
-						</td>
-
-						<td
-							:data-label="__('Period')"
-							class="px-3 py-2 text-ink-gray-8 whitespace-nowrap"
-						>
-							{{ periodOf(row) }}
-						</td>
-
-						<td :data-label="__('Days')" class="px-3 py-2 text-ink-gray-8">
-							{{ daysOf(row) != null ? formatNumber(daysOf(row)) : "" }}
-						</td>
-
-						<td
-							:data-label="__('Amount')"
-							class="px-3 py-2 text-ink-gray-8 whitespace-nowrap"
-						>
-							{{
-								amountOf(row) != null
-									? formatAmount(amountOf(row), row.currency)
-									: ""
-							}}
-						</td>
-
-						<td :data-label="__('Decision')" class="px-3 py-2 text-ink-gray-8">
-							<div v-if="row.pending">
-								<BBadge theme="orange" variant="subtle">
-									{{ __("Pending") }}
-								</BBadge>
-							</div>
-							<div v-else class="flex flex-col gap-0.5">
-								<StatusBadge
-									:status="row.approval_status || row.status"
-									:doctype="row.doctype"
-								/>
-								<!-- Expense Claim status may reflect accounting, not approval. -->
-								<span
-									v-if="
-										row.doctype === 'Expense Claim' &&
-										row.status &&
-										row.status !== row.approval_status
-									"
-									class="text-xs text-ink-gray-5"
-								>
-									{{ __(row.status) }}
-								</span>
-							</div>
-						</td>
-
-						<td :data-label="__('Actions')" class="px-3 py-2">
-							<div class="flex flex-wrap items-center gap-1.5">
-								<Button
-									variant="subtle"
-								@click.stop="openDetails(row)"
-								>
-									<template #prefix>
-										<Eye class="h-4 w-4" />
+		<div v-else class="overflow-hidden rounded-5 border border-outline-gray-1 bg-surface-white">
+			<div class="overflow-x-auto">
+				<List
+					class="min-w-full text-sm"
+					:columns="{
+						base: ['minmax(0,1fr)'],
+						lg: ['minmax(8rem,1fr)', 'minmax(8rem,1fr)', 'minmax(10rem,1fr)', '5rem', '8rem', '8rem', 'auto'],
+					}"
+					:row-height="56"
+				>
+					<ListHeader>
+						<ListHeaderCell class="lg:hidden">{{ __('Approvals') }}</ListHeaderCell>
+						<ListHeaderCell class="hidden lg:flex">{{ __('Type') }}</ListHeaderCell>
+						<ListHeaderCellSort class="hidden lg:flex" :direction="sort?.key === 'employee' ? sort.direction : null" @click="toggleSort('employee')">{{ __('Employee') }}</ListHeaderCellSort>
+						<ListHeaderCellSort class="hidden lg:flex" :direction="sort?.key === 'date' ? sort.direction : null" @click="toggleSort('date')">{{ __('Period') }}</ListHeaderCellSort>
+						<ListHeaderCellSort class="hidden lg:flex" :direction="sort?.key === 'days' ? sort.direction : null" @click="toggleSort('days')">{{ __('Days') }}</ListHeaderCellSort>
+						<ListHeaderCellSort class="hidden lg:flex" :direction="sort?.key === 'amount' ? sort.direction : null" @click="toggleSort('amount')">{{ __('Amount') }}</ListHeaderCellSort>
+						<ListHeaderCellSort class="hidden lg:flex" :direction="sort?.key === 'decision' ? sort.direction : null" @click="toggleSort('decision')">{{ __('Decision') }}</ListHeaderCellSort>
+						<ListHeaderCell class="hidden lg:flex">{{ __('Actions') }}</ListHeaderCell>
+					</ListHeader>
+					<ListRows :items="filteredRows" :row-key="(row) => `${row.doctype}:${row.name}`" v-slot="{ item: row, value }">
+						<ListRow :value="value" class="relative">
+							<ListCell class="lg:hidden">
+								<button type="button" class="absolute inset-0 z-0" :aria-label="`${__('Open')} ${row.employee_name || row.name}`" @click="openDetails(row)" />
+								<div class="relative z-[1] flex min-w-0 flex-col gap-2 pointer-events-none">
+									<div class="flex min-w-0 items-start justify-between gap-2">
+										<div class="flex min-w-0 flex-col items-start gap-1">
+											<BBadge theme="gray" variant="subtle" class="shrink-0 whitespace-nowrap">{{ __(row.doctype) }}</BBadge>
+											<span v-if="row.title" class="max-w-full break-words text-sm">{{ __(row.title) }}</span>
+										</div>
+										<span class="shrink-0">{{ row.pending ? __('Pending') : __(row.approval_status || row.status) }}</span>
+									</div>
+									<div class="truncate font-medium text-ink-gray-9">{{ row.employee_name || row.employee }}</div>
+									<div class="flex flex-wrap gap-x-3 gap-y-1 text-ink-gray-6">
+										<span>{{ periodOf(row) }}</span>
+										<span v-if="daysOf(row) != null">{{ formatNumber(daysOf(row)) }} {{ __('days') }}</span>
+										<span v-if="amountOf(row) != null">{{ formatAmount(amountOf(row), row.currency) }}</span>
+									</div>
+								</div>
+								<div class="relative z-10 flex flex-wrap items-center gap-1.5">
+									<Button variant="subtle" @click="openDetails(row)"><template #prefix><Eye class="h-4 w-4" /></template>{{ __('View Details') }}</Button>
+									<template v-if="view === 'pending' && row.pending === true">
+										<Button theme="green" variant="subtle" :loading="busy === `${row.doctype}:${row.name}`" @click="decide(row, true)"><template #prefix><Check class="h-4 w-4" /></template>{{ __('Approve') }}</Button>
+										<Button theme="red" variant="subtle" :loading="busy === `${row.doctype}:${row.name}`" @click="decide(row, false)"><template #prefix><X class="h-4 w-4" /></template>{{ __('Reject') }}</Button>
 									</template>
-									{{ __("View Details") }}
-								</Button>
-								<template v-if="view === 'pending' && row.pending === true">
-									<Button
-										theme="green"
-										variant="subtle"
-										:loading="busy === `${row.doctype}:${row.name}`"
-										@click.stop="decide(row, true)"
-									>
-										<template #prefix>
-											<Check class="h-4 w-4" />
-										</template>
-										{{ __("Approve") }}
-									</Button>
-
-									<Button
-										theme="red"
-										variant="subtle"
-										:loading="busy === `${row.doctype}:${row.name}`"
-										@click.stop="decide(row, false)"
-									>
-										<template #prefix>
-											<X class="h-4 w-4" />
-										</template>
-										{{ __("Reject") }}
-									</Button>
-								</template>
-							</div>
-						</td>
-					</tr>
-				</tbody>
-			</table>
+								</div>
+							</ListCell>
+							<ListCell class="relative hidden lg:flex">
+								<button type="button" class="absolute inset-0 z-0" :aria-label="`${__('Open')} ${row.employee_name || row.name}`" @click="openDetails(row)" />
+								<div class="relative z-[1] flex min-w-0 flex-col items-start gap-1 pointer-events-none">
+									<BBadge theme="gray" variant="subtle" class="shrink-0 whitespace-nowrap">{{ __(row.doctype) }}</BBadge>
+									<span v-if="row.title" class="max-w-full break-words text-sm">{{ __(row.title) }}</span>
+								</div>
+							</ListCell>
+							<ListCell class="hidden lg:flex">{{ row.employee_name || row.employee }}</ListCell>
+							<ListCell class="hidden whitespace-nowrap lg:flex">{{ periodOf(row) }}</ListCell>
+							<ListCell class="hidden lg:flex">{{ daysOf(row) != null ? formatNumber(daysOf(row)) : '' }}</ListCell>
+							<ListCell class="hidden whitespace-nowrap lg:flex">{{ amountOf(row) != null ? formatAmount(amountOf(row), row.currency) : '' }}</ListCell>
+							<ListCell class="hidden lg:flex">
+								<div v-if="row.pending"><BBadge theme="orange" variant="subtle">{{ __('Pending') }}</BBadge></div>
+								<div v-else class="flex flex-col gap-0.5">
+									<StatusBadge :status="row.approval_status || row.status" :doctype="row.doctype" />
+									<span v-if="row.doctype === 'Expense Claim' && row.status && row.status !== row.approval_status" class="text-xs text-ink-gray-5">{{ __(row.status) }}</span>
+								</div>
+							</ListCell>
+							<ListCell class="relative z-10 hidden lg:flex">
+								<div class="flex flex-wrap items-center gap-1.5">
+									<Button variant="subtle" @click="openDetails(row)"><template #prefix><Eye class="h-4 w-4" /></template>{{ __('View Details') }}</Button>
+									<template v-if="view === 'pending' && row.pending === true">
+										<Button theme="green" variant="subtle" :loading="busy === `${row.doctype}:${row.name}`" @click="decide(row, true)"><template #prefix><Check class="h-4 w-4" /></template>{{ __('Approve') }}</Button>
+										<Button theme="red" variant="subtle" :loading="busy === `${row.doctype}:${row.name}`" @click="decide(row, false)"><template #prefix><X class="h-4 w-4" /></template>{{ __('Reject') }}</Button>
+									</template>
+								</div>
+							</ListCell>
+						</ListRow>
+					</ListRows>
+				</List>
+			</div>
 		</div>
 	</div>
 </template>
 
 <style scoped>
-.approvals-list {
-	container-type: inline-size;
-}
-
-.compact-sort {
-	display: none;
-}
-
-/* Use the actual available width: the application has two sidebars. */
-@container (max-width: 1000px) {
-	.compact-sort {
-		display: flex;
-	}
-	.approvals-table,
-	.approvals-table tbody {
-		display: block;
-		width: 100%;
-	}
-
-	.approvals-table thead {
-		display: none;
-	}
-
-	.approvals-table tr {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0.25rem 1rem;
-		padding: 0.75rem;
-	}
-
-	.approvals-table td {
-		display: block;
-		min-width: 0;
-		padding: 0.375rem;
-		white-space: normal;
-		overflow-wrap: anywhere;
-	}
-
-	.approvals-table td::before {
-		content: attr(data-label);
-		display: block;
-		margin-bottom: 0.375rem;
-		font-size: 0.75rem;
-		color: var(--ink-gray-5);
-	}
-
-	.approvals-table td:last-child {
-		grid-column: 1 / -1;
-	}
-}
-
-@container (max-width: 420px) {
-	.approvals-table tr {
-		grid-template-columns: minmax(0, 1fr);
+@media (max-width: 1023px) {
+	.approvals-list :deep([data-slot="list-row"]) {
+		height: auto;
+		min-height: 56px;
+		padding-block: 0.75rem;
 	}
 }
 </style>

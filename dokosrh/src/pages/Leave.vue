@@ -7,7 +7,6 @@ import { session } from "@/data/session";
 import { leaveBalance, myLeaves, withdrawRequest, fetchLeaveData } from "@/data/leave";
 import { formatNumber, formatDateRange, formatDate } from "@/utils/format";
 import dayjs from "@/utils/dayjs";
-import AppBackButton from "@/components/AppBackButton.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import LeaveCalendar from "@/components/leave/LeaveCalendar.vue";
@@ -61,18 +60,18 @@ async function withdraw(leave) {
 
 <template>
 	<BPage>
-		<BHeader :title="__('Leave')">
-			<template #actions>
-				<AppBackButton to="{ name: 'Home' }" />
-				<Button variant="solid" :disabled="!hasEmployee" @click="showDialog = true">
-					<template #prefix><Plus class="h-4 w-4" /></template>
-					{{ __("Request leave") }}
-				</Button>
-			</template>
+		<BHeader :title="__('Leave')" :back-to="{ name: 'Home' }">
+			<Button variant="solid" :disabled="!hasEmployee || session.employeeLoading" @click="showDialog = true">
+				<template #prefix><Plus class="h-4 w-4" /></template>
+				{{ __("Request leave") }}
+			</Button>
 		</BHeader>
 
+		<p v-if="session.employeeLoading" class="py-8 text-center text-sm text-ink-gray-5">
+			{{ __("Loading your employee profile…") }}
+		</p>
 		<AppEmptyState
-			v-if="!hasEmployee"
+			v-else-if="!hasEmployee"
 			icon="lucide-user"
 			:title="__('No employee profile')"
 			:description="__('Your user is not linked to an employee record yet.')"
@@ -81,7 +80,7 @@ async function withdraw(leave) {
 		<template v-else>
 			<!-- Balances -->
 			<section>
-				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
+				<h3 class="mb-2 text-base font-medium text-ink-gray-9">
 					{{ __("Balance") }}
 				</h3>
 				<AppEmptyState
@@ -90,23 +89,21 @@ async function withdraw(leave) {
 					:title="__('No leave balance')"
 					:description="__('Your leave allocations will appear here.')"
 				/>
-				<div v-else class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-					<div
+				<ul v-else class="divide-y divide-outline-gray-1">
+					<li
 						v-for="[type, bal] in balances"
 						:key="type"
-						class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4"
+						class="flex items-center justify-between gap-4 py-3"
 					>
-						<div class="truncate text-xs font-medium text-ink-gray-5" :title="type">
+						<span class="truncate text-sm font-medium text-ink-gray-8" :title="type">
 							{{ __(type) }}
-						</div>
-						<div class="mt-1 text-2xl font-semibold text-ink-gray-9">
+						</span>
+						<span class="shrink-0 text-sm text-ink-gray-6">
 							{{ formatNumber(bal.balance_leaves, 1) }}
-						</div>
-						<div class="text-xs text-ink-gray-5">
 							{{ __("of {0} allocated", [formatNumber(bal.allocated_leaves, 1)]) }}
-						</div>
-					</div>
-				</div>
+						</span>
+					</li>
+				</ul>
 			</section>
 
 			<!-- Calendar -->
@@ -114,14 +111,14 @@ async function withdraw(leave) {
 
 			<!-- Upcoming -->
 			<section v-if="upcomingLeaves.length">
-				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
+				<h3 class="mb-2 text-base font-medium text-ink-gray-9">
 					{{ __("Upcoming leaves") }}
 				</h3>
-				<ul class="space-y-2">
+				<ul class="divide-y divide-outline-gray-1">
 					<li
 						v-for="leave in upcomingLeaves"
 						:key="leave.name"
-						class="flex items-center justify-between gap-3 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] px-3 py-2.5"
+						class="flex items-center justify-between gap-3 py-3"
 					>
 						<div class="min-w-0">
 							<div class="truncate text-sm font-medium text-ink-gray-9">
@@ -138,7 +135,7 @@ async function withdraw(leave) {
 
 			<!-- History -->
 			<section>
-				<h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
+				<h3 class="mb-2 text-base font-medium text-ink-gray-9">
 					{{ __("My requests") }}
 				</h3>
 				<div
@@ -153,11 +150,11 @@ async function withdraw(leave) {
 					:title="__('No leave requests')"
 					:description="__('Request leave to see it here.')"
 				/>
-				<ul v-else class="space-y-2">
+				<ul v-else class="divide-y divide-outline-gray-1">
 					<li
 						v-for="leave in leaves"
 						:key="leave.name"
-						class="flex items-center justify-between gap-3 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] px-3 py-2.5"
+						class="flex items-center justify-between gap-3 py-3"
 					>
 						<div class="min-w-0">
 							<div class="truncate text-sm font-medium text-ink-gray-9">

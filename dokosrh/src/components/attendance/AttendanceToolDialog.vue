@@ -92,8 +92,8 @@ async function submit() {
 </script>
 
 <template>
-	<Dialog v-model="open" :options="{ title: __('Mark attendance'), size: '2xl' }">
-		<template #body-content>
+	<Dialog v-model="open" :title="__('Mark attendance')" size="2xl">
+		<template #default>
 			<div class="space-y-4">
 				<div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
 					<FormControl type="date" :label="__('Date')" v-model="form.date" />

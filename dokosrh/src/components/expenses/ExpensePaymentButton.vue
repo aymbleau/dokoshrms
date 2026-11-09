@@ -50,8 +50,8 @@ async function pay() {
 		variant="outline" @click.stop="showDialog" @keydown.stop>
 		{{ __("Mark as paid") }}
 	</Button>
-	<Dialog v-model="open" :options="{ title: __('Record expense claim payment') }">
-		<template #body-content>
+	<Dialog v-model="open" :title="__('Record expense claim payment')">
+		<template #default>
 			<div class="space-y-4">
 				<p v-if="details.loading" class="text-sm text-ink-gray-5">{{ __('Loading…') }}</p>
 				<template v-else-if="details.data">

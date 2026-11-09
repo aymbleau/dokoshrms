@@ -1,7 +1,9 @@
 <script setup>
 import { computed } from "vue";
 import { useRouter } from "vue-router";
-import { Button, Card, FeatherIcon, createResource } from "frappe-ui";
+import { Button, createResource } from "frappe-ui";
+import AppIcon from "@/components/AppIcon.vue";
+import AppCard from "@/components/AppCard.vue";
 import { BAvatar, BBadge } from "dokos-ui";
 
 import StatusBadge from "@/components/StatusBadge.vue";
@@ -209,7 +211,7 @@ const reload = () => {
 				{{ __("Open LMS") }}
 
 				<template #suffix>
-					<FeatherIcon name="external-link" class="h-4 w-4" />
+					<AppIcon name="external-link" class="h-4 w-4" />
 				</template>
 			</Button>
 		</div>
@@ -221,7 +223,7 @@ const reload = () => {
 		<div class="grid gap-5 xl:grid-cols-[1.6fr_1fr]">
 			<!-- PROCHAINE SESSION -->
 
-			<Card
+			<AppCard
 				v-if="featuredEvent"
 				class="cursor-pointer overflow-hidden !rounded-2xl transition hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
 				role="button"
@@ -287,7 +289,7 @@ const reload = () => {
 							<div class="mt-4 grid gap-3 sm:grid-cols-2">
 								<div class="flex items-center gap-3">
 									<div class="rounded-lg bg-gray-50 p-2 text-gray-500">
-										<FeatherIcon name="clock" class="h-4 w-4" />
+										<AppIcon name="clock" class="h-4 w-4" />
 									</div>
 
 									<div>
@@ -305,7 +307,7 @@ const reload = () => {
 
 								<div class="flex items-center gap-3">
 									<div class="rounded-lg bg-gray-50 p-2 text-gray-500">
-										<FeatherIcon
+										<AppIcon
 											:name="eventModeIcon(featuredEvent.delivery_mode)"
 											class="h-4 w-4"
 										/>
@@ -359,7 +361,7 @@ const reload = () => {
 									v-if="featuredEvent.has_certificate"
 									class="flex items-center gap-1.5 text-xs font-medium text-green-600"
 								>
-									<FeatherIcon name="award" class="h-4 w-4" />
+									<AppIcon name="award" class="h-4 w-4" />
 
 									{{ __("Certificate") }}
 								</div>
@@ -374,18 +376,18 @@ const reload = () => {
 									{{ __("View attendees") }}
 
 									<template #suffix>
-										<FeatherIcon name="arrow-right" class="h-4 w-4" />
+									<AppIcon name="arrow-right" class="h-4 w-4" />
 									</template>
 								</Button>
 							</div>
 						</div>
 					</div>
 				</div>
-			</Card>
+			</AppCard>
 
 			<!-- À SURVEILLER -->
 
-			<Card class="overflow-hidden !rounded-2xl">
+			<AppCard class="overflow-hidden !rounded-2xl">
 				<div class="border-b border-gray-100 px-5 py-4">
 					<p class="text-xs font-semibold uppercase tracking-wider text-orange-600">
 						{{ __("Watchlist") }}
@@ -405,7 +407,7 @@ const reload = () => {
 						@click="router.push(item.route)"
 					>
 						<div class="mt-0.5" :class="item.iconClass">
-							<FeatherIcon :name="item.icon" class="h-4 w-4" />
+							<AppIcon :name="item.icon" class="h-4 w-4" />
 						</div>
 
 						<div class="min-w-0 flex-1">
@@ -419,20 +421,20 @@ const reload = () => {
 							</p>
 						</div>
 
-						<FeatherIcon
+						<AppIcon
 							name="arrow-right"
 							class="mt-1 h-4 w-4 shrink-0 text-gray-300"
 						/>
 					</button>
 				</div>
-			</Card>
+			</AppCard>
 		</div>
 
 		<!-- ================================================= -->
 		<!-- À PLANIFIER -->
 		<!-- ================================================= -->
 
-		<Card class="overflow-hidden !rounded-2xl">
+		<AppCard class="overflow-hidden !rounded-2xl">
 			<div
 				class="flex items-center justify-between border-b border-gray-100 px-5 py-4 sm:px-6"
 			>
@@ -450,7 +452,7 @@ const reload = () => {
 					{{ __("View all requests") }}
 
 					<template #suffix>
-						<FeatherIcon name="arrow-right" class="h-4 w-4" />
+									<AppIcon name="arrow-right" class="h-4 w-4" />
 					</template>
 				</Button>
 			</div>
@@ -489,7 +491,7 @@ const reload = () => {
 						size="sm"
 						@click.stop="openTrainingRequest(request)"
 					>
-						<FeatherIcon name="arrow-right" class="h-4 w-4" />
+									<AppIcon name="arrow-right" class="h-4 w-4" />
 					</Button>
 				</div>
 			</div>
@@ -500,7 +502,7 @@ const reload = () => {
 			>
 				{{ __("No requests to schedule.") }}
 			</div>
-		</Card>
+		</AppCard>
 
 		<!-- ================================================= -->
 		<!-- PLANNING + BUDGET -->
@@ -509,7 +511,7 @@ const reload = () => {
 		<div class="grid gap-5 lg:grid-cols-2">
 			<!-- PLANNING -->
 
-			<Card class="overflow-hidden !rounded-2xl">
+			<AppCard class="overflow-hidden !rounded-2xl">
 				<div class="border-b border-gray-100 px-5 py-4">
 					<p class="text-xs font-semibold uppercase tracking-wider text-gray-400">
 						{{ __("Schedule") }}
@@ -560,7 +562,7 @@ const reload = () => {
 							{{ __("participants") }}
 						</span>
 
-						<FeatherIcon name="arrow-right" class="h-4 w-4 shrink-0 text-gray-400" />
+						<AppIcon name="arrow-right" class="h-4 w-4 shrink-0 text-gray-400" />
 					</div>
 				</div>
 
@@ -570,11 +572,11 @@ const reload = () => {
 				>
 					{{ __("No upcoming sessions.") }}
 				</div>
-			</Card>
+			</AppCard>
 
 			<!-- BUDGET -->
 
-			<Card
+			<AppCard
 				class="cursor-pointer overflow-hidden !rounded-2xl transition hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
 				role="button"
 				tabindex="0"
@@ -656,12 +658,12 @@ const reload = () => {
 							{{ __("View plans") }}
 
 							<template #suffix>
-								<FeatherIcon name="arrow-right" class="h-4 w-4" />
+								<AppIcon name="arrow-right" class="h-4 w-4" />
 							</template>
 						</Button>
 					</div>
 				</div>
-			</Card>
+			</AppCard>
 		</div>
 	</div>
 </template>

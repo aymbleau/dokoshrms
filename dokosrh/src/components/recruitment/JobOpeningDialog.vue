@@ -77,9 +77,9 @@ async function submit() {
 <template>
 	<Dialog
 		v-model="open"
-		:options="{ title: isEdit ? __('Edit job opening') : __('New job opening'), size: '2xl' }"
+		:title="isEdit ? __('Edit job opening') : __('New job opening')" size="2xl"
 	>
-		<template #body-content>
+		<template #default>
 			<div class="space-y-4">
 				<FormControl :label="__('Job title')" v-model="form.job_title" />
 				<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">

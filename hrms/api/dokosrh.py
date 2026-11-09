@@ -2834,6 +2834,15 @@ def _child_table_descriptors(meta, doc=None) -> list[dict]:
 		if doc:
 			for child in doc.get(df.fieldname) or []:
 				rows.append({fn: child.get(fn) for fn in colnames})
+		table_defaults = {}
+		if meta.name == "Expense Claim Type" and df.fieldname == "accounts":
+			company = frappe.defaults.get_user_default("Company")
+			if company and frappe.has_permission("Company", ptype="read", doc=company):
+				table_defaults["company"] = company
+				default_account = frappe.db.get_value("Company", company, "default_expense_account")
+				if default_account:
+					table_defaults["default_account"] = default_account
+
 		tables.append(
 			{
 				"fieldname": df.fieldname,
@@ -2843,9 +2852,80 @@ def _child_table_descriptors(meta, doc=None) -> list[dict]:
 				"read_only": bool(cint(df.read_only) or df.permlevel),
 				"columns": columns,
 				"rows": rows,
+				"defaults": table_defaults,
 			}
 		)
 	return tables
+
+
+@frappe.whitelist()
+def get_expense_claim_type_account_settings() -> dict[str, list[dict]]:
+	"""Return each readable expense type's accounting and tax setup by company."""
+	_assert_area_doctype("Expense Claim Type", _AREA_FORM_DOCTYPES, "read")
+
+	expense_types = frappe.get_list("Expense Claim Type", pluck="name")
+	if not expense_types:
+		return {}
+
+	accounts = frappe.get_all(
+		"Expense Claim Account",
+		filters={
+			"parenttype": "Expense Claim Type",
+			"parentfield": "accounts",
+			"parent": ["in", expense_types],
+		},
+		fields=["parent", "company", "default_account", "tax_template"],
+		order_by="parent asc, company asc",
+	)
+
+	result = {expense_type: [] for expense_type in expense_types}
+	for account in accounts:
+		result[account.parent].append(
+			{
+				"company": account.company,
+				"default_account": account.default_account,
+				"tax_template": account.tax_template,
+			}
+		)
+	return result
+
+
+@frappe.whitelist()
+def search_expense_claim_tax_templates(
+	doctype: str, txt: str = "", filters: dict | str | None = None
+) -> list[dict]:
+	"""Search purchase-tax templates for a company from the HR expense-type editor.
+
+	HR roles can write Expense Claim Type but do not have direct read permission on
+	Purchase Taxes and Charges Template. Keep this narrow lookup behind the parent
+	doctype's write permission and only return templates for the selected company.
+	"""
+	if doctype != "Purchase Taxes and Charges Template":
+		raise frappe.PermissionError
+	_assert_area_doctype("Expense Claim Type", _AREA_FORM_DOCTYPES, "write")
+	if isinstance(filters, str):
+		filters = frappe.parse_json(filters)
+	company = filters.get("company") if isinstance(filters, dict) else None
+	if not company or not frappe.has_permission("Company", ptype="read", doc=company):
+		return []
+
+	pattern = f"%{txt.strip()}%" if txt and txt.strip() else None
+	query = {
+		"filters": {"company": company, "disabled": 0},
+		"fields": ["name", "title"],
+		"order_by": "title asc",
+		"limit": 50,
+	}
+	if pattern:
+		query["or_filters"] = [
+			["name", "like", pattern],
+			["title", "like", pattern],
+		]
+
+	return [
+		{"value": template.name, "description": template.title}
+		for template in frappe.get_all("Purchase Taxes and Charges Template", **query)
+	]
 
 
 @frappe.whitelist()
@@ -3017,6 +3097,10 @@ def save_area_doc(
 		)
 
 	for fieldname, value in values.items():
+		# Approval decisions must use approve_request/reject_request so the
+		# approval field and document lifecycle (docstatus) change atomically.
+		if doctype == "Expense Claim" and fieldname == "approval_status":
+			continue
 		df = meta.get_field(fieldname)
 		if (
 			df
@@ -3040,6 +3124,19 @@ def save_area_doc(
 			}
 			if crow:
 				cleaned.append(crow)
+		if doctype == "Expense Claim Type" and table_fieldname == "accounts":
+			for row in cleaned:
+				tax_template = row.get("tax_template")
+				if not tax_template:
+					continue
+				template_company = frappe.db.get_value(
+					"Purchase Taxes and Charges Template", tax_template, "company"
+				)
+				if template_company != row.get("company"):
+					frappe.throw(
+						frappe._("The tax template must belong to the same company as the expense account."),
+						frappe.ValidationError,
+					)
 		doc.set(table_fieldname, cleaned)
 
 	if name:
@@ -3279,6 +3376,77 @@ def get_expenses_summary() -> dict:
 		"advances_this_month": advances_this_month,
 		"travel_pending": travel_pending,
 	}
+
+
+@frappe.whitelist()
+def get_expense_claims_admin(
+	filters: list | dict | str | None = None,
+	or_filters: list | dict | str | None = None,
+	order_by: str | None = None,
+	limit_start: int | str = 0,
+	limit_page_length: int | str = 100,
+) -> list[dict]:
+	"""List all expense claims for the HR area, independent of row-level user permissions.
+
+	The endpoint is restricted to HR roles and uses the same server-side filters and
+	ordering as frappe.client.get_list. The generic list endpoint can silently scope
+	claims to a user's company or employee permissions, while HR is expected to see
+	them globally.
+	"""
+	_assert_hr_area()
+
+	if isinstance(filters, str):
+		filters = frappe.parse_json(filters)
+	if isinstance(or_filters, str):
+		or_filters = frappe.parse_json(or_filters)
+	filters = filters or []
+	or_filters = or_filters or []
+
+	meta = frappe.get_meta("Expense Claim")
+	valid_fields = {field.fieldname for field in meta.fields}
+	valid_fields.update({"name", "owner", "creation", "modified", "docstatus", "idx"})
+
+	def validate_filter_fields(filter_set: list | dict) -> None:
+		if isinstance(filter_set, dict):
+			fields = filter_set.keys()
+		elif isinstance(filter_set, list):
+			fields = [row[0] for row in filter_set if isinstance(row, (list, tuple)) and row]
+		else:
+			frappe.throw(frappe._("Invalid expense claim filters."), frappe.ValidationError)
+
+		if any(field not in valid_fields for field in fields):
+			frappe.throw(frappe._("Invalid expense claim filter field."), frappe.ValidationError)
+
+	validate_filter_fields(filters)
+	validate_filter_fields(or_filters)
+
+	order_fields = {"employee_name", "posting_date", "total_claimed_amount", "status", "approval_status"}
+	order_parts = (order_by or "posting_date desc").strip().split()
+	order_field = order_parts[0].strip("`").split(".")[-1]
+	order_direction = order_parts[1].lower() if len(order_parts) > 1 else "asc"
+	if order_field not in order_fields or order_direction not in {"asc", "desc"}:
+		order_field, order_direction = "posting_date", "desc"
+
+	return frappe.get_all(
+		"Expense Claim",
+		fields=[
+			"name",
+			"employee",
+			"employee_name",
+			"posting_date",
+			"total_claimed_amount",
+			"currency",
+			"status",
+			"approval_status",
+			"expense_approver",
+			"docstatus",
+		],
+		filters=filters,
+		or_filters=or_filters,
+		order_by=f"`tabExpense Claim`.`{order_field}` {order_direction}",
+		limit_start=max(0, cint(limit_start)),
+		limit_page_length=min(500, max(1, cint(limit_page_length) or 100)),
+	)
 
 
 @frappe.whitelist()

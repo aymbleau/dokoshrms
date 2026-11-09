@@ -136,11 +136,11 @@ const failed = computed(
 					:description="__('Nothing is waiting for your approval.')"
 				/>
 
-				<ul v-else class="space-y-2">
+				<ul v-else class="divide-y divide-outline-gray-1">
 					<li
 						v-for="item in approvals"
 						:key="`${item.doctype}:${item.name}`"
-						class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-outline-gray-2 px-3 py-2.5 transition hover:bg-surface-gray-2 focus-visible:bg-surface-gray-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+						class="flex flex-wrap items-center justify-between gap-3 py-3 transition-colors hover:bg-surface-gray-1 focus-visible:bg-surface-gray-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 						role="button"
 						tabindex="0"
 						:aria-label="__('Open {0} for {1}', [__(item.doctype), item.employee_name])"
