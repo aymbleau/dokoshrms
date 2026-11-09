@@ -29,6 +29,10 @@ const status = computed(() => {
 	const fieldname = props.view.hero?.status;
 	return fieldname ? props.values[fieldname] : null;
 });
+const approvalStatus = computed(() => {
+	if (props.record.doctype !== "Expense Claim") return null;
+	return props.values.approval_status || null;
+});
 
 // Draft / Cancelled are docstatus, not a status field — surface them separately
 // so a submitted document never looks editable.
@@ -60,10 +64,26 @@ const docstatusTheme = computed(
 			</div>
 
 			<div class="flex flex-wrap items-center gap-2">
-				<StatusBadge v-if="status" :status="String(status)" :doctype="record.doctype" />
-				<BBadge v-if="docstatusLabel" :theme="docstatusTheme" variant="subtle">
-					{{ docstatusLabel }}
-				</BBadge>
+				<template v-if="record.doctype === 'Expense Claim'">
+					<span v-if="status" class="inline-flex items-center gap-1.5">
+						<span class="text-xs text-ink-gray-5">{{ __('Statut :') }}</span>
+						<StatusBadge :status="String(status)" :doctype="record.doctype" />
+					</span>
+					<span v-if="approvalStatus" class="inline-flex items-center gap-1.5">
+						<span class="text-xs text-ink-gray-5">{{ __('Validation :') }}</span>
+						<StatusBadge :status="String(approvalStatus)" :doctype="record.doctype" />
+					</span>
+					<span v-if="docstatusLabel" class="inline-flex items-center gap-1.5">
+						<span class="text-xs text-ink-gray-5">{{ __('Comptable :') }}</span>
+						<BBadge :theme="docstatusTheme" variant="subtle">{{ docstatusLabel }}</BBadge>
+					</span>
+				</template>
+				<template v-else>
+					<StatusBadge v-if="status" :status="String(status)" :doctype="record.doctype" />
+					<BBadge v-if="docstatusLabel" :theme="docstatusTheme" variant="subtle">
+						{{ docstatusLabel }}
+					</BBadge>
+				</template>
 			</div>
 		</div>
 

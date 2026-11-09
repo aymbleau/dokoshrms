@@ -3017,6 +3017,10 @@ def save_area_doc(
 		)
 
 	for fieldname, value in values.items():
+		# Approval decisions must use approve_request/reject_request so the
+		# approval field and document lifecycle (docstatus) change atomically.
+		if doctype == "Expense Claim" and fieldname == "approval_status":
+			continue
 		df = meta.get_field(fieldname)
 		if (
 			df
@@ -3279,6 +3283,77 @@ def get_expenses_summary() -> dict:
 		"advances_this_month": advances_this_month,
 		"travel_pending": travel_pending,
 	}
+
+
+@frappe.whitelist()
+def get_expense_claims_admin(
+	filters: list | dict | str | None = None,
+	or_filters: list | dict | str | None = None,
+	order_by: str | None = None,
+	limit_start: int | str = 0,
+	limit_page_length: int | str = 100,
+) -> list[dict]:
+	"""List all expense claims for the HR area, independent of row-level user permissions.
+
+	The endpoint is restricted to HR roles and uses the same server-side filters and
+	ordering as frappe.client.get_list. The generic list endpoint can silently scope
+	claims to a user's company or employee permissions, while HR is expected to see
+	them globally.
+	"""
+	_assert_hr_area()
+
+	if isinstance(filters, str):
+		filters = frappe.parse_json(filters)
+	if isinstance(or_filters, str):
+		or_filters = frappe.parse_json(or_filters)
+	filters = filters or []
+	or_filters = or_filters or []
+
+	meta = frappe.get_meta("Expense Claim")
+	valid_fields = {field.fieldname for field in meta.fields}
+	valid_fields.update({"name", "owner", "creation", "modified", "docstatus", "idx"})
+
+	def validate_filter_fields(filter_set: list | dict) -> None:
+		if isinstance(filter_set, dict):
+			fields = filter_set.keys()
+		elif isinstance(filter_set, list):
+			fields = [row[0] for row in filter_set if isinstance(row, (list, tuple)) and row]
+		else:
+			frappe.throw(frappe._("Invalid expense claim filters."), frappe.ValidationError)
+
+		if any(field not in valid_fields for field in fields):
+			frappe.throw(frappe._("Invalid expense claim filter field."), frappe.ValidationError)
+
+	validate_filter_fields(filters)
+	validate_filter_fields(or_filters)
+
+	order_fields = {"employee_name", "posting_date", "total_claimed_amount", "status", "approval_status"}
+	order_parts = (order_by or "posting_date desc").strip().split()
+	order_field = order_parts[0].strip("`").split(".")[-1]
+	order_direction = order_parts[1].lower() if len(order_parts) > 1 else "asc"
+	if order_field not in order_fields or order_direction not in {"asc", "desc"}:
+		order_field, order_direction = "posting_date", "desc"
+
+	return frappe.get_all(
+		"Expense Claim",
+		fields=[
+			"name",
+			"employee",
+			"employee_name",
+			"posting_date",
+			"total_claimed_amount",
+			"currency",
+			"status",
+			"approval_status",
+			"expense_approver",
+			"docstatus",
+		],
+		filters=filters,
+		or_filters=or_filters,
+		order_by=f"`tabExpense Claim`.`{order_field}` {order_direction}",
+		limit_start=max(0, cint(limit_start)),
+		limit_page_length=min(500, max(1, cint(limit_page_length) or 100)),
+	)
 
 
 @frappe.whitelist()

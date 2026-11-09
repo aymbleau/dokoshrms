@@ -21,6 +21,7 @@ const props = defineProps({
 	saving: { type: Boolean, default: false },
 	error: { type: String, default: "" },
 	statusField: { type: String, default: "" },
+	lockedFields: { type: Array, default: () => [] },
 	// Section columns on wide screens. The record page gives us two thirds of the
 	// width, the Employee file the whole of it.
 	columns: { type: Number, default: 2 },
@@ -115,6 +116,7 @@ defineExpose({ isDirty });
 				:section="section"
 				:record="record"
 				:status-field="statusField"
+				:locked-fields="lockedFields"
 				:editable="editable"
 				:editing="editing === section.key"
 				:saving="saving"

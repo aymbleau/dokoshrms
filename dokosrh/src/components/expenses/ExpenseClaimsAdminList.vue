@@ -12,8 +12,8 @@
 // recordRoute, format) and the StatusBadge pill.
 import { ref, computed, watch, onMounted } from "vue";
 import { useRouter } from "vue-router";
-import { createListResource, FormControl } from "frappe-ui";
-import { Search } from "lucide-vue-next";
+import { createListResource, FormControl, toast } from "frappe-ui";
+import { Check, Eye, Search, X } from "lucide-vue-next";
 import {
 	List,
 	ListCell,
@@ -32,6 +32,8 @@ import { fetchListViewFields, isSchemaLoading, listViewFields } from "@/data/lis
 import { activeFilterCount, toFrappeFilters, toSearchFilters } from "@/utils/listFilters";
 import { detailRoute } from "@/utils/recordRoute";
 import { formatDate, formatAmount, formatNumber } from "@/utils/format";
+import { session } from "@/data/session";
+import { approveRequest, rejectRequest } from "@/data/requests";
 
 const props = defineProps({
 	config: { type: Object, required: true },
@@ -46,6 +48,7 @@ const validationFilter = ref("all");
 const employeeFilter = ref("all");
 // Generic rows, edited in the ListFilter popover.
 const filterRows = ref([]);
+const busy = ref(null);
 // null field = the tab's configured order; a column click overrides it.
 const sort = ref({ field: null, direction: "desc" });
 
@@ -110,6 +113,7 @@ const listFields = (config) => [...new Set([...(config.fields || ["name"]), "doc
 
 const list = createListResource({
 	doctype: props.config.doctype,
+	url: "hrms.api.dokosrh.get_expense_claims_admin",
 	fields: listFields(props.config),
 	filters: queryFilters.value,
 	orFilters: searchFilters.value,
@@ -120,6 +124,9 @@ const list = createListResource({
 
 const rows = computed(() => list.data || []);
 const columns = computed(() => props.config.columns || [{ key: "name", label: __("Name") }]);
+const canDecideClaims = computed(
+	() => session.roles.includes("HR Manager"),
+);
 
 function runQuery() {
 	list.doctype = props.config.doctype;
@@ -128,7 +135,7 @@ function runQuery() {
 	list.orFilters = searchFilters.value;
 	list.orderBy = orderBy.value;
 	list.start = 0;
-	list.reload();
+	return list.reload();
 }
 
 watch([queryFilters, searchFilters, orderBy], runQuery);
@@ -173,6 +180,30 @@ function toggleSort(col) {
 
 function openRow(row) {
 	router.push(detailRoute(props.config.doctype, row.name));
+}
+
+function canDecide(row) {
+	return (
+		canDecideClaims.value &&
+		row.docstatus === 0 &&
+		!!row.expense_approver &&
+		["Draft", "Approved"].includes(row.approval_status)
+	);
+}
+
+async function decide(row, approve) {
+	if (!canDecide(row)) return;
+	busy.value = row.name;
+	const action = approve ? approveRequest : rejectRequest;
+	try {
+		await action.submit({ doctype: "Expense Claim", name: row.name });
+		toast.success(approve ? __("Approved") : __("Rejected"));
+		await runQuery();
+	} catch (e) {
+		toast.error(action.error?.messages?.[0] || e?.message || __("Action failed"));
+	} finally {
+		busy.value = null;
+	}
 }
 
 function cellValue(row, col) {
@@ -245,10 +276,10 @@ function cellValue(row, col) {
 		</div>
 
 		<p aria-live="polite" class="sr-only">
-			{{ list.loading ? __("Loading…") : __("{0} records shown", [rows.length]) }}
+			{{ list.list.loading ? __("Loading…") : __("{0} records shown", [rows.length]) }}
 		</p>
 
-		<div v-if="list.loading && !rows.length" class="py-8 text-center text-ink-gray-5">
+		<div v-if="list.list.loading && !rows.length" class="py-8 text-center text-ink-gray-5">
 			{{ __("Loading…") }}
 		</div>
 		<AppEmptyState v-else-if="!rows.length && isNarrowed" icon="lucide-search-x" :title="__('No matching records')"
@@ -287,6 +318,38 @@ function cellValue(row, col) {
 								<span v-else>{{ cellValue(row, col) }}</span>
 							</ListCell>
 							<ListCell class="relative z-10">
+								<Button
+									variant="ghost"
+									:title="__('View details')"
+									:aria-label="__('View details for {0}', [row.employee_name || row.name])"
+									@click.stop="openRow(row)"
+								>
+									<Eye class="h-4 w-4" />
+								</Button>
+								<Button
+									v-if="canDecide(row)"
+									variant="ghost"
+									theme="green"
+									:title="row.approval_status === 'Approved' ? __('Finalize approval') : __('Approve')"
+									:aria-label="row.approval_status === 'Approved' ? __('Finalize approval for {0}', [row.name]) : __('Approve {0}', [row.name])"
+									:loading="busy === row.name"
+									:disabled="!!busy"
+									@click.stop="decide(row, true)"
+								>
+									<Check class="h-4 w-4" />
+								</Button>
+								<Button
+									v-if="canDecide(row)"
+									variant="ghost"
+									theme="red"
+									:title="__('Reject')"
+									:aria-label="__('Reject {0}', [row.name])"
+									:loading="busy === row.name"
+									:disabled="!!busy"
+									@click.stop="decide(row, false)"
+								>
+									<X class="h-4 w-4" />
+								</Button>
 								<ExpensePaymentButton :name="row.name" :status="row.status" :docstatus="row.docstatus"
 									:approval-status="row.approval_status" @paid="runQuery" />
 							</ListCell>
@@ -294,6 +357,12 @@ function cellValue(row, col) {
 					</ListRows>
 				</List>
 			</div>
+		</div>
+
+		<div v-if="list.hasNextPage" class="flex justify-center pt-2">
+			<Button variant="subtle" :loading="list.list.loading" @click="list.next()">
+				{{ __("Load more") }}
+			</Button>
 		</div>
 	</div>
 </template>

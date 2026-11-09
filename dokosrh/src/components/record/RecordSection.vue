@@ -22,6 +22,7 @@ const props = defineProps({
 	saving: { type: Boolean, default: false },
 	error: { type: String, default: "" },
 	statusField: { type: String, default: "" },
+	lockedFields: { type: Array, default: () => [] },
 });
 
 const emit = defineEmits(["edit", "cancel", "save"]);
@@ -46,7 +47,8 @@ const dirty = computed(() => Object.keys(draft).some((k) => draft[k] !== seed.va
 
 // A field is writable here only if the server says the caller may write it AND
 // the SPA has an editor for its fieldtype (Rating/Attach have none).
-const canWrite = (field) => field.editable && !field.read_only;
+const canWrite = (field) =>
+	field.editable && !field.read_only && !props.lockedFields.includes(field.fieldname);
 
 function startEditing() {
 	for (const key of Object.keys(draft)) delete draft[key];

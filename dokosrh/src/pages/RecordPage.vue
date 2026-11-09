@@ -397,6 +397,7 @@ watch(
 							:sections="sections"
 							:record="values"
 							:status-field="view.hero?.status || ''"
+							:locked-fields="doctype === 'Expense Claim' ? ['approval_status'] : []"
 							:editable="canEdit"
 							:editing="editing"
 							:saving="saving"
