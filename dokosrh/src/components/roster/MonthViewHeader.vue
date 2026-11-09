@@ -13,7 +13,7 @@
 		<div class="ml-auto space-x-2.5 flex">
 			<div v-for="[key, value] of visibleFilters" :key="key" class="w-40">
 				<FormControl
-					type="autocomplete"
+					type="combobox"
 					:placeholder="__(toTitleCase(key))"
 					:options="value.options"
 					v-model="value.model"
@@ -57,7 +57,7 @@ const emit = defineEmits<{
 const filters: {
 	[K in FilterField]: {
 		options: string[];
-		model?: { value: string } | null;
+		model: string | null;
 	};
 } = reactive({
 	company: { options: [], model: null },
@@ -75,8 +75,8 @@ const visibleFilters = computed(() =>
 watch(
 	() => filters.company.model,
 	(val) => {
-		if (val?.value && isPermitted("department"))
-			getFilterOptions("department", { company: val.value });
+		if (val && isPermitted("department"))
+			getFilterOptions("department", { company: val });
 		else {
 			filters.department.model = null;
 			filters.department.options = [];
@@ -87,16 +87,16 @@ watch(
 const departmentRoots = new Set<string>();
 
 watch(filters, (val) => {
-	const department = val.department.model?.value?.trim() || "";
+	const department = val.department.model?.trim() || "";
 	const isAllDepartments =
 	  /^(all departments|tous les départements)(\s*-\s*.+)?$/i.test(department);
 	const newFilters = {
-	  company: val.company.model?.value || "",
+	  company: val.company.model || "",
 	  department: isAllDepartments ? "" : department,
-	  branch: val.branch.model?.value || "",
-	  designation: val.designation.model?.value || "",
-	  shift_type: val.shift_type.model?.value || "",
-	  shift_location: val.shift_location.model?.value || "",
+	  branch: val.branch.model || "",
+	  designation: val.designation.model || "",
+	  shift_type: val.shift_type.model || "",
+	  shift_location: val.shift_location.model || "",
 	};
 	emit("updateFilters", newFilters);
 });
@@ -142,7 +142,7 @@ const getFilterOptions = (field: FilterField, listFilters: { company?: string } 
 				});
 			}
 			const value = field === "company" ? defaultCompany.data : "";
-			filters[field].model = { value };
+			filters[field].model = value || null;
 			filters[field].options = data.map((item) => item.name);
 		},
 		onError(error: { messages: string[] }) {
