@@ -12,6 +12,7 @@ import { BAutocomplete, BFrappeLink } from "dokos-ui";
 const props = defineProps({
 	field: { type: Object, required: true },
 	filters: { type: Object, default: null },
+	searchMethod: { type: String, default: "frappe.desk.search_link" },
 	description: { type: String, default: "" },
 });
 const model = defineModel();
@@ -63,7 +64,7 @@ const selectOptions = computed(() => {
 // suggestions. When filters are provided, drive a BAutocomplete ourselves and
 // keep the filters on every search.
 const filteredOptions = createResource({
-	url: "frappe.desk.search_link",
+	url: props.searchMethod,
 	method: "POST",
 	makeParams: (params) => ({
 		doctype: props.field.options,

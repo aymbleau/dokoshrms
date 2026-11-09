@@ -14,7 +14,10 @@ const props = defineProps({
 	// Display fields for each row; first is the primary label.
 	fields: { type: Array, default: () => ["name"] },
 	showExpenseTaxes: { type: Boolean, default: false },
+	childTableLabels: { type: Object, default: null },
+	childFieldLabels: { type: Object, default: null },
 	childFieldFilters: { type: Object, default: null },
+	childFieldSearchMethods: { type: Object, default: null },
 });
 
 const list = createListResource({
@@ -26,7 +29,7 @@ const list = createListResource({
 });
 const rows = computed(() => list.data || []);
 const expenseTaxes = createResource({
-	url: "hrms.api.dokosrh.get_expense_claim_type_tax_templates",
+	url: "hrms.api.dokosrh.get_expense_claim_type_account_settings",
 	auto: props.showExpenseTaxes,
 });
 
@@ -98,7 +101,8 @@ function label(row) {
 							:key="account.company"
 							class="truncate text-xs text-ink-gray-5"
 						>
-							{{ account.company }} ·
+							{{ account.company }} · {{ __("Compte") }}:
+							{{ account.default_account || "—" }} · {{ __("Taxes") }}:
 							{{ account.tax_template || __("Aucun modèle de taxes") }}
 						</p>
 						<p
@@ -134,7 +138,10 @@ function label(row) {
 			v-model="showDialog"
 			:doctype="doctype"
 			:name="editName"
+			:child-table-labels="childTableLabels"
+			:child-field-labels="childFieldLabels"
 			:child-field-filters="childFieldFilters"
+			:child-field-search-methods="childFieldSearchMethods"
 			@submitted="reload()"
 		/>
 	</div>

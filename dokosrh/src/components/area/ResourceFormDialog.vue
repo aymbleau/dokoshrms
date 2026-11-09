@@ -64,6 +64,18 @@ const props = defineProps({
 		type: Object,
 		default: null,
 	},
+	childFieldSearchMethods: {
+		type: Object,
+		default: null,
+	},
+	childTableLabels: {
+		type: Object,
+		default: null,
+	},
+	childFieldLabels: {
+		type: Object,
+		default: null,
+	},
 
 	fieldHelp: {
 		type: Object,
@@ -101,6 +113,14 @@ const scalarFields = computed(() =>
 const childTables = computed(() =>
 	schema.data?.child_tables || []
 );
+
+function childFieldDescriptor(field) {
+	return {
+		...field,
+		label: props.childFieldLabels?.[field.fieldname] || field.label,
+		read_only: props.readonly || field.read_only,
+	};
+}
 
 
 const saveDoc = createResource({
@@ -521,7 +541,7 @@ async function save() {
 					class="rounded-lg border border-outline-gray-2 p-3">
 
 					<legend class="px-1 text-sm font-semibold text-ink-gray-7">
-						{{ table.label }}
+						{{ childTableLabels?.[table.fieldname] || table.label }}
 					</legend>
 
 
@@ -529,14 +549,14 @@ async function save() {
 
 						<div class="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-3">
 
-							<ProfileFieldControl v-for="col in table.columns" :key="col.fieldname" :field="readonly
-									? {
-										...col,
-										read_only: true
-									}
-									: col
-								" v-model="row[col.fieldname]"
-								:filters="childFieldFilters?.[col.fieldname]?.(row, form)" />
+							<ProfileFieldControl
+								v-for="col in table.columns"
+								:key="col.fieldname"
+								:field="childFieldDescriptor(col)"
+								v-model="row[col.fieldname]"
+								:filters="childFieldFilters?.[col.fieldname]?.(row, form)"
+								:search-method="childFieldSearchMethods?.[col.fieldname]"
+							/>
 
 						</div>
 
