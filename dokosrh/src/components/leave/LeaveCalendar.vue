@@ -36,11 +36,17 @@ const holidays = createResource({
 
 const leavesMap = computed(() => {
 	const map = {};
+	const holidayDates = new Set(
+		(holidays.data || []).map((holiday) => dayjs(holiday.holiday_date).format("YYYY-MM-DD")),
+	);
 	for (const leave of myLeaves.data || []) {
 		let cursor = dayjs(leave.from_date);
 		const end = dayjs(leave.to_date);
 		while (cursor.isSameOrBefore(end, "day")) {
-			map[cursor.format("YYYY-MM-DD")] = leave;
+			const date = cursor.format("YYYY-MM-DD");
+			if (leave.include_holiday || !holidayDates.has(date)) {
+				map[date] = leave;
+			}
 			cursor = cursor.add(1, "day");
 		}
 	}
