@@ -111,7 +111,10 @@ const scalarFields = computed(() =>
 
 
 const childTables = computed(() =>
-	schema.data?.child_tables || []
+	(schema.data?.child_tables || []).filter(
+		(table) =>
+			!(props.doctype === "Expense Claim Type" && table.fieldname === "accounts"),
+	)
 );
 
 function childFieldDescriptor(field) {
@@ -320,12 +323,12 @@ watch(
 
 
 function blankRow(table) {
-	return Object.fromEntries(
-		table.columns.map((c) => [
-			c.fieldname,
-			null,
-		])
-	);
+	return {
+		...Object.fromEntries(
+			table.columns.map((c) => [c.fieldname, null])
+		),
+		...(table.defaults || {}),
+	};
 }
 
 
@@ -545,6 +548,22 @@ async function save() {
 					</legend>
 
 
+					<div
+						v-if="table.fieldname === 'accounts' && table.columns.length"
+						class="mb-2 flex items-end gap-2"
+					>
+						<div class="hidden flex-1 grid-cols-1 gap-2 sm:grid sm:grid-cols-3">
+							<div
+								v-for="col in table.columns"
+								:key="col.fieldname"
+								class="text-xs font-medium text-ink-gray-6"
+							>
+								{{ childFieldDescriptor(col).label }}
+							</div>
+						</div>
+						<div class="w-9 shrink-0" />
+					</div>
+
 					<div v-for="(row, idx) in childForms[table.fieldname]" :key="idx" class="mb-2 flex items-end gap-2">
 
 						<div class="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-3">
@@ -556,6 +575,7 @@ async function save() {
 								v-model="row[col.fieldname]"
 								:filters="childFieldFilters?.[col.fieldname]?.(row, form)"
 								:search-method="childFieldSearchMethods?.[col.fieldname]"
+								:hide-label-on-desktop="table.fieldname === 'accounts'"
 							/>
 
 						</div>

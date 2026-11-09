@@ -2807,6 +2807,15 @@ def _child_table_descriptors(meta, doc=None) -> list[dict]:
 		if doc:
 			for child in doc.get(df.fieldname) or []:
 				rows.append({fn: child.get(fn) for fn in colnames})
+		table_defaults = {}
+		if meta.name == "Expense Claim Type" and df.fieldname == "accounts":
+			company = frappe.defaults.get_user_default("Company")
+			if company and frappe.has_permission("Company", ptype="read", doc=company):
+				table_defaults["company"] = company
+				default_account = frappe.db.get_value("Company", company, "default_expense_account")
+				if default_account:
+					table_defaults["default_account"] = default_account
+
 		tables.append(
 			{
 				"fieldname": df.fieldname,
@@ -2816,6 +2825,7 @@ def _child_table_descriptors(meta, doc=None) -> list[dict]:
 				"read_only": bool(cint(df.read_only) or df.permlevel),
 				"columns": columns,
 				"rows": rows,
+				"defaults": table_defaults,
 			}
 		)
 	return tables
