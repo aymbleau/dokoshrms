@@ -1,20 +1,28 @@
 <script setup>
 // Renders a single settings field from a server field descriptor
 // ({ fieldname, label, fieldtype, options, reqd, read_only, value, display_only }), mapping
-// the Frappe fieldtype to a frappe-ui FormControl (or a dokos-ui BFrappeLink for
-// Link fields). Link fields given a `filters` prop render as a BAutocomplete
-// instead, because BFrappeLink cannot keep filters across its searches.
+// the Frappe fieldtype to a frappe-ui FormControl or a dokos-ui BAutocomplete
+// for searchable Link fields.
 // Two-way bound via v-model.
-import { computed, onMounted } from "vue";
+import { computed, onMounted, watch } from "vue";
 import { FormControl, createResource, debounce } from "frappe-ui";
-import { BAutocomplete, BFrappeLink } from "dokos-ui";
+import { BAutocomplete } from "dokos-ui";
 
 const props = defineProps({
 	field: { type: Object, required: true },
 	filters: { type: Object, default: null },
+	searchMethod: { type: String, default: "frappe.desk.search.search_link" },
 	description: { type: String, default: "" },
+	hideLabelOnDesktop: { type: Boolean, default: false },
 });
 const model = defineModel();
+const filterKey = computed(() => JSON.stringify(props.filters || {}));
+const companyNotSelected = computed(
+	() =>
+		!!props.filters &&
+		Object.prototype.hasOwnProperty.call(props.filters, "company") &&
+		!props.filters.company,
+);
 
 const isDisplayOnly = computed(() => !!props.field.display_only);
 
@@ -62,7 +70,7 @@ const selectOptions = computed(() => {
 // suggestions. When filters are provided, drive a BAutocomplete ourselves and
 // keep the filters on every search.
 const filteredOptions = createResource({
-	url: "frappe.desk.search_link",
+	url: props.searchMethod,
 	method: "POST",
 	makeParams: (params) => ({
 		doctype: props.field.options,
@@ -87,11 +95,35 @@ const searchFilteredOptions = debounce(
 	300,
 );
 
+function loadFilteredOptions(txt = model.value || "") {
+	filteredOptions.submit({ txt });
+}
+
 onMounted(() => {
-	if (props.field.fieldtype === "Link" && props.filters) {
-		filteredOptions.submit({ txt: "" });
+	if (props.field.fieldtype === "Link") {
+		loadFilteredOptions();
 	}
 });
+
+watch(filterKey, () => {
+	if (props.field.fieldtype === "Link") {
+		loadFilteredOptions();
+	}
+});
+
+watch(
+	() => model.value,
+	(value, previous) => {
+		if (
+			!previous &&
+			value &&
+			props.field.fieldtype === "Link" &&
+			props.filters
+		) {
+			loadFilteredOptions(value);
+		}
+	},
+);
 </script>
 
 <template>
@@ -103,23 +135,25 @@ onMounted(() => {
 				{{ field.value === null || field.value === undefined || field.value === '' ? '—' : field.value }}
 			</span>
 		</div>
-		<!-- Filtered Link field (with search) -->
-		<BAutocomplete
-			v-else-if="field.fieldtype === 'Link' && filters"
-			v-model="model"
-			:options="filteredOptions.data || []"
-			:placeholder="field.label"
-			:disabled="!!field.read_only"
-			@update:query="searchFilteredOptions"
-		/>
-		<!-- Regular Link field (non-filtered) -->
-		<BFrappeLink
-			v-else-if="field.fieldtype === 'Link'"
-			v-model="model"
-			:doctype="field.options"
-			:label="field.label"
-			:disabled="!!field.read_only"
-		/>
+		<!-- Link fields render as outlined selectors, including on blank child rows. -->
+		<div v-else-if="field.fieldtype === 'Link'" class="min-w-0">
+			<label
+				class="mb-1 block text-xs font-medium text-ink-gray-6"
+				:class="{ 'sm:hidden': hideLabelOnDesktop }"
+			>
+				{{ field.label }}
+			</label>
+			<BAutocomplete
+				v-model="model"
+				:options="filteredOptions.data || []"
+				:placeholder="companyNotSelected ? 'Choisir d’abord une société' : 'Choisir…'"
+				:disabled="!!field.read_only || companyNotSelected"
+				variant="outline"
+				size="md"
+				:aria-label="field.label"
+				@update:query="searchFilteredOptions"
+			/>
+		</div>
 		<!-- Standard form control for other field types -->
 		<FormControl
 			v-else

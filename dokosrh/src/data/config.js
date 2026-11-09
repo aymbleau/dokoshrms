@@ -65,14 +65,38 @@ export const configCategories = [
 		label: __("Dépenses"),
 		icon: Receipt,
 		title: __("Dépenses"),
-		description: __("Types de dépenses et catégories de frais des employés."),
+		description: __(
+			"Pour chaque société, associez un compte de charge et un modèle de taxes aux types de dépenses.",
+		),
 		sections: [
 			{
 				key: "expense-claim-type",
 				label: __("Types de dépenses"),
-				description: __("Catégories de dépenses disponibles dans les notes de frais."),
+				description: __(
+					"Catégories de dépenses et modèles de taxes associés à chaque entreprise.",
+				),
 				kind: "config-master",
 				doctype: "Expense Claim Type",
+				showExpenseTaxes: true,
+				childTableLabels: {
+					accounts: __("Comptabilité et taxes par société"),
+				},
+				childFieldLabels: {
+					company: __("Société"),
+					default_account: __("Compte de charge par défaut"),
+					tax_template: __("Modèle de taxes"),
+				},
+				childFieldFilters: {
+					default_account: (row, parent) => ({
+						is_group: 0,
+						root_type: parent.deferred_expense_account ? "Asset" : "Expense",
+						company: row.company,
+					}),
+					tax_template: (row) => ({ company: row.company }),
+				},
+				childFieldSearchMethods: {
+					tax_template: "hrms.api.dokosrh.search_expense_claim_tax_templates",
+				},
 			},
 		],
 	},
