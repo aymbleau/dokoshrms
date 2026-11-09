@@ -357,6 +357,7 @@ watch(
 				<List
 					class="min-w-max w-full list-row-px-3 text-sm"
 					:columns="columns.map(() => 'minmax(0, 1fr)')"
+					:row-height="56"
 				>
 					<ListHeader>
 						<ListHeaderCellSort

@@ -101,7 +101,7 @@ function openRow(row) {
 		/>
 
 		<div v-else class="overflow-x-auto">
-			<List class="min-w-max w-full list-row-px-3 text-sm" :columns="columns.map(() => 'minmax(0, 1fr)')">
+			<List class="min-w-max w-full list-row-px-3 text-sm" :columns="columns.map(() => 'minmax(0, 1fr)')" :row-height="56">
 				<ListHeader>
 					<ListHeaderCell v-for="col in columns" :key="col.key">{{ col.label }}</ListHeaderCell>
 				</ListHeader>
