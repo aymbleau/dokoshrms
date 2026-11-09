@@ -440,6 +440,14 @@ class TestLeaveApplication(HRMSTestSuite):
 	def test_overlap_with_half_day_2(self):
 		self._clear_roles()
 		# self._clear_applications()
+		# January 1 is a holiday in the company holiday list. Keep this test focused
+		# on overlapping applications by using a list without holidays.
+		no_holiday_list = make_holiday_list(
+			list_name="_Test No Holiday List for Half Day Overlap",
+			from_date="2013-01-01",
+			to_date="2013-01-05",
+			add_weekly_offs=False,
+		)
 
 		from frappe.utils.user import add_role
 
@@ -449,16 +457,17 @@ class TestLeaveApplication(HRMSTestSuite):
 
 		# make_allocation_record()
 
-		# leave from 1-5, no half day
-		application = self.get_application(self.leave_application)
-		application.insert()
+		with assign_holiday_list(no_holiday_list, "_Test Company"):
+			# leave from 1-5, no half day
+			application = self.get_application(self.leave_application)
+			application.insert()
 
-		# Apply again for a half day leave on 1st
-		application = self.get_application(self.leave_application)
-		application.half_day = 1
-		application.half_day_date = application.from_date
+			# Apply again for a half day leave on 1st
+			application = self.get_application(self.leave_application)
+			application.half_day = 1
+			application.half_day_date = application.from_date
 
-		self.assertRaises(OverlapError, application.insert)
+			self.assertRaises(OverlapError, application.insert)
 
 	def test_overlap_with_half_day_3(self):
 		self._clear_roles()
