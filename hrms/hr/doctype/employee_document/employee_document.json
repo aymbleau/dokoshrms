@@ -1,199 +1,84 @@
 {
  "actions": [],
- "autoname": "naming_series:",
- "creation": "2026-07-28 09:00:00.000000",
- "description": "One document held for an employee, on either the employee's side or the employer's side of the vault.",
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-11-04 17:04:08.507096",
  "doctype": "DocType",
+ "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "naming_series",
-  "employee",
-  "employee_name",
   "document_type",
-  "column_break_details",
-  "side",
-  "has_expiry",
-  "is_confidential",
-  "uploaded_by",
-  "section_file",
-  "file",
-  "section_validity",
-  "valid_from",
-  "column_break_validity",
-  "valid_until",
-  "section_notes",
-  "notes"
+  "attachment",
+  "document_number",
+  "expiry_date",
+  "column_break_status",
+  "status",
+  "due_date",
+  "remarks"
  ],
  "fields": [
-  {
-   "fieldname": "naming_series",
-   "fieldtype": "Select",
-   "label": "Series",
-   "options": "HR-DOC-.YYYY.-",
-   "reqd": 1
-  },
-  {
-   "fieldname": "employee",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "in_standard_filter": 1,
-   "label": "Employee",
-   "options": "Employee",
-   "reqd": 1
-  },
-  {
-   "fetch_from": "employee.employee_name",
-   "fieldname": "employee_name",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Employee Name",
-   "read_only": 1
-  },
   {
    "fieldname": "document_type",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "in_standard_filter": 1,
    "label": "Document Type",
    "options": "Employee Document Type",
    "reqd": 1
   },
   {
-   "fieldname": "column_break_details",
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "Attachment"
+  },
+  {
+   "fieldname": "document_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Document Number"
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date"
+  },
+  {
+   "fieldname": "column_break_status",
    "fieldtype": "Column Break"
   },
   {
-   "fetch_from": "document_type.side",
-   "fieldname": "side",
+   "default": "Pending",
+   "fieldname": "status",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "in_standard_filter": 1,
-   "label": "Side",
-   "options": "Employee\nEmployer",
-   "read_only": 1
-  },
-  {
-   "default": "0",
-   "fetch_from": "document_type.has_expiry",
-   "fieldname": "has_expiry",
-   "fieldtype": "Check",
-   "hidden": 1,
-   "label": "Has Expiry",
-   "read_only": 1
-  },
-  {
-   "default": "0",
-   "description": "Confidential documents are visible to HR Managers only.",
-   "fieldname": "is_confidential",
-   "fieldtype": "Check",
-   "in_standard_filter": 1,
-   "label": "Confidential"
-  },
-  {
-   "fieldname": "uploaded_by",
-   "fieldtype": "Link",
-   "label": "Uploaded By",
-   "options": "User",
-   "read_only": 1
-  },
-  {
-   "fieldname": "section_file",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "file",
-   "fieldtype": "Attach",
-   "label": "File",
+   "label": "Status",
+   "options": "Pending\nSubmitted\nVerified\nRejected",
    "reqd": 1
   },
   {
-   "fieldname": "section_validity",
-   "fieldtype": "Section Break",
-   "label": "Validity"
-  },
-  {
-   "fieldname": "valid_from",
+   "fieldname": "due_date",
    "fieldtype": "Date",
-   "label": "Valid From"
+   "label": "Due Date"
   },
   {
-   "fieldname": "column_break_validity",
-   "fieldtype": "Column Break"
-  },
-  {
-   "depends_on": "eval:doc.has_expiry",
-   "description": "Reported ahead of this date so the document can be renewed in time.",
-   "fieldname": "valid_until",
-   "fieldtype": "Date",
-   "in_list_view": 1,
-   "label": "Valid Until",
-   "mandatory_depends_on": "eval:doc.has_expiry"
-  },
-  {
-   "fieldname": "section_notes",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "notes",
+   "fieldname": "remarks",
    "fieldtype": "Small Text",
-   "label": "Notes"
+   "label": "Remarks"
   }
  ],
+ "grid_page_length": 50,
+ "istable": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-07-28 09:00:00.000000",
+ "modified": "2026-11-09 23:54:25.277702",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Employee Document",
  "owner": "Administrator",
- "permissions": [
-  {
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "System Manager",
-   "share": 1,
-   "write": 1
-  },
-  {
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "HR Manager",
-   "share": 1,
-   "write": 1
-  },
-  {
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "HR User",
-   "share": 1,
-   "write": 1
-  },
-  {
-   "create": 1,
-   "print": 1,
-   "read": 1,
-   "role": "Employee"
-  }
- ],
+ "permissions": [],
  "row_format": "Dynamic",
- "search_fields": "employee_name,document_type",
+ "rows_threshold_for_grid_search": 20,
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": [],
- "title_field": "employee_name",
- "track_changes": 1
+ "states": []
 }
