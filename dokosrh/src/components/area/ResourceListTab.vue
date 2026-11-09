@@ -31,6 +31,7 @@ import {
 import StatusBadge from "@/components/StatusBadge.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import ListFilter from "@/components/area/ListFilter.vue";
+import ProfileFieldControl from "@/components/profile/ProfileFieldControl.vue";
 import ResourceFormDialog from "@/components/area/ResourceFormDialog.vue";
 import { detailRoute, hasDetailPage } from "@/utils/recordRoute";
 import { fetchListViewFields, isSchemaLoading, listViewFields } from "@/data/listViewFields";
@@ -97,7 +98,20 @@ function getRouteFilters() {
     return filters;
 }
 
-const filterRows = ref(getRouteFilters());
+function getInitialFilters() {
+	const routeFilters = getRouteFilters();
+	const routeFields = new Set(routeFilters.map((filter) => filter.fieldname));
+	const configured = props.config.defaultFilters;
+	const defaults = typeof configured === "function" ? configured() : configured || [];
+	return [
+		...defaults
+			.filter((filter) => !routeFields.has(filter.fieldname))
+			.map((filter) => ({ ...filter })),
+		...routeFilters,
+	];
+}
+
+const filterRows = ref(getInitialFilters());
 
 // null field = the tab's configured order; a column click overrides it.
 const sort = ref({ field: null, direction: "desc" });
@@ -145,6 +159,64 @@ const filterFields = computed(() => {
 	);
 });
 
+const quickFilterFields = computed(() => {
+	const definitions = props.config.quickFilters || [];
+	return definitions
+		.map((definition) => {
+			const field = filterFields.value.find((item) => item.fieldname === definition.fieldname);
+			return field
+				? {
+					...field,
+					label: definition.label || field.label,
+					filterPlaceholder: definition.label || field.label,
+				}
+				: null;
+		})
+		.filter(Boolean);
+});
+
+function quickFilterValue(fieldname) {
+	return filterRows.value.find((row) => row.fieldname === fieldname)?.value ?? "";
+}
+
+function setQuickFilter(fieldname, value) {
+	const normalized = value?.value ?? value ?? "";
+	const index = filterRows.value.findIndex((row) => row.fieldname === fieldname);
+	if (normalized === "") {
+		if (index !== -1) filterRows.value.splice(index, 1);
+		return;
+	}
+	if (index === -1) {
+		filterRows.value.push({ fieldname, operator: "=", value: normalized });
+	} else {
+		filterRows.value[index] = { ...filterRows.value[index], operator: "=", value: normalized };
+	}
+}
+
+const sortFieldOptions = computed(() => {
+	const configured = props.config.sortFields;
+	const fields = configured?.length
+		? configured
+			.map((fieldname) => filterFields.value.find((field) => field.fieldname === fieldname))
+			.filter(Boolean)
+		: columns.value
+			.map((col) => filterFields.value.find((field) => field.fieldname === col.key))
+			.filter(Boolean);
+	return [
+		{ label: __('Default order'), value: '' },
+		...fields.map((field) => ({
+			label: field.label || field.fieldname,
+			value: field.fieldname,
+		})),
+	];
+});
+
+function setSortField(fieldname) {
+	sort.value = fieldname
+		? { field: fieldname, direction: sort.value.direction }
+		: { field: null, direction: 'desc' };
+}
+
 // Every trigger below funnels through ONE timer, so a tab switch — which changes
 // the doctype, the order AND the filters at once — still issues a single request.
 let queryTimer = null;
@@ -191,7 +263,7 @@ watch(
 		search.value = "";
 		fetchListViewFields(doctype);
 		scheduleQuery(0);
-		filterRows.value = getRouteFilters();
+		filterRows.value = getInitialFilters();
 	},
 );
 
@@ -281,7 +353,7 @@ function cellValue(row, col) {
 watch(
     () => route.query,
     (query) => {
-        filterRows.value = getRouteFilters();
+		filterRows.value = getInitialFilters();
         sort.value = { field: null, direction: "desc" };
         search.value = "";
 
@@ -311,16 +383,57 @@ watch(
 <template>
 	<div class="space-y-3">
 		<div class="flex flex-wrap items-center justify-between gap-2">
-			<div class="flex flex-wrap items-center gap-2">
-				<div role="search" class="w-56">
-					<FormControl v-model="search" type="text" :placeholder="__('Search…')"
+			<div class="flex flex-wrap items-end gap-2">
+				<div role="search" class="w-48">
+					<FormControl v-model="search" type="text" size="sm" :placeholder="__('Search…')"
 						:aria-label="__('Search this list')">
 						<template #prefix>
 							<Search class="h-4 w-4 text-ink-gray-5" />
 						</template>
 					</FormControl>
 				</div>
+				<div
+					v-for="field in quickFilterFields"
+					:key="field.fieldname"
+					class="w-32"
+				>
+					<span v-if="field.fieldtype === 'Date'" class="mb-1 block text-xs text-ink-gray-5">
+						{{ field.label }}
+					</span>
+					<ProfileFieldControl
+						:field="{ ...field, reqd: 0, read_only: 0 }"
+						:hide-label="field.fieldtype !== 'Link'"
+						:model-value="quickFilterValue(field.fieldname)"
+						@update:model-value="(value) => setQuickFilter(field.fieldname, value)"
+					/>
+				</div>
 				<ListFilter v-model="filterRows" :fields="filterFields" :loading="schemaLoading" />
+				<div v-if="config.allowFieldSort" class="w-32 shrink-0">
+					<FormControl
+						:model-value="sort.field || ''"
+						type="select"
+						size="sm"
+						:aria-label="__('Sort by')"
+						:placeholder="__('Sort by')"
+						:options="sortFieldOptions"
+						class="w-full"
+						@update:model-value="setSortField"
+					/>
+				</div>
+				<div v-if="config.allowFieldSort && sort.field" class="w-32 shrink-0">
+					<FormControl
+						v-model="sort.direction"
+						type="select"
+						size="sm"
+						:aria-label="__('Direction')"
+						:placeholder="__('Direction')"
+						:options="[
+							{ label: __('Ascending'), value: 'asc' },
+							{ label: __('Descending'), value: 'desc' },
+						]"
+						class="w-full"
+					/>
+				</div>
 				<Button v-if="isNarrowed" variant="ghost" @click="resetView">
 					{{ __("Reset") }}
 				</Button>

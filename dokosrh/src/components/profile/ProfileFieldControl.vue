@@ -13,6 +13,7 @@ const props = defineProps({
 	field: { type: Object, required: true },
 	filters: { type: Object, default: null },
 	description: { type: String, default: "" },
+	hideLabel: { type: Boolean, default: false },
 });
 const model = defineModel();
 
@@ -54,7 +55,9 @@ const selectOptions = computed(() => {
 		.map((o) => o.trim())
 		.filter((o) => o.length)
 		.map((o) => ({ label: __(o), value: o }));
-	return props.field.reqd ? opts : [{ label: "", value: "" }, ...opts];
+	return props.field.reqd
+		? opts
+		: [{ label: props.field.filterPlaceholder || "", value: "" }, ...opts];
 });
 
 // BFrappeLink drops its `filters` prop on every reload (mount and keystrokes),
@@ -109,6 +112,7 @@ onMounted(() => {
 			v-model="model"
 			:options="filteredOptions.data || []"
 			:placeholder="field.label"
+			:aria-label="field.label"
 			:disabled="!!field.read_only"
 			@update:query="searchFilteredOptions"
 		/>
@@ -125,7 +129,9 @@ onMounted(() => {
 			v-else
 			v-model="model"
 			:type="controlType"
-			:label="field.label"
+			:label="hideLabel ? undefined : field.label"
+			:aria-label="hideLabel ? field.label : undefined"
+			:placeholder="hideLabel ? field.label : undefined"
 			:options="field.fieldtype === 'Select' ? selectOptions : undefined"
 			:disabled="!!field.read_only"
 			:required="!!field.reqd"
