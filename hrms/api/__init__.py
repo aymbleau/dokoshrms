@@ -417,6 +417,23 @@ def get_leave_applications(
 		for application in applications:
 			application["workflow_state_field"] = workflow_state_field
 
+	# Expose only the holiday setting of types used by the permitted applications.
+	leave_types = {application["leave_type"] for application in applications if application.get("leave_type")}
+	include_holiday = (
+		dict(
+			frappe.get_all(
+				"Leave Type",
+				filters={"name": ("in", list(leave_types))},
+				fields=["name", "include_holiday"],
+				as_list=True,
+			)
+		)
+		if leave_types
+		else {}
+	)
+	for application in applications:
+		application["include_holiday"] = bool(include_holiday.get(application.get("leave_type")))
+
 	return applications
 
 

@@ -40,7 +40,9 @@ const leavesMap = computed(() => {
 		let cursor = dayjs(leave.from_date);
 		const end = dayjs(leave.to_date);
 		while (cursor.isSameOrBefore(end, "day")) {
-			map[cursor.format("YYYY-MM-DD")] = leave;
+			const key = cursor.format("YYYY-MM-DD");
+			// Holidays not deducted by this leave type keep their holiday display.
+			if (leave.include_holiday || !holidaysMap.value[key]) map[key] = leave;
 			cursor = cursor.add(1, "day");
 		}
 	}
