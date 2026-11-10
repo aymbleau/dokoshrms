@@ -28141,6 +28141,27 @@ msgstr "En congé"
 msgid "Celebrating"
 msgstr "Anniversaires du jour"
 
+msgid "Evaluate {0}"
+msgstr "Évaluer {0}"
+
+msgid "Your feedback"
+msgstr "Votre retour"
+
+msgid "Share your feedback about this training…"
+msgstr "Partagez votre retour sur cette formation…"
+
+msgid "Please enter your feedback."
+msgstr "Veuillez saisir votre retour."
+
+msgid "You did not participate in this training session."
+msgstr "Vous n’avez pas participé à cette session de formation."
+
+msgid "You have already submitted feedback for this training session."
+msgstr "Vous avez déjà envoyé votre retour pour cette session de formation."
+
+msgid "Feedback can only be submitted after the training session."
+msgstr "Le retour ne peut être envoyé qu’après la session de formation."
+
 msgid "Request pending"
 msgstr "Demande en attente"
 

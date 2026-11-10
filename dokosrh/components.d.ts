@@ -107,6 +107,7 @@ declare module 'vue' {
     StatusBadge: typeof import('./src/components/StatusBadge.vue')['default']
     TrainingDashboard: typeof import('./src/components/training/TrainingDashboard.vue')['default']
     TrainingEventDetail: typeof import('./src/components/training/TrainingEventDetail.vue')['default']
+    TrainingFeedbackDialog: typeof import('./src/components/training/TrainingFeedbackDialog.vue')['default']
     TrainingPlansBudgetTab: typeof import('./src/components/training/TrainingPlansBudgetTab.vue')['default']
     TrainingRequestDetail: typeof import('./src/components/training/TrainingRequestDetail.vue')['default']
     TrainingRequestDialog: typeof import('./src/components/training/TrainingRequestDialog.vue')['default']
