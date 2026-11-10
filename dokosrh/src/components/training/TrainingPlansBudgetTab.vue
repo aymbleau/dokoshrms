@@ -204,7 +204,7 @@ function onSubmitted() {
 			<AppCard
 				v-for="plan in rows"
 				:key="plan.name"
-				class="cursor-pointer overflow-hidden !rounded-2xl transition hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+				class="!bg-[var(--surface-white)] cursor-pointer overflow-hidden !rounded-2xl transition hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
 				role="button"
 				tabindex="0"
 				:aria-label="__('Open plan {0}', [plan.plan_name])"
@@ -216,7 +216,7 @@ function onSubmitted() {
 					<!-- IDENTITY -->
 
 					<div class="flex items-start justify-between gap-3">
-						<h3 class="min-w-0 truncate text-base font-semibold text-gray-900">
+						<h3 class="min-w-0 truncate text-base font-semibold text-ink-gray-9">
 							{{ plan.plan_name }}
 						</h3>
 
@@ -224,7 +224,7 @@ function onSubmitted() {
 					</div>
 
 					<p
-						class="mt-1 truncate text-xs text-gray-500"
+						class="mt-1 truncate text-xs text-ink-gray-5"
 						:class="{ 'opacity-70': isClosed(plan) }"
 					>
 						{{ [plan.fiscal_year, formatDateRange(plan.from_date, plan.to_date)].filter(Boolean).join(" · ") }}
@@ -233,11 +233,11 @@ function onSubmitted() {
 					<!-- ENVELOPE -->
 
 					<div class="mt-4">
-						<p class="text-xs uppercase tracking-wide text-gray-400">
+						<p class="text-xs uppercase tracking-wide text-ink-gray-5">
 							{{ __("Budget") }}
 						</p>
 
-						<p class="mt-0.5 text-xl font-bold tracking-tight text-gray-900">
+						<p class="mt-0.5 text-xl font-bold tracking-tight text-ink-gray-9">
 							{{ formatAmount(plan.total_budget, plan.currency) }}
 						</p>
 					</div>
@@ -247,21 +247,21 @@ function onSubmitted() {
 						:class="{ 'opacity-70': isClosed(plan) }"
 					>
 						<div>
-							<p class="text-xs text-gray-400">
+							<p class="text-xs text-ink-gray-5">
 								{{ __("Committed") }}
 							</p>
 
-							<p class="mt-0.5 truncate text-sm font-semibold text-gray-900">
+							<p class="mt-0.5 truncate text-sm font-semibold text-ink-gray-9">
 								{{ formatAmount(plan.committed_amount, plan.currency) }}
 							</p>
 						</div>
 
 						<div>
-							<p class="text-xs text-gray-400">
+							<p class="text-xs text-ink-gray-5">
 								{{ __("Spent") }}
 							</p>
 
-							<p class="mt-0.5 truncate text-sm font-semibold text-gray-900">
+							<p class="mt-0.5 truncate text-sm font-semibold text-ink-gray-9">
 								{{ formatAmount(plan.spent_amount, plan.currency) }}
 							</p>
 						</div>
@@ -271,7 +271,7 @@ function onSubmitted() {
 
 					<div class="mt-4" :class="{ 'opacity-70': isClosed(plan) }">
 						<div class="flex items-center justify-between gap-2">
-							<p class="text-xs text-gray-400">
+							<p class="text-xs text-ink-gray-5">
 								{{ __("Budget utilization") }}
 							</p>
 
@@ -283,13 +283,13 @@ function onSubmitted() {
 									{{ __("Close to limit") }}
 								</span>
 
-								<span class="text-sm font-semibold text-gray-900">
+								<span class="text-sm font-semibold text-ink-gray-9">
 									{{ utilizationPercent(plan) }}%
 								</span>
 							</div>
 						</div>
 
-						<div class="mt-1.5 h-2 overflow-hidden rounded-full bg-gray-100">
+						<div class="mt-1.5 h-2 overflow-hidden rounded-full bg-surface-gray-2">
 							<div
 								class="h-full rounded-full transition-all duration-700"
 								:class="barTheme(plan)"
@@ -302,17 +302,17 @@ function onSubmitted() {
 
 					<!-- REMAINING — the figure the card is built around -->
 
-					<div class="mt-4 border-t border-gray-100 pt-3">
+					<div class="mt-4 border-t border-outline-gray-1 pt-3">
 						<p
 							class="text-xs"
-							:class="isOver(plan) ? 'font-semibold text-red-600' : 'text-gray-400'"
+							:class="isOver(plan) ? 'font-semibold text-red-600' : 'text-ink-gray-5'"
 						>
 							{{ isOver(plan) ? __("Over budget") : __("Remaining") }}
 						</p>
 
 						<p
 							class="mt-1 text-2xl font-bold tracking-tight"
-							:class="isOver(plan) ? 'text-red-600' : 'text-gray-900'"
+							:class="isOver(plan) ? 'text-red-600' : 'text-ink-gray-9'"
 						>
 							{{ formatAmount(plan.remaining_budget, plan.currency) }}
 						</p>

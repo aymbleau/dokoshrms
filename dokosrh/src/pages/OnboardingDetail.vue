@@ -116,7 +116,7 @@ function safeDescription(html) {
 
 		<div v-else-if="onboarding.data" data-area="lifecycle" class="space-y-4 p-4">
 			<div
-				class="flex items-center justify-between rounded-xl border border-outline-gray-2 bg-white p-5"
+				class="flex items-center justify-between rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-5"
 			>
 				<div>
 					<p class="text-xl font-semibold text-ink-gray-9">
@@ -134,7 +134,7 @@ function safeDescription(html) {
 				/>
 			</div>
 
-			<div class="rounded-xl border border-outline-gray-2 bg-white p-5">
+			<div class="rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-5">
 				<h2 class="mb-3 font-semibold text-ink-gray-9">{{ __("Activities") }}</h2>
 
 				<div v-if="taskList.loading" class="py-6 text-center text-sm text-ink-gray-5">

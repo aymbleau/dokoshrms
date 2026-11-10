@@ -117,7 +117,7 @@ const cycles = computed(() => nineBox.data?.cycles || []);
 									>
 										<button
 											type="button"
-											class="w-full truncate rounded px-1 text-left text-xs text-ink-gray-8 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+											class="w-full truncate rounded px-1 text-left text-xs text-ink-gray-8 hover:bg-[var(--surface-white)] focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 											:aria-label="`${__('Open talent review for')} ${
 												review.employee_name
 											}`"

@@ -406,7 +406,7 @@ function durationLabel() {
 		<AppBackButton />
 
 		<!-- Main card -->
-		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
+		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-[var(--surface-white)]">
 			<!-- Card header -->
 			<div class="flex items-start justify-between gap-4 border-b border-outline-gray-2 p-4 sm:p-5">
 				<div class="flex items-start gap-3">
@@ -537,7 +537,7 @@ function durationLabel() {
 											<select
 												v-if="canManageRows"
 												:value="participant.attendance"
-												class="h-7 rounded border border-outline-gray-2 bg-white px-1.5 text-xs text-ink-gray-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+												class="h-7 rounded border border-outline-gray-2 bg-[var(--surface-white)] px-1.5 text-xs text-ink-gray-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 												:aria-label="__('Attendance')"
 												@change="setAttendance(participant, $event.target.value)"
 											>

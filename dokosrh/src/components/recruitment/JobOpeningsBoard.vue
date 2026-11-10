@@ -193,7 +193,7 @@ function openApplicants(opening) {
         <div v-if="
             jobOpenings.loading &&
             !jobOpenings.data
-        " class="rounded-xl border border-outline-gray-2 bg-white p-10 text-center">
+        " class="rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-10 text-center">
             <BriefcaseBusiness class="mx-auto h-8 w-8 text-ink-gray-4" />
 
             <p class="mt-3 text-sm text-ink-gray-5">
@@ -269,7 +269,7 @@ function openApplicants(opening) {
                         <button v-for="opening in openingsForStatus(
                             column.value,
                         )" :key="opening.name" type="button"
-                            class="group w-full rounded-xl border border-outline-gray-2 bg-white p-4 text-left shadow-sm transition hover:border-outline-gray-3 hover:shadow-md"
+                            class="group w-full rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-4 text-left shadow-sm transition hover:border-outline-gray-3 hover:shadow-md"
                             @click="
                                 openJobOpening(
                                     opening,

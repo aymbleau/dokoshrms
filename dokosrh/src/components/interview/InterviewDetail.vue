@@ -534,7 +534,7 @@ function initialsOf(name) {
 		<AppBackButton />
 
 		<!-- Main card -->
-		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
+		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-[var(--surface-white)]">
 			<!-- Card header -->
 			<div class="flex items-start justify-between gap-4 border-b border-outline-gray-2 p-4 sm:p-5">
 				<div class="flex items-start gap-3">
@@ -804,7 +804,7 @@ function initialsOf(name) {
 												? 'border-transparent bg-surface-green-7 text-white'
 												: round.status === 'Rejected'
 													? 'border-transparent bg-surface-red-7 text-white'
-													: 'border-outline-gray-3 bg-white text-ink-gray-5'
+													: 'border-outline-gray-3 bg-[var(--surface-white)] text-ink-gray-5'
 										"
 									>
 										<Check
@@ -862,7 +862,7 @@ function initialsOf(name) {
 													? 'border-transparent bg-surface-green-7 text-white'
 													: round.status === 'Rejected'
 														? 'border-transparent bg-surface-red-7 text-white'
-														: 'border-outline-gray-3 bg-white text-ink-gray-5'
+														: 'border-outline-gray-3 bg-[var(--surface-white)] text-ink-gray-5'
 										"
 									>
 										<Check

@@ -63,9 +63,9 @@
 							'border-l': colIdx,
 							'border-t': rowIdx,
 							'align-top': events.data?.[employee.name]?.[day.date],
-							'align-middle bg-blue-50':
+							'align-middle bg-surface-blue-1':
 								events.data?.[employee.name]?.[day.date]?.holiday,
-							'align-middle bg-pink-50':
+							'align-middle bg-surface-pink-1':
 								events.data?.[employee.name]?.[day.date]?.leave?.length,
 							'bg-surface-gray-2':
 								dropCell.employee === employee.name &&

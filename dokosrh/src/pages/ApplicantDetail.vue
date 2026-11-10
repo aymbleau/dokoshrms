@@ -728,7 +728,7 @@ function openInterview(interview) {
 		<div v-else-if="applicant.data" data-area="recruitment" class="space-y-4 p-4">
 			<!-- Candidate header -->
 
-			<div class="rounded-xl border border-outline-gray-2 bg-white p-5">
+			<div class="rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-5">
 				<div class="flex flex-wrap items-start justify-between gap-4">
 					<div class="flex items-center gap-4">
 						<div
@@ -835,7 +835,7 @@ function openInterview(interview) {
 
 				<!-- Documents -->
 
-				<div class="mt-5 rounded-xl border border-outline-gray-2 bg-white">
+				<div class="mt-5 rounded-xl border border-outline-gray-2 bg-[var(--surface-white)]">
 					<div
 						class="flex flex-col gap-3 border-b border-outline-gray-1 px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
 					>
@@ -947,7 +947,7 @@ function openInterview(interview) {
 
 				<div
 					v-if="currentOnboarding"
-					class="mt-5 rounded-lg border border-outline-gray-2 bg-white p-4"
+					class="mt-5 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4"
 				>
 					<div class="flex items-center justify-between">
 						<h2 class="text-sm font-semibold uppercase tracking-wide text-ink-gray-6">
@@ -1030,7 +1030,7 @@ function openInterview(interview) {
 
 			<!-- Interview timeline -->
 
-			<div class="rounded-xl border border-outline-gray-2 bg-white p-5">
+			<div class="rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-5">
 				<div
 					class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
 				>

@@ -92,7 +92,7 @@ function interviewStatusClass(status) {
 
 <template>
 	<div
-		class="cursor-grab rounded-xl border border-outline-gray-2 bg-white p-4 transition-all hover:-translate-y-0.5 hover:shadow-md active:cursor-grabbing active:translate-y-0">
+		class="cursor-grab rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-4 transition-all hover:-translate-y-0.5 hover:shadow-md active:cursor-grabbing active:translate-y-0">
 		<!-- ============================================================= -->
 		<!-- Identity                                                       -->
 		<!-- ============================================================= -->
@@ -172,7 +172,7 @@ function interviewStatusClass(status) {
 
 		<div v-if="applicant.next_interview" class="mt-4 rounded-lg border border-outline-gray-2 bg-surface-gray-1 p-3">
 			<div class="flex items-start gap-2.5">
-				<div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white">
+				<div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[var(--surface-white)]">
 					<CalendarDays class="h-3.5 w-3.5 text-ink-gray-6" />
 				</div>
 

@@ -36,7 +36,7 @@ function handleClick() {
 }
 
 const cardClasses = computed(() => {
-  const base = "transition duration-200";
+  const base = "transition duration-200 !bg-[var(--surface-white)]";
   const variants = {
     default: isInteractive.value ? "hover:shadow-lg hover:-translate-y-1" : "",
     compact: "bg-surface-gray-2 text-center",

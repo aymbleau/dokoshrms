@@ -172,7 +172,7 @@ function eventTime(value) {
 		<AppBackButton />
 
 		<!-- Main card -->
-		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
+		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-[var(--surface-white)]">
 			<!-- Card header -->
 			<div class="flex items-start justify-between gap-4 border-b border-outline-gray-2 p-4 sm:p-5">
 				<div class="flex items-start gap-3">
