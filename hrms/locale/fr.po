@@ -28140,3 +28140,15 @@ msgstr "En congé"
 
 msgid "Celebrating"
 msgstr "Anniversaires du jour"
+
+msgid "Request pending"
+msgstr "Demande en attente"
+
+msgid "Request approved"
+msgstr "Demande approuvée"
+
+msgid "Training planned"
+msgstr "Formation planifiée"
+
+msgid "Already enrolled"
+msgstr "Déjà inscrit à une session"

@@ -4955,7 +4955,8 @@ def get_my_training() -> dict:
 
 @frappe.whitelist()
 def get_training_catalogue(search: str | None = None) -> dict:
-	"""Return active training programs with all upcoming scheduled sessions."""
+	"""Return scheduled programs with the current employee's request/enrollment state."""
+	employee = _require_employee()
 
 	filters = {
 		"status": "Scheduled",
@@ -4988,9 +4989,55 @@ def get_training_catalogue(search: str | None = None) -> dict:
 			or search in (program.trainer_name or "").lower()
 		]
 
+	program_names = [program.name for program in programs]
+	requests_by_program = {}
+	enrolled_events_by_program = {}
+	if program_names:
+		requests = frappe.get_all(
+			"Training Request",
+			filters={
+				"employee": employee,
+				"training_program": ["in", program_names],
+				"status": ["in", ["Open", "Approved", "Planned"]],
+			},
+			fields=["training_program", "training_event", "status", "modified"],
+			order_by="modified desc",
+		)
+		for request in requests:
+			requests_by_program.setdefault(request.training_program, []).append(request)
+
+		enrolled_events = frappe.db.sql(
+			"""
+			SELECT te.training_program, te.name AS event
+			FROM `tabTraining Event` te
+			INNER JOIN `tabTraining Event Employee` tee ON tee.parent = te.name
+			WHERE tee.employee = %(employee)s
+				AND te.training_program IN %(programs)s
+				AND te.event_status = 'Scheduled'
+				AND COALESCE(te.end_time, te.start_time) >= %(now)s
+				AND tee.status IN ('Open', 'Invited')
+			""",
+			{"employee": employee, "programs": tuple(program_names), "now": now_datetime()},
+			as_dict=True,
+		)
+		for event in enrolled_events:
+			enrolled_events_by_program.setdefault(event.training_program, set()).add(event.event)
+
 	now = now_datetime()
 
 	for program in programs:
+		enrolled_events = enrolled_events_by_program.get(program.name, set())
+		program_requests = requests_by_program.get(program.name, [])
+		program["is_enrolled"] = bool(enrolled_events)
+		program["request_status"] = next(
+			(
+				request.status
+				for request in program_requests
+				if not request.training_event or request.training_event not in enrolled_events
+			),
+			None,
+		)
+
 		upcoming_events = frappe.db.sql(
 			"""
             SELECT
