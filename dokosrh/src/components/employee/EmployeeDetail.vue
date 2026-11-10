@@ -339,6 +339,8 @@ const manageableRoles = computed(() => rolesResource.data?.manageable_roles || [
 const readonlyRoles = computed(() =>
 	currentRoles.value.filter((role) => !manageableRoles.value.includes(role)),
 );
+const roleLabel = (role) =>
+	role === "Manager" ? __("Manager (access role)") : __(role);
 const rolesLoading = computed(() => !!rolesResource.loading && !rolesResource.data);
 const rolesError = computed(() => rolesResource.error || null);
 
@@ -544,7 +546,7 @@ async function saveRoles() {
 									v-for="role in manageableRoles"
 									:key="role"
 									type="checkbox"
-									:label="__(role)"
+									:label="roleLabel(role)"
 									:model-value="selectedRoles.includes(role)"
 									@update:model-value="(checked) => toggleRole(role, checked)"
 								/>
