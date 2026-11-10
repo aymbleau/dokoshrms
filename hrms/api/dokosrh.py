@@ -2183,8 +2183,9 @@ _EMPLOYEE_DISPLAY_ONLY_FIELDS = frozenset(
 )
 
 # Fieldtypes the dialog can render/edit. Everything else (Table, Section/Column/
-# Tab Break, HTML, Button, Geolocation, Signature, Code, Attach Image, …) is
-# skipped — Attach Image (user_image) shows as the avatar, not as an editor.
+# Tab Break, HTML, Text Editor, Button, Geolocation, Signature, Code, Attach
+# Image, …) is skipped — Attach Image (user_image) shows as the avatar, not as
+# an editor.
 _EDITABLE_FIELD_TYPES = frozenset(
 	{
 		"Data",
@@ -2203,7 +2204,6 @@ _EDITABLE_FIELD_TYPES = frozenset(
 		"Datetime",
 		"Time",
 		"Rating",
-		"Text Editor",
 	}
 )
 
