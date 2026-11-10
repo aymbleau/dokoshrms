@@ -44,15 +44,14 @@ const backTo = computed(() => {
 	const parent = props.area.backTo || { name: "HR" };
 	if (isDashboard.value) return parent;
 
-	const tab = tabs.value[0]?.name;
-	if (tab && route.params.tab && route.params.tab !== tab) {
-		return { name: props.area.routeName, params: { tab } };
-	}
-
 	const requiresTab =
 		areaRoute.value?.path.includes(":tab") &&
 		!areaRoute.value.path.includes(":tab?");
-	if (requiresTab && tab && route.params.tab !== tab) {
+
+	if (!requiresTab) return parent;
+
+	const tab = tabs.value[0]?.name;
+	if (tab && route.params.tab !== tab) {
 		return { name: props.area.routeName, params: { tab } };
 	}
 	return parent;
@@ -76,9 +75,7 @@ const breadcrumbs = computed(() => {
 	const areaRouteTarget = requiresTab
 		? { name: props.area.routeName, params: { tab: tabs.value[0]?.name } }
 		: { name: props.area.routeName };
-	const hasSeparateTab =
-		!!route.params.tab &&
-		(route.params.tab !== tabs.value[0]?.name || props.area.key === "performance");
+	const hasSeparateTab = !!route.params.tab && route.params.tab !== tabs.value[0]?.name;
 
 	items.push(
 		hasSeparateTab
