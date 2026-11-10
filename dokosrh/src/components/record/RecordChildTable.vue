@@ -7,6 +7,7 @@
 import { computed } from "vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import RecordFieldView from "@/components/record/RecordFieldView.vue";
+import { listColumnAlignmentClass } from "@/utils/listAlignment";
 
 const props = defineProps({
 	table: { type: Object, required: true },
@@ -45,6 +46,7 @@ const rows = computed(() => props.table.rows || []);
 							:key="col.fieldname"
 							scope="col"
 							class="whitespace-nowrap px-4 py-3 font-medium"
+							:class="listColumnAlignmentClass(col)"
 						>
 							{{ col.label }}
 						</th>
@@ -60,6 +62,7 @@ const rows = computed(() => props.table.rows || []);
 							v-for="col in columns"
 							:key="col.fieldname"
 							class="px-4 py-3 text-ink-gray-8"
+							:class="listColumnAlignmentClass(col)"
 						>
 							<RecordFieldView
 								:field="{ ...col, value: row[col.fieldname] }"
