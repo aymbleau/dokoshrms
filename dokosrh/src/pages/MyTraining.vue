@@ -22,10 +22,12 @@ import { detailRoute } from "@/utils/recordRoute";
 
 import { employeeTrainingArea } from "@/data/areas/employeeTraining";
 import TrainingRequestDialog from "@/components/training/TrainingRequestDialog.vue";
+import TrainingFeedbackDialog from "@/components/training/TrainingFeedbackDialog.vue";
 
 const route = useRoute();
 const router = useRouter();
 const requestDialogOpen = ref(false);
+const feedbackDialogOpen = ref(false);
 
 /* -------------------------------------------------------------------------- */
 /* Resources                                                                  */
@@ -93,7 +95,13 @@ const thisYearEvents = computed(() => {
 });
 
 const evaluateEvents = computed(() =>
-	completed.value.filter((event) => event.participant_status !== "Feedback Submitted"),
+	completed.value.filter(
+		(event) =>
+			Number(event.docstatus) === 1 &&
+			event.attendance !== "Absent" &&
+			!event.feedback_submitted &&
+			event.participant_status !== "Feedback Submitted",
+	),
 );
 
 /* -------------------------------------------------------------------------- */
@@ -126,10 +134,16 @@ function openProgram(program) {
 }
 
 const selectedProgram = ref(null);
+const selectedTrainingEvent = ref(null);
 
 function requestParticipation(program) {
 	selectedProgram.value = program;
 	requestDialogOpen.value = true;
+}
+
+function evaluateTraining(event) {
+	selectedTrainingEvent.value = event;
+	feedbackDialogOpen.value = true;
 }
 </script>
 
@@ -359,7 +373,7 @@ function requestParticipation(program) {
 									</div>
 								</div>
 
-								<Button appearance="solid" size="sm" @click="openTraining(event)">
+								<Button appearance="solid" size="sm" @click="evaluateTraining(event)">
 									{{ __("Evaluate") }}
 								</Button>
 							</div>
@@ -497,6 +511,11 @@ function requestParticipation(program) {
 			v-model="requestDialogOpen"
 			:program="selectedProgram"
 			@submitted="refresh"
+		/>
+		<TrainingFeedbackDialog
+			v-model="feedbackDialogOpen"
+			:event="selectedTrainingEvent"
+			@submitted="training.reload()"
 		/>
 	</BPage>
 </template>
