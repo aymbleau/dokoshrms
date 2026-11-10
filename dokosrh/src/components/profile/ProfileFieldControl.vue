@@ -11,6 +11,7 @@ const props = defineProps({
 	field: { type: Object, required: true },
 	filters: { type: Object, default: null },
 	searchMethod: { type: String, default: "frappe.desk.search.search_link" },
+	trigger: { type: String, default: "input" },
 	description: { type: String, default: "" },
 	hideLabelOnDesktop: { type: Boolean, default: false },
 });
@@ -18,6 +19,7 @@ const model = defineModel();
 const filterKey = computed(() => JSON.stringify(props.filters || {}));
 const selectedLinkOption = ref(null);
 const linkQuery = ref("");
+const linkOpen = ref(false);
 const companyNotSelected = computed(
 	() =>
 		!!props.filters &&
@@ -79,6 +81,7 @@ const filteredOptions = createResource({
 		doctype: props.field.options,
 		txt: params?.txt || "",
 		filters: props.filters || {},
+		page_length: 50,
 	}),
 	transform: (data) =>
 		(data || []).map((doc) => {
@@ -113,6 +116,14 @@ function loadFilteredOptions(txt = model.value || "") {
 	filteredOptions.submit({ txt });
 }
 
+function onLinkQueryUpdate(txt) {
+	if (props.trigger === "button" && linkOpen.value && !txt) {
+		loadFilteredOptions("");
+		return;
+	}
+	searchFilteredOptions(txt);
+}
+
 onMounted(() => {
 	if (props.field.fieldtype === "Link") {
 		loadFilteredOptions();
@@ -122,6 +133,18 @@ onMounted(() => {
 watch(filterKey, () => {
 	if (props.field.fieldtype === "Link") {
 		loadFilteredOptions();
+	}
+});
+
+watch(linkOpen, (isOpen) => {
+	if (isOpen && props.trigger === "button") {
+		// Button-triggered selectors start with the available options so users
+		// can browse the list without entering a search term.
+		if (linkQuery.value) {
+			linkQuery.value = "";
+		} else {
+			loadFilteredOptions("");
+		}
 	}
 });
 
@@ -173,7 +196,9 @@ watch(
 			<FormControl
 				v-model="model"
 				v-model:query="linkQuery"
+				v-model:open="linkOpen"
 				type="combobox"
+				:trigger="trigger"
 				:options="linkOptions"
 				:placeholder="companyNotSelected ? 'Choisir d’abord une société' : 'Rechercher un employé…'"
 				:disabled="!!field.read_only || companyNotSelected"
@@ -182,7 +207,7 @@ watch(
 				variant="outline"
 				size="md"
 				:aria-label="field.label"
-				@update:query="searchFilteredOptions"
+				@update:query="onLinkQueryUpdate"
 			/>
 		</div>
 		<!-- Standard form control for other field types -->
