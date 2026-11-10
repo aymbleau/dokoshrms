@@ -491,6 +491,7 @@ def get_leaves(
 	_validate_employee_filters(employee_filters)
 
 	LeaveApplication = frappe.qb.DocType("Leave Application")
+	LeaveType = frappe.qb.DocType("Leave Type")
 	Employee = frappe.qb.DocType("Employee")
 
 	visible_employees = employee_scope if employee_scope is not None else _visible_employee_scope()
@@ -506,6 +507,7 @@ def get_leaves(
 			LeaveApplication.from_date,
 			LeaveApplication.to_date,
 			LeaveApplication.status.as_("status"),
+			LeaveType.include_holiday.as_("include_holiday"),
 		],
 		filters={
 			"from_date": ("<=", month_end),
@@ -526,7 +528,12 @@ def get_leaves(
 		| ((LeaveApplication.docstatus == 1) & (LeaveApplication.status == "Approved"))
 	)
 
-	query = query.left_join(Employee).on(LeaveApplication.employee == Employee.name)
+	query = (
+		query.left_join(Employee)
+		.on(LeaveApplication.employee == Employee.name)
+		.left_join(LeaveType)
+		.on(LeaveApplication.leave_type == LeaveType.name)
+	)
 
 	if visible_employees is not None:
 		query = query.where(Employee.name.isin(visible_employees))

@@ -413,6 +413,14 @@ def get_leave_applications(
 	if not for_approval and employee:
 		applications = [a for a in applications if a.get("employee") == employee]
 
+	include_holiday_by_type = {
+		leave_type: bool(frappe.get_cached_value("Leave Type", leave_type, "include_holiday"))
+		for leave_type in {application.get("leave_type") for application in applications}
+		if leave_type
+	}
+	for application in applications:
+		application["include_holiday"] = include_holiday_by_type.get(application.get("leave_type"), False)
+
 	if workflow_state_field:
 		for application in applications:
 			application["workflow_state_field"] = workflow_state_field
