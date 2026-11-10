@@ -291,6 +291,7 @@ def get_holidays(month_start: str, month_end: str, employee_filters: dict[str, s
 def get_leaves(month_start: str, month_end: str, employee_filters: dict[str, str]) -> dict[str, list[dict]]:
 	_validate_employee_filters(employee_filters)
 	LeaveApplication = frappe.qb.DocType("Leave Application")
+	LeaveType = frappe.qb.DocType("Leave Type")
 	Employee = frappe.qb.DocType("Employee")
 
 	query = frappe.qb.get_query(
@@ -301,6 +302,7 @@ def get_leaves(month_start: str, month_end: str, employee_filters: dict[str, str
 			LeaveApplication.leave_type,
 			LeaveApplication.from_date,
 			LeaveApplication.to_date,
+			LeaveType.include_holiday.as_("include_holiday"),
 		],
 		filters={
 			"docstatus": 1,
@@ -311,7 +313,12 @@ def get_leaves(month_start: str, month_end: str, employee_filters: dict[str, str
 		ignore_permissions=False,
 	)
 
-	query = query.left_join(Employee).on(LeaveApplication.employee == Employee.name)
+	query = (
+		query.left_join(Employee)
+		.on(LeaveApplication.employee == Employee.name)
+		.left_join(LeaveType)
+		.on(LeaveApplication.leave_type == LeaveType.name)
+	)
 
 	for filter in employee_filters:
 		query = query.where(Employee[filter] == employee_filters[filter])
