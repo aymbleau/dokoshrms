@@ -51,7 +51,24 @@ const durationText = computed(() => {
 // `ignore_xss_filter`, for docs written through db_set / frappe.db.set_value, and
 // for rows imported or migrated straight into the table. Any of those reaches the
 // SPA as stored HTML with the user's full session behind it.
-const safeHtml = computed(() => DOMPurify.sanitize(String(value.value ?? "")));
+function decodeEncodedMarkup(value) {
+	let html = String(value ?? "");
+	// Some legacy/imported rich-text values contain escaped tags (`&lt;p&gt;`)
+	// instead of markup. Decode only when an encoded tag is present, then let
+	// DOMPurify sanitize the result before it reaches v-html.
+	for (let pass = 0; pass < 2 && /&lt;\/?[a-z][^&]*?&gt;/i.test(html); pass++) {
+		const textarea = document.createElement("textarea");
+		textarea.innerHTML = html;
+		const decoded = textarea.value;
+		if (decoded === html) break;
+		html = decoded;
+	}
+	return html;
+}
+
+const safeHtml = computed(() =>
+	DOMPurify.sanitize(decodeEncodedMarkup(value.value)),
+);
 
 const text = computed(() => {
 	const raw = value.value;

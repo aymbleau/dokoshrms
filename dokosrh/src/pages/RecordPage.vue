@@ -11,7 +11,7 @@
 // token simple. Creation is NOT here — it stays in a dialog on the list.
 import { computed, defineAsyncComponent, ref, watch, onBeforeUnmount, onMounted } from "vue";
 import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
-import { createListResource, toast } from "frappe-ui";
+import { createListResource, createResource, Dialog, toast } from "frappe-ui";
 import AppBackButton from "@/components/AppBackButton.vue";
 import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
@@ -172,6 +172,45 @@ const deskUrl = computed(() => {
 
 const expenseClaimDialog = ref(null);
 
+const campaignMethod = createResource({ url: "frappe.client.run_doc_method" });
+const campaignResults = ref(null);
+const showCampaignResults = ref(false);
+const isFeedbackCampaign = computed(() => doctype.value === "Feedback Campaign");
+const canManageFeedbackCampaign = computed(
+	() => isFeedbackCampaign.value && !!record.value?.permissions?.write,
+);
+
+async function runFeedbackCampaignMethod(method) {
+	try {
+		const response = await campaignMethod.submit({
+			dt: "Feedback Campaign",
+			dn: name.value,
+			method,
+		});
+
+		if (method === "get_results") {
+			campaignResults.value = response?.message ?? response?.data?.message ?? response?.data ?? response;
+			showCampaignResults.value = true;
+			return;
+		}
+
+		toast.success(
+			method === "launch"
+				? __("Feedback campaign launched")
+				: __("Feedback campaign cancelled"),
+		);
+		fetchRecord(doctype.value, name.value);
+	} catch (error) {
+		toast.error(errorMessage(error) || __("Could not update the feedback campaign"));
+	}
+}
+
+function cancelFeedbackCampaign() {
+	if (window.confirm(__("Cancel this campaign and remove pending feedback drafts?"))) {
+		runFeedbackCampaignMethod("cancel_campaign");
+	}
+}
+
 function onEditExpenseClaim(name) {
 	if (expenseClaimDialog.value) {
 		expenseClaimDialog.value.openDraft(name);
@@ -299,7 +338,69 @@ watch(
 			<Button v-if="deskUrl && !isApprovalRecord" :link="deskUrl" variant="solid">
 				{{ __("Edit") }}
 			</Button>
+			<Button
+				v-if="canManageFeedbackCampaign && values.status === 'Draft'"
+				variant="solid"
+				:loading="campaignMethod.loading"
+				@click="runFeedbackCampaignMethod('launch')"
+			>
+				{{ __("Launch campaign") }}
+			</Button>
+			<Button
+				v-if="canManageFeedbackCampaign && values.launched_on"
+				variant="subtle"
+				:loading="campaignMethod.loading"
+				@click="runFeedbackCampaignMethod('get_results')"
+			>
+				{{ __("View results") }}
+			</Button>
+			<Button
+				v-if="canManageFeedbackCampaign && values.status === 'In Progress'"
+				variant="subtle"
+				:disabled="campaignMethod.loading"
+				@click="cancelFeedbackCampaign"
+			>
+				{{ __("Cancel campaign") }}
+			</Button>
 		</BHeader>
+
+		<Dialog v-model="showCampaignResults" :title="__('360° Campaign Results')" size="3xl">
+			<template #default>
+				<div v-if="campaignResults" class="space-y-4">
+					<p class="text-sm text-ink-gray-6">
+						{{ __("Responses received") }}: {{ campaignResults.received }} / {{ campaignResults.expected }}
+						<span v-if="campaignResults.is_anonymous" class="ml-2">{{ __("Anonymous results") }}</span>
+					</p>
+					<div class="overflow-x-auto rounded-5 border border-outline-gray-1">
+						<table class="w-full text-sm">
+							<thead class="bg-surface-gray-1 text-left text-ink-gray-6">
+								<tr>
+									<th class="px-3 py-2">{{ __("Relationship") }}</th>
+									<th class="px-3 py-2 text-right">{{ __("Responses") }}</th>
+									<th class="px-3 py-2 text-right">{{ __("Average score") }}</th>
+									<th v-if="!campaignResults.is_anonymous" class="px-3 py-2">{{ __("Reviewers") }}</th>
+								</tr>
+							</thead>
+							<tbody class="divide-y divide-outline-gray-1">
+								<tr v-for="result in campaignResults.results" :key="result.relationship">
+									<td class="px-3 py-2">{{ result.relationship }}</td>
+									<td class="px-3 py-2 text-right tabular-nums">{{ result.responses }}</td>
+									<td class="px-3 py-2 text-right tabular-nums">{{ result.average_score }}</td>
+									<td v-if="!campaignResults.is_anonymous" class="px-3 py-2">
+										{{ result.reviewers.map((reviewer) => reviewer.reviewer_name || reviewer.reviewer).join(', ') }}
+									</td>
+								</tr>
+								<tr v-if="!campaignResults.results?.length">
+									<td :colspan="campaignResults.is_anonymous ? 3 : 4" class="px-3 py-6 text-center text-ink-gray-5">
+										{{ __("No submitted feedback yet") }}
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</template>
+		</Dialog>
 
 		<AppEmptyState
 			v-if="!doctype"

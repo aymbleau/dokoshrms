@@ -15,6 +15,7 @@ import SetupDialog from "@/components/area/SetupDialog.vue";
 import AreaDashboard from "@/components/area/AreaDashboard.vue";
 import LifecycleDashboard from "@/components/lifecycle/LifecycleDashboard.vue";
 import TrainingDashboard from "@/components/training/TrainingDashboard.vue";
+import PerformanceDashboard from "@/components/performance/PerformanceDashboard.vue";
 import AreaInternalSidebar from "@/components/area/AreaInternalSidebar.vue";
 import HRDashboard from "@/components/dashboard/HRDashboard.vue";
 
@@ -43,14 +44,15 @@ const backTo = computed(() => {
 	const parent = props.area.backTo || { name: "HR" };
 	if (isDashboard.value) return parent;
 
+	const tab = tabs.value[0]?.name;
+	if (tab && route.params.tab && route.params.tab !== tab) {
+		return { name: props.area.routeName, params: { tab } };
+	}
+
 	const requiresTab =
 		areaRoute.value?.path.includes(":tab") &&
 		!areaRoute.value.path.includes(":tab?");
-
-	if (!requiresTab) return parent;
-
-	const tab = tabs.value[0]?.name;
-	if (tab && route.params.tab !== tab) {
+	if (requiresTab && tab && route.params.tab !== tab) {
 		return { name: props.area.routeName, params: { tab } };
 	}
 	return parent;
@@ -74,7 +76,9 @@ const breadcrumbs = computed(() => {
 	const areaRouteTarget = requiresTab
 		? { name: props.area.routeName, params: { tab: tabs.value[0]?.name } }
 		: { name: props.area.routeName };
-	const hasSeparateTab = !!route.params.tab && route.params.tab !== tabs.value[0]?.name;
+	const hasSeparateTab =
+		!!route.params.tab &&
+		(route.params.tab !== tabs.value[0]?.name || props.area.key === "performance");
 
 	items.push(
 		hasSeparateTab
@@ -240,6 +244,7 @@ function handleHeaderAction(action) {
 				@submitted="refreshSummary"
 			>
 				<TrainingDashboard v-if="area.key === 'training' && isDashboard" />
+				<PerformanceDashboard v-if="area.key === 'performance' && isDashboard" />
 			</AreaInternalSidebar>
 		</template>
 
@@ -253,6 +258,7 @@ function handleHeaderAction(action) {
 				/>
 
 				<TrainingDashboard v-if="area.key === 'training' && isDashboard" />
+				<PerformanceDashboard v-if="area.key === 'performance' && isDashboard" />
 
 				<HRDashboard v-if="area.key === 'hr' && isDashboard" />
 
