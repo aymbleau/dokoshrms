@@ -15,6 +15,7 @@ import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import { detailRoute, hasDetailPage } from "@/utils/recordRoute";
 import { formatAmount, formatDate, formatNumber } from "@/utils/format";
+import { listColumnAlignmentClass } from "@/utils/listAlignment";
 
 const props = defineProps({
 	panel: { type: Object, required: true },
@@ -103,7 +104,7 @@ function openRow(row) {
 		<div v-else class="overflow-x-auto">
 			<List class="min-w-max w-full list-row-px-3 text-sm" :columns="columns.map(() => 'minmax(0, 1fr)')" :row-height="56">
 				<ListHeader>
-					<ListHeaderCell v-for="col in columns" :key="col.key">{{ col.label }}</ListHeaderCell>
+					<ListHeaderCell v-for="col in columns" :key="col.key" :class="listColumnAlignmentClass(col)">{{ col.label }}</ListHeaderCell>
 				</ListHeader>
 				<ListRows :items="rows" v-slot="{ item: row, value }">
 					<ListRow
@@ -111,7 +112,7 @@ function openRow(row) {
 						:aria-label="canOpen ? `${__('Open')} ${row.name}` : undefined"
 						:on-click="canOpen ? () => openRow(row) : undefined"
 					>
-						<ListCell v-for="col in columns" :key="col.key" class="text-ink-gray-8">
+						<ListCell v-for="col in columns" :key="col.key" class="text-ink-gray-8" :class="listColumnAlignmentClass(col)">
 							<StatusBadge
 								v-if="panel.statusField && col.key === panel.statusField"
 								:status="row[col.key]"
