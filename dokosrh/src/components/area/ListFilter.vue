@@ -149,7 +149,7 @@ function clearAll() {
 					{{ __("Filters") }}
 					<template v-if="count" #suffix>
 						<span
-							class="flex h-4 min-w-4 items-center justify-center rounded bg-white px-1 text-xs font-medium tabular-nums text-ink-gray-8"
+							class="flex h-4 min-w-4 items-center justify-center rounded bg-[var(--surface-white)] px-1 text-xs font-medium tabular-nums text-ink-gray-8"
 						>
 							{{ count }}
 						</span>
@@ -171,7 +171,7 @@ function clearAll() {
 			<div
 				role="group"
 				:aria-label="__('Filters')"
-				class="my-2 max-h-[70vh] min-w-80 overflow-y-auto rounded-lg border border-outline-gray-2 bg-white p-3 shadow-xl sm:min-w-[34rem]"
+				class="my-2 max-h-[70vh] min-w-80 overflow-y-auto rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-3 shadow-xl sm:min-w-[34rem]"
 			>
 				<p v-if="loading && !fields.length" class="py-2 text-sm text-ink-gray-5">
 					{{ __("Loading…") }}

@@ -36,6 +36,7 @@ import { detailRoute, hasDetailPage } from "@/utils/recordRoute";
 import { fetchListViewFields, isSchemaLoading, listViewFields } from "@/data/listViewFields";
 import { activeFilterCount, toFrappeFilters, toSearchFilters } from "@/utils/listFilters";
 import { formatDate, formatAmount, formatNumber } from "@/utils/format";
+import { isEndAlignedColumn, listColumnAlignmentClass } from "@/utils/listAlignment";
 import { useRoute, useRouter } from "vue-router";
 
 const props = defineProps({
@@ -363,6 +364,7 @@ watch(
 						<ListHeaderCellSort
 							v-for="col in columns"
 							:key="col.key"
+							:align="isEndAlignedColumn(col) ? 'end' : 'start'"
 							:direction="sort.field === col.key ? sort.direction : null"
 							@click="toggleSort(col)"
 						>
@@ -375,7 +377,7 @@ watch(
 							:aria-label="`${__('Open')} ${row[columns[0].key] || row.name}`"
 							@click="openRow(row)"
 						>
-							<ListCell v-for="col in columns" :key="col.key" class="whitespace-nowrap text-ink-gray-8">
+							<ListCell v-for="col in columns" :key="col.key" class="whitespace-nowrap text-ink-gray-8" :class="listColumnAlignmentClass(col)">
 								<StatusBadge
 									v-if="config.statusField && col.key === config.statusField"
 									:status="row[col.key]"

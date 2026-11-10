@@ -115,7 +115,7 @@ function onSubmitted() {
 		<div class="grid grid-cols-2 gap-4 md:grid-cols-4">
 
 
-			<div class="rounded-xl border bg-white p-5">
+			<div class="rounded-xl border bg-[var(--surface-white)] p-5">
 
 				<UserPlus class="mb-3 h-5 w-5" />
 
@@ -131,7 +131,7 @@ function onSubmitted() {
 
 
 
-			<div class="rounded-xl border bg-white p-5">
+			<div class="rounded-xl border bg-[var(--surface-white)] p-5">
 
 				<Clock class="mb-3 h-5 w-5" />
 
@@ -149,7 +149,7 @@ function onSubmitted() {
 
 
 
-			<div class="rounded-xl border bg-white p-5">
+			<div class="rounded-xl border bg-[var(--surface-white)] p-5">
 
 				<ListTodo class="mb-3 h-5 w-5" />
 
@@ -167,7 +167,7 @@ function onSubmitted() {
 
 
 
-			<div class="rounded-xl border bg-white p-5">
+			<div class="rounded-xl border bg-[var(--surface-white)] p-5">
 
 				<CheckCircle class="mb-3 h-5 w-5" />
 

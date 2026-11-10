@@ -1,5 +1,5 @@
 <template>
-	<div class="rounded-xl border border-outline-gray-2 bg-white p-4">
+	<div class="rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-4">
 		<div class="flex justify-between gap-3">
 			<div>
 				<h2 class="font-semibold text-ink-gray-9">

@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, watch } from "vue";
+import { BAlert } from "dokos-ui";
 import { useRoute, useRouter } from "vue-router";
 import { createResource, frappeRequest, FileUploader, FormControl } from "frappe-ui";
 import {
@@ -728,7 +729,7 @@ function openInterview(interview) {
 		<div v-else-if="applicant.data" data-area="recruitment" class="space-y-4 p-4">
 			<!-- Candidate header -->
 
-			<div class="rounded-xl border border-outline-gray-2 bg-white p-5">
+			<div class="rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-5">
 				<div class="flex flex-wrap items-start justify-between gap-4">
 					<div class="flex items-center gap-4">
 						<div
@@ -789,16 +790,13 @@ function openInterview(interview) {
 						</Button>
 					</div>
 
-					<div v-if="applicantStatusSuccess" class="mt-3 text-sm text-green-600">
+					<div v-if="applicantStatusSuccess" class="mt-3 text-sm text-ink-green-7">
 						{{ _("Status updated successfully.") }}
 					</div>
 
-					<div
-						v-if="applicantStatusError"
-						class="mt-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
-					>
+					<BAlert v-if="applicantStatusError" class="mt-3" theme="red" variant="soft" size="sm">
 						{{ applicantStatusError }}
-					</div>
+					</BAlert>
 				</div>
 
 				<!-- Next interview -->
@@ -835,7 +833,7 @@ function openInterview(interview) {
 
 				<!-- Documents -->
 
-				<div class="mt-5 rounded-xl border border-outline-gray-2 bg-white">
+				<div class="mt-5 rounded-xl border border-outline-gray-2 bg-[var(--surface-white)]">
 					<div
 						class="flex flex-col gap-3 border-b border-outline-gray-1 px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
 					>
@@ -947,7 +945,7 @@ function openInterview(interview) {
 
 				<div
 					v-if="currentOnboarding"
-					class="mt-5 rounded-lg border border-outline-gray-2 bg-white p-4"
+					class="mt-5 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4"
 				>
 					<div class="flex items-center justify-between">
 						<h2 class="text-sm font-semibold uppercase tracking-wide text-ink-gray-6">
@@ -1005,7 +1003,7 @@ function openInterview(interview) {
 						>
 							<CheckCircle2
 								v-if="task.status === 'Completed'"
-								class="mt-0.5 h-5 w-5 text-green-600"
+								class="mt-0.5 h-5 w-5 text-ink-green-7"
 							/>
 
 							<Circle v-else class="mt-0.5 h-5 w-5 text-gray-400" />
@@ -1030,7 +1028,7 @@ function openInterview(interview) {
 
 			<!-- Interview timeline -->
 
-			<div class="rounded-xl border border-outline-gray-2 bg-white p-5">
+			<div class="rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-5">
 				<div
 					class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
 				>
@@ -1164,12 +1162,9 @@ function openInterview(interview) {
 						/>
 					</div>
 
-					<div
-						v-if="scheduleInterviewError"
-						class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
-					>
+					<BAlert v-if="scheduleInterviewError" theme="red" variant="soft" size="sm">
 						{{ scheduleInterviewError }}
-					</div>
+					</BAlert>
 				</div>
 			</template>
 
@@ -1253,12 +1248,9 @@ function openInterview(interview) {
 						</FileUploader>
 					</div>
 
-					<div
-						v-if="uploadError"
-						class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
-					>
+					<BAlert v-if="uploadError" theme="red" variant="soft" size="sm">
 						{{ uploadError }}
-					</div>
+					</BAlert>
 				</div>
 			</template>
 

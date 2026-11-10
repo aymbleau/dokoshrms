@@ -534,7 +534,7 @@ function initialsOf(name) {
 		<AppBackButton />
 
 		<!-- Main card -->
-		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
+		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-[var(--surface-white)]">
 			<!-- Card header -->
 			<div class="flex items-start justify-between gap-4 border-b border-outline-gray-2 p-4 sm:p-5">
 				<div class="flex items-start gap-3">
@@ -724,7 +724,7 @@ function initialsOf(name) {
 											<button
 												v-if="isHR && !isCancelled"
 												type="button"
-												class="rounded p-0.5 text-ink-gray-4 hover:bg-red-50 hover:text-red-500"
+												class="rounded p-0.5 text-ink-gray-4 hover:bg-red-50 hover:text-ink-red-7"
 												:aria-label="__('Remove interviewer')"
 												@click="removeInterviewer(iv)"
 											>
@@ -801,10 +801,10 @@ function initialsOf(name) {
 										class="flex h-8 w-8 items-center justify-center rounded-full border-2 text-xs font-semibold transition-colors hover:opacity-80"
 										:class="
 											round.status === 'Cleared'
-												? 'border-transparent bg-surface-green-7 text-white'
+												? 'border-transparent bg-surface-green-7 text-ink-base'
 												: round.status === 'Rejected'
-													? 'border-transparent bg-surface-red-7 text-white'
-													: 'border-outline-gray-3 bg-white text-ink-gray-5'
+													? 'border-transparent bg-surface-red-7 text-ink-base'
+													: 'border-outline-gray-3 bg-[var(--surface-white)] text-ink-gray-5'
 										"
 									>
 										<Check
@@ -828,7 +828,7 @@ function initialsOf(name) {
 								</router-link>
 								<div v-else class="flex flex-col items-center text-center">
 									<div
-										class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-transparent bg-surface-blue-7 text-white text-xs font-semibold"
+										class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-transparent bg-surface-blue-7 text-ink-base text-xs font-semibold"
 									>
 										<Circle class="h-4 w-4" />
 									</div>
@@ -857,12 +857,12 @@ function initialsOf(name) {
 										class="flex h-7 w-7 items-center justify-center rounded-full border-2 text-xs font-semibold"
 										:class="
 											round.isCurrent
-												? 'border-transparent bg-surface-blue-7 text-white'
+												? 'border-transparent bg-surface-blue-7 text-ink-base'
 												: round.status === 'Cleared'
-													? 'border-transparent bg-surface-green-7 text-white'
+													? 'border-transparent bg-surface-green-7 text-ink-base'
 													: round.status === 'Rejected'
-														? 'border-transparent bg-surface-red-7 text-white'
-														: 'border-outline-gray-3 bg-white text-ink-gray-5'
+														? 'border-transparent bg-surface-red-7 text-ink-base'
+														: 'border-outline-gray-3 bg-[var(--surface-white)] text-ink-gray-5'
 										"
 									>
 										<Check

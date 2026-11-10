@@ -11,6 +11,7 @@ import AppEmptyState from "@/components/AppEmptyState.vue";
 import RecordFieldView from "@/components/record/RecordFieldView.vue";
 import { detailRoute, hasDetailPage } from "@/utils/recordRoute";
 import { useRouter } from "vue-router";
+import { listColumnAlignmentClass } from "@/utils/listAlignment";
 
 const props = defineProps({
 	// Every Employee-file tab component takes the same two props, so EmployeeDetail
@@ -68,7 +69,7 @@ function openRow(panel, row) {
 			<div v-else class="overflow-x-auto">
 				<List class="min-w-max w-full list-row-px-3 text-sm" :columns="panel.columns.map(() => 'minmax(0, 1fr)')" :row-height="56">
 					<ListHeader>
-						<ListHeaderCell v-for="col in panel.columns" :key="col.fieldname">{{ col.label }}</ListHeaderCell>
+					<ListHeaderCell v-for="col in panel.columns" :key="col.fieldname" :class="listColumnAlignmentClass(col)">{{ col.label }}</ListHeaderCell>
 					</ListHeader>
 					<ListRows :items="panel.rows" v-slot="{ item: row, value }">
 						<ListRow
@@ -76,7 +77,7 @@ function openRow(panel, row) {
 							:aria-label="hasDetailPage(panel.doctype) ? `${__('Open')} ${row.name}` : undefined"
 							:on-click="hasDetailPage(panel.doctype) ? () => openRow(panel, row) : undefined"
 						>
-							<ListCell v-for="col in panel.columns" :key="col.fieldname" class="text-ink-gray-8">
+							<ListCell v-for="col in panel.columns" :key="col.fieldname" class="text-ink-gray-8" :class="listColumnAlignmentClass(col)">
 								<RecordFieldView
 									:field="{ ...col, value: row[col.fieldname] }"
 									:record="row"

@@ -211,7 +211,7 @@ async function withdraw(claim) {
 								<StatusBadge
 									:status="isPendingApproval(claim) ? 'Pending Approval' : (claim.approval_status || claim.status)"
 									size="sm"
-									:class="claim.has_missing_receipts ? 'text-red-600' : ''"
+									:class="claim.has_missing_receipts ? 'text-ink-red-7' : ''"
 								/>
 								<StatusBadge
 									v-if="['Paid', 'Partially Paid', 'Unpaid'].includes(claim.status)"
@@ -220,7 +220,7 @@ async function withdraw(claim) {
 
 								<span
 									v-if="claim.has_missing_receipts"
-									class="flex items-center gap-1 text-red-600 font-medium"
+									class="flex items-center gap-1 text-ink-red-7 font-medium"
 								>
 									<svg
 										class="h-3 w-3"

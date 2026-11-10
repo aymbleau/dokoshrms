@@ -1,4 +1,5 @@
 <script setup>
+import { BAlert } from "dokos-ui";
 import { computed, ref } from "vue";
 import { call } from "frappe-ui";
 
@@ -133,12 +134,9 @@ async function submit() {
                 </div>
 
                 <!-- Error -->
-                <div
-                    v-if="errorMessage"
-                    class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
-                >
+                <BAlert v-if="errorMessage" theme="red" variant="soft" size="sm">
                     {{ errorMessage }}
-                </div>
+                </BAlert>
 
                 <!-- Offer date -->
                 <FormControl

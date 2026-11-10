@@ -428,7 +428,7 @@ function onDocumentAdded() {
 		<!-- Header                                                           -->
 		<!-- ---------------------------------------------------------------- -->
 
-		<div class="flex flex-col gap-4 rounded-xl border border-outline-gray-2 bg-white p-5">
+		<div class="flex flex-col gap-4 rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-5">
 			<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 				<div>
 					<div class="flex items-center gap-2">
@@ -560,7 +560,7 @@ function onDocumentAdded() {
 			<div v-if="
 				overviewResource.loading &&
 				!groups.length
-			" class="rounded-xl border border-outline-gray-2 bg-white p-12 text-center text-sm text-ink-gray-5">
+			" class="rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-12 text-center text-sm text-ink-gray-5">
 				{{ __("Loading document compliance…") }}
 			</div>
 
@@ -575,7 +575,7 @@ function onDocumentAdded() {
 			<!-- Everything compliant -->
 
 			<div v-else-if="!filteredGroups.length"
-				class="rounded-xl border border-dashed border-outline-gray-3 bg-white p-10 text-center">
+				class="rounded-xl border border-dashed border-outline-gray-3 bg-[var(--surface-white)] p-10 text-center">
 				<div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-surface-gray-2">
 					<CheckCircle2 class="h-6 w-6 text-ink-gray-7" />
 				</div>
@@ -631,7 +631,7 @@ function onDocumentAdded() {
 				</div>
 
 				<div v-for="group in filteredGroups" :key="groupKey(group)"
-					class="overflow-hidden rounded-xl border border-outline-gray-2 bg-white">
+					class="overflow-hidden rounded-xl border border-outline-gray-2 bg-[var(--surface-white)]">
 					<button type="button"
 						class="flex w-full items-center justify-between gap-4 px-4 py-3 text-left transition-colors hover:bg-surface-gray-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 						@click="toggle(group)">
@@ -778,7 +778,7 @@ function onDocumentAdded() {
 		<!-- ================================================================= -->
 
 		<div v-else class="space-y-4">
-			<div class="rounded-xl border border-outline-gray-2 bg-white">
+			<div class="rounded-xl border border-outline-gray-2 bg-[var(--surface-white)]">
 				<div
 					class="flex flex-col gap-3 border-b border-outline-gray-1 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
 					<div class="flex items-center gap-3">

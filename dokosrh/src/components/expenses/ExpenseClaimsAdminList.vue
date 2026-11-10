@@ -32,6 +32,7 @@ import { fetchListViewFields, isSchemaLoading, listViewFields } from "@/data/lis
 import { activeFilterCount, toFrappeFilters, toSearchFilters } from "@/utils/listFilters";
 import { detailRoute } from "@/utils/recordRoute";
 import { formatDate, formatAmount, formatNumber } from "@/utils/format";
+import { isEndAlignedColumn, listColumnAlignmentClass } from "@/utils/listAlignment";
 import { session } from "@/data/session";
 import { approveRequest, rejectRequest } from "@/data/requests";
 
@@ -293,11 +294,12 @@ function cellValue(row, col) {
 
 		<div v-else class="overflow-hidden rounded-5 border border-outline-gray-1 bg-surface-white">
 			<div class="overflow-x-auto">
-				<List class="min-w-max w-full list-row-px-3 text-sm" :columns="[...columns.map(() => 'minmax(0, 1fr)'), 'auto']" :row-height="56">
+				<List class="min-w-max w-full list-row-px-3 text-sm" :columns="[...columns.map(() => 'minmax(0, 1fr)'), '14rem']" :row-height="56">
 					<ListHeader>
 						<ListHeaderCellSort
 							v-for="col in columns"
 							:key="col.key"
+							:align="isEndAlignedColumn(col) ? 'end' : 'start'"
 							:direction="sort.field === col.key ? sort.direction : null"
 							@click="toggleSort(col)"
 						>{{ col.label }}</ListHeaderCellSort>
@@ -305,7 +307,7 @@ function cellValue(row, col) {
 					</ListHeader>
 					<ListRows :items="rows" v-slot="{ item: row, value }">
 						<ListRow :value="value" class="relative">
-							<ListCell v-for="col in columns" :key="col.key" class="whitespace-nowrap text-ink-gray-8">
+							<ListCell v-for="col in columns" :key="col.key" class="whitespace-nowrap text-ink-gray-8" :class="listColumnAlignmentClass(col)">
 								<button
 									v-if="col === columns[0]"
 									type="button"
@@ -317,7 +319,7 @@ function cellValue(row, col) {
 									:status="row[col.key]" :doctype="config.doctype" />
 								<span v-else>{{ cellValue(row, col) }}</span>
 							</ListCell>
-							<ListCell class="relative z-10">
+							<ListCell class="relative z-10 flex-nowrap gap-1">
 								<Button
 									variant="ghost"
 									:title="__('View details')"
