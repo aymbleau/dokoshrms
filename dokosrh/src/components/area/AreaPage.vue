@@ -15,6 +15,7 @@ import SetupDialog from "@/components/area/SetupDialog.vue";
 import AreaDashboard from "@/components/area/AreaDashboard.vue";
 import LifecycleDashboard from "@/components/lifecycle/LifecycleDashboard.vue";
 import TrainingDashboard from "@/components/training/TrainingDashboard.vue";
+import PerformanceDashboard from "@/components/performance/PerformanceDashboard.vue";
 import AreaInternalSidebar from "@/components/area/AreaInternalSidebar.vue";
 import HRDashboard from "@/components/dashboard/HRDashboard.vue";
 
@@ -241,6 +242,7 @@ function handleHeaderAction(action) {
 				@submitted="refreshSummary"
 			>
 				<TrainingDashboard v-if="area.key === 'training' && isDashboard" />
+				<PerformanceDashboard v-if="area.key === 'performance' && isDashboard" />
 			</AreaInternalSidebar>
 		</template>
 
@@ -254,6 +256,7 @@ function handleHeaderAction(action) {
 				/>
 
 				<TrainingDashboard v-if="area.key === 'training' && isDashboard" />
+				<PerformanceDashboard v-if="area.key === 'performance' && isDashboard" />
 
 				<HRDashboard v-if="area.key === 'hr' && isDashboard" />
 

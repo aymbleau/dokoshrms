@@ -2197,11 +2197,13 @@ _EDITABLE_FIELD_TYPES = frozenset(
 		"Check",
 		"Int",
 		"Float",
+		"Percent",
 		"Currency",
 		"Date",
 		"Datetime",
 		"Time",
 		"Rating",
+		"Text Editor",
 	}
 )
 
@@ -2255,6 +2257,7 @@ def _field_descriptor(
 		"reqd": cint(df.reqd),
 		"read_only": bool(cint(df.read_only) or not writable or display_only),
 		"value": value,
+		"default": df.default,
 	}
 	if extended:
 		descriptor |= {
@@ -3494,6 +3497,86 @@ def get_performance_summary() -> dict:
 		"appraisal_cycles": appraisal_cycles,
 		"campaigns_in_progress": campaigns_in_progress,
 		"professional_reviews_overdue": len(overdue_rows),
+	}
+
+
+@frappe.whitelist()
+def get_performance_dashboard() -> dict:
+	"""Actionable overview for the HR Performance landing page."""
+	_assert_hr_area()
+	today_date = getdate(today())
+
+	from hrms.hr.report.professional_reviews_due.professional_reviews_due import execute as reviews_due
+
+	_columns, review_rows, *_rest = reviews_due(frappe._dict(as_of=today_date, overdue_only=0))
+	due_reviews = [row for row in review_rows if row.status != frappe._("Up to date")]
+	overdue_reviews = [row for row in due_reviews if row.status == frappe._("Overdue")]
+
+	campaigns = frappe.get_list(
+		"Feedback Campaign",
+		filters={"status": "In Progress"},
+		fields=["name", "employee_name", "appraisal_cycle", "due_date", "status"],
+		order_by="due_date asc, modified desc",
+		limit_page_length=8,
+	)
+	if campaigns:
+		progress = frappe.get_all(
+			"Feedback Reviewer",
+			filters={"parent": ["in", [campaign.name for campaign in campaigns]], "parenttype": "Feedback Campaign"},
+			fields=["parent", "status"],
+		)
+		progress_by_campaign = {}
+		for reviewer in progress:
+			counts = progress_by_campaign.setdefault(reviewer.parent, {"expected": 0, "received": 0})
+			counts["expected"] += 1
+			counts["received"] += reviewer.status == "Submitted"
+		for campaign in campaigns:
+			campaign.update(progress_by_campaign.get(campaign.name, {"expected": 0, "received": 0}))
+
+	goals = frappe.get_list(
+		"Goal",
+		filters={"status": ["in", ["Pending", "In Progress"]]},
+		fields=["name", "goal_name", "employee_name", "progress", "end_date", "status"],
+		order_by="end_date asc, modified desc",
+		limit_page_length=8,
+	)
+	open_appraisals = frappe.get_list(
+		"Appraisal",
+		filters={"docstatus": 0},
+		fields=["name", "employee_name", "appraisal_cycle", "appraisal_type", "modified"],
+		order_by="modified desc",
+		limit_page_length=8,
+	)
+
+	active_campaign_names = frappe.get_all(
+		"Feedback Campaign", filters={"status": "In Progress"}, pluck="name"
+	)
+	pending_feedback = (
+		frappe.db.count(
+			"Feedback Reviewer",
+			{
+				"parenttype": "Feedback Campaign",
+				"parent": ["in", active_campaign_names],
+				"status": "Pending",
+			},
+		)
+		if active_campaign_names
+		else 0
+	)
+
+	return {
+		"stats": {
+			"open_appraisals": frappe.db.count("Appraisal", {"docstatus": 0}),
+			"goals_in_progress": frappe.db.count("Goal", {"status": ["in", ["Pending", "In Progress"]]}),
+			"pending_feedback": pending_feedback,
+			"active_campaigns": frappe.db.count("Feedback Campaign", {"status": "In Progress"}),
+			"professional_reviews_overdue": len(overdue_reviews),
+			"professional_reviews_due": len(due_reviews),
+		},
+		"open_appraisals": open_appraisals,
+		"goals": goals,
+		"campaigns": campaigns,
+		"professional_reviews": due_reviews[:8],
 	}
 
 

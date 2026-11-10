@@ -102,7 +102,7 @@ export function getSidebarSections() {
 
 	// Performance (standalone link: internal navigation via the right-side sidebar)
 const performanceLink = {
-	route: { name: "Performance", params: { tab: "appraisals" } },
+	route: { name: "Performance" },
 	label: __("Performance"),
 	icon: "lucide-trending-up",
 };

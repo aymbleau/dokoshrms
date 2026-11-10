@@ -256,11 +256,7 @@ const routes = [
 	},
 
 	{
-		path: "/performance",
-		redirect: "/performance/appraisals",
-	},
-	{
-		path: "/performance/:tab",
+		path: "/performance/:tab?",
 		name: "Performance",
 		component: () => import("@/pages/Performance.vue"),
 		meta: {
