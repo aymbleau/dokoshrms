@@ -2205,6 +2205,7 @@ _EDITABLE_FIELD_TYPES = frozenset(
 		"Datetime",
 		"Time",
 		"Rating",
+		"Text Editor",
 	}
 )
 
