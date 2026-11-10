@@ -3,6 +3,8 @@
 import { ref, computed, watch, onMounted } from "vue";
 import { toast } from "frappe-ui";
 import { Plus } from "lucide-vue-next";
+import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import { session } from "@/data/session";
 import { leaveBalance, myLeaves, withdrawRequest, fetchLeaveData } from "@/data/leave";
 import { formatNumber, formatDateRange, formatDate } from "@/utils/format";
@@ -60,7 +62,13 @@ async function withdraw(leave) {
 
 <template>
 	<BPage>
-		<BHeader :title="__('Leave')" :back-to="{ name: 'Home' }">
+		<BHeader :title="__('Leave')">
+			<template #title>
+				<div class="flex items-center gap-2">
+					<AppBackButton :to="{ name: 'Home' }" />
+					<AppBreadcrumbs :items="[{ label: __('My Space'), route: { name: 'Home' } }, { label: __('Leave') }]" />
+				</div>
+			</template>
 			<Button variant="solid" :disabled="!hasEmployee || session.employeeLoading" @click="showDialog = true">
 				<template #prefix><Plus class="h-4 w-4" /></template>
 				{{ __("Request leave") }}

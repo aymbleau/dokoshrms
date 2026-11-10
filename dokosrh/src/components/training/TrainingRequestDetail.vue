@@ -11,6 +11,7 @@ import { BAvatar, BBadge } from "dokos-ui";
 import dayjs from "@/utils/dayjs";
 
 import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import { recordRoute } from "@/utils/recordRoute";
 import { formatDate, formatAmount } from "@/utils/format";
@@ -168,8 +169,11 @@ function eventTime(value) {
 
 <template>
 	<div class="space-y-4">
-		<!-- Back link -->
-		<AppBackButton />
+		<!-- Breadcrumb navigation -->
+		<div class="flex min-w-0 items-center gap-2">
+			<AppBackButton />
+			<AppBreadcrumbs :items="[{ label: __('HR'), route: { name: 'HR' } }, { label: __('Training'), route: { name: 'Training', params: { tab: 'requests' } } }, { label: values.name || __('Training Request') }]" />
+		</div>
 
 		<!-- Main card -->
 		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">

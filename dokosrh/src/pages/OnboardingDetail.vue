@@ -11,6 +11,7 @@ import { createResource, call } from "frappe-ui";
 import DOMPurify from "dompurify";
 import { CheckCircle2, Circle } from "lucide-vue-next";
 import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import OnboardingProgressRing from "@/components/lifecycle/OnboardingProgressRing.vue";
 
 const route = useRoute();
@@ -102,7 +103,7 @@ function safeDescription(html) {
 			<template #title>
 				<div class="flex items-center gap-2">
 					<AppBackButton :to="{ name: 'Lifecycle', params: { tab: 'onboarding' } }" />
-					<BHeader1>{{ onboarding.data?.employee_name || __('Onboarding') }}</BHeader1>
+					<AppBreadcrumbs :items="[{ label: __('HR'), route: { name: 'HR' } }, { label: __('Lifecycle'), route: { name: 'Lifecycle', params: { tab: 'onboarding' } } }, { label: onboarding.data?.employee_name || __('Onboarding') }]" />
 				</div>
 			</template>
 		</BHeader>

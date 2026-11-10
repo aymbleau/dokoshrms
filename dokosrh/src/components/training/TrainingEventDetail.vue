@@ -11,6 +11,7 @@ import { BAvatar, BBadge } from "dokos-ui";
 import dayjs from "@/utils/dayjs";
 
 import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import { recordRoute } from "@/utils/recordRoute";
 import { formatAmount } from "@/utils/format";
@@ -402,8 +403,11 @@ function durationLabel() {
 
 <template>
 	<div class="space-y-4">
-		<!-- Back link -->
-		<AppBackButton />
+		<!-- Breadcrumb navigation -->
+		<div class="flex min-w-0 items-center gap-2">
+			<AppBackButton />
+			<AppBreadcrumbs :items="[{ label: __('HR'), route: { name: 'HR' } }, { label: __('Training'), route: { name: 'Training', params: { tab: 'events' } } }, { label: values.event_name || __('Training Event') }]" />
+		</div>
 
 		<!-- Main card -->
 		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
