@@ -13,14 +13,14 @@
 // Semantic buckets. `theme` feeds dokos-ui BBadge; `dot` is the solid swatch the
 // calendars paint a day with; `soft` is the pastel fill for larger surfaces.
 const BUCKETS = {
-	positive: { theme: "green", dot: "bg-green-500", soft: "bg-[var(--surface-white)] text-green-700" },
-	pending: { theme: "orange", dot: "bg-amber-400", soft: "bg-[var(--surface-white)] text-amber-700" },
-	negative: { theme: "red", dot: "bg-red-400", soft: "bg-[var(--surface-white)] text-red-700" },
-	info: { theme: "blue", dot: "bg-blue-400", soft: "bg-[var(--surface-white)] text-blue-700" },
+	positive: { theme: "green", dot: "bg-green-500", soft: "bg-surface-green-2 text-ink-green-8" },
+	pending: { theme: "orange", dot: "bg-amber-400", soft: "bg-surface-orange-2 text-ink-orange-8" },
+	negative: { theme: "red", dot: "bg-red-400", soft: "bg-surface-red-2 text-ink-red-8" },
+	info: { theme: "blue", dot: "bg-blue-400", soft: "bg-surface-blue-2 text-ink-blue-8" },
 	neutral: {
 		theme: "gray",
 		dot: "bg-surface-gray-5",
-		soft: "bg-[var(--surface-white)] text-ink-gray-6",
+		soft: "bg-surface-gray-2 text-ink-gray-6",
 	},
 };
 

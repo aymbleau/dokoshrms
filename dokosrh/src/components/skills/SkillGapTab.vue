@@ -108,7 +108,7 @@ async function raiseTrainingNeed(row) {
 			"
 		/>
 
-		<div v-else class="overflow-hidden rounded-lg border border-outline-gray-2 bg-white">
+		<div v-else class="overflow-hidden rounded-lg border border-outline-gray-2 bg-[var(--surface-white)]">
 			<div class="overflow-x-auto">
 				<table class="w-full text-sm">
 					<thead>

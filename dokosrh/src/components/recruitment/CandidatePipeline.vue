@@ -1,4 +1,5 @@
 <script setup>
+import { BAlert } from "dokos-ui";
 import { ref, computed, watch } from "vue";
 import { useRouter } from "vue-router";
 import { createResource, call } from "frappe-ui";
@@ -682,12 +683,9 @@ function closeSendOfferDialog() {
         <!-- Error                                                           -->
         <!-- =============================================================== -->
 
-        <div
-            v-if="moveError"
-            class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
-        >
+        <BAlert v-if="moveError" theme="red" variant="soft" size="sm">
             {{ moveError }}
-        </div>
+        </BAlert>
 
         <!-- =============================================================== -->
         <!-- Loading                                                         -->

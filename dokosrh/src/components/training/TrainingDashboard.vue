@@ -54,7 +54,7 @@ const watchlistItems = computed(() => [
 	{
 		key: "requests",
 		icon: "clock",
-		iconClass: "text-orange-500",
+		iconClass: "text-ink-orange-7",
 		value: stats.value.open_requests || 0,
 		label: __("pending requests"),
 		description: __("Require HR action"),
@@ -63,7 +63,7 @@ const watchlistItems = computed(() => [
 	{
 		key: "mandatory",
 		icon: "users",
-		iconClass: "text-blue-500",
+		iconClass: "text-ink-blue-5",
 		value: stats.value.mandatory_participants || 0,
 		label: __("mandatory participants"),
 		description: __("On upcoming sessions"),
@@ -76,7 +76,7 @@ const watchlistItems = computed(() => [
 	{
 		key: "sessions",
 		icon: "calendar",
-		iconClass: "text-gray-500",
+		iconClass: "text-ink-gray-5",
 		value: stats.value.upcoming_events || 0,
 		label: __("upcoming sessions"),
 		description: __("Schedule for the coming weeks"),
@@ -225,7 +225,7 @@ const reload = () => {
 
 			<AppCard
 				v-if="featuredEvent"
-				class="cursor-pointer overflow-hidden !rounded-2xl transition hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+				class="!bg-[var(--surface-white)] cursor-pointer overflow-hidden !rounded-2xl transition hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
 				role="button"
 				tabindex="0"
 				:aria-label="__('Open session {0}', [featuredEvent.event_name])"
@@ -233,16 +233,16 @@ const reload = () => {
 				@keydown.enter.prevent="openTrainingEvent(featuredEvent)"
 				@keydown.space.prevent="openTrainingEvent(featuredEvent)"
 			>
-				<div class="border-b border-gray-100 px-5 py-4 sm:px-6">
+				<div class="border-b border-outline-gray-1 px-5 py-4 sm:px-6">
 					<div class="flex items-center justify-between gap-3">
 						<div>
 							<p
-								class="text-xs font-semibold uppercase tracking-wider text-blue-600"
+								class="text-xs font-semibold uppercase tracking-wider text-ink-blue-5"
 							>
 								{{ __("Next session") }}
 							</p>
 
-							<h2 class="mt-1 text-xl font-semibold text-gray-900">
+							<h2 class="mt-1 text-xl font-semibold text-ink-gray-9">
 								{{ featuredEvent.event_name }}
 							</h2>
 						</div>
@@ -259,17 +259,17 @@ const reload = () => {
 						<!-- DATE -->
 
 						<div
-							class="flex h-fit flex-col items-center justify-center rounded-2xl bg-blue-50 px-4 py-5 text-center"
+							class="flex h-fit flex-col items-center justify-center rounded-2xl bg-surface-blue-1 px-4 py-5 text-center"
 						>
-							<span class="text-xs font-semibold uppercase text-blue-500">
+							<span class="text-xs font-semibold uppercase text-ink-blue-5">
 								{{ formatWeekday(featuredEvent.start_time) }}
 							</span>
 
-							<span class="mt-1 text-3xl font-bold tracking-tight text-blue-700">
+							<span class="mt-1 text-3xl font-bold tracking-tight text-ink-blue-6">
 								{{ formatDate(featuredEvent.start_time).split(" ")[0] }}
 							</span>
 
-							<span class="text-sm font-medium text-blue-600">
+							<span class="text-sm font-medium text-ink-blue-5">
 								{{
 									formatDate(featuredEvent.start_time)
 										.split(" ")
@@ -282,22 +282,22 @@ const reload = () => {
 						<!-- DETAILS -->
 
 						<div class="min-w-0">
-							<p class="text-sm text-gray-500">
+							<p class="text-sm text-ink-gray-5">
 								{{ featuredEvent.training_program }}
 							</p>
 
 							<div class="mt-4 grid gap-3 sm:grid-cols-2">
 								<div class="flex items-center gap-3">
-									<div class="rounded-lg bg-gray-50 p-2 text-gray-500">
+									<div class="rounded-lg bg-surface-gray-1 p-2 text-ink-gray-5">
 										<AppIcon name="clock" class="h-4 w-4" />
 									</div>
 
 									<div>
-										<p class="text-xs text-gray-400">
+										<p class="text-xs text-ink-gray-5">
 											{{ __("Time") }}
 										</p>
 
-										<p class="text-sm font-medium text-gray-900">
+										<p class="text-sm font-medium text-ink-gray-9">
 											{{ formatTime(featuredEvent.start_time) }}
 											—
 											{{ formatTime(featuredEvent.end_time) }}
@@ -306,7 +306,7 @@ const reload = () => {
 								</div>
 
 								<div class="flex items-center gap-3">
-									<div class="rounded-lg bg-gray-50 p-2 text-gray-500">
+									<div class="rounded-lg bg-surface-gray-1 p-2 text-ink-gray-5">
 										<AppIcon
 											:name="eventModeIcon(featuredEvent.delivery_mode)"
 											class="h-4 w-4"
@@ -314,11 +314,11 @@ const reload = () => {
 									</div>
 
 									<div class="min-w-0">
-										<p class="text-xs text-gray-400">
+										<p class="text-xs text-ink-gray-5">
 											{{ __("Location") }}
 										</p>
 
-										<p class="truncate text-sm font-medium text-gray-900">
+										<p class="truncate text-sm font-medium text-ink-gray-9">
 											{{ featuredEvent.location || __("Not set") }}
 										</p>
 									</div>
@@ -337,19 +337,19 @@ const reload = () => {
 											:key="participant.employee"
 											:label="participant.employee_name"
 											size="sm"
-											class="ring-2 ring-white"
+											class="ring-2 ring-[var(--surface-white)]"
 										/>
 
 										<div
 											v-if="featuredEvent.participant_count > 5"
-											class="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-xs font-medium text-gray-600 ring-2 ring-white"
+											class="flex h-8 w-8 items-center justify-center rounded-full bg-surface-gray-2 text-xs font-medium text-ink-gray-7 ring-2 ring-[var(--surface-white)]"
 										>
 											+{{ featuredEvent.participant_count - 5 }}
 										</div>
 									</div>
 
-									<span class="ml-3 text-sm text-gray-500">
-										<strong class="font-semibold text-gray-900">
+									<span class="ml-3 text-sm text-ink-gray-5">
+										<strong class="font-semibold text-ink-gray-9">
 											{{ featuredEvent.participant_count }}
 										</strong>
 										/
@@ -359,7 +359,7 @@ const reload = () => {
 
 								<div
 									v-if="featuredEvent.has_certificate"
-									class="flex items-center gap-1.5 text-xs font-medium text-green-600"
+									class="flex items-center gap-1.5 text-xs font-medium text-ink-green-7"
 								>
 									<AppIcon name="award" class="h-4 w-4" />
 
@@ -387,23 +387,23 @@ const reload = () => {
 
 			<!-- À SURVEILLER -->
 
-			<AppCard class="overflow-hidden !rounded-2xl">
-				<div class="border-b border-gray-100 px-5 py-4">
-					<p class="text-xs font-semibold uppercase tracking-wider text-orange-600">
+			<AppCard class="!bg-[var(--surface-white)] overflow-hidden !rounded-2xl">
+				<div class="border-b border-outline-gray-1 px-5 py-4">
+					<p class="text-xs font-semibold uppercase tracking-wider text-ink-orange-7">
 						{{ __("Watchlist") }}
 					</p>
 
-					<h2 class="mt-1 text-lg font-semibold text-gray-900">
+					<h2 class="mt-1 text-lg font-semibold text-ink-gray-9">
 						{{ __("Points of attention") }}
 					</h2>
 				</div>
 
-				<div class="divide-y divide-gray-100">
+				<div class="divide-y divide-outline-gray-1">
 					<button
 						v-for="item in watchlistItems"
 						:key="item.key"
 						type="button"
-						class="flex w-full gap-3 px-5 py-4 text-left transition hover:bg-gray-50 focus-visible:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+						class="flex w-full gap-3 px-5 py-4 text-left transition hover:bg-surface-gray-1 focus-visible:bg-surface-gray-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
 						@click="router.push(item.route)"
 					>
 						<div class="mt-0.5" :class="item.iconClass">
@@ -411,19 +411,19 @@ const reload = () => {
 						</div>
 
 						<div class="min-w-0 flex-1">
-							<p class="text-sm font-medium text-gray-900">
+							<p class="text-sm font-medium text-ink-gray-9">
 								{{ item.value }}
 								{{ item.label }}
 							</p>
 
-							<p class="mt-1 text-xs text-gray-500">
+							<p class="mt-1 text-xs text-ink-gray-5">
 								{{ item.description }}
 							</p>
 						</div>
 
 						<AppIcon
 							name="arrow-right"
-							class="mt-1 h-4 w-4 shrink-0 text-gray-300"
+							class="mt-1 h-4 w-4 shrink-0 text-ink-gray-4"
 						/>
 					</button>
 				</div>
@@ -434,16 +434,16 @@ const reload = () => {
 		<!-- À PLANIFIER -->
 		<!-- ================================================= -->
 
-		<AppCard class="overflow-hidden !rounded-2xl">
+		<AppCard class="!bg-[var(--surface-white)] overflow-hidden !rounded-2xl">
 			<div
-				class="flex items-center justify-between border-b border-gray-100 px-5 py-4 sm:px-6"
+				class="flex items-center justify-between border-b border-outline-gray-1 px-5 py-4 sm:px-6"
 			>
 				<div>
-					<p class="text-xs font-semibold uppercase tracking-wider text-orange-600">
+					<p class="text-xs font-semibold uppercase tracking-wider text-ink-orange-7">
 						{{ __("To schedule") }}
 					</p>
 
-					<h2 class="mt-1 text-lg font-semibold text-gray-900">
+					<h2 class="mt-1 text-lg font-semibold text-ink-gray-9">
 						{{ __("Requests requiring action") }}
 					</h2>
 				</div>
@@ -457,11 +457,11 @@ const reload = () => {
 				</Button>
 			</div>
 
-			<div v-if="planningRequests.length" class="divide-y divide-gray-100">
+			<div v-if="planningRequests.length" class="divide-y divide-outline-gray-1">
 				<div
 					v-for="request in planningRequests"
 					:key="request.name"
-					class="flex cursor-pointer items-center gap-4 px-5 py-4 transition hover:bg-gray-50 focus-visible:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 sm:px-6"
+					class="flex cursor-pointer items-center gap-4 px-5 py-4 transition hover:bg-surface-gray-1 focus-visible:bg-surface-gray-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 sm:px-6"
 					role="button"
 					tabindex="0"
 					@click="openTrainingRequest(request)"
@@ -471,11 +471,11 @@ const reload = () => {
 					<BAvatar :label="request.employee_name" size="sm" />
 
 					<div class="min-w-0 flex-1">
-						<p class="truncate text-sm font-semibold text-gray-900">
+						<p class="truncate text-sm font-semibold text-ink-gray-9">
 							{{ request.employee_name }}
 						</p>
 
-						<p class="truncate text-xs text-gray-500">
+						<p class="truncate text-xs text-ink-gray-5">
 							{{ request.training_program }}
 						</p>
 					</div>
@@ -498,7 +498,7 @@ const reload = () => {
 
 			<div
 				v-else
-				class="flex min-h-32 items-center justify-center px-5 text-sm text-gray-500"
+				class="flex min-h-32 items-center justify-center px-5 text-sm text-ink-gray-5"
 			>
 				{{ __("No requests to schedule.") }}
 			</div>
@@ -511,22 +511,22 @@ const reload = () => {
 		<div class="grid gap-5 lg:grid-cols-2">
 			<!-- PLANNING -->
 
-			<AppCard class="overflow-hidden !rounded-2xl">
-				<div class="border-b border-gray-100 px-5 py-4">
-					<p class="text-xs font-semibold uppercase tracking-wider text-gray-400">
+			<AppCard class="!bg-[var(--surface-white)] overflow-hidden !rounded-2xl">
+				<div class="border-b border-outline-gray-1 px-5 py-4">
+					<p class="text-xs font-semibold uppercase tracking-wider text-ink-gray-5">
 						{{ __("Schedule") }}
 					</p>
 
-					<h2 class="mt-1 text-lg font-semibold text-gray-900">
+					<h2 class="mt-1 text-lg font-semibold text-ink-gray-9">
 						{{ __("Upcoming sessions") }}
 					</h2>
 				</div>
 
-				<div v-if="planningEvents.length" class="divide-y divide-gray-100">
+				<div v-if="planningEvents.length" class="divide-y divide-outline-gray-1">
 					<div
 						v-for="event in planningEvents"
 						:key="event.name"
-						class="flex cursor-pointer items-center gap-4 px-5 py-4 transition hover:bg-gray-50 focus-visible:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+						class="flex cursor-pointer items-center gap-4 px-5 py-4 transition hover:bg-surface-gray-1 focus-visible:bg-surface-gray-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
 						role="button"
 						tabindex="0"
 						@click="openTrainingEvent(event)"
@@ -534,41 +534,41 @@ const reload = () => {
 						@keydown.space.prevent="openTrainingEvent(event)"
 					>
 						<div
-							class="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl bg-blue-50"
+							class="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl bg-surface-blue-1"
 						>
-							<span class="text-[10px] font-semibold uppercase text-blue-500">
+							<span class="text-[10px] font-semibold uppercase text-ink-blue-5">
 								{{ formatWeekday(event.start_time).slice(0, 3) }}
 							</span>
 
-							<span class="text-base font-bold text-blue-700">
+							<span class="text-base font-bold text-ink-blue-6">
 								{{ formatDate(event.start_time).split(" ")[0] }}
 							</span>
 						</div>
 
 						<div class="min-w-0 flex-1">
-							<p class="truncate text-sm font-semibold text-gray-900">
+							<p class="truncate text-sm font-semibold text-ink-gray-9">
 								{{ event.event_name }}
 							</p>
 
-							<p class="mt-1 text-xs text-gray-500">
+							<p class="mt-1 text-xs text-ink-gray-5">
 								{{ formatTime(event.start_time) }}
 								—
 								{{ formatTime(event.end_time) }}
 							</p>
 						</div>
 
-						<span class="shrink-0 text-xs font-medium text-gray-500">
+						<span class="shrink-0 text-xs font-medium text-ink-gray-5">
 							{{ event.participant_count }}
 							{{ __("participants") }}
 						</span>
 
-						<AppIcon name="arrow-right" class="h-4 w-4 shrink-0 text-gray-400" />
+						<AppIcon name="arrow-right" class="h-4 w-4 shrink-0 text-ink-gray-5" />
 					</div>
 				</div>
 
 				<div
 					v-else
-					class="flex min-h-32 items-center justify-center text-sm text-gray-500"
+					class="flex min-h-32 items-center justify-center text-sm text-ink-gray-5"
 				>
 					{{ __("No upcoming sessions.") }}
 				</div>
@@ -577,7 +577,7 @@ const reload = () => {
 			<!-- BUDGET -->
 
 			<AppCard
-				class="cursor-pointer overflow-hidden !rounded-2xl transition hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+				class="!bg-[var(--surface-white)] cursor-pointer overflow-hidden !rounded-2xl transition hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
 				role="button"
 				tabindex="0"
 				:aria-label="__('Open training plans and budgets')"
@@ -585,14 +585,14 @@ const reload = () => {
 				@keydown.enter.prevent="openTab('plans')"
 				@keydown.space.prevent="openTab('plans')"
 			>
-				<div class="border-b border-gray-100 px-5 py-4">
-					<p class="text-xs font-semibold uppercase tracking-wider text-gray-400">
+				<div class="border-b border-outline-gray-1 px-5 py-4">
+					<p class="text-xs font-semibold uppercase tracking-wider text-ink-gray-5">
 						{{ __("Training budget") }}
 					</p>
 
 					<!-- The aggregate covers every plan regardless of fiscal year,
 					     so the heading must not claim the current year. -->
-					<h2 class="mt-1 text-lg font-semibold text-gray-900">
+					<h2 class="mt-1 text-lg font-semibold text-ink-gray-9">
 						{{ __("All plans") }}
 					</h2>
 				</div>
@@ -600,21 +600,21 @@ const reload = () => {
 				<div class="p-5">
 					<div class="flex items-end justify-between gap-4">
 						<div>
-							<p class="text-3xl font-bold tracking-tight text-gray-900">
+							<p class="text-3xl font-bold tracking-tight text-ink-gray-9">
 								{{ budgetPercentage }}%
 							</p>
 
-							<p class="mt-1 text-xs text-gray-500">
+							<p class="mt-1 text-xs text-ink-gray-5">
 								{{ __("of budget consumed") }}
 							</p>
 						</div>
 
-						<p class="text-sm font-medium text-gray-600">
+						<p class="text-sm font-medium text-ink-gray-7">
 							{{ formatAmount(budget.total_budget) }}
 						</p>
 					</div>
 
-					<div class="mt-5 h-3 overflow-hidden rounded-full bg-gray-100">
+					<div class="mt-5 h-3 overflow-hidden rounded-full bg-surface-gray-2">
 						<div
 							class="h-full rounded-full bg-blue-500 transition-all duration-700"
 							:style="{ width: `${Math.min(budgetPercentage, 100)}%` }"
@@ -623,37 +623,37 @@ const reload = () => {
 
 					<div class="mt-5 grid grid-cols-3 gap-4">
 						<div>
-							<p class="text-xs text-gray-400">
+							<p class="text-xs text-ink-gray-5">
 								{{ __("Consumed") }}
 							</p>
 
-							<p class="mt-1 text-sm font-semibold text-gray-900">
+							<p class="mt-1 text-sm font-semibold text-ink-gray-9">
 								{{ formatAmount(budget.spent_amount) }}
 							</p>
 						</div>
 
 						<div>
-							<p class="text-xs text-gray-400">
+							<p class="text-xs text-ink-gray-5">
 								{{ __("Committed") }}
 							</p>
 
-							<p class="mt-1 text-sm font-semibold text-gray-900">
+							<p class="mt-1 text-sm font-semibold text-ink-gray-9">
 								{{ formatAmount(budget.committed_amount) }}
 							</p>
 						</div>
 
 						<div>
-							<p class="text-xs text-gray-400">
+							<p class="text-xs text-ink-gray-5">
 								{{ __("Remaining") }}
 							</p>
 
-							<p class="mt-1 text-sm font-semibold text-gray-900">
+							<p class="mt-1 text-sm font-semibold text-ink-gray-9">
 								{{ formatAmount(budget.remaining_budget) }}
 							</p>
 						</div>
 					</div>
 
-					<div class="mt-4 flex justify-end border-t border-gray-100 pt-3">
+					<div class="mt-4 flex justify-end border-t border-outline-gray-1 pt-3">
 						<Button appearance="minimal" size="sm" @click.stop="openTab('plans')">
 							{{ __("View plans") }}
 

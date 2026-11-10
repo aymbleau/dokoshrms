@@ -109,7 +109,7 @@ const quickActions = computed(() => {
 					@click="router.push({ name: 'MyTraining', params: { tab: 'to-evaluate' } })"
 				>
 					<div class="flex items-center gap-3">
-						<span class="rounded-md bg-orange-50 p-2 text-orange-600">
+						<span class="rounded-md bg-surface-orange-2 p-2 text-ink-orange-8">
 							<ClipboardCheck class="h-5 w-5" />
 						</span>
 
@@ -215,7 +215,7 @@ const quickActions = computed(() => {
 					@click="router.push({ name: 'Approvals' })"
 				>
 					<div class="flex items-center gap-3">
-						<span class="rounded-md bg-orange-50 p-2 text-orange-600">
+						<span class="rounded-md bg-surface-orange-2 p-2 text-ink-orange-8">
 							<ClipboardCheck class="h-5 w-5" />
 						</span>
 						<div>

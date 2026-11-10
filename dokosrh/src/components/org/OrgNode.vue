@@ -77,7 +77,7 @@ function onDrop() {
 			<div
 				role="button"
 				tabindex="0"
-				class="org-card flex w-48 cursor-pointer items-center gap-3 rounded-lg border border-outline-gray-2 bg-white p-3 text-left transition hover:border-outline-gray-3 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+				class="org-card flex w-48 cursor-pointer items-center gap-3 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-3 text-left transition hover:border-outline-gray-3 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 				:class="{
 					'org-card--dragging': isDragging,
 					'org-card--drop': isDropTarget,

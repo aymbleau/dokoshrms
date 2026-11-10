@@ -86,7 +86,7 @@ function label(row) {
 		/>
 		<ul
 			v-else
-			class="divide-y divide-outline-gray-1 rounded-lg border border-outline-gray-2 bg-white"
+			class="divide-y divide-outline-gray-1 rounded-lg border border-outline-gray-2 bg-[var(--surface-white)]"
 		>
 			<li
 				v-for="row in rows"

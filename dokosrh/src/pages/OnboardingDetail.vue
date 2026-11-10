@@ -77,11 +77,11 @@ async function completeTask(row) {
 function statusClass(status) {
 	switch (status) {
 		case "Completed":
-			return "text-green-600";
+			return "text-ink-green-7";
 		case "Cancelled":
-			return "text-red-600";
+			return "text-ink-red-7";
 		case "In Progress":
-			return "text-blue-600";
+			return "text-ink-blue-7";
 		default:
 			return "text-ink-gray-5";
 	}
@@ -116,7 +116,7 @@ function safeDescription(html) {
 
 		<div v-else-if="onboarding.data" data-area="lifecycle" class="space-y-4 p-4">
 			<div
-				class="flex items-center justify-between rounded-xl border border-outline-gray-2 bg-white p-5"
+				class="flex items-center justify-between rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-5"
 			>
 				<div>
 					<p class="text-xl font-semibold text-ink-gray-9">
@@ -134,7 +134,7 @@ function safeDescription(html) {
 				/>
 			</div>
 
-			<div class="rounded-xl border border-outline-gray-2 bg-white p-5">
+			<div class="rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-5">
 				<h2 class="mb-3 font-semibold text-ink-gray-9">{{ __("Activities") }}</h2>
 
 				<div v-if="taskList.loading" class="py-6 text-center text-sm text-ink-gray-5">
@@ -151,7 +151,7 @@ function safeDescription(html) {
 							<div class="flex items-start gap-2">
 								<CheckCircle2
 									v-if="row.taskDoc.status === 'Completed'"
-									class="mt-0.5 h-4 w-4 shrink-0 text-green-500"
+									class="mt-0.5 h-4 w-4 shrink-0 text-ink-green-7"
 									aria-hidden="true"
 								/>
 								<Circle

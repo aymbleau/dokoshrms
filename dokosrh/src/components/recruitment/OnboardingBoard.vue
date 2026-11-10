@@ -1,5 +1,6 @@
 //#dokosrh/src/components/recruitment/OnboardingBoard.vue
 <script setup>
+import { BAlert } from "dokos-ui";
 import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { createResource } from "frappe-ui";
@@ -78,19 +79,14 @@ function openOnboarding(item) {
         </div>
 
         <div v-if="onboardings.loading && !onboardings.data"
-            class="rounded-xl border border-outline-gray-2 bg-white p-8 text-center text-sm text-ink-gray-5">
+            class="rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-8 text-center text-sm text-ink-gray-5">
             {{ __("Loading…") }}
         </div>
 
-        <div v-else-if="onboardings.error" class="rounded-xl border border-red-200 bg-red-50 p-5">
-            <p class="text-sm font-medium text-red-700">
-                {{ __("Unable to load onboarding.") }}
-            </p>
-
-            <p class="mt-1 text-xs text-red-600">
-                {{ onboardings.error?.message || onboardings.error }}
-            </p>
-        </div>
+        <BAlert v-else-if="onboardings.error" class="w-full items-start" theme="red" variant="soft">
+            <p class="font-medium">{{ __("Unable to load onboarding.") }}</p>
+            <p class="mt-1 text-sm">{{ onboardings.error?.message || onboardings.error }}</p>
+        </BAlert>
 
         <div v-else class="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <!-- Pending -->
@@ -108,7 +104,7 @@ function openOnboarding(item) {
 
                 <div class="space-y-2">
                     <button v-for="item in pending" :key="item.name" type="button"
-                        class="group w-full rounded-xl border border-outline-gray-2 bg-white p-4 text-left shadow-sm transition hover:border-outline-gray-3 hover:shadow-md"
+                        class="group w-full rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-4 text-left shadow-sm transition hover:border-outline-gray-3 hover:shadow-md"
                         @click="openOnboarding(item)">
                         <div class="flex items-start justify-between gap-3">
                             <div class="flex min-w-0 items-start gap-3">
@@ -158,7 +154,7 @@ function openOnboarding(item) {
 
                 <div class="space-y-2">
                     <button v-for="item in inProgress" :key="item.name" type="button"
-                        class="group w-full rounded-xl border border-outline-gray-2 bg-white p-4 text-left shadow-sm transition hover:border-outline-gray-3 hover:shadow-md"
+                        class="group w-full rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-4 text-left shadow-sm transition hover:border-outline-gray-3 hover:shadow-md"
                         @click="openOnboarding(item)">
                         <div class="flex items-start justify-between gap-3">
                             <div class="flex min-w-0 items-start gap-3">

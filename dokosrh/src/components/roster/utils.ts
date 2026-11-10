@@ -12,7 +12,7 @@ export const raiseToast = (type: "success" | "error", message: string) => {
 			text: message,
 			icon: "lucide-check-circle",
 			position: "bottom-right",
-			iconClasses: "text-green-500",
+			iconClasses: "text-ink-green-7",
 		});
 
 	const div = document.createElement("div");
@@ -25,7 +25,7 @@ export const raiseToast = (type: "success" | "error", message: string) => {
 		text: text,
 		icon: "lucide-alert-circle",
 		position: "bottom-right",
-		iconClasses: "text-red-500",
+		iconClasses: "text-ink-red-7",
 		timeout: 7,
 	});
 };
