@@ -381,8 +381,8 @@ async function decide(row, approve) {
 						<ListHeaderCell class="hidden lg:flex">{{ __('Type') }}</ListHeaderCell>
 						<ListHeaderCellSort class="hidden lg:flex" :direction="sort?.key === 'employee' ? sort.direction : null" @click="toggleSort('employee')">{{ __('Employee') }}</ListHeaderCellSort>
 						<ListHeaderCellSort class="hidden lg:flex" :direction="sort?.key === 'date' ? sort.direction : null" @click="toggleSort('date')">{{ __('Period') }}</ListHeaderCellSort>
-						<ListHeaderCellSort class="hidden lg:flex" :direction="sort?.key === 'days' ? sort.direction : null" @click="toggleSort('days')">{{ __('Days') }}</ListHeaderCellSort>
-						<ListHeaderCellSort class="hidden lg:flex" :direction="sort?.key === 'amount' ? sort.direction : null" @click="toggleSort('amount')">{{ __('Amount') }}</ListHeaderCellSort>
+						<ListHeaderCellSort class="hidden lg:flex" align="end" :direction="sort?.key === 'days' ? sort.direction : null" @click="toggleSort('days')">{{ __('Days') }}</ListHeaderCellSort>
+						<ListHeaderCellSort class="hidden lg:flex" align="end" :direction="sort?.key === 'amount' ? sort.direction : null" @click="toggleSort('amount')">{{ __('Amount') }}</ListHeaderCellSort>
 						<ListHeaderCellSort class="hidden lg:flex" :direction="sort?.key === 'decision' ? sort.direction : null" @click="toggleSort('decision')">{{ __('Decision') }}</ListHeaderCellSort>
 						<ListHeaderCell class="hidden lg:flex">{{ __('Actions') }}</ListHeaderCell>
 					</ListHeader>
@@ -422,8 +422,8 @@ async function decide(row, approve) {
 							</ListCell>
 							<ListCell class="hidden lg:flex">{{ row.employee_name || row.employee }}</ListCell>
 							<ListCell class="hidden whitespace-nowrap lg:flex">{{ periodOf(row) }}</ListCell>
-							<ListCell class="hidden lg:flex">{{ daysOf(row) != null ? formatNumber(daysOf(row)) : '' }}</ListCell>
-							<ListCell class="hidden whitespace-nowrap lg:flex">{{ amountOf(row) != null ? formatAmount(amountOf(row), row.currency) : '' }}</ListCell>
+							<ListCell class="hidden justify-end whitespace-nowrap text-right lg:flex">{{ daysOf(row) != null ? formatNumber(daysOf(row)) : '' }}</ListCell>
+							<ListCell class="hidden justify-end whitespace-nowrap text-right lg:flex">{{ amountOf(row) != null ? formatAmount(amountOf(row), row.currency) : '' }}</ListCell>
 							<ListCell class="hidden lg:flex">
 								<div v-if="row.pending"><BBadge theme="orange" variant="subtle">{{ __('Pending') }}</BBadge></div>
 								<div v-else class="flex flex-col gap-0.5">
