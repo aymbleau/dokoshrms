@@ -338,12 +338,12 @@ function eventTime(value) {
 								class="-mx-2 flex items-center gap-3 rounded-lg px-2 py-3 transition-colors first:pt-0 last:pb-0 hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 							>
 								<div
-									class="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-lg bg-blue-50"
+									class="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-lg bg-surface-blue-1"
 								>
-									<span class="text-[10px] font-semibold uppercase text-blue-500">
+									<span class="text-[10px] font-semibold uppercase text-ink-blue-5">
 										{{ eventMonth(session.start_time) }}
 									</span>
-									<span class="text-sm font-bold leading-none text-blue-700">
+									<span class="text-sm font-bold leading-none text-ink-blue-6">
 										{{ eventDay(session.start_time) }}
 									</span>
 								</div>

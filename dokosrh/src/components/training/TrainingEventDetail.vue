@@ -412,12 +412,12 @@ function durationLabel() {
 				<div class="flex items-start gap-3">
 					<div
 						v-if="values.start_time"
-						class="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-blue-50"
+						class="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-surface-blue-1"
 					>
-						<span class="text-[10px] font-semibold uppercase text-blue-500">
+						<span class="text-[10px] font-semibold uppercase text-ink-blue-5">
 							{{ dayjs(values.start_time).format("MMM") }}
 						</span>
-						<span class="text-lg font-bold leading-none text-blue-700">
+						<span class="text-lg font-bold leading-none text-ink-blue-6">
 							{{ dayjs(values.start_time).format("DD") }}
 						</span>
 					</div>
@@ -553,7 +553,7 @@ function durationLabel() {
 											<button
 												v-if="canManageRows"
 												type="button"
-												class="rounded p-0.5 text-ink-gray-4 hover:bg-red-50 hover:text-red-500"
+												class="rounded p-0.5 text-ink-gray-4 hover:bg-surface-red-2 hover:text-ink-red-7"
 												:aria-label="__('Remove participant')"
 												@click="removeParticipant(participant)"
 											>
