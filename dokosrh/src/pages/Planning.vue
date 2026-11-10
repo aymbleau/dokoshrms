@@ -9,11 +9,20 @@
 // Ordinary employees get a read-only view; manager and HR actions keep their
 // existing backend permission checks.
 import MonthView from "@/components/roster/MonthView.vue";
+import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 </script>
 
 <template>
 	<BPage>
-		<BHeader :title="__('Planning')" />
+		<BHeader :title="__('Planning')">
+			<template #title>
+				<div class="flex items-center gap-2">
+					<AppBackButton :to="{ name: 'Home' }" />
+					<AppBreadcrumbs :items="[{ label: __('My Space'), route: { name: 'Home' } }, { label: __('Planning') }]" />
+				</div>
+			</template>
+		</BHeader>
 		<MonthView manager-planning />
 	</BPage>
 </template>

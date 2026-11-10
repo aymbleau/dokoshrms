@@ -12,6 +12,7 @@ import StatusBadge from "@/components/StatusBadge.vue";
 import { formatDate } from "@/utils/format";
 import { errorMessage } from "@/utils/errors";
 import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 
 const myRequests = createResource({
 	url: "hrms.integrations.helpdesk.get_my_requests",
@@ -55,8 +56,13 @@ async function submitRequest() {
 <template>
 	<BPage>
 		<BHeader :title="__('HR Requests')">
-			<template #actions>
+			<template #title>
+				<div class="flex items-center gap-2">
 				<AppBackButton :to="{ name: 'Home' }" />
+				<AppBreadcrumbs :items="[{ label: __('My Space'), route: { name: 'Home' } }, { label: __('HR Requests') }]" />
+				</div>
+			</template>
+			<template #actions>
 				<Button v-if="available" variant="solid" @click="openNew">
 					{{ __("New request") }}
 				</Button>

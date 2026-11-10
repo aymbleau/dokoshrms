@@ -13,6 +13,7 @@ import { computed, defineAsyncComponent, ref, watch, onBeforeUnmount, onMounted 
 import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
 import { createListResource, toast } from "frappe-ui";
 import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import AppErrorState from "@/components/AppErrorState.vue";
 import RecordChildTable from "@/components/record/RecordChildTable.vue";
@@ -272,14 +273,29 @@ watch(
 						:to="{ name: 'MyExpenses' }"
 						:label="__('Mes notes de frais')"
 					/>
-					<h1 class="text-xl font-semibold text-ink-gray-9">
-						{{ __("Note de frais") }}
-						<span class="text-sm font-normal text-ink-gray-5">{{ record.name }}</span>
-					</h1>
+					<AppBreadcrumbs
+						:items="[
+							{ label: __('My Space'), route: { name: 'Home' } },
+							{ label: __('Expenses'), route: { name: 'MyExpenses' } },
+							{ label: record.name || __('Expense Claim') },
+						]"
+					/>
 				</div>
 			</template>
 		</BHeader>
-		<BHeader v-else-if="usesGenericActivity" :title="heroTitle" :back-to="true">
+		<BHeader v-else-if="usesGenericActivity" :title="heroTitle">
+			<template #title>
+				<div class="flex items-center gap-2">
+					<AppBackButton />
+					<AppBreadcrumbs
+						:items="[
+							{ label: isApprovalRecord ? __('My Space') : __('HR'), route: { name: isApprovalRecord ? 'Home' : 'HR' } },
+							...(isApprovalRecord ? [{ label: __('My Approvals'), route: { name: 'Approvals', params: { tab: 'pending' } } }] : []),
+							{ label: heroTitle },
+						]"
+					/>
+				</div>
+			</template>
 			<Button v-if="deskUrl && !isApprovalRecord" :link="deskUrl" variant="solid">
 				{{ __("Edit") }}
 			</Button>

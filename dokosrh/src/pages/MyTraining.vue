@@ -16,6 +16,7 @@ import AppIcon from "@/components/AppIcon.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import { formatDate } from "@/utils/format";
 
 import { detailRoute } from "@/utils/recordRoute";
@@ -138,8 +139,13 @@ function requestParticipation(program) {
 		<div class="space-y-5">
 			<!-- TITLE -->
 			<BHeader :title="employeeTrainingArea.label || employeeTrainingArea.header?.eyebrow">
+				<template #title>
+					<div class="flex items-center gap-2">
+						<AppBackButton :to="{ name: 'Home' }" />
+						<AppBreadcrumbs :items="[{ label: __('My Space'), route: { name: 'Home' } }, { label: employeeTrainingArea.label || employeeTrainingArea.header?.eyebrow }]" />
+					</div>
+				</template>
 				<div class="flex flex-wrap items-center gap-2">
-					<AppBackButton :to="{ name: 'Home' }" />
 					<Button appearance="minimal" @click="refresh">
 						<template #prefix>
 							<AppIcon name="refresh-cw" class="h-4 w-4" />

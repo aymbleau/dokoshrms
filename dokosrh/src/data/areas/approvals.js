@@ -12,6 +12,7 @@ export const approvalsArea = {
 	icon: "lucide-clipboard-check",
 	routeName: "Approvals",
 	basePath: "/approvals",
+	backTo: { name: "Home" },
 	layout: "internal-sidebar",
 
 	tabs: [
