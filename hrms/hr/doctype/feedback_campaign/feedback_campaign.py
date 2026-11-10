@@ -96,6 +96,8 @@ class FeedbackCampaign(Document):
 		Drafts, not submitted documents: each reviewer fills in and submits their own,
 		which is what marks their line of the campaign as answered.
 		"""
+		self.check_permission("write")
+
 		if self.status != "Draft":
 			frappe.throw(_("This campaign has already been launched."), title=_("Already Launched"))
 
@@ -103,6 +105,19 @@ class FeedbackCampaign(Document):
 			frappe.throw(_("Add at least one reviewer before launching."), title=_("No Reviewers"))
 
 		appraisal = self.resolve_appraisal()
+		reviewer_users = {}
+		for row in self.reviewers:
+			if row.feedback:
+				continue
+			user = frappe.db.get_value("Employee", row.reviewer, "user_id")
+			if not user or not frappe.db.get_value("User", user, "enabled"):
+				frappe.throw(
+					_("Reviewer {0} must have an enabled user account before the campaign can launch.").format(
+						frappe.bold(row.reviewer_name or row.reviewer)
+					),
+					title=_("Reviewer Account Required"),
+				)
+			reviewer_users[row.name] = user
 
 		for row in self.reviewers:
 			if row.feedback:
@@ -123,10 +138,67 @@ class FeedbackCampaign(Document):
 			feedback.insert(ignore_permissions=True)
 			row.feedback = feedback.name
 
+			from frappe.desk.form.assign_to import add as assign_to
+
+			assign_to(
+				{
+					"assign_to": [reviewer_users[row.name]],
+					"doctype": feedback.doctype,
+					"name": feedback.name,
+					"description": _("Please submit your feedback for {0}.").format(
+						self.employee_name or self.employee
+					),
+					"date": self.due_date,
+					"notify": 1,
+				},
+				ignore_permissions=True,
+			)
+
 		self.status = "In Progress"
 		self.launched_on = now_datetime()
 		self.save()
 
+		return self.name
+
+	@frappe.whitelist()
+	def cancel_campaign(self):
+		"""Cancel an active campaign and remove only its unsubmitted feedback drafts."""
+		self.check_permission("write")
+
+		if self.status != "In Progress":
+			frappe.throw(
+				_("Only an active campaign can be cancelled."),
+				title=_("Cannot Cancel Campaign"),
+			)
+
+		for row in self.reviewers:
+			if not row.feedback:
+				continue
+			feedback = frappe.get_doc("Employee Performance Feedback", row.feedback)
+			if feedback.docstatus != 0:
+				continue
+
+			frappe.db.set_value(
+				"ToDo",
+				{
+					"reference_type": feedback.doctype,
+					"reference_name": feedback.name,
+					"status": "Open",
+				},
+				"status",
+				"Cancelled",
+				update_modified=False,
+			)
+			# The reviewer row links to this feedback document. Clear that database
+			# link before deleting the draft; Frappe's link check otherwise blocks
+			# deletion even though the campaign itself is being cancelled.
+			frappe.db.set_value(row.doctype, row.name, "feedback", None, update_modified=False)
+			row.feedback = None
+			frappe.delete_doc(feedback.doctype, feedback.name, ignore_permissions=True)
+			row.status = "Pending"
+
+		self.status = "Cancelled"
+		self.save()
 		return self.name
 
 	def resolve_appraisal(self) -> str:

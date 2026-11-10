@@ -2,6 +2,8 @@
 import { ref, computed } from "vue";
 import { Tabs } from "frappe-ui";
 import { BHeader } from "dokos-ui";
+import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import { configCategories } from "@/data/config";
 import ConfigPanel from "@/components/config/ConfigPanel.vue";
 
@@ -19,7 +21,14 @@ const currentCategory = computed(
 
 <template>
   <BPage>
-    <BHeader :title="__('Configuration RH')" />
+    <BHeader :title="__('Configuration RH')">
+      <template #title>
+        <div class="flex items-center gap-2">
+          <AppBackButton :to="{ name: 'HR' }" />
+          <AppBreadcrumbs :items="[{ label: __('HR'), route: { name: 'HR' } }, { label: __('Configuration RH') }]" />
+        </div>
+      </template>
+    </BHeader>
 
     <div class="flex min-h-0 flex-1 overflow-hidden">
       <Tabs

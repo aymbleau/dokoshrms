@@ -4,6 +4,7 @@ import { BAvatar, BButton, BHeader, BPage } from "dokos-ui";
 import { Pencil } from "lucide-vue-next";
 
 import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import ProfileSettingsDialog from "@/components/profile/ProfileSettingsDialog.vue";
 import SectionCard from "@/components/SectionCard.vue";
 import { employeeResource, session, userResource } from "@/data/session";
@@ -179,8 +180,14 @@ onMounted(loadProfile);
 <template>
   <BPage>
     <BHeader :title="__('My profile')">
-      <div class="flex items-center gap-2">
+      <template #title>
+        <div class="flex items-center gap-2">
         <AppBackButton :to="{ name: 'Home' }" />
+        <AppBreadcrumbs :items="[{ label: __('My Space'), route: { name: 'Home' } }, { label: __('My profile') }]" />
+        </div>
+      </template>
+      <template #actions>
+      <div class="flex items-center gap-2">
 
         <BButton
           variant="subtle"
@@ -191,6 +198,7 @@ onMounted(loadProfile);
           {{ __("Edit") }}
         </BButton>
       </div>
+      </template>
     </BHeader>
 
     <div class="mx-auto w-full max-w-5xl py-6">

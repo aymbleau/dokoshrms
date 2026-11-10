@@ -4,9 +4,8 @@
 // the Frappe fieldtype to a frappe-ui FormControl or a dokos-ui BAutocomplete
 // for searchable Link fields.
 // Two-way bound via v-model.
-import { computed, onMounted, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { FormControl, createResource, debounce } from "frappe-ui";
-import { BAutocomplete } from "dokos-ui";
 
 const props = defineProps({
 	field: { type: Object, required: true },
@@ -17,6 +16,8 @@ const props = defineProps({
 });
 const model = defineModel();
 const filterKey = computed(() => JSON.stringify(props.filters || {}));
+const selectedLinkOption = ref(null);
+const linkQuery = ref("");
 const companyNotSelected = computed(
 	() =>
 		!!props.filters &&
@@ -32,6 +33,7 @@ const controlType = computed(() => {
 		case "Small Text":
 		case "Text":
 		case "Long Text":
+		case "Text Editor":
 			return "textarea";
 		case "Select":
 			return "select";
@@ -40,12 +42,13 @@ const controlType = computed(() => {
 		case "Int":
 		case "Float":
 		case "Currency":
+		case "Percent":
 		case "Rating":
 			return "number";
 		case "Date":
 			return "date";
 		case "Datetime":
-			return "datetime-local";
+			return "datetime";
 		case "Time":
 			return "time";
 		default:
@@ -78,7 +81,7 @@ const filteredOptions = createResource({
 		filters: props.filters || {},
 	}),
 	transform: (data) =>
-		data.map((doc) => {
+		(data || []).map((doc) => {
 			const title = doc?.description?.split(",")?.[0]?.trim();
 			return {
 				label:
@@ -88,6 +91,17 @@ const filteredOptions = createResource({
 				value: doc.value,
 			};
 		}),
+});
+
+const linkOptions = computed(() => {
+	const options = filteredOptions.data || [];
+	if (
+		selectedLinkOption.value &&
+		!options.some((option) => option.value === selectedLinkOption.value.value)
+	) {
+		return [selectedLinkOption.value, ...options];
+	}
+	return options;
 });
 
 const searchFilteredOptions = debounce(
@@ -124,6 +138,19 @@ watch(
 		}
 	},
 );
+
+watch(
+	() => [model.value, filteredOptions.data],
+	([value, options]) => {
+		if (!value || props.field.fieldtype !== "Link") {
+			if (!value) selectedLinkOption.value = null;
+			return;
+		}
+		const option = (options || []).find((item) => item.value === value);
+		if (option) selectedLinkOption.value = option;
+	},
+	{ immediate: true },
+);
 </script>
 
 <template>
@@ -143,11 +170,15 @@ watch(
 			>
 				{{ field.label }}
 			</label>
-			<BAutocomplete
+			<FormControl
 				v-model="model"
-				:options="filteredOptions.data || []"
-				:placeholder="companyNotSelected ? 'Choisir d’abord une société' : 'Choisir…'"
+				v-model:query="linkQuery"
+				type="combobox"
+				:options="linkOptions"
+				:placeholder="companyNotSelected ? 'Choisir d’abord une société' : 'Rechercher un employé…'"
 				:disabled="!!field.read_only || companyNotSelected"
+				:filterable="false"
+				:loading="filteredOptions.loading"
 				variant="outline"
 				size="md"
 				:aria-label="field.label"
@@ -163,8 +194,10 @@ watch(
 			:options="field.fieldtype === 'Select' ? selectOptions : undefined"
 			:disabled="!!field.read_only"
 			:required="!!field.reqd"
-			:min="field.fieldtype === 'Rating' ? 1 : undefined"
-			:max="field.fieldtype === 'Rating' ? 5 : undefined"
+			:rows="field.fieldtype === 'Text Editor' || field.fieldtype === 'Long Text' ? 4 : 3"
+			:min="field.fieldtype === 'Rating' ? 1 : field.fieldtype === 'Percent' ? 0 : undefined"
+			:max="field.fieldtype === 'Rating' ? 5 : field.fieldtype === 'Percent' ? 100 : undefined"
+			:step="field.fieldtype === 'Rating' ? 1 : field.fieldtype === 'Percent' ? 0.01 : undefined"
 		/>
 		<p v-if="description" class="mt-1 text-xs text-ink-gray-5">{{ description }}</p>
 	</div>

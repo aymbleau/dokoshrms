@@ -17,6 +17,7 @@ import {
 } from "lucide-vue-next";
 
 import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import RecordComments from "@/components/record/RecordComments.vue";
 import { detailRoute } from "@/utils/recordRoute";
@@ -717,7 +718,7 @@ function openInterview(interview) {
 			<template #title>
 				<div class="flex items-center gap-2">
 					<AppBackButton :to="{ name: 'Recruitment', params: { tab: 'applicants' } }" />
-					<BHeader1>{{ applicant.data?.applicant_name || _('Applicant') }}</BHeader1>
+					<AppBreadcrumbs :items="[{ label: __('HR'), route: { name: 'HR' } }, { label: __('Recruitment'), route: { name: 'Recruitment', params: { tab: 'applicants' } } }, { label: applicant.data?.applicant_name || __('Applicant') }]" />
 				</div>
 			</template>
 		</BHeader>

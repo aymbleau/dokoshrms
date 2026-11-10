@@ -6,6 +6,8 @@ import { ref, computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { TabButtons } from "frappe-ui";
 import { BAvatar } from "dokos-ui";
+import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import { allEmployees } from "@/data/directory";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import SectionCard from "@/components/SectionCard.vue";
@@ -42,7 +44,14 @@ function openEmployee(name) {
 
 <template>
 	<BPage>
-		<BHeader :title="view === 'org' ? __('Organizational Chart') : __('Directory')" />
+		<BHeader :title="view === 'org' ? __('Organizational Chart') : __('Directory')">
+			<template #title>
+				<div class="flex items-center gap-2">
+					<AppBackButton :to="{ name: 'Home' }" />
+					<AppBreadcrumbs :items="[{ label: __('My Space'), route: { name: 'Home' } }, { label: view === 'org' ? __('Organizational Chart') : __('Directory') }]" />
+				</div>
+			</template>
+		</BHeader>
 
 		<SectionCard>
 			<template #actions>

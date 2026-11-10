@@ -12,6 +12,7 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     AppBackButton: typeof import('./src/components/AppBackButton.vue')['default']
+    AppBreadcrumbs: typeof import('./src/components/AppBreadcrumbs.vue')['default']
     AppCard: typeof import('./src/components/AppCard.vue')['default']
     AppEmptyState: typeof import('./src/components/AppEmptyState.vue')['default']
     AppErrorState: typeof import('./src/components/AppErrorState.vue')['default']
@@ -74,6 +75,7 @@ declare module 'vue' {
     OrgChart: typeof import('./src/components/org/OrgChart.vue')['default']
     OrgNode: typeof import('./src/components/org/OrgNode.vue')['default']
     OwnExpenseDetail: typeof import('./src/components/expense/OwnExpenseDetail.vue')['default']
+    PerformanceDashboard: typeof import('./src/components/performance/PerformanceDashboard.vue')['default']
     ProfileFieldControl: typeof import('./src/components/profile/ProfileFieldControl.vue')['default']
     ProfileSettingsDialog: typeof import('./src/components/profile/ProfileSettingsDialog.vue')['default']
     RatingInput: typeof import('./src/components/interview/RatingInput.vue')['default']

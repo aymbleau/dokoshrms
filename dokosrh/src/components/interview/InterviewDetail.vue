@@ -17,6 +17,7 @@ import {
 	Star,
 } from "lucide-vue-next";
 import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import RatingInput from "@/components/interview/RatingInput.vue";
 import { session } from "@/data/session";
@@ -530,8 +531,11 @@ function initialsOf(name) {
 
 <template>
 	<div class="space-y-4">
-		<!-- Back link -->
-		<AppBackButton />
+		<!-- Breadcrumb navigation -->
+		<div class="flex min-w-0 items-center gap-2">
+			<AppBackButton />
+			<AppBreadcrumbs :items="[{ label: __('HR'), route: { name: 'HR' } }, { label: __('Recruitment'), route: { name: 'Recruitment', params: { tab: 'applicants' } } }, { label: __('Interview') }]" />
+		</div>
 
 		<!-- Main card -->
 		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-[var(--surface-white)]">
