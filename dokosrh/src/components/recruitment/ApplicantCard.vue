@@ -135,7 +135,7 @@ function interviewStatusLabel(status) {
 				{{ applicant.job_opening.department }}
 			</div>
 
-			<div v-if="applicant.offer" class="flex items-center gap-1.5 font-medium text-amber-600">
+			<div v-if="applicant.offer" class="flex items-center gap-1.5 font-medium text-ink-amber-7">
 				<span aria-hidden="true">💼</span>
 
 				<span>

@@ -789,7 +789,7 @@ function openInterview(interview) {
 						</Button>
 					</div>
 
-					<div v-if="applicantStatusSuccess" class="mt-3 text-sm text-green-600">
+					<div v-if="applicantStatusSuccess" class="mt-3 text-sm text-ink-green-7">
 						{{ _("Status updated successfully.") }}
 					</div>
 
@@ -1005,7 +1005,7 @@ function openInterview(interview) {
 						>
 							<CheckCircle2
 								v-if="task.status === 'Completed'"
-								class="mt-0.5 h-5 w-5 text-green-600"
+								class="mt-0.5 h-5 w-5 text-ink-green-7"
 							/>
 
 							<Circle v-else class="mt-0.5 h-5 w-5 text-gray-400" />

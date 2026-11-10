@@ -278,7 +278,7 @@ function onSubmitted() {
 							<div class="flex items-center gap-2">
 								<span
 									v-if="isNearLimit(plan)"
-									class="text-xs font-medium text-orange-600"
+									class="text-xs font-medium text-ink-orange-7"
 								>
 									{{ __("Close to limit") }}
 								</span>
@@ -305,14 +305,14 @@ function onSubmitted() {
 					<div class="mt-4 border-t border-outline-gray-1 pt-3">
 						<p
 							class="text-xs"
-							:class="isOver(plan) ? 'font-semibold text-red-600' : 'text-ink-gray-5'"
+							:class="isOver(plan) ? 'font-semibold text-ink-red-7' : 'text-ink-gray-5'"
 						>
 							{{ isOver(plan) ? __("Over budget") : __("Remaining") }}
 						</p>
 
 						<p
 							class="mt-1 text-2xl font-bold tracking-tight"
-							:class="isOver(plan) ? 'text-red-600' : 'text-ink-gray-9'"
+							:class="isOver(plan) ? 'text-ink-red-7' : 'text-ink-gray-9'"
 						>
 							{{ formatAmount(plan.remaining_budget, plan.currency) }}
 						</p>

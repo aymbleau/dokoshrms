@@ -724,7 +724,7 @@ function initialsOf(name) {
 											<button
 												v-if="isHR && !isCancelled"
 												type="button"
-												class="rounded p-0.5 text-ink-gray-4 hover:bg-red-50 hover:text-red-500"
+												class="rounded p-0.5 text-ink-gray-4 hover:bg-red-50 hover:text-ink-red-7"
 												:aria-label="__('Remove interviewer')"
 												@click="removeInterviewer(iv)"
 											>

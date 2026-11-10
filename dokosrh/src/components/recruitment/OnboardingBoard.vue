@@ -87,7 +87,7 @@ function openOnboarding(item) {
                 {{ __("Unable to load onboarding.") }}
             </p>
 
-            <p class="mt-1 text-xs text-red-600">
+            <p class="mt-1 text-xs text-ink-red-7">
                 {{ onboardings.error?.message || onboardings.error }}
             </p>
         </div>

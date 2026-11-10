@@ -310,7 +310,7 @@ defineExpose({ openDraft });
 								</span>
 								<span
 									v-if="!row.receipt && !row.receipt_file"
-									class="text-xs text-red-600 font-medium"
+									class="text-xs text-ink-red-7 font-medium"
 									:title="__('Un justificatif est requis pour envoyer la note')"
 								>
 									*

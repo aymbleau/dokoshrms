@@ -49,7 +49,7 @@ const dashOffset = computed(
 				stroke-width="6"
 				stroke-linecap="round"
 				:stroke="isDone ? 'currentColor' : 'var(--area-ink, theme(colors.ink.gray.9))'"
-				:class="isDone ? 'text-green-500' : ''"
+				:class="isDone ? 'text-ink-green-7' : ''"
 				:stroke-dasharray="circumference"
 				:stroke-dashoffset="dashOffset"
 				class="transition-[stroke-dashoffset] duration-700 ease-out motion-reduce:transition-none"
@@ -59,11 +59,11 @@ const dashOffset = computed(
 		<div class="absolute inset-0 flex flex-col items-center justify-center">
 			<span
 				class="text-lg font-semibold tabular-nums transition-transform duration-300 motion-reduce:transition-none"
-				:class="isDone ? 'scale-110 text-green-600' : 'text-ink-gray-9'"
+				:class="isDone ? 'scale-110 text-ink-green-7' : 'text-ink-gray-9'"
 			>
 				{{ percent }}%
 			</span>
-			<span v-if="isDone" class="text-[10px] font-medium uppercase tracking-wide text-green-600">
+			<span v-if="isDone" class="text-[10px] font-medium uppercase tracking-wide text-ink-green-7">
 				{{ __("Ready") }}
 			</span>
 		</div>

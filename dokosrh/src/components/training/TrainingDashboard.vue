@@ -54,7 +54,7 @@ const watchlistItems = computed(() => [
 	{
 		key: "requests",
 		icon: "clock",
-		iconClass: "text-orange-500",
+		iconClass: "text-ink-orange-7",
 		value: stats.value.open_requests || 0,
 		label: __("pending requests"),
 		description: __("Require HR action"),
@@ -359,7 +359,7 @@ const reload = () => {
 
 								<div
 									v-if="featuredEvent.has_certificate"
-									class="flex items-center gap-1.5 text-xs font-medium text-green-600"
+									class="flex items-center gap-1.5 text-xs font-medium text-ink-green-7"
 								>
 									<AppIcon name="award" class="h-4 w-4" />
 
@@ -389,7 +389,7 @@ const reload = () => {
 
 			<AppCard class="!bg-[var(--surface-white)] overflow-hidden !rounded-2xl">
 				<div class="border-b border-outline-gray-1 px-5 py-4">
-					<p class="text-xs font-semibold uppercase tracking-wider text-orange-600">
+					<p class="text-xs font-semibold uppercase tracking-wider text-ink-orange-7">
 						{{ __("Watchlist") }}
 					</p>
 
@@ -439,7 +439,7 @@ const reload = () => {
 				class="flex items-center justify-between border-b border-outline-gray-1 px-5 py-4 sm:px-6"
 			>
 				<div>
-					<p class="text-xs font-semibold uppercase tracking-wider text-orange-600">
+					<p class="text-xs font-semibold uppercase tracking-wider text-ink-orange-7">
 						{{ __("To schedule") }}
 					</p>
 

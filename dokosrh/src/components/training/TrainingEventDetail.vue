@@ -438,7 +438,7 @@ function durationLabel() {
 							</BBadge>
 							<span
 								v-if="values.has_certificate"
-								class="inline-flex items-center gap-1 text-xs font-medium text-green-600"
+								class="inline-flex items-center gap-1 text-xs font-medium text-ink-green-7"
 							>
 								<Award class="h-3.5 w-3.5" aria-hidden="true" />
 								{{ __("Certificate") }}
@@ -514,7 +514,7 @@ function durationLabel() {
 											<span v-else class="text-sm font-medium text-ink-gray-9">
 												{{ participant.employee_name }}
 											</span>
-											<span v-if="participant.is_mandatory" class="ml-1.5 text-xs font-medium text-orange-600">
+											<span v-if="participant.is_mandatory" class="ml-1.5 text-xs font-medium text-ink-orange-7">
 												{{ __("Mandatory") }}
 											</span>
 											<p v-if="participant.department" class="truncate text-xs text-ink-gray-5">

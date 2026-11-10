@@ -37,7 +37,7 @@ function safeMission(html) {
 			</div>
 
 			<!-- Error -->
-			<div v-else-if="jobProfile.error" class="py-12 text-center text-red-500">
+			<div v-else-if="jobProfile.error" class="py-12 text-center text-ink-red-7">
 				{{ __("Unable to load job profile.") }}
 			</div>
 

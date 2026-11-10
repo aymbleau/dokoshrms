@@ -118,7 +118,7 @@
 		<template #actions>
 			<div class="flex space-x-3 justify-end">
 				<Dropdown v-if="props.shiftAssignmentName" :options="actions">
-					<Button size="md" label="Delete" class="w-28 text-red-600" />
+					<Button size="md" label="Delete" class="w-28 text-ink-red-7" />
 				</Dropdown>
 				<Button
 					size="md"

@@ -214,7 +214,7 @@ function openApplicants(opening) {
                 }}
             </p>
 
-            <p class="mt-1 text-xs text-red-600">
+            <p class="mt-1 text-xs text-ink-red-7">
                 {{
                     jobOpenings.error?.message ||
                     jobOpenings.error
