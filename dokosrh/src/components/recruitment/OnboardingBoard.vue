@@ -1,5 +1,6 @@
 //#dokosrh/src/components/recruitment/OnboardingBoard.vue
 <script setup>
+import { BAlert } from "dokos-ui";
 import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { createResource } from "frappe-ui";
@@ -82,15 +83,10 @@ function openOnboarding(item) {
             {{ __("Loading…") }}
         </div>
 
-        <div v-else-if="onboardings.error" class="rounded-xl border border-red-200 bg-red-50 p-5">
-            <p class="text-sm font-medium text-red-700">
-                {{ __("Unable to load onboarding.") }}
-            </p>
-
-            <p class="mt-1 text-xs text-ink-red-7">
-                {{ onboardings.error?.message || onboardings.error }}
-            </p>
-        </div>
+        <BAlert v-else-if="onboardings.error" class="w-full items-start" theme="red" variant="soft">
+            <p class="font-medium">{{ __("Unable to load onboarding.") }}</p>
+            <p class="mt-1 text-sm">{{ onboardings.error?.message || onboardings.error }}</p>
+        </BAlert>
 
         <div v-else class="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <!-- Pending -->

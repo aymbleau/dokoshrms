@@ -1,4 +1,5 @@
 <script setup>
+import { BAlert } from "dokos-ui";
 import { computed } from "vue";
 import { useRouter } from "vue-router";
 import {
@@ -205,26 +206,13 @@ function openApplicants(opening) {
         <!-- Error                                                             -->
         <!-- ================================================================= -->
 
-        <div v-else-if="jobOpenings.error" class="rounded-xl border border-red-200 bg-red-50 p-5">
-            <p class="text-sm font-medium text-red-700">
-                {{
-                    __(
-                        "Unable to load job openings.",
-                    )
-                }}
-            </p>
-
-            <p class="mt-1 text-xs text-ink-red-7">
-                {{
-                    jobOpenings.error?.message ||
-                    jobOpenings.error
-                }}
-            </p>
-
+        <BAlert v-else-if="jobOpenings.error" class="w-full items-start" theme="red" variant="soft">
+            <p class="font-medium">{{ __("Unable to load job openings.") }}</p>
+            <p class="mt-1 text-sm">{{ jobOpenings.error?.message || jobOpenings.error }}</p>
             <Button class="mt-3" variant="subtle" @click="refresh">
                 {{ __("Retry") }}
             </Button>
-        </div>
+        </BAlert>
 
         <!-- ================================================================= -->
         <!-- Kanban                                                            -->

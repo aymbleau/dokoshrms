@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, watch } from "vue";
+import { BAlert } from "dokos-ui";
 import { useRoute, useRouter } from "vue-router";
 import { createResource, frappeRequest, FileUploader, FormControl } from "frappe-ui";
 import {
@@ -793,12 +794,9 @@ function openInterview(interview) {
 						{{ _("Status updated successfully.") }}
 					</div>
 
-					<div
-						v-if="applicantStatusError"
-						class="mt-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
-					>
+					<BAlert v-if="applicantStatusError" class="mt-3" theme="red" variant="soft" size="sm">
 						{{ applicantStatusError }}
-					</div>
+					</BAlert>
 				</div>
 
 				<!-- Next interview -->
@@ -1164,12 +1162,9 @@ function openInterview(interview) {
 						/>
 					</div>
 
-					<div
-						v-if="scheduleInterviewError"
-						class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
-					>
+					<BAlert v-if="scheduleInterviewError" theme="red" variant="soft" size="sm">
 						{{ scheduleInterviewError }}
-					</div>
+					</BAlert>
 				</div>
 			</template>
 
@@ -1253,12 +1248,9 @@ function openInterview(interview) {
 						</FileUploader>
 					</div>
 
-					<div
-						v-if="uploadError"
-						class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
-					>
+					<BAlert v-if="uploadError" theme="red" variant="soft" size="sm">
 						{{ uploadError }}
-					</div>
+					</BAlert>
 				</div>
 			</template>
 
