@@ -43,14 +43,15 @@ const backTo = computed(() => {
 	const parent = props.area.backTo || { name: "HR" };
 	if (isDashboard.value) return parent;
 
+	const tab = tabs.value[0]?.name;
+	if (tab && route.params.tab && route.params.tab !== tab) {
+		return { name: props.area.routeName, params: { tab } };
+	}
+
 	const requiresTab =
 		areaRoute.value?.path.includes(":tab") &&
 		!areaRoute.value.path.includes(":tab?");
-
-	if (!requiresTab) return parent;
-
-	const tab = tabs.value[0]?.name;
-	if (tab && route.params.tab !== tab) {
+	if (requiresTab && tab && route.params.tab !== tab) {
 		return { name: props.area.routeName, params: { tab } };
 	}
 	return parent;
