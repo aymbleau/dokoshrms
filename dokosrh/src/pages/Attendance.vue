@@ -3,6 +3,8 @@
 import { ref, computed, onMounted, watch } from "vue";
 import { toast } from "frappe-ui";
 import { LogIn, LogOut, Plus } from "lucide-vue-next";
+import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import { session } from "@/data/session";
 import {
 	myShifts,
@@ -60,6 +62,12 @@ async function withdraw(doctype, name) {
 <template>
 	<BPage>
 		<BHeader :title="__('Attendance')">
+			<template #title>
+				<div class="flex items-center gap-2">
+					<AppBackButton :to="{ name: 'Home' }" />
+					<AppBreadcrumbs :items="[{ label: __('My Space'), route: { name: 'Home' } }, { label: __('Attendance') }]" />
+				</div>
+			</template>
 			<div class="flex gap-2">
 				<Button
 					v-if="checkinAllowed && hasEmployee"

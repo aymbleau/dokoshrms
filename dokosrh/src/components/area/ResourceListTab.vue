@@ -232,6 +232,7 @@ const editReadonly = ref(false);
 // for the generic create/edit dialog. Only bound when present so bespoke
 // dialogs never receive props they don't declare.
 const dialogExtras = computed(() => ({
+	...(props.config.dialogProps || {}),
 	...(props.config.fieldFilters && { fieldFilters: props.config.fieldFilters }),
 	...(props.config.fieldHelp && { fieldHelp: props.config.fieldHelp }),
 }));

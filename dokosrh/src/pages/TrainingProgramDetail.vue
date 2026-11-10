@@ -8,6 +8,8 @@ import SectionCard from "@/components/SectionCard.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import { formatDate } from "@/utils/format";
+import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 
 const route = useRoute();
 
@@ -29,8 +31,14 @@ const events = computed(() => detail.data?.upcoming_events || []);
 	<BPage>
 		<BHeader
 			:title="program?.training_program || __('Training Programme')"
-			:back-to="{ name: 'MyTraining', params: { tab: 'catalog' } }"
-		/>
+		>
+			<template #title>
+				<div class="flex items-center gap-2">
+					<AppBackButton :to="{ name: 'MyTraining', params: { tab: 'catalog' } }" />
+					<AppBreadcrumbs :items="[{ label: __('My Space'), route: { name: 'Home' } }, { label: __('My Training'), route: { name: 'MyTraining', params: { tab: 'catalog' } } }, { label: program?.training_program || __('Training Programme') }]" />
+				</div>
+			</template>
+		</BHeader>
 
 		<div class="space-y-5">
 			<!-- LOADING -->
