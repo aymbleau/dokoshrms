@@ -76,7 +76,9 @@ const breadcrumbs = computed(() => {
 	const areaRouteTarget = requiresTab
 		? { name: props.area.routeName, params: { tab: tabs.value[0]?.name } }
 		: { name: props.area.routeName };
-	const hasSeparateTab = !!route.params.tab && route.params.tab !== tabs.value[0]?.name;
+	const hasSeparateTab =
+		!!route.params.tab &&
+		(route.params.tab !== tabs.value[0]?.name || props.area.key === "performance");
 
 	items.push(
 		hasSeparateTab
