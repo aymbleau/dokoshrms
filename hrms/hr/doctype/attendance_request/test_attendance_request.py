@@ -23,6 +23,24 @@ class TestAttendanceRequest(HRMSTestSuite):
 		# fail when the suite runs on a weekend / holiday
 		self.date = get_non_holiday_date(self.employee.name)
 
+		# Clean up any existing attendance records and requests for today and yesterday to avoid overlap
+		today = getdate()
+		yesterday = add_days(today, -1)
+		frappe.db.delete(
+			"Attendance",
+			{
+				"employee": self.employee.name,
+				"attendance_date": ("in", [yesterday, today, add_days(today, 1)]),
+			},
+		)
+		frappe.db.delete("Attendance Request", {"employee": self.employee.name})
+
+		# Ensure today is not a holiday so tests don't fail on Sundays
+		frappe.db.delete(
+			"Holiday",
+			{"parent": self.holiday_list, "holiday_date": ("in", [yesterday, today, add_days(today, 1)])},
+		)
+
 	def test_attendance_request_overlap(self):
 		create_attendance_request(employee=self.employee.name, reason="On Duty", company="_Test Company")
 
