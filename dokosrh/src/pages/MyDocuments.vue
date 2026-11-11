@@ -12,6 +12,7 @@ import AppEmptyState from "@/components/AppEmptyState.vue";
 import ResourceFormDialog from "@/components/area/ResourceFormDialog.vue";
 import { formatDate } from "@/utils/format";
 import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 
 const myDocuments = createResource({ url: "hrms.api.dokosrh.get_my_documents", auto: true });
 const showUpload = ref(false);
@@ -64,8 +65,13 @@ function onFiled() {
 <template>
 	<BPage>
 		<BHeader :title="__('My Documents')">
-			<template #actions>
+			<template #title>
+				<div class="flex items-center gap-2">
 				<AppBackButton :to="{ name: 'Home' }" />
+				<AppBreadcrumbs :items="[{ label: __('My Space'), route: { name: 'Home' } }, { label: __('My Documents') }]" />
+				</div>
+			</template>
+			<template #actions>
 				<Button v-if="employee" variant="solid" @click="showUpload = true">
 					{{ __("Add a document") }}
 				</Button>

@@ -72,6 +72,14 @@ const props = defineProps({
 		type: Object,
 		default: null,
 	},
+	childTableVisibility: {
+		type: Object,
+		default: null,
+	},
+	childFieldVisibility: {
+		type: Object,
+		default: null,
+	},
 	childFieldLabels: {
 		type: Object,
 		default: null,
@@ -113,9 +121,18 @@ const scalarFields = computed(() =>
 const childTables = computed(() =>
 	(schema.data?.child_tables || []).filter(
 		(table) =>
-			!(props.doctype === "Expense Claim Type" && table.fieldname === "accounts"),
+			table.fieldname in (props.childTableVisibility || {})
+				? props.childTableVisibility[table.fieldname]
+				: !(props.doctype === "Expense Claim Type" && table.fieldname === "accounts"),
 	)
 );
+
+function visibleChildFields(table) {
+	const visibility = props.childFieldVisibility?.[table.fieldname];
+	return table.columns.filter((field) =>
+		!(visibility && field.fieldname in visibility) || visibility[field.fieldname]
+	);
+}
 
 function childFieldDescriptor(field) {
 	return {
@@ -123,6 +140,11 @@ function childFieldDescriptor(field) {
 		label: props.childFieldLabels?.[field.fieldname] || field.label,
 		read_only: props.readonly || field.read_only,
 	};
+}
+
+function filtersFor(fieldname) {
+	const filters = props.fieldFilters?.[fieldname];
+	return typeof filters === "function" ? filters(form) : filters;
 }
 
 
@@ -290,6 +312,7 @@ watch(
 			form[f.fieldname] =
 				f.value ??
 				props.defaults[f.fieldname] ??
+				f.default ??
 				null;
 		}
 
@@ -451,7 +474,7 @@ async function save() {
 						-->
 						<ProfileFieldControl v-if="field.fieldtype !== 'Attach'" :field="field"
 							v-model="form[field.fieldname]"
-							:filters="fieldFilters?.[field.fieldname]"
+							:filters="filtersFor(field.fieldname)"
 							:description="fieldHelp?.[field.fieldname]" />
 
 					</template>
@@ -546,12 +569,12 @@ async function save() {
 
 
 					<div
-						v-if="table.fieldname === 'accounts' && table.columns.length"
+						v-if="table.fieldname === 'accounts' && visibleChildFields(table).length"
 						class="mb-2 flex items-end gap-2"
 					>
 						<div class="hidden flex-1 grid-cols-1 gap-2 sm:grid sm:grid-cols-3">
 							<div
-								v-for="col in table.columns"
+								v-for="col in visibleChildFields(table)"
 								:key="col.fieldname"
 								class="text-xs font-medium text-ink-gray-6"
 							>
@@ -563,10 +586,10 @@ async function save() {
 
 					<div v-for="(row, idx) in childForms[table.fieldname]" :key="idx" class="mb-2 flex items-end gap-2">
 
-						<div class="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-3">
+						<div class="grid min-w-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-2">
 
 							<ProfileFieldControl
-								v-for="col in table.columns"
+								v-for="col in visibleChildFields(table)"
 								:key="col.fieldname"
 								:field="childFieldDescriptor(col)"
 								v-model="row[col.fieldname]"

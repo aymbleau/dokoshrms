@@ -4,6 +4,8 @@ import { ref, computed, watch, onMounted } from "vue";
 import { FormControl, toast } from "frappe-ui";
 import { useRouter } from "vue-router";
 import { Plus } from "lucide-vue-next";
+import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import { session } from "@/data/session";
 import { myClaims, claimSummary, fetchExpenseData, withdrawRequest, expenseClaimFilters, submitExpenseClaim } from "@/data/expense";
 import { formatAmount, formatDate } from "@/utils/format";
@@ -134,7 +136,13 @@ async function withdraw(claim) {
 
 <template>
 	<BPage>
-		<BHeader :title="__('Expenses')" :back-to="{ name: 'Home' }">
+		<BHeader :title="__('Expenses')">
+			<template #title>
+				<div class="flex items-center gap-2">
+					<AppBackButton :to="{ name: 'Home' }" />
+					<AppBreadcrumbs :items="[{ label: __('My Space'), route: { name: 'Home' } }, { label: __('Expenses') }]" />
+				</div>
+			</template>
 			<Button variant="solid" :disabled="!hasEmployee" @click="showDialog = true">
 				<template #prefix><Plus class="h-4 w-4" /></template>
 				{{ __("New claim") }}

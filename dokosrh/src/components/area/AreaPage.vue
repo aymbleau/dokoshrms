@@ -9,11 +9,13 @@ import { Settings } from "lucide-vue-next";
 
 import AppIcon from "@/components/AppIcon.vue";
 import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import ResourceListTab from "@/components/area/ResourceListTab.vue";
 import SetupDialog from "@/components/area/SetupDialog.vue";
 import AreaDashboard from "@/components/area/AreaDashboard.vue";
 import LifecycleDashboard from "@/components/lifecycle/LifecycleDashboard.vue";
 import TrainingDashboard from "@/components/training/TrainingDashboard.vue";
+import PerformanceDashboard from "@/components/performance/PerformanceDashboard.vue";
 import AreaInternalSidebar from "@/components/area/AreaInternalSidebar.vue";
 import HRDashboard from "@/components/dashboard/HRDashboard.vue";
 
@@ -38,27 +40,54 @@ const areaRoute = computed(() =>
 );
 
 const backTo = computed(() => {
-	if (isDashboard.value) return null;
+	if (props.embedded || (props.area.key === "hr" && isDashboard.value)) return null;
+	const parent = props.area.backTo || { name: "HR" };
+	if (isDashboard.value) return parent;
 
-	// Ne pas afficher de bouton Retour sur les pages racines de area
-	// (celles accessibles directement depuis la sidebar sans parent déterministe).
-	// Si le tab courant est le premier onglet de l'area, c'est une page racine.
-	const firstTab = tabs.value[0]?.name;
-	if (firstTab && route.params.tab === firstTab) return null;
+	const tab = tabs.value[0]?.name;
+	if (tab && route.params.tab && route.params.tab !== tab) {
+		return { name: props.area.routeName, params: { tab } };
+	}
 
 	const requiresTab =
 		areaRoute.value?.path.includes(":tab") &&
 		!areaRoute.value.path.includes(":tab?");
-
-	if (!requiresTab) return { name: props.area.routeName };
-
-	const tab = tabs.value[0]?.name;
-	return tab ? { name: props.area.routeName, params: { tab } } : null;
+	if (requiresTab && tab && route.params.tab !== tab) {
+		return { name: props.area.routeName, params: { tab } };
+	}
+	return parent;
 });
 
 const activeTab = computed(
 	() => tabs.value.find((t) => t.name === route.params.tab) || tabs.value[0],
 );
+
+const areaLabel = computed(() => props.area.label || props.area.header?.eyebrow);
+const breadcrumbs = computed(() => {
+	if (props.embedded) return [];
+	const parent = props.area.backTo || { name: "HR" };
+	const parentLabel = parent.name === "Home" ? __("My Space") : __("HR");
+	const items = [];
+	if (props.area.key !== "hr") items.push({ label: parentLabel, route: parent });
+
+	const requiresTab =
+		areaRoute.value?.path.includes(":tab") &&
+		!areaRoute.value.path.includes(":tab?");
+	const areaRouteTarget = requiresTab
+		? { name: props.area.routeName, params: { tab: tabs.value[0]?.name } }
+		: { name: props.area.routeName };
+	const hasSeparateTab =
+		!!route.params.tab &&
+		(route.params.tab !== tabs.value[0]?.name || props.area.key === "performance");
+
+	items.push(
+		hasSeparateTab
+			? { label: areaLabel.value, route: areaRouteTarget }
+			: { label: isDashboard.value ? areaLabel.value : activeTab.value?.label || areaLabel.value },
+	);
+	if (hasSeparateTab) items.push({ label: activeTab.value?.label || areaLabel.value });
+	return items;
+});
 
 const showSetup = ref(false);
 
@@ -169,14 +198,13 @@ function handleHeaderAction(action) {
 <!-- Title -->
 	<BHeader :title="area.label || area.header?.eyebrow">
 		<template #title>
-			<div class="flex items-center gap-2">
-				<BHeader1>{{ area.label || area.header?.eyebrow }}</BHeader1>
+			<div class="flex min-w-0 items-center gap-2">
+				<AppBackButton v-if="backTo" :to="backTo" />
+				<AppBreadcrumbs :items="breadcrumbs" />
 			</div>
 		</template>
 
 		<div class="flex items-center flex-wrap gap-2">
-				<AppBackButton v-if="backTo" :to="backTo" />
-
 				<Button
 					v-for="action in area.header?.actions || []"
 					:key="action.key"
@@ -216,6 +244,7 @@ function handleHeaderAction(action) {
 				@submitted="refreshSummary"
 			>
 				<TrainingDashboard v-if="area.key === 'training' && isDashboard" />
+				<PerformanceDashboard v-if="area.key === 'performance' && isDashboard" />
 			</AreaInternalSidebar>
 		</template>
 
@@ -229,6 +258,7 @@ function handleHeaderAction(action) {
 				/>
 
 				<TrainingDashboard v-if="area.key === 'training' && isDashboard" />
+				<PerformanceDashboard v-if="area.key === 'performance' && isDashboard" />
 
 				<HRDashboard v-if="area.key === 'hr' && isDashboard" />
 

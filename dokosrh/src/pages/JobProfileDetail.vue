@@ -4,6 +4,7 @@ import { useRoute } from "vue-router";
 import { Check, Pencil } from "lucide-vue-next";
 import DOMPurify from "dompurify";
 import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 
 const route = useRoute();
 
@@ -28,8 +29,11 @@ function safeMission(html) {
 <template>
 	<BPage>
 		<div class="space-y-6">
-			<!-- Back -->
-			<AppBackButton :to="{ name: 'Skills', params: { tab: 'job-profiles' } }" />
+			<!-- Breadcrumb navigation -->
+			<div class="flex min-w-0 items-center gap-2">
+				<AppBackButton :to="{ name: 'Skills', params: { tab: 'job-profiles' } }" />
+				<AppBreadcrumbs :items="[{ label: __('HR'), route: { name: 'HR' } }, { label: __('Skills'), route: { name: 'Skills', params: { tab: 'job-profiles' } } }, { label: jobProfile.data?.job_title || __('Job Profile') }]" />
+			</div>
 
 			<!-- Loading -->
 			<div v-if="jobProfile.loading" class="py-12 text-center text-ink-gray-5">
@@ -45,10 +49,6 @@ function safeMission(html) {
 			<template v-else-if="jobProfile.data">
 				<!-- Header -->
 				<div>
-					<h1 class="text-2xl font-semibold text-ink-gray-9">
-						{{ jobProfile.data.job_title }}
-					</h1>
-
 					<p class="mt-1 text-sm text-ink-gray-5">
 						{{ jobProfile.data.designation }}
 

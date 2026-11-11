@@ -16,6 +16,7 @@ import { Button, createListResource, createResource, Dialog, Dropdown, toast } f
 import { ExternalLink, MoreVertical } from "lucide-vue-next";
 import { BAvatar, BBadge } from "dokos-ui";
 import AppBackButton from "@/components/AppBackButton.vue";
+import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import EmployeeActivitySidebar from "@/components/employee/EmployeeActivitySidebar.vue";
 import LeaveRequestDialog from "@/components/leave/LeaveRequestDialog.vue";
@@ -399,8 +400,11 @@ async function saveRoles() {
 
 <template>
 	<div class="space-y-4">
-		<!-- Back link -->
-		<AppBackButton />
+		<!-- Breadcrumb navigation -->
+		<div class="flex min-w-0 items-center gap-2">
+			<AppBackButton />
+			<AppBreadcrumbs :items="[{ label: __('HR'), route: { name: 'HR' } }, { label: __('People'), route: { name: 'People', params: { tab: 'employees' } } }, { label: employeeName || __('Employee') }]" />
+		</div>
 
 		<!-- Main card -->
 		<div class="overflow-hidden rounded-5 border border-outline-gray-1 bg-surface-white">

@@ -36,26 +36,43 @@ def _company() -> str:
 def _employee(first_name: str, company: str) -> str:
 	existing = frappe.db.get_value("Employee", {"first_name": first_name})
 	if existing:
-		return existing
+		employee_name = existing
+	else:
+		if not frappe.db.exists("Gender", "Other"):
+			frappe.get_doc({"doctype": "Gender", "gender": "Other"}).insert(ignore_permissions=True)
 
-	if not frappe.db.exists("Gender", "Other"):
-		frappe.get_doc({"doctype": "Gender", "gender": "Other"}).insert(ignore_permissions=True)
-
-	return (
-		frappe.get_doc(
-			{
-				"doctype": "Employee",
-				"first_name": first_name,
-				"company": company,
-				"status": "Active",
-				"gender": "Other",
-				"date_of_birth": "1990-01-01",
-				"date_of_joining": "2015-01-01",
-			}
+		employee_name = (
+			frappe.get_doc(
+				{
+					"doctype": "Employee",
+					"first_name": first_name,
+					"company": company,
+					"status": "Active",
+					"gender": "Other",
+					"date_of_birth": "1990-01-01",
+					"date_of_joining": "2015-01-01",
+				}
+			)
+			.insert(ignore_permissions=True)
+			.name
 		)
-		.insert(ignore_permissions=True)
-		.name
-	)
+
+	if not frappe.db.get_value("Employee", employee_name, "user_id"):
+		email = f"{employee_name.lower()}@example.com"
+		if not frappe.db.exists("User", email):
+			frappe.get_doc(
+				{
+					"doctype": "User",
+					"email": email,
+					"first_name": first_name,
+					"enabled": 1,
+					"user_type": "System User",
+					"roles": [{"role": "Employee"}],
+				}
+			).insert(ignore_permissions=True)
+		frappe.db.set_value("Employee", employee_name, "user_id", email)
+
+	return employee_name
 
 
 class TestFeedbackCampaign(FrappeTestCase):
@@ -199,6 +216,16 @@ class TestFeedbackCampaign(FrappeTestCase):
 			self.assertEqual(feedback.employee, self.subject)
 			self.assertEqual(feedback.reviewer_relationship, row.relationship)
 			self.assertEqual(feedback.feedback_campaign, campaign.name)
+			self.assertTrue(
+				frappe.db.exists(
+					"ToDo",
+					{
+						"reference_type": "Employee Performance Feedback",
+						"reference_name": feedback.name,
+						"allocated_to": frappe.db.get_value("Employee", row.reviewer, "user_id"),
+					},
+				)
+			)
 
 	def test_launch_without_reviewers_is_refused(self):
 		campaign = self._campaign(self.subject, [])
@@ -220,6 +247,40 @@ class TestFeedbackCampaign(FrappeTestCase):
 		campaign.launch()
 		campaign.reload()
 		self.assertRaises(frappe.ValidationError, campaign.launch)
+
+	def test_cancel_campaign_deletes_pending_drafts_but_keeps_submitted_feedback(self):
+		subject = _employee(f"{PREFIX}cancel", self.company)
+		self._appraisal(subject)
+		campaign = self._campaign(
+			subject,
+			[
+				{"reviewer": self.manager, "relationship": "Manager"},
+				{"reviewer": self.peer_a, "relationship": "Peer"},
+			],
+		)
+		campaign.launch()
+		campaign.reload()
+		submitted = campaign.reviewers[0].feedback
+		pending = campaign.reviewers[1].feedback
+		self._submit_feedback(submitted, 4)
+
+		campaign.reload()
+		campaign.cancel_campaign()
+		campaign.reload()
+
+		self.assertEqual(campaign.status, "Cancelled")
+		self.assertTrue(frappe.db.exists("Employee Performance Feedback", submitted))
+		self.assertFalse(frappe.db.exists("Employee Performance Feedback", pending))
+		self.assertFalse(
+			frappe.db.exists(
+				"ToDo",
+				{
+					"reference_type": "Employee Performance Feedback",
+					"reference_name": pending,
+					"status": "Open",
+				},
+			)
+		)
 
 	# -- progress ----------------------------------------------------------
 
