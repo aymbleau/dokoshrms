@@ -23,7 +23,7 @@ defineProps({
 		<section
 			v-for="section in sections"
 			:key="section.key"
-			class="rounded-lg border border-outline-gray-2 bg-white p-4"
+			class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4"
 		>
 			<h3 class="text-sm font-semibold text-ink-gray-8">{{ section.label }}</h3>
 

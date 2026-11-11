@@ -223,7 +223,7 @@ async function withdrawOwnRequest() {
 			</Button>
 		</div>
 
-		<div v-if="error" class="text-sm text-red-600">
+		<div v-if="error" class="text-sm text-ink-red-7">
 			{{ error }}
 		</div>
 	</div>
@@ -252,6 +252,6 @@ async function withdrawOwnRequest() {
 				{{ __("Reject") }}
 			</Button>
 		</div>
-		<div v-if="error" class="text-sm text-red-600">{{ error }}</div>
+		<div v-if="error" class="text-sm text-ink-red-7">{{ error }}</div>
 	</div>
 </template>

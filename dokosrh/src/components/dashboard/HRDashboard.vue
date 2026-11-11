@@ -186,7 +186,7 @@ watch(
         <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <!-- Job applications -->
 
-            <AppCard>
+            <AppCard class="!bg-[var(--surface-white)]">
                 <div class="p-5">
                     <h3 class="font-semibold">
                         {{ __("Latest job applications") }}
@@ -217,7 +217,7 @@ watch(
 
             <!-- Onboarding -->
 
-            <AppCard>
+            <AppCard class="!bg-[var(--surface-white)]">
                 <div class="p-5">
                     <h3 class="font-semibold">
                         {{ __("Active onboardings") }}
@@ -251,7 +251,7 @@ watch(
 
             <!-- HR actions -->
 
-            <AppCard>
+            <AppCard class="!bg-[var(--surface-white)]">
                 <div class="p-5">
                     <h3 class="font-semibold">
                         {{ __("Priority HR actions") }}

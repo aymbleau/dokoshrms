@@ -4,7 +4,7 @@
 
 <template>
     <div class="p-6">
-        <div class="rounded-xl border border-outline-gray-2 bg-white p-6">
+        <div class="rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-6">
             <h2 class="text-xl font-semibold text-ink-gray-9">
                 Vue Responsable de service
             </h2>

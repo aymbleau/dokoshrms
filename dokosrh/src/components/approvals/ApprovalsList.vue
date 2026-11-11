@@ -263,7 +263,7 @@ async function decide(row, approve) {
 					v-model="search"
 					type="search"
 					:placeholder="__('Search…')"
-					class="w-full text-sm text-ink-gray-9 placeholder:text-ink-gray-4 bg-white border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
+					class="w-full text-sm text-ink-gray-9 placeholder:text-ink-gray-4 bg-[var(--surface-white)] border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
 				/>
 			</div>
 
@@ -277,7 +277,7 @@ async function decide(row, approve) {
 				<select
 					id="approvals-status-filter"
 					v-model="statusFilter"
-					class="w-full text-sm text-ink-gray-9 bg-white border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
+					class="w-full text-sm text-ink-gray-9 bg-[var(--surface-white)] border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
 				>
 					<option v-for="opt in statusOptions" :key="opt.value" :value="opt.value">
 						{{ opt.label }}

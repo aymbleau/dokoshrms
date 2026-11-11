@@ -1,4 +1,5 @@
 <script setup>
+import { BAlert } from "dokos-ui";
 import { computed } from "vue";
 import { useRouter } from "vue-router";
 import {
@@ -193,7 +194,7 @@ function openApplicants(opening) {
         <div v-if="
             jobOpenings.loading &&
             !jobOpenings.data
-        " class="rounded-xl border border-outline-gray-2 bg-white p-10 text-center">
+        " class="rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-10 text-center">
             <BriefcaseBusiness class="mx-auto h-8 w-8 text-ink-gray-4" />
 
             <p class="mt-3 text-sm text-ink-gray-5">
@@ -205,26 +206,13 @@ function openApplicants(opening) {
         <!-- Error                                                             -->
         <!-- ================================================================= -->
 
-        <div v-else-if="jobOpenings.error" class="rounded-xl border border-red-200 bg-red-50 p-5">
-            <p class="text-sm font-medium text-red-700">
-                {{
-                    __(
-                        "Unable to load job openings.",
-                    )
-                }}
-            </p>
-
-            <p class="mt-1 text-xs text-red-600">
-                {{
-                    jobOpenings.error?.message ||
-                    jobOpenings.error
-                }}
-            </p>
-
+        <BAlert v-else-if="jobOpenings.error" class="w-full items-start" theme="red" variant="soft">
+            <p class="font-medium">{{ __("Unable to load job openings.") }}</p>
+            <p class="mt-1 text-sm">{{ jobOpenings.error?.message || jobOpenings.error }}</p>
             <Button class="mt-3" variant="subtle" @click="refresh">
                 {{ __("Retry") }}
             </Button>
-        </div>
+        </BAlert>
 
         <!-- ================================================================= -->
         <!-- Kanban                                                            -->
@@ -269,7 +257,7 @@ function openApplicants(opening) {
                         <button v-for="opening in openingsForStatus(
                             column.value,
                         )" :key="opening.name" type="button"
-                            class="group w-full rounded-xl border border-outline-gray-2 bg-white p-4 text-left shadow-sm transition hover:border-outline-gray-3 hover:shadow-md"
+                            class="group w-full rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-4 text-left shadow-sm transition hover:border-outline-gray-3 hover:shadow-md"
                             @click="
                                 openJobOpening(
                                     opening,

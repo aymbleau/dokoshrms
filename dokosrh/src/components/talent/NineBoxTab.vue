@@ -43,8 +43,8 @@ function cellAt(potential, performance) {
 function cellTint(potential, performance) {
 	const score = { Low: 0, Medium: 1, High: 2 };
 	const total = score[potential] + score[performance];
-	if (total >= 3) return "bg-green-50 border-green-200";
-	if (total <= 1) return "bg-red-50 border-red-200";
+	if (total >= 3) return "bg-surface-green-1 border-outline-green-2";
+	if (total <= 1) return "bg-surface-red-1 border-outline-red-2";
 	return "bg-surface-gray-2 border-outline-gray-2";
 }
 
@@ -117,7 +117,7 @@ const cycles = computed(() => nineBox.data?.cycles || []);
 									>
 										<button
 											type="button"
-											class="w-full truncate rounded px-1 text-left text-xs text-ink-gray-8 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+											class="w-full truncate rounded px-1 text-left text-xs text-ink-gray-8 hover:bg-[var(--surface-white)] focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
 											:aria-label="`${__('Open talent review for')} ${
 												review.employee_name
 											}`"

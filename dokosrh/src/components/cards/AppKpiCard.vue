@@ -38,11 +38,11 @@ function handleClick() {
 const cardClasses = computed(() => {
   const base = "transition duration-200";
   const variants = {
-    default: isInteractive.value ? "hover:shadow-lg hover:-translate-y-1" : "",
-    compact: "bg-surface-gray-2 text-center",
-    filled: "bg-surface-gray-2",
-    subtle: isInteractive.value ? "hover:border-outline-gray-3" : "",
-    bordered: "border border-outline-gray-2 bg-[var(--surface-white)] rounded-2xl",
+    default: `!bg-[var(--surface-white)] ${isInteractive.value ? "hover:shadow-lg hover:-translate-y-1" : ""}` ,
+    compact: "!bg-surface-gray-2 text-center",
+    filled: "!bg-surface-gray-2",
+    subtle: `!bg-[var(--surface-white)] ${isInteractive.value ? "hover:border-outline-gray-3" : ""}`,
+    bordered: "!bg-[var(--surface-white)] border border-outline-gray-2 rounded-2xl",
   };
   const interactive = isInteractive.value ? "cursor-pointer" : "";
   return `${base} ${variants[props.variant]} ${interactive}`;
