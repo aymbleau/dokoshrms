@@ -174,7 +174,16 @@ DocType JSON `modified` stamps
   stamp backwards, and frappe.modules.import_file falls back to that stamp whenever it has no
   stored content hash, so the port's own changes can be skipped at migrate time (MR !2744 rolled
   Leave Encashment and Leave Control Panel back from 2026-08-06 to 2026-07-16)
-  -> HERE (TestDocTypeJsonModifiedNotRolledBackDokos)
+  -> HERE (TestDocTypeJsonModifiedNotRolledBackDokos; also covers print_format/ and
+  notification/ JSONs)
+
+Notifications
+- the standard "Training Feedback" notification goes to the trained employees
+  (receiver_by_document_field = employee_emails) and its message links the Training Event
+  through `doc.training_event` (3902ab1bd). Upstream's message uses `message`, `event_link`,
+  `location`... which a Notification never receives, so it renders an empty mail. Release
+  merges resolved with -Xtheirs put the upstream message back (MR !3179)
+  -> HERE (TestTrainingFeedbackNotificationDokos)
 
 PWA frontend translations (frontend/src)
 - translationsPlugin.js exports the bare `__` once, at the end of the module. The fork added
@@ -1436,7 +1445,9 @@ class TestDocTypeJsonModifiedNotRolledBackDokos(FrappeTestCase):
 		regressed = []
 		for path in changed.stdout.splitlines():
 			# print formats are synced through the same import_file stamp fallback (MR !2793)
-			if not path.endswith(".json") or not ("/doctype/" in path or "/print_format/" in path):
+			# notifications too: MR !3179 rolled Training Feedback back from 2026-11-04 to 2026-10-31
+			synced_dirs = ("/doctype/", "/print_format/", "/notification/")
+			if not path.endswith(".json") or not any(d in path for d in synced_dirs):
 				continue
 			before = self._stamp_at(base, path)
 			after = self._stamp_on_disk(path)
@@ -2141,3 +2152,35 @@ class TestApprovalsRouteAllowsExpenseApprover(FrappeTestCase):
 		guard = re.search(r"if \(to\.meta\?\.requiresApprover\) \{[\s\S]*?\n\s*\}", content)
 		self.assertIsNotNone(guard, "The requiresApprover route guard is missing from router.js")
 		self.assertIn('"Expense Approver"', guard.group(0))
+
+
+class TestTrainingFeedbackNotificationDokos(FrappeTestCase):
+	"""@dokos: the "Training Feedback" notification asks the trained employees for feedback.
+	Its message renders from the notification context (`doc` = Training Result), so it must
+	link the event through `doc.training_event`. Upstream's message reads `message`,
+	`event_link`, `location`, ... which are never in that context. MR !3179 (-Xtheirs on a
+	release merge) put the upstream message back into the JSON (3902ab1bd)."""
+
+	NOTIFICATION_DIR = os.path.join(os.path.dirname(hrms.__file__), "hr", "notification", "training_feedback")
+
+	def _read(self, filename):
+		with open(os.path.join(self.NOTIFICATION_DIR, filename), encoding="utf-8") as f:
+			return f.read()
+
+	def test_json_message_links_the_training_event_from_doc(self):
+		import json
+
+		message = json.loads(self._read("training_feedback.json"))["message"]
+		self.assertIn("doc.training_event", message)
+		self.assertNotIn("{{ event_link }}", message, "upstream Training Feedback message is back")
+
+	def test_html_template_links_the_training_event_from_doc(self):
+		template = self._read("training_feedback.html")
+		self.assertIn("doc.training_event", template)
+		self.assertNotIn("{{ event_link }}", template, "upstream Training Feedback template is back")
+
+	def test_sent_to_the_trained_employees(self):
+		import json
+
+		recipients = json.loads(self._read("training_feedback.json"))["recipients"]
+		self.assertIn("employee_emails", [r.get("receiver_by_document_field") for r in recipients])
