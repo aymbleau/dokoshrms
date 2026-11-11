@@ -240,10 +240,12 @@ Workspaces and sidebars (desk navigation JSON)
   Upstream's `content` replaces them with onboarding + number cards only, which leaves no card
   for the check above to miss: ft-pr-5389 / MR !2909 dropped the notice, every card and all 35
   links together  -> HERE (TestWorkspaceNavigationJsonDokos.test_payroll_workspace_keeps_fork_layout)
-- sidebars live in the app-level hrms/workspace_sidebar/ folder (Workspace Sidebar doctype).
-  Upstream's per-module `<module>/sidebar/<name>/<name>.json` files are `Sidebar` documents, a
-  doctype Dodock does not ship: they are never imported, and resolving their "deleted by us"
-  conflict as "theirs" adds dead files that look like the live navigation (MR !2876 added seven)
+- sidebars live in the app-level hrms/workspace_sidebar/ folder (Workspace Sidebar doctype),
+  which Dodock 5.18 imports. Dodock v5-dev (5.55) imports per-module `Sidebar` documents
+  instead, so hrms ships one per fork module: hr/sidebar/hr/ and payroll/sidebar/payroll/
+  (MR !3185, generated with `convert-sidebar-fixtures`). Any other
+  `<module>/sidebar/<name>/<name>.json` comes from upstream: resolving its "deleted by us"
+  conflict as "theirs" adds files for modules hrms does not have (MR !2876 added seven)
   -> HERE (TestWorkspaceNavigationJsonDokos)
 
 Test bootstrap (hrms/tests/utils.py)
@@ -267,8 +269,8 @@ Desk navigation (hrms/workspace_sidebar, hrms/desktop_icon)
   "Desktop Icon" files, under the two modules of modules.txt (HR, Payroll). Upstream develop
   moved to per-module `<module>/sidebar/` "Sidebar" files and a `dock/` "Dock" file, doctypes
   the v5 framework did not have. Dodock v5-dev now imports an app-rooted `dock/` and
-  `<module>/sidebar/`, but hrms is not converted yet: upstream's Dock links to Sidebars of
-  modules hrms does not have (HR Setup, Leaves, ...). A backport that edits those files
+  `<module>/sidebar/`. hrms ships one Sidebar per fork module (HR, Payroll) and no Dock:
+  upstream's Dock links to Sidebars of modules hrms does not have (HR Setup, Leaves, ...). A backport that edits those files
   conflicts as "deleted by us" and the automatic resolution re-creates them whole
   (ft-pr-5343 / MR !2875 added ten, in eight directories that are not modules; ft-pr-5389 /
   MR !2909 added the Dock plus 70 workspace, sidebar and onboarding files in those directories;
@@ -480,6 +482,7 @@ class TestForkBrandingHooksDokos(FrappeTestCase):
 		apps_screen = hooks.add_to_apps_screen[0]
 		self.assertEqual(apps_screen["logo"], "/assets/hrms/images/dokos-hr-logo.svg")
 		self.assertEqual(apps_screen["title"], "HR")
+
 
 class TestProcessExpiredAllocationDokos(FrappeTestCase):
 	"""@dokos: process_expired_allocation's expiry query carries three fork specificities that
@@ -1899,8 +1902,9 @@ class TestWorkspaceNavigationJsonDokos(FrappeTestCase):
 	"""@dokos: the fork's desk navigation does not have upstream's shape. Workspace pages still
 	render their cards from `links` (upstream moved to `sidebar_items`, which the fork's
 	Workspace doctype lacks, and ships `"links": []`), and sidebars are Workspace Sidebar
-	documents in the app-level hrms/workspace_sidebar/ folder (upstream also ships per-module
-	`Sidebar` documents, a doctype Dodock does not have).
+	documents in the app-level hrms/workspace_sidebar/ folder, plus one per-module `Sidebar`
+	document for each fork module (HR, Payroll) for Dodock v5-dev. Upstream ships `Sidebar`
+	documents for modules hrms does not have.
 
 	Neither carries an `@dokos` marker — JSON cannot — so a port resolves both towards upstream
 	without a warning: ft-pr-5349 / MR !2876 emptied the Payroll workspace's `links` and added
@@ -1954,13 +1958,17 @@ class TestWorkspaceNavigationJsonDokos(FrappeTestCase):
 	def test_no_upstream_module_level_sidebar_documents(self):
 		import glob
 
-		dead = sorted(
+		fork_sidebars = {"hr/sidebar/hr/hr.json", "payroll/sidebar/payroll/payroll.json"}
+		found = {
 			os.path.relpath(path, self.APP_ROOT)
 			for path in glob.glob(os.path.join(self.APP_ROOT, "*", "sidebar", "*", "*.json"))
-		)
+		}
 		self.assertEqual(
-			dead, [], "`Sidebar` documents are not imported by Dodock; edit hrms/workspace_sidebar/ instead"
+			sorted(found - fork_sidebars),
+			[],
+			"hrms ships one `Sidebar` per module (HR, Payroll); these come from upstream",
 		)
+		self.assertEqual(sorted(fork_sidebars - found), [], "a fork module lost its `Sidebar` document")
 
 	def test_no_upstream_dock_document(self):
 		import glob
