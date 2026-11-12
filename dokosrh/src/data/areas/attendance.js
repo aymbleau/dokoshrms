@@ -57,6 +57,7 @@ export const attendanceArea = {
 					fieldVisibility: {
 						naming_series: false,
 						employee_name: false,
+						leave_type: false,
 						working_hours: false,
 						leave_application: false,
 						company: false,

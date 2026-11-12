@@ -199,7 +199,11 @@ watch(
 				v-model:query="linkQuery"
 				type="combobox"
 				:options="linkOptions"
-				:placeholder="companyNotSelected ? 'Choisir d’abord une société' : 'Rechercher un employé…'"
+				:placeholder="
+					companyNotSelected
+						? __('Choose a company first')
+						: __('Search for {0}', [field.label || ''])
+				"
 				:disabled="!!field.read_only || companyNotSelected"
 				:filterable="false"
 				:loading="filteredOptions.loading"
