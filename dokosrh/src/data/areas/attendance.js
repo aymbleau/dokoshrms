@@ -3,6 +3,7 @@
 // behind the Setup gear. Summary cards from hrms.api.dokosrh.get_attendance_summary.
 import { createResource } from "frappe-ui";
 import AttendanceToolDialog from "@/components/attendance/AttendanceToolDialog.vue";
+import ShiftRequestDialog from "@/components/attendance/ShiftRequestDialog.vue";
 
 const attendanceSummary = createResource({ url: "hrms.api.dokosrh.get_attendance_summary" });
 
@@ -160,6 +161,7 @@ export const attendanceArea = {
 			icon: "lucide-repeat",
 			config: {
 				doctype: "Shift Request",
+				dialog: ShiftRequestDialog,
 				fields: ["name", "employee_name", "shift_type", "from_date", "to_date", "status"],
 				orderBy: "creation desc",
 				statusField: "status",
