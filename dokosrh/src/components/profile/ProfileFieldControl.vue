@@ -141,6 +141,14 @@ watch(filterKey, () => {
 	}
 });
 
+watch(linkOpen, (isOpen) => {
+	if (!isOpen) return;
+	// Reopening the selector should show the available records again rather
+	// than keeping the previous search (or only the selected result) in view.
+	if (linkQuery.value) linkQuery.value = "";
+	loadFilteredOptions("");
+});
+
 watch(
 	() => model.value,
 	(value, previous) => {
