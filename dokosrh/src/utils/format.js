@@ -13,6 +13,41 @@ export function formatDate(value) {
 	}).format(d.toDate());
 }
 
+export function formatDateTime(value) {
+	if (!value) return "";
+	const d = dayjs(value);
+	if (!d.isValid()) return String(value);
+	const language = (window.lang || "en").replaceAll("_", "-");
+	return new Intl.DateTimeFormat(language, {
+		day: "2-digit",
+		month: "short",
+		year: "numeric",
+		hour: "2-digit",
+		minute: "2-digit",
+	}).format(d.toDate());
+}
+
+// `value` is already formatted in the logged-in Frappe user's timezone by the
+// server. Format its wall-clock components without converting through the
+// browser's potentially different timezone.
+export function formatUserDateTime(value) {
+	if (!value) return "";
+	const [date, time = "00:00:00"] = String(value).replace("T", " ").split(" ");
+	const [year, month, day] = date.split("-").map(Number);
+	const [hour = 0, minute = 0, second = 0] = time.split(":").map(Number);
+	const instant = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
+	if (Number.isNaN(instant.getTime())) return String(value);
+	const language = (window.lang || "en").replaceAll("_", "-");
+	return new Intl.DateTimeFormat(language, {
+		day: "2-digit",
+		month: "short",
+		year: "numeric",
+		hour: "2-digit",
+		minute: "2-digit",
+		timeZone: "UTC",
+	}).format(instant);
+}
+
 // Compact date range used on request rows.
 export function formatDateRange(from, to) {
 	if (from && to && from !== to) return `${formatDate(from)} → ${formatDate(to)}`;

@@ -43,7 +43,8 @@ async function punch() {
 		await checkin.submit({ log_type: nextLog.value });
 		toast.success(nextLog.value === "IN" ? __("Checked in") : __("Checked out"));
 		checkinStatus.reload();
-	} catch (e) {
+		loadAll();
+	} catch {
 		toast.error(checkin.error?.messages?.[0] || __("Check-in failed"));
 	}
 }

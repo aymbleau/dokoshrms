@@ -15,9 +15,11 @@ class OvertimeDetails(Document):
 		from frappe.types import DF
 
 		date: DF.Date
+		end_time: DF.Time | None
 		maximum_overtime_hours_allowed: DF.Float
 		overtime_duration: DF.Float
 		overtime_type: DF.Link
+		start_time: DF.Time | None
 		parent: DF.Data
 		parentfield: DF.Data
 		parenttype: DF.Data

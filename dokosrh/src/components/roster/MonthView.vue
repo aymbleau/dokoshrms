@@ -54,11 +54,9 @@
 	<ShiftAssignmentDialog
 		v-if="!readOnlyPlanning"
 		v-model="showShiftAssignmentDialog"
-		:isDialogOpen="showShiftAssignmentDialog"
 		:employees="employees.data"
 		@fetchEvents="
-			monthViewTable?.events.fetch();
-			showShiftAssignmentDialog = false;
+			monthViewTable?.events.fetch()
 		"
 	/>
 </template>
