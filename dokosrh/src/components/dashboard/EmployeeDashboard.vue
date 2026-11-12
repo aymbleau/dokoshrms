@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 import { Button, toast } from "frappe-ui";
 import { Calendar, CreditCard, BookOpen, User, FolderOpen, LogIn, LogOut } from "lucide-vue-next";
@@ -11,6 +11,7 @@ import SectionCard from "@/components/SectionCard.vue";
 import EmployeePlanning from "@/components/planning/EmployeePlanning.vue";
 
 const router = useRouter();
+const planningRef = ref(null);
 
 const greetingName = computed(
 	() => session.employee?.first_name || session.user?.first_name || "",
@@ -43,6 +44,7 @@ async function punch() {
 		await checkin.submit({ log_type: nextLog.value });
 		toast.success(nextLog.value === "IN" ? __("Checked in") : __("Checked out"));
 		checkinStatus.reload();
+		planningRef.value?.reload();
 	} catch {
 		toast.error(checkin.error?.messages?.[0] || __("Check-in failed"));
 	}
@@ -98,7 +100,7 @@ async function punch() {
 			</SectionCard>
 
 			<!-- Planning (Leaves + Shifts) -->
-			<EmployeePlanning />
+			<EmployeePlanning ref="planningRef" />
 		</template>
 	</BPage>
 </template>

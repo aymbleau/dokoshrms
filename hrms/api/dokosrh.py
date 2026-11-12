@@ -1157,9 +1157,27 @@ def get_employee_planning(month_start: str, month_end: str) -> dict:
 		if getdate(s.start_date) <= month_end_dt and (not s.end_date or getdate(s.end_date) >= month_start_dt)
 	]
 
+	checkins = frappe.get_all(
+		"Employee Checkin",
+		filters={
+			"employee": employee,
+			"time": [
+				"between",
+				[
+					f"{month_start_dt} 00:00:00",
+					f"{month_end_dt} 23:59:59",
+				],
+			],
+		},
+		fields=["name", "log_type", "time"],
+		order_by="time asc",
+		limit_page_length=2000,
+	)
+
 	return {
 		"leaves": filtered_leaves,
 		"shifts": filtered_shifts,
+		"checkins": checkins,
 	}
 
 
