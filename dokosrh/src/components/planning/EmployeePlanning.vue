@@ -23,6 +23,7 @@ const planning = createResource({
 	}),
 	auto: true,
 });
+defineExpose({ reload: () => planning.reload() });
 
 const leavesMap = computed(() => {
 	const map = {};
@@ -52,13 +53,29 @@ const shiftsMap = computed(() => {
 	return map;
 });
 
+const checkinsMap = computed(() => {
+	const map = {};
+	for (const checkin of planning.data?.checkins || []) {
+		const date = checkin.user_date || dayjs(checkin.time).format("YYYY-MM-DD");
+		if (!map[date]) map[date] = [];
+		map[date].push(checkin);
+	}
+	return map;
+});
+const todaysCheckins = computed(() => checkinsMap.value[dayjs().format("YYYY-MM-DD")] || []);
+
 const combinedMap = computed(() => {
 	const map = {};
-	const allDates = new Set([...Object.keys(leavesMap.value), ...Object.keys(shiftsMap.value)]);
+	const allDates = new Set([
+		...Object.keys(leavesMap.value),
+		...Object.keys(shiftsMap.value),
+		...Object.keys(checkinsMap.value),
+	]);
 	for (const date of allDates) {
 		map[date] = {
 			leaves: leavesMap.value[date]?.leaves || [],
 			shifts: shiftsMap.value[date]?.shifts || [],
+			checkins: checkinsMap.value[date] || [],
 		};
 	}
 	return map;
@@ -72,7 +89,7 @@ function dateStr(day) {
 	return firstOfMonth.value.date(day).format("YYYY-MM-DD");
 }
 function eventsOn(day) {
-	return combinedMap.value[dateStr(day)] || { leaves: [], shifts: [] };
+	return combinedMap.value[dateStr(day)] || { leaves: [], shifts: [], checkins: [] };
 }
 function isToday(day) {
 	return dateStr(day) === dayjs().format("YYYY-MM-DD");
@@ -83,15 +100,23 @@ function leaveColor(status) {
 function dayAriaLabel(day) {
 	const human = firstOfMonth.value.date(day).format("D MMMM YYYY");
 	const ev = eventsOn(day);
+	const labels = [];
 	if (ev.leaves.length) {
 		const leave = ev.leaves[0];
-		return `${human} — ${__(leave.leave_type)}, ${__(leave.status)}`;
+		labels.push(`${__(leave.leave_type)}, ${__(leave.status)}`);
 	}
 	if (ev.shifts.length) {
 		const shift = ev.shifts[0];
-		return `${human} — ${__(shift.shift_type)}, ${shift.start_time}–${shift.end_time}`;
+		labels.push(`${__(shift.shift_type)}, ${shift.start_time}–${shift.end_time}`);
 	}
-	return `${human} — ${__("Aucun événement")}`;
+	if (ev.checkins.length) {
+		labels.push(
+			ev.checkins
+				.map((c) => `${c.log_type} ${c.user_time || dayjs(c.time).format("HH:mm")}`)
+				.join(", "),
+		);
+	}
+	return labels.length ? `${human} — ${labels.join("; ")}` : `${human} — ${__("Aucun événement")}`;
 }
 
 const DAYS = [
@@ -106,22 +131,27 @@ const DAYS = [
 
 function prevMonth() {
 	firstOfMonth.value = firstOfMonth.value.subtract(1, "month");
+	planning.reload();
 }
 function nextMonth() {
 	firstOfMonth.value = firstOfMonth.value.add(1, "month");
+	planning.reload();
 }
 
 function openDay(day) {
 	const date = dateStr(day);
 	const ev = eventsOn(day);
-	if (ev.leaves.length || ev.shifts.length) {
+	if (ev.leaves.length || ev.shifts.length || ev.checkins.length) {
 		selectedDate.value = date;
 		if (ev.leaves.length) {
 			selectedEvent.value = ev.leaves[0];
 			selectedEventType.value = "leave";
-		} else {
+		} else if (ev.shifts.length) {
 			selectedEvent.value = ev.shifts[0];
 			selectedEventType.value = "shift";
+		} else {
+			selectedEvent.value = null;
+			selectedEventType.value = "checkin";
 		}
 		detailOpen.value = true;
 	}
@@ -129,6 +159,9 @@ function openDay(day) {
 
 const selectedDateLabel = computed(() =>
 	selectedDate.value ? dayjs(selectedDate.value).format("dddd, D MMMM YYYY") : "",
+);
+const selectedCheckins = computed(() =>
+	selectedDate.value ? combinedMap.value[selectedDate.value]?.checkins || [] : [],
 );
 
 function rangeLabel(from, to) {
@@ -138,7 +171,7 @@ function rangeLabel(from, to) {
 </script>
 
 <template>
-	<SectionCard :title="__('Planning')" :subtitle="__('Congés et shifts')">
+	<SectionCard :title="__('Planning')" :subtitle="__('Congés, shifts et pointages')">
 		<div class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4">
 			<!-- Month navigation -->
 			<div class="mb-4 flex items-center justify-between">
@@ -149,6 +182,20 @@ function rangeLabel(from, to) {
 				<Button variant="ghost" :aria-label="__('Next month')" @click="nextMonth">
 					<ChevronRight class="h-4 w-4" />
 				</Button>
+			</div>
+			<div
+				v-if="todaysCheckins.length"
+				class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg bg-surface-gray-2 px-3 py-2 text-sm"
+			>
+				<span class="font-medium text-ink-gray-7">{{ __("Today's check-ins") }}</span>
+				<span
+					v-for="checkin in todaysCheckins"
+					:key="checkin.name"
+					class="text-ink-gray-8"
+				>
+					{{ checkin.log_type === "IN" ? __("Clock in") : __("Clock out") }}:
+					{{ checkin.user_time || dayjs(checkin.time).format("HH:mm") }}
+				</span>
 			</div>
 
 			<!-- Grid -->
@@ -176,7 +223,14 @@ function rangeLabel(from, to) {
 						@click="openDay(day)"
 					>
 						{{ day }}
-						<div class="absolute bottom-1 left-1/2 -translate-x-1/2 flex gap-0.5" v-if="eventsOn(day).leaves.length || eventsOn(day).shifts.length">
+						<div
+							v-if="
+								eventsOn(day).leaves.length ||
+								eventsOn(day).shifts.length ||
+								eventsOn(day).checkins.length
+							"
+							class="absolute bottom-1 left-1/2 -translate-x-1/2 flex gap-0.5"
+						>
 							<span
 								v-for="leave in eventsOn(day).leaves"
 								:key="'leave-' + leave.name"
@@ -188,6 +242,12 @@ function rangeLabel(from, to) {
 								v-for="shift in eventsOn(day).shifts"
 								:key="'shift-' + shift.name"
 								class="h-1.5 w-1.5 rounded-full bg-blue-500"
+								aria-hidden="true"
+							/>
+							<span
+								v-for="checkin in eventsOn(day).checkins"
+								:key="'checkin-' + checkin.name"
+								class="h-1.5 w-1.5 rounded-full bg-emerald-500"
 								aria-hidden="true"
 							/>
 						</div>
@@ -210,6 +270,10 @@ function rangeLabel(from, to) {
 				<li class="flex items-center gap-1.5">
 					<span class="h-3 w-3 rounded-full bg-blue-500" aria-hidden="true" />
 					{{ __("Shift") }}
+				</li>
+				<li class="flex items-center gap-1.5">
+					<span class="h-3 w-3 rounded-full bg-emerald-500" aria-hidden="true" />
+					{{ __("Pointage") }}
 				</li>
 			</ul>
 		</div>
@@ -270,6 +334,28 @@ function rangeLabel(from, to) {
 							<dd class="font-medium text-ink-gray-9 flex items-center gap-1.5">
 								<MapPin class="h-3.5 w-3.5" />
 								{{ selectedEvent.shift_location }}
+							</dd>
+						</div>
+					</dl>
+				</div>
+
+				<!-- Check-ins for this day -->
+				<div v-if="selectedCheckins.length" class="space-y-2">
+					<div class="flex items-center gap-2 text-sm font-semibold text-ink-gray-7">
+						<Clock class="h-4 w-4" />
+						{{ __("Pointages") }}
+					</div>
+					<dl class="space-y-2 rounded-lg bg-surface-gray-2 p-3 text-sm">
+						<div
+							v-for="checkin in selectedCheckins"
+							:key="checkin.name"
+							class="flex justify-between"
+						>
+							<dt class="text-ink-gray-5">
+								{{ checkin.log_type === "IN" ? __("Clock in") : __("Clock out") }}
+							</dt>
+							<dd class="font-medium text-ink-gray-9">
+								{{ checkin.user_time || dayjs(checkin.time).format("HH:mm") }}
 							</dd>
 						</div>
 					</dl>

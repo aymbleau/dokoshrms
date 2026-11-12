@@ -18,6 +18,7 @@ const props = defineProps({
 // validation", while the global "Validé" reads as settled everywhere else.
 const STATUS_LABELS_BY_DOCTYPE = {
 	"Expense Claim": { Submitted: "Awaiting validation" },
+	Timesheet: { Payslip: "Submitted" },
 };
 
 const theme = computed(() => statusTheme(props.status, props.doctype));

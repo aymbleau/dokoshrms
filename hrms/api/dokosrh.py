@@ -11,10 +11,20 @@ generic Frappe document/list resources.
 
 import mimetypes
 import math
+from zoneinfo import ZoneInfo
 
 import frappe
 from frappe.query_builder.functions import Count
-from frappe.utils import add_days, add_months, cint, flt, getdate, now_datetime, today
+from frappe.utils import (
+	add_days,
+	add_months,
+	cint,
+	flt,
+	getdate,
+	get_system_timezone,
+	now_datetime,
+	today,
+)
 from frappe.utils.file_manager import safe_b64decode, save_file
 from frappe.utils.nestedset import get_descendants_of
 
@@ -956,6 +966,8 @@ def get_checkin_status() -> dict:
 			order_by="time desc",
 			as_dict=True,
 		)
+		if last:
+			last.user_time = _format_datetime_for_user(last.time)
 		if last and last.log_type == "IN":
 			next_log_type = "OUT"
 
@@ -963,13 +975,51 @@ def get_checkin_status() -> dict:
 
 
 @frappe.whitelist()
-def employee_checkin(log_type: str, latitude: float | None = None, longitude: float | None = None) -> dict:
+def get_shift_assignment_checkins(assignment: str) -> list[dict]:
+	"""Get an assignment's employee punches, formatted for the current user's timezone."""
+	_assert_record_access("Shift Assignment", assignment, "read")
+	shift_assignment = frappe.get_doc("Shift Assignment", assignment)
+	filters = [
+		["employee", "=", shift_assignment.employee],
+		["time", ">=", f"{shift_assignment.start_date} 00:00:00"],
+	]
+	if shift_assignment.end_date:
+		filters.append(["time", "<=", f"{shift_assignment.end_date} 23:59:59"])
+
+	checkins = frappe.get_list(
+		"Employee Checkin",
+		filters=filters,
+		fields=["name", "log_type", "time", "shift"],
+		order_by="time desc",
+		page_length=50,
+	)
+	for checkin in checkins:
+		checkin.user_time = _format_datetime_for_user(checkin.time)
+	return checkins
+
+
+def _format_datetime_for_user(value) -> str | None:
+	"""Format a system-timezone datetime for the logged-in user's timezone."""
+	if not value:
+		return None
+	system_timezone = get_system_timezone()
+	user_timezone = (
+		frappe.get_cached_value("User", frappe.session.user, "time_zone") or system_timezone
+	)
+	if value.tzinfo is None:
+		value = value.replace(tzinfo=ZoneInfo(system_timezone))
+	return value.astimezone(ZoneInfo(user_timezone)).strftime("%Y-%m-%d %H:%M:%S")
+
+
+@frappe.whitelist()
+def employee_checkin(
+	log_type: str, latitude: float | None = None, longitude: float | None = None
+) -> dict:
 	"""Record an Employee Checkin (IN/OUT) for the current employee."""
 	if not frappe.db.get_single_value("HR Settings", "allow_employee_checkin_from_mobile_app"):
 		frappe.throw(frappe._("Check-in is not enabled."))
 	if log_type not in ("IN", "OUT"):
 		frappe.throw(frappe._("Invalid check-in type."))
-
 	employee = _require_employee()
 	doc = frappe.get_doc(
 		{
@@ -1122,11 +1172,11 @@ def get_dashboard() -> dict:
 
 @frappe.whitelist()
 def get_employee_planning(month_start: str, month_end: str) -> dict:
-	"""Return leaves and shifts for the current employee in the given month range.
+	"""Return leaves, shifts, and check-ins for the current employee in a month range.
 
-	Used by the employee self-service planning view. Both leaves and shifts are
-	filtered to the session user's own Employee record — no employee id is accepted
-	from the client, so there is no IDOR surface.
+	Used by the employee self-service planning view. Leaves, shifts and check-ins
+	are limited to the session user's own Employee record — no employee id is
+	accepted from the client, so there is no IDOR surface.
 	"""
 	employee = _require_employee()
 
@@ -1148,9 +1198,32 @@ def get_employee_planning(month_start: str, month_end: str) -> dict:
 		if getdate(s.start_date) <= month_end_dt and (not s.end_date or getdate(s.end_date) >= month_start_dt)
 	]
 
+	# Expand by a day on both ends because stored datetimes use the system timezone,
+	# while the planning calendar groups them in each user's timezone.
+	checkins = frappe.get_all(
+		"Employee Checkin",
+		filters={
+			"employee": employee,
+			"time": [
+				"between",
+				[
+					f"{add_days(month_start_dt, -1)} 00:00:00",
+					f"{add_days(month_end_dt, 1)} 23:59:59",
+				],
+			],
+		},
+		fields=["name", "log_type", "time"],
+		order_by="time asc",
+		limit_page_length=2000,
+	)
+	for checkin in checkins:
+		user_time = _format_datetime_for_user(checkin.time)
+		checkin.user_date, checkin.user_time = user_time[:10], user_time[11:16]
+
 	return {
 		"leaves": filtered_leaves,
 		"shifts": filtered_shifts,
+		"checkins": checkins,
 	}
 
 
@@ -2185,8 +2258,9 @@ _EMPLOYEE_DISPLAY_ONLY_FIELDS = frozenset({
 })
 
 # Fieldtypes the dialog can render/edit. Everything else (Table, Section/Column/
-# Tab Break, HTML, Button, Geolocation, Signature, Code, Attach Image, …) is
-# skipped — Attach Image (user_image) shows as the avatar, not as an editor.
+# Tab Break, HTML, Text Editor, Button, Geolocation, Signature, Code, Attach
+# Image, …) is skipped — Attach Image (user_image) shows as the avatar, not as
+# an editor.
 _EDITABLE_FIELD_TYPES = frozenset(
 	{
 		"Data",
@@ -5002,7 +5076,8 @@ def submit_training_feedback(training_event: str, feedback: str) -> str:
 
 @frappe.whitelist()
 def get_training_catalogue(search: str | None = None) -> dict:
-	"""Return active training programs with all upcoming scheduled sessions."""
+	"""Return scheduled programs with the current employee's request/enrollment state."""
+	employee = _require_employee()
 
 	filters = {
 		"status": "Scheduled",
@@ -5035,9 +5110,55 @@ def get_training_catalogue(search: str | None = None) -> dict:
 			or search in (program.trainer_name or "").lower()
 		]
 
+	program_names = [program.name for program in programs]
+	requests_by_program = {}
+	enrolled_events_by_program = {}
+	if program_names:
+		requests = frappe.get_all(
+			"Training Request",
+			filters={
+				"employee": employee,
+				"training_program": ["in", program_names],
+				"status": ["in", ["Open", "Approved", "Planned"]],
+			},
+			fields=["training_program", "training_event", "status", "modified"],
+			order_by="modified desc",
+		)
+		for request in requests:
+			requests_by_program.setdefault(request.training_program, []).append(request)
+
+		enrolled_events = frappe.db.sql(
+			"""
+			SELECT te.training_program, te.name AS event
+			FROM `tabTraining Event` te
+			INNER JOIN `tabTraining Event Employee` tee ON tee.parent = te.name
+			WHERE tee.employee = %(employee)s
+				AND te.training_program IN %(programs)s
+				AND te.event_status = 'Scheduled'
+				AND COALESCE(te.end_time, te.start_time) >= %(now)s
+				AND tee.status IN ('Open', 'Invited')
+			""",
+			{"employee": employee, "programs": tuple(program_names), "now": now_datetime()},
+			as_dict=True,
+		)
+		for event in enrolled_events:
+			enrolled_events_by_program.setdefault(event.training_program, set()).add(event.event)
+
 	now = now_datetime()
 
 	for program in programs:
+		enrolled_events = enrolled_events_by_program.get(program.name, set())
+		program_requests = requests_by_program.get(program.name, [])
+		program["is_enrolled"] = bool(enrolled_events)
+		program["request_status"] = next(
+			(
+				request.status
+				for request in program_requests
+				if not request.training_event or request.training_event not in enrolled_events
+			),
+			None,
+		)
+
 		upcoming_events = frappe.db.sql(
 			"""
             SELECT

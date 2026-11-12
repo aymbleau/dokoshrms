@@ -41,7 +41,4 @@ export function fetchAttendanceData() {
 
 // Mutations
 export const checkin = createResource({ url: "hrms.api.dokosrh.employee_checkin" });
-export const createAttendanceRequest = createResource({
-	url: "hrms.api.dokosrh.create_attendance_request",
-});
 export { withdrawRequest } from "@/data/requests";

@@ -11,13 +11,16 @@ const props = defineProps({
 	field: { type: Object, required: true },
 	filters: { type: Object, default: null },
 	searchMethod: { type: String, default: "frappe.desk.search.search_link" },
+	trigger: { type: String, default: "input" },
 	description: { type: String, default: "" },
+	hideLabel: { type: Boolean, default: false },
 	hideLabelOnDesktop: { type: Boolean, default: false },
 });
 const model = defineModel();
 const filterKey = computed(() => JSON.stringify(props.filters || {}));
 const selectedLinkOption = ref(null);
 const linkQuery = ref("");
+const linkOpen = ref(false);
 const companyNotSelected = computed(
 	() =>
 		!!props.filters &&
@@ -48,12 +51,28 @@ const controlType = computed(() => {
 		case "Date":
 			return "date";
 		case "Datetime":
-			return "datetime";
+			return "datetime-local";
 		case "Time":
 			return "time";
 		default:
 			return "text";
 	}
+});
+
+// A native datetime-local input is directly editable inside modal dialogs.
+// Keep Frappe's `YYYY-MM-DD HH:mm:ss` value format at the form boundary.
+const controlValue = computed({
+	get() {
+		if (props.field.fieldtype !== "Datetime" || !model.value) return model.value;
+		return String(model.value).replace(" ", "T").slice(0, 16);
+	},
+	set(value) {
+		if (props.field.fieldtype !== "Datetime" || !value) {
+			model.value = value;
+			return;
+		}
+		model.value = `${String(value).replace("T", " ")}:00`;
+	},
 });
 
 // Frappe stores Select choices as a newline-separated string. A blank leading
@@ -65,7 +84,9 @@ const selectOptions = computed(() => {
 		.map((o) => o.trim())
 		.filter((o) => o.length)
 		.map((o) => ({ label: __(o), value: o }));
-	return props.field.reqd ? opts : [{ label: "", value: "" }, ...opts];
+	return props.field.reqd
+		? opts
+		: [{ label: props.field.filterPlaceholder || "", value: "" }, ...opts];
 });
 
 // BFrappeLink drops its `filters` prop on every reload (mount and keystrokes),
@@ -79,6 +100,7 @@ const filteredOptions = createResource({
 		doctype: props.field.options,
 		txt: params?.txt || "",
 		filters: props.filters || {},
+		page_length: 50,
 	}),
 	transform: (data) =>
 		(data || []).map((doc) => {
@@ -113,6 +135,14 @@ function loadFilteredOptions(txt = model.value || "") {
 	filteredOptions.submit({ txt });
 }
 
+function onLinkQueryUpdate(txt) {
+	if (props.trigger === "button" && linkOpen.value && !txt) {
+		loadFilteredOptions("");
+		return;
+	}
+	searchFilteredOptions(txt);
+}
+
 onMounted(() => {
 	if (props.field.fieldtype === "Link") {
 		loadFilteredOptions();
@@ -123,6 +153,14 @@ watch(filterKey, () => {
 	if (props.field.fieldtype === "Link") {
 		loadFilteredOptions();
 	}
+});
+
+watch(linkOpen, (isOpen) => {
+	if (!isOpen) return;
+	// Reopening the selector should show the available records again rather
+	// than keeping the previous search (or only the selected result) in view.
+	if (linkQuery.value) linkQuery.value = "";
+	loadFilteredOptions("");
 });
 
 watch(
@@ -173,24 +211,32 @@ watch(
 			<FormControl
 				v-model="model"
 				v-model:query="linkQuery"
+				v-model:open="linkOpen"
 				type="combobox"
+				:trigger="trigger"
 				:options="linkOptions"
-				:placeholder="companyNotSelected ? 'Choisir d’abord une société' : 'Rechercher un employé…'"
+				:placeholder="
+					companyNotSelected
+						? __('Choose a company first')
+						: __('Search for {0}', [field.label || ''])
+				"
 				:disabled="!!field.read_only || companyNotSelected"
 				:filterable="false"
 				:loading="filteredOptions.loading"
 				variant="outline"
 				size="md"
 				:aria-label="field.label"
-				@update:query="searchFilteredOptions"
+				@update:query="onLinkQueryUpdate"
 			/>
 		</div>
 		<!-- Standard form control for other field types -->
 		<FormControl
 			v-else
-			v-model="model"
+			v-model="controlValue"
 			:type="controlType"
-			:label="field.label"
+			:label="hideLabel ? undefined : field.label"
+			:aria-label="hideLabel ? field.label : undefined"
+			:placeholder="hideLabel ? field.label : undefined"
 			:options="field.fieldtype === 'Select' ? selectOptions : undefined"
 			:disabled="!!field.read_only"
 			:required="!!field.reqd"

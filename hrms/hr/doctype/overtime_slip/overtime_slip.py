@@ -2,7 +2,7 @@
 # For license information, please see license.txt
 
 import json
-from datetime import timedelta
+from datetime import datetime, timedelta
 from email.utils import formatdate
 
 import frappe
@@ -10,7 +10,7 @@ from frappe import _, bold
 from frappe.model.docstatus import DocStatus
 from frappe.model.document import Document
 from frappe.utils import cstr, flt
-from frappe.utils.data import format_time, get_link_to_form, getdate
+from frappe.utils.data import format_time, get_link_to_form, get_time, getdate
 
 from hrms.payroll.doctype.payroll_entry.payroll_entry import get_start_end_dates
 from hrms.payroll.doctype.salary_structure_assignment.salary_structure_assignment import (
@@ -51,8 +51,26 @@ class OvertimeSlip(Document):
 		if self.start_date > self.end_date:
 			frappe.throw(_("Start date cannot be greater than end date"))
 
+		self.calculate_overtime_durations()
 		self.validate_overlap()
 		self.validate_overtime_date_and_duration()
+
+	def calculate_overtime_durations(self):
+		for detail in self.overtime_details:
+			if not (detail.start_time or detail.end_time):
+				continue
+			if not (detail.start_time and detail.end_time):
+				frappe.throw(
+					_("Start time and end time are both required for {0}").format(detail.date)
+				)
+
+			start = datetime.combine(getdate(detail.date), get_time(detail.start_time))
+			end = datetime.combine(getdate(detail.date), get_time(detail.end_time))
+			if end == start:
+				frappe.throw(_("Start time and end time cannot be the same for {0}").format(detail.date))
+			if end < start:
+				end += timedelta(days=1)
+			detail.overtime_duration = (end - start).total_seconds() / 3600
 
 	def on_submit(self):
 		self.process_overtime_slip()

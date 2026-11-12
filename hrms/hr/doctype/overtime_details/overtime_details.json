@@ -8,6 +8,8 @@
  "field_order": [
   "reference_document",
   "date",
+  "start_time",
+  "end_time",
   "overtime_type",
   "column_break_ilza",
   "overtime_duration",
@@ -29,6 +31,18 @@
    "in_list_view": 1,
    "label": "Date",
    "reqd": 1
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Start Time"
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "End Time"
   },
   {
    "fieldname": "column_break_ilza",

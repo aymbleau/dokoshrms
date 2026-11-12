@@ -3,7 +3,7 @@
 // by attendance status, marks shift days, and opens a detail dialog with the
 // relevant action: quick check-in/out today, or an attendance request for a
 // past day with no record.
-import { ref, computed } from "vue";
+import { ref, computed, nextTick } from "vue";
 import { createResource, Dialog, toast } from "frappe-ui";
 import { ChevronLeft, ChevronRight, Clock } from "lucide-vue-next";
 import dayjs from "@/utils/dayjs";
@@ -103,23 +103,27 @@ const isSelectedPast = computed(() =>
 
 const checkinAllowed = computed(() => checkinStatus.data?.allowed);
 const nextLog = computed(() => checkinStatus.data?.next_log_type || "IN");
-const lastPunch = computed(() => checkinStatus.data?.last?.time);
+const lastPunch = computed(() => {
+	const last = checkinStatus.data?.last;
+	if (!last) return "";
+	return last.user_time ? last.user_time.slice(11, 16) : dayjs(last.time).format("HH:mm");
+});
 
 async function punch() {
 	try {
 		await checkin.submit({ log_type: nextLog.value });
 		toast.success(nextLog.value === "IN" ? __("Checked in") : __("Checked out"));
-		detailOpen.value = false;
 		checkinStatus.reload();
 		calendarEvents.reload();
-	} catch (e) {
+	} catch {
 		toast.error(checkin.error?.messages?.[0] || __("Check-in failed"));
 	}
 }
 
-function requestAttendance() {
+async function requestAttendance() {
 	requestDefaults.value = { from_date: selectedDate.value, to_date: selectedDate.value };
 	detailOpen.value = false;
+	await nextTick();
 	showRequestDialog.value = true;
 }
 function onRequestSubmitted() {
@@ -233,7 +237,7 @@ function onRequestSubmitted() {
 						v-if="isSelectedToday && checkinAllowed && lastPunch"
 						class="text-center text-xs text-ink-gray-4"
 					>
-						{{ __("Last punch at {0}", [dayjs(lastPunch).format("HH:mm")]) }}
+						{{ __("Last punch at {0}", [lastPunch]) }}
 					</p>
 				</div>
 			</template>

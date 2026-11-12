@@ -1,8 +1,8 @@
 <script setup>
 // Attendance request dialog (Work From Home / On Duty).
-import { reactive, computed, watch } from "vue";
-import { Dialog, FormControl, ErrorMessage, toast } from "frappe-ui";
-import { createAttendanceRequest } from "@/data/attendance";
+import { reactive, computed, ref, watch } from "vue";
+import { createResource, Dialog, FormControl, ErrorMessage, toast } from "frappe-ui";
+import { errorMessage } from "@/utils/errors";
 
 const open = defineModel({ type: Boolean, default: false });
 const props = defineProps({
@@ -13,17 +13,25 @@ const emit = defineEmits(["submitted"]);
 
 const blank = () => ({ from_date: "", to_date: "", reason: "Work From Home", explanation: "" });
 const form = reactive(blank());
-
-// Seed the date fields from `defaults` each time the dialog opens.
-watch(open, (isOpen) => {
-	if (isOpen && props.defaults) {
-		if (props.defaults.from_date) form.from_date = props.defaults.from_date;
-		if (props.defaults.to_date) form.to_date = props.defaults.to_date;
-	}
-});
-const error = computed(
-	() => createAttendanceRequest.error?.messages?.[0] || createAttendanceRequest.error?.message,
+const request = createResource({ url: "hrms.api.dokosrh.create_attendance_request" });
+const error = ref("");
+const canSubmit = computed(
+	() =>
+		!!form.from_date &&
+		!!form.to_date &&
+		form.from_date <= form.to_date &&
+		!!form.reason &&
+		!request.loading,
 );
+
+watch(open, (isOpen) => {
+	if (!isOpen) return;
+	Object.assign(form, blank(), {
+		from_date: props.defaults?.from_date || "",
+		to_date: props.defaults?.to_date || "",
+	});
+	error.value = "";
+});
 
 const reasonOptions = [
 	{ label: __("Work From Home"), value: "Work From Home" },
@@ -31,8 +39,10 @@ const reasonOptions = [
 ];
 
 async function submit() {
+	if (!canSubmit.value) return;
+	error.value = "";
 	try {
-		await createAttendanceRequest.submit({
+		await request.submit({
 			from_date: form.from_date,
 			to_date: form.to_date,
 			reason: form.reason,
@@ -42,8 +52,8 @@ async function submit() {
 		Object.assign(form, blank());
 		open.value = false;
 		emit("submitted");
-	} catch (e) {
-		// surfaced inline
+	} catch {
+		error.value = errorMessage(request.error) || __("Could not submit attendance request");
 	}
 }
 </script>
@@ -75,8 +85,8 @@ async function submit() {
 				<Button @click="open = false">{{ __("Cancel") }}</Button>
 				<Button
 					variant="solid"
-					:loading="createAttendanceRequest.loading"
-					:disabled="!form.from_date || !form.to_date || !form.reason"
+					:loading="request.loading"
+					:disabled="!canSubmit"
 					@click="submit"
 				>
 					{{ __("Submit request") }}
