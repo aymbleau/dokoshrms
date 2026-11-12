@@ -12,14 +12,24 @@ defineProps({
 });
 const emit = defineEmits(["submitted"]);
 
-const blankForm = () => ({ employee: "", company: "", posting_date: localToday(), start_date: "", end_date: "" });
+const blankForm = () => ({
+	employee: "",
+	company: "",
+	posting_date: localToday(),
+	start_date: "",
+	end_date: "",
+});
 const form = reactive(blankForm());
 const details = ref([]);
 const error = ref("");
 
 function localToday() {
 	const date = new Date();
-	return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
+	return [
+		date.getFullYear(),
+		String(date.getMonth() + 1).padStart(2, "0"),
+		String(date.getDate()).padStart(2, "0"),
+	].join("-");
 }
 
 const employeeField = {
@@ -56,7 +66,25 @@ const employeeDetails = createResource({
 const saveSlip = createResource({ url: "hrms.api.dokosrh.save_area_doc" });
 
 function addDetail() {
-	details.value.push({ date: "", overtime_type: "", overtime_duration: null, standard_working_hours: null });
+	details.value.push({
+		date: "",
+		start_time: "",
+		end_time: "",
+		overtime_type: "",
+		overtime_duration: null,
+		standard_working_hours: null,
+	});
+}
+
+function durationFor(row) {
+	if (!row.start_time || !row.end_time) return 0;
+	const toMinutes = (value) => {
+		const [hours, minutes] = value.split(":").map(Number);
+		return hours * 60 + minutes;
+	};
+	let minutes = toMinutes(row.end_time) - toMinutes(row.start_time);
+	if (minutes < 0) minutes += 24 * 60;
+	return minutes / 60;
 }
 
 watch(open, (isOpen) => {
@@ -92,12 +120,16 @@ async function submit() {
 	const invalidDetail = details.value.some(
 		(row) =>
 			!row.date ||
+			!row.start_time ||
+			!row.end_time ||
 			!row.overtime_type ||
-			Number(row.overtime_duration) <= 0 ||
+			durationFor(row) <= 0 ||
 			Number(row.standard_working_hours) <= 0,
 	);
 	if (invalidDetail) {
-		error.value = __("Complete the date, overtime type, duration and standard hours for each row");
+		error.value = __(
+			"Complete the date, start time, end time, overtime type and standard hours for each row",
+		);
 		return;
 	}
 	if (details.value.some((row) => row.date < form.start_date || row.date > form.end_date)) {
@@ -115,7 +147,12 @@ async function submit() {
 				start_date: form.start_date,
 				end_date: form.end_date,
 			},
-			children: { overtime_details: details.value },
+			children: {
+				overtime_details: details.value.map((row) => ({
+					...row,
+					overtime_duration: durationFor(row),
+				})),
+			},
 		});
 		toast.success(__("Overtime Slip created successfully"));
 		open.value = false;
@@ -148,13 +185,14 @@ async function submit() {
 						class="grid grid-cols-1 items-end gap-3 rounded-lg border border-outline-gray-1 p-3 sm:grid-cols-2"
 					>
 						<FormControl type="date" :label="__('Date')" v-model="row.date" />
+						<FormControl type="time" :label="__('Start Time')" v-model="row.start_time" />
+						<FormControl type="time" :label="__('End Time')" v-model="row.end_time" />
 						<ProfileFieldControl :field="overtimeTypeField" v-model="row.overtime_type" />
 						<FormControl
 							type="number"
-							:min="0"
-							:step="0.25"
 							:label="__('Overtime Duration')"
-							v-model="row.overtime_duration"
+							:model-value="durationFor(row).toFixed(2)"
+							:disabled="true"
 						/>
 						<div class="flex items-end gap-2">
 							<FormControl
