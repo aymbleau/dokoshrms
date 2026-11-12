@@ -280,12 +280,6 @@
 	>
 		<template #default>
 			<div v-if="selectedLeave" class="space-y-4">
-				<div class="flex items-center gap-2">
-					<span class="text-sm font-medium text-ink-gray-5">
-						{{ selectedLeave.leave_type }}
-					</span>
-				</div>
-
 				<dl class="space-y-2 rounded-lg bg-surface-gray-2 p-3 text-sm">
 					<div class="flex justify-between">
 						<dt class="text-ink-gray-5">{{ __("Status") }}</dt>

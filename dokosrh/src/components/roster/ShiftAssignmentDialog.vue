@@ -1,5 +1,5 @@
 <template>
-	<Dialog v-model="isOpen" :title="dialog.title" size="4xl">
+	<Dialog v-model="isOpen" :title="dialog.title" size="2xl">
 		<template #default>
 			<div class="grid grid-cols-2 gap-6">
 				<BFrappeLink
@@ -7,19 +7,6 @@
 					label="Employee"
 					v-model="form.employee"
 					:disabled="!!props.shiftAssignmentName"
-				/>
-				<FormControl type="text" label="Company" v-model="form.company" :disabled="true" />
-				<FormControl
-					type="text"
-					label="Employee Name"
-					v-model="form.employee_name"
-					:disabled="true"
-				/>
-				<FormControl
-					type="text"
-					label="Department"
-					v-model="form.department"
-					:disabled="true"
 				/>
 				<BFrappeLink
 					doctype="Shift Type"
@@ -163,13 +150,9 @@ function esc(value: unknown): string {
 type Status = "Active" | "Inactive";
 
 type Form = {
-	[K in
-		| "company"
-		| "employee_name"
-		| "department"
-		| "employee"
-		| "shift_type"
-		| "shift_location"]: string | { value: string; label?: string };
+	[K in "company" | "employee" | "shift_type" | "shift_location"]:
+		| string
+		| { value: string; label?: string };
 } & {
 	start_date: string;
 	end_date: string;
@@ -201,8 +184,6 @@ const emit = defineEmits<{
 const formObject: Form = {
 	employee: "",
 	company: "",
-	employee_name: "",
-	department: "",
 	shift_type: "",
 	start_date: "",
 	shift_location: "",
@@ -369,9 +350,7 @@ watch(
 		if (val) {
 			employee.fetch();
 		} else {
-			form.employee_name = "";
 			form.company = "";
-			form.department = "";
 		}
 	},
 );
@@ -464,14 +443,12 @@ const employee = createResource({
 	makeParams() {
 		return {
 			doctype: "Employee",
-			fieldname: ["employee_name", "company", "department"],
+			fieldname: "company",
 			filters: { name: form.employee },
 		};
 	},
-	onSuccess: (data: { [K in "employee_name" | "company" | "department"]: string }) => {
-		form.employee_name = data.employee_name;
+	onSuccess: (data: { company: string }) => {
 		form.company = data.company;
-		form.department = data.department;
 	},
 	onError(error: { messages: string[] }) {
 		raiseToast("error", error.messages[0]);
