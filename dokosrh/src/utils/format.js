@@ -13,6 +13,20 @@ export function formatDate(value) {
 	}).format(d.toDate());
 }
 
+export function formatDateTime(value) {
+	if (!value) return "";
+	const d = dayjs(value);
+	if (!d.isValid()) return String(value);
+	const language = (window.lang || "en").replaceAll("_", "-");
+	return new Intl.DateTimeFormat(language, {
+		day: "2-digit",
+		month: "short",
+		year: "numeric",
+		hour: "2-digit",
+		minute: "2-digit",
+	}).format(d.toDate());
+}
+
 // Compact date range used on request rows.
 export function formatDateRange(from, to) {
 	if (from && to && from !== to) return `${formatDate(from)} → ${formatDate(to)}`;

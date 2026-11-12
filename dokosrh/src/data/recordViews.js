@@ -279,26 +279,24 @@ export const recordViews = {
 		sections: { rename: { _main: __("Assignment") } },
 		related: [
 			{
-				key: "attendance",
-				label: __("Attendance on this shift"),
-				doctype: "Attendance",
+				key: "checkins",
+				label: __("Check-ins on this shift"),
+				doctype: "Employee Checkin",
 				filters: (rec) => {
 					const filters = [
 						["employee", "=", rec.employee],
 						["shift", "=", rec.shift_type],
-						["attendance_date", ">=", rec.start_date],
+						["time", ">=", `${rec.start_date} 00:00:00`],
 					];
-					if (rec.end_date) filters.push(["attendance_date", "<=", rec.end_date]);
+					if (rec.end_date) filters.push(["time", "<=", `${rec.end_date} 23:59:59`]);
 					return filters;
 				},
-				fields: ["name", "attendance_date", "status", "working_hours"],
+				fields: ["name", "log_type", "time", "shift"],
 				columns: [
-					{ key: "attendance_date", label: __("Date"), type: "date" },
-					{ key: "working_hours", label: __("Hours"), type: "number" },
-					{ key: "status", label: __("Status") },
+					{ key: "log_type", label: __("Type") },
+					{ key: "time", label: __("Time"), type: "datetime" },
 				],
-				statusField: "status",
-				orderBy: "attendance_date desc",
+				orderBy: "time desc",
 				limit: 10,
 			},
 		],

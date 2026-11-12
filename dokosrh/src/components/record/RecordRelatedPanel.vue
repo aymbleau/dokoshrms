@@ -14,7 +14,7 @@ import { useRouter } from "vue-router";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import { detailRoute, hasDetailPage } from "@/utils/recordRoute";
-import { formatAmount, formatDate, formatNumber } from "@/utils/format";
+import { formatAmount, formatDate, formatDateTime, formatNumber } from "@/utils/format";
 import { listColumnAlignmentClass } from "@/utils/listAlignment";
 
 const props = defineProps({
@@ -59,8 +59,9 @@ function cellValue(row, col) {
 	if (raw === null || raw === undefined || raw === "") return "—";
 	switch (col.type) {
 		case "date":
-		case "datetime":
 			return formatDate(raw);
+		case "datetime":
+			return formatDateTime(raw);
 		case "currency":
 			return formatAmount(raw, row.currency);
 		case "number":
