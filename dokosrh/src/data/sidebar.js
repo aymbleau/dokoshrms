@@ -101,11 +101,11 @@ export function getSidebarSections() {
 	};
 
 	// Performance (standalone link: internal navigation via the right-side sidebar)
-const performanceLink = {
-	route: { name: "Performance" },
-	label: __("Performance"),
-	icon: "lucide-trending-up",
-};
+	const performanceLink = {
+		route: { name: "Performance" },
+		label: __("Performance"),
+		icon: "lucide-trending-up",
+	};
 
 return [
 		// ── Self-service ────────────────────────────────────────────────

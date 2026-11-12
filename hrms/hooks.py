@@ -179,6 +179,8 @@ has_permission = {
 	"Employee Document": "hrms.hr.doctype.employee_document.employee_document.has_permission",
 }
 
+has_upload_permission = {"Employee": "erpnext.setup.doctype.employee.employee.has_upload_permission"}
+
 # DocType Class
 # ---------------
 # Override standard doctype classes
