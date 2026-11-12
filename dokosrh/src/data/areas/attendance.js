@@ -91,6 +91,7 @@ export const attendanceArea = {
 				dialogProps: {
 					fieldVisibility: {
 						employee_name: false,
+						time: false,
 						shift: false,
 						attendance: false,
 						geolocation: false,
