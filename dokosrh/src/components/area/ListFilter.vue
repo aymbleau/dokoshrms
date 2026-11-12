@@ -171,7 +171,7 @@ function clearAll() {
 			<div
 				role="group"
 				:aria-label="__('Filters')"
-				class="my-2 max-h-[70vh] w-[min(30rem,calc(100vw-2rem))] overflow-y-auto rounded-lg border border-outline-gray-2 bg-white p-3 shadow-xl"
+				class="my-2 max-h-[70vh] w-[min(34rem,calc(100vw-2rem))] overflow-y-auto rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-3 shadow-xl"
 			>
 				<p v-if="loading && !fields.length" class="py-2 text-sm text-ink-gray-5">
 					{{ __("Loading…") }}
