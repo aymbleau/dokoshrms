@@ -281,23 +281,11 @@ export const recordViews = {
 			{
 				key: "checkins",
 				label: __("Check-ins on this shift"),
-				doctype: "Employee Checkin",
-				filters: (rec) => {
-					const filters = [
-						["employee", "=", rec.employee],
-						["shift", "=", rec.shift_type],
-						["time", ">=", `${rec.start_date} 00:00:00`],
-					];
-					if (rec.end_date) filters.push(["time", "<=", `${rec.end_date} 23:59:59`]);
-					return filters;
-				},
-				fields: ["name", "log_type", "time", "shift"],
+				method: "hrms.api.dokosrh.get_shift_assignment_checkins",
 				columns: [
 					{ key: "log_type", label: __("Type") },
-					{ key: "time", label: __("Time"), type: "datetime" },
+					{ key: "user_time", label: __("Time"), type: "user-datetime" },
 				],
-				orderBy: "time desc",
-				limit: 10,
 			},
 		],
 	},

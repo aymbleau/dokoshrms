@@ -974,6 +974,30 @@ def get_checkin_status() -> dict:
 	return {"allowed": allowed, "employee": employee, "last": last, "next_log_type": next_log_type}
 
 
+@frappe.whitelist()
+def get_shift_assignment_checkins(assignment: str) -> list[dict]:
+	"""Get an assignment's employee punches, formatted for the current user's timezone."""
+	_assert_record_access("Shift Assignment", assignment, "read")
+	shift_assignment = frappe.get_doc("Shift Assignment", assignment)
+	filters = [
+		["employee", "=", shift_assignment.employee],
+		["time", ">=", f"{shift_assignment.start_date} 00:00:00"],
+	]
+	if shift_assignment.end_date:
+		filters.append(["time", "<=", f"{shift_assignment.end_date} 23:59:59"])
+
+	checkins = frappe.get_list(
+		"Employee Checkin",
+		filters=filters,
+		fields=["name", "log_type", "time", "shift"],
+		order_by="time desc",
+		page_length=50,
+	)
+	for checkin in checkins:
+		checkin.user_time = _format_datetime_for_user(checkin.time)
+	return checkins
+
+
 def _format_datetime_for_user(value) -> str | None:
 	"""Format a system-timezone datetime for the logged-in user's timezone."""
 	if not value:
