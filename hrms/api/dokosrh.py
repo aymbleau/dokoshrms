@@ -19,7 +19,6 @@ from frappe.utils import (
 	add_months,
 	cint,
 	flt,
-	get_datetime,
 	getdate,
 	now_datetime,
 	today,
@@ -973,27 +972,20 @@ def get_checkin_status() -> dict:
 
 @frappe.whitelist()
 def employee_checkin(
-	log_type: str,
-	latitude: float | None = None,
-	longitude: float | None = None,
-	time: str | None = None,
+	log_type: str, latitude: float | None = None, longitude: float | None = None
 ) -> dict:
 	"""Record an Employee Checkin (IN/OUT) for the current employee."""
 	if not frappe.db.get_single_value("HR Settings", "allow_employee_checkin_from_mobile_app"):
 		frappe.throw(frappe._("Check-in is not enabled."))
 	if log_type not in ("IN", "OUT"):
 		frappe.throw(frappe._("Invalid check-in type."))
-	checkin_time = get_datetime(time) if time else now_datetime()
-	if checkin_time > now_datetime():
-		frappe.throw(frappe._("Check-in time cannot be in the future."))
-
 	employee = _require_employee()
 	doc = frappe.get_doc(
 		{
 			"doctype": "Employee Checkin",
 			"employee": employee,
 			"log_type": log_type,
-			"time": checkin_time,
+			"time": now_datetime(),
 			"latitude": latitude,
 			"longitude": longitude,
 		}

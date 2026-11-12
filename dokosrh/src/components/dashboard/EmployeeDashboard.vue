@@ -1,18 +1,16 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed } from "vue";
 import { useRouter } from "vue-router";
-import { Button } from "frappe-ui";
+import { Button, toast } from "frappe-ui";
 import { Calendar, CreditCard, BookOpen, User, FolderOpen, LogIn, LogOut } from "lucide-vue-next";
 import { session } from "@/data/session";
 import { dashboard } from "@/data/dashboard";
-import { checkinStatus } from "@/data/attendance";
+import { checkin, checkinStatus } from "@/data/attendance";
 import AppErrorState from "@/components/AppErrorState.vue";
 import SectionCard from "@/components/SectionCard.vue";
 import EmployeePlanning from "@/components/planning/EmployeePlanning.vue";
-import AttendancePunchDialog from "@/components/attendance/AttendancePunchDialog.vue";
 
 const router = useRouter();
-const showPunchDialog = ref(false);
 
 const greetingName = computed(
 	() => session.employee?.first_name || session.user?.first_name || "",
@@ -39,6 +37,16 @@ const quickActions = computed(() => {
 	}
 	return actions;
 });
+
+async function punch() {
+	try {
+		await checkin.submit({ log_type: nextLog.value });
+		toast.success(nextLog.value === "IN" ? __("Checked in") : __("Checked out"));
+		checkinStatus.reload();
+	} catch {
+		toast.error(checkin.error?.messages?.[0] || __("Check-in failed"));
+	}
+}
 </script>
 
 <template>
@@ -78,7 +86,8 @@ const quickActions = computed(() => {
 						v-for="action in quickActions"
 						:key="action.label"
 						variant="outline"
-						@click="action.punch ? (showPunchDialog = true) : router.push(action.to)"
+						:loading="action.punch && checkin.loading"
+						@click="action.punch ? punch() : router.push(action.to)"
 					>
 						<template #prefix>
 							<component :is="action.icon" class="h-4 w-4" />
@@ -91,9 +100,5 @@ const quickActions = computed(() => {
 			<!-- Planning (Leaves + Shifts) -->
 			<EmployeePlanning />
 		</template>
-		<AttendancePunchDialog
-			v-model="showPunchDialog"
-			:log-type="nextLog"
-		/>
 	</BPage>
 </template>
