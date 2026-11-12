@@ -164,6 +164,12 @@ export const attendanceArea = {
 			label: __("Timesheets"),
 			icon: "lucide-table",
 			config: {
+				allowFieldSort: true,
+				quickFilters: [
+					{ fieldname: "employee", label: __("Employee") },
+					{ fieldname: "start_date", label: __("Date from") },
+				],
+				sortFields: ["start_date", "end_date", "employee_name", "total_hours", "status"],
 				doctype: "Timesheet",
 				fields: [
 					"name",
