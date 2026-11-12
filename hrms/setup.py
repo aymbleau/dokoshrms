@@ -19,6 +19,7 @@ def after_install():
 	make_fixtures()
 	create_default_template()
 	setup_notifications()
+	sync_expense_claim_notifications()
 	update_hr_defaults()
 	# add_non_standard_user_types() # @dokos
 	set_single_defaults()
@@ -766,6 +767,21 @@ def setup_notifications():
 	make_records(records)
 
 
+def sync_expense_claim_notifications():
+	"""Keep the standard Expense Claim notification records in step with their JSON files."""
+	from frappe.email.doctype.notification.notification import clear_notification_cache
+	from frappe.modules.import_file import import_file_by_path
+
+	base_path = frappe.get_app_path("hrms", "hr", "notification")
+	for notification in (
+		"expense_claim_pending_approval/expense_claim_pending_approval.json",
+		"expense_claim_approver_changed/expense_claim_approver_changed.json",
+	):
+		import_file_by_path(os.path.join(base_path, notification), force=True)
+
+	clear_notification_cache()
+
+
 def update_hr_defaults():
 	hr_settings = frappe.get_doc("HR Settings")
 	hr_settings.emp_created_by = "Naming Series"
@@ -993,6 +1009,8 @@ def append_docperms_to_user_type(docperms, doc):
 
 
 def update_select_perm_after_install():
+	sync_expense_claim_notifications()
+
 	if not frappe.flags.update_select_perm_after_migrate:
 		return
 

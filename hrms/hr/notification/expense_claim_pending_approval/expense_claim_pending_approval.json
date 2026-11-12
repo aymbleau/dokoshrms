@@ -1,7 +1,7 @@
 {
  "attach_print": 0,
  "channel": "Email",
- "condition": "doc.docstatus == 0 and doc.approval_status == \"Draft\" and doc.expense_approver and doc.has_value_changed(\"expense_approver\")",
+ "condition": "doc.docstatus == 0 and doc.approval_status == \"Draft\" and doc.expense_approver",
  "condition_type": "Python",
  "creation": "2026-10-28 10:00:00.000000",
  "days_in_advance": 0,
@@ -9,7 +9,7 @@
  "doctype": "Notification",
  "document_type": "Expense Claim",
  "enabled": 1,
- "event": "Save",
+ "event": "New",
  "idx": 0,
  "is_standard": 1,
  "message": "",
