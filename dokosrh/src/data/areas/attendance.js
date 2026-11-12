@@ -52,6 +52,24 @@ export const attendanceArea = {
 				orderBy: "attendance_date desc",
 				statusField: "status",
 				newLabel: __("Mark attendance"),
+				// Keep generated names and read-only values out of the manual form.
+				dialogProps: {
+					fieldVisibility: {
+						naming_series: false,
+						employee_name: false,
+						working_hours: false,
+						leave_application: false,
+						company: false,
+						department: false,
+						attendance_request: false,
+						amended_from: false,
+						in_time: false,
+						out_time: false,
+						overtime_type: false,
+						standard_working_hours: false,
+						actual_overtime_duration: false,
+					},
+				},
 				columns: [
 					{ key: "employee_name", label: __("Employee") },
 					{ key: "attendance_date", label: __("Date"), type: "date" },
