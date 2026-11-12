@@ -86,6 +86,20 @@ export const attendanceArea = {
 				fields: ["name", "employee_name", "time", "log_type", "shift"],
 				orderBy: "time desc",
 				newLabel: __("New check-in"),
+				// The generic doctype schema also exposes calculated/read-only fields.
+				// Keep manual check-in focused on the employee, type and timestamp.
+				dialogProps: {
+					fieldVisibility: {
+						employee_name: false,
+						shift: false,
+						attendance: false,
+						geolocation: false,
+						latitude: false,
+						longitude: false,
+						device_id: false,
+						skip_auto_attendance: false,
+					},
+				},
 				columns: [
 					{ key: "employee_name", label: __("Employee") },
 					{ key: "time", label: __("Time"), type: "datetime" },
