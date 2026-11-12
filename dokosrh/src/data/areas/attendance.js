@@ -9,6 +9,16 @@ import OvertimeSlipDialog from "@/components/attendance/OvertimeSlipDialog.vue";
 
 const attendanceSummary = createResource({ url: "hrms.api.dokosrh.get_attendance_summary" });
 
+function attendanceTodayFilter() {
+	const today = new Date();
+	const localDate = [
+		today.getFullYear(),
+		String(today.getMonth() + 1).padStart(2, "0"),
+		String(today.getDate()).padStart(2, "0"),
+	].join("-");
+	return [{ fieldname: "attendance_date", operator: "=", value: localDate }];
+}
+
 export const attendanceArea = {
 	key: "attendance-admin",
 	label: __("Shift & Attendance"),
@@ -49,6 +59,15 @@ export const attendanceArea = {
 			label: __("Attendance"),
 			icon: "lucide-calendar",
 			config: {
+				allowFieldSort: true,
+				defaultFilters: attendanceTodayFilter,
+				quickFilters: [
+					{ fieldname: "employee", label: __("Employee") },
+					{ fieldname: "shift", label: __("Post / shift") },
+					{ fieldname: "attendance_date", label: __("Date") },
+					{ fieldname: "status", label: __("Status") },
+				],
+				sortFields: ["attendance_date", "employee_name", "shift", "status"],
 				doctype: "Attendance",
 				fields: ["name", "employee_name", "attendance_date", "shift", "status"],
 				orderBy: "attendance_date desc",
@@ -86,6 +105,14 @@ export const attendanceArea = {
 			label: __("Check-ins"),
 			icon: "lucide-clock",
 			config: {
+				allowFieldSort: true,
+				quickFilters: [
+					{ fieldname: "employee", label: __("Employee") },
+					{ fieldname: "shift", label: __("Post / shift") },
+					{ fieldname: "time", label: __("Date and time") },
+					{ fieldname: "log_type", label: __("Type") },
+				],
+				sortFields: ["time", "employee_name", "shift", "log_type"],
 				doctype: "Employee Checkin",
 				fields: ["name", "employee_name", "time", "log_type", "shift"],
 				orderBy: "time desc",
@@ -118,6 +145,14 @@ export const attendanceArea = {
 			label: __("Shift Assignments"),
 			icon: "lucide-user-check",
 			config: {
+				allowFieldSort: true,
+				quickFilters: [
+					{ fieldname: "employee", label: __("Employee") },
+					{ fieldname: "shift_type", label: __("Post / shift") },
+					{ fieldname: "start_date", label: __("Date from") },
+					{ fieldname: "status", label: __("Status") },
+				],
+				sortFields: ["start_date", "end_date", "employee_name", "shift_type", "status"],
 				doctype: "Shift Assignment",
 				dialog: ShiftAssignmentCreateDialog,
 				fields: [
@@ -145,6 +180,14 @@ export const attendanceArea = {
 			label: __("Shift Requests"),
 			icon: "lucide-repeat",
 			config: {
+				allowFieldSort: true,
+				quickFilters: [
+					{ fieldname: "employee", label: __("Employee") },
+					{ fieldname: "shift_type", label: __("Post / shift") },
+					{ fieldname: "from_date", label: __("Date from") },
+					{ fieldname: "status", label: __("Status") },
+				],
+				sortFields: ["from_date", "to_date", "employee_name", "shift_type", "status"],
 				doctype: "Shift Request",
 				dialog: ShiftRequestDialog,
 				fields: ["name", "employee_name", "shift_type", "from_date", "to_date", "status"],
@@ -248,6 +291,13 @@ export const attendanceArea = {
 			label: __("Overtime"),
 			icon: "lucide-alert-circle",
 			config: {
+				allowFieldSort: true,
+				quickFilters: [
+					{ fieldname: "employee", label: __("Employee") },
+					{ fieldname: "posting_date", label: __("Posted date") },
+					{ fieldname: "start_date", label: __("Date from") },
+				],
+				sortFields: ["posting_date", "start_date", "end_date", "employee_name", "total_overtime_duration"],
 				doctype: "Overtime Slip",
 				dialog: OvertimeSlipDialog,
 				fields: [

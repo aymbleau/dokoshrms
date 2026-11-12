@@ -368,6 +368,7 @@ interface Leave {
 	status: string;
 	from_date: string;
 	to_date: string;
+	include_holiday: boolean | 0 | 1;
 }
 
 interface LeaveApplication extends Leave {}
@@ -664,6 +665,17 @@ const mapEventsToDates = (data: Events, mappedEvents: MappedEvents, employee: st
 			}
 		}
 
+		const dayEvents = mappedEvents[employee][key];
+		if (dayEvents.holiday && dayEvents.leave?.length) {
+			const leavesCountingHoliday = dayEvents.leave.filter((leave) => leave.include_holiday);
+			if (leavesCountingHoliday.length) {
+				dayEvents.leave = leavesCountingHoliday;
+				delete dayEvents.holiday;
+			} else {
+				dayEvents.leave = [];
+			}
+		}
+
 		sortShiftsByStartTime(mappedEvents, employee, key);
 	}
 };
@@ -686,6 +698,7 @@ const handleLeave = (event: LeaveApplication, date: Dayjs) => {
 			status: event.status,
 			from_date: event.from_date,
 			to_date: event.to_date,
+			include_holiday: event.include_holiday,
 		};
 	}
 };

@@ -2,6 +2,7 @@
 import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { createResource, Button, Tabs, TabList, TabTrigger } from "frappe-ui";
+import { BBadge } from "dokos-ui";
 import {
 	Calendar,
 	MapPin,
@@ -462,6 +463,18 @@ function evaluateTraining(event) {
 
 						<div class="mt-4 flex flex-wrap gap-2">
 							<StatusBadge v-if="program.status" :status="program.status" />
+							<BBadge v-if="program.request_status === 'Open'" theme="orange" variant="subtle">
+								{{ __("Request pending") }}
+							</BBadge>
+							<BBadge v-else-if="program.request_status === 'Approved'" theme="green" variant="subtle">
+								{{ __("Request approved") }}
+							</BBadge>
+							<BBadge v-else-if="program.request_status === 'Planned'" theme="blue" variant="subtle">
+								{{ __("Training planned") }}
+							</BBadge>
+							<BBadge v-if="program.is_enrolled" theme="green" variant="subtle">
+								{{ __("Already enrolled") }}
+							</BBadge>
 
 							<span
 								v-if="program.next_event"

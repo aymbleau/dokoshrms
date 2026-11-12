@@ -184,6 +184,11 @@ Notifications
   `location`... which a Notification never receives, so it renders an empty mail. Release
   merges resolved with -Xtheirs put the upstream message back (MR !3179)
   -> HERE (TestTrainingFeedbackNotificationDokos)
+- every standard Notification shipped by hrms carries a body: a non-empty JSON `message` or a
+  non-empty sibling `<name>.html` template. The v5-dev backport of MR !3170 brought only the
+  JSON of the develop-only "Expense Claim Pending Approval" notification (message "", no .html),
+  so v5-dev would have mailed approvers an empty email (MR !3189)
+  -> HERE (TestStandardNotificationsHaveABodyDokos)
 
 PWA frontend translations (frontend/src)
 - translationsPlugin.js exports the bare `__` once, at the end of the module. The fork added
@@ -2192,3 +2197,31 @@ class TestTrainingFeedbackNotificationDokos(FrappeTestCase):
 
 		recipients = json.loads(self._read("training_feedback.json"))["recipients"]
 		self.assertIn("employee_emails", [r.get("receiver_by_document_field") for r in recipients])
+
+
+class TestStandardNotificationsHaveABodyDokos(FrappeTestCase):
+	"""@dokos: a standard Notification renders from `<name>.html` next to its JSON when the
+	JSON `message` is empty. A port that copies only the JSON (MR !3189, backport of a fix to
+	a develop-only notification) ships a notification that sends empty emails."""
+
+	def test_every_standard_notification_has_a_body(self):
+		import json
+
+		app_root = os.path.dirname(hrms.__file__)
+		missing = []
+		for root, _dirs, files in os.walk(app_root):
+			if os.path.basename(os.path.dirname(root)) != "notification":
+				continue
+			name = os.path.basename(root)
+			if f"{name}.json" not in files:
+				continue
+			with open(os.path.join(root, f"{name}.json"), encoding="utf-8") as f:
+				doc = json.load(f)
+			if not doc.get("is_standard") or (doc.get("message") or "").strip():
+				continue
+			template = os.path.join(root, f"{name}.html")
+			has_template = os.path.exists(template) and open(template, encoding="utf-8").read().strip()
+			if not has_template:
+				missing.append(os.path.relpath(root, app_root))
+
+		self.assertEqual(missing, [], "standard Notification(s) without a message or .html template")
