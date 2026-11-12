@@ -18,6 +18,7 @@ import { BAvatar, BBadge } from "dokos-ui";
 import AppBackButton from "@/components/AppBackButton.vue";
 import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
+import ProfileFieldControl from "@/components/profile/ProfileFieldControl.vue";
 import EmployeeActivitySidebar from "@/components/employee/EmployeeActivitySidebar.vue";
 import LeaveRequestDialog from "@/components/leave/LeaveRequestDialog.vue";
 import { employeeFile, cachedTab, fetchEmployeeFile, fetchEmployeeTab } from "@/data/employeeFile";
@@ -258,6 +259,33 @@ const editForm = ref({
 	reports_to: "",
 	branch: "",
 });
+const editFields = computed(() => [
+	{
+		fieldname: "designation",
+		label: __("Designation"),
+		fieldtype: "Link",
+		options: "Designation",
+	},
+	{
+		fieldname: "department",
+		label: __("Department"),
+		fieldtype: "Link",
+		options: "Department",
+	},
+	{
+		fieldname: "reports_to",
+		label: __("Reports to"),
+		fieldtype: "Link",
+		options: "Employee",
+		filters: { status: "Active", name: ["!=", employeeId.value] },
+	},
+	{
+		fieldname: "branch",
+		label: __("Branch"),
+		fieldtype: "Link",
+		options: "Branch",
+	},
+]);
 
 function openEditDialog() {
 	editForm.value = {
@@ -270,16 +298,23 @@ function openEditDialog() {
 }
 
 const saveEditResource = createResource({ url: "frappe.client.set_value" });
+const saveReportsToResource = createResource({ url: "hrms.api.dokosrh.set_reports_to" });
 
 async function saveEdit() {
 	try {
+		const reportsTo = editForm.value.reports_to || null;
+		if (reportsTo !== (props.values?.reports_to || null)) {
+			await saveReportsToResource.submit({
+				employee: employeeId.value,
+				reports_to: reportsTo,
+			});
+		}
 		await saveEditResource.submit({
 			doctype: "Employee",
 			name: employeeId.value,
 			fieldname: {
 				designation: editForm.value.designation || null,
 				department: editForm.value.department || null,
-				reports_to: editForm.value.reports_to || null,
 				branch: editForm.value.branch || null,
 			},
 		});
@@ -287,7 +322,10 @@ async function saveEdit() {
 		showEditDialog.value = false;
 		emit("refresh");
 	} catch {
-		toast.error(errorMessage(saveEditResource.error) || __("Could not update employee"));
+		toast.error(
+			errorMessage(saveReportsToResource.error || saveEditResource.error) ||
+				__("Could not update employee"),
+		);
 	}
 }
 
@@ -340,6 +378,8 @@ const manageableRoles = computed(() => rolesResource.data?.manageable_roles || [
 const readonlyRoles = computed(() =>
 	currentRoles.value.filter((role) => !manageableRoles.value.includes(role)),
 );
+const roleLabel = (role) =>
+	role === "Manager" ? __("Manager (access role)") : __(role);
 const rolesLoading = computed(() => !!rolesResource.loading && !rolesResource.data);
 const rolesError = computed(() => rolesResource.error || null);
 
@@ -548,7 +588,7 @@ async function saveRoles() {
 									v-for="role in manageableRoles"
 									:key="role"
 									type="checkbox"
-									:label="__(role)"
+									:label="roleLabel(role)"
 									:model-value="selectedRoles.includes(role)"
 									@update:model-value="(checked) => toggleRole(role, checked)"
 								/>
@@ -987,29 +1027,13 @@ async function saveRoles() {
 		<Dialog v-model="showEditDialog" :title="__('Edit profile')">
 			<template #default>
 				<div class="space-y-4">
-					<FormControl
-						v-model="editForm.designation"
-						type="link"
-						:label="__('Designation')"
-						options="Designation"
-					/>
-					<FormControl
-						v-model="editForm.department"
-						type="link"
-						:label="__('Department')"
-						options="Department"
-					/>
-					<FormControl
-						v-model="editForm.reports_to"
-						type="link"
-						:label="__('Reports to')"
-						options="Employee"
-					/>
-					<FormControl
-						v-model="editForm.branch"
-						type="link"
-						:label="__('Branch')"
-						options="Branch"
+					<ProfileFieldControl
+						v-for="field in editFields"
+						:key="field.fieldname"
+						:field="field"
+						:filters="field.filters"
+						trigger="button"
+						v-model="editForm[field.fieldname]"
 					/>
 				</div>
 			</template>
@@ -1018,7 +1042,11 @@ async function saveRoles() {
 					<Button @click="showEditDialog = false">
 						{{ __("Cancel") }}
 					</Button>
-					<Button variant="solid" :loading="saveEditResource.loading" @click="saveEdit">
+					<Button
+						variant="solid"
+						:loading="saveEditResource.loading || saveReportsToResource.loading"
+						@click="saveEdit"
+					>
 						{{ __("Save changes") }}
 					</Button>
 				</div>

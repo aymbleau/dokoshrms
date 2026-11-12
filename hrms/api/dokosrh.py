@@ -2183,8 +2183,9 @@ _EMPLOYEE_DISPLAY_ONLY_FIELDS = frozenset(
 )
 
 # Fieldtypes the dialog can render/edit. Everything else (Table, Section/Column/
-# Tab Break, HTML, Button, Geolocation, Signature, Code, Attach Image, …) is
-# skipped — Attach Image (user_image) shows as the avatar, not as an editor.
+# Tab Break, HTML, Text Editor, Button, Geolocation, Signature, Code, Attach
+# Image, …) is skipped — Attach Image (user_image) shows as the avatar, not as
+# an editor.
 _EDITABLE_FIELD_TYPES = frozenset(
 	{
 		"Data",
@@ -4866,7 +4867,14 @@ def get_my_training() -> dict:
 
             tee.status AS participant_status,
             tee.attendance,
-            tee.is_mandatory
+            tee.is_mandatory,
+            EXISTS (
+                SELECT 1
+                FROM `tabTraining Feedback` tf
+                WHERE tf.training_event = te.name
+                    AND tf.employee = tee.employee
+                    AND tf.docstatus = 1
+            ) AS feedback_submitted
 
         FROM `tabTraining Event` te
 
@@ -4926,7 +4934,10 @@ def get_my_training() -> dict:
 	to_evaluate = [
 		event
 		for event in completed
-		if event.participant_status != "Feedback Submitted" and event.docstatus == 1
+		if event.participant_status != "Feedback Submitted"
+		and event.attendance != "Absent"
+		and not event.feedback_submitted
+		and event.docstatus == 1
 	]
 
 	# Nombre de formations disponibles dans le catalogue
@@ -4953,8 +4964,72 @@ def get_my_training() -> dict:
 
 
 @frappe.whitelist()
+def submit_training_feedback(training_event: str, feedback: str) -> str:
+	"""Submit feedback for the current employee's attended training event."""
+	employee = _require_employee()
+	feedback = (feedback or "").strip()
+	if not feedback:
+		frappe.throw(frappe._("Please enter your feedback."))
+
+	event = frappe.get_doc("Training Event", training_event)
+	if event.docstatus != 1:
+		frappe.throw(frappe._("Training Event must be submitted."))
+	now = now_datetime()
+	event_has_ended = event.event_status == "Completed" or (
+		event.event_status == "Scheduled"
+		and event.start_time
+		and event.start_time < now
+		and (not event.end_time or event.end_time < now)
+	)
+	if not event_has_ended:
+		frappe.throw(frappe._("Feedback can only be submitted after the training session."))
+
+	participant = frappe.db.get_value(
+		"Training Event Employee",
+		{"parent": training_event, "parenttype": "Training Event", "employee": employee},
+		["name", "attendance", "status"],
+		as_dict=True,
+	)
+	if not participant:
+		frappe.throw(frappe._("You did not participate in this training session."), frappe.PermissionError)
+	if participant.attendance == "Absent":
+		frappe.throw(frappe._("Feedback cannot be recorded for an absent Employee."))
+	feedback_filters = {"training_event": training_event, "employee": employee}
+	submitted_feedback = frappe.db.get_value(
+		"Training Feedback", {**feedback_filters, "docstatus": 1}, "name"
+	)
+	if submitted_feedback:
+		# The participant status can be stale on older records; returning the
+		# existing submission makes a repeat click harmless and lets the client refresh.
+		return submitted_feedback
+	if participant.status == "Feedback Submitted":
+		frappe.throw(frappe._("You have already submitted feedback for this training session."))
+
+	draft_feedback = frappe.db.get_value(
+		"Training Feedback", {**feedback_filters, "docstatus": 0}, "name"
+	)
+	if draft_feedback:
+		doc = frappe.get_doc("Training Feedback", draft_feedback)
+		doc.feedback = feedback
+		doc.save()
+	else:
+		doc = frappe.get_doc(
+			{
+				"doctype": "Training Feedback",
+				"employee": employee,
+				"training_event": training_event,
+				"feedback": feedback,
+			}
+		)
+		doc.insert()
+	doc.submit()
+	return doc.name
+
+
+@frappe.whitelist()
 def get_training_catalogue(search: str | None = None) -> dict:
-	"""Return active training programs with all upcoming scheduled sessions."""
+	"""Return scheduled programs with the current employee's request/enrollment state."""
+	employee = _require_employee()
 
 	filters = {
 		"status": "Scheduled",
@@ -4987,9 +5062,55 @@ def get_training_catalogue(search: str | None = None) -> dict:
 			or search in (program.trainer_name or "").lower()
 		]
 
+	program_names = [program.name for program in programs]
+	requests_by_program = {}
+	enrolled_events_by_program = {}
+	if program_names:
+		requests = frappe.get_all(
+			"Training Request",
+			filters={
+				"employee": employee,
+				"training_program": ["in", program_names],
+				"status": ["in", ["Open", "Approved", "Planned"]],
+			},
+			fields=["training_program", "training_event", "status", "modified"],
+			order_by="modified desc",
+		)
+		for request in requests:
+			requests_by_program.setdefault(request.training_program, []).append(request)
+
+		enrolled_events = frappe.db.sql(
+			"""
+			SELECT te.training_program, te.name AS event
+			FROM `tabTraining Event` te
+			INNER JOIN `tabTraining Event Employee` tee ON tee.parent = te.name
+			WHERE tee.employee = %(employee)s
+				AND te.training_program IN %(programs)s
+				AND te.event_status = 'Scheduled'
+				AND COALESCE(te.end_time, te.start_time) >= %(now)s
+				AND tee.status IN ('Open', 'Invited')
+			""",
+			{"employee": employee, "programs": tuple(program_names), "now": now_datetime()},
+			as_dict=True,
+		)
+		for event in enrolled_events:
+			enrolled_events_by_program.setdefault(event.training_program, set()).add(event.event)
+
 	now = now_datetime()
 
 	for program in programs:
+		enrolled_events = enrolled_events_by_program.get(program.name, set())
+		program_requests = requests_by_program.get(program.name, [])
+		program["is_enrolled"] = bool(enrolled_events)
+		program["request_status"] = next(
+			(
+				request.status
+				for request in program_requests
+				if not request.training_event or request.training_event not in enrolled_events
+			),
+			None,
+		)
+
 		upcoming_events = frappe.db.sql(
 			"""
             SELECT
