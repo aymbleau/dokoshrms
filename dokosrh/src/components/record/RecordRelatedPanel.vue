@@ -8,13 +8,19 @@
 // has_permission hooks always apply. Employee Document's confidential rows are
 // filtered out by construction rather than by us remembering to.
 import { computed, watch } from "vue";
-import { createListResource } from "frappe-ui";
+import { createListResource, createResource } from "frappe-ui";
 import { List, ListCell, ListHeader, ListHeaderCell, ListRow, ListRows } from "frappe-ui/list";
 import { useRouter } from "vue-router";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import { detailRoute, hasDetailPage } from "@/utils/recordRoute";
-import { formatAmount, formatDate, formatNumber } from "@/utils/format";
+import {
+	formatAmount,
+	formatDate,
+	formatDateTime,
+	formatNumber,
+	formatUserDateTime,
+} from "@/utils/format";
 import { listColumnAlignmentClass } from "@/utils/listAlignment";
 
 const props = defineProps({
@@ -33,19 +39,25 @@ function buildFilters() {
 	return {};
 }
 
-const list = createListResource({
-	doctype: props.panel.doctype,
-	fields: [...new Set([...(props.panel.fields || ["name"]), "name"])],
-	filters: buildFilters(),
-	orderBy: props.panel.orderBy || "modified desc",
-	pageLength: props.panel.limit || 10,
-	auto: true,
-});
+const list = props.panel.method
+	? createResource({
+			url: props.panel.method,
+			makeParams: () => ({ assignment: props.record.name }),
+			auto: true,
+		})
+	: createListResource({
+			doctype: props.panel.doctype,
+			fields: [...new Set([...(props.panel.fields || ["name"]), "name"])],
+			filters: buildFilters(),
+			orderBy: props.panel.orderBy || "modified desc",
+			pageLength: props.panel.limit || 10,
+			auto: true,
+		});
 
 watch(
 	() => props.record.name,
 	() => {
-		list.filters = buildFilters();
+		if (!props.panel.method) list.filters = buildFilters();
 		list.reload();
 	},
 );
@@ -59,8 +71,11 @@ function cellValue(row, col) {
 	if (raw === null || raw === undefined || raw === "") return "—";
 	switch (col.type) {
 		case "date":
-		case "datetime":
 			return formatDate(raw);
+		case "datetime":
+			return formatDateTime(raw);
+		case "user-datetime":
+			return formatUserDateTime(raw);
 		case "currency":
 			return formatAmount(raw, row.currency);
 		case "number":

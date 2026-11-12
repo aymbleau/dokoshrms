@@ -3,6 +3,9 @@
 // behind the Setup gear. Summary cards from hrms.api.dokosrh.get_attendance_summary.
 import { createResource } from "frappe-ui";
 import AttendanceToolDialog from "@/components/attendance/AttendanceToolDialog.vue";
+import ShiftRequestDialog from "@/components/attendance/ShiftRequestDialog.vue";
+import ShiftAssignmentCreateDialog from "@/components/attendance/ShiftAssignmentCreateDialog.vue";
+import OvertimeSlipDialog from "@/components/attendance/OvertimeSlipDialog.vue";
 
 const attendanceSummary = createResource({ url: "hrms.api.dokosrh.get_attendance_summary" });
 
@@ -32,7 +35,6 @@ export const attendanceArea = {
 			{ key: "absent_today", label: __("Absent today") },
 		],
 		tabs: {
-			requests: [{ key: "pending_requests", label: __("Pending requests") }],
 			checkins: [{ key: "checkins_today", label: __("Check-ins today") }],
 		},
 	},
@@ -71,36 +73,30 @@ export const attendanceArea = {
 				orderBy: "attendance_date desc",
 				statusField: "status",
 				newLabel: __("Mark attendance"),
+				// Keep generated names and read-only values out of the manual form.
+				dialogProps: {
+					fieldVisibility: {
+						naming_series: false,
+						employee_name: false,
+						leave_type: false,
+						working_hours: false,
+						leave_application: false,
+						company: false,
+						department: false,
+						attendance_request: false,
+						amended_from: false,
+						in_time: false,
+						out_time: false,
+						overtime_type: false,
+						standard_working_hours: false,
+						actual_overtime_duration: false,
+					},
+				},
 				columns: [
 					{ key: "employee_name", label: __("Employee") },
 					{ key: "attendance_date", label: __("Date"), type: "date" },
 					{ key: "shift", label: __("Shift") },
 					{ key: "status", label: __("Status") },
-				],
-			},
-		},
-		{
-			name: "requests",
-			label: __("Requests"),
-			icon: "lucide-file-question",
-			config: {
-				allowFieldSort: true,
-				quickFilters: [
-					{ fieldname: "employee", label: __("Employee") },
-					{ fieldname: "shift", label: __("Post / shift") },
-					{ fieldname: "from_date", label: __("Date from") },
-					{ fieldname: "to_date", label: __("Date to") },
-				],
-				sortFields: ["from_date", "to_date", "employee_name", "reason"],
-				doctype: "Attendance Request",
-				fields: ["name", "employee_name", "from_date", "to_date", "reason"],
-				orderBy: "creation desc",
-				newLabel: __("New request"),
-				columns: [
-					{ key: "employee_name", label: __("Employee") },
-					{ key: "from_date", label: __("From"), type: "date" },
-					{ key: "to_date", label: __("To"), type: "date" },
-					{ key: "reason", label: __("Reason") },
 				],
 			},
 		},
@@ -121,6 +117,21 @@ export const attendanceArea = {
 				fields: ["name", "employee_name", "time", "log_type", "shift"],
 				orderBy: "time desc",
 				newLabel: __("New check-in"),
+				// The generic doctype schema also exposes calculated/read-only fields.
+				// Keep manual check-in focused on the employee, type and timestamp.
+				dialogProps: {
+					fieldVisibility: {
+						employee_name: false,
+						time: false,
+						shift: false,
+						attendance: false,
+						geolocation: false,
+						latitude: false,
+						longitude: false,
+						device_id: false,
+						skip_auto_attendance: false,
+					},
+				},
 				columns: [
 					{ key: "employee_name", label: __("Employee") },
 					{ key: "time", label: __("Time"), type: "datetime" },
@@ -143,6 +154,7 @@ export const attendanceArea = {
 				],
 				sortFields: ["start_date", "end_date", "employee_name", "shift_type", "status"],
 				doctype: "Shift Assignment",
+				dialog: ShiftAssignmentCreateDialog,
 				fields: [
 					"name",
 					"employee_name",
@@ -177,6 +189,7 @@ export const attendanceArea = {
 				],
 				sortFields: ["from_date", "to_date", "employee_name", "shift_type", "status"],
 				doctype: "Shift Request",
+				dialog: ShiftRequestDialog,
 				fields: ["name", "employee_name", "shift_type", "from_date", "to_date", "status"],
 				orderBy: "creation desc",
 				statusField: "status",
@@ -199,7 +212,6 @@ export const attendanceArea = {
 				quickFilters: [
 					{ fieldname: "employee", label: __("Employee") },
 					{ fieldname: "start_date", label: __("Date from") },
-					{ fieldname: "status", label: __("Status") },
 				],
 				sortFields: ["start_date", "end_date", "employee_name", "total_hours", "status"],
 				doctype: "Timesheet",
@@ -214,6 +226,57 @@ export const attendanceArea = {
 				orderBy: "start_date desc",
 				statusField: "status",
 				newLabel: __("New timesheet"),
+				dialogProps: {
+					fieldVisibility: {
+						naming_series: false,
+						title: false,
+						sales_invoice: false,
+						status: false,
+						company: false,
+						salary_slip: false,
+						employee_name: false,
+						department: false,
+						user: false,
+						start_date: false,
+						end_date: false,
+						total_hours: false,
+						total_billable_hours: false,
+						total_billed_hours: false,
+						total_costing_amount: false,
+						total_billable_amount: false,
+						total_billed_amount: false,
+						per_billed: false,
+						note: false,
+						amended_from: false,
+						parent_project: false,
+						customer: false,
+						currency: false,
+						base_total_costing_amount: false,
+						base_total_billable_amount: false,
+						base_total_billed_amount: false,
+						exchange_rate: false,
+					},
+					childTableLabels: { time_logs: __("Time Logs") },
+					childFieldVisibility: {
+						time_logs: {
+							expected_hours: false,
+							hours: false,
+							completed: false,
+							billing_hours: false,
+							billing_rate: false,
+							billing_amount: false,
+							costing_rate: false,
+							costing_amount: false,
+							sales_invoice: false,
+							is_billable: false,
+							project_name: false,
+							base_billing_rate: false,
+							base_billing_amount: false,
+							base_costing_rate: false,
+							base_costing_amount: false,
+						},
+					},
+				},
 				columns: [
 					{ key: "employee_name", label: __("Employee") },
 					{ key: "start_date", label: __("From"), type: "date" },
@@ -236,6 +299,7 @@ export const attendanceArea = {
 				],
 				sortFields: ["posting_date", "start_date", "end_date", "employee_name", "total_overtime_duration"],
 				doctype: "Overtime Slip",
+				dialog: OvertimeSlipDialog,
 				fields: [
 					"name",
 					"employee_name",

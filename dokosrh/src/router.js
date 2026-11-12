@@ -200,6 +200,10 @@ const routes = [
 		redirect: "/attendance-admin/attendance",
 	},
 	{
+		path: "/attendance-admin/requests",
+		redirect: "/attendance-admin/shift-requests",
+	},
+	{
 		path: "/attendance-admin/:tab",
 		name: "ShiftAttendance",
 		component: () => import("@/pages/ShiftAttendance.vue"),

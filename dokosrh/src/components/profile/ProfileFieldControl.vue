@@ -51,12 +51,28 @@ const controlType = computed(() => {
 		case "Date":
 			return "date";
 		case "Datetime":
-			return "datetime";
+			return "datetime-local";
 		case "Time":
 			return "time";
 		default:
 			return "text";
 	}
+});
+
+// A native datetime-local input is directly editable inside modal dialogs.
+// Keep Frappe's `YYYY-MM-DD HH:mm:ss` value format at the form boundary.
+const controlValue = computed({
+	get() {
+		if (props.field.fieldtype !== "Datetime" || !model.value) return model.value;
+		return String(model.value).replace(" ", "T").slice(0, 16);
+	},
+	set(value) {
+		if (props.field.fieldtype !== "Datetime" || !value) {
+			model.value = value;
+			return;
+		}
+		model.value = `${String(value).replace("T", " ")}:00`;
+	},
 });
 
 // Frappe stores Select choices as a newline-separated string. A blank leading
@@ -140,15 +156,11 @@ watch(filterKey, () => {
 });
 
 watch(linkOpen, (isOpen) => {
-	if (isOpen && props.trigger === "button") {
-		// Button-triggered selectors start with the available options so users
-		// can browse the list without entering a search term.
-		if (linkQuery.value) {
-			linkQuery.value = "";
-		} else {
-			loadFilteredOptions("");
-		}
-	}
+	if (!isOpen) return;
+	// Reopening the selector should show the available records again rather
+	// than keeping the previous search (or only the selected result) in view.
+	if (linkQuery.value) linkQuery.value = "";
+	loadFilteredOptions("");
 });
 
 watch(
@@ -203,7 +215,11 @@ watch(
 				type="combobox"
 				:trigger="trigger"
 				:options="linkOptions"
-				:placeholder="companyNotSelected ? 'Choisir d’abord une société' : 'Rechercher un employé…'"
+				:placeholder="
+					companyNotSelected
+						? __('Choose a company first')
+						: __('Search for {0}', [field.label || ''])
+				"
 				:disabled="!!field.read_only || companyNotSelected"
 				:filterable="false"
 				:loading="filteredOptions.loading"
@@ -216,7 +232,7 @@ watch(
 		<!-- Standard form control for other field types -->
 		<FormControl
 			v-else
-			v-model="model"
+			v-model="controlValue"
 			:type="controlType"
 			:label="hideLabel ? undefined : field.label"
 			:aria-label="hideLabel ? field.label : undefined"

@@ -1,54 +1,29 @@
 <template>
-	<Dialog v-model="isOpen" :title="dialog.title" size="4xl">
+	<Dialog v-model="isOpen" :title="dialog.title" size="2xl">
 		<template #default>
-			<div class="grid grid-cols-2 gap-6">
-				<RosterLink
-					doctype="Employee"
-					label="Employee"
-					v-model="form.employee"
-					:disabled="!!props.shiftAssignmentName"
-				/>
-				<FormControl type="text" label="Company" v-model="form.company" :disabled="true" />
-				<FormControl
-					type="text"
-					label="Employee Name"
-					v-model="form.employee_name"
-					:disabled="true"
-				/>
-				<FormControl
-					type="text"
-					label="Department"
-					v-model="form.department"
-					:disabled="true"
-				/>
-				<RosterLink
-					doctype="Shift Type"
-					label="Shift Type"
-					v-model="form.shift_type"
-					:disabled="!!props.shiftAssignmentName"
-				/>
+			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+				<ProfileFieldControl :field="employeeField" v-model="form.employee" />
+				<ProfileFieldControl :field="shiftTypeField" v-model="form.shift_type" />
 				<FormControl
 					type="date"
-					label="Start Date"
+					:label="__('Start Date')"
 					v-model="form.start_date"
 					:disabled="!!props.shiftAssignmentName"
 				/>
-				<RosterLink
-					doctype="Shift Location"
-					label="Shift Location"
-					v-model="form.shift_location"
-					:disabled="!!props.shiftAssignmentName"
-				/>
 				<FormControl
 					type="date"
-					label="End Date"
+					:label="__('End Date')"
 					v-model="form.end_date"
-					:disabled="!!props.shiftAssignmentName"
 				/>
+				<ProfileFieldControl :field="shiftLocationField" v-model="form.shift_location" />
 				<FormControl
+					v-if="props.shiftAssignmentName"
 					type="select"
-					:options="['Active', 'Inactive']"
-					label="Status"
+					:options="[
+						{ label: __('Active'), value: 'Active' },
+						{ label: __('Inactive'), value: 'Inactive' },
+					]"
+					:label="__('Status')"
 					v-model="form.status"
 				/>
 			</div>
@@ -100,20 +75,6 @@
 				</div>
 			</div>
 
-			<Dialog
-				v-model="showDeleteDialog"
-				:title="deleteDialogOptions.title" :actions="[
-						{
-							label: __('Confirm'),
-							variant: 'solid',
-							onClick: deleteDialogOptions.action,
-						},
-					]"
-			>
-				<template #default>
-					<div v-html="deleteDialogOptions.message" />
-				</template>
-			</Dialog>
 		</template>
 		<template #actions>
 			<div class="flex space-x-3 justify-end">
@@ -132,6 +93,19 @@
 			</div>
 		</template>
 	</Dialog>
+	<Dialog v-model="showDeleteDialog" :title="deleteDialogOptions.title">
+		<template #default>
+			<div v-html="deleteDialogOptions.message" />
+		</template>
+		<template #actions>
+			<div class="flex justify-end gap-2">
+				<Button @click="showDeleteDialog = false">{{ __("Cancel") }}</Button>
+				<Button variant="solid" :loading="deleting" @click="confirmDelete">
+					{{ __("Confirm") }}
+				</Button>
+			</div>
+		</template>
+	</Dialog>
 </template>
 
 <script setup lang="ts">
@@ -145,7 +119,7 @@ import {
 	createResource,
 	createListResource,
 } from "frappe-ui";
-import RosterLink from "./RosterLink.vue";
+import ProfileFieldControl from "@/components/profile/ProfileFieldControl.vue";
 import { dayjs, raiseToast } from "./utils";
 
 const __ = window.__;
@@ -164,13 +138,9 @@ function esc(value: unknown): string {
 type Status = "Active" | "Inactive";
 
 type Form = {
-	[K in
-		| "company"
-		| "employee_name"
-		| "department"
-		| "employee"
-		| "shift_type"
-		| "shift_location"]: string | { value: string; label?: string };
+	[K in "company" | "employee" | "shift_type" | "shift_location"]:
+		| string
+		| { value: string; label?: string };
 } & {
 	start_date: string;
 	end_date: string;
@@ -179,7 +149,6 @@ type Form = {
 };
 
 interface Props {
-	isDialogOpen: boolean;
 	shiftAssignmentName?: string;
 	selectedCell?: {
 		employee: string;
@@ -203,8 +172,6 @@ const emit = defineEmits<{
 const formObject: Form = {
 	employee: "",
 	company: "",
-	employee_name: "",
-	department: "",
 	shift_type: "",
 	start_date: "",
 	shift_location: "",
@@ -224,13 +191,56 @@ const repeatOnDaysObject = {
 };
 
 const form = reactive({ ...formObject });
+const employeeField = {
+	fieldname: "employee",
+	label: __("Employee"),
+	fieldtype: "Link",
+	options: "Employee",
+	reqd: true,
+	read_only: !!props.shiftAssignmentName,
+};
+const shiftTypeField = {
+	fieldname: "shift_type",
+	label: __("Shift Type"),
+	fieldtype: "Link",
+	options: "Shift Type",
+	reqd: true,
+	read_only: !!props.shiftAssignmentName,
+};
+const shiftLocationField = {
+	fieldname: "shift_location",
+	label: __("Shift Location"),
+	fieldtype: "Link",
+	options: "Shift Location",
+	reqd: false,
+	read_only: !!props.shiftAssignmentName,
+};
 const repeatOnDays = reactive({ ...repeatOnDaysObject });
 
 const shiftAssignment = ref();
 const selectedDate = ref();
 const frequency = ref("Every Week");
 const showDeleteDialog = ref(false);
+const deleting = ref(false);
 const deleteDialogOptions = ref({ title: "", message: "", action: () => {} });
+
+function finish() {
+	isOpen.value = false;
+	showDeleteDialog.value = false;
+	emit("fetchEvents");
+}
+
+async function confirmDelete() {
+	deleting.value = true;
+	try {
+		await deleteDialogOptions.value.action();
+		showDeleteDialog.value = false;
+	} catch {
+		// Resource onError callbacks display a toast and leave the confirmation open.
+	} finally {
+		deleting.value = false;
+	}
+}
 
 const dialog = computed(() => {
 	if (props.shiftAssignmentName)
@@ -281,7 +291,7 @@ const actions = computed(() => {
 					),
 					action: async () => {
 						await shiftAssignment.value.setValue.submit({ docstatus: 2 });
-						shiftAssignments.delete.submit(props.shiftAssignmentName);
+						await shiftAssignments.delete.submit(props.shiftAssignmentName);
 					},
 				};
 				showDeleteDialog.value = true;
@@ -315,21 +325,27 @@ const showShiftScheduleSettings = computed(() => {
 });
 
 watch(
-	() => props.isDialogOpen,
+	isOpen,
 	(val) => {
 		if (!val) {
 			Object.assign(form, formObject);
+			Object.assign(repeatOnDays, repeatOnDaysObject);
+			frequency.value = "Every Week";
+			selectedDate.value = undefined;
+			shiftAssignment.value = undefined;
+			showDeleteDialog.value = false;
 			return;
 		}
 
+		Object.assign(form, formObject);
+		Object.assign(repeatOnDays, repeatOnDaysObject);
+		frequency.value = "Every Week";
 		showDeleteDialog.value = false;
+		selectedDate.value = props.selectedCell?.date;
 
 		if (props.shiftAssignmentName) {
 			shiftAssignment.value = getShiftAssignment(props.shiftAssignmentName);
-			if (props.selectedCell) selectedDate.value = props.selectedCell.date;
 		} else {
-			Object.assign(form, formObject);
-
 			if (props.selectedCell) {
 				form.employee = props.selectedCell.employee;
 				form.start_date = props.selectedCell.date;
@@ -346,9 +362,7 @@ watch(
 		if (val) {
 			employee.fetch();
 		} else {
-			form.employee_name = "";
 			form.company = "";
-			form.department = "";
 		}
 	},
 );
@@ -405,7 +419,7 @@ const updateShiftStatus = createResource({
 	makeParams: () => ({ assignment: props.shiftAssignmentName, date: selectedDate.value, status: form.status }),
 	onSuccess() {
 		raiseToast("success", __("Shift Assignment updated successfully!"));
-		emit("fetchEvents");
+		finish();
 	},
 	onError(error: { messages: string[] }) {
 		raiseToast("error", error.messages?.[0] || __("Unable to update shift"));
@@ -427,10 +441,6 @@ const getShiftAssignment = (name: string) =>
 			raiseToast("error", error.messages[0]);
 		},
 		setValue: {
-			onSuccess() {
-				raiseToast("success", __("Shift Assignment updated successfully!"));
-				emit("fetchEvents");
-			},
 			onError(error: { messages: string[] }) {
 				raiseToast("error", error.messages[0]);
 			},
@@ -442,14 +452,12 @@ const employee = createResource({
 	makeParams() {
 		return {
 			doctype: "Employee",
-			fieldname: ["employee_name", "company", "department"],
+			fieldname: "company",
 			filters: { name: form.employee },
 		};
 	},
-	onSuccess: (data: { [K in "employee_name" | "company" | "department"]: string }) => {
-		form.employee_name = data.employee_name;
+	onSuccess: (data: { company: string }) => {
 		form.company = data.company;
-		form.department = data.department;
 	},
 	onError(error: { messages: string[] }) {
 		raiseToast("error", error.messages[0]);
@@ -478,7 +486,7 @@ const shiftAssignments = createListResource({
 	insert: {
 		onSuccess() {
 			raiseToast("success", "Shift Assignment created successfully!");
-			emit("fetchEvents");
+			finish();
 		},
 		onError(error: { messages: string[] }) {
 			raiseToast("error", error.messages[0]);
@@ -487,7 +495,7 @@ const shiftAssignments = createListResource({
 	delete: {
 		onSuccess() {
 			raiseToast("success", "Shift Assignment deleted successfully!");
-			emit("fetchEvents");
+			finish();
 		},
 		onError(error: { messages: string[] }) {
 			raiseToast("error", error.messages[0]);
@@ -510,7 +518,7 @@ const insertShift = createResource({
 	},
 	onSuccess: () => {
 		raiseToast("success", "Shift Assignment created successfully!");
-		emit("fetchEvents");
+		finish();
 	},
 	onError(error: { messages: string[] }) {
 		raiseToast("error", error.messages[0]);
@@ -527,7 +535,7 @@ const deleteCurrentShift = createResource({
 	},
 	onSuccess: () => {
 		raiseToast("success", "Shift deleted successfully!");
-		emit("fetchEvents");
+		finish();
 	},
 	onError(error: { messages: string[] }) {
 		raiseToast("error", error.messages[0]);
@@ -553,7 +561,7 @@ const createShiftAssignmentSchedule = createResource({
 	},
 	onSuccess: () => {
 		raiseToast("success", "Shift Schedule Assignment created successfully!");
-		emit("fetchEvents");
+		finish();
 	},
 	onError(error: { messages: string[] }) {
 		raiseToast("error", error.messages[0]);
@@ -567,7 +575,7 @@ const deleteShiftScheduleAssignment = createResource({
 	},
 	onSuccess: () => {
 		raiseToast("success", "Shift Schedule Assignment deleted successfully!");
-		emit("fetchEvents");
+		finish();
 	},
 	onError(error: { messages: string[] }) {
 		raiseToast("error", error.messages[0]);
