@@ -11,6 +11,7 @@ generic Frappe document/list resources.
 
 import mimetypes
 import math
+from zoneinfo import ZoneInfo
 
 import frappe
 from frappe.query_builder.functions import Count
@@ -20,6 +21,7 @@ from frappe.utils import (
 	cint,
 	flt,
 	getdate,
+	get_system_timezone,
 	now_datetime,
 	today,
 )
@@ -964,10 +966,25 @@ def get_checkin_status() -> dict:
 			order_by="time desc",
 			as_dict=True,
 		)
+		if last:
+			last.user_time = _format_datetime_for_user(last.time)
 		if last and last.log_type == "IN":
 			next_log_type = "OUT"
 
 	return {"allowed": allowed, "employee": employee, "last": last, "next_log_type": next_log_type}
+
+
+def _format_datetime_for_user(value) -> str | None:
+	"""Format a system-timezone datetime for the logged-in user's timezone."""
+	if not value:
+		return None
+	system_timezone = get_system_timezone()
+	user_timezone = (
+		frappe.get_cached_value("User", frappe.session.user, "time_zone") or system_timezone
+	)
+	if value.tzinfo is None:
+		value = value.replace(tzinfo=ZoneInfo(system_timezone))
+	return value.astimezone(ZoneInfo(user_timezone)).strftime("%Y-%m-%d %H:%M:%S")
 
 
 @frappe.whitelist()
@@ -1131,11 +1148,11 @@ def get_dashboard() -> dict:
 
 @frappe.whitelist()
 def get_employee_planning(month_start: str, month_end: str) -> dict:
-	"""Return leaves and shifts for the current employee in the given month range.
+	"""Return leaves, shifts, and check-ins for the current employee in a month range.
 
-	Used by the employee self-service planning view. Both leaves and shifts are
-	filtered to the session user's own Employee record — no employee id is accepted
-	from the client, so there is no IDOR surface.
+	Used by the employee self-service planning view. Leaves, shifts and check-ins
+	are limited to the session user's own Employee record — no employee id is
+	accepted from the client, so there is no IDOR surface.
 	"""
 	employee = _require_employee()
 
@@ -1157,6 +1174,8 @@ def get_employee_planning(month_start: str, month_end: str) -> dict:
 		if getdate(s.start_date) <= month_end_dt and (not s.end_date or getdate(s.end_date) >= month_start_dt)
 	]
 
+	# Expand by a day on both ends because stored datetimes use the system timezone,
+	# while the planning calendar groups them in each user's timezone.
 	checkins = frappe.get_all(
 		"Employee Checkin",
 		filters={
@@ -1164,8 +1183,8 @@ def get_employee_planning(month_start: str, month_end: str) -> dict:
 			"time": [
 				"between",
 				[
-					f"{month_start_dt} 00:00:00",
-					f"{month_end_dt} 23:59:59",
+					f"{add_days(month_start_dt, -1)} 00:00:00",
+					f"{add_days(month_end_dt, 1)} 23:59:59",
 				],
 			],
 		},
@@ -1173,6 +1192,9 @@ def get_employee_planning(month_start: str, month_end: str) -> dict:
 		order_by="time asc",
 		limit_page_length=2000,
 	)
+	for checkin in checkins:
+		user_time = _format_datetime_for_user(checkin.time)
+		checkin.user_date, checkin.user_time = user_time[:10], user_time[11:16]
 
 	return {
 		"leaves": filtered_leaves,

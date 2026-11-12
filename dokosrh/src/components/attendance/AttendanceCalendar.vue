@@ -103,7 +103,11 @@ const isSelectedPast = computed(() =>
 
 const checkinAllowed = computed(() => checkinStatus.data?.allowed);
 const nextLog = computed(() => checkinStatus.data?.next_log_type || "IN");
-const lastPunch = computed(() => checkinStatus.data?.last?.time);
+const lastPunch = computed(() => {
+	const last = checkinStatus.data?.last;
+	if (!last) return "";
+	return last.user_time ? last.user_time.slice(11, 16) : dayjs(last.time).format("HH:mm");
+});
 
 async function punch() {
 	try {
@@ -233,7 +237,7 @@ function onRequestSubmitted() {
 						v-if="isSelectedToday && checkinAllowed && lastPunch"
 						class="text-center text-xs text-ink-gray-4"
 					>
-						{{ __("Last punch at {0}", [dayjs(lastPunch).format("HH:mm")]) }}
+						{{ __("Last punch at {0}", [lastPunch]) }}
 					</p>
 				</div>
 			</template>

@@ -56,7 +56,7 @@ const shiftsMap = computed(() => {
 const checkinsMap = computed(() => {
 	const map = {};
 	for (const checkin of planning.data?.checkins || []) {
-		const date = dayjs(checkin.time).format("YYYY-MM-DD");
+		const date = checkin.user_date || dayjs(checkin.time).format("YYYY-MM-DD");
 		if (!map[date]) map[date] = [];
 		map[date].push(checkin);
 	}
@@ -112,7 +112,7 @@ function dayAriaLabel(day) {
 	if (ev.checkins.length) {
 		labels.push(
 			ev.checkins
-				.map((c) => `${c.log_type} ${dayjs(c.time).format("HH:mm")}`)
+				.map((c) => `${c.log_type} ${c.user_time || dayjs(c.time).format("HH:mm")}`)
 				.join(", "),
 		);
 	}
@@ -194,7 +194,7 @@ function rangeLabel(from, to) {
 					class="text-ink-gray-8"
 				>
 					{{ checkin.log_type === "IN" ? __("Clock in") : __("Clock out") }}:
-					{{ dayjs(checkin.time).format("HH:mm") }}
+					{{ checkin.user_time || dayjs(checkin.time).format("HH:mm") }}
 				</span>
 			</div>
 
@@ -355,7 +355,7 @@ function rangeLabel(from, to) {
 								{{ checkin.log_type === "IN" ? __("Clock in") : __("Clock out") }}
 							</dt>
 							<dd class="font-medium text-ink-gray-9">
-								{{ dayjs(checkin.time).format("HH:mm") }}
+								{{ checkin.user_time || dayjs(checkin.time).format("HH:mm") }}
 							</dd>
 						</div>
 					</dl>
