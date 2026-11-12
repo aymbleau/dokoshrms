@@ -4,11 +4,12 @@
 // relevant action: quick check-in/out today, or an attendance request for a
 // past day with no record.
 import { ref, computed, nextTick } from "vue";
-import { createResource, Dialog, toast } from "frappe-ui";
+import { createResource, Dialog } from "frappe-ui";
 import { ChevronLeft, ChevronRight, Clock } from "lucide-vue-next";
 import dayjs from "@/utils/dayjs";
 import { checkin, checkinStatus } from "@/data/attendance";
 import { statusDot } from "@/data/statusColors";
+import AttendancePunchDialog from "@/components/attendance/AttendancePunchDialog.vue";
 import AttendanceRequestDialog from "@/components/attendance/AttendanceRequestDialog.vue";
 
 const firstOfMonth = ref(dayjs().date(1).startOf("day"));
@@ -16,6 +17,7 @@ const detailOpen = ref(false);
 const selectedDate = ref(null); // "YYYY-MM-DD"
 
 const showRequestDialog = ref(false);
+const showPunchDialog = ref(false);
 const requestDefaults = ref(null);
 
 // Resources — events are month-scoped, so refetch on navigation. Shifts span a
@@ -105,16 +107,14 @@ const checkinAllowed = computed(() => checkinStatus.data?.allowed);
 const nextLog = computed(() => checkinStatus.data?.next_log_type || "IN");
 const lastPunch = computed(() => checkinStatus.data?.last?.time);
 
-async function punch() {
-	try {
-		await checkin.submit({ log_type: nextLog.value });
-		toast.success(nextLog.value === "IN" ? __("Checked in") : __("Checked out"));
-		detailOpen.value = false;
-		checkinStatus.reload();
-		calendarEvents.reload();
-	} catch (e) {
-		toast.error(checkin.error?.messages?.[0] || __("Check-in failed"));
-	}
+async function openPunchDialog() {
+	detailOpen.value = false;
+	await nextTick();
+	showPunchDialog.value = true;
+}
+
+function onPunchSubmitted() {
+	calendarEvents.reload();
 }
 
 async function requestAttendance() {
@@ -244,7 +244,7 @@ function onRequestSubmitted() {
 						v-if="isSelectedToday && checkinAllowed"
 						variant="solid"
 						:loading="checkin.loading"
-						@click="punch"
+						@click="openPunchDialog"
 					>
 						{{ nextLog === "IN" ? __("Check in") : __("Check out") }}
 					</Button>
@@ -261,6 +261,11 @@ function onRequestSubmitted() {
 			</template>
 		</Dialog>
 
+		<AttendancePunchDialog
+			v-model="showPunchDialog"
+			:log-type="nextLog"
+			@submitted="onPunchSubmitted"
+		/>
 		<AttendanceRequestDialog
 			v-model="showRequestDialog"
 			:defaults="requestDefaults"

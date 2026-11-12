@@ -19,9 +19,11 @@ import { formatDate, formatDateRange } from "@/utils/format";
 import AppEmptyState from "@/components/AppEmptyState.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import AttendanceCalendar from "@/components/attendance/AttendanceCalendar.vue";
+import AttendancePunchDialog from "@/components/attendance/AttendancePunchDialog.vue";
 import AttendanceRequestDialog from "@/components/attendance/AttendanceRequestDialog.vue";
 
 const showDialog = ref(false);
+const showPunchDialog = ref(false);
 const hasEmployee = computed(() => !!session.employee?.name);
 
 const shifts = computed(() => myShifts.data || []);
@@ -37,16 +39,6 @@ function loadAll() {
 }
 onMounted(loadAll);
 watch(() => session.employee?.name, loadAll);
-
-async function punch() {
-	try {
-		await checkin.submit({ log_type: nextLog.value });
-		toast.success(nextLog.value === "IN" ? __("Checked in") : __("Checked out"));
-		checkinStatus.reload();
-	} catch (e) {
-		toast.error(checkin.error?.messages?.[0] || __("Check-in failed"));
-	}
-}
 
 async function withdraw(doctype, name) {
 	try {
@@ -73,7 +65,7 @@ async function withdraw(doctype, name) {
 					v-if="checkinAllowed && hasEmployee"
 					variant="solid"
 					:loading="checkin.loading"
-					@click="punch"
+					@click="showPunchDialog = true"
 				>
 					<template #prefix>
 						<LogIn v-if="nextLog === 'IN'" class="h-4 w-4" />
@@ -194,6 +186,11 @@ async function withdraw(doctype, name) {
 			</section>
 		</template>
 
+		<AttendancePunchDialog
+			v-model="showPunchDialog"
+			:log-type="nextLog"
+			@submitted="loadAll"
+		/>
 		<AttendanceRequestDialog v-model="showDialog" @submitted="loadAll" />
 	</BPage>
 </template>
