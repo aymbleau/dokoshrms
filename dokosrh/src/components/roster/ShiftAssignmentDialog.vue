@@ -298,7 +298,7 @@ const actions = computed(() => {
 					),
 					action: async () => {
 						await shiftAssignment.value.setValue.submit({ docstatus: 2 });
-						shiftAssignments.delete.submit(props.shiftAssignmentName);
+						await shiftAssignments.delete.submit(props.shiftAssignmentName);
 					},
 				};
 				showDeleteDialog.value = true;
@@ -453,10 +453,6 @@ const getShiftAssignment = (name: string) =>
 			raiseToast("error", error.messages[0]);
 		},
 		setValue: {
-			onSuccess() {
-				raiseToast("success", __("Shift Assignment updated successfully!"));
-				finish();
-			},
 			onError(error: { messages: string[] }) {
 				raiseToast("error", error.messages[0]);
 			},
