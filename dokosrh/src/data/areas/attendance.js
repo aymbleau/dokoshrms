@@ -5,6 +5,7 @@ import { createResource } from "frappe-ui";
 import AttendanceToolDialog from "@/components/attendance/AttendanceToolDialog.vue";
 import ShiftRequestDialog from "@/components/attendance/ShiftRequestDialog.vue";
 import ShiftAssignmentCreateDialog from "@/components/attendance/ShiftAssignmentCreateDialog.vue";
+import OvertimeSlipDialog from "@/components/attendance/OvertimeSlipDialog.vue";
 
 const attendanceSummary = createResource({ url: "hrms.api.dokosrh.get_attendance_summary" });
 
@@ -248,6 +249,7 @@ export const attendanceArea = {
 			icon: "lucide-alert-circle",
 			config: {
 				doctype: "Overtime Slip",
+				dialog: OvertimeSlipDialog,
 				fields: [
 					"name",
 					"employee_name",
