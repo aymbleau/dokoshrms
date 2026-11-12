@@ -2,6 +2,7 @@
 import { reactive, ref, watch } from "vue";
 import { Button, Dialog, ErrorMessage, FormControl, createResource, toast } from "frappe-ui";
 import { BFrappeLink } from "dokos-ui";
+import ProfileFieldControl from "@/components/profile/ProfileFieldControl.vue";
 
 const open = defineModel({ type: Boolean, default: false });
 defineProps({
@@ -21,6 +22,13 @@ const blank = () => ({
 });
 const form = reactive(blank());
 const error = ref("");
+const shiftTypeField = {
+	fieldname: "shift_type",
+	label: __("Shift Type"),
+	fieldtype: "Link",
+	options: "Shift Type",
+	reqd: true,
+};
 
 const employeeDetails = createResource({
 	url: "frappe.client.get_value",
@@ -108,11 +116,7 @@ async function submit() {
 						doctype="Employee"
 						v-model="form.employee"
 					/>
-					<BFrappeLink
-						:label="__('Shift Type')"
-						doctype="Shift Type"
-						v-model="form.shift_type"
-					/>
+					<ProfileFieldControl :field="shiftTypeField" v-model="form.shift_type" />
 					<FormControl
 						type="date"
 						:label="__('From Date')"
