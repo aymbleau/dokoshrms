@@ -189,6 +189,7 @@ export const attendanceArea = {
 						sales_invoice: false,
 						status: false,
 						company: false,
+						salary_slip: false,
 						employee_name: false,
 						department: false,
 						user: false,
