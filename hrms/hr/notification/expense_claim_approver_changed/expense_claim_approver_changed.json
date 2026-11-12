@@ -1,0 +1,32 @@
+{
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "doc.docstatus == 0 and doc.approval_status == \"Draft\" and doc.expense_approver",
+ "condition_type": "Python",
+ "creation": "2026-11-12 00:00:00.000000",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Expense Claim",
+ "enabled": 1,
+ "event": "Value Change",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "",
+ "message_type": "HTML",
+ "minutes_offset": 0,
+ "modified": "2026-11-12 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Expense Claim Approver Changed",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_document_field": "expense_approver"
+  }
+ ],
+ "send_system_notification": 0,
+ "send_to_all_assignees": 0,
+ "subject": "{{ _(\"Expense Claim\") }} {{ doc.name }}: {{ _(\"Pending Approval\") }}",
+ "value_changed": "expense_approver"
+}
