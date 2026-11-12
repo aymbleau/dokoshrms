@@ -282,7 +282,15 @@ export const recordViews = {
 				key: "attendance",
 				label: __("Attendance on this shift"),
 				doctype: "Attendance",
-				filters: (rec) => ({ employee: rec.employee, shift: rec.shift_type }),
+				filters: (rec) => {
+					const filters = [
+						["employee", "=", rec.employee],
+						["shift", "=", rec.shift_type],
+						["attendance_date", ">=", rec.start_date],
+					];
+					if (rec.end_date) filters.push(["attendance_date", "<=", rec.end_date]);
+					return filters;
+				},
 				fields: ["name", "attendance_date", "status", "working_hours"],
 				columns: [
 					{ key: "attendance_date", label: __("Date"), type: "date" },
