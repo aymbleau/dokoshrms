@@ -1,41 +1,29 @@
 <template>
 	<Dialog v-model="isOpen" :title="dialog.title" size="2xl">
 		<template #default>
-			<div class="grid grid-cols-2 gap-6">
-				<BFrappeLink
-					doctype="Employee"
-					label="Employee"
-					v-model="form.employee"
-					:disabled="!!props.shiftAssignmentName"
-				/>
-				<BFrappeLink
-					doctype="Shift Type"
-					label="Shift Type"
-					v-model="form.shift_type"
-					:disabled="!!props.shiftAssignmentName"
-				/>
+			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+				<ProfileFieldControl :field="employeeField" v-model="form.employee" />
+				<ProfileFieldControl :field="shiftTypeField" v-model="form.shift_type" />
 				<FormControl
 					type="date"
-					label="Start Date"
+					:label="__('Start Date')"
 					v-model="form.start_date"
 					:disabled="!!props.shiftAssignmentName"
 				/>
-				<BFrappeLink
-					doctype="Shift Location"
-					label="Shift Location"
-					v-model="form.shift_location"
-					:disabled="!!props.shiftAssignmentName"
-				/>
 				<FormControl
 					type="date"
-					label="End Date"
+					:label="__('End Date')"
 					v-model="form.end_date"
-					:disabled="!!props.shiftAssignmentName"
 				/>
+				<ProfileFieldControl :field="shiftLocationField" v-model="form.shift_location" />
 				<FormControl
+					v-if="props.shiftAssignmentName"
 					type="select"
-					:options="['Active', 'Inactive']"
-					label="Status"
+					:options="[
+						{ label: __('Active'), value: 'Active' },
+						{ label: __('Inactive'), value: 'Inactive' },
+					]"
+					:label="__('Status')"
 					v-model="form.status"
 				/>
 			</div>
@@ -131,7 +119,7 @@ import {
 	createResource,
 	createListResource,
 } from "frappe-ui";
-import { BFrappeLink } from "dokos-ui";
+import ProfileFieldControl from "@/components/profile/ProfileFieldControl.vue";
 import { dayjs, raiseToast } from "./utils";
 
 const __ = window.__;
@@ -203,6 +191,30 @@ const repeatOnDaysObject = {
 };
 
 const form = reactive({ ...formObject });
+const employeeField = {
+	fieldname: "employee",
+	label: __("Employee"),
+	fieldtype: "Link",
+	options: "Employee",
+	reqd: true,
+	read_only: !!props.shiftAssignmentName,
+};
+const shiftTypeField = {
+	fieldname: "shift_type",
+	label: __("Shift Type"),
+	fieldtype: "Link",
+	options: "Shift Type",
+	reqd: true,
+	read_only: !!props.shiftAssignmentName,
+};
+const shiftLocationField = {
+	fieldname: "shift_location",
+	label: __("Shift Location"),
+	fieldtype: "Link",
+	options: "Shift Location",
+	reqd: false,
+	read_only: !!props.shiftAssignmentName,
+};
 const repeatOnDays = reactive({ ...repeatOnDaysObject });
 
 const shiftAssignment = ref();
