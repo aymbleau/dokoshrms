@@ -189,8 +189,12 @@ class FeedbackCampaign(Document):
 				"Cancelled",
 				update_modified=False,
 			)
-			frappe.delete_doc(feedback.doctype, feedback.name, ignore_permissions=True)
+			# The reviewer row links to this feedback document. Clear that database
+			# link before deleting the draft; Frappe's link check otherwise blocks
+			# deletion even though the campaign itself is being cancelled.
+			frappe.db.set_value(row.doctype, row.name, "feedback", None, update_modified=False)
 			row.feedback = None
+			frappe.delete_doc(feedback.doctype, feedback.name, ignore_permissions=True)
 			row.status = "Pending"
 
 		self.status = "Cancelled"
