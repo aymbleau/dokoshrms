@@ -23,7 +23,6 @@ export const attendanceArea = {
 			{ key: "absent_today", label: __("Absent today") },
 		],
 		tabs: {
-			requests: [{ key: "pending_requests", label: __("Pending requests") }],
 			checkins: [{ key: "checkins_today", label: __("Check-ins today") }],
 		},
 	},
@@ -77,23 +76,6 @@ export const attendanceArea = {
 					{ key: "attendance_date", label: __("Date"), type: "date" },
 					{ key: "shift", label: __("Shift") },
 					{ key: "status", label: __("Status") },
-				],
-			},
-		},
-		{
-			name: "requests",
-			label: __("Requests"),
-			icon: "lucide-file-question",
-			config: {
-				doctype: "Attendance Request",
-				fields: ["name", "employee_name", "from_date", "to_date", "reason"],
-				orderBy: "creation desc",
-				newLabel: __("New request"),
-				columns: [
-					{ key: "employee_name", label: __("Employee") },
-					{ key: "from_date", label: __("From"), type: "date" },
-					{ key: "to_date", label: __("To"), type: "date" },
-					{ key: "reason", label: __("Reason") },
 				],
 			},
 		},
