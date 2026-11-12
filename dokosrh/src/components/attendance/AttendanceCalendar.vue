@@ -3,7 +3,7 @@
 // by attendance status, marks shift days, and opens a detail dialog with the
 // relevant action: quick check-in/out today, or an attendance request for a
 // past day with no record.
-import { ref, computed } from "vue";
+import { ref, computed, nextTick } from "vue";
 import { createResource, Dialog, toast } from "frappe-ui";
 import { ChevronLeft, ChevronRight, Clock } from "lucide-vue-next";
 import dayjs from "@/utils/dayjs";
@@ -117,9 +117,10 @@ async function punch() {
 	}
 }
 
-function requestAttendance() {
+async function requestAttendance() {
 	requestDefaults.value = { from_date: selectedDate.value, to_date: selectedDate.value };
 	detailOpen.value = false;
+	await nextTick();
 	showRequestDialog.value = true;
 }
 function onRequestSubmitted() {

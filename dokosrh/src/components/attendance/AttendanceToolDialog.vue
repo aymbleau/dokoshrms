@@ -159,7 +159,7 @@ async function submit() {
 					<Button
 						variant="solid"
 						:loading="mark.loading"
-						:disabled="!selected.size || !form.date"
+						:disabled="!selected.size || !form.date || mark.loading"
 						@click="submit"
 					>
 						{{ __("Mark attendance") }}
