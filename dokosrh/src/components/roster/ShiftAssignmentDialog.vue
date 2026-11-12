@@ -2,7 +2,7 @@
 	<Dialog v-model="isOpen" :title="dialog.title" size="4xl">
 		<template #default>
 			<div class="grid grid-cols-2 gap-6">
-				<RosterLink
+				<BFrappeLink
 					doctype="Employee"
 					label="Employee"
 					v-model="form.employee"
@@ -21,7 +21,7 @@
 					v-model="form.department"
 					:disabled="true"
 				/>
-				<RosterLink
+				<BFrappeLink
 					doctype="Shift Type"
 					label="Shift Type"
 					v-model="form.shift_type"
@@ -33,7 +33,7 @@
 					v-model="form.start_date"
 					:disabled="!!props.shiftAssignmentName"
 				/>
-				<RosterLink
+				<BFrappeLink
 					doctype="Shift Location"
 					label="Shift Location"
 					v-model="form.shift_location"
@@ -100,20 +100,6 @@
 				</div>
 			</div>
 
-			<Dialog
-				v-model="showDeleteDialog"
-				:title="deleteDialogOptions.title" :actions="[
-						{
-							label: __('Confirm'),
-							variant: 'solid',
-							onClick: deleteDialogOptions.action,
-						},
-					]"
-			>
-				<template #default>
-					<div v-html="deleteDialogOptions.message" />
-				</template>
-			</Dialog>
 		</template>
 		<template #actions>
 			<div class="flex space-x-3 justify-end">
@@ -132,6 +118,19 @@
 			</div>
 		</template>
 	</Dialog>
+	<Dialog v-model="showDeleteDialog" :title="deleteDialogOptions.title">
+		<template #default>
+			<div v-html="deleteDialogOptions.message" />
+		</template>
+		<template #actions>
+			<div class="flex justify-end gap-2">
+				<Button @click="showDeleteDialog = false">{{ __("Cancel") }}</Button>
+				<Button variant="solid" :loading="deleting" @click="confirmDelete">
+					{{ __("Confirm") }}
+				</Button>
+			</div>
+		</template>
+	</Dialog>
 </template>
 
 <script setup lang="ts">
@@ -145,7 +144,7 @@ import {
 	createResource,
 	createListResource,
 } from "frappe-ui";
-import RosterLink from "./RosterLink.vue";
+import { BFrappeLink } from "dokos-ui";
 import { dayjs, raiseToast } from "./utils";
 
 const __ = window.__;
@@ -179,7 +178,6 @@ type Form = {
 };
 
 interface Props {
-	isDialogOpen: boolean;
 	shiftAssignmentName?: string;
 	selectedCell?: {
 		employee: string;
@@ -230,7 +228,26 @@ const shiftAssignment = ref();
 const selectedDate = ref();
 const frequency = ref("Every Week");
 const showDeleteDialog = ref(false);
+const deleting = ref(false);
 const deleteDialogOptions = ref({ title: "", message: "", action: () => {} });
+
+function finish() {
+	isOpen.value = false;
+	showDeleteDialog.value = false;
+	emit("fetchEvents");
+}
+
+async function confirmDelete() {
+	deleting.value = true;
+	try {
+		await deleteDialogOptions.value.action();
+		showDeleteDialog.value = false;
+	} catch {
+		// Resource onError callbacks display a toast and leave the confirmation open.
+	} finally {
+		deleting.value = false;
+	}
+}
 
 const dialog = computed(() => {
 	if (props.shiftAssignmentName)
@@ -315,21 +332,27 @@ const showShiftScheduleSettings = computed(() => {
 });
 
 watch(
-	() => props.isDialogOpen,
+	isOpen,
 	(val) => {
 		if (!val) {
 			Object.assign(form, formObject);
+			Object.assign(repeatOnDays, repeatOnDaysObject);
+			frequency.value = "Every Week";
+			selectedDate.value = undefined;
+			shiftAssignment.value = undefined;
+			showDeleteDialog.value = false;
 			return;
 		}
 
+		Object.assign(form, formObject);
+		Object.assign(repeatOnDays, repeatOnDaysObject);
+		frequency.value = "Every Week";
 		showDeleteDialog.value = false;
+		selectedDate.value = props.selectedCell?.date;
 
 		if (props.shiftAssignmentName) {
 			shiftAssignment.value = getShiftAssignment(props.shiftAssignmentName);
-			if (props.selectedCell) selectedDate.value = props.selectedCell.date;
 		} else {
-			Object.assign(form, formObject);
-
 			if (props.selectedCell) {
 				form.employee = props.selectedCell.employee;
 				form.start_date = props.selectedCell.date;
@@ -409,7 +432,7 @@ const updateShiftStatus = createResource({
 	}),
 	onSuccess() {
 		raiseToast("success", __("Shift Assignment updated successfully!"));
-		emit("fetchEvents");
+		finish();
 	},
 	onError(error: { messages: string[] }) {
 		raiseToast("error", error.messages?.[0] || __("Unable to update shift"));
@@ -432,7 +455,7 @@ const getShiftAssignment = (name: string) =>
 		setValue: {
 			onSuccess() {
 				raiseToast("success", __("Shift Assignment updated successfully!"));
-				emit("fetchEvents");
+				finish();
 			},
 			onError(error: { messages: string[] }) {
 				raiseToast("error", error.messages[0]);
@@ -481,7 +504,7 @@ const shiftAssignments = createListResource({
 	insert: {
 		onSuccess() {
 			raiseToast("success", "Shift Assignment created successfully!");
-			emit("fetchEvents");
+			finish();
 		},
 		onError(error: { messages: string[] }) {
 			raiseToast("error", error.messages[0]);
@@ -490,7 +513,7 @@ const shiftAssignments = createListResource({
 	delete: {
 		onSuccess() {
 			raiseToast("success", "Shift Assignment deleted successfully!");
-			emit("fetchEvents");
+			finish();
 		},
 		onError(error: { messages: string[] }) {
 			raiseToast("error", error.messages[0]);
@@ -513,7 +536,7 @@ const insertShift = createResource({
 	},
 	onSuccess: () => {
 		raiseToast("success", "Shift Assignment created successfully!");
-		emit("fetchEvents");
+		finish();
 	},
 	onError(error: { messages: string[] }) {
 		raiseToast("error", error.messages[0]);
@@ -530,7 +553,7 @@ const deleteCurrentShift = createResource({
 	},
 	onSuccess: () => {
 		raiseToast("success", "Shift deleted successfully!");
-		emit("fetchEvents");
+		finish();
 	},
 	onError(error: { messages: string[] }) {
 		raiseToast("error", error.messages[0]);
@@ -556,7 +579,7 @@ const createShiftAssignmentSchedule = createResource({
 	},
 	onSuccess: () => {
 		raiseToast("success", "Shift Schedule Assignment created successfully!");
-		emit("fetchEvents");
+		finish();
 	},
 	onError(error: { messages: string[] }) {
 		raiseToast("error", error.messages[0]);
@@ -570,7 +593,7 @@ const deleteShiftScheduleAssignment = createResource({
 	},
 	onSuccess: () => {
 		raiseToast("success", "Shift Schedule Assignment deleted successfully!");
-		emit("fetchEvents");
+		finish();
 	},
 	onError(error: { messages: string[] }) {
 		raiseToast("error", error.messages[0]);

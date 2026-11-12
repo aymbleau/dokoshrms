@@ -268,14 +268,10 @@
 	<ShiftAssignmentDialog
 		v-if="!props.readOnly"
 		v-model="showShiftAssignmentDialog"
-		:isDialogOpen="showShiftAssignmentDialog"
 		:shiftAssignmentName="shiftAssignment"
 		:selectedCell="selectedShiftCell"
 		:employees="employees"
-		@fetchEvents="
-			events.fetch();
-			showShiftAssignmentDialog = false;
-		"
+		@fetchEvents="events.fetch()"
 	/>
 
 	<Dialog
