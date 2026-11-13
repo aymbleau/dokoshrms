@@ -53,6 +53,8 @@ export const RECORD_DOCTYPES = [
 	"Appointment Letter",
 	// Lifecycle
 	"Employee Onboarding",
+	// HR tasks
+	"Task",
 	"Employee Transfer",
 	"Employee Promotion",
 	"Employee Separation",
