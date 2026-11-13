@@ -9,6 +9,9 @@ Coverage catalog — every identified specificity and where it is guarded.
 "HERE" = a test in this module; otherwise the existing test file that exercises it,
 or "inline // @dokos in <path>" for JS/Vue/HTML behaviour that has no Python test.
 
+French translations
+- PayFit translations survive catalog merges and the catalog compiles -> HERE (TestFrenchCatalogDokos)
+
 Employee Advance
 - repay_unclaimed_amount_from_salary -> "Paid" status (not "Partially Paid")  -> HERE (TestEmployeeAdvanceDokos)
 
@@ -312,6 +315,8 @@ import os
 import re
 from typing import ClassVar
 from unittest.mock import MagicMock, patch
+
+import unittest
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
@@ -2225,3 +2230,25 @@ class TestStandardNotificationsHaveABodyDokos(FrappeTestCase):
 				missing.append(os.path.relpath(root, app_root))
 
 		self.assertEqual(missing, [], "standard Notification(s) without a message or .html template")
+
+
+class TestFrenchCatalogDokos(unittest.TestCase):
+	"""@dokos: keep the French catalog valid and preserve PayFit wording."""
+
+	def test_catalog_compiles_and_keeps_payfit_translation(self):
+		import shutil
+		import subprocess
+		from pathlib import Path
+
+		from babel.messages.pofile import read_po
+
+		path = Path(__file__).resolve().parents[1] / "locale" / "fr.po"
+		with path.open(encoding="utf-8") as catalog_file:
+			catalog = read_po(catalog_file)
+		self.assertEqual(catalog.get("PayFit").string, "PayFit")
+		self.assertEqual(catalog.get("Absence type {0}").string, "Type d'absence {0}")
+		if shutil.which("msgfmt"):
+			result = subprocess.run(
+				["msgfmt", "--check", "-o", "/dev/null", str(path)], capture_output=True, text=True
+			)
+			self.assertEqual(result.returncode, 0, result.stderr)
