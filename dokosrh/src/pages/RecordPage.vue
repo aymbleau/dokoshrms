@@ -506,31 +506,54 @@ watch(
 			</div>
 
 			<template v-else>
-				<div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+				<div class="grid grid-cols-1 gap-4 xl:grid-cols-3">
 					<!-- The document itself -->
-					<div class="space-y-4 lg:col-span-2">
-						<RecordSections
-							ref="sectionsRef"
-							:sections="sections"
-							:record="values"
-							:status-field="view.hero?.status || ''"
-							:locked-fields="doctype === 'Expense Claim' ? ['approval_status'] : []"
-							:editable="canEdit"
-							:editing="editing"
-							:saving="saving"
-							:error="saveError"
-							:columns="1"
-							@edit="startEdit"
-							@cancel="cancelEdit"
-							@save="onSectionSave"
-						/>
-
-						<RecordChildTable
-							v-for="table in record.child_tables"
-							:key="table.fieldname"
-							:table="table"
-							:record="values"
-						/>
+					<div class="min-w-0 space-y-4 xl:col-span-2">
+						<div v-if="isExpenseClaim" id="expense-claim-accounting-details" class="rounded-lg border border-outline-gray-2 bg-surface-white p-3 sm:p-4">
+							<div class="mb-4 flex items-start gap-3 border-b border-outline-gray-1 pb-4">
+								<BIcon name="lucide-calculator" class="mt-0.5 size-5 shrink-0 text-ink-gray-5" />
+								<div>
+									<h2 class="text-base font-semibold text-ink-gray-9">{{ __("Accounting and other details") }}</h2>
+									<p class="mt-1 text-sm text-ink-gray-5">{{ __("Review payment setup, totals and supporting details.") }}</p>
+								</div>
+							</div>
+								<ExpenseClaimAccountingDetails
+									ref="sectionsRef"
+									:record="record"
+									:values="values"
+									:sections="sections"
+									:editable="canEdit"
+									:editing="editing"
+									:saving="saving"
+									:error="saveError"
+									@edit="startEdit"
+									@cancel="cancelEdit"
+									@save="onSectionSave"
+								/>
+						</div>
+						<template v-else>
+							<RecordSections
+								ref="sectionsRef"
+								:sections="sections"
+								:record="values"
+								:status-field="view.hero?.status || ''"
+								:locked-fields="[]"
+								:editable="canEdit"
+								:editing="editing"
+								:saving="saving"
+								:error="saveError"
+								:columns="1"
+								@edit="startEdit"
+								@cancel="cancelEdit"
+								@save="onSectionSave"
+							/>
+							<RecordChildTable
+								v-for="table in record.child_tables"
+								:key="table.fieldname"
+								:table="table"
+								:record="values"
+							/>
+						</template>
 					</div>
 
 					<!-- Its context -->
