@@ -11,6 +11,10 @@ import AppCard from "@/components/AppCard.vue";
 
 const router = useRouter();
 
+function openOnboarding(name) {
+    router.push({ name: "OnboardingDetail", params: { name } });
+}
+
 /*
 |--------------------------------------------------------------------------
 | Recruitment
@@ -233,9 +237,7 @@ watch(
                                 .slice(0, 5)"
                             :key="onboarding.name"
                             class="flex cursor-pointer items-center justify-between rounded-lg p-2 -mx-2 transition-colors hover:bg-surface-gray-2"
-                            @click="
-                                router.push(`/onboarding/${onboarding.name}`)
-                            "
+                            @click="openOnboarding(onboarding.name)"
                         >
                             <span>
                                 {{ onboarding.employee_name }}
