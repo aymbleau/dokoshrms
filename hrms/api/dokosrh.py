@@ -3220,6 +3220,18 @@ def get_record_comments(doctype: str, name: str) -> list[dict]:
 def get_record_versions(doctype: str, name: str) -> list[dict]:
 	"""Field-change summaries for an authorized record, without Version read access."""
 	_assert_record_access(doctype, name, "read")
+	meta = frappe.get_meta(doctype)
+	child_metas = {}
+
+	def field_label(fieldname: str, target_meta=None) -> str:
+		if fieldname == "docstatus":
+			return frappe._("Document Status")
+		target_meta = target_meta or meta
+		field = target_meta.get_field(fieldname)
+		if field and field.label:
+			return frappe._(field.label)
+		return frappe._(fieldname.replace("_", " ").capitalize())
+
 	record = frappe.db.get_value(doctype, name, ["creation", "owner"], as_dict=True)
 	versions = frappe.get_all(
 		"Version",
@@ -3244,22 +3256,30 @@ def get_record_versions(doctype: str, name: str) -> list[dict]:
 		fields = []
 		changed = data.get("changed")
 		if isinstance(changed, dict):
-			fields.extend(changed.keys())
+			fields.extend(field_label(fieldname) for fieldname in changed)
 		elif isinstance(changed, list):
-			fields.extend(row[0] for row in changed if isinstance(row, (list, tuple)) and row)
+			fields.extend(
+				field_label(row[0]) for row in changed if isinstance(row, (list, tuple)) and row
+			)
 		for operation, label in (("added", "added"), ("removed", "removed")):
 			rows = data.get(operation)
 			if isinstance(rows, list):
 				fields.extend(
-					f"{row[0]} ({label})"
+					f"{field_label(row[0])} ({frappe._(label)})"
 					for row in rows
 					if isinstance(row, (list, tuple)) and row
 				)
 		for row_change in data.get("row_changed") or []:
 			if not isinstance(row_change, (list, tuple)) or len(row_change) < 4:
 				continue
+			table_field = meta.get_field(row_change[0])
+			child_meta = None
+			if table_field and table_field.options:
+				child_meta = child_metas.setdefault(
+					table_field.options, frappe.get_meta(table_field.options)
+				)
 			fields.extend(
-				f"{row_change[0]} ({change[0]})"
+				f"{field_label(row_change[0])}: {field_label(change[0], child_meta)}"
 				for change in row_change[3]
 				if isinstance(change, (list, tuple)) and change
 			)
