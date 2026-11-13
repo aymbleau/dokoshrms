@@ -66,15 +66,15 @@ const docstatusTheme = computed(
 			<div class="flex flex-wrap items-center gap-2">
 				<template v-if="record.doctype === 'Expense Claim'">
 					<span v-if="status" class="inline-flex items-center gap-1.5">
-						<span class="text-xs text-ink-gray-5">{{ __('Statut :') }}</span>
+						<span class="text-xs text-ink-gray-5">{{ __('Payment:') }}</span>
 						<StatusBadge :status="String(status)" :doctype="record.doctype" />
 					</span>
 					<span v-if="approvalStatus" class="inline-flex items-center gap-1.5">
-						<span class="text-xs text-ink-gray-5">{{ __('Validation :') }}</span>
+						<span class="text-xs text-ink-gray-5">{{ __('Approval:') }}</span>
 						<StatusBadge :status="String(approvalStatus)" :doctype="record.doctype" />
 					</span>
 					<span v-if="docstatusLabel" class="inline-flex items-center gap-1.5">
-						<span class="text-xs text-ink-gray-5">{{ __('Comptable :') }}</span>
+						<span class="text-xs text-ink-gray-5">{{ __('Document:') }}</span>
 						<BBadge :theme="docstatusTheme" variant="subtle">{{ docstatusLabel }}</BBadge>
 					</span>
 				</template>
