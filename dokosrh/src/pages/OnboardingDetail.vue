@@ -18,9 +18,20 @@ const route = useRoute();
 
 const onboarding = createResource({
 	url: "frappe.client.get",
-	params: { doctype: "Employee Onboarding", name: route.params.name },
-	auto: true,
+	auto: false,
 });
+
+// The router can reuse this page component when navigating from one onboarding
+// to another, so fetch from the current route parameter instead of capturing it
+// only once during setup.
+watch(
+	() => route.params.name,
+	(name) => {
+		if (!name) return;
+		onboarding.fetch({ doctype: "Employee Onboarding", name });
+	},
+	{ immediate: true },
+);
 
 const activities = computed(() => onboarding.data?.activities || []);
 const taskNames = computed(() => activities.value.map((a) => a.task).filter(Boolean));
@@ -114,6 +125,13 @@ function safeDescription(html) {
 		>
 			{{ __("Loading…") }}
 		</div>
+		<div
+			v-else-if="onboarding.error"
+			class="py-12 text-center text-ink-red-7"
+			role="alert"
+		>
+			{{ __("Unable to load this onboarding.") }}
+		</div>
 
 		<div v-else-if="onboarding.data" data-area="lifecycle" class="space-y-4 p-4">
 			<div
@@ -140,6 +158,13 @@ function safeDescription(html) {
 
 				<div v-if="taskList.loading" class="py-6 text-center text-sm text-ink-gray-5">
 					{{ __("Loading…") }}
+				</div>
+				<div
+					v-else-if="taskList.error"
+					class="py-6 text-center text-sm text-ink-red-7"
+					role="alert"
+				>
+					{{ __("Unable to load onboarding activities.") }}
 				</div>
 
 				<ul v-else class="space-y-3">
