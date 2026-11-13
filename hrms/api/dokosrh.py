@@ -652,6 +652,7 @@ def get_expense_claim_lines(name: str) -> dict:
 				"expense_type": d.expense_type,
 				"description": d.description,
 				"amount": d.amount,
+				"sanctioned_amount": d.sanctioned_amount,
 				"receipt": receipt_url,
 				"receipt_file": receipt_file,
 			}
@@ -874,9 +875,9 @@ def approve_request(doctype: str, name: str) -> str:
 
 
 @frappe.whitelist()
-def reject_request(doctype: str, name: str) -> str:
+def reject_request(doctype: str, name: str, reason: str | None = None) -> str:
 	"""Reject a pending request (sets the decision status and submits it)."""
-	return _decide_request(doctype, name, approve=False)
+	return _decide_request(doctype, name, approve=False, reason=reason)
 
 
 def _get_expense_claim_for_payment(name: str, lock: bool = False):
@@ -1067,7 +1068,7 @@ def create_attendance_request(
 	return doc.name
 
 
-def _decide_request(doctype: str, name: str, approve: bool) -> str:
+def _decide_request(doctype: str, name: str, approve: bool, reason: str | None = None) -> str:
 	if doctype not in _APPROVABLE_DOCTYPES:
 		frappe.throw(frappe._("Cannot action {0}.").format(doctype))
 
@@ -1113,6 +1114,8 @@ def _decide_request(doctype: str, name: str, approve: bool) -> str:
 			doc.submit()
 		else:
 			doc.save()
+		if doctype == "Expense Claim" and not approve and reason and reason.strip():
+			doc.add_comment("Comment", frappe._("Rejection reason: {0}").format(reason.strip()))
 		return doc.get(field)
 
 	# No decision field (e.g. Attendance Request): approve = submit, reject = cancel/delete.

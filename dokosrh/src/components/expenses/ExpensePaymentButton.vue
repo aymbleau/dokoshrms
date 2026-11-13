@@ -1,10 +1,17 @@
 <script setup>
 import { computed, reactive, ref } from "vue";
 import { createResource, toast } from "frappe-ui";
+import { CircleDollarSign } from "lucide-vue-next";
 import { session } from "@/data/session";
 import { errorMessage } from "@/utils/errors";
 
-const props = defineProps({ name: String, status: String, docstatus: Number, approvalStatus: String });
+const props = defineProps({
+	name: String,
+	status: String,
+	docstatus: Number,
+	approvalStatus: String,
+	emphasized: { type: Boolean, default: false },
+});
 const emit = defineEmits(["paid"]);
 const open = ref(false);
 const error = ref("");
@@ -47,7 +54,13 @@ async function pay() {
 
 <template>
 	<Button v-if="session.isHR && docstatus === 1 && approvalStatus === 'Approved' && ['Unpaid', 'Partially Paid'].includes(status)"
-		variant="outline" @click.stop="showDialog" @keydown.stop>
+		:variant="emphasized ? 'solid' : 'outline'"
+		:theme="emphasized ? 'green' : undefined"
+		:size="emphasized ? 'lg' : undefined"
+		@click.stop="showDialog" @keydown.stop>
+		<template v-if="emphasized" #prefix>
+			<CircleDollarSign class="h-4 w-4" />
+		</template>
 		{{ __("Mark as paid") }}
 	</Button>
 	<Dialog v-model="open" :title="__('Record expense claim payment')">
