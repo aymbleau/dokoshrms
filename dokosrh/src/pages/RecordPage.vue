@@ -568,9 +568,9 @@ watch(
 			</div>
 
 			<template v-else>
-				<div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+				<div class="grid grid-cols-1 gap-4 xl:grid-cols-3">
 					<!-- The document itself -->
-					<div class="space-y-4 lg:col-span-2">
+					<div class="min-w-0 space-y-4 xl:col-span-2">
 						<div v-if="isExpenseClaim" id="expense-claim-accounting-details" class="rounded-lg border border-outline-gray-2 bg-surface-white p-3 sm:p-4">
 							<div class="mb-4 flex items-start gap-3 border-b border-outline-gray-1 pb-4">
 								<BIcon name="lucide-calculator" class="mt-0.5 size-5 shrink-0 text-ink-gray-5" />
