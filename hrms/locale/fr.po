@@ -420,6 +420,18 @@ msgstr "URL de base de l’API"
 msgid "Absence Types"
 msgstr "Types d'absence"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.py:15
+msgid "Absence type {0}"
+msgstr "Type d’absence {0}"
+
+#: hrms/regional/france/integrations/payfit/absences.py:166
+msgid "Absence type {0} is ignored"
+msgstr "Le type d’absence {0} est ignoré"
+
+#: hrms/regional/france/integrations/payfit/absences.py:176
+msgid "Absence type {0} is not mapped to a leave type"
+msgstr "Le type d’absence {0} n’est associé à aucun type de congé"
+
 #: hrms/hr/doctype/payfit_connection/payfit_connection.js:296
 msgid "Absences in error"
 msgstr "Absences en erreur"
@@ -434,21 +446,6 @@ msgstr "Les absences de ce type ne sont pas importées"
 #: hrms/hr/doctype/payfit_connection/payfit_connection.json:226
 msgid "Absences starting before this date are never imported"
 msgstr "Les absences commençant avant cette date ne sont jamais importées"
-
-#: hrms/hr/doctype/payfit_connection/payfit_connection.py:15
-#, python-brace-format
-msgid "Absence type {0}"
-msgstr "Type d'absence {0}"
-
-#: hrms/regional/france/integrations/payfit/absences.py:166
-#, python-brace-format
-msgid "Absence type {0} is ignored"
-msgstr "Le type d'absence {0} est ignoré"
-
-#: hrms/regional/france/integrations/payfit/absences.py:176
-#, python-brace-format
-msgid "Absence type {0} is not mapped to a leave type"
-msgstr "Le type d'absence {0} n'est pas mappé à un type de congé"
 
 #. Option for the 'Status' (Select) field in DocType 'Attendance'
 #. Option for the 'Status for Other Half' (Select) field in DocType
@@ -523,16 +520,6 @@ msgstr "Comptabilité & Paiements"
 #: hrms/hr/doctype/payfit_connection/payfit_connection.js:116
 msgid "Accounting Runs"
 msgstr "Traitements comptables"
-
-#. Label of a Link in the Payroll Workspace
-#: hrms/payroll/workspace/payroll/payroll.json
-msgid "Accounts Settings"
-msgstr "Paramètres des comptes"
-
-#. Name of a role
-#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
-msgid "Accounts User"
-msgstr "Utilisateur comptable"
 
 # | msgid "Unable to find Salary Component {0}"
 #: hrms/payroll/doctype/salary_component/salary_component.py:59
@@ -925,6 +912,11 @@ msgstr "Type d'ajustement"
 #, python-brace-format
 msgid "Adopted by training plan {0}"
 msgstr "Adoptée par le plan de formation {0}"
+
+#. Option for the 'Level' (Select) field in DocType 'Training Event'
+#: hrms/hr/doctype/training_event/training_event.json:97
+msgid "Advance"
+msgstr "Avancé"
 
 #: dokosrh/src/data/recordViews.js:188 dokosrh/src/data/recordViews.js:196
 msgctxt "Employee Advance"
@@ -1357,6 +1349,19 @@ msgstr "Une erreur s'est produite lors du marquage des présences. Consultez le 
 #: frontend/src/views/Profile.vue:287
 msgid "An error occurred while attempting to log out!"
 msgstr "Une erreur est survenue lors de la tentative de déconnexion !"
+
+#: hrms/api/dokosrh.py:725
+msgid "An expense claim awaiting approval cannot be edited."
+msgstr "Une note de frais en attente de validation ne peut pas être modifiée."
+
+#: hrms/api/dokosrh.py:190
+msgid "An expense claim needs at least one line."
+msgstr "Une note de frais doit comporter au moins une ligne."
+
+#. Description of the Onboarding Step 'Schedule an interview'
+#: hrms/recruitment/onboarding_step/create_interview/create_interview.json:5
+msgid "An interview round with the applicant and the people interviewing them. See [Interview](https://docs.frappe.io/hr/interview)."
+msgstr "Un tour d'entretien avec le candidat et les personnes qui l'interrogent. Voir [Entretien](https://docs.frappe.io/hr/interview)."
 
 #: hrms/api/dokosrh.py:725
 msgid "An expense claim awaiting approval cannot be edited."
@@ -2537,13 +2542,9 @@ msgstr "Écritures de trésorerie"
 msgid "Bank Remittance"
 msgstr "Virement bancaire"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.js:144
-msgid "Bank/Cash Account"
-msgstr "Compte bancaire / de caisse"
-
-#: hrms/hr/doctype/employee_advance/employee_advance.py:341
+#: hrms/hr/doctype/employee_advance/employee_advance.py:346
 msgid "Bank/Cash Account Not Set"
-msgstr "Aucun compte bancaire/caisses défini"
+msgstr "Compte bancaire ou de caisse non défini"
 
 #: hrms/overrides/employee_payment_entry.py:114
 #: hrms/overrides/employee_payment_entry.py:118
@@ -2968,7 +2969,7 @@ msgstr "L'annulation du journal de véhicule {0} supprimera le brouillon de note
 #: hrms/hr/doctype/vehicle_log/vehicle_log.js:87
 #, python-brace-format
 msgid "Cancelling Vehicle Log {0} will update draft Expense Claim {1}.<br><br>Vehicle Expenses rows will be removed. Other expenses will remain.<br><br>Do you want to continue?"
-msgstr "L'annulation du journal de véhicule {0} mettra à jour le brouillon de note de frais {1}.<br><br>Les lignes de frais de véhicule seront supprimées. Les autres frais resteront.<br><br>Souhaitez-vous continuer ?"
+msgstr "L'annulation du journal de véhicule {0} mettra à jour le justificatif de frais en brouillon {1}.<br><br>Les lignes de frais de véhicule seront supprimées. Les autres frais resteront.<br><br>Souhaitez-vous continuer ?"
 
 #: dokosrh/src/components/interview/InterviewDetail.vue:553
 #: dokosrh/src/components/interview/InterviewDetail.vue:556
@@ -4842,6 +4843,16 @@ msgstr "Définir un quart"
 msgid "Define a shift, put an employee on it and mark their attendance."
 msgstr "Définissez un quart, affectez-y un employé et enregistrez sa présence."
 
+#. Title of an Onboarding Step
+#: hrms/shift_and_attendance/onboarding_step/create_shift_type/create_shift_type.json:19
+msgid "Define a shift"
+msgstr "Définir un quart"
+
+#. Description of the Onboarding Step 'Track attendance and shifts'
+#: hrms/hr_setup/onboarding_step/complete_shift_and_attendance_onboarding/complete_shift_and_attendance_onboarding.json:5
+msgid "Define a shift, put an employee on it and mark their attendance."
+msgstr "Définissez un quart, affectez-y un employé et enregistrez sa présence."
+
 #: frontend/src/components/FileUploaderView.vue:49
 msgid "Delete Attachment"
 msgstr "Supprimer la pièce jointe"
@@ -5055,7 +5066,7 @@ msgstr "Subordonnés directs"
 #: dokosrh/src/pages/Directory.vue:47 dokosrh/src/pages/Directory.vue:51
 #: hrms/hr/page/organizational_chart/organizational_chart.vue:55
 msgid "Directory"
-msgstr "Organigramme"
+msgstr "Annuaire"
 
 #. Description of the 'Enabled' (Check) field in DocType 'Payfit Connection'
 #: hrms/hr/doctype/payfit_connection/payfit_connection.json:72
@@ -7929,6 +7940,7 @@ msgstr "Fraction du salaire quotidien par jour de congés"
 #. Description of the 'Fraction of Daily Salary per Leave' (Float) field in
 #. DocType 'Leave Type'
 #: hrms/hr/doctype/leave_type/leave_type.json:213
+#, python-format
 msgid "Fraction of one day's salary that is paid for each day of this leave. For example, 0.60 pays 60% of the daily salary for a leave day, and the remaining 40% is deducted as Leave Without Pay. Enter 1 for fully paid and 0 for fully unpaid."
 msgstr "Fraction du salaire journalier versée pour chaque jour de congé. Par exemple, 0,60 correspond à 60 % du salaire journalier, les 40 % restants étant déduits au titre du congé sans solde. Saisissez 1 pour un congé entièrement rémunéré et 0 pour un congé sans solde."
 
@@ -8127,14 +8139,14 @@ msgstr "Générer"
 msgid "Generate Payroll Entry"
 msgstr "Générer l'écriture de paie"
 
-#: hrms/hr/doctype/payfit_connection/payfit_connection.js:353
-msgid "Generated by"
-msgstr "Générée par"
-
 #. Description of the 'API Key' (Password) field in DocType 'Payfit Connection'
 #: hrms/hr/doctype/payfit_connection/payfit_connection.json
 msgid "Generate it in PayFit under Settings › Integrations › API keys"
-msgstr "Générez-la dans PayFit sous Paramètres › Intégrations › Clés API"
+msgstr "Générez-la dans PayFit, sous Paramètres › Intégrations › Clés API"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:353
+msgid "Generated by"
+msgstr "Générée par"
 
 #. Label of the geolocation (Geolocation) field in DocType 'Employee Checkin'
 #. Label of the geolocation (Geolocation) field in DocType 'Shift Location'
@@ -8852,6 +8864,13 @@ msgstr "Le nombre de jours de chaque type de congé qu'un employé reçoit par a
 #: hrms/public/js/setup_wizard.js:47
 msgid "How many employees do you have?"
 msgstr "Combien d'employés avez-vous ?"
+
+#. Description of the Onboarding Step 'Check leave balances'
+#. Description of a report in the Onboarding Step 'Check leave balances'
+#: hrms/leaves/onboarding_step/view_employee_leave_balance/view_employee_leave_balance.json:5
+#: hrms/leaves/onboarding_step/view_employee_leave_balance/view_employee_leave_balance.json:17
+msgid "How much of each leave type every employee has left."
+msgstr "Le solde restant de chaque type de congé pour chaque employé."
 
 #. Description of the Onboarding Step 'Check leave balances'
 #. Description of a report in the Onboarding Step 'Check leave balances'
@@ -9614,9 +9633,9 @@ msgstr "Entretiens en cours"
 msgid "Introspect URL"
 msgstr "URL d’introspection"
 
-#: hrms/payroll/doctype/salary_component/salary_component.py:67
-#: hrms/payroll/doctype/salary_component/salary_component.py:81
-#: hrms/payroll/doctype/salary_component/salary_component.py:89
+#: hrms/payroll/doctype/salary_component/salary_component.py:113
+#: hrms/payroll/doctype/salary_component/salary_component.py:127
+#: hrms/payroll/doctype/salary_component/salary_component.py:135
 msgid "Invalid Accrual Component"
 msgstr "Composant d'accumulation invalide"
 
@@ -16923,9 +16942,9 @@ msgstr "Nouvelle tentative réussie"
 msgid "Retrying allocations"
 msgstr "Nouvelle tentative d'allocations"
 
-#: hrms/hr/doctype/employee_advance/employee_advance.js:141
+#: hrms/hr/doctype/employee_advance/employee_advance.js:138
 msgid "Return Advance"
-msgstr "Remboursement d'avance"
+msgstr "Rembourser l’avance"
 
 # | msgid ""
 # | "Row {0}# Allocated amount {1} cannot be greater than unclaimed amount
@@ -19592,11 +19611,11 @@ msgstr "Tester la connexion"
 
 #: hrms/regional/france/integrations/payfit/api.py:71
 msgid "Test the PayFit connection first"
-msgstr "Testez d'abord la connexion à PayFit"
+msgstr "Testez d’abord la connexion PayFit"
 
 #: hrms/regional/france/integrations/payfit/client.py:43
 msgid "Test the PayFit connection first to retrieve the PayFit company."
-msgstr "Testez d'abord la connexion à PayFit pour récupérer l'entreprise PayFit."
+msgstr "Testez d’abord la connexion PayFit pour récupérer la société PayFit."
 
 #: hrms/templates/emails/training_event.html:20
 msgid "Thank you"
@@ -19630,6 +19649,15 @@ msgstr "L'absence commence et se termine à la demi-journée ; une demande de co
 #: hrms/performance/onboarding_step/create_appraisal_template/create_appraisal_template.json:5
 msgid "The KRAs and rating criteria for a role, with their weightage. See [Appraisal Template](https://docs.frappe.io/hr/appraisal-template)."
 msgstr "Les KRA et critères de notation d'un poste, avec leur pondération. Voir [Modèle d'évaluation](https://docs.frappe.io/hr/appraisal-template)."
+
+#: hrms/regional/france/integrations/payfit/accounting.py:67
+#, python-brace-format
+msgid "The PayFit payroll of {0} has already been generated: {1}"
+msgstr "La paie PayFit de {0} a déjà été générée : {1}"
+
+#: hrms/regional/france/integrations/payfit/absences.py:234
+msgid "The absence starts and ends on a half day; a leave application can only carry one half day"
+msgstr "L’absence commence et se termine sur une demi-journée ; une demande de congé ne peut comporter qu’une seule demi-journée"
 
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:300
 #, python-brace-format
@@ -19807,6 +19835,23 @@ msgstr "Les personnes que vous gérez, avec leur date d'embauche, leur départem
 #: hrms/hr/doctype/feedback_campaign/feedback_campaign.json:34
 msgid "The person being reviewed."
 msgstr "La personne est évaluée."
+
+#: hrms/api/dokosrh.py:910
+msgid "The reimbursement amount must be positive and cannot exceed the outstanding balance."
+msgstr "Le montant du remboursement doit être positif et ne peut pas dépasser le solde restant."
+
+#: hrms/hr/doctype/training_request/training_request.py:55
+msgid "The requested session must be linked to a training programme."
+msgstr "La session demandée doit être liée à un programme de formation."
+
+#: hrms/hr/doctype/training_request/training_request.py:57
+msgid "The requested session must belong to the selected training programme."
+msgstr "La session demandée doit appartenir au programme de formation sélectionné."
+
+#. Description of the Onboarding Step 'Start an appraisal cycle'
+#: hrms/performance/onboarding_step/create_appraisal_cycle/create_appraisal_cycle.json:5
+msgid "The review period, and the employees and templates in it. See [Appraisal Cycle](https://docs.frappe.io/hr/appraisal-cycle)."
+msgstr "La période d'évaluation, avec ses employés et ses modèles. Voir [Cycle d'évaluation](https://docs.frappe.io/hr/appraisal-cycle)."
 
 #: hrms/api/dokosrh.py:910
 msgid "The reimbursement amount must be positive and cannot exceed the outstanding balance."
@@ -21652,7 +21697,7 @@ msgstr "Postes vacants pourvus"
 
 #: dokosrh/src/data/config.js:253
 msgid "Valeurs issues de HR Settings appliquées aux flux d'approbation."
-msgstr "Valeurs issues de HR Settings appliquées aux flux d'approbation."
+msgstr "Valeurs issues des paramètres RH appliquées aux flux d'approbation."
 
 #. Label of the valid_until (Date) field in DocType 'Employee Document'
 #: hrms/hr/doctype/employee_document/employee_document.json:129
@@ -23541,167 +23586,3 @@ msgstr "État de la note"
 #: dokosrh/src/data/config.js:181 dokosrh/src/data/config.js:183
 msgid "Évaluation"
 msgstr "Évaluation"
-
-
-#. Label of the account_mappings (Table) field in DocType 'Payfit Connection'
-#: hrms/hr/doctype/payfit_connection/payfit_connection.json
-msgid "Account Mappings"
-msgstr "Mappages de comptes"
-
-#. Label of a Link in the Payroll Workspace
-#: hrms/payroll/workspace/payroll/payroll.json
-msgid "Accounting Dimension"
-msgstr "Dimension comptable"
-
-#. Label of the accounting_journal (Link) field in DocType 'Payfit Connection'
-#: hrms/hr/doctype/payfit_connection/payfit_connection.json
-msgid "Accounting Journal"
-msgstr "Journal comptable"
-
-#. Label of a Card Break in the Expenses Workspace
-#. Label of a Card Break in the Payroll Workspace
-#: hrms/hr/workspace/expenses/expenses.json
-#: hrms/payroll/workspace/payroll/payroll.json
-msgid "Accounting Reports"
-msgstr "Rapports comptables"
-
-#. Name of a role
-#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
-#: hrms/hr/doctype/payfit_connection/payfit_connection.json
-msgid "Accounts Manager"
-msgstr "Responsable comptable"
-
-#. Label of a Card Break in the Recruitment Workspace
-#: hrms/hr/workspace/recruitment/recruitment.json
-msgid "Appointment"
-msgstr "Rendez-vous"
-
-#: hrms/hr/doctype/leave_policy/leave_policy.js:19
-msgid "Bulk Assignment"
-msgstr "Affectation en masse"
-
-#. Label of a Link in the Payroll Workspace
-#: hrms/payroll/workspace/payroll/payroll.json
-msgid "Chart of Cost Centers"
-msgstr "Plan des centres de coûts"
-
-#: hrms/hr/doctype/daily_work_summary/daily_work_summary.js:7
-#: hrms/hr/doctype/daily_work_summary_group/daily_work_summary_group.js:7
-#: hrms/hr/page/team_updates/team_updates.js:10
-#: hrms/hr/report/daily_work_summary_replies/daily_work_summary_replies.py:12
-msgid "Daily Work Summary is deprecated and will be removed in an upcoming release."
-msgstr "Le récapitulatif de travail quotidien est obsolète et sera supprimé dans une prochaine version."
-
-#. Label of a Card Break in the Payroll Workspace
-#: hrms/payroll/workspace/payroll/payroll.json
-msgid "Deduction Reports"
-msgstr "Rapports de déduction"
-
-#. Label of the cost_center (Link) field in DocType 'Payfit Connection'
-#: hrms/hr/doctype/payfit_connection/payfit_connection.json
-msgid "Default Cost Center"
-msgstr "Centre de coût par défaut"
-
-#: hrms/hr/doctype/payfit_connection/payfit_connection.js:7
-msgid "Done"
-msgstr "Terminé"
-
-#: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:386
-msgid "Employee is required"
-msgstr "L'employé est obligatoire"
-
-#. Label of a number card in the Leaves Workspace
-#: hrms/hr/workspace/leaves/leaves.json
-msgid "Employees on leave this month"
-msgstr "Employés en congé ce mois-ci"
-
-#. Label of a number card in the Leaves Workspace
-#: hrms/hr/workspace/leaves/leaves.json
-msgid "Employees on leave today"
-msgstr "Employés en congé aujourd'hui"
-
-# | msgid "Shift Management"
-#. Label of a Card Break in the Expenses Workspace
-#: hrms/hr/workspace/expenses/expenses.json
-msgid "Fleet Management"
-msgstr "Gestion de flotte"
-
-#. Label of a Card Break in the Recruitment Workspace
-#: hrms/hr/workspace/recruitment/recruitment.json
-msgid "Jobs"
-msgstr "Offres d'emploi"
-
-#: hrms/hr/doctype/payfit_connection/payfit_connection.js:350
-msgid "Lines"
-msgstr "Lignes"
-
-#. Header text in the Expenses Workspace
-#. Header text in the Leaves Workspace
-#. Header text in the Recruitment Workspace
-#. Header text in the Shift & Attendance Workspace
-#. Header text in the Tenure Workspace
-#. Header text in the Tax & Benefits Workspace
-#: hrms/hr/workspace/expenses/expenses.json
-#: hrms/hr/workspace/leaves/leaves.json
-#: hrms/hr/workspace/recruitment/recruitment.json
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
-#: hrms/hr/workspace/tenure/tenure.json
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
-msgid "Masters &amp; Reports"
-msgstr "Maîtrises &amp; Rapports"
-
-#: hrms/hr/doctype/payfit_connection/payfit_connection.js:298
-msgid "None"
-msgstr "Aucun"
-
-#. Label of a Card Break in the HR Setup Workspace
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-msgid "Other Reports"
-msgstr "Autres rapports"
-
-#. Label of a Workspace Sidebar Item
-#: hrms/hr/doctype/payfit_connection/payfit_connection.js:37
-#: hrms/workspace_sidebar/hr_setup.json
-msgid "PayFit"
-msgstr "PayFit"
-
-#. Label of the payload (Code) field in DocType 'Payfit Absence Sync'
-#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
-msgid "Payload"
-msgstr "Charge utile"
-
-#: hrms/regional/france/integrations/payfit/accounting.py:121
-#, python-brace-format
-msgid "Payroll {0}"
-msgstr "Paie {0}"
-
-#. Header text in the HR Setup Workspace
-#: hrms/hr/workspace/hr_setup/hr_setup.json
-msgid "Reports &amp; Masters"
-msgstr "Rapports &amp; Maîtrises"
-
-#. Label of a Card Break in the Shift & Attendance Workspace
-#: hrms/hr/workspace/shift_&_attendance/shift_&_attendance.json
-msgid "Shifts"
-msgstr "Quarts"
-
-#. Option for the 'Status' (Select) field in DocType 'Payfit Absence Sync'
-#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json
-msgid "Skipped"
-msgstr "Ignoré"
-
-#. Label of a Card Break in the Tax & Benefits Workspace
-#: hrms/payroll/workspace/tax_&_benefits/tax_&_benefits.json
-msgid "Tax Setup"
-msgstr "Paramètres des taxes"
-
-#. Label of the total_credit (Currency) field in DocType 'Payfit Accounting
-#. Run'
-#: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.json
-msgid "Total Credit"
-msgstr "Total crédit"
-
-#. Header text in the Payroll Workspace
-#: hrms/payroll/workspace/payroll/payroll.json
-msgid "Transactions &amp; Reports"
-msgstr "Transactions &amp; Rapports"
