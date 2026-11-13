@@ -23,6 +23,6 @@ import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 				</div>
 			</template>
 		</BHeader>
-		<MonthView manager-planning />
+		<MonthView manager-planning :show-context-title="false" />
 	</BPage>
 </template>

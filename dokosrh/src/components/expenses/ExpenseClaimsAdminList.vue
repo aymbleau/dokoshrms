@@ -294,7 +294,7 @@ function cellValue(row, col) {
 
 		<div v-else class="overflow-hidden rounded-5 border border-outline-gray-1 bg-surface-white">
 			<div class="overflow-x-auto">
-				<List class="min-w-max w-full list-row-px-3 text-sm" :columns="[...columns.map(() => 'minmax(0, 1fr)'), '14rem']" :row-height="56">
+				<List class="min-w-max w-full list-row-px-3 text-sm" :columns="[...columns.map(() => 'minmax(0, 1fr)'), '10rem']" :row-height="56">
 					<ListHeader>
 						<ListHeaderCellSort
 							v-for="col in columns"

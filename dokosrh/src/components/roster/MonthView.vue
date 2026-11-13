@@ -1,12 +1,37 @@
 <template>
-	<div class="space-y-8">
-		<div class="flex items-center">
-			<AppIcon name="calendar" class="h-7 w-7 text-ink-gray-5 mr-2.5" />
-			<span class="font-semibold text-2xl text-ink-gray-5 mr-2">{{ __("Roster:") }}</span>
-			<span class="font-semibold text-2xl">{{ __("Month View") }}</span>
-			<div class="ml-auto space-x-2.5">
+	<div class="space-y-4 sm:space-y-6 lg:space-y-8">
+		<div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+			<div class="flex min-w-0 items-center">
+				<AppIcon name="calendar" class="mr-2 h-6 w-6 shrink-0 text-ink-gray-5 sm:mr-2.5 sm:h-7 sm:w-7" />
+				<span v-if="props.showContextTitle" class="mr-2 text-lg font-semibold text-ink-gray-5 sm:text-2xl">{{ __("Roster:") }}</span>
+				<span class="truncate text-lg font-semibold sm:text-2xl">{{ viewMode === "week" ? __("Week View") : __("Month View") }}</span>
+			</div>
+			<div class="flex w-full flex-wrap items-center gap-2 sm:ml-auto sm:w-auto sm:justify-end">
+				<BButtonGroup v-if="props.managerPlanning" class="w-full sm:w-auto">
+					<BButton
+						theme="gray"
+						size="sm"
+						:variant="viewMode === 'month' ? 'soft' : 'outline'"
+						:aria-pressed="viewMode === 'month'"
+						class="flex-1 sm:flex-none"
+						@click="viewMode = 'month'"
+					>
+						{{ __("Month") }}
+					</BButton>
+					<BButton
+						theme="gray"
+						size="sm"
+						:variant="viewMode === 'week' ? 'soft' : 'outline'"
+						:aria-pressed="viewMode === 'week'"
+						class="flex-1 sm:flex-none"
+						@click="viewMode = 'week'"
+					>
+						{{ __("Week") }}
+					</BButton>
+				</BButtonGroup>
 				<Dropdown
 					v-if="!props.managerPlanning"
+					class="ml-auto sm:ml-0"
 					:options="VIEW_OPTIONS"
 					:button="{
 						label: __('View'),
@@ -17,6 +42,7 @@
 				</Dropdown>
 				<Dropdown
 					v-if="!readOnlyPlanning"
+					class="ml-auto sm:ml-0"
 					:options="[
 						{
 							label: __('Shift Assignment'),
@@ -35,14 +61,16 @@
 			</div>
 		</div>
 		<MonthViewHeader
-			:firstOfMonth="firstOfMonth"
+			:firstOfMonth="periodStart"
+			:viewMode="viewMode"
 			@updateFilters="updateFilters"
-			@addToMonth="addToMonth"
+			@addToPeriod="addToPeriod"
 		/>
 		<MonthViewTable
 			v-if="isCompanySelected"
 			ref="monthViewTable"
-			:firstOfMonth="firstOfMonth"
+			:firstOfMonth="periodStart"
+			:viewMode="viewMode"
 			:employees="employees.data || []"
 			:employeeFilters="employeeFilters"
 			:shiftFilters="shiftFilters"
@@ -62,8 +90,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive } from "vue";
+import { computed, ref, reactive } from "vue";
 import { Dropdown, createResource } from "frappe-ui";
+import { BButton, BButtonGroup } from "dokos-ui";
 
 import AppIcon from "@/components/AppIcon.vue";
 import { dayjs, goTo, raiseToast } from "./utils";
@@ -74,14 +103,20 @@ import MonthViewHeader from "./MonthViewHeader.vue";
 import ShiftAssignmentDialog from "./ShiftAssignmentDialog.vue";
 
 const __ = window.__;
-const props = defineProps<{ managerPlanning?: boolean }>();
+const props = defineProps<{ managerPlanning?: boolean; showContextTitle?: boolean }>();
 const restrictedPlanning = props.managerPlanning && !session.isHR;
 const readOnlyPlanning = props.managerPlanning && !session.isHR && !session.isManager;
 
 const monthViewTable = ref<InstanceType<typeof MonthViewTable>>();
 const isCompanySelected = ref(false);
 const showShiftAssignmentDialog = ref(false);
-const firstOfMonth = ref(dayjs().date(1).startOf("D"));
+const viewMode = ref<"month" | "week">("month");
+const selectedDate = ref(dayjs().startOf("day"));
+const periodStart = computed(() => {
+	if (viewMode.value === "month") return selectedDate.value.startOf("month");
+	const mondayOffset = (selectedDate.value.day() + 6) % 7;
+	return selectedDate.value.subtract(mondayOffset, "day").startOf("day");
+});
 const employeeFilters = reactive<EmployeeFilters>({
 	status: "Active",
 });
@@ -101,8 +136,11 @@ const VIEW_OPTIONS = [
 	onClick: () => goTo(`/app/${label.toLowerCase().split(" ").join("-")}`),
 }));
 
-const addToMonth = (change: number) => {
-	firstOfMonth.value = firstOfMonth.value.add(change, "M");
+const addToPeriod = (change: number) => {
+	selectedDate.value =
+		viewMode.value === "week"
+			? selectedDate.value.add(change * 7, "day")
+			: selectedDate.value.startOf("month").add(change, "month");
 };
 
 const updateFilters = (newFilters: EmployeeFilters & ShiftFilters) => {

@@ -68,4 +68,21 @@ const currentCategory = computed(
   flex: 1 1 0%;
   min-width: 0;
 }
+
+@media (max-width: 767px) {
+	.tabs-right[data-orientation="vertical"] {
+		flex-direction: column !important;
+	}
+
+	.tabs-right :deep([role="tablist"]) {
+		flex-direction: row !important;
+		max-width: 100%;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+	}
+
+	.tabs-right :deep([role="tabpanel"][data-state="active"]) {
+		min-height: 0;
+	}
+}
 </style>

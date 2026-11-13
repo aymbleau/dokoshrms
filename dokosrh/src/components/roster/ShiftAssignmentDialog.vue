@@ -38,7 +38,7 @@
 			>
 				<hr />
 				<h4 class="font-semibold">{{ __("Schedule Settings") }}</h4>
-				<div class="grid grid-cols-2 gap-6">
+				<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
 					<div class="space-y-1.5">
 						<div class="text-xs text-ink-gray-6">{{ __("Repeat On Days") }}</div>
 						<div
