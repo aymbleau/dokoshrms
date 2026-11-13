@@ -352,7 +352,7 @@ watch(
 				</div>
 			</template>
 			<Button
-				v-if="deskUrl && (!isApprovalRecord || (isExpenseClaim && record?.permissions?.write))"
+				v-if="deskUrl && !isApprovalRecord"
 				:link="deskUrl"
 				variant="solid"
 			>
