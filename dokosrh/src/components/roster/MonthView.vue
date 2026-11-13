@@ -3,7 +3,7 @@
 		<div class="flex flex-col gap-3 sm:flex-row sm:items-center">
 			<div class="flex min-w-0 items-center">
 				<AppIcon name="calendar" class="mr-2 h-6 w-6 shrink-0 text-ink-gray-5 sm:mr-2.5 sm:h-7 sm:w-7" />
-				<span v-if="props.showContextTitle" class="mr-2 text-lg font-semibold text-ink-gray-5 sm:text-2xl">{{ __("Roster:") }}</span>
+				<span class="mr-2 text-lg font-semibold text-ink-gray-5 sm:text-2xl">{{ __("Roster:") }}</span>
 				<span class="truncate text-lg font-semibold sm:text-2xl">{{ viewMode === "week" ? __("Week View") : __("Month View") }}</span>
 			</div>
 			<div class="flex w-full flex-wrap items-center gap-2 sm:ml-auto sm:w-auto sm:justify-end">
