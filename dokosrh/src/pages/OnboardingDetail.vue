@@ -1,6 +1,6 @@
 <script setup>
 // Bespoke detail page for one Employee Onboarding, on its own route (see
-// router.js + getRowRoute in data/areas/lifecycle.js) — mirrors how
+// router.js + getRowRoute in data/areas/recruitment.js) — mirrors how
 // EmployeeDetail already deviates from the generic Record page for People.
 //
 // Data model: Employee Onboarding.activities[] each link to a Task; the
@@ -113,8 +113,8 @@ function safeDescription(html) {
 		<BHeader :title="onboarding.data?.employee_name || __('Onboarding')">
 			<template #title>
 				<div class="flex items-center gap-2">
-					<AppBackButton :to="{ name: 'Lifecycle', params: { tab: 'onboarding' } }" />
-					<AppBreadcrumbs :items="[{ label: __('HR'), route: { name: 'HR' } }, { label: __('Lifecycle'), route: { name: 'Lifecycle', params: { tab: 'onboarding' } } }, { label: onboarding.data?.employee_name || __('Onboarding') }]" />
+					<AppBackButton :to="{ name: 'Recruitment', params: { tab: 'onboarding' } }" />
+					<AppBreadcrumbs :items="[{ label: __('HR'), route: { name: 'HR' } }, { label: __('Recruitment'), route: { name: 'Recruitment', params: { tab: 'onboarding' } } }, { label: onboarding.data?.employee_name || __('Onboarding') }]" />
 				</div>
 			</template>
 		</BHeader>
