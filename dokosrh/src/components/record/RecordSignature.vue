@@ -5,8 +5,9 @@
 // bridge already owns its own availability/eligibility/permission checks, so
 // there's nothing dokosrh.py needs to add on top.
 //
-// eligible=false (app not installed, or this document's type isn't flagged
-// signable) renders nothing — most Employee Documents will never show this.
+// eligible=false (app not installed, doctype not signable, or nothing to show
+// and no right to send) renders nothing. RecordPage mounts it only for the HR
+// documents of its SIGNABLE_DOCTYPES list (mirror of the server allow-list).
 import { computed, onMounted, ref, watch } from "vue";
 import { createResource } from "frappe-ui";
 import StatusBadge from "@/components/StatusBadge.vue";
@@ -14,9 +15,10 @@ import StatusBadge from "@/components/StatusBadge.vue";
 const props = defineProps({
 	doctype: { type: String, required: true },
 	name: { type: String, required: true },
-	employee: { type: String, default: "" },
-	employeeName: { type: String, default: "" },
 });
+
+// Unique ids so the labels and the error message are tied to their inputs.
+const idPrefix = computed(() => `signature-${props.name.replace(/\s+/g, "-")}`);
 
 const status = createResource({
 	url: "hrms.integrations.esignature.get_signature_status",
@@ -47,11 +49,10 @@ const signerName = ref("");
 async function openSendForSignature() {
 	expanded.value = true;
 
-	if (props.employee) {
-		const signer = await defaultSigner.fetch({ employee: props.employee });
-		signerEmail.value = signer?.email || "";
-		signerName.value = signer?.full_name || props.employeeName || "";
-	}
+	// The applicant or the employee the document is about, as the server sees it.
+	const signer = await defaultSigner.fetch({ doctype: props.doctype, name: props.name });
+	signerEmail.value = signer?.email || "";
+	signerName.value = signer?.full_name || "";
 }
 
 async function confirmSendForSignature() {
@@ -85,7 +86,9 @@ const downloadUrl = computed(
 			<h3 class="text-sm font-semibold uppercase tracking-wide text-ink-gray-7">
 				{{ __("Electronic signature") }}
 			</h3>
-			<StatusBadge v-if="envelope" :status="envelope.status" />
+			<div aria-live="polite">
+				<StatusBadge v-if="envelope" :status="envelope.status" />
+			</div>
 		</div>
 
 		<div class="px-4 py-3">
@@ -98,21 +101,36 @@ const downloadUrl = computed(
 				<div v-else class="space-y-3">
 					<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 						<div class="space-y-1.5">
-							<label class="block text-p-sm-medium text-ink-gray-7">
+							<label
+								:for="`${idPrefix}-email`"
+								class="block text-p-sm-medium text-ink-gray-7"
+							>
 								{{ __("Signer email") }}
 							</label>
 							<input
+								:id="`${idPrefix}-email`"
 								v-model="signerEmail"
 								type="email"
+								required
+								autocomplete="off"
+								:aria-invalid="sendForSignature.error ? 'true' : undefined"
+								:aria-describedby="
+									sendForSignature.error ? `${idPrefix}-error` : undefined
+								"
 								class="form-input block w-full"
 							/>
 						</div>
 						<div class="space-y-1.5">
-							<label class="block text-p-sm-medium text-ink-gray-7">
+							<label
+								:for="`${idPrefix}-name`"
+								class="block text-p-sm-medium text-ink-gray-7"
+							>
 								{{ __("Signer name") }}
 							</label>
 							<input
+								:id="`${idPrefix}-name`"
 								v-model="signerName"
+								autocomplete="off"
 								type="text"
 								class="form-input block w-full"
 							/>
@@ -120,6 +138,8 @@ const downloadUrl = computed(
 					</div>
 
 					<ErrorMessage
+						:id="`${idPrefix}-error`"
+						role="alert"
 						:message="
 							sendForSignature.error?.messages?.[0] ||
 							sendForSignature.error?.message
