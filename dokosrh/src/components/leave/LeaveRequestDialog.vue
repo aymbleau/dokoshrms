@@ -89,7 +89,7 @@ async function submit() {
 					:options="leaveTypeOptions"
 					v-model="form.leave_type"
 				/>
-				<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+				<div class="grid grid-cols-2 gap-4">
 					<FormControl type="date" :label="__('From')" v-model="form.from_date" />
 					<FormControl type="date" :label="__('To')" v-model="form.to_date" />
 				</div>

@@ -1,66 +1,8 @@
 <template>
-	<div class="space-y-3 xl:hidden" :class="loading && 'animate-pulse pointer-events-none'">
-		<MultiSelect
-			:options="employeeSearchOptions"
-			v-model="employeeSearch"
-			:placeholder="__('Search Employee')"
-		/>
-		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-surface-white">
-			<section v-for="day in daysOfMonth" :key="day.date" class="border-b border-outline-gray-1 last:border-b-0">
-				<header class="sticky top-0 z-[5] flex items-center justify-between gap-2 bg-surface-gray-2 px-3 py-2.5">
-					<h3 class="text-sm font-semibold text-ink-gray-8">
-						{{ __(day.dayName) }} {{ dayjs(day.date).format("D MMMM") }}
-					</h3>
-					<span class="text-xs text-ink-gray-5">{{ employeesWithEvents(day.date).length }} {{ __("employees") }}</span>
-				</header>
-				<div v-if="employeesWithEvents(day.date).length" class="divide-y divide-outline-gray-1">
-					<article v-for="employee in employeesWithEvents(day.date)" :key="employee.name" class="space-y-2.5 p-3">
-						<div class="flex min-w-0 items-center gap-2.5">
-							<Avatar :label="employee.employee_name" :image="employee.image" size="sm" />
-							<div class="min-w-0 flex-1">
-								<p class="truncate text-sm font-semibold text-ink-gray-9">{{ employee.employee_name }}</p>
-								<p v-if="employee.designation" class="truncate text-xs text-ink-gray-5">{{ employee.designation }}</p>
-							</div>
-						</div>
-						<div class="space-y-2 pl-10">
-							<div v-if="events.data?.[employee.name]?.[day.date]?.holiday" class="rounded-md border border-outline-blue-2 bg-surface-blue-1 px-3 py-2 text-sm text-ink-blue-7">
-								{{ events.data[employee.name][day.date].holiday.weekly_off ? __("Weekly Off") : events.data[employee.name][day.date].holiday.description }}
-							</div>
-							<button
-								v-for="leave in events.data?.[employee.name]?.[day.date]?.leave || []"
-								:key="leave.leave"
-								type="button"
-								class="flex min-h-11 w-full items-center justify-between gap-2 rounded-md border border-outline-gray-2 bg-surface-white px-3 py-2 text-left"
-								:class="leave.status === 'Open' && 'border-dashed border-orange-300'"
-								@click="openLeaveDialog(leave)"
-							>
-								<span class="min-w-0 truncate text-sm font-medium text-ink-gray-8">{{ leave.leave_type }}</span>
-								<span class="shrink-0 text-xs text-ink-gray-5">{{ leave.status === "Open" ? __("Pending Request") : __("Approved") }}</span>
-							</button>
-							<button
-								v-for="shift in events.data?.[employee.name]?.[day.date]?.shift || []"
-								:key="shift.name"
-								type="button"
-								class="min-h-11 w-full rounded-md border-2 px-3 py-2 text-left"
-								:class="shift.status === 'Inactive' && 'border-dashed'"
-								:style="{
-									borderColor: colors[shift.color as Color][200],
-									backgroundColor: shift.status === 'Active' ? (currentTheme === 'dark' ? colors[shift.color as Color][800] : colors[shift.color as Color][50]) : 'var(--surface-white)',
-								}"
-								@click="openShiftAssignment(shift.name, employee.name, day.date)"
-							>
-								<span class="block truncate text-sm font-semibold text-ink-gray-9">{{ shift.shift_type }}</span>
-								<span class="mt-1 block text-xs text-ink-gray-6">{{ shift.start_time }}–{{ shift.end_time }}<span v-if="shift.shift_location"> · {{ shift.shift_location }}</span></span>
-							</button>
-						</div>
-					</article>
-				</div>
-				<p v-else class="px-3 py-4 text-center text-sm text-ink-gray-5">{{ __("No scheduled events") }}</p>
-			</section>
-		</div>
-	</div>
-
-	<div class="hidden overflow-auto rounded-lg border max-h-[45rem] xl:block" :class="loading && 'animate-pulse pointer-events-none'">
+	<div
+		class="rounded-lg border overflow-auto max-h-[45rem]"
+		:class="loading && 'animate-pulse pointer-events-none'"
+	>
 		<table class="border-separate border-spacing-0">
 			<thead>
 				<tr class="sticky top-0 bg-[var(--surface-white)] z-10">
@@ -466,7 +408,6 @@ type MappedEvents = Record<string, Record<string, DateEvents>>;
 
 const props = defineProps<{
 	firstOfMonth: Dayjs;
-	viewMode?: "month" | "week";
 	employees: {
 		[K in "name" | "employee_name" | "designation" | "image"]: string;
 	}[];
@@ -539,10 +480,9 @@ const onDrop = (employeeName: string, date: string) => {
 
 const daysOfMonth = computed(() => {
 	const daysOfMonth = [];
-	const dayCount = props.viewMode === "week" ? 7 : props.firstOfMonth.daysInMonth();
 
-	for (let i = 0; i < dayCount; i++) {
-		const date = props.viewMode === "week" ? props.firstOfMonth.add(i, "day") : props.firstOfMonth.date(i + 1);
+	for (let i = 1; i <= props.firstOfMonth.daysInMonth(); i++) {
+		const date = props.firstOfMonth.date(i);
 
 		daysOfMonth.push({
 			dayName: date.format("ddd"),
@@ -560,15 +500,8 @@ const employeeSearchOptions = computed(() => {
 	}));
 });
 
-const employeesWithEvents = (date: string) =>
-	props.employees.filter((employee) => {
-		if (employeeSearch.value.length && !employeeSearch.value.includes(employee.name)) return false;
-		const day = events.data?.[employee.name]?.[date];
-		return !!(day?.holiday || day?.leave?.length || day?.shift?.length);
-	});
-
 watch(
-	() => [props.firstOfMonth, props.viewMode, props.employeeFilters, props.shiftFilters],
+	() => [props.firstOfMonth, props.employeeFilters, props.shiftFilters],
 	() => {
 		loading.value = true;
 		events.fetch();
@@ -646,7 +579,7 @@ const events = createResource({
 	makeParams() {
 		return {
 			month_start: props.firstOfMonth.format("YYYY-MM-DD"),
-			month_end: (props.viewMode === "week" ? props.firstOfMonth.add(6, "day") : props.firstOfMonth.endOf("month")).format("YYYY-MM-DD"),
+			month_end: props.firstOfMonth.endOf("month").format("YYYY-MM-DD"),
 			employee_filters: props.employeeFilters,
 			shift_filters: props.shiftFilters,
 		};
@@ -700,9 +633,9 @@ const swapShift = createResource({
 const mapEventsToDates = (data: Events, mappedEvents: MappedEvents, employee: string) => {
 	mappedEvents[employee] = {};
 
-	for (const day of daysOfMonth.value) {
-		const date = dayjs(day.date);
-		const key = day.date;
+	for (let d = 1; d <= props.firstOfMonth.daysInMonth(); d++) {
+		const date = props.firstOfMonth.date(d);
+		const key = date.format("YYYY-MM-DD");
 
 		mappedEvents[employee][key] = {
 			leave: [],

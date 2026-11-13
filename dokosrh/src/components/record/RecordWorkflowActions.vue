@@ -1,7 +1,6 @@
 <script setup>
 import { ref, computed } from "vue";
-import { Dialog, FormControl, toast } from "frappe-ui";
-import { BIcon } from "dokos-ui";
+import { toast } from "frappe-ui";
 import { session } from "@/data/session";
 import ExpensePaymentButton from "@/components/expenses/ExpensePaymentButton.vue";
 import { approvalsInbox } from "@/data/approvals";
@@ -17,8 +16,6 @@ const emit = defineEmits(["edit-expense-claim"]);
 
 const loading = ref(false);
 const error = ref("");
-const rejectDialogOpen = ref(false);
-const rejectionReason = ref("");
 
 const isOwner = computed(() => {
 	if (!props.record || !props.values.employee) return false;
@@ -48,16 +45,8 @@ const isPendingForUser = computed(() =>
 const canDecideExpenseClaim = computed(
 	() => isPendingForUser.value || (isHRManager.value && isActionableDraft.value),
 );
-const canRecordPayment = computed(
-	() =>
-		isExpenseClaim.value &&
-		session.isHR &&
-		props.record.docstatus === 1 &&
-		props.values.approval_status === "Approved" &&
-		["Unpaid", "Partially Paid"].includes(props.values.status),
-);
 
-async function callDecisionEndpoint(approve, reason = "") {
+async function callDecisionEndpoint(approve) {
 	if (!props.record?.name) return;
 
 	loading.value = true;
@@ -77,7 +66,6 @@ async function callDecisionEndpoint(approve, reason = "") {
 			body: JSON.stringify({
 				doctype: props.record.doctype,
 				name: props.record.name,
-				...(reason ? { reason } : {}),
 			}),
 			credentials: "same-origin",
 		});
@@ -100,24 +88,6 @@ async function callDecisionEndpoint(approve, reason = "") {
 		toast.error(error.value);
 	} finally {
 		loading.value = false;
-	}
-}
-
-function reject() {
-	if (isExpenseClaim.value) {
-		error.value = "";
-		rejectionReason.value = "";
-		rejectDialogOpen.value = true;
-		return;
-	}
-	callDecisionEndpoint(false);
-}
-
-async function submitRejection() {
-	await callDecisionEndpoint(false, rejectionReason.value.trim());
-	if (!error.value) {
-		rejectDialogOpen.value = false;
-		rejectionReason.value = "";
 	}
 }
 
@@ -180,25 +150,14 @@ async function withdrawOwnRequest() {
 </script>
 
 <template>
-	<div v-if="canRecordPayment" class="flex flex-col gap-3 rounded-lg border border-green-200 bg-green-50 p-4 sm:flex-row sm:items-center sm:justify-between">
-		<div class="flex min-w-0 items-start gap-3">
-			<BIcon name="lucide-circle-dollar-sign" class="mt-0.5 size-5 shrink-0 text-green-700" />
-			<div>
-				<p class="font-semibold text-green-900">{{ __("Payment due") }}</p>
-				<p class="mt-0.5 text-sm text-green-800">{{ __("Record this payment to update the claim status.") }}</p>
-			</div>
-		</div>
-		<div class="flex shrink-0 sm:ml-auto sm:justify-end">
-			<ExpensePaymentButton
-				:name="record.name"
-				:status="values.status"
-				:docstatus="record.docstatus"
-				:approval-status="values.approval_status"
-				emphasized
-				@paid="props.reload?.()"
-			/>
-		</div>
-	</div>
+	<ExpensePaymentButton
+		v-if="isExpenseClaim"
+		:name="record.name"
+		:status="values.status"
+		:docstatus="record.docstatus"
+		:approval-status="values.approval_status"
+		@paid="props.reload?.()"
+	/>
 	<div
 		v-if="isExpenseClaim && (isDraft || isActionableDraft) && (isOwner || canDecideExpenseClaim)"
 		class="rounded-lg border border-[color:var(--area-line,#e5e7eb)] bg-[color:var(--area-tint,#fff)] p-4 space-y-3"
@@ -245,7 +204,7 @@ async function withdrawOwnRequest() {
 					theme="red"
 					:loading="loading"
 					:disabled="loading"
-					@click="reject"
+					@click="() => callDecisionEndpoint(false)"
 				>
 					{{ __("Reject") }}
 				</Button>
@@ -295,24 +254,4 @@ async function withdrawOwnRequest() {
 		</div>
 		<div v-if="error" class="text-sm text-ink-red-7">{{ error }}</div>
 	</div>
-	<Dialog v-model="rejectDialogOpen" :title="__('Reject expense claim')">
-		<template #default>
-			<div class="space-y-3">
-				<p class="text-sm text-ink-gray-6">{{ __("Give the employee a reason for rejecting this claim.") }}</p>
-				<FormControl
-					v-model="rejectionReason"
-					type="textarea"
-					:label="__('Rejection reason')"
-				/>
-			</div>
-		</template>
-		<template #actions>
-			<div class="flex justify-end gap-2">
-				<Button :disabled="loading" @click="rejectDialogOpen = false">{{ __("Cancel") }}</Button>
-				<Button variant="solid" theme="red" :loading="loading" :disabled="loading || !rejectionReason.trim()" @click="submitRejection">
-					{{ __("Confirm rejection") }}
-				</Button>
-			</div>
-		</template>
-	</Dialog>
 </template>

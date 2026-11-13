@@ -8,7 +8,6 @@ import {
 
 import { useRouter } from "vue-router";
 import AppCard from "@/components/AppCard.vue";
-import { recordRoute } from "@/utils/recordRoute";
 
 const router = useRouter();
 
@@ -265,7 +264,7 @@ watch(
                             v-for="task in onboardingTasks.data?.slice(0, 5)"
                             :key="task.name"
                             class="cursor-pointer rounded-lg p-2 -mx-2 transition-colors hover:bg-surface-gray-2"
-                            @click="router.push(recordRoute('Task', task.name))"
+                            @click="router.push(`/tasks/${task.name}`)"
                         >
                             <div class="flex justify-between gap-2">
                                 <span class="text-sm font-medium">

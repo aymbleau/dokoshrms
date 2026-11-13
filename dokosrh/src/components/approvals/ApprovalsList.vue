@@ -369,11 +369,12 @@ async function decide(row, approve) {
 		<div v-else class="overflow-hidden rounded-5 border border-outline-gray-1 bg-surface-white">
 			<div class="overflow-x-auto">
 				<List
-					class="min-w-full text-sm lg:min-w-[76rem]"
+					class="min-w-full text-sm"
 					:columns="{
 						base: ['minmax(0,1fr)'],
-						lg: ['minmax(8rem,1fr)', 'minmax(8rem,1fr)', 'minmax(10rem,1fr)', '5rem', '8rem', '8rem', 'minmax(21rem,auto)'],
+						lg: ['minmax(8rem,1fr)', 'minmax(8rem,1fr)', 'minmax(10rem,1fr)', '5rem', '8rem', '8rem', 'auto'],
 					}"
+					:row-height="56"
 				>
 					<ListHeader>
 						<ListHeaderCell class="lg:hidden">{{ __('Approvals') }}</ListHeaderCell>
@@ -431,7 +432,7 @@ async function decide(row, approve) {
 								</div>
 							</ListCell>
 							<ListCell class="relative z-10 hidden lg:flex">
-								<div class="flex flex-nowrap items-center gap-1.5">
+								<div class="flex flex-wrap items-center gap-1.5">
 									<Button variant="subtle" @click="openDetails(row)"><template #prefix><Eye class="h-4 w-4" /></template>{{ __('View Details') }}</Button>
 									<template v-if="view === 'pending' && row.pending === true">
 										<Button theme="green" variant="subtle" :loading="busy === `${row.doctype}:${row.name}`" @click="decide(row, true)"><template #prefix><Check class="h-4 w-4" /></template>{{ __('Approve') }}</Button>

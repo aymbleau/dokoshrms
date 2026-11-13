@@ -137,13 +137,6 @@ const routes = [
 	},
 
 	{
-		// Preserve links already emitted by the HR dashboard while Task details
-		// move onto the shared record page.
-		path: "/tasks/:name",
-		redirect: (to) => ({ name: "Record", params: { slug: "task", name: to.params.name } }),
-	},
-
-	{
 		// Generic record page.
 		// The slug is the doctype slug, not the raw doctype name.
 		path: "/r/:slug/:name",
@@ -414,10 +407,6 @@ router.beforeEach(async (to) => {
 	if (!session.user || session.user.name === "Guest") {
 		redirectToLogin("/dokosrh" + to.fullPath);
 		return false;
-	}
-
-	if (to.params.slug === "task" && !session.isHR) {
-		return { name: "Home" };
 	}
 
 	if (to.meta?.requiresApprover) {

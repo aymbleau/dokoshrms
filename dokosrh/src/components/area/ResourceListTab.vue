@@ -468,36 +468,7 @@ watch(
 			:description="config.newLabel || __('Create the first record to get started.')" />
 
 		<div v-else class="overflow-hidden rounded-5 border border-outline-gray-1 bg-surface-white">
-			<div class="divide-y divide-outline-gray-1 lg:hidden">
-				<button
-					v-for="row in rows"
-					:key="row.name"
-					type="button"
-					class="block w-full min-w-0 p-4 text-left hover:bg-surface-gray-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-outline-gray-3"
-					@click="openRow(row)"
-				>
-					<span class="flex min-w-0 items-start justify-between gap-3">
-						<span class="min-w-0 break-words font-medium text-ink-gray-9">{{ cellValue(row, columns[0]) || row.name }}</span>
-						<StatusBadge
-							v-if="config.statusField && columns[0]?.key === config.statusField"
-							:status="row[config.statusField]"
-							:doctype="config.doctype"
-						/>
-					</span>
-					<span v-if="columns.length > 1" class="mt-3 grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2">
-						<span v-for="col in columns.slice(1)" :key="col.key" class="flex min-w-0 flex-col gap-0.5">
-							<span class="text-xs text-ink-gray-5">{{ col.label }}</span>
-							<StatusBadge
-								v-if="config.statusField && col.key === config.statusField"
-								:status="row[col.key]"
-								:doctype="config.doctype"
-							/>
-							<span v-else class="break-words text-sm text-ink-gray-8">{{ cellValue(row, col) }}</span>
-						</span>
-					</span>
-				</button>
-			</div>
-			<div class="hidden overflow-x-auto lg:block">
+			<div class="overflow-x-auto">
 				<List
 					class="min-w-max w-full list-row-px-3 text-sm"
 					:columns="columns.map(() => 'minmax(0, 1fr)')"

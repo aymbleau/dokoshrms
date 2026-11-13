@@ -21,9 +21,6 @@
 // silently empty panel, so verify when adding entries.
 
 export const recordViews = {
-	Task: {
-		hero: { subtitle: ["project"], status: "status" },
-	},
 	"Leave Application": {
 		hero: { subtitle: ["employee_name", "leave_type"], status: "status" },
 		figures: [

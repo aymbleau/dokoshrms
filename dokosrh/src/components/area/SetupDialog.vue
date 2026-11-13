@@ -73,16 +73,16 @@ watch(open, (isOpen) => {
 				{{ __("Configure this area.") }}
 			</DialogDescription>
 
-			<div class="flex h-[88vh] max-h-[800px] min-w-0 flex-col overflow-hidden md:flex-row">
+			<div class="flex h-[88vh] max-h-[800px] overflow-hidden">
 				<!-- Left rail -->
 				<nav
-					class="flex max-h-36 w-full shrink-0 flex-col gap-2 overflow-x-auto bg-surface-gray-1 p-3 md:max-h-none md:w-56 md:gap-5 md:overflow-x-hidden md:overflow-y-auto md:p-4 md:px-2"
+					class="flex w-56 shrink-0 flex-col gap-5 bg-surface-gray-1 p-4 px-2"
 					:aria-label="__('Setup sections')"
 				>
 					<span class="text-xl-semibold px-2 text-ink-gray-9">{{
 						setup.title || __("Setup")
 					}}</span>
-					<div class="flex min-w-max flex-row gap-1.5 md:min-w-0 md:flex-col">
+					<div class="flex flex-col gap-1.5">
 						<Button
 							v-for="s in sections"
 							:key="s.key"
@@ -102,14 +102,14 @@ watch(open, (isOpen) => {
 						icon="lucide-x"
 						variant="subtle"
 						:aria-label="__('Close')"
-						class="absolute right-3 top-3 z-10 md:right-5 md:top-5"
+						class="absolute right-5 top-5"
 						@click="close"
 					/>
-					<h2 class="text-xl-semibold px-4 pt-12 pb-4 leading-tight text-ink-gray-9 md:px-12 md:pt-14 md:pb-5 md:text-3xl-semibold">
+					<h2 class="text-3xl-semibold px-12 pt-14 pb-5 leading-none text-ink-gray-9">
 						{{ activeSection?.label }}
 					</h2>
 
-					<div class="min-w-0 flex-1 overflow-y-auto px-4 pb-6 md:px-12">
+					<div class="flex-1 overflow-y-auto px-12 pb-6">
 						<!-- Config master: inline CRUD -->
 						<ConfigMasterList
 							v-if="activeSection?.kind === 'config-master'"
@@ -141,7 +141,7 @@ watch(open, (isOpen) => {
 					<!-- Save bar (Single settings only; config masters save inline) -->
 					<div
 						v-if="activeSection?.kind === 'single'"
-						class="flex justify-end gap-2 border-t border-outline-gray-1 px-4 py-3 md:px-12 md:py-4"
+						class="flex justify-end gap-2 border-t border-outline-gray-1 px-12 py-4"
 					>
 						<Button @click="close">{{ __("Close") }}</Button>
 						<Button

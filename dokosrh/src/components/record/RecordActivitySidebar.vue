@@ -91,12 +91,12 @@ const timeline = computed(() => {
 				<div class="min-w-0 flex-1">
 					<p class="text-xs text-ink-gray-7">
 						<span class="font-medium">{{ item.owner }}</span>
-						<span v-if="item.type === 'comment'" class="ml-1 inline-block">
+						<template v-if="item.type === 'comment'">
 							{{ __("commented") }}
-						</span>
-						<span v-else class="ml-1 inline-block">
+						</template>
+						<template v-else>
 							{{ item.content }}
-						</span>
+						</template>
 					</p>
 					<p class="mt-0.5 text-xs text-ink-gray-4">
 						{{ formatDate(item.creation) }}

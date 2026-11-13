@@ -1,17 +1,17 @@
 <template>
-	<div class="flex flex-col gap-3 lg:flex-row lg:items-center">
+	<div class="flex items-center">
 		<!-- Month Change -->
-		<div class="flex w-full items-center justify-between rounded-md bg-surface-gray-2 sm:w-auto sm:justify-start sm:space-x-0.5">
-			<Button :aria-label="props.viewMode === 'week' ? __('Previous week') : __('Previous month')" icon="lucide-chevron-left" variant="ghost" @click="emit('addToPeriod', -1)" />
-			<span class="min-w-0 flex-1 px-2 text-center text-sm font-medium sm:min-w-36 sm:flex-none sm:text-base">
-				{{ periodLabel }}
+		<div class="flex items-center bg-surface-gray-2 rounded-md space-x-0.5">
+			<Button icon="lucide-chevron-left" variant="ghost" @click="emit('addToMonth', -1)" />
+			<span class="w-32 text-center font-medium text-base">
+				{{ __(props.firstOfMonth.format("MMMM")) }}, {{ firstOfMonth.format("YYYY") }}
 			</span>
-			<Button :aria-label="props.viewMode === 'week' ? __('Next week') : __('Next month')" icon="lucide-chevron-right" variant="ghost" @click="emit('addToPeriod', 1)" />
+			<Button icon="lucide-chevron-right" variant="ghost" @click="emit('addToMonth', 1)" />
 		</div>
 
 		<!-- Filters -->
-		<div v-if="visibleFilters.length" class="grid w-full grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:ml-auto lg:w-auto">
-			<div v-for="[key, value] of visibleFilters" :key="key" class="min-w-0 sm:w-40">
+		<div class="ml-auto space-x-2.5 flex">
+			<div v-for="[key, value] of visibleFilters" :key="key" class="w-40">
 				<FormControl
 					type="combobox"
 					:placeholder="__(toTitleCase(key))"
@@ -22,8 +22,6 @@
 			</div>
 			<Button
 				icon="lucide-x"
-				class="col-span-2 justify-self-end sm:col-span-1"
-				:aria-label="__('Clear filters')"
 				@click="Object.values(filters).forEach((d) => (d.model = null))"
 			/>
 		</div>
@@ -49,25 +47,12 @@ export type FilterField =
 
 const props = defineProps<{
 	firstOfMonth: Dayjs;
-	viewMode?: "month" | "week";
 }>();
 
 const emit = defineEmits<{
-	(e: "addToPeriod", change: number): void;
+	(e: "addToMonth", change: number): void;
 	(e: "updateFilters", newFilters: { [K in FilterField]: string }): void;
 }>();
-
-const periodLabel = computed(() => {
-	if (props.viewMode !== "week")
-		return `${__(props.firstOfMonth.format("MMMM"))}, ${props.firstOfMonth.format("YYYY")}`;
-
-	const end = props.firstOfMonth.add(6, "day");
-	const startLabel = `${props.firstOfMonth.format("D")} ${__(props.firstOfMonth.format("MMMM"))}`;
-	const endLabel = `${end.format("D")} ${__(end.format("MMMM"))}`;
-	return props.firstOfMonth.year() === end.year()
-		? `${startLabel} – ${endLabel}, ${end.format("YYYY")}`
-		: `${startLabel}, ${props.firstOfMonth.format("YYYY")} – ${endLabel}, ${end.format("YYYY")}`;
-});
 
 const filters: {
 	[K in FilterField]: {
