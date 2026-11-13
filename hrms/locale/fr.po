@@ -1376,6 +1376,19 @@ msgstr "Une note de frais doit comporter au moins une ligne."
 msgid "An interview round with the applicant and the people interviewing them. See [Interview](https://docs.frappe.io/hr/interview)."
 msgstr "Un tour d'entretien avec le candidat et les personnes qui l'interrogent. Voir [Entretien](https://docs.frappe.io/hr/interview)."
 
+#: hrms/api/dokosrh.py:725
+msgid "An expense claim awaiting approval cannot be edited."
+msgstr "Une note de frais en attente de validation ne peut pas être modifiée."
+
+#: hrms/api/dokosrh.py:190
+msgid "An expense claim needs at least one line."
+msgstr "Une note de frais doit comporter au moins une ligne."
+
+#. Description of the Onboarding Step 'Schedule an interview'
+#: hrms/recruitment/onboarding_step/create_interview/create_interview.json:5
+msgid "An interview round with the applicant and the people interviewing them. See [Interview](https://docs.frappe.io/hr/interview)."
+msgstr "Un tour d'entretien avec le candidat et les personnes qui l'interrogent. Voir [Entretien](https://docs.frappe.io/hr/interview)."
+
 #: hrms/public/js/utils/index.js:217
 msgid "An unknown error occurred while fetching your geolocation"
 msgstr "Une erreur inconnue est survenue lors de la récupération de votre géolocalisation"
@@ -3589,6 +3602,11 @@ msgstr "La fermeture de cette Offre d'Emploi pour {1} risque de ne pas être con
 msgid "Collaborateur"
 msgstr "Collaborateur"
 
+#: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:263
+#: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:268
+msgid "Collaborateur"
+msgstr "Collaborateur"
+
 #: hrms/hr/page/organizational_chart/organizational_chart.vue:463
 msgid "Collapse"
 msgstr "Réduire"
@@ -4847,15 +4865,6 @@ msgstr "Définissez un quart, affectez-y un employé et enregistrez sa présence
 #: hrms/shift_and_attendance/onboarding_step/create_shift_type/create_shift_type.json:19
 msgid "Define a shift"
 msgstr "Définir un quart"
-
-#. Description of the Onboarding Step 'Track attendance and shifts'
-#: hrms/hr_setup/onboarding_step/complete_shift_and_attendance_onboarding/complete_shift_and_attendance_onboarding.json:5
-msgid "Define a shift, put an employee on it and mark their attendance."
-msgstr "Définissez un quart, affectez-y un employé et enregistrez sa présence."
-
-#: frontend/src/components/FileUploaderView.vue:49
-msgid "Delete Attachment"
-msgstr "Supprimer la pièce jointe"
 
 #: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:287
 #: roster/src/components/ShiftAssignmentDialog.vue:263
@@ -8864,6 +8873,13 @@ msgstr "Le nombre de jours de chaque type de congé qu'un employé reçoit par a
 #: hrms/public/js/setup_wizard.js:47
 msgid "How many employees do you have?"
 msgstr "Combien d'employés avez-vous ?"
+
+#. Description of the Onboarding Step 'Check leave balances'
+#. Description of a report in the Onboarding Step 'Check leave balances'
+#: hrms/leaves/onboarding_step/view_employee_leave_balance/view_employee_leave_balance.json:5
+#: hrms/leaves/onboarding_step/view_employee_leave_balance/view_employee_leave_balance.json:17
+msgid "How much of each leave type every employee has left."
+msgstr "Le solde restant de chaque type de congé pour chaque employé."
 
 #. Description of the Onboarding Step 'Check leave balances'
 #. Description of a report in the Onboarding Step 'Check leave balances'
@@ -19641,10 +19657,6 @@ msgstr "La structure de salaire attribuée {0} pour l'employé {1} n'est pas con
 msgid "The PayFit payroll of {0} has already been generated: {1}"
 msgstr "La paie PayFit de {0} a déjà été générée : {1}"
 
-#: hrms/regional/france/integrations/payfit/absences.py:234
-msgid "The absence starts and ends on a half day; a leave application can only carry one half day"
-msgstr "L'absence commence et se termine à la demi-journée ; une demande de congé ne peut porter qu'une seule demi-journée"
-
 #. Description of the Onboarding Step 'Build an appraisal template'
 #: hrms/performance/onboarding_step/create_appraisal_template/create_appraisal_template.json:5
 msgid "The KRAs and rating criteria for a role, with their weightage. See [Appraisal Template](https://docs.frappe.io/hr/appraisal-template)."
@@ -19835,6 +19847,23 @@ msgstr "Les personnes que vous gérez, avec leur date d'embauche, leur départem
 #: hrms/hr/doctype/feedback_campaign/feedback_campaign.json:34
 msgid "The person being reviewed."
 msgstr "La personne est évaluée."
+
+#: hrms/api/dokosrh.py:910
+msgid "The reimbursement amount must be positive and cannot exceed the outstanding balance."
+msgstr "Le montant du remboursement doit être positif et ne peut pas dépasser le solde restant."
+
+#: hrms/hr/doctype/training_request/training_request.py:55
+msgid "The requested session must be linked to a training programme."
+msgstr "La session demandée doit être liée à un programme de formation."
+
+#: hrms/hr/doctype/training_request/training_request.py:57
+msgid "The requested session must belong to the selected training programme."
+msgstr "La session demandée doit appartenir au programme de formation sélectionné."
+
+#. Description of the Onboarding Step 'Start an appraisal cycle'
+#: hrms/performance/onboarding_step/create_appraisal_cycle/create_appraisal_cycle.json:5
+msgid "The review period, and the employees and templates in it. See [Appraisal Cycle](https://docs.frappe.io/hr/appraisal-cycle)."
+msgstr "La période d'évaluation, avec ses employés et ses modèles. Voir [Cycle d'évaluation](https://docs.frappe.io/hr/appraisal-cycle)."
 
 #: hrms/api/dokosrh.py:910
 msgid "The reimbursement amount must be positive and cannot exceed the outstanding balance."
