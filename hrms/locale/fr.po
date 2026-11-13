@@ -28055,3 +28055,12 @@ msgstr "Formation planifiée"
 
 msgid "Already enrolled"
 msgstr "Déjà inscrit à une session"
+
+msgid "Employee {0} was changed after this transfer ({1}). Create a new transfer instead of cancelling this one."
+msgstr "L'employé {0} a été modifié après ce transfert ({1}). Créez un nouveau transfert au lieu d'annuler celui-ci."
+
+msgid "Cannot cancel the transfer"
+msgstr "Impossible d'annuler le transfert"
+
+msgid "Employee {0} is already used in: {1}. Create a transfer back instead of cancelling this one."
+msgstr "L'employé {0} est déjà utilisé dans : {1}. Créez un transfert de retour au lieu d'annuler celui-ci."
