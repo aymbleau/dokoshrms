@@ -126,6 +126,8 @@ const routes = [
 
 	{
 		path: "/lifecycle/onboarding/:name",
+		// Keep direct links from the HR dashboard and existing bookmarks working.
+		alias: "/onboarding/:name",
 		name: "OnboardingDetail",
 		component: () => import("@/pages/OnboardingDetail.vue"),
 		meta: {
