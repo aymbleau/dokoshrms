@@ -89,12 +89,12 @@ const timeline = computed(() => {
 			<li v-for="item in timeline" :key="item.key" class="flex gap-2.5">
 				<BAvatar :label="item.owner" size="xs" class="mt-0.5 shrink-0" />
 				<div class="min-w-0 flex-1">
-					<p class="flex flex-wrap items-baseline gap-x-1 text-xs text-ink-gray-7">
+					<p class="text-xs text-ink-gray-7">
 						<span class="font-medium">{{ item.owner }}</span>
-						<span v-if="item.type === 'comment'">
+						<span v-if="item.type === 'comment'" class="ml-1 inline-block">
 							{{ __("commented") }}
 						</span>
-						<span v-else>
+						<span v-else class="ml-1 inline-block">
 							{{ item.content }}
 						</span>
 					</p>
