@@ -28182,3 +28182,12 @@ msgstr "Impossible d'annuler le transfert"
 
 msgid "Employee {0} is already used in: {1}. Create a transfer back instead of cancelling this one."
 msgstr "L'employé {0} est déjà utilisé dans : {1}. Créez un transfert de retour au lieu d'annuler celui-ci."
+
+msgid "{0} has no signed document yet."
+msgstr "{0} n'a pas encore de document signé."
+
+msgid "Not Signed"
+msgstr "Non signé"
+
+msgid "The signed document cannot be downloaded from {0}."
+msgstr "Le document signé ne peut pas être téléchargé depuis {0}."
