@@ -9,6 +9,9 @@ Coverage catalog — every identified specificity and where it is guarded.
 "HERE" = a test in this module; otherwise the existing test file that exercises it,
 or "inline // @dokos in <path>" for JS/Vue/HTML behaviour that has no Python test.
 
+Record page
+- Expense claims keep the v5 record sections -> HERE (TestRecordPageExpenseSectionsDokos)
+
 French translations
 - PayFit translations survive catalog merges and the catalog compiles -> HERE (TestFrenchCatalogDokos)
 
@@ -2252,3 +2255,15 @@ class TestFrenchCatalogDokos(unittest.TestCase):
 				["msgfmt", "--check", "-o", "/dev/null", str(path)], capture_output=True, text=True
 			)
 			self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class TestRecordPageExpenseSectionsDokos(unittest.TestCase):
+	"""@dokos: the v5 record page has no separate expense accounting component."""
+
+	def test_expense_claim_uses_record_sections(self):
+		from pathlib import Path
+
+		page = Path(__file__).resolve().parents[2] / "dokosrh/src/pages/RecordPage.vue"
+		source = page.read_text(encoding="utf-8")
+		self.assertIn(":locked-fields=\"doctype === 'Expense Claim' ? ['approval_status'] : []\"", source)
+		self.assertNotIn("ExpenseClaimAccountingDetails", source)
