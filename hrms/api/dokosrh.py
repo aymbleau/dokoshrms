@@ -647,6 +647,7 @@ def get_expense_claim_lines(name: str) -> dict:
 				"expense_type": d.expense_type,
 				"description": d.description,
 				"amount": d.amount,
+				"sanctioned_amount": d.sanctioned_amount,
 				"receipt": receipt_url,
 				"receipt_file": receipt_file,
 			}
@@ -865,9 +866,9 @@ def approve_request(doctype: str, name: str) -> str:
 
 
 @frappe.whitelist()
-def reject_request(doctype: str, name: str) -> str:
+def reject_request(doctype: str, name: str, reason: str | None = None) -> str:
 	"""Reject a pending request (sets the decision status and submits it)."""
-	return _decide_request(doctype, name, approve=False)
+	return _decide_request(doctype, name, approve=False, reason=reason)
 
 
 def _get_expense_claim_for_payment(name: str, lock: bool = False):
@@ -1058,7 +1059,7 @@ def create_attendance_request(
 	return doc.name
 
 
-def _decide_request(doctype: str, name: str, approve: bool) -> str:
+def _decide_request(doctype: str, name: str, approve: bool, reason: str | None = None) -> str:
 	if doctype not in _APPROVABLE_DOCTYPES:
 		frappe.throw(frappe._("Cannot action {0}.").format(doctype))
 
@@ -1104,6 +1105,8 @@ def _decide_request(doctype: str, name: str, approve: bool) -> str:
 			doc.submit()
 		else:
 			doc.save()
+		if doctype == "Expense Claim" and not approve and reason and reason.strip():
+			doc.add_comment("Comment", frappe._("Rejection reason: {0}").format(reason.strip()))
 		return doc.get(field)
 
 	# No decision field (e.g. Attendance Request): approve = submit, reject = cancel/delete.
@@ -3244,6 +3247,18 @@ def get_record_comments(doctype: str, name: str) -> list[dict]:
 def get_record_versions(doctype: str, name: str) -> list[dict]:
 	"""Field-change summaries for an authorized record, without Version read access."""
 	_assert_record_access(doctype, name, "read")
+	meta = frappe.get_meta(doctype)
+	child_metas = {}
+
+	def field_label(fieldname: str, target_meta=None) -> str:
+		if fieldname == "docstatus":
+			return frappe._("Document Status")
+		target_meta = target_meta or meta
+		field = target_meta.get_field(fieldname)
+		if field and field.label:
+			return frappe._(field.label)
+		return frappe._(fieldname.replace("_", " ").capitalize())
+
 	record = frappe.db.get_value(doctype, name, ["creation", "owner"], as_dict=True)
 	versions = frappe.get_all(
 		"Version",
@@ -3268,22 +3283,30 @@ def get_record_versions(doctype: str, name: str) -> list[dict]:
 		fields = []
 		changed = data.get("changed")
 		if isinstance(changed, dict):
-			fields.extend(changed.keys())
+			fields.extend(field_label(fieldname) for fieldname in changed)
 		elif isinstance(changed, list):
-			fields.extend(row[0] for row in changed if isinstance(row, (list, tuple)) and row)
+			fields.extend(
+				field_label(row[0]) for row in changed if isinstance(row, (list, tuple)) and row
+			)
 		for operation, label in (("added", "added"), ("removed", "removed")):
 			rows = data.get(operation)
 			if isinstance(rows, list):
 				fields.extend(
-					f"{row[0]} ({label})"
+					f"{field_label(row[0])} ({frappe._(label)})"
 					for row in rows
 					if isinstance(row, (list, tuple)) and row
 				)
 		for row_change in data.get("row_changed") or []:
 			if not isinstance(row_change, (list, tuple)) or len(row_change) < 4:
 				continue
+			table_field = meta.get_field(row_change[0])
+			child_meta = None
+			if table_field and table_field.options:
+				child_meta = child_metas.setdefault(
+					table_field.options, frappe.get_meta(table_field.options)
+				)
 			fields.extend(
-				f"{row_change[0]} ({change[0]})"
+				f"{field_label(row_change[0])}: {field_label(change[0], child_meta)}"
 				for change in row_change[3]
 				if isinstance(change, (list, tuple)) and change
 			)

@@ -280,6 +280,8 @@ _AREA_FORM_DOCTYPES = frozenset(
 		"Vehicle Service Item",
 		# Lifecycle (Tenure)
 		"Employee Onboarding",
+		# HR task details
+		"Task",
 		"Employee Transfer",
 		"Employee Promotion",
 		"Employee Separation",
