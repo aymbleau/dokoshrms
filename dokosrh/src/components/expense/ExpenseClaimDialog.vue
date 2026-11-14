@@ -265,7 +265,7 @@ defineExpose({ openDraft });
 					<div
 						v-for="(row, idx) in form.expenses"
 						:key="idx"
-						class="grid grid-cols-2 items-end gap-3 rounded-lg border border-outline-gray-2 p-3 md:grid-cols-12"
+						class="grid grid-cols-1 items-end gap-3 rounded-lg border border-outline-gray-2 p-3 sm:grid-cols-2 md:grid-cols-12"
 					>
 						<div class="col-span-1 md:col-span-2">
 							<FormControl
@@ -282,7 +282,7 @@ defineExpose({ openDraft });
 								v-model="row.expense_type"
 							/>
 						</div>
-						<div class="col-span-2 md:col-span-2">
+						<div class="col-span-1 sm:col-span-2 md:col-span-2">
 							<FormControl
 								type="text"
 								:label="__('Description')"
@@ -333,7 +333,7 @@ defineExpose({ openDraft });
 								<X class="h-3 w-3" />
 							</Button>
 						</div>
-						<div class="col-span-2 flex justify-end pb-1 md:col-span-1 md:justify-center">
+						<div class="col-span-1 flex justify-end pb-1 sm:col-span-2 md:col-span-1 md:justify-center">
 							<Button
 								variant="ghost"
 								theme="red"

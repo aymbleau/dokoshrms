@@ -506,9 +506,9 @@ watch(
 			</div>
 
 			<template v-else>
-				<div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+				<div class="grid grid-cols-1 gap-4 xl:grid-cols-3">
 					<!-- The document itself -->
-					<div class="space-y-4 lg:col-span-2">
+					<div class="min-w-0 space-y-4 xl:col-span-2">
 						<RecordSections
 							ref="sectionsRef"
 							:sections="sections"
