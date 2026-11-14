@@ -2260,12 +2260,16 @@ class TestFrenchCatalogDokos(unittest.TestCase):
 
 
 class TestRecordPageExpenseSectionsDokos(unittest.TestCase):
-	"""@dokos: the v5 record page has no separate expense accounting component."""
+	"""@dokos: expense approval status stays locked in the accounting details."""
 
-	def test_expense_claim_uses_record_sections(self):
+	def test_expense_claim_locks_approval_status(self):
 		from pathlib import Path
 
-		page = Path(__file__).resolve().parents[2] / "dokosrh/src/pages/RecordPage.vue"
-		source = page.read_text(encoding="utf-8")
-		self.assertIn(":locked-fields=\"doctype === 'Expense Claim' ? ['approval_status'] : []\"", source)
-		self.assertNotIn("ExpenseClaimAccountingDetails", source)
+		frontend = Path(__file__).resolve().parents[2] / "dokosrh/src"
+		page = (frontend / "pages/RecordPage.vue").read_text(encoding="utf-8")
+		details = (frontend / "components/expense/ExpenseClaimAccountingDetails.vue").read_text(
+			encoding="utf-8"
+		)
+		self.assertIn('<ExpenseClaimAccountingDetails', page)
+		self.assertIn('<RecordSections', details)
+		self.assertIn(":locked-fields=\"['approval_status']\"", details)

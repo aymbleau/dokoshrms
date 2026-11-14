@@ -12,6 +12,7 @@
 import { computed, defineAsyncComponent, ref, watch, onBeforeUnmount, onMounted } from "vue";
 import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
 import { createListResource, createResource, Dialog, toast } from "frappe-ui";
+import { BButton, BIcon } from "dokos-ui";
 import AppBackButton from "@/components/AppBackButton.vue";
 import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import AppEmptyState from "@/components/AppEmptyState.vue";
@@ -32,6 +33,7 @@ import { doctypeFromSlug } from "@/utils/recordRoute";
 import { session } from "@/data/session";
 import OwnExpenseDetail from "@/components/expense/OwnExpenseDetail.vue";
 import ExpenseClaimApprovalDetail from "@/components/expense/ExpenseClaimApprovalDetail.vue";
+import ExpenseClaimAccountingDetails from "@/components/expense/ExpenseClaimAccountingDetails.vue";
 import { errorMessage } from "@/utils/errors";
 
 const ExpenseClaimDialog = defineAsyncComponent(
@@ -57,6 +59,7 @@ const isApprovalRecord = computed(() => approvalDoctypes.includes(doctype.value)
 // pages ask the server for a signature panel.
 const SIGNABLE_DOCTYPES = ["Job Offer", "Employment Contract", "Appointment Letter"];
 const isSignableRecord = computed(() => SIGNABLE_DOCTYPES.includes(doctype.value));
+const isExpenseClaim = computed(() => doctype.value === "Expense Claim");
 
 const editing = ref(null); // section key currently being edited, or null
 const saving = ref(false);
@@ -133,6 +136,7 @@ const isOwnExpense = computed(
 		!!session.employee?.name &&
 		values.value.employee === session.employee.name,
 );
+const isHROwnedExpenseView = computed(() => isExpenseClaim.value && session.isHR && !isOwnExpense.value);
 
 const recordContext = computed(() => ({ ...values.value, name: record.value?.name }));
 
@@ -147,6 +151,7 @@ const heroTitle = computed(() => {
 	}
 	return record.value?.title || __("Record");
 });
+const pageTitle = computed(() => (isExpenseClaim.value ? __("Expense Claim") : heroTitle.value));
 
 const sections = computed(() => {
 	const all = record.value?.sections || [];
@@ -333,33 +338,35 @@ watch(
 				</div>
 			</template>
 		</BHeader>
-		<BHeader v-else-if="usesGenericActivity" :title="heroTitle">
+		<BHeader v-else-if="usesGenericActivity" :title="pageTitle">
 			<template #title>
 				<div class="flex items-center gap-2">
-					<AppBackButton />
+					<AppBackButton
+						v-if="isHROwnedExpenseView"
+						:to="{ name: 'ExpensesAdmin', params: { tab: 'claims' } }"
+						:label="__('Expense claims')"
+					/>
+					<AppBackButton v-else />
 					<AppBreadcrumbs
-						:items="[
-							{
-								label: isApprovalRecord ? __('My Space') : __('HR'),
-								route: { name: isApprovalRecord ? 'Home' : 'HR' },
-							},
-							...(isApprovalRecord
-								? [
-										{
-											label: __('My Approvals'),
-											route: {
-												name: 'Approvals',
-												params: { tab: 'pending' },
-											},
-										},
-								  ]
-								: []),
-							{ label: heroTitle },
-						]"
+						:items="isHROwnedExpenseView
+							? [
+								{ label: __('HR'), route: { name: 'HR' } },
+								{ label: __('Expense claims'), route: { name: 'ExpensesAdmin', params: { tab: 'claims' } } },
+								{ label: record.name },
+							]
+							: [
+								{ label: isApprovalRecord ? __('My Space') : __('HR'), route: { name: isApprovalRecord ? 'Home' : 'HR' } },
+								...(isApprovalRecord ? [{ label: __('My Approvals'), route: { name: 'Approvals', params: { tab: 'pending' } } }] : []),
+								{ label: heroTitle },
+							]"
 					/>
 				</div>
 			</template>
-			<Button v-if="deskUrl && !isApprovalRecord" :link="deskUrl" variant="solid">
+			<Button
+				v-if="deskUrl && !isApprovalRecord"
+				:link="deskUrl"
+				variant="solid"
+			>
 				{{ __("Edit") }}
 			</Button>
 			<Button
@@ -496,7 +503,7 @@ watch(
 				:record="record"
 				:view="view"
 				:values="values"
-				:title="heroTitle"
+				:title="pageTitle"
 			/>
 
 			<RecordFigures
@@ -513,7 +520,7 @@ watch(
 			/>
 
 			<RecordWorkflowActions
-				v-if="!bespokePage && isApprovalRecord"
+				v-if="!bespokePage && isApprovalRecord && !isExpenseClaim"
 				:record="record"
 				:values="values"
 				:reload="refreshExpenseClaim"
@@ -521,8 +528,16 @@ watch(
 			/>
 			<ExpenseClaimApprovalDetail
 				v-if="!bespokePage && doctype === 'Expense Claim' && !isOwnExpense"
+				:key="record.name"
 				:record="record"
 				:values="values"
+			/>
+			<RecordWorkflowActions
+				v-if="!bespokePage && isExpenseClaim && !isOwnExpense"
+				:record="record"
+				:values="values"
+				:reload="refreshExpenseClaim"
+				@edit-expense-claim="onEditExpenseClaim"
 			/>
 
 			<!-- Bespoke page: main content + activity sidebar -->
@@ -556,28 +571,51 @@ watch(
 				<div class="grid grid-cols-1 gap-4 xl:grid-cols-3">
 					<!-- The document itself -->
 					<div class="min-w-0 space-y-4 xl:col-span-2">
-						<RecordSections
-							ref="sectionsRef"
-							:sections="sections"
-							:record="values"
-							:status-field="view.hero?.status || ''"
-							:locked-fields="doctype === 'Expense Claim' ? ['approval_status'] : []"
-							:editable="canEdit"
-							:editing="editing"
-							:saving="saving"
-							:error="saveError"
-							:columns="1"
-							@edit="startEdit"
-							@cancel="cancelEdit"
-							@save="onSectionSave"
-						/>
-
-						<RecordChildTable
-							v-for="table in record.child_tables"
-							:key="table.fieldname"
-							:table="table"
-							:record="values"
-						/>
+						<div v-if="isExpenseClaim" id="expense-claim-accounting-details" class="rounded-lg border border-outline-gray-2 bg-surface-white p-3 sm:p-4">
+							<div class="mb-4 flex items-start gap-3 border-b border-outline-gray-1 pb-4">
+								<BIcon name="lucide-calculator" class="mt-0.5 size-5 shrink-0 text-ink-gray-5" />
+								<div>
+									<h2 class="text-base font-semibold text-ink-gray-9">{{ __("Accounting and other details") }}</h2>
+									<p class="mt-1 text-sm text-ink-gray-5">{{ __("Review payment setup, totals and supporting details.") }}</p>
+								</div>
+							</div>
+								<ExpenseClaimAccountingDetails
+									ref="sectionsRef"
+									:record="record"
+									:values="values"
+									:sections="sections"
+									:editable="canEdit"
+									:editing="editing"
+									:saving="saving"
+									:error="saveError"
+									@edit="startEdit"
+									@cancel="cancelEdit"
+									@save="onSectionSave"
+								/>
+						</div>
+						<template v-else>
+							<RecordSections
+								ref="sectionsRef"
+								:sections="sections"
+								:record="values"
+								:status-field="view.hero?.status || ''"
+								:locked-fields="[]"
+								:editable="canEdit"
+								:editing="editing"
+								:saving="saving"
+								:error="saveError"
+								:columns="1"
+								@edit="startEdit"
+								@cancel="cancelEdit"
+								@save="onSectionSave"
+							/>
+							<RecordChildTable
+								v-for="table in record.child_tables"
+								:key="table.fieldname"
+								:table="table"
+								:record="values"
+							/>
+						</template>
 					</div>
 
 					<!-- Its context -->
