@@ -2248,6 +2248,8 @@ class TestFrenchCatalogDokos(unittest.TestCase):
 		path = Path(__file__).resolve().parents[1] / "locale" / "fr.po"
 		with path.open(encoding="utf-8") as catalog_file:
 			catalog = read_po(catalog_file)
+		for msgid in ("PayFit", "Payload", "Payroll {0}", "Shifts", "Skipped", "Total Credit"):
+			self.assertTrue(catalog.get(msgid) and catalog.get(msgid).string, msgid)
 		self.assertEqual(catalog.get("PayFit").string, "PayFit")
 		self.assertEqual(catalog.get("Absence type {0}").string, "Type d'absence {0}")
 		if shutil.which("msgfmt"):

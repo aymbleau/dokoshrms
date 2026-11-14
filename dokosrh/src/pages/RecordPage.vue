@@ -23,6 +23,7 @@ import RecordFigures from "@/components/record/RecordFigures.vue";
 import RecordHero from "@/components/record/RecordHero.vue";
 import RecordRelatedPanel from "@/components/record/RecordRelatedPanel.vue";
 import RecordSections from "@/components/record/RecordSections.vue";
+import RecordSignature from "@/components/record/RecordSignature.vue";
 import RecordWorkflowActions from "@/components/record/RecordWorkflowActions.vue";
 import { fetchRecord, recordFigures, recordResource, saveRecord } from "@/data/record";
 import { areaOfDoctype } from "@/data/palette";
@@ -45,8 +46,17 @@ const name = computed(() => route.params.name);
 const record = computed(() => recordResource.data || null);
 const view = computed(() => (doctype.value ? recordView(doctype.value) : {}));
 const areaKey = computed(() => (doctype.value ? areaOfDoctype[doctype.value] || null : null));
-const approvalDoctypes = ["Leave Application", "Expense Claim", "Shift Request", "Attendance Request"];
+const approvalDoctypes = [
+	"Leave Application",
+	"Expense Claim",
+	"Shift Request",
+	"Attendance Request",
+];
 const isApprovalRecord = computed(() => approvalDoctypes.includes(doctype.value));
+// Mirror of SIGNABLE_DOCTYPES in hrms/integrations/esignature.py: only these
+// pages ask the server for a signature panel.
+const SIGNABLE_DOCTYPES = ["Job Offer", "Employment Contract", "Appointment Letter"];
+const isSignableRecord = computed(() => SIGNABLE_DOCTYPES.includes(doctype.value));
 
 const editing = ref(null); // section key currently being edited, or null
 const saving = ref(false);
@@ -189,7 +199,8 @@ async function runFeedbackCampaignMethod(method) {
 		});
 
 		if (method === "get_results") {
-			campaignResults.value = response?.message ?? response?.data?.message ?? response?.data ?? response;
+			campaignResults.value =
+				response?.message ?? response?.data?.message ?? response?.data ?? response;
 			showCampaignResults.value = true;
 			return;
 		}
@@ -328,8 +339,21 @@ watch(
 					<AppBackButton />
 					<AppBreadcrumbs
 						:items="[
-							{ label: isApprovalRecord ? __('My Space') : __('HR'), route: { name: isApprovalRecord ? 'Home' : 'HR' } },
-							...(isApprovalRecord ? [{ label: __('My Approvals'), route: { name: 'Approvals', params: { tab: 'pending' } } }] : []),
+							{
+								label: isApprovalRecord ? __('My Space') : __('HR'),
+								route: { name: isApprovalRecord ? 'Home' : 'HR' },
+							},
+							...(isApprovalRecord
+								? [
+										{
+											label: __('My Approvals'),
+											route: {
+												name: 'Approvals',
+												params: { tab: 'pending' },
+											},
+										},
+								  ]
+								: []),
 							{ label: heroTitle },
 						]"
 					/>
@@ -368,8 +392,11 @@ watch(
 			<template #default>
 				<div v-if="campaignResults" class="space-y-4">
 					<p class="text-sm text-ink-gray-6">
-						{{ __("Responses received") }}: {{ campaignResults.received }} / {{ campaignResults.expected }}
-						<span v-if="campaignResults.is_anonymous" class="ml-2">{{ __("Anonymous results") }}</span>
+						{{ __("Responses received") }}: {{ campaignResults.received }} /
+						{{ campaignResults.expected }}
+						<span v-if="campaignResults.is_anonymous" class="ml-2">{{
+							__("Anonymous results")
+						}}</span>
 					</p>
 					<div class="overflow-x-auto rounded-5 border border-outline-gray-1">
 						<table class="w-full text-sm">
@@ -378,20 +405,40 @@ watch(
 									<th class="px-3 py-2">{{ __("Relationship") }}</th>
 									<th class="px-3 py-2 text-right">{{ __("Responses") }}</th>
 									<th class="px-3 py-2 text-right">{{ __("Average score") }}</th>
-									<th v-if="!campaignResults.is_anonymous" class="px-3 py-2">{{ __("Reviewers") }}</th>
+									<th v-if="!campaignResults.is_anonymous" class="px-3 py-2">
+										{{ __("Reviewers") }}
+									</th>
 								</tr>
 							</thead>
 							<tbody class="divide-y divide-outline-gray-1">
-								<tr v-for="result in campaignResults.results" :key="result.relationship">
+								<tr
+									v-for="result in campaignResults.results"
+									:key="result.relationship"
+								>
 									<td class="px-3 py-2">{{ result.relationship }}</td>
-									<td class="px-3 py-2 text-right tabular-nums">{{ result.responses }}</td>
-									<td class="px-3 py-2 text-right tabular-nums">{{ result.average_score }}</td>
+									<td class="px-3 py-2 text-right tabular-nums">
+										{{ result.responses }}
+									</td>
+									<td class="px-3 py-2 text-right tabular-nums">
+										{{ result.average_score }}
+									</td>
 									<td v-if="!campaignResults.is_anonymous" class="px-3 py-2">
-										{{ result.reviewers.map((reviewer) => reviewer.reviewer_name || reviewer.reviewer).join(', ') }}
+										{{
+											result.reviewers
+												.map(
+													(reviewer) =>
+														reviewer.reviewer_name ||
+														reviewer.reviewer,
+												)
+												.join(", ")
+										}}
 									</td>
 								</tr>
 								<tr v-if="!campaignResults.results?.length">
-									<td :colspan="campaignResults.is_anonymous ? 3 : 4" class="px-3 py-6 text-center text-ink-gray-5">
+									<td
+										:colspan="campaignResults.is_anonymous ? 3 : 4"
+										class="px-3 py-6 text-center text-ink-gray-5"
+									>
 										{{ __("No submitted feedback yet") }}
 									</td>
 								</tr>
@@ -547,6 +594,12 @@ watch(
 							:record="record"
 							:values="values"
 							@refresh="onBespokePanelRefresh"
+						/>
+
+						<RecordSignature
+							v-if="isSignableRecord && !record.participant_view"
+							:doctype="doctype"
+							:name="record.name"
 						/>
 
 						<RecordRelatedPanel

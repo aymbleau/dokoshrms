@@ -23663,6 +23663,60 @@ msgstr "Aucun"
 msgid "Other Reports"
 msgstr "Autres rapports"
 
+#: dokosrh/src/data/sidebar.js:27
+msgid "My Planning"
+msgstr "Mon planning"
+
+#: dokosrh/src/components/planning/EmployeePlanning.vue:12
+msgid "Congés et shifts"
+msgstr "Congés et quarts"
+
+#: dokosrh/src/data/areas/expenses.js
+msgid "Awaiting validation"
+msgstr "En attente de validation"
+
+#: hrms/setup.py
+msgid "Pending Approval"
+msgstr "En attente d'approbation"
+
+#: hrms/hr_setup/module_onboarding/hr_onboarding/hr_onboarding.json
+msgid "Get to know Frappe HR"
+msgstr "Découvrir les RH"
+
+#: hrms/recruitment/sidebar/recruitment/recruitment.json
+#: hrms/tenure/sidebar/tenure/tenure.json
+msgid "Templates"
+msgstr "Modèles"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.json
+msgid "API Key"
+msgstr "Clé API"
+
+#: hrms/hr/doctype/attendance_request/attendance_warnings.html:18
+msgid "Skip"
+msgstr "Ignorer"
+
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgid "Weekly Off"
+msgstr "Repos hebdomadaire"
+
+#: hrms/hr/doctype/job_offer/job_offer.json
+msgid "Print Format"
+msgstr "Format d'impression"
+
+#: hrms/hr/doctype/job_offer/job_offer.js:235
+msgid "Regards,"
+msgstr "Cordialement,"
+
+msgid "{0} has no signed document yet."
+msgstr "{0} n'a pas encore de document signé."
+
+msgid "Not Signed"
+msgstr "Non signé"
+
+msgid "The signed document cannot be downloaded from {0}."
+msgstr "Le document signé ne peut pas être téléchargé depuis {0}."
+
 #. Label of a Workspace Sidebar Item
 #: hrms/hr/doctype/payfit_connection/payfit_connection.js:37
 #: hrms/workspace_sidebar/hr_setup.json

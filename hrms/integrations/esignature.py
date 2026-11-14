@@ -21,7 +21,7 @@ from frappe import _
 SIGNABLE_DOCTYPES = {
 	"Job Offer": "applicant_email",
 	"Employment Contract": None,
-	"Appointment Letter": None,
+	"Appointment Letter": "applicant_email",
 }
 
 # ESignature Settings offers "DocuSign" / "Adobe"; ESignature Envelope offers
@@ -31,6 +31,10 @@ PROVIDER_BY_SETTING = {
 	"DocuSign": "DocuSign",
 	"Adobe": "Adobe Sign",
 }
+
+
+# Envelope statuses that mean the provider holds a signed copy.
+SIGNED_STATUSES = ("Signed", "Completed")
 
 
 def is_available() -> bool:
@@ -60,8 +64,7 @@ def send_for_signature(doctype: str, name: str, signers: list | str | None = Non
 
 	# The caller must be allowed to read the source document, and to create the
 	# envelope that will carry it.
-	if not frappe.has_permission(doctype, ptype="read", doc=name):
-		raise frappe.PermissionError
+	_check_read_permission(doctype, name)
 	if not frappe.has_permission("ESignature Envelope", ptype="create"):
 		raise frappe.PermissionError
 
@@ -128,17 +131,88 @@ def get_envelope(doctype: str, name: str) -> dict | None:
 	if not is_available() or doctype not in SIGNABLE_DOCTYPES:
 		return None
 
+	_check_read_permission(doctype, name)
+	return _latest_envelope(doctype, name)
+
+
+@frappe.whitelist()
+def get_signature_status(doctype: str, name: str) -> dict:
+	"""What the signature panel of a record page shows.
+
+	``eligible`` is false when the panel must not show at all: the app is absent,
+	the doctype cannot be signed, or there is no envelope yet and the user cannot
+	create one. A user who cannot read the document gets a PermissionError.
+	"""
+	if not is_available() or doctype not in SIGNABLE_DOCTYPES:
+		return {"eligible": False, "envelope": None}
+
+	_check_read_permission(doctype, name)
+	envelope = _latest_envelope(doctype, name)
+	can_send = False
+	if frappe.has_permission("ESignature Envelope", ptype="create"):
+		can_send = True
+	return {"eligible": bool(envelope) or can_send, "envelope": envelope}
+
+
+@frappe.whitelist()
+def resolve_default_signer(doctype: str, name: str) -> dict | None:
+	"""The signer proposed for an HR document: the applicant or the employee.
+
+	The email comes from the document the user can already read, so this never
+	exposes the contact details of someone outside the user's scope.
+	"""
+	if doctype not in SIGNABLE_DOCTYPES:
+		raise frappe.PermissionError
+
+	_check_read_permission(doctype, name)
+	signers = _resolve_signers(frappe.get_doc(doctype, name), None)
+	return signers[0] if signers else None
+
+
+@frappe.whitelist(methods=["GET"])
+def download_signed_document(doctype: str, name: str) -> None:
+	"""Stream the signed copy of an HR document, fetched from the provider."""
+	if not is_available() or doctype not in SIGNABLE_DOCTYPES:
+		raise frappe.PermissionError
+
+	_check_read_permission(doctype, name)
+	envelope = _latest_envelope(doctype, name, statuses=SIGNED_STATUSES)
+	if not envelope:
+		frappe.throw(
+			_("{0} has no signed document yet.").format(frappe.bold(name)),
+			frappe.DoesNotExistError,
+			title=_("Not Signed"),
+		)
+
+	# The read permission on the HR document is the gate: envelopes themselves are
+	# readable by System Managers only, so the provider call runs without it.
+	envelope_doc = frappe.get_doc("ESignature Envelope", envelope.name)
+	if not envelope_doc.get_provider_processor():
+		frappe.throw(
+			_("The signed document cannot be downloaded from {0}.").format(envelope_doc.provider),
+			title=_("Not Available"),
+		)
+	envelope_doc.get_signed_envelope()
+
+
+def _check_read_permission(doctype: str, name: str) -> None:
 	if not frappe.has_permission(doctype, ptype="read", doc=name):
 		raise frappe.PermissionError
 
-	envelope = frappe.db.get_value(
+
+def _latest_envelope(doctype: str, name: str, statuses: tuple | None = None) -> dict | None:
+	"""The most recent envelope of a document, optionally limited to some statuses."""
+	filters = {"reference_doctype": doctype, "reference_docname": name}
+	if statuses:
+		filters["status"] = ("in", list(statuses))
+
+	return frappe.db.get_value(
 		"ESignature Envelope",
-		{"reference_doctype": doctype, "reference_docname": name},
+		filters,
 		["name", "status", "provider", "provider_status"],
 		as_dict=True,
 		order_by="creation desc",
 	)
-	return envelope
 
 
 def _attached_files(doctype: str, name: str) -> list[str]:
