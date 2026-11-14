@@ -148,7 +148,9 @@ def get_signature_status(doctype: str, name: str) -> dict:
 
 	_check_read_permission(doctype, name)
 	envelope = _latest_envelope(doctype, name)
-	can_send = bool(frappe.has_permission("ESignature Envelope", ptype="create"))
+	can_send = False
+	if frappe.has_permission("ESignature Envelope", ptype="create"):
+		can_send = True
 	return {"eligible": bool(envelope) or can_send, "envelope": envelope}
 
 
