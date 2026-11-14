@@ -7936,7 +7936,6 @@ msgstr "Fraction du salaire quotidien par jour de congés"
 #. Description of the 'Fraction of Daily Salary per Leave' (Float) field in
 #. DocType 'Leave Type'
 #: hrms/hr/doctype/leave_type/leave_type.json:213
-#, python-format
 msgid "Fraction of one day's salary that is paid for each day of this leave. For example, 0.60 pays 60% of the daily salary for a leave day, and the remaining 40% is deducted as Leave Without Pay. Enter 1 for fully paid and 0 for fully unpaid."
 msgstr "Fraction du salaire journalier versée pour chaque jour de congé. Par exemple, 0,60 correspond à 60 % du salaire journalier, les 40 % restants étant déduits au titre du congé sans solde. Saisissez 1 pour un congé entièrement rémunéré et 0 pour un congé sans solde."
 
