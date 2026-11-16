@@ -449,6 +449,7 @@ cash_flow_forecast_providers = ["hrms.hr.cash_flow.get_providers"]
 
 company_data_to_be_ignored = [
 	"Salary Component Account",
+	"Expense Claim Account",
 	"Salary Structure",
 	"Salary Structure Assignment",
 	"Payroll Period",
