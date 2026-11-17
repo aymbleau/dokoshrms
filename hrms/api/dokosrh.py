@@ -61,6 +61,10 @@ from hrms.api.security_utils import (
 	_session_employee,
 	_visible_employee_names,
 )
+from hrms.hr.doctype.training_request.training_request import (
+	decide as decide_training_request,
+	get_awaiting_decision as get_training_requests_awaiting_decision,
+)
 from hrms.integrations import lms
 
 
@@ -1060,6 +1064,9 @@ def create_attendance_request(
 
 
 def _decide_request(doctype: str, name: str, approve: bool, reason: str | None = None) -> str:
+	if doctype == "Training Request":
+		return decide_training_request(name, approve, reason)
+
 	if doctype not in _APPROVABLE_DOCTYPES:
 		frappe.throw(frappe._("Cannot action {0}.").format(doctype))
 
@@ -1444,6 +1451,21 @@ def get_approvals_inbox(include_history: bool = False) -> list[dict]:
 		)
 	except Exception:
 		pass
+
+	for row in get_training_requests_awaiting_decision(user):
+		items.append(
+			{
+				"doctype": "Training Request",
+				"name": row.name,
+				"employee": row.employee,
+				"employee_name": row.employee_name,
+				"title": row.training_program or row.linked_skill or row.training_need,
+				"status": "Open",
+				"creation": row.creation,
+				"route": f"/app/training-request/{row.name}",
+				**({"pending": True} if include_history else {}),
+			}
+		)
 
 	if include_history:
 		items.extend(_approvals_history(employee, user))
