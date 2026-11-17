@@ -1,19 +1,19 @@
 {
  "actions": [],
+ "allow_import": 1,
  "allow_rename": 1,
  "autoname": "field:document_type",
- "creation": "2026-07-28 09:00:00.000000",
- "description": "A kind of document held in the employee vault, and the rules that apply to it.",
+ "creation": "2018-05-15 07:13:28.620570",
  "doctype": "DocType",
+ "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
   "document_type",
-  "side",
-  "column_break_rules",
-  "is_mandatory",
+  "is_required",
+  "column_break_flags",
+  "has_number",
   "has_expiry",
-  "retention_months",
-  "section_description",
+  "description_section",
   "description"
  ],
  "fields": [
@@ -26,45 +26,30 @@
    "unique": 1
   },
   {
-   "default": "Employee",
-   "description": "Employee documents are supplied by the employee; Employer documents are produced by the company.",
-   "fieldname": "side",
-   "fieldtype": "Select",
+   "default": "0",
+   "fieldname": "is_required",
+   "fieldtype": "Check",
    "in_list_view": 1,
-   "in_standard_filter": 1,
-   "label": "Side",
-   "options": "Employee\nEmployer",
-   "reqd": 1
+   "label": "Required from Every Employee"
   },
   {
-   "fieldname": "column_break_rules",
+   "fieldname": "column_break_flags",
    "fieldtype": "Column Break"
   },
   {
    "default": "0",
-   "description": "Mandatory documents are reported as missing until supplied.",
-   "fieldname": "is_mandatory",
+   "fieldname": "has_number",
    "fieldtype": "Check",
-   "in_list_view": 1,
-   "label": "Mandatory"
+   "label": "Has a Number"
   },
   {
    "default": "0",
-   "description": "Documents that expire are reported ahead of their end of validity.",
    "fieldname": "has_expiry",
    "fieldtype": "Check",
-   "in_list_view": 1,
-   "label": "Has Expiry"
+   "label": "Has an Expiry Date"
   },
   {
-   "description": "How long the document must be kept after the employee leaves. Informational.",
-   "fieldname": "retention_months",
-   "fieldtype": "Int",
-   "label": "Retention (months)",
-   "non_negative": 1
-  },
-  {
-   "fieldname": "section_description",
+   "fieldname": "description_section",
    "fieldtype": "Section Break"
   },
   {
@@ -73,8 +58,10 @@
    "label": "Description"
   }
  ],
+ "icon": "id-card",
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-07-28 09:00:00.000000",
+ "modified": "2026-11-09 18:01:01.453884",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Employee Document Type",
@@ -105,8 +92,15 @@
    "write": 1
   },
   {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
    "read": 1,
-   "role": "HR User"
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "write": 1
   },
   {
    "read": 1,
@@ -115,8 +109,8 @@
  ],
  "quick_entry": 1,
  "row_format": "Dynamic",
- "sort_field": "document_type",
- "sort_order": "ASC",
+ "sort_field": "creation",
+ "sort_order": "DESC",
  "states": [],
  "track_changes": 1
 }
