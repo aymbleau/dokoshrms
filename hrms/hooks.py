@@ -173,10 +173,12 @@ permission_query_conditions = {
 	"Employee Document": "hrms.hr.doctype.employee_document.employee_document.get_permission_query_conditions",
 	"Department": "hrms.api.permissions.get_department_permission_query_conditions",
 	"Company": "hrms.api.permissions.get_company_permission_query_conditions",
+	"Training Request": "hrms.hr.doctype.training_request.training_request.get_permission_query_conditions",
 }
 
 has_permission = {
 	"Employee Document": "hrms.hr.doctype.employee_document.employee_document.has_permission",
+	"Training Request": "hrms.hr.doctype.training_request.training_request.has_permission",
 }
 
 # DocType Class

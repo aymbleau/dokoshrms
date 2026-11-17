@@ -63,6 +63,9 @@ const typeOptions = computed(() => [
 		? [{ label: __("Expense Claims"), value: "Expense Claim" }]
 		: []),
 	{ label: __("Leave Applications"), value: "Leave Application" },
+	...((approvalsInbox.data || []).some((row) => row.doctype === "Training Request")
+		? [{ label: __("Training Requests"), value: "Training Request" }]
+		: []),
 ]);
 
 // all | pending | Approved | Rejected | Cancelled — the validation DECISION.
