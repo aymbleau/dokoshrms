@@ -9,12 +9,10 @@
  "engine": "InnoDB",
  "field_order": [
   "document_type",
-  "side",
   "is_required",
   "column_break_flags",
   "has_number",
   "has_expiry",
-  "retention_months",
   "description_section",
   "description"
  ],
@@ -28,23 +26,11 @@
    "unique": 1
   },
   {
-   "default": "Employee",
-   "description": "Employee documents are supplied by the employee; Employer documents are produced by the company.",
-   "fieldname": "side",
-   "fieldtype": "Select",
-   "in_list_view": 1,
-   "in_standard_filter": 1,
-   "label": "Side",
-   "options": "Employee\nEmployer",
-   "reqd": 1
-  },
-  {
    "default": "0",
    "fieldname": "is_required",
    "fieldtype": "Check",
    "in_list_view": 1,
-   "label": "Required from Every Employee",
-   "description": "Required documents are reported as missing until supplied."
+   "label": "Required from Every Employee"
   },
   {
    "fieldname": "column_break_flags",
@@ -60,16 +46,7 @@
    "default": "0",
    "fieldname": "has_expiry",
    "fieldtype": "Check",
-   "label": "Has an Expiry Date",
-   "in_list_view": 1,
-   "description": "Documents that expire are reported ahead of their end of validity."
-  },
-  {
-   "description": "How long the document must be kept after the employee leaves. Informational.",
-   "fieldname": "retention_months",
-   "fieldtype": "Int",
-   "label": "Retention (months)",
-   "non_negative": 1
+   "label": "Has an Expiry Date"
   },
   {
    "fieldname": "description_section",
@@ -84,7 +61,7 @@
  "icon": "id-card",
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-18 12:00:00.000000",
+ "modified": "2026-11-09 18:01:01.453884",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Employee Document Type",
@@ -135,6 +112,5 @@
  "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
- "track_changes": 1,
- "description": "A kind of document held in the employee vault, and the rules that apply to it."
+ "track_changes": 1
 }
