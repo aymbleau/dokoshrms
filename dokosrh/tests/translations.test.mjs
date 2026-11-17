@@ -79,3 +79,50 @@ test("dates follow the account language, preserving empty and invalid values", (
   assert.equal(vm.runInContext('formatDate("")', context), "");
   assert.equal(vm.runInContext('formatDate("invalid")', context), "invalid");
 });
+
+test("my training labels follow the translations loaded after the module", () => {
+  let resource;
+  const context = vm.createContext({
+    window: {},
+    shallowRef,
+    createResource: (options) => {
+      if (options.url === "hrms.api.dokosrh.get_translations")
+        resource = options;
+      return options;
+    },
+  });
+  const code = source("translation.js")
+    .replace(/^import .*;$/gm, "")
+    .replace("export default function", "function")
+    .replaceAll("export ", "");
+  vm.runInContext(
+    code + "\ntranslationPlugin({ config: { globalProperties: {} } });",
+    context,
+  );
+  // The area module is evaluated BEFORE the translations arrive (direct URL load).
+  vm.runInContext(
+    "var __ = window.__;\n" +
+      source("data/areas/employeeTraining.js")
+        .replace(/^import .*;$/gm, "")
+        .replace("export const", "var"),
+    context,
+  );
+  const labels = computed(() =>
+    vm.runInContext(
+      "[employeeTrainingArea.label, employeeTrainingArea.header.eyebrow, ...employeeTrainingArea.summary.widgets.flatMap(w => [w.label, w.description])]",
+      context,
+    ),
+  );
+  assert.equal(labels.value[0], "My Training");
+  assert.equal(labels.value[2], "This year");
+  const translations = {
+    "My Training": "Ma formation",
+    "This year": "Cette année",
+    "pending evaluations": "évaluations en attente",
+  };
+  resource.transform(translations);
+  assert.equal(labels.value[0], "Ma formation");
+  assert.equal(labels.value[1], "Ma formation");
+  assert.equal(labels.value[2], "Cette année");
+  assert.ok(labels.value.includes("évaluations en attente"));
+});
