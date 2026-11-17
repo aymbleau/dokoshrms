@@ -91,7 +91,7 @@
   },
   {
    "default": "Open",
-   "description": "Only HR can move a request out of Open — an employee must not approve their own.",
+   "description": "Only the employee's manager (or HR) can move a request out of Open — an employee must not approve their own.",
    "fieldname": "status",
    "fieldtype": "Select",
    "in_list_view": 1,
@@ -132,12 +132,12 @@
    "options": "Training Program"
   },
   {
-    "description": "The upcoming session requested by the employee.",
-    "fieldname": "training_event",
-    "fieldtype": "Link",
-    "in_list_view": 1,
-    "label": "Requested Session",
-    "options": "Training Event"
+   "description": "The upcoming session requested by the employee.",
+   "fieldname": "training_event",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Requested Session",
+   "options": "Training Event"
   },
   {
    "fieldname": "column_break_need",
@@ -246,6 +246,10 @@
    "role": "Employee",
    "share": 1,
    "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Employee"
   },
   {
    "permlevel": 1,
