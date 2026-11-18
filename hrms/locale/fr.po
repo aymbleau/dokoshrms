@@ -19361,7 +19361,7 @@ msgstr "Les gains des heures supplémentaires seront comptabilisés sous ce comp
 #: hrms/payroll/doctype/salary_component/salary_component.json:240
 #: hrms/setup.py:327
 msgid "Overview"
-msgstr "Aperçu"
+msgstr "Vue d'ensemble"
 
 #: hrms/setup.py:333
 msgid "Overview HTML"
@@ -19870,7 +19870,7 @@ msgstr "Référence du paiement"
 #. Benefit Ledger'
 #: hrms/payroll/doctype/employee_benefit_ledger/employee_benefit_ledger.json:54
 msgid "Payout"
-msgstr "Paiement"
+msgstr "Versement"
 
 #. Label of the payout_method (Select) field in DocType 'Salary Component'
 #: hrms/payroll/doctype/salary_component/salary_component.json:286
