@@ -29,6 +29,14 @@ const requestName = computed(() => props.record?.name);
 const canWrite = computed(() => !!props.record?.permissions?.write);
 const isOpen = computed(() => props.values?.status === "Open");
 
+// Only the employee's manager (or HR) may approve or reject; the server decides.
+const decisionRights = createResource({
+	url: "hrms.hr.doctype.training_request.training_request.can_decide_request",
+	params: { name: props.record?.name },
+	auto: !!props.record?.name,
+});
+const canDecide = computed(() => isOpen.value && !!decisionRights.data);
+
 const employeeResource = createListResource({
 	doctype: "Employee",
 	fields: ["employee_name", "image"],
@@ -97,14 +105,15 @@ async function saveStatus() {
 	}
 }
 
-const setStatusResource = createResource({ url: "frappe.client.set_value" });
+const setStatusResource = createResource({
+	url: "hrms.hr.doctype.training_request.training_request.decide",
+});
 
 async function setStatus(status) {
 	try {
 		await setStatusResource.submit({
-			doctype: "Training Request",
 			name: requestName.value,
-			fieldname: { status },
+			approve: status === "Approved" ? 1 : 0,
 		});
 		toast.success(__("Request {0}", [__(status)]));
 		emit("refresh");
@@ -217,7 +226,7 @@ function eventTime(value) {
 				</div>
 				<div class="flex shrink-0 items-center gap-2">
 					<Button
-						v-if="isOpen && canWrite"
+						v-if="canDecide"
 						variant="solid"
 						size="sm"
 						:loading="setStatusResource.loading"
@@ -226,7 +235,7 @@ function eventTime(value) {
 						{{ __("Approve") }}
 					</Button>
 					<Button
-						v-if="isOpen && canWrite"
+						v-if="canDecide"
 						size="sm"
 						:loading="setStatusResource.loading"
 						@click="setStatus('Rejected')"
