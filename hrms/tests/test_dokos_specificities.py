@@ -2248,9 +2248,11 @@ class TestFrenchCatalogDokos(unittest.TestCase):
 		path = Path(__file__).resolve().parents[1] / "locale" / "fr.po"
 		with path.open(encoding="utf-8") as catalog_file:
 			catalog = read_po(catalog_file)
-		for msgid in ("PayFit", "Payload", "Payroll {0}", "Shifts", "Skipped", "Total Credit"):
+		# Strings already in the frappe/erpnext catalogs are left out of the hrms POT
+		# (`ignore_translatable_strings_from`), so only check strings owned by hrms.
+		for msgid in ("Fetch Employees from PayFit", "Load Accounts from PayFit", "Shifts"):
 			self.assertTrue(catalog.get(msgid) and catalog.get(msgid).string, msgid)
-		self.assertEqual(catalog.get("PayFit").string, "PayFit")
+		self.assertEqual(catalog.get("Connected to PayFit").string, "Connecté à PayFit")
 		self.assertEqual(catalog.get("Absence type {0}").string, "Type d'absence {0}")
 		if shutil.which("msgfmt"):
 			result = subprocess.run(
