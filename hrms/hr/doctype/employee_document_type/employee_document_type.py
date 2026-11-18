@@ -19,6 +19,8 @@ class EmployeeDocumentType(Document):
 		has_expiry: DF.Check
 		has_number: DF.Check
 		is_required: DF.Check
+		retention_months: DF.Int
+		side: DF.Literal["Employee", "Employer"]
 	# end: auto-generated types
 
 	pass

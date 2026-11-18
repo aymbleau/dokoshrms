@@ -760,26 +760,27 @@ def make_fixtures():
 			"level": 5,
 			"description": frappe._("Recognised reference who defines the practice."),
 		},
-		# Employee Document Type — the two sides of the employee vault. Mandatory and
+		# Employee Document Type — the two sides of the employee vault. Required and
 		# expiring flags drive the "missing documents" and "expiring soon" reporting.
 		{
 			"doctype": "Employee Document Type",
 			"document_type": frappe._("Identity Document"),
 			"side": "Employee",
-			"is_mandatory": 1,
+			"has_number": 1,
+			"is_required": 1,
 			"has_expiry": 1,
 		},
 		{
 			"doctype": "Employee Document Type",
 			"document_type": frappe._("Proof of Address"),
 			"side": "Employee",
-			"is_mandatory": 1,
+			"is_required": 1,
 		},
 		{
 			"doctype": "Employee Document Type",
 			"document_type": frappe._("Bank Details"),
 			"side": "Employee",
-			"is_mandatory": 1,
+			"is_required": 1,
 		},
 		{
 			"doctype": "Employee Document Type",
@@ -790,13 +791,14 @@ def make_fixtures():
 			"doctype": "Employee Document Type",
 			"document_type": frappe._("Work Permit"),
 			"side": "Employee",
+			"has_number": 1,
 			"has_expiry": 1,
 		},
 		{
 			"doctype": "Employee Document Type",
 			"document_type": frappe._("Employment Contract"),
 			"side": "Employer",
-			"is_mandatory": 1,
+			"is_required": 1,
 		},
 		{
 			"doctype": "Employee Document Type",

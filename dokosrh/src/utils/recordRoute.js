@@ -39,7 +39,7 @@ export const RECORD_DOCTYPES = [
 	// People
 	"Department",
 	"Designation",
-	"Employee Document",
+	"Employee Vault Document",
 	"Employment Contract",
 	// Recruitment
 	"Job Requisition",

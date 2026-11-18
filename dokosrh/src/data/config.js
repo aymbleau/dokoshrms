@@ -229,13 +229,6 @@ export const configCategories = [
 				kind: "config-master",
 				doctype: "Employee Document Type",
 			},
-			{
-				key: "id-document-type",
-				label: __("Documents d'identité"),
-				description: __("Pièces d'identité (passeport, CNI…)."),
-				kind: "config-master",
-				doctype: "Identification Document Type",
-			},
 		],
 	},
 	{

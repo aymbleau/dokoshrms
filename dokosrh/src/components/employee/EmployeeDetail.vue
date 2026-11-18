@@ -208,7 +208,7 @@ const missingDocs = computed(() => docsPayload.value?.missing || []);
 const bySide = (side) => documents.value.filter((d) => d.side === side);
 
 const documentRoute = (doc) =>
-	hasDetailPage("Employee Document") ? detailRoute("Employee Document", doc.name) : null;
+	hasDetailPage("Employee Vault Document") ? detailRoute("Employee Vault Document", doc.name) : null;
 
 const EXPIRY_WARNING_DAYS = 60;
 function expiryState(doc) {
