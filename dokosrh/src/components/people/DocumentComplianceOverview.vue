@@ -339,7 +339,7 @@ function loadAllDocuments() {
  */
 const remindResource = createResource({
 	url:
-		"hrms.hr.doctype.employee_document.employee_document.remind_missing_document",
+		"hrms.hr.doctype.employee_vault_document.employee_vault_document.remind_missing_document",
 });
 
 const reminding = ref(new Set());
@@ -904,7 +904,7 @@ function onDocumentAdded() {
 		<!-- Add document dialog                                              -->
 		<!-- ---------------------------------------------------------------- -->
 
-		<ResourceFormDialog v-model="showAddDocument" doctype="Employee Document" :defaults="addDocumentDefaults"
+		<ResourceFormDialog v-model="showAddDocument" doctype="Employee Vault Document" :defaults="addDocumentDefaults"
 			:fieldVisibility="{
 				naming_series: false,
 				is_confidential: false,

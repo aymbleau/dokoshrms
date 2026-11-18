@@ -136,12 +136,6 @@ export const peopleArea = {
 				kind: "config-master",
 				doctype: "Employment Type",
 			},
-			{
-				key: "id-document-type",
-				label: __("ID Document Types"),
-				kind: "config-master",
-				doctype: "Identification Document Type",
-			},
 		],
 	},
 };

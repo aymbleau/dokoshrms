@@ -67,7 +67,7 @@ from hrms.api import (
 	get_holidays_for_employee,
 	get_leave_applications,
 )
-from hrms.hr.doctype.employee_document.employee_document import (
+from hrms.hr.doctype.employee_vault_document.employee_vault_document import (
 	get_missing_mandatory_documents,
 )
 
@@ -77,7 +77,7 @@ from hrms.api.security_utils import (
 	_sees_all_employees,
 	_visible_employee_names,
 )
-from hrms.hr.doctype.employee_document.employee_document import remind_missing_document
+from hrms.hr.doctype.employee_vault_document.employee_vault_document import remind_missing_document
 from hrms.tests.test_utils import create_company, ensure_expense_claim_setup, ensure_manager_role
 
 PREFIX = "dokosrh-test-"
@@ -206,7 +206,7 @@ def _mandatory_document_type() -> str:
 	"""A mandatory Employee-side document type, created if the site has none."""
 	existing = frappe.db.get_value(
 		"Employee Document Type",
-		{"is_mandatory": 1, "side": "Employee"},
+		{"is_required": 1, "side": "Employee"},
 		pluck="name",
 	)
 	if existing:
@@ -219,7 +219,7 @@ def _mandatory_document_type() -> str:
 				"doctype": "Employee Document Type",
 				"document_type": name,
 				"side": "Employee",
-				"is_mandatory": 1,
+				"is_required": 1,
 			}
 		).insert(ignore_permissions=True)
 	return name
@@ -1398,7 +1398,7 @@ class TestDokosRHAreaProtections(FrappeTestCase):
 		frappe.set_user("Administrator")
 		doc = frappe.get_doc(
 			{
-				"doctype": "Employee Document",
+				"doctype": "Employee Vault Document",
 				"naming_series": "HR-DOC-.YYYY.-",
 				"employee": self.emp_employee,
 				"document_type": doc_type,

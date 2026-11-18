@@ -226,6 +226,14 @@ hooks.py apps screen
   points at a logo that actually ships in hrms/public/images. The setup-wizard-text port
   ft-pr-5345 (MR !2867) reverted it to upstream's "Frappe HR" + frappe-hr-logo.svg, a file
   the fork does not ship (broken image on the apps screen)  -> HERE (TestAppsScreenBrandingDokos)
+
+Employee document vault
+- the dokos vault is the standalone doctype Employee Vault Document, with row-level
+  permission hooks and a daily expiry reminder. Upstream PR #5628 (ft-pr-5628 / MR !3216)
+  added a child table named Employee Document, the vault's former name; the -Xtheirs port
+  overwrote the vault with it and every vault import crashed. Employee Document Type
+  keeps the dokos fields (side, retention_months) next to upstream's is_required and
+  has_number  -> HERE (TestEmployeeVaultDocumentDokos)
 """
 
 import json
@@ -511,7 +519,8 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 	delete_upload_attendance_doctype; ft-pr-5350 did it again while adding
 	delete_old_salary_slip_print_formats; ft-pr-5536 again while adding
 	reset_salary_slip_print_format_renderer; ft-pr-5607 again while adding
-	move_appointment_letter_terms_to_letter_body), the fork patches silently vanish from the registry
+	move_appointment_letter_terms_to_letter_body; ft-pr-5628 again while adding
+	add_employee_profile_fields), the fork patches silently vanish from the registry
 	and never run on a fresh dokos install. Guard that every dokos patch is still listed."""
 
 	# The fork-only patches that must remain registered in patches.txt.
@@ -533,6 +542,8 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 		"hrms.patches.v16_0.hide_org_chart_from_employees_on_existing_sites",
 		"hrms.patches.v16_0.reset_salary_slip_print_format_renderer",
 		"hrms.patches.dokos.v5_0.sync_permission_type_columns",
+		"hrms.patches.dokos.v5_0.rename_employee_document_to_vault",
+		"hrms.patches.dokos.v5_0.merge_employee_document_type_fields",
 		# Upstream patch whose fork behaviour is guarded in TestLeaveNotificationMigrationDokos;
 		# ft-pr-5536 dropped its registration together with the #@dokos block.
 		"hrms.patches.v16_0.migrate_leave_notification_customizations",
@@ -570,6 +581,34 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 			self.REPAIR_PATCH,
 			f"{self.REPAIR_PATCH} must be the first [post_model_sync] patch, got {patches[0]}.",
 		)
+
+
+class TestEmployeeVaultDocumentDokos(FrappeTestCase):
+	"""@dokos: the vault and upstream's Employee Document child table must stay two doctypes.
+	ft-pr-5628 overwrote the vault, then named Employee Document, with upstream's child table."""
+
+	VAULT_MODULE = "hrms.hr.doctype.employee_vault_document.employee_vault_document"
+
+	def test_vault_is_a_standalone_doctype(self):
+		self.assertFalse(frappe.get_meta("Employee Vault Document").istable)
+		self.assertTrue(frappe.get_meta("Employee Document").istable)
+
+	def test_vault_permission_hooks_registered(self):
+		hooks = frappe.get_hooks()
+		self.assertEqual(
+			hooks["permission_query_conditions"]["Employee Vault Document"],
+			[f"{self.VAULT_MODULE}.get_permission_query_conditions"],
+		)
+		self.assertEqual(
+			hooks["has_permission"]["Employee Vault Document"],
+			[f"{self.VAULT_MODULE}.has_permission"],
+		)
+		self.assertIn(f"{self.VAULT_MODULE}.notify_expiring_documents", hooks["scheduler_events"]["daily"])
+
+	def test_document_type_keeps_dokos_fields(self):
+		meta = frappe.get_meta("Employee Document Type")
+		for fieldname in ("side", "retention_months", "is_required", "has_number", "has_expiry"):
+			self.assertTrue(meta.has_field(fieldname), f"Employee Document Type lost {fieldname}")
 
 
 class TestLeaveOverlapRegionalHookDokos(FrappeTestCase):

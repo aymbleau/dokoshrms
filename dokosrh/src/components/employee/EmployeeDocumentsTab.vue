@@ -2,7 +2,7 @@
 // The employee's document vault, split by who owes what: documents the employee
 // supplies vs documents the employer issues, plus the mandatory ones still
 // missing. Confidential documents the viewer may not see were already filtered
-// out server-side by Employee Document's own row-level permission rules.
+// out server-side by Employee Vault Document's own row-level permission rules.
 import { computed } from "vue";
 import { BBadge } from "dokos-ui";
 import { AlertTriangle, ExternalLink } from "lucide-vue-next";
@@ -30,7 +30,7 @@ function expiryState(doc) {
 }
 
 const documentRoute = (doc) =>
-	hasDetailPage("Employee Document") ? detailRoute("Employee Document", doc.name) : null;
+	hasDetailPage("Employee Vault Document") ? detailRoute("Employee Vault Document", doc.name) : null;
 </script>
 
 <template>

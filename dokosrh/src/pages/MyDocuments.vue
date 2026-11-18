@@ -4,7 +4,7 @@
 // own documents but not edit or remove what is already on record.
 //
 // Which documents appear at all is decided server-side by the row-level permissions
-// on Employee Document, so nothing confidential reaches this page.
+// on Employee Vault Document, so nothing confidential reaches this page.
 import { computed, ref, watch } from "vue";
 import { createResource } from "frappe-ui";
 import SectionCard from "@/components/SectionCard.vue";
@@ -222,7 +222,7 @@ function onFiled() {
 
 		<ResourceFormDialog
 			v-model="showUpload"
-			doctype="Employee Document"
+			doctype="Employee Vault Document"
 			:defaults="{
 				employee: employee,
 				document_type: selectedDocumentType,
