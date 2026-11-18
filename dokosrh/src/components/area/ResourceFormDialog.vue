@@ -486,7 +486,7 @@ async function save() {
 					UPLOAD DU FICHIER
 					Affiché dès que le schéma expose un champ Attach,
 					quel que soit son fieldname réel — plus limité à
-					"Employee Document" en dur.
+					"Employee Vault Document" en dur.
 				-->
 				<div v-if="
 					attachField &&

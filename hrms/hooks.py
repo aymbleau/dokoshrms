@@ -52,7 +52,7 @@ app_include_icons = ["/assets/hrms/icons/module-icons.svg"]
 
 # include js in doctype views
 doctype_js = {
-	"Employee": "public/js/erpnext/employee.js",
+	"Employee": ["public/js/erpnext/employee.js", "public/js/erpnext/employee_overview.js"],
 	"Company": "public/js/erpnext/company.js",
 	"Department": "public/js/erpnext/department.js",
 	"Timesheet": "public/js/erpnext/timesheet.js",
@@ -170,14 +170,14 @@ before_app_uninstall = "hrms.setup.before_app_uninstall"
 # are needed — the query condition covers list views and reports, has_permission
 # covers direct access to a single record.
 permission_query_conditions = {
-	"Employee Document": "hrms.hr.doctype.employee_document.employee_document.get_permission_query_conditions",
+	"Employee Vault Document": "hrms.hr.doctype.employee_vault_document.employee_vault_document.get_permission_query_conditions",
 	"Department": "hrms.api.permissions.get_department_permission_query_conditions",
 	"Company": "hrms.api.permissions.get_company_permission_query_conditions",
 	"Training Request": "hrms.hr.doctype.training_request.training_request.get_permission_query_conditions",
 }
 
 has_permission = {
-	"Employee Document": "hrms.hr.doctype.employee_document.employee_document.has_permission",
+	"Employee Vault Document": "hrms.hr.doctype.employee_vault_document.employee_vault_document.has_permission",
 	"Training Request": "hrms.hr.doctype.training_request.training_request.has_permission",
 }
 
@@ -258,6 +258,7 @@ doc_events = {
 		"after_insert": [
 			"hrms.overrides.employee_master.update_job_applicant_and_offer",
 			"hrms.telemetry.on_milestone_insert",
+			"hrms.telemetry.on_employee_from_job_offer",
 		],
 		"on_trash": "hrms.overrides.employee_master.update_employee_transfer",
 		"after_delete": "hrms.overrides.employee_master.publish_update",
@@ -279,7 +280,10 @@ doc_events = {
 	"Shift Request": {"on_submit": "hrms.telemetry.on_shift_request_submit"},
 	"Employee Checkin": {"after_insert": "hrms.telemetry.on_employee_checkin"},
 	"Payroll Entry": {"on_submit": "hrms.telemetry.on_payroll_entry_submit"},
-	"Job Offer": {"on_submit": "hrms.telemetry.on_job_offer_submit"},
+	"Job Offer": {
+		"on_submit": "hrms.telemetry.on_job_offer_submit",
+		"on_change": "hrms.telemetry.on_job_offer_change",
+	},
 	"Appraisal": {"on_submit": "hrms.telemetry.on_appraisal_submit"},
 	"Interview": {"on_submit": "hrms.telemetry.on_interview_submit"},
 	# ---- Activation telemetry: post-install setup funnel (first-time milestones) ----
@@ -310,7 +314,7 @@ scheduler_events = {
 		"hrms.hr.doctype.interview.interview.send_daily_feedback_reminder",
 		"hrms.hr.doctype.shift_assignment.shift_assignment.mark_expired_shift_assignments_as_inactive",
 		"hrms.hr.doctype.job_opening.job_opening.close_expired_job_openings",
-		"hrms.hr.doctype.employee_document.employee_document.notify_expiring_documents",
+		"hrms.hr.doctype.employee_vault_document.employee_vault_document.notify_expiring_documents",
 		"hrms.telemetry.capture_daily_attendance_pulse",
 	],
 	"daily_long": [

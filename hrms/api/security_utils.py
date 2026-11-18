@@ -38,7 +38,7 @@ from frappe.utils.nestedset import get_descendants_of
 # Roles that see every employee, regardless of hierarchy. Mirrors the SPA's
 # session.isHR (HR_ROLES in dokosrh/src/data/session.js).
 # Exported as HR_ROLES for use by frontend (via get_current_user_info) and
-# other backend modules (e.g. employee_document).
+# other backend modules (e.g. employee_vault_document).
 HR_ROLES = ("HR Manager", "HR User")
 
 # Backward compatibility alias for existing imports
@@ -264,10 +264,9 @@ _AREA_FORM_DOCTYPES = frozenset(
 		"Employee Grade",
 		"Branch",
 		"Employment Type",
-		"Identification Document Type",
 		"Employment Contract",
 		# People — employee document vault
-		"Employee Document",
+		"Employee Vault Document",
 		"Employee Document Type",
 		# Expenses
 		"Expense Claim",
