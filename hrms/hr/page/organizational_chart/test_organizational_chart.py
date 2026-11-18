@@ -192,6 +192,7 @@ class TestOrganizationalChart(HRMSTestSuite):
 		reports_to_other_company = make_employee(
 			"orgchart_other_report@mail.com", company=self.company, reports_to=other_company_manager
 		)
+		# an active employee can only be assigned to an active manager, so the manager leaves afterwards
 		reports_to_left_manager = make_employee(
 			"orgchart_left_report@mail.com", company=self.company, reports_to=left_manager
 		)
