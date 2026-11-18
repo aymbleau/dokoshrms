@@ -44,6 +44,67 @@ def before_uninstall():
 	delete_company_fixtures()
 
 
+# @dokos: the site hides this app's customizations when the app is disabled, and shows them
+# again when it is enabled (hooks.py before_disable / after_enable).
+def before_disable():
+	"""Hide the customizations of this app. The site calls this while the app is still active."""
+	from frappe.custom import hide_customizations
+
+	hide_customizations(get_customizations())
+
+
+def after_enable():
+	"""Show the customizations of this app again. The site calls this after the app is active."""
+	from frappe.custom import unhide_customizations
+
+	unhide_customizations(get_customizations())
+
+
+def get_regional_custom_fields():
+	"""Return the custom fields that the country of each company adds.
+
+	A country with no regional module, or with no function for these fields, adds nothing.
+	"""
+	sources = []
+	for country in frappe.get_all("Company", pluck="country", distinct=True):
+		try:
+			getter = frappe.get_attr(f"hrms.regional.{frappe.scrub(country)}.setup.get_custom_fields")
+		except (ImportError, AttributeError):
+			continue
+		sources.append(getter())
+
+	return sources
+
+
+def get_customizations():
+	field_sources = [get_custom_fields(), *get_regional_custom_fields()]
+	if "lending" in frappe.get_installed_apps():
+		field_sources.append(get_salary_slip_loan_fields())
+
+	fieldnames = defaultdict(list)
+	for custom_fields in field_sources:
+		for doctype, fields in custom_fields.items():
+			fieldnames[doctype].extend(field["fieldname"] for field in fields)
+
+	return {
+		"Custom Field": [
+			{"dt": doctype, "fieldname": ("in", fields)} for doctype, fields in fieldnames.items()
+		],
+		"Property Setter": [
+			{"doc_type": "Salary Slip", "field_name": "rounded_total", "property": "hidden"},
+			{"doc_type": "Salary Slip", "field_name": "rounded_total", "property": "print_hide"},
+		],
+		"Custom DocPerm": [
+			{"parent": doctype, "role": role}
+			for role, permissions in HR_ROLE_PERMISSIONS.items()
+			for doctype in permissions
+		],
+	}
+
+
+# @dokos
+
+
 EMPLOYEE_DETAILS_TAB_LABEL = {"doc_type": "Employee", "field_name": "basic_details_tab", "property": "label"}
 
 
@@ -693,26 +754,27 @@ def make_fixtures():
 			"level": 5,
 			"description": frappe._("Recognised reference who defines the practice."),
 		},
-		# Employee Document Type — the two sides of the employee vault. Mandatory and
+		# Employee Document Type — the two sides of the employee vault. Required and
 		# expiring flags drive the "missing documents" and "expiring soon" reporting.
 		{
 			"doctype": "Employee Document Type",
 			"document_type": frappe._("Identity Document"),
 			"side": "Employee",
-			"is_mandatory": 1,
+			"has_number": 1,
+			"is_required": 1,
 			"has_expiry": 1,
 		},
 		{
 			"doctype": "Employee Document Type",
 			"document_type": frappe._("Proof of Address"),
 			"side": "Employee",
-			"is_mandatory": 1,
+			"is_required": 1,
 		},
 		{
 			"doctype": "Employee Document Type",
 			"document_type": frappe._("Bank Details"),
 			"side": "Employee",
-			"is_mandatory": 1,
+			"is_required": 1,
 		},
 		{
 			"doctype": "Employee Document Type",
@@ -723,13 +785,14 @@ def make_fixtures():
 			"doctype": "Employee Document Type",
 			"document_type": frappe._("Work Permit"),
 			"side": "Employee",
+			"has_number": 1,
 			"has_expiry": 1,
 		},
 		{
 			"doctype": "Employee Document Type",
 			"document_type": frappe._("Employment Contract"),
 			"side": "Employer",
-			"is_mandatory": 1,
+			"is_required": 1,
 		},
 		{
 			"doctype": "Employee Document Type",

@@ -13,7 +13,7 @@ from frappe.tests.utils import FrappeTestCase
 
 import erpnext
 
-from hrms.hr.doctype.employee_document.employee_document import (
+from hrms.hr.doctype.employee_vault_document.employee_vault_document import (
 	get_expiring_documents,
 	get_missing_mandatory_documents,
 	get_permission_query_conditions,
@@ -85,14 +85,14 @@ def _document_type(name: str, side: str, mandatory: int = 0, expiry: int = 0) ->
 				"doctype": "Employee Document Type",
 				"document_type": name,
 				"side": side,
-				"is_mandatory": mandatory,
+				"is_required": mandatory,
 				"has_expiry": expiry,
 			}
 		).insert(ignore_permissions=True)
 	return name
 
 
-class TestEmployeeDocument(FrappeTestCase):
+class TestEmployeeVaultDocument(FrappeTestCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
@@ -119,7 +119,7 @@ class TestEmployeeDocument(FrappeTestCase):
 	def _document(self, employee: str, doc_type: str, confidential: int = 0, valid_until=None):
 		return frappe.get_doc(
 			{
-				"doctype": "Employee Document",
+				"doctype": "Employee Vault Document",
 				"employee": employee,
 				"document_type": doc_type,
 				"file": "/files/placeholder.pdf",
@@ -143,7 +143,7 @@ class TestEmployeeDocument(FrappeTestCase):
 	def test_validity_period_must_be_ordered(self):
 		doc = frappe.get_doc(
 			{
-				"doctype": "Employee Document",
+				"doctype": "Employee Vault Document",
 				"employee": self.owner_employee,
 				"document_type": self.id_type,
 				"file": "/files/placeholder.pdf",
@@ -218,7 +218,7 @@ class TestEmployeeDocument(FrappeTestCase):
 		frappe.set_user(self.owner_user)
 		doc = frappe.get_doc(
 			{
-				"doctype": "Employee Document",
+				"doctype": "Employee Vault Document",
 				"employee": self.other_employee,
 				"document_type": self.id_type,
 				"file": "/files/placeholder.pdf",
@@ -230,7 +230,7 @@ class TestEmployeeDocument(FrappeTestCase):
 		frappe.set_user(self.owner_user)
 		doc = frappe.get_doc(
 			{
-				"doctype": "Employee Document",
+				"doctype": "Employee Vault Document",
 				"employee": self.owner_employee,
 				"document_type": self.id_type,
 				"file": "/files/placeholder.pdf",

@@ -311,6 +311,27 @@ DocType JSON vs controller
   controller still reads them (ft-pr-5324 / MR !2877 dropped Leave Type's `is_compensatory`
   and the `@dokos` period_* fields -> AttributeError in LeaveType.validate before any test
   ran)  -> HERE (TestDocTypeJsonCoversControllerFieldsDokos)
+
+Employee document vault
+- the dokos vault is the standalone doctype Employee Vault Document, with row-level
+  permission hooks and a daily expiry reminder. Upstream PR #5628 (ft-pr-5628 / MR !3216,
+  and again in ft-pr-5668 / MR !3225) added a child table named Employee Document, the
+  vault's former name; the -Xtheirs port overwrote the vault with it and every vault import
+  crashed. Employee Document Type keeps the dokos fields (side, retention_months) next to
+  upstream's is_required and has_number  -> HERE (TestEmployeeVaultDocumentDokos)
+
+setup.py disable / enable hooks
+- hooks.py registers before_disable / after_enable, which hide and show the app's custom
+  fields, property setters and docperms (get_customizations). Upstream has neither; the
+  ft-pr-5668 / MR !3225 conflict resolution on setup.py deleted all four functions while
+  hooks.py kept pointing at them  -> HERE (TestAppDisableHooksDokos)
+
+dokosrh.py lazy imports
+- dokosrh imports many helpers inside functions, so a missing name only fails when the
+  endpoint runs. ft-pr-5668 / MR !3225 (upstream #5535) rewrote the desk Organizational
+  Chart page without get_connections, which get_org_children imported (the Directory org
+  chart). The count now lives in dokosrh as _count_active_reports
+  -> HERE (TestDokosRHLazyImportsResolveDokos)
 """
 
 import importlib.util
@@ -413,6 +434,86 @@ class TestLeaveDaysRegionalHookDokos(FrappeTestCase):
 		# ...and when it reports has_been_calculated=True its result is returned verbatim.
 		# The broken (inlined) version never calls the hook and returns date_diff+1 == 5.
 		self.assertEqual(result, regional_result)
+
+
+class TestEmployeeVaultDocumentDokos(FrappeTestCase):
+	"""@dokos: the vault and upstream's Employee Document child table must stay two doctypes.
+	ft-pr-5628 and ft-pr-5668 overwrote the vault, then named Employee Document, with
+	upstream's child table."""
+
+	VAULT_MODULE = "hrms.hr.doctype.employee_vault_document.employee_vault_document"
+
+	def test_vault_is_a_standalone_doctype(self):
+		self.assertFalse(frappe.get_meta("Employee Vault Document").istable)
+		self.assertTrue(frappe.get_meta("Employee Document").istable)
+
+	def test_vault_permission_hooks_registered(self):
+		hooks = frappe.get_hooks()
+		self.assertEqual(
+			hooks["permission_query_conditions"]["Employee Vault Document"],
+			[f"{self.VAULT_MODULE}.get_permission_query_conditions"],
+		)
+		self.assertEqual(
+			hooks["has_permission"]["Employee Vault Document"],
+			[f"{self.VAULT_MODULE}.has_permission"],
+		)
+		self.assertIn(f"{self.VAULT_MODULE}.notify_expiring_documents", hooks["scheduler_events"]["daily"])
+
+	def test_document_type_keeps_dokos_fields(self):
+		meta = frappe.get_meta("Employee Document Type")
+		for fieldname in ("side", "retention_months", "is_required", "has_number", "has_expiry"):
+			self.assertTrue(meta.has_field(fieldname), f"Employee Document Type lost {fieldname}")
+
+	def test_pre_model_sync_rename_patch_registered(self):
+		"""The vault rename must run before the model sync creates upstream's child table."""
+		path = os.path.join(os.path.dirname(hrms.__file__), "patches.txt")
+		with open(path, encoding="utf-8") as f:
+			entries = [line.split("#")[0].strip() for line in f]
+		pre_model_sync = entries[: entries.index("[post_model_sync]")]
+		self.assertIn("hrms.patches.dokos.v5_0.rename_employee_document_to_vault", pre_model_sync)
+
+
+class TestAppDisableHooksDokos(FrappeTestCase):
+	"""@dokos: hooks.py wires before_disable / after_enable to hrms.setup, which hide and show
+	the app's customizations. ft-pr-5668 (MR !3225) deleted them from setup.py while the hooks
+	stayed, so disabling or enabling the app raised an AttributeError."""
+
+	def test_disable_hooks_resolve(self):
+		for hook in ("before_disable", "after_enable"):
+			for path in frappe.get_hooks(hook, app_name="hrms"):
+				self.assertTrue(callable(frappe.get_attr(path)), f"{hook} hook {path} does not resolve")
+
+	def test_customizations_cover_custom_fields_and_docperms(self):
+		from hrms.setup import get_customizations
+
+		customizations = get_customizations()
+		self.assertEqual(set(customizations), {"Custom Field", "Property Setter", "Custom DocPerm"})
+		self.assertIn("Employee", {row["dt"] for row in customizations["Custom Field"]})
+		self.assertTrue(customizations["Custom DocPerm"])
+
+
+class TestDokosRHLazyImportsResolveDokos(FrappeTestCase):
+	"""@dokos: every `from hrms... import name` in hrms/api/dokosrh.py, including the ones inside
+	functions, must resolve. A lazy import only fails when its endpoint runs: ft-pr-5668
+	(MR !3225) removed organizational_chart.get_connections, still imported by get_org_children."""
+
+	def test_function_level_imports_resolve(self):
+		import ast
+
+		import hrms.api.dokosrh as dokosrh
+
+		with open(dokosrh.__file__, encoding="utf-8") as f:
+			tree = ast.parse(f.read())
+
+		for node in ast.walk(tree):
+			if not isinstance(node, ast.ImportFrom) or not (node.module or "").startswith("hrms."):
+				continue
+			module = importlib.import_module(node.module)
+			for alias in node.names:
+				self.assertTrue(
+					hasattr(module, alias.name),
+					f"dokosrh.py line {node.lineno}: {node.module} has no {alias.name}",
+				)
 
 
 class TestLeaveOverlapRegionalHookDokos(FrappeTestCase):
@@ -655,6 +756,7 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 		"hrms.patches.v16_0.create_manager_role",
 		"hrms.patches.dokos.v5_0.point_hr_icon_to_hr_setup",
 		"hrms.patches.dokos.v5_0.sync_permission_type_columns",
+		"hrms.patches.dokos.v5_0.merge_employee_document_type_fields",
 	)
 
 	REPAIR_PATCH = "hrms.patches.dokos.v5_0.sync_permission_type_columns"

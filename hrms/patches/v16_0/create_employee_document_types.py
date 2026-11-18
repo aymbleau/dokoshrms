@@ -3,7 +3,7 @@ from frappe import _
 
 # Mirrors the Employee Document Type records seeded by hrms.setup.make_fixtures, so
 # sites installed before the vault shipped get a usable starting set. Tuples are
-# (name, side, is_mandatory, has_expiry).
+# (name, side, is_required, has_expiry).
 DEFAULT_DOCUMENT_TYPES = [
 	("Identity Document", "Employee", 1, 1),
 	("Proof of Address", "Employee", 1, 0),
@@ -24,13 +24,13 @@ def execute():
 	if frappe.db.count("Employee Document Type"):
 		return
 
-	for document_type, side, is_mandatory, has_expiry in DEFAULT_DOCUMENT_TYPES:
+	for document_type, side, is_required, has_expiry in DEFAULT_DOCUMENT_TYPES:
 		frappe.get_doc(
 			{
 				"doctype": "Employee Document Type",
 				"document_type": _(document_type),
 				"side": side,
-				"is_mandatory": is_mandatory,
+				"is_required": is_required,
 				"has_expiry": has_expiry,
 			}
 		).insert(ignore_permissions=True)

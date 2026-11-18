@@ -170,14 +170,14 @@ before_app_uninstall = "hrms.setup.before_app_uninstall"
 # are needed — the query condition covers list views and reports, has_permission
 # covers direct access to a single record.
 permission_query_conditions = {
-	"Employee Document": "hrms.hr.doctype.employee_document.employee_document.get_permission_query_conditions",
+	"Employee Vault Document": "hrms.hr.doctype.employee_vault_document.employee_vault_document.get_permission_query_conditions",
 	"Department": "hrms.api.permissions.get_department_permission_query_conditions",
 	"Company": "hrms.api.permissions.get_company_permission_query_conditions",
 	"Training Request": "hrms.hr.doctype.training_request.training_request.get_permission_query_conditions",
 }
 
 has_permission = {
-	"Employee Document": "hrms.hr.doctype.employee_document.employee_document.has_permission",
+	"Employee Vault Document": "hrms.hr.doctype.employee_vault_document.employee_vault_document.has_permission",
 	"Training Request": "hrms.hr.doctype.training_request.training_request.has_permission",
 }
 
@@ -314,7 +314,7 @@ scheduler_events = {
 		"hrms.hr.doctype.interview.interview.send_daily_feedback_reminder",
 		"hrms.hr.doctype.shift_assignment.shift_assignment.mark_expired_shift_assignments_as_inactive",
 		"hrms.hr.doctype.job_opening.job_opening.close_expired_job_openings",
-		"hrms.hr.doctype.employee_document.employee_document.notify_expiring_documents",
+		"hrms.hr.doctype.employee_vault_document.employee_vault_document.notify_expiring_documents",
 		"hrms.telemetry.capture_daily_attendance_pulse",
 	],
 	"daily_long": [

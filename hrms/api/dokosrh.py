@@ -1569,6 +1569,19 @@ def get_planning_employees(filters: dict | str | None = None) -> list[dict]:
 	)
 
 
+# @dokos: the Directory's org chart counts each node's active reports here. It used to import
+# get_connections from the desk Organizational Chart page, which upstream rewrote without it
+# (frappe/hrms#5535), so the count lives next to its only caller.
+def _count_active_reports(employee: str, lft: int, rgt: int) -> int:
+	"""Number of active employees below ``employee`` in the reporting tree."""
+	Employee = frappe.qb.DocType("Employee")
+	return (
+		frappe.qb.from_(Employee)
+		.select(Count(Employee.name))
+		.where((Employee.lft > lft) & (Employee.rgt < rgt) & (Employee.status == "Active"))
+	).run()[0][0]
+
+
 _ORG_NODE_FIELDS = (
 	"name as id",
 	"employee_name as name",
@@ -1589,8 +1602,6 @@ def get_org_children(parent: str | None = None) -> list[dict]:
 	of their own subtree). With a ``parent`` we return that employee's direct
 	reports, restricted to the visible set.
 	"""
-	from hrms.hr.page.organizational_chart.organizational_chart import get_connections
-
 	visible = _visible_employee_names()  # None == all
 
 	if not parent:
@@ -1614,7 +1625,7 @@ def get_org_children(parent: str | None = None) -> list[dict]:
 		ignore_permissions=True,
 	)
 	for node in nodes:
-		node["connections"] = get_connections(node["id"], node["lft"], node["rgt"])
+		node["connections"] = _count_active_reports(node["id"], node["lft"], node["rgt"])
 		node["expandable"] = bool(node["connections"])
 	return nodes
 
@@ -1952,7 +1963,7 @@ def _load_panels(employee: str, tab: str) -> list[dict]:
 
 	ignore_permissions is deliberate and safe here: _assert_can_view_employee has
 	already run and IS the access control for these lists (see the module header).
-	The one exception is Employee Document, which has row-level rules of its own
+	The one exception is Employee Vault Document, which has row-level rules of its own
 	and therefore gets its own loader — see _file_tab_documents.
 	"""
 	panels = []
@@ -2046,14 +2057,14 @@ def _file_tab_documents(employee: str) -> dict:
 	"""The vault, permission-checked.
 
 	NOT _load_panels: that passes ignore_permissions=True, which would bypass
-	Employee Document's get_permission_query_conditions and expose confidential
+	Employee Vault Document's get_permission_query_conditions and expose confidential
 	files to a viewer who must not see them. frappe.get_list applies the query
 	condition, so an HR User silently gets the non-confidential subset — which is
 	the intended behaviour, and why no "N hidden" count is reported (that would
 	leak the very thing the condition hides).
 	"""
 	documents = frappe.get_list(
-		"Employee Document",
+		"Employee Vault Document",
 		filters={"employee": employee},
 		fields=[
 			"name",
@@ -2069,7 +2080,7 @@ def _file_tab_documents(employee: str) -> dict:
 		limit=100,
 	)
 	try:
-		from hrms.hr.doctype.employee_document.employee_document import (
+		from hrms.hr.doctype.employee_vault_document.employee_vault_document import (
 			get_missing_mandatory_documents,
 		)
 
@@ -3831,13 +3842,13 @@ def get_my_documents() -> dict:
 			"missing_employer": [],
 		}
 
-	from hrms.hr.doctype.employee_document.employee_document import (
+	from hrms.hr.doctype.employee_vault_document.employee_vault_document import (
 		get_missing_mandatory_documents,
 		get_my_missing_mandatory_documents,
 	)
 
 	documents = frappe.get_list(
-		"Employee Document",
+		"Employee Vault Document",
 		filters={"employee": employee},
 		fields=[
 			"name",
@@ -3875,7 +3886,7 @@ def get_hr_documents_overview() -> dict:
 	"""
 	_assert_hr_area()
 
-	from hrms.hr.doctype.employee_document.employee_document import (
+	from hrms.hr.doctype.employee_vault_document.employee_vault_document import (
 		get_missing_mandatory_documents,
 	)
 
@@ -3914,7 +3925,7 @@ def get_hr_documents() -> dict:
 	_assert_hr_area()
 
 	documents = frappe.get_all(
-		"Employee Document",
+		"Employee Vault Document",
 		fields=[
 			"name",
 			"employee",
@@ -3952,7 +3963,7 @@ def get_employee_document_type(document_type: str) -> dict:
 	return {
 		"name": doc.name,
 		"side": doc.side,
-		"is_mandatory": doc.is_mandatory,
+		"is_required": doc.is_required,
 		"has_expiry": doc.has_expiry,
 		"retention_months": doc.retention_months,
 		"description": doc.description,
