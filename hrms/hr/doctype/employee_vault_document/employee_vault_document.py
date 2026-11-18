@@ -241,7 +241,7 @@ def get_my_missing_mandatory_documents() -> list[dict]:
 	]
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def remind_missing_document(employee: str, document_type: str) -> dict:
 	"""Email an employee about a mandatory document that is still missing.
 
@@ -334,9 +334,11 @@ def notify_expiring_documents():
 		return
 
 	rows = "".join(
-		f"<tr><td>{frappe.utils.escape_html(row.employee_name or row.employee)}</td>"
-		f"<td>{frappe.utils.escape_html(row.document_type)}</td>"
-		f"<td>{frappe.utils.format_date(row.valid_until)}</td></tr>"
+		(
+			f"<tr><td>{frappe.utils.escape_html(row.employee_name or row.employee)}</td>"
+			f"<td>{frappe.utils.escape_html(row.document_type)}</td>"
+			f"<td>{frappe.utils.format_date(row.valid_until)}</td></tr>"
+		)
 		for row in expiring
 	)
 

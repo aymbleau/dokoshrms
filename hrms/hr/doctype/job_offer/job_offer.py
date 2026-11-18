@@ -43,7 +43,6 @@ class JobOffer(Document):
 		letter_head: DF.Link | None
 		offer_date: DF.Date
 		offer_terms: DF.Table[JobOfferTerm]
-		select_print_heading: DF.Link | None
 		select_terms: DF.Link | None
 		status: DF.Literal["Awaiting Response", "Accepted", "Rejected", "Cancelled"]
 		terms: DF.TextEditor | None
