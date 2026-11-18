@@ -454,7 +454,7 @@ msgstr "Traitements comptables"
 
 #: dokosrh/src/pages/RecordPage.vue:578
 msgid "Accounting and other details"
-msgstr ""
+msgstr "Comptabilité et autres informations"
 
 # | msgid "Unable to find Salary Component {0}"
 #: hrms/payroll/doctype/salary_component/salary_component.py:59
@@ -1453,7 +1453,7 @@ msgstr "Demander un congé"
 #. Label of the appointment_date (Date) field in DocType 'Appointment Letter'
 #: hrms/hr/doctype/appointment_letter/appointment_letter.json:37
 msgid "Appointment Date"
-msgstr ""
+msgstr "Date de nomination"
 
 #. Name of a DocType
 #. Label of a Sidebar Item
@@ -1487,7 +1487,7 @@ msgstr "Modèles de lettres d’embauche"
 #. Name of a DocType
 #: hrms/hr/doctype/appointment_letter_content/appointment_letter_content.json:32
 msgid "Appointment Letter content"
-msgstr ""
+msgstr "Contenu de la lettre de nomination"
 
 #. Name of a DocType
 #. Label of the appraisal (Link) field in DocType 'Employee Performance
@@ -1651,13 +1651,13 @@ msgstr "Approuvée"
 #: frontend/src/components/RequestActionSheet.vue:335
 #: hrms/hr/doctype/leave_application/leave_application.json:170
 msgid "Approval"
-msgstr ""
+msgstr "Approbation"
 
 #. Label of the approval_status (Select) field in DocType 'Expense Claim'
 #: frontend/src/views/expense_claim/List.vue:42
 #: hrms/hr/doctype/expense_claim/expense_claim.json:132
 msgid "Approval Status"
-msgstr ""
+msgstr "Statut d'approbation"
 
 #: hrms/hr/doctype/expense_claim/expense_claim.py:310
 msgid "Approval Status must be 'Approved' or 'Rejected'"
@@ -1698,7 +1698,7 @@ msgstr "Approuver {0}"
 #: hrms/hr/doctype/shift_request/shift_request.json:92
 #: hrms/hr/doctype/training_request/training_request.json:100
 msgid "Approved"
-msgstr ""
+msgstr "Approuvé"
 
 #. Name of the Number Card'Approved Claims (This Month)'
 #: hrms/hr/number_card/approved_claims_(this_month)/approved_claims_(this_month).json
@@ -1708,7 +1708,7 @@ msgstr "Remboursements approuvés (ce mois)"
 #: dokosrh/src/components/expense/ExpenseClaimApprovalDetail.vue:75
 #: dokosrh/src/components/expense/ExpenseClaimApprovalDetail.vue:100
 msgid "Approved amount differs from claimed amount."
-msgstr ""
+msgstr "Le montant approuvé diffère du montant demandé."
 
 #: dokosrh/src/data/areas/expenses.js:45
 msgid "Approved this month"
@@ -3244,7 +3244,7 @@ msgstr "Ferme le:"
 #: hrms/hr/doctype/appointment_letter/appointment_letter.json:80
 #: hrms/hr/doctype/appointment_letter_template/appointment_letter_template.json:27
 msgid "Closing Notes"
-msgstr ""
+msgstr "Notes de clôture"
 
 #: hrms/hr/report/headcount_movements/headcount_movements.py:133
 msgid "Closing headcount"
@@ -3391,7 +3391,7 @@ msgstr "Confirmer la modification de la fréquence"
 
 #: dokosrh/src/components/record/RecordWorkflowActions.vue:313
 msgid "Confirm rejection"
-msgstr ""
+msgstr "Confirmer le rejet"
 
 #: frontend/src/components/CheckInPanel.vue:78
 #: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:207
@@ -4072,21 +4072,21 @@ msgstr "Cycles d'évaluation"
 #. Label of a Link in the Tenure Workspace
 #: hrms/hr/workspace/tenure/tenure.json:147
 msgid "Daily Work Summary"
-msgstr ""
+msgstr "Synthèse du travail quotidien"
 
 #. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Tenure Workspace
 #: hrms/hr/workspace/hr_setup/hr_setup.json:327
 #: hrms/hr/workspace/tenure/tenure.json:167
 msgid "Daily Work Summary Group"
-msgstr ""
+msgstr "Groupe de synthèse du travail quotidien"
 
 #. Label of a Link in the HR Setup Workspace
 #. Label of a Link in the Tenure Workspace
 #: hrms/hr/workspace/hr_setup/hr_setup.json:381
 #: hrms/hr/workspace/tenure/tenure.json:178
 msgid "Daily Work Summary Replies"
-msgstr ""
+msgstr "Réponses à la synthèse du travail quotidien"
 
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:200
 msgid "Date Range Exceeded"
@@ -4654,7 +4654,7 @@ msgstr "Du → Au"
 #: dokosrh/src/data/areas/performance.js:135
 #: dokosrh/src/data/recordViews.js:732
 msgid "Due"
-msgstr ""
+msgstr "Échéance"
 
 #: hrms/hr/report/professional_reviews_due/professional_reviews_due.py:62
 msgid "Due On"
@@ -5394,7 +5394,7 @@ msgstr "Modèle d'accueil des nouveaux employés"
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.py:64
 #, python-brace-format
 msgid "Employee Onboarding: {0} already exists for Job Offer: {1}"
-msgstr ""
+msgstr "Intégration du salarié : {0} existe déjà pour l'offre d'emploi : {1}"
 
 #. Name of a DocType
 #: hrms/payroll/doctype/employee_other_income/employee_other_income.json:106
@@ -7516,7 +7516,7 @@ msgstr "Installez l'application sur votre iPhone pour un accès rapide & une mei
 
 #: dokosrh/src/components/record/RecordWorkflowActions.vue:301
 msgid "Give the employee a reason for rejecting this claim."
-msgstr ""
+msgstr "Indiquez au salarié le motif du rejet de cette note de frais."
 
 #. Description of a DocType
 #: hrms/hr/doctype/skill_proficiency_level/skill_proficiency_level.json:6
@@ -9198,7 +9198,7 @@ msgstr "Statut des offres d'emploi"
 
 #: hrms/overrides/employee_master.py:67
 msgid "Job Offer Status Not Updated"
-msgstr ""
+msgstr "Statut de l'offre d'emploi non mis à jour"
 
 #. Name of a DocType
 #: hrms/hr/doctype/job_offer_term/job_offer_term.json:38
@@ -9229,7 +9229,7 @@ msgstr "Statut de la proposition de poste"
 #: hrms/hr/doctype/job_offer/job_offer.py:60
 #, python-brace-format
 msgid "Job Offer {0} already exists for {1}"
-msgstr ""
+msgstr "L'offre d'emploi {0} existe déjà pour {1}"
 
 #: dokosrh/src/data/areas/recruitment.js:297
 msgid "Job Offers"
@@ -9783,13 +9783,13 @@ msgstr "Demandes de congés par type"
 
 #: hrms/setup.py:670 hrms/setup.py:672 hrms/setup.py:732
 msgid "Leave Approval Notification"
-msgstr ""
+msgstr "Notification d'approbation de congé"
 
 #. Label of the leave_approval_notification_template (Link) field in DocType
 #. 'HR Settings'
 #: hrms/hr/doctype/hr_settings/hr_settings.json:126
 msgid "Leave Approval Notification Template"
-msgstr ""
+msgstr "Modèle de notification d'approbation de congé"
 
 #. Label of the leave_approver (Link) field in DocType 'Leave Application'
 #. Name of a role
@@ -10053,13 +10053,13 @@ msgstr "Paramètres des congés"
 
 #: hrms/setup.py:679 hrms/setup.py:681 hrms/setup.py:733
 msgid "Leave Status Notification"
-msgstr ""
+msgstr "Notification de statut de congé"
 
 #. Label of the leave_status_notification_template (Link) field in DocType 'HR
 #. Settings'
 #: hrms/hr/doctype/hr_settings/hr_settings.json:134
 msgid "Leave Status Notification Template"
-msgstr ""
+msgstr "Modèle de notification de statut de congé"
 
 #. Label of the leave_type (Link) field in DocType 'Attendance'
 #. Label of the leave_type (Link) field in DocType 'Compensatory Leave Request'
@@ -11358,7 +11358,7 @@ msgstr "Besoins"
 
 #: hrms/hr/doctype/payfit_connection/payfit_connection.js:9
 msgid "Needs attention"
-msgstr ""
+msgstr "Nécessite une attention"
 
 #: dokosrh/src/data/recordViews.js:948
 msgid "Needs covered"
@@ -11716,7 +11716,7 @@ msgstr "À venir"
 
 #: dokosrh/src/components/roster/MonthViewHeader.vue:9
 msgid "Next week"
-msgstr ""
+msgstr "Semaine prochaine"
 
 #: hrms/hr/doctype/payfit_connection/payfit_connection.js:481
 msgid "Next year"
@@ -12245,7 +12245,7 @@ msgstr "Aucun bulletin de salaire trouvé pour l'employé sélectionné depuis {
 
 #: dokosrh/src/components/roster/MonthViewTable.vue:58
 msgid "No scheduled events"
-msgstr ""
+msgstr "Aucun événement planifié"
 
 #: dokosrh/src/pages/MyTraining.vue:514
 #: dokosrh/src/pages/TrainingProgramDetail.vue:115
@@ -12849,7 +12849,7 @@ msgstr "Seule une campagne en cours peut être annulée."
 
 #: hrms/hr/doctype/training_request/training_request.py:167
 msgid "Only an open request can be approved or rejected."
-msgstr ""
+msgstr "Seule une demande ouverte peut être approuvée ou rejetée."
 
 #: hrms/api/dokosrh.py:898
 msgid "Only approved expense claims with an outstanding balance can be paid."
@@ -12879,7 +12879,7 @@ msgstr "Seul l'approbateur désigné peut statuer sur cette demande."
 #. Description of the 'Status' (Select) field in DocType 'Training Request'
 #: hrms/hr/doctype/training_request/training_request.json
 msgid "Only the employee's manager (or HR) can move a request out of Open — an employee must not approve their own."
-msgstr ""
+msgstr "Seul le responsable du salarié (ou les RH) peut faire passer une demande hors du statut Ouvert : un salarié ne doit pas approuver sa propre demande."
 
 #: dokosrh/src/components/skills/SkillGapTab.vue:186
 msgid "Only the largest gaps are shown. Narrow the filters to see the rest."
@@ -12888,7 +12888,7 @@ msgstr "Seuls les écarts les plus importants sont affichés. Affinez les filtre
 #: hrms/hr/doctype/training_request/training_request.py:93
 #, python-brace-format
 msgid "Only the manager of {0} can decide this training request."
-msgstr ""
+msgstr "Seul le responsable de {0} peut statuer sur cette demande de formation."
 
 #: hrms/api/dokosrh.py:5319
 msgid "Only upcoming scheduled sessions can be requested."
@@ -13618,7 +13618,7 @@ msgstr "Date du paiement"
 
 #: dokosrh/src/components/record/RecordWorkflowActions.vue:187
 msgid "Payment due"
-msgstr ""
+msgstr "Paiement dû"
 
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:1244
 #, python-brace-format
@@ -14114,12 +14114,12 @@ msgstr "Veuillez sélectionner les types de quart et les dates d'affectation."
 
 #: hrms/public/js/hierarchy_chart/hierarchy_chart_mobile.js:240
 msgid "Please select a company first"
-msgstr ""
+msgstr "Veuillez d'abord sélectionner une société"
 
 #: hrms/public/js/hierarchy_chart/hierarchy_chart_desktop.js:93
 #: hrms/public/js/hierarchy_chart/hierarchy_chart_desktop.js:293
 msgid "Please select a company first."
-msgstr ""
+msgstr "Veuillez d'abord sélectionner une société."
 
 #: dokosrh/src/components/recruitment/ScheduleInterviewDialog.vue:123
 #: dokosrh/src/pages/ApplicantDetail.vue:247
@@ -14277,11 +14277,11 @@ msgstr "Veuillez définir le coût pour l'entreprise (CTC) pour l'employé {0} d
 
 #: hrms/hr/doctype/leave_application/leave_application.py:748
 msgid "Please set default template for Leave Approval Notification in HR Settings."
-msgstr ""
+msgstr "Veuillez définir le modèle par défaut de la notification d'approbation de congé dans les paramètres RH."
 
 #: hrms/hr/doctype/leave_application/leave_application.py:723
 msgid "Please set default template for Leave Status Notification in HR Settings."
-msgstr ""
+msgstr "Veuillez définir le modèle par défaut de la notification de statut de congé dans les paramètres RH."
 
 #: hrms/payroll/doctype/salary_structure_assignment/salary_structure_assignment.js:78
 msgid "Please set employee's total cost to company to see CTC breakup."
@@ -14537,7 +14537,7 @@ msgstr "Mois précédent"
 
 #: dokosrh/src/components/roster/MonthViewHeader.vue:5
 msgid "Previous week"
-msgstr ""
+msgstr "Semaine précédente"
 
 #: hrms/hr/doctype/payfit_connection/payfit_connection.js:477
 msgid "Previous year"
@@ -14942,7 +14942,7 @@ msgstr "Atteindre le niveau {0} en {1}."
 #. Label of the readiness (Select) field in DocType 'Succession Candidate'
 #: hrms/hr/doctype/succession_candidate/succession_candidate.json:39
 msgid "Readiness"
-msgstr ""
+msgstr "Niveau de préparation"
 
 #. Option for the 'Readiness' (Select) field in DocType 'Succession Candidate'
 #: hrms/hr/doctype/succession_candidate/succession_candidate.json:40
@@ -15019,7 +15019,7 @@ msgstr "Recommandé pour un appareil biométrique unique / pointages via l'appli
 
 #: dokosrh/src/pages/RecordPage.vue:152
 msgid "Record"
-msgstr ""
+msgstr "Enregistrer"
 
 #: dokosrh/src/components/expenses/ExpensePaymentButton.vue:66
 msgid "Record expense claim payment"
@@ -15035,7 +15035,7 @@ msgstr "Enregistrer le paiement"
 
 #: dokosrh/src/components/record/RecordWorkflowActions.vue:188
 msgid "Record this payment to update the claim status."
-msgstr ""
+msgstr "Enregistrez ce paiement pour mettre à jour le statut de la note de frais."
 
 #: hrms/api/dokosrh.py:937
 msgid "Recording this payment requires access to Payment Entry and the payment account. Contact your administrator."
@@ -15167,7 +15167,7 @@ msgstr "Détails du ravitaillement"
 
 #: hrms/hr/doctype/payfit_connection/payfit_connection.js:548
 msgid "Regenerate"
-msgstr ""
+msgstr "Régénérer"
 
 #: dokosrh/src/data/recordViews.js:136
 msgid "Reimbursed"
@@ -15183,11 +15183,11 @@ msgstr "Rejeter la recommandation d'employé"
 
 #: dokosrh/src/components/record/RecordWorkflowActions.vue:298
 msgid "Reject expense claim"
-msgstr ""
+msgstr "Rejeter la note de frais"
 
 #: hrms/hr/doctype/training_request/training_request.js:27
 msgid "Reject this request?"
-msgstr ""
+msgstr "Rejeter cette demande ?"
 
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:348
 #, python-brace-format
@@ -15210,13 +15210,13 @@ msgstr "Rejet"
 
 #: dokosrh/src/components/record/RecordWorkflowActions.vue:305
 msgid "Rejection reason"
-msgstr ""
+msgstr "Motif du rejet"
 
 #: hrms/api/dokosrh.py:1125
 #: hrms/hr/doctype/training_request/training_request.py:173
 #, python-brace-format
 msgid "Rejection reason: {0}"
-msgstr ""
+msgstr "Motif du rejet : {0}"
 
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:64
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:72
@@ -15239,7 +15239,7 @@ msgstr "Libérer les salaires retenus"
 #. Option for the 'Status' (Select) field in DocType 'Salary Withholding'
 #: hrms/payroll/doctype/salary_withholding/salary_withholding.json:162
 msgid "Released"
-msgstr ""
+msgstr "Remis"
 
 #. Label of the relieving_date (Date) field in DocType 'Full and Final
 #. Statement'
@@ -15453,7 +15453,7 @@ msgstr "Demande retirée"
 #: dokosrh/src/components/training/TrainingRequestDetail.vue:118
 #, python-brace-format
 msgid "Request {0}"
-msgstr ""
+msgstr "Demande {0}"
 
 # | msgid "Requested By"
 #. Label of the requested_by (Link) field in DocType 'Job Requisition'
@@ -15673,7 +15673,7 @@ msgstr "Évaluation du parcours professionnel depuis le dernier entretien et des
 
 #: dokosrh/src/pages/RecordPage.vue:579
 msgid "Review payment setup, totals and supporting details."
-msgstr ""
+msgstr "Vérifiez la configuration du paiement, les totaux et les justificatifs."
 
 #. Title of an Onboarding Step
 #: hrms/payroll/onboarding_step/view_salary_register/view_salary_register.json:22
@@ -16658,7 +16658,7 @@ msgstr "Envoyer le rappel d'entretien"
 #. Label of the send_leave_notification (Check) field in DocType 'HR Settings'
 #: hrms/hr/doctype/hr_settings/hr_settings.json:120
 msgid "Send Leave Notification"
-msgstr ""
+msgstr "Envoyer une notification de congé"
 
 #: frontend/src/views/ForgotPassword.vue:45
 msgid "Send Reset Link"
@@ -17650,7 +17650,7 @@ msgstr "Soumettre le retour"
 #: dokosrh/src/components/record/RecordWorkflowActions.vue:219
 #: dokosrh/src/pages/Expense.vue:259
 msgid "Submit for approval"
-msgstr ""
+msgstr "Soumettre pour approbation"
 
 #: hrms/hr/doctype/payfit_accounting_run/payfit_accounting_run.js:10
 #, python-brace-format
@@ -17772,7 +17772,7 @@ msgstr "Dim"
 
 #: dokosrh/src/components/expense/ExpenseClaimApprovalDetail.vue:91
 msgid "Supporting document"
-msgstr ""
+msgstr "Justificatif"
 
 #: hrms/hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js:53
 #: hrms/hr/report/leave_ledger/leave_ledger.js:47
@@ -19327,7 +19327,7 @@ msgstr "Demande de formation"
 
 #: dokosrh/src/components/approvals/ApprovalsList.vue:67
 msgid "Training Requests"
-msgstr ""
+msgstr "Demandes de formation"
 
 #. Name of a DocType
 #. Label of a Sidebar Item
@@ -19895,7 +19895,7 @@ msgstr "Le statut de la candidature a été mise à jour à {0}"
 #: hrms/overrides/employee_master.py:90
 #, python-brace-format
 msgid "Updated the status of Job Offer {0} for {1} to {2}"
-msgstr ""
+msgstr "Statut de l'offre d'emploi {0} pour {1} mis à jour : {2}"
 
 #: hrms/overrides/employee_master.py:77
 #, python-brace-format
@@ -20227,7 +20227,7 @@ msgstr "Mer"
 
 #: dokosrh/src/components/roster/MonthView.vue:7
 msgid "Week View"
-msgstr ""
+msgstr "Vue semaine"
 
 #. Label of the weekend_multiplier (Float) field in DocType 'Overtime Type'
 #: hrms/hr/doctype/overtime_type/overtime_type.json:83
@@ -20731,7 +20731,7 @@ msgstr "Vos modifications ne sont pas enregistrées. Voulez-vous quitter sans le
 #: hrms/public/js/templates/hierarchy_empty_state.html:9
 #, python-brace-format
 msgid "You haven't created a {0} for {1} yet."
-msgstr ""
+msgstr "Vous n'avez pas encore créé de {0} pour {1}."
 
 #: hrms/overrides/employee_master.py:96
 msgid "You may add additional details, if any, and submit the offer."
@@ -20910,7 +20910,7 @@ msgstr "échéance le"
 
 #: dokosrh/src/components/roster/MonthViewTable.vue:14
 msgid "employees"
-msgstr ""
+msgstr "salariés"
 
 #: frontend/src/components/FormView.vue:659
 msgid "field is mandatory"
@@ -21138,7 +21138,7 @@ msgstr "validé"
 
 #: hrms/hr/page/organizational_chart/organizational_chart.js:30
 msgid "the selected company"
-msgstr ""
+msgstr "la société sélectionnée"
 
 #: dokosrh/src/components/roster/ShiftAssignmentDialog.vue:284
 #: roster/src/components/ShiftAssignmentDialog.vue:260
@@ -21624,7 +21624,7 @@ msgstr "{0} : Du {0} de type {1}"
 #: frontend/src/components/ShiftRequestItem.vue:17
 #, python-brace-format
 msgid "{0}d"
-msgstr ""
+msgstr "{0} j"
 
 #: hrms/regional/france/hr/bank_holidays.py:41
 #, python-brace-format
