@@ -5,7 +5,7 @@
 //
 // These go through createListResource, i.e. frappe.client.get_list, ON PURPOSE:
 // it runs the full permission stack, so get_permission_query_conditions and
-// has_permission hooks always apply. Employee Document's confidential rows are
+// has_permission hooks always apply. Employee Vault Document's confidential rows are
 // filtered out by construction rather than by us remembering to.
 import { computed, watch } from "vue";
 import { createListResource, createResource } from "frappe-ui";

@@ -1193,6 +1193,7 @@
  "Employee Transfer Detail": "Détail du transfert des employés",
  "Employee Transfer Details": "Détails de transfert des employés",
  "Employee Transfer cannot be submitted before Transfer Date": "Le transfert d'un employé ne peut être soumis avant la date de transfert",
+ "Employee Vault Document": "Document du coffre-fort employé",
  "Employee advance account {0} should be of type {1}.": "Le compte d'avance employé {0} doit être de type {1}.",
  "Employee can be named by Employee ID if you assign one, or via Naming Series. Select your preference here.": "L'employé peut être nommé par l'ID de l'employé si vous en attribuez un, ou par la série de noms. Sélectionnez votre préférence ici.",
  "Employee created": "Employé créé",
