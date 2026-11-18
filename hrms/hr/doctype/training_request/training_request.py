@@ -7,6 +7,29 @@ from frappe.model.document import Document
 
 from hrms.hr.doctype.skill_proficiency_level.skill_proficiency_level import format_level
 
+DECISION_STATUSES = ("Approved", "Rejected")
+HR_ROLES = ("System Manager", "HR Manager")
+
+
+def get_approver(employee: str) -> str | None:
+	"""The user who approves this employee's training requests: the manager (``reports_to``).
+
+	Returns None when the employee has no manager, or the manager has no user.
+	Only HR Manager and System Manager can decide such requests.
+	"""
+	manager = frappe.db.get_value("Employee", employee, "reports_to")
+	return frappe.db.get_value("Employee", manager, "user_id") if manager else None
+
+
+def can_decide(doc, user: str | None = None) -> bool:
+	"""Whether ``user`` may approve or reject ``doc``. Nobody decides their own request."""
+	user = user or frappe.session.user
+	if user == "Administrator":
+		return True
+	if frappe.db.get_value("Employee", doc.employee, "user_id") == user:
+		return False
+	return user == get_approver(doc.employee) or bool(set(HR_ROLES) & set(frappe.get_roles(user)))
+
 
 class TrainingRequest(Document):
 	# begin: auto-generated types
@@ -42,6 +65,7 @@ class TrainingRequest(Document):
 			self.requested_by = frappe.session.user
 
 	def validate(self):
+		self.validate_decision_rights()
 		self.validate_need_is_described()
 		self.validate_skill_gap_source()
 		self.validate_training_event()
@@ -56,6 +80,22 @@ class TrainingRequest(Document):
 		if self.training_program and self.training_program != program:
 			frappe.throw(_("The requested session must belong to the selected training programme."))
 		self.training_program = program
+
+	def validate_decision_rights(self):
+		"""Only the employee's manager (or HR) may approve, reject or move a request out of Open."""
+		previous = self.get_db_value("status") if not self.is_new() else "Open"
+		if self.status == previous:
+			return
+		if self.status not in DECISION_STATUSES and previous != "Open":
+			return
+		if not can_decide(self):
+			frappe.throw(
+				_("Only the manager of {0} can decide this training request.").format(
+					self.employee_name or self.employee
+				),
+				frappe.PermissionError,
+				title=_("Not Allowed"),
+			)
 
 	def validate_need_is_described(self):
 		"""A request with neither a programme nor a description cannot be acted on."""
@@ -112,3 +152,87 @@ def create_from_skill_gap(employee: str, skill: str, required_level: float | Non
 	)
 	request.insert()
 	return request.name
+
+
+@frappe.whitelist()
+def decide(name: str, approve: bool | int | str, reason: str | None = None) -> str:
+	"""Approve or reject an open request on behalf of the session user.
+
+	The manager has no write access on the status field (permission level 1), so
+	this is the one way for them to change it, after ``can_decide`` has passed.
+	"""
+	doc = frappe.get_doc("Training Request", name)
+	doc.check_permission("read")
+	if doc.status != "Open":
+		frappe.throw(_("Only an open request can be approved or rejected."))
+
+	doc.status = "Approved" if frappe.utils.cint(approve) else "Rejected"
+	doc.flags.ignore_permissions = True  # can_decide() is enforced in validate()
+	doc.save()
+	if doc.status == "Rejected" and reason and reason.strip():
+		doc.add_comment("Comment", _("Rejection reason: {0}").format(reason.strip()))
+	return doc.status
+
+
+@frappe.whitelist()
+def can_decide_request(name: str) -> bool:
+	"""Whether the session user may approve or reject this request (drives the portal buttons)."""
+	doc = frappe.get_doc("Training Request", name)
+	doc.check_permission("read")
+	return doc.status == "Open" and can_decide(doc)
+
+
+def get_awaiting_decision(user: str | None = None) -> list[dict]:
+	"""Open requests the user is expected to decide, for the approvals inbox.
+
+	That is the requests of their direct reports, plus, for HR Managers, those whose
+	employee has no manager with a user account.
+	"""
+	user = user or frappe.session.user
+	own = frappe.db.get_value("Employee", {"user_id": user}, "name") or ""
+	rows = frappe.get_all(
+		"Training Request",
+		filters={"status": "Open", "employee": ("!=", own)},
+		fields=[
+			"name",
+			"employee",
+			"employee_name",
+			"training_program",
+			"linked_skill",
+			"training_need",
+			"creation",
+		],
+		order_by="creation desc",
+	)
+	is_hr = "HR Manager" in frappe.get_roles(user)
+	return [
+		row for row in rows if (approver := get_approver(row.employee)) == user or (is_hr and not approver)
+	]
+
+
+def get_permission_query_conditions(user: str | None = None) -> str:
+	"""List views: HR sees all; others see their own requests and their direct reports'."""
+	user = user or frappe.session.user
+	if user == "Administrator" or {*HR_ROLES, "HR User"} & set(frappe.get_roles(user)):
+		return ""
+
+	own = frappe.db.get_value("Employee", {"user_id": user}, "name")
+	owner = f"`tabTraining Request`.`owner` = {frappe.db.escape(user)}"
+	if not own:
+		return owner
+	return (
+		f"({owner} or `tabTraining Request`.`employee` = {frappe.db.escape(own)}"
+		f" or `tabTraining Request`.`employee` in"
+		f" (select `name` from `tabEmployee` where `reports_to` = {frappe.db.escape(own)}))"
+	)
+
+
+def has_permission(doc, ptype: str = "read", user: str | None = None) -> bool:
+	"""Single-record counterpart of the query condition, for reads only."""
+	user = user or frappe.session.user
+	if ptype != "read" or user == "Administrator" or {*HR_ROLES, "HR User"} & set(frappe.get_roles(user)):
+		return True
+	if doc.owner == user:
+		return True
+	employee_user = frappe.db.get_value("Employee", doc.employee, "user_id")
+	return employee_user == user or get_approver(doc.employee) == user
