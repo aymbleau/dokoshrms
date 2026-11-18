@@ -1,5 +1,6 @@
-# Copyright (c) 2026, Dokos SAS and contributors
+# Copyright (c) 2018, Frappe Technologies Pvt. Ltd. and contributors
 # For license information, please see license.txt
+
 
 from frappe.model.document import Document
 
@@ -16,7 +17,8 @@ class EmployeeDocumentType(Document):
 		description: DF.SmallText | None
 		document_type: DF.Data
 		has_expiry: DF.Check
-		is_mandatory: DF.Check
+		has_number: DF.Check
+		is_required: DF.Check
 		retention_months: DF.Int
 		side: DF.Literal["Employee", "Employer"]
 	# end: auto-generated types

@@ -293,7 +293,7 @@ export const recordViews = {
 		],
 	},
 
-	"Employee Document": {
+	"Employee Vault Document": {
 		hero: { subtitle: ["employee_name", "document_type"] },
 		figures: [
 			{ key: "side", label: __("Side"), from: "field" },
@@ -306,7 +306,7 @@ export const recordViews = {
 			{
 				key: "same_employee",
 				label: __("Other documents for this employee"),
-				doctype: "Employee Document",
+				doctype: "Employee Vault Document",
 				filters: (rec) => [
 					["employee", "=", rec.employee],
 					["name", "!=", rec.name],
@@ -543,7 +543,7 @@ recordViews["Employee Onboarding"] = {
 		{
 			key: "documents",
 			label: __("Documents on file"),
-			doctype: "Employee Document",
+			doctype: "Employee Vault Document",
 			filters: (rec) =>
 				rec.employee ? { employee: rec.employee } : { employee: "__none__" },
 			fields: ["name", "document_type", "side", "valid_until"],
