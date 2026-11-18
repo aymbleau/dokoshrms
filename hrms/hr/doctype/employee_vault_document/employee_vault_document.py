@@ -333,14 +333,7 @@ def notify_expiring_documents():
 	if not recipients:
 		return
 
-	rows = "".join(
-		(
-			f"<tr><td>{frappe.utils.escape_html(row.employee_name or row.employee)}</td>"
-			f"<td>{frappe.utils.escape_html(row.document_type)}</td>"
-			f"<td>{frappe.utils.format_date(row.valid_until)}</td></tr>"
-		)
-		for row in expiring
-	)
+	rows = "".join(_expiring_document_row(row) for row in expiring)
 
 	frappe.sendmail(
 		recipients=recipients,
@@ -367,3 +360,10 @@ def _hr_manager_emails() -> list[str]:
 		filters={"name": ("in", users), "enabled": 1},
 		pluck="email",
 	)
+
+
+def _expiring_document_row(row) -> str:
+	employee = frappe.utils.escape_html(row.employee_name or row.employee)
+	document_type = frappe.utils.escape_html(row.document_type)
+	valid_until = frappe.utils.format_date(row.valid_until)
+	return f"<tr><td>{employee}</td><td>{document_type}</td><td>{valid_until}</td></tr>"
