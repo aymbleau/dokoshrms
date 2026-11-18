@@ -214,6 +214,13 @@ job_applicant.py web form
   set when that record exists. develop lost it in a port (hard-coded english label, link
   validation error on non-english sites)  -> HERE (TestJobApplicantWebFormSourceDokos)
 
+Job Offer
+- the CTC break-up shows the "Take Home* (Income Tax applicable as per IT Act)" row for
+  Indian companies only, because it refers to the Indian Income Tax Act. ft-pr-5671
+  (MR !3219) brought back upstream's unconditional row when it resolved its conflict
+  -> hrms/hr/doctype/job_offer/test_job_offer.py
+  (test_take_home_row_is_only_shown_for_indian_companies)
+
 hooks.py apps screen
 - add_to_apps_screen keeps the Dokos HR branding (dokos-hr-logo.svg, title "HR") and
   points at a logo that actually ships in hrms/public/images. The setup-wizard-text port
