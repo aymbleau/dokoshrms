@@ -226,7 +226,7 @@ async function withdrawOwnRequest() {
 				:disabled="loading"
 				@click="() => emit('edit-expense-claim', props.record.name)"
 			>
-				{{ __("Modifier") }}
+				{{ __("Modify") }}
 			</Button>
 
 			<!-- Approver/HR actions -->

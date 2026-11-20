@@ -14,7 +14,7 @@ export default defineConfig({
 				outDir: "../hrms/public/dokosrh",
 				indexHtmlPath: "../hrms/www/dokosrh.html",
 				emptyOutDir: true,
-				sourcemap: true,
+				sourcemap: false,
 			},
 		}),
 		vue(),
@@ -28,7 +28,7 @@ export default defineConfig({
 		outDir: "../hrms/public/dokosrh",
 		emptyOutDir: true,
 		target: "es2021",
-		sourcemap: true,
+		sourcemap: false,
 		commonjsOptions: {
 			// Only the Tailwind config needs CJS interop; do NOT blanket-process
 			// node_modules (that breaks ESM deps like @vuepic/vue-datepicker).

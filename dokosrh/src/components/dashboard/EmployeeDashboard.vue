@@ -23,10 +23,10 @@ const nextLog = computed(() => checkinStatus.data?.next_log_type || "IN");
 
 const quickActions = computed(() => {
 	const actions = [
-		{ label: __("Ma fiche"), icon: User, to: { name: "MyProfile" } },
+		{ label: __("My profile"), icon: User, to: { name: "MyProfile" } },
 		{ label: __("Request leave"), icon: Calendar, to: { name: "MyLeave" } },
 		{ label: __("New expense"), icon: CreditCard, to: { name: "MyExpenses" } },
-		{ label: __("Mes documents"), icon: FolderOpen, to: { name: "MyDocuments" } },
+		{ label: __("My documents"), icon: FolderOpen, to: { name: "MyDocuments" } },
 		{ label: __("My Training"), icon: BookOpen, to: { name: "MyTraining" } },
 	];
 	if (session.employee?.name && checkinStatus.data?.allowed) {
@@ -82,7 +82,7 @@ async function punch() {
 			</div>
 
 			<!-- Quick Actions -->
-			<SectionCard :title="__('Actions rapides')">
+			<SectionCard :title="__('Quick actions')">
 				<div class="flex flex-wrap gap-2">
 					<Button
 						v-for="action in quickActions"

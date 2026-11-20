@@ -1,4 +1,5 @@
 <script setup>
+import { userLocale } from "@/utils/format";
 import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { Button, createResource } from "frappe-ui";
@@ -56,7 +57,7 @@ const watchlistItems = computed(() => [
 		icon: "clock",
 		iconClass: "text-ink-orange-7",
 		value: stats.value.open_requests || 0,
-		label: __("pending requests"),
+		label: __("Pending requests"),
 		description: __("Require HR action"),
 		route: { name: "Training", params: { tab: "requests" }, query: { status: "Open" } },
 	},
@@ -65,7 +66,7 @@ const watchlistItems = computed(() => [
 		icon: "users",
 		iconClass: "text-ink-blue-5",
 		value: stats.value.mandatory_participants || 0,
-		label: __("mandatory participants"),
+		label: __("Mandatory participants"),
 		description: __("On upcoming sessions"),
 		route: {
 			name: "Training",
@@ -78,7 +79,7 @@ const watchlistItems = computed(() => [
 		icon: "calendar",
 		iconClass: "text-ink-gray-5",
 		value: stats.value.upcoming_events || 0,
-		label: __("upcoming sessions"),
+		label: __("Upcoming sessions"),
 		description: __("Schedule for the coming weeks"),
 		route: {
 			name: "Training",
@@ -114,7 +115,7 @@ const budgetPercentage = computed(() => {
 const formatDate = (date) => {
 	if (!date) return "";
 
-	return new Intl.DateTimeFormat("fr-FR", {
+	return new Intl.DateTimeFormat(userLocale(), {
 		day: "numeric",
 		month: "short",
 	}).format(new Date(date));
@@ -123,7 +124,7 @@ const formatDate = (date) => {
 const formatWeekday = (date) => {
 	if (!date) return "";
 
-	return new Intl.DateTimeFormat("fr-FR", {
+	return new Intl.DateTimeFormat(userLocale(), {
 		weekday: "long",
 	}).format(new Date(date));
 };
@@ -131,20 +132,19 @@ const formatWeekday = (date) => {
 const formatTime = (date) => {
 	if (!date) return "";
 
-	return new Intl.DateTimeFormat("fr-FR", {
+	return new Intl.DateTimeFormat(userLocale(), {
 		hour: "2-digit",
 		minute: "2-digit",
 	}).format(new Date(date));
 };
 
+// Plans in several currencies come back without one: show plain numbers then.
 const formatAmount = (value) => {
-	if (value == null) return "0 €";
-
-	return new Intl.NumberFormat("fr-FR", {
-		style: "currency",
-		currency: "EUR",
+	const currency = budget.value.currency;
+	return new Intl.NumberFormat(userLocale(), {
+		...(currency ? { style: "currency", currency } : {}),
 		maximumFractionDigits: 0,
-	}).format(Number(value));
+	}).format(Number(value || 0));
 };
 
 /* -------------------------------------------------------------------------- */
