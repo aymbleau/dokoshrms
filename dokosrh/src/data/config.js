@@ -56,9 +56,9 @@ export const configCategories = [
 	},
 	{
 		key: "expenses",
-		label: __("Expenses"),
+		label: __("Expense Claims"),
 		icon: Receipt,
-		title: __("Expenses"),
+		title: __("Expense Claims"),
 		description: __(
 			"For each company, link an expense account and a tax template to the expense types.",
 		),
