@@ -116,7 +116,7 @@ function dayAriaLabel(day) {
 				.join(", "),
 		);
 	}
-	return labels.length ? `${human} — ${labels.join("; ")}` : `${human} — ${__("Aucun événement")}`;
+	return labels.length ? `${human} — ${labels.join("; ")}` : `${human} — ${__("No event")}`;
 }
 
 const DAYS = [
@@ -171,7 +171,7 @@ function rangeLabel(from, to) {
 </script>
 
 <template>
-	<SectionCard :title="__('Planning')" :subtitle="__('Congés, shifts et pointages')">
+	<SectionCard :title="__('Planning')" :subtitle="__('Leaves, shifts and check-ins')">
 		<div class="rounded-lg border border-outline-gray-2 bg-[var(--surface-white)] p-4">
 			<!-- Month navigation -->
 			<div class="mb-4 flex items-center justify-between">
@@ -261,11 +261,11 @@ function rangeLabel(from, to) {
 			<ul class="flex flex-wrap justify-around gap-2 text-xs font-medium text-ink-gray-5">
 				<li class="flex items-center gap-1.5">
 					<span class="h-3 w-3 rounded-full bg-green-600" aria-hidden="true" />
-					{{ __("Congé validé") }}
+					{{ __("Approved leave") }}
 				</li>
 				<li class="flex items-center gap-1.5">
 					<span class="h-3 w-3 rounded border border-dashed border-orange-400 bg-orange-50" aria-hidden="true" />
-					{{ __("Congé en attente") }}
+					{{ __("Pending leave") }}
 				</li>
 				<li class="flex items-center gap-1.5">
 					<span class="h-3 w-3 rounded-full bg-blue-500" aria-hidden="true" />
@@ -273,7 +273,7 @@ function rangeLabel(from, to) {
 				</li>
 				<li class="flex items-center gap-1.5">
 					<span class="h-3 w-3 rounded-full bg-emerald-500" aria-hidden="true" />
-					{{ __("Pointage") }}
+					{{ __("Punch") }}
 				</li>
 			</ul>
 		</div>
@@ -290,18 +290,18 @@ function rangeLabel(from, to) {
 					<dl class="space-y-2 rounded-lg bg-surface-gray-2 p-3 text-sm">
 						<div class="flex justify-between">
 							<dt class="text-ink-gray-5">{{ __("Type") }}</dt>
-							<dd class="font-medium text-ink-gray-9">{{ __("Congé") }}</dd>
+							<dd class="font-medium text-ink-gray-9">{{ __("Leave") }}</dd>
 						</div>
 						<div class="flex justify-between">
-							<dt class="text-ink-gray-5">{{ __("Durée") }}</dt>
+							<dt class="text-ink-gray-5">{{ __("Duration") }}</dt>
 							<dd class="font-medium text-ink-gray-9">{{ selectedEvent.total_leave_days }} {{ __("jour(s)") }}</dd>
 						</div>
 						<div class="flex justify-between">
-							<dt class="text-ink-gray-5">{{ __("Du → Au") }}</dt>
+							<dt class="text-ink-gray-5">{{ __("From → To") }}</dt>
 							<dd class="font-medium text-ink-gray-9">{{ rangeLabel(selectedEvent.from_date, selectedEvent.to_date) }}</dd>
 						</div>
 						<div v-if="selectedEvent.leave_approver" class="flex justify-between">
-							<dt class="text-ink-gray-5">{{ __("Approbateur") }}</dt>
+							<dt class="text-ink-gray-5">{{ __("Approver") }}</dt>
 							<dd class="font-medium text-ink-gray-9">{{ selectedEvent.leave_approver }}</dd>
 						</div>
 						<div v-if="selectedEvent.description" class="border-t border-outline-gray-2 pt-2 text-ink-gray-7">
@@ -326,8 +326,8 @@ function rangeLabel(from, to) {
 							<dd class="font-medium text-ink-gray-9">{{ selectedEvent.start_time }} – {{ selectedEvent.end_time }}</dd>
 						</div>
 						<div class="flex justify-between">
-							<dt class="text-ink-gray-5">{{ __("Période") }}</dt>
-							<dd class="font-medium text-ink-gray-9">{{ rangeLabel(selectedEvent.start_date, selectedEvent.end_date || __("Indéfinie")) }}</dd>
+							<dt class="text-ink-gray-5">{{ __("Period") }}</dt>
+							<dd class="font-medium text-ink-gray-9">{{ rangeLabel(selectedEvent.start_date, selectedEvent.end_date || __("Open-ended")) }}</dd>
 						</div>
 						<div v-if="selectedEvent.shift_location" class="flex justify-between">
 							<dt class="text-ink-gray-5">{{ __("Lieu") }}</dt>

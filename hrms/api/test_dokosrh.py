@@ -31,21 +31,18 @@ from hrms.api.dokosrh import (
 	get_employees,
 	get_expense_claims,
 	get_expenses_summary,
-	get_hr_analytics,
 	get_hr_documents,
 	get_hr_documents_overview,
-	get_hr_reports,
 	get_hr_summary,
 	get_leaves_summary,
 	get_lifecycle_summary,
 	get_list_view_fields,
-	get_manager_summary,
 	get_my_documents,
 	get_my_training,
-	get_nine_box,
 	get_onboarding_dashboard,
 	get_org_children,
 	get_people_summary,
+	get_performance_dashboard,
 	get_performance_summary,
 	get_profile_settings,
 	get_recruitment_pipeline,
@@ -56,7 +53,6 @@ from hrms.api.dokosrh import (
 	get_single_settings,
 	get_skill_gap,
 	get_skills_summary,
-	get_talent_summary,
 	save_area_doc,
 	save_profile_settings,
 	save_single_settings,
@@ -732,68 +728,6 @@ class TestDokosRHVisibility(FrappeTestCase):
 		frappe.set_user(self.rep2_user)
 		self.assertIsNone(get_dashboard()["team"])
 
-	# -- get_manager_summary --------------------------------------------------
-
-	def test_get_manager_summary_no_employee(self):
-		"""User without linked Employee must get PermissionError."""
-		user = _make_user(f"{PREFIX}noemp@example.com", ["Employee"])
-		frappe.set_user(user)
-		with self.assertRaises(frappe.PermissionError):
-			get_manager_summary()
-
-	def test_get_manager_summary_employee_without_manager_role(self):
-		"""Employee without Manager role must get PermissionError (even with subordinates)."""
-		# rep1 has a subordinate (rep2) but NO Manager role
-		frappe.set_user(self.rep1_user)
-		with self.assertRaises(frappe.PermissionError):
-			get_manager_summary()
-
-	def test_get_manager_summary_leaf_without_manager_role(self):
-		"""Leaf employee without Manager role must get PermissionError."""
-		frappe.set_user(self.rep2_user)
-		with self.assertRaises(frappe.PermissionError):
-			get_manager_summary()
-
-	def test_get_manager_summary_manager_with_team(self):
-		"""Manager with team gets team member count."""
-		frappe.set_user(self.mgr_user)
-		result = get_manager_summary()
-		self.assertEqual(result["team_members"], 2)  # rep1 and rep2
-
-	def test_get_manager_summary_manager_without_team(self):
-		"""Manager with ZERO subordinates gets valid response (team_members=0)."""
-		# Create a Manager user with Employee but no reports_to pointing to them
-		lonely_mgr_user = _make_user(f"{PREFIX}lonely_mgr@example.com", ["Employee", "Manager"])
-		lonely_mgr = _make_employee(lonely_mgr_user, _company())
-		frappe.db.commit()
-		frappe.set_user(lonely_mgr_user)
-		result = get_manager_summary()
-		self.assertEqual(result["team_members"], 0)
-		self.assertIn("present_today", result)
-		self.assertIn("on_leave_today", result)
-		self.assertIn("pending_approvals", result)
-
-	def test_get_manager_summary_hr_user_without_manager_role(self):
-		"""HR User without Manager role must get PermissionError."""
-		frappe.set_user(self.hr_user)
-		with self.assertRaises(frappe.PermissionError):
-			get_manager_summary()
-
-	def test_get_manager_summary_hr_manager_without_manager_role(self):
-		"""HR Manager without Manager role must get PermissionError."""
-		frappe.set_user(self.hr_manager_user)
-		with self.assertRaises(frappe.PermissionError):
-			get_manager_summary()
-
-	def test_get_manager_summary_manager_plus_hr_manager(self):
-		"""User with BOTH Manager and HR Manager roles gets access."""
-		dual_user = _make_user(f"{PREFIX}dual@example.com", ["Employee", "Manager", "HR Manager"])
-		dual_emp = _make_employee(dual_user, _company())
-		frappe.db.commit()
-		frappe.set_user(dual_user)
-		result = get_manager_summary()
-		self.assertEqual(result["team_members"], 0)
-
 	# -- get_my_training ------------------------------------------------------
 
 	def test_get_my_training_no_employee(self):
@@ -1085,22 +1019,21 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 			self.assertIn(key, summary)
 			self.assertIsInstance(summary[key], int)
 
+	def test_performance_dashboard_lists_due_reviews(self):
+		"""The professional-review report returns plain dicts, not frappe._dict rows."""
+		_make_employee(_make_user(f"{PREFIX}review-due@example.com", ["Employee"]), _company())
+		frappe.set_user("Administrator")
+		dashboard = get_performance_dashboard()
+		stats = dashboard["stats"]
+		# Joined in 2015 with no review: the biennial professional review is overdue.
+		self.assertGreaterEqual(stats["professional_reviews_overdue"], 1)
+		self.assertGreaterEqual(stats["professional_reviews_due"], stats["professional_reviews_overdue"])
+		self.assertLessEqual(len(dashboard["professional_reviews"]), 8)
+
 	def test_skills_summary_shape(self):
 		frappe.set_user("Administrator")
 		summary = get_skills_summary()
 		for key in ("skills", "job_profiles", "employees_with_gaps", "essential_gaps"):
-			self.assertIn(key, summary)
-			self.assertIsInstance(summary[key], int)
-
-	def test_talent_summary_shape(self):
-		frappe.set_user("Administrator")
-		summary = get_talent_summary()
-		for key in (
-			"key_positions",
-			"succession_plans",
-			"exposed_key_positions",
-			"high_potentials",
-		):
 			self.assertIn(key, summary)
 			self.assertIsInstance(summary[key], int)
 
@@ -1114,42 +1047,6 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 		# truncated must be an honest reflection of the cap, not a fixed flag.
 		self.assertEqual(result["truncated"], result["total"] > 5)
 
-	def test_hr_analytics_shape(self):
-		frappe.set_user("Administrator")
-		analytics = get_hr_analytics(months=3)
-		self.assertEqual(len(analytics["movements"]), 3)
-		for key in ("by_department", "by_employment_type", "by_gender"):
-			self.assertIsInstance(analytics[key], list)
-
-	def test_analytics_buckets_carry_their_drill_down_filter(self):
-		"""A bucket must hand back the filter that reproduces it, so the chart and the
-		list it drills into cannot disagree."""
-		frappe.set_user("Administrator")
-		for bucket in get_hr_analytics(months=1)["by_gender"]:
-			if bucket["label"] == "Not set":
-				# Nothing to filter on, so no drill-down is offered.
-				self.assertIsNone(bucket["filters"])
-			else:
-				self.assertEqual(bucket["filters"]["gender"], bucket["label"])
-				self.assertEqual(bucket["filters"]["status"], "Active")
-
-	def test_hr_reports_lists_only_existing_reports(self):
-		frappe.set_user("Administrator")
-		for group in get_hr_reports()["groups"]:
-			self.assertTrue(group["reports"])
-			for report in group["reports"]:
-				self.assertTrue(frappe.db.exists("Report", report["name"]))
-
-	def test_nine_box_always_returns_all_nine_cells(self):
-		frappe.set_user("Administrator")
-		result = get_nine_box()
-		self.assertEqual(len(result["cells"]), 9)
-		positions = {(cell["performance"], cell["potential"]) for cell in result["cells"]}
-		self.assertEqual(len(positions), 9)
-		for cell in result["cells"]:
-			self.assertIn("label", cell)
-			self.assertIsInstance(cell["employees"], list)
-
 	def test_summary_blocked_for_non_hr(self):
 		# Area summaries are HR-only (mirrors the requiresHR routes): a plain
 		# employee must not be able to read global aggregate counts.
@@ -1160,11 +1057,7 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 			get_leaves_summary,
 			get_people_summary,
 			get_skills_summary,
-			get_talent_summary,
 			get_skill_gap,
-			get_nine_box,
-			get_hr_analytics,
-			get_hr_reports,
 		):
 			with self.assertRaises(frappe.PermissionError):
 				fn()
@@ -1428,90 +1321,110 @@ class TestDokosRHAreaProtections(FrappeTestCase):
 			send.assert_not_called()
 
 
-# -- Self-service document visibility ------------------------------------------
+class TestDokosRHSelfService(FrappeTestCase):
+	"""Self-service documents and holidays: own data only, org-wide data stays HR-only."""
 
-def test_get_my_documents_self_service(self):
-	"""A plain employee can retrieve their own documents and missing mandatory docs."""
-	frappe.set_user(self.emp_user)
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		company = _company()
 
-	# Create a mandatory document type on Employee side
-	doc_type = _mandatory_document_type()
+		cls.hr_user = _make_user(f"{PREFIX}self-hr@example.com", ["Employee", "HR User"])
+		cls.mgr_user = _make_user(f"{PREFIX}self-mgr@example.com", ["Employee", "Manager"])
+		cls.emp_user = _make_user(f"{PREFIX}self-emp@example.com", ["Employee"])
 
-	result = get_my_documents()
+		cls.hr_employee = _make_employee(cls.hr_user, company)
+		cls.mgr = _make_employee(cls.mgr_user, company)
+		cls.emp_employee = _make_employee(cls.emp_user, company, reports_to=cls.mgr)
+		frappe.db.commit()  # nosemgrep
 
-	# Employee info present
-	self.assertEqual(result["employee"], self.emp_employee)
-	self.assertIsInstance(result["documents"], list)
-	self.assertIsInstance(result["missing_employee"], list)
-	self.assertIsInstance(result["missing_employer"], list)
+	def tearDown(self):
+		frappe.set_user("Administrator")
 
-	# Missing mandatory docs (Employee side only) are returned
-	missing = [row["document_type"] for row in result["missing_employee"]]
-	self.assertIn(doc_type, missing)
+	# -- Self-service document visibility ------------------------------------------
 
-	# Employer-side missing is empty for self-service
-	self.assertEqual(result["missing_employer"], [])
+	def test_get_my_documents_self_service(self):
+		"""A plain employee can retrieve their own documents and missing mandatory docs."""
+		frappe.set_user(self.emp_user)
 
+		# Create a mandatory document type on Employee side
+		doc_type = _mandatory_document_type()
 
-def test_get_my_documents_returns_only_own_missing(self):
-	"""Self-service missing docs only include the session employee, never others."""
-	frappe.set_user(self.emp_user)
+		result = get_my_documents()
 
-	result = get_my_documents()
+		# Employee info present
+		self.assertEqual(result["employee"], self.emp_employee)
+		self.assertIsInstance(result["documents"], list)
+		self.assertIsInstance(result["missing_employee"], list)
+		self.assertIsInstance(result["missing_employer"], list)
 
-	# All missing docs should be for the current employee only
-	for row in result["missing_employee"]:
-		self.assertEqual(row["employee"], self.emp_employee)
-		self.assertEqual(row["side"], "Employee")
+		# Missing mandatory docs (Employee side only) are returned
+		missing = [row["document_type"] for row in result["missing_employee"]]
+		self.assertIn(doc_type, missing)
 
-
-def test_get_missing_mandatory_documents_hr_still_requires_hr_role(self):
-	"""The org-wide function still blocks non-HR users."""
-	frappe.set_user(self.emp_user)
-	with self.assertRaises(frappe.PermissionError):
-		get_missing_mandatory_documents(self.emp_employee)
-
-	frappe.set_user(self.mgr_user)  # Manager but not HR
-	with self.assertRaises(frappe.PermissionError):
-		get_missing_mandatory_documents(self.emp_employee)
-
-	# HR user can access
-	frappe.set_user(self.hr_user)
-	result = get_missing_mandatory_documents(self.emp_employee)
-	self.assertIsInstance(result, list)
+		# Employer-side missing is empty for self-service
+		self.assertEqual(result["missing_employer"], [])
 
 
-def test_get_missing_mandatory_documents_hr_sees_all_employees(self):
-	"""HR can see missing docs for any employee via the org-wide function."""
-	frappe.set_user(self.hr_user)
+	def test_get_my_documents_returns_only_own_missing(self):
+		"""Self-service missing docs only include the session employee, never others."""
+		frappe.set_user(self.emp_user)
 
-	# Should be able to query missing docs for another employee
-	result = get_missing_mandatory_documents(self.mgr)
-	self.assertIsInstance(result, list)
+		result = get_my_documents()
 
-	# With no employee param, should return missing for all active employees
-	result_all = get_missing_mandatory_documents()
-	self.assertIsInstance(result_all, list)
-	self.assertTrue(len(result_all) >= 0)
+		# All missing docs should be for the current employee only
+		for row in result["missing_employee"]:
+			self.assertEqual(row["employee"], self.emp_employee)
+			self.assertEqual(row["side"], "Employee")
 
 
-# -- Self-service holidays -----------------------------------------------------
+	def test_get_missing_mandatory_documents_hr_still_requires_hr_role(self):
+		"""The org-wide function still blocks non-HR users."""
+		frappe.set_user(self.emp_user)
+		with self.assertRaises(frappe.PermissionError):
+			get_missing_mandatory_documents(self.emp_employee)
 
-def test_get_holidays_for_employee_self_service(self):
-	"""An employee can fetch their own holiday list for the calendar."""
-	frappe.set_user(self.emp_user)
+		frappe.set_user(self.mgr_user)  # Manager but not HR
+		with self.assertRaises(frappe.PermissionError):
+			get_missing_mandatory_documents(self.emp_employee)
 
-	# This should not raise PermissionError even without Holiday List read permission
-	result = get_holidays_for_employee(self.emp_employee)
-	self.assertIsInstance(result, list)
+		# HR user can access
+		frappe.set_user(self.hr_user)
+		result = get_missing_mandatory_documents(self.emp_employee)
+		self.assertIsInstance(result, list)
 
 
-def test_get_holidays_for_employee_other_employee_blocked(self):
-	"""An employee cannot fetch another employee's holiday list without permission."""
-	frappe.set_user(self.emp_user)
+	def test_get_missing_mandatory_documents_hr_sees_all_employees(self):
+		"""HR can see missing docs for any employee via the org-wide function."""
+		frappe.set_user(self.hr_user)
 
-	with self.assertRaises(frappe.PermissionError):
-		get_holidays_for_employee(self.mgr)
+		# Should be able to query missing docs for another employee
+		result = get_missing_mandatory_documents(self.mgr)
+		self.assertIsInstance(result, list)
+
+		# With no employee param, should return missing for all active employees
+		result_all = get_missing_mandatory_documents()
+		self.assertIsInstance(result_all, list)
+		self.assertTrue(len(result_all) >= 0)
+
+
+	# -- Self-service holidays -----------------------------------------------------
+
+	def test_get_holidays_for_employee_self_service(self):
+		"""An employee can fetch their own holiday list for the calendar."""
+		frappe.set_user(self.emp_user)
+
+		# This should not raise PermissionError even without Holiday List read permission
+		result = get_holidays_for_employee(self.emp_employee)
+		self.assertIsInstance(result, list)
+
+
+	def test_get_holidays_for_employee_other_employee_blocked(self):
+		"""An employee cannot fetch another employee's holiday list without permission."""
+		frappe.set_user(self.emp_user)
+
+		with self.assertRaises(frappe.PermissionError):
+			get_holidays_for_employee(self.mgr)
 
 
 class TestEmployeeRoleManagement(FrappeTestCase):

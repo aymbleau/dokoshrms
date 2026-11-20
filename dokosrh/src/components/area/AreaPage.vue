@@ -243,6 +243,10 @@ function handleHeaderAction(action) {
 				:loading="summaryLoading"
 				@submitted="refreshSummary"
 			>
+				<LifecycleDashboard
+					v-if="area.key === 'lifecycle' && isDashboard"
+					:dashboard="area.dashboard"
+				/>
 				<TrainingDashboard v-if="area.key === 'training' && isDashboard" />
 				<PerformanceDashboard v-if="area.key === 'performance' && isDashboard" />
 			</AreaInternalSidebar>
