@@ -1,4 +1,5 @@
 <script setup>
+import { userLocale } from "@/utils/format";
 import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { createResource } from "frappe-ui";
@@ -51,7 +52,7 @@ function openRecord(doctype, name) {
 
 function formatDate(value) {
 	if (!value) return "";
-	return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric" }).format(new Date(value));
+	return new Intl.DateTimeFormat(userLocale(), { day: "numeric", month: "short", year: "numeric" }).format(new Date(value));
 }
 
 function progressPercent(campaign) {

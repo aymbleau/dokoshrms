@@ -24,12 +24,12 @@ export const trainingArea = {
 		actions: [
 			{
 				key: "refresh",
-				label: __("refresh"),
+				label: __("Refresh"),
 				icon: "refresh-cw",
 			},
 			{
 				key: "new-request",
-				label: __("new request"),
+				label: __("New request"),
 				icon: "plus",
 				primary: true,
 			},
@@ -42,7 +42,7 @@ export const trainingArea = {
 		common: [
 			{
 				key: "open_requests",
-				label: __("open requests"),
+				label: __("Open requests"),
 				icon: "clipboard",
 				description: __("open requests"),
 				route: {
@@ -57,7 +57,7 @@ export const trainingArea = {
 			},
 			{
 				key: "upcoming_events",
-				label: __("upcoming events"),
+				label: __("Upcoming events"),
 				icon: "calendar",
 				description: __("scheduled trainings"),
 				route: {
@@ -75,7 +75,7 @@ export const trainingArea = {
 			requests: [
 				{
 					key: "approved_requests",
-					label: __("approved requests"),
+					label: __("Approved requests"),
 					icon: "calendar",
 					description: __("approved requests"),
 					route: {
@@ -92,7 +92,7 @@ export const trainingArea = {
 			events: [
 				{
 					key: "training_events_this_year",
-					label: __("training events this year"),
+					label: __("Training events this year"),
 					icon: "calendar",
 					description: __("trainings planned this year"),
 					route: {

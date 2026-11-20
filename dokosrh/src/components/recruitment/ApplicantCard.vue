@@ -1,4 +1,5 @@
 <script setup>
+import { userLocale } from "@/utils/format";
 import { BBadge } from "dokos-ui";
 import { statusTheme } from "@/data/statusColors";
 import {
@@ -34,7 +35,7 @@ function initials(name) {
 function formatDate(date) {
 	if (!date) return "";
 
-	return new Date(date).toLocaleDateString("fr-FR", {
+	return new Date(date).toLocaleDateString(userLocale(), {
 		day: "numeric",
 		month: "short",
 	});
@@ -43,7 +44,7 @@ function formatDate(date) {
 function formatInterviewDate(date) {
 	if (!date) return "";
 
-	return new Date(`${date}T00:00:00`).toLocaleDateString("fr-FR", {
+	return new Date(`${date}T00:00:00`).toLocaleDateString(userLocale(), {
 		day: "numeric",
 		month: "short",
 	});

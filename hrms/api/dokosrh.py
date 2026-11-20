@@ -26,7 +26,6 @@ from frappe.utils import (
 	today,
 )
 from frappe.utils.file_manager import safe_b64decode, save_file
-from frappe.utils.nestedset import get_descendants_of
 
 from erpnext.setup.utils import get_exchange_rate
 
@@ -52,7 +51,6 @@ from hrms.api.security_utils import (
 	_assert_can_manage_user_roles,
 	_assert_can_view_employee,
 	_assert_hr_area,
-	_assert_is_manager,
 	_assert_record_access,
 	_explicit_user_roles,
 	_is_manager,
@@ -3627,8 +3625,10 @@ def get_performance_dashboard() -> dict:
 	from hrms.hr.report.professional_reviews_due.professional_reviews_due import execute as reviews_due
 
 	_columns, review_rows, *_rest = reviews_due(frappe._dict(as_of=today_date, overdue_only=0))
-	due_reviews = [row for row in review_rows if row.status != frappe._("Up to date")]
-	overdue_reviews = [row for row in due_reviews if row.status == frappe._("Overdue")]
+	# The report returns plain dicts with a translated status: compare dates, not labels.
+	due_soon_limit = add_days(today_date, 90)
+	due_reviews = [row for row in review_rows if getdate(row["due_date"]) < due_soon_limit]
+	overdue_reviews = [row for row in due_reviews if row["days_overdue"] > 0]
 
 	campaigns = frappe.get_list(
 		"Feedback Campaign",
@@ -3718,130 +3718,6 @@ def get_skills_summary() -> dict:
 		"employees_with_gaps": len({row["employee"] for row in gaps}),
 		"essential_gaps": sum(1 for row in gaps if row["is_essential"]),
 	}
-
-
-# HR report catalogue for the Analytics area, grouped the way an HR user thinks
-# about them rather than by which module happens to own the file.
-_REPORT_GROUPS = [
-	(
-		"Workforce",
-		[
-			"Headcount Movements",
-			"Employee Analytics",
-			"Employee Information",
-			"Employee Exits",
-			"Employee Birthday",
-		],
-	),
-	(
-		"Skills and Performance",
-		["Skill Gap Analysis", "Professional Reviews Due", "Appraisal Overview"],
-	),
-	(
-		"Leave and Attendance",
-		[
-			"Employee Leave Balance",
-			"Employee Leave Balance Summary",
-			"Monthly Attendance Sheet",
-			"Shift Attendance",
-			"Employees working on a holiday",
-			"Leave Ledger",
-		],
-	),
-	(
-		"Recruitment",
-		["Recruitment Analytics"],
-	),
-	(
-		"Expenses",
-		["Employee Advance Summary", "Unpaid Expense Claim", "Vehicle Expenses"],
-	),
-]
-
-
-@frappe.whitelist()
-def get_hr_reports() -> dict:
-	"""The HR report catalogue, filtered to what the caller may actually run.
-
-	Both checks matter: a report listed in the catalogue may not exist on this site
-	(Skill Gap Analysis needs this app version), and one that exists may still be
-	closed to the caller's roles.
-	"""
-	_assert_hr_area()
-
-	groups = []
-	for label, report_names in _REPORT_GROUPS:
-		reports = []
-		for name in report_names:
-			if not frappe.db.exists("Report", name):
-				continue
-			if not frappe.has_permission("Report", ptype="read", doc=name):
-				continue
-			reports.append({"name": name, "label": frappe._(name)})
-
-		if reports:
-			groups.append({"label": frappe._(label), "reports": reports})
-
-	return {"groups": groups}
-
-
-@frappe.whitelist()
-def get_hr_analytics(company: str | None = None, months: int = 12) -> dict:
-	"""Series for the Analytics area charts.
-
-	Each series carries the filter that reproduces it as a list, so a bar can be
-	clicked through to the employees behind it rather than being a dead picture.
-	"""
-	_assert_hr_area()
-
-	from hrms.hr.report.headcount_movements.headcount_movements import execute as headcount
-
-	filters = frappe._dict(company=company) if company else frappe._dict()
-	filters.from_date = add_months(getdate(today()), -(cint(months) - 1))
-	filters.to_date = today()
-
-	_columns, movements, _msg, _chart, summary = headcount(filters)
-
-	employee_filters = {"status": "Active"}
-	if company:
-		employee_filters["company"] = company
-
-	return {
-		"movements": movements,
-		"summary": summary,
-		"by_department": _grouped_headcount("department", employee_filters),
-		"by_employment_type": _grouped_headcount("employment_type", employee_filters),
-		"by_gender": _grouped_headcount("gender", employee_filters),
-	}
-
-
-def _grouped_headcount(fieldname: str, base_filters: dict) -> list[dict]:
-	"""Active headcount grouped by one field, largest first.
-
-	Returns the drill-down filter alongside each bucket so the UI does not have to
-	reconstruct it and risk disagreeing with what was counted.
-	"""
-	employee = frappe.qb.DocType("Employee")
-	field = employee[fieldname]
-
-	query = frappe.qb.from_(employee).select(field, Count(employee.name)).groupby(field)
-	for key, value in base_filters.items():
-		query = query.where(employee[key] == value)
-
-	rows = query.run()
-
-	return sorted(
-		[
-			{
-				"label": label or frappe._("Not set"),
-				"value": count,
-				"filters": {**base_filters, fieldname: label} if label else None,
-			}
-			for label, count in rows
-		],
-		key=lambda row: row["value"],
-		reverse=True,
-	)
 
 
 @frappe.whitelist()
@@ -4248,8 +4124,13 @@ def get_training_dashboard() -> dict:
 			"committed_amount",
 			"spent_amount",
 			"remaining_budget",
+			"currency",
 		],
 	)
+
+	# Amounts are only summed into one figure with a currency when every plan uses it.
+	budget_currencies = {row.currency for row in budget_row if row.currency}
+	budget_currency = budget_currencies.pop() if len(budget_currencies) == 1 else None
 
 	total_budget = sum(flt(row.total_budget) for row in budget_row)
 
@@ -4375,6 +4256,7 @@ def get_training_dashboard() -> dict:
 			"committed_amount": committed_amount,
 			"spent_amount": spent_amount,
 			"remaining_budget": remaining_budget,
+			"currency": budget_currency,
 		},
 	}
 
@@ -4415,75 +4297,6 @@ def get_skill_gap(
 		"total": len(rows),
 		"truncated": len(rows) > limit,
 		"summary": summary,
-	}
-
-
-@frappe.whitelist()
-def get_nine_box(review_cycle: str | None = None) -> dict:
-	"""The nine-box grid: every cell, with the employees sitting in it.
-
-	Cells are returned even when empty so the grid always renders 3x3 — an empty
-	quadrant is itself a finding in a talent review.
-	"""
-	_assert_hr_area()
-
-	from hrms.hr.doctype.talent_review.talent_review import NINE_BOX_CELLS
-
-	filters = {"review_cycle": review_cycle} if review_cycle else {}
-	reviews = frappe.get_all(
-		"Talent Review",
-		filters=filters,
-		fields=[
-			"name",
-			"employee",
-			"employee_name",
-			"department",
-			"performance_rating",
-			"potential_rating",
-			"nine_box_cell",
-			"is_high_potential",
-		],
-		order_by="employee_name asc",
-	)
-
-	by_cell = {}
-	for review in reviews:
-		by_cell.setdefault(review.nine_box_cell, []).append(review)
-
-	cells = [
-		{
-			"performance": performance,
-			"potential": potential,
-			"label": label,
-			"employees": by_cell.get(label, []),
-			"count": len(by_cell.get(label, [])),
-		}
-		for (performance, potential), label in NINE_BOX_CELLS.items()
-	]
-
-	return {
-		"cells": cells,
-		"total": len(reviews),
-		"cycles": frappe.get_all("Appraisal Cycle", pluck="name", order_by="start_date desc"),
-	}
-
-
-@frappe.whitelist()
-def get_talent_summary() -> dict:
-	"""Number-card figures for the Talent area header.
-
-	``exposed_key_positions`` is the figure worth acting on: key positions with no
-	active plan naming an immediately-ready successor.
-	"""
-	_assert_hr_area()
-
-	from hrms.hr.doctype.succession_plan.succession_plan import get_unprotected_key_positions
-
-	return {
-		"key_positions": frappe.db.count("Job Profile", {"is_key_position": 1, "is_active": 1}),
-		"succession_plans": frappe.db.count("Succession Plan", {"status": "Active"}),
-		"exposed_key_positions": len(get_unprotected_key_positions()),
-		"high_potentials": frappe.db.count("Talent Review", {"is_high_potential": 1}),
 	}
 
 
@@ -4893,29 +4706,6 @@ def get_job_openings(
 		)
 
 	return job_openings
-
-
-def get_manager_summary():
-	"""Manager dashboard summary.
-
-	Authorization: explicit Manager role only (Option A).
-	Scope: team members via reports_to hierarchy (descendants only, self excluded).
-	A Manager with zero subordinates gets a valid response with team_members=0.
-	"""
-	_assert_is_manager()
-	employee = _require_employee()
-
-	# Manager scope is purely the reports_to subtree (descendants), NOT the HR visibility model.
-	# HR roles do not expand Manager scope. ignore_permissions: the "Manager" role holds no
-	# doctype permission on Employee, and this subtree is the access boundary.
-	team_members = get_descendants_of("Employee", employee, ignore_permissions=True)
-
-	return {
-		"team_members": len(team_members),
-		"present_today": 0,
-		"on_leave_today": 0,
-		"pending_approvals": 0,
-	}
 
 
 @frappe.whitelist()

@@ -6,7 +6,7 @@
 // popover, untouched, for every other criterion. Both feed ONE filter set, so
 // quick filters, generic rows, search, sort and Reset stay a single state.
 //
-// Wired through the tab config (`component:`), like the analytics/skill tabs:
+// Wired through the tab config (`component:`), like the skill tabs:
 // AreaPage, ResourceListTab and ListFilter are neither modified nor reused
 // here — only shared data/utils (directory, listViewFields, listFilters,
 // recordRoute, format) and the StatusBadge pill.
@@ -56,21 +56,21 @@ const sort = ref({ field: null, direction: "desc" });
 const statusOptions = [
 	{ label: __("Tous"), value: "all" },
 	{ label: __("Brouillon"), value: "Draft" },
-	{ label: __("En attente de validation"), value: "Submitted" },
-	{ label: __("Approuvée"), value: "Approved" },
-	{ label: __("À payer"), value: "Unpaid" },
-	{ label: __("Partiellement payée"), value: "Partially Paid" },
-	{ label: __("Payée"), value: "Paid" },
-	{ label: __("Rejetée"), value: "Rejected" },
-	{ label: __("Annulée"), value: "Cancelled" },
+	{ label: __("Awaiting approval"), value: "Submitted" },
+	{ label: __("Approved"), value: "Approved" },
+	{ label: __("Unpaid"), value: "Unpaid" },
+	{ label: __("Partially paid"), value: "Partially Paid" },
+	{ label: __("Paid"), value: "Paid" },
+	{ label: __("Rejected"), value: "Rejected" },
+	{ label: __("Cancelled"), value: "Cancelled" },
 ];
 
 const validationOptions = [
 	{ label: __("Toutes"), value: "all" },
 	{ label: __("Brouillon"), value: "Draft" },
-	{ label: __("Approuvée"), value: "Approved" },
-	{ label: __("Rejetée"), value: "Rejected" },
-	{ label: __("Annulée"), value: "Cancelled" },
+	{ label: __("Approved"), value: "Approved" },
+	{ label: __("Rejected"), value: "Rejected" },
+	{ label: __("Cancelled"), value: "Cancelled" },
 ];
 
 const employeeOptions = computed(() => [
@@ -236,24 +236,24 @@ function cellValue(row, col) {
 
 			<div class="w-40">
 				<label for="claims-status-filter" class="mb-1 block text-xs font-medium text-ink-gray-5">
-					{{ __("État de la note") }}
+					{{ __("Claim status") }}
 				</label>
 				<FormControl
 					v-model="statusFilter"
 					type="select"
-					:label="__('État de la note')"
+					:label="__('Claim status')"
 					:options="statusOptions"
 				/>
 			</div>
 
 			<div class="w-36">
 				<label for="claims-validation-filter" class="mb-1 block text-xs font-medium text-ink-gray-5">
-					{{ __("Décision de validation") }}
+					{{ __("Approval decision") }}
 				</label>
 				<FormControl
 					v-model="validationFilter"
 					type="select"
-					:label="__('Décision de validation')"
+					:label="__('Approval decision')"
 					:options="validationOptions"
 				/>
 			</div>

@@ -117,7 +117,7 @@ return [
 		},
 		{
 			route: { name: "Approvals", params: { tab: "pending" } },
-			label: __("Mes validations"),
+			label: __("My approvals"),
 			icon: "lucide-clipboard-check",
 			visible: (session) =>
 				session.isHR ||
@@ -153,7 +153,7 @@ return [
 				performanceLink,
 				{
 					route: { name: "HRConfiguration" },
-					label: __("Configuration RH"),
+					label: __("HR Configuration"),
 					icon: "lucide-settings",
 				},
 			],

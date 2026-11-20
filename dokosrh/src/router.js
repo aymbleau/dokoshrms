@@ -9,16 +9,6 @@ const routes = [
 	},
 
 	{
-		path: "/manager",
-		name: "ManagerDashboard",
-		component: () => import("@/components/dashboard/ManagerDashboard.vue"),
-		meta: {
-			title: "Manager Dashboard",
-			requiresManager: true,
-		},
-	},
-
-	{
 		path: "/planning",
 		name: "Planning",
 		component: () => import("@/pages/Planning.vue"),
@@ -125,9 +115,9 @@ const routes = [
 	// ---------------------------------------------------------------------------
 
 	{
-		path: "/lifecycle/onboarding/:name",
-		// Keep direct links from the HR dashboard and existing bookmarks working.
-		alias: "/onboarding/:name",
+		path: "/recruitment/onboarding/:name",
+		// Onboarding moved from Lifecycle to Recruitment: keep old links working.
+		alias: ["/lifecycle/onboarding/:name", "/onboarding/:name"],
 		name: "OnboardingDetail",
 		component: () => import("@/pages/OnboardingDetail.vue"),
 		meta: {
@@ -255,16 +245,15 @@ const routes = [
 		redirect: "/recruitment/onboarding",
 	},
 	{
-		path: "/lifecycle",
-		redirect: "/lifecycle/onboarding",
-	},
-	{
-		path: "/lifecycle/:tab",
+		// Optional tab: /lifecycle opens the area dashboard (onboarding now
+		// lives in Recruitment, see the redirect above).
+		path: "/lifecycle/:tab?",
 		name: "Lifecycle",
 		component: () => import("@/pages/Lifecycle.vue"),
 		meta: {
 			title: "Lifecycle",
 			requiresHR: true,
+			disabled: true,
 		},
 	},
 
@@ -283,7 +272,7 @@ const routes = [
 		name: "HRConfiguration",
 		component: () => import("@/pages/HRConfiguration.vue"),
 		meta: {
-			title: "Configuration RH",
+			title: "HR Configuration",
 			requiresHR: true,
 		},
 	},
@@ -295,6 +284,7 @@ const routes = [
 		meta: {
 			title: "Skills",
 			requiresHR: true,
+			disabled: true,
 		},
 	},
 
@@ -305,31 +295,7 @@ const routes = [
 		meta: {
 			title: "Job Profile",
 			requiresHR: true,
-		},
-	},
-
-	// V0.9: Hidden from sidebar ("Talents") — kept for direct access
-	// 	{
-	// 		path: "/talent/:tab?",
-	// 		name: "Talent",
-	// 		component: () => import("@/pages/Talent.vue"),
-	// 		meta: {
-	// 			title: "Career & Succession",
-	// 			requiresHR: true,
-	// 		},
-	// 	},
-
-	{
-		path: "/analytics",
-		redirect: "/analytics/headcount",
-	},
-	{
-		path: "/analytics/:tab",
-		name: "Analytics",
-		component: () => import("@/pages/Analytics.vue"),
-		meta: {
-			title: "Analytics",
-			requiresHR: true,
+			disabled: true,
 		},
 	},
 
@@ -416,6 +382,11 @@ router.beforeEach(async (to) => {
 		return false;
 	}
 
+	// Areas not released yet: the code stays, the routes lead to the HR home.
+	if (to.meta?.disabled) {
+		return { name: session.isHR ? "HR" : "Home" };
+	}
+
 	if (to.params.slug === "task" && !session.isHR) {
 		return { name: "Home" };
 	}
@@ -436,27 +407,6 @@ router.beforeEach(async (to) => {
 	}
 
 	return session.isHR ? true : { name: "Home" };
-});
-
-router.beforeEach(async (to) => {
-	// Always await the latest user fetch to avoid stale IndexedDB cache
-	// (frappe-ui caches per-origin, not per-user, and never clears on logout).
-	try {
-		await userResource.promise;
-	} catch {
-		// Fall through to the session check below.
-	}
-
-	if (!session.user || session.user.name === "Guest") {
-		redirectToLogin("/dokosrh" + to.fullPath);
-		return false;
-	}
-
-	if (!to.meta?.requiresManager) {
-		return true;
-	}
-
-	return session.isManager ? true : { name: "Home" };
 });
 
 export default router;

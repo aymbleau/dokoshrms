@@ -24,12 +24,12 @@ export const recruitmentArea = {
 		actions: [
 			{
 				key: "refresh",
-				label: __("refresh"),
+				label: __("Refresh"),
 				icon: "refresh-cw",
 			},
 			{
 				key: "new-opening",
-				label: __("new opening"),
+				label: __("New opening"),
 				icon: "plus",
 				primary: true,
 			},
