@@ -17,7 +17,10 @@ from erpnext.accounts.doctype.repost_accounting_ledger.repost_accounting_ledger 
 	validate_docs_for_voucher_types,
 )
 from erpnext.accounts.doctype.sales_invoice.services.pos import get_bank_cash_account
-from erpnext.accounts.general_ledger import make_gl_entries
+from erpnext.accounts.general_ledger import (
+	make_gl_entries,
+	make_reverse_gl_entries,  # @dokos: reverse_gl_entries() reverses what was actually posted
+)
 from erpnext.accounts.utils import (
 	create_gain_loss_journal,
 	unlink_ref_doc_from_payment_entries,

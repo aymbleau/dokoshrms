@@ -142,6 +142,11 @@ Expense Claim
   return while the flag setter survived, so every Manager decision 403'd again
   -> HERE (TestExpenseClaimDecisionScopeFlagDokos)
   + hrms/tests/test_fe16_manager_expense_approval.py
+- ExpenseClaim.reverse_gl_entries() cancels by reversing the GL Entries actually posted,
+  one make_reverse_gl_entries() call per accounting_entry_number. The port of upstream
+  commit f7c8e8e4c0 (ft-commit-f7c8e8e4c009e6 / MR !3243) resolved its conflict to
+  upstream's import line and dropped the fork-only make_reverse_gl_entries import:
+  NameError on every Expense Claim cancellation  -> HERE (TestExpenseClaimReverseGLEntriesDokos)
 
 Attendance calendar events (get_events)
 - get_events must not gate on `frappe.db.get_value("Employee", {"user_id": frappe.session.user})`
@@ -1615,3 +1620,39 @@ class TestHidePayrollWorkspacesFranceDokos(FrappeTestCase):
 
 		for workspace in workspaces:
 			self.assertEqual(frappe.db.get_value("Workspace", workspace, "is_hidden"), 1, workspace)
+
+
+class TestExpenseClaimReverseGLEntriesDokos(FrappeTestCase):
+	"""@dokos: cancelling an Expense Claim reverses the GL Entries actually posted, one
+	make_reverse_gl_entries() call per accounting entry number (MR !3243 dropped the import)."""
+
+	def test_reversal_runs_once_per_accounting_entry_number(self):
+		import hrms.hr.doctype.expense_claim.expense_claim as expense_claim
+
+		posted = [
+			frappe._dict(name="GLE-1", accounting_entry_number="AEN-1"),
+			frappe._dict(name="GLE-2", accounting_entry_number="AEN-1"),
+			frappe._dict(name="GLE-3", accounting_entry_number="AEN-2"),
+		]
+		query = MagicMock()
+		query.select.return_value = query
+		query.where.return_value = query
+		query.orderby.return_value = query
+		query.for_update.return_value = query
+		query.run.return_value = posted
+		doc = frappe._dict(doctype="Expense Claim", name="HR-EXP-TEST")
+
+		with (
+			patch.object(frappe.qb, "from_", return_value=query),
+			patch.object(expense_claim, "make_reverse_gl_entries", create=True) as reverse,
+		):
+			expense_claim.ExpenseClaim.reverse_gl_entries(doc)
+
+		self.assertTrue(
+			hasattr(expense_claim, "make_reverse_gl_entries"),
+			"expense_claim.py no longer imports make_reverse_gl_entries",
+		)
+		self.assertEqual(
+			[[entry.name for entry in call.kwargs["gl_entries"]] for call in reverse.call_args_list],
+			[["GLE-1", "GLE-2"], ["GLE-3"]],
+		)
