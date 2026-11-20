@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HRMS VERSION\n"
 "Report-Msgid-Bugs-To: contact@frappe.io\n"
-"POT-Creation-Date: 2026-11-19 03:10+0000\n"
+"POT-Creation-Date: 2026-11-20 03:20+0000\n"
 "PO-Revision-Date: 2025-03-20 15:08+0100\n"
 "Last-Translator: contact@frappe.io\n"
 "Language-Team: contact@frappe.io\n"
@@ -114,10 +114,6 @@ msgstr "1 candidat"
 #: hrms/public/js/erpnext/employee_overview.js:7
 msgid "1 claim"
 msgstr "1 note de frais"
-
-#: hrms/public/js/erpnext/employee_overview.js:9
-msgid "1 day"
-msgstr ""
 
 #: hrms/hr/page/employee_profile/components/ProfileCard.vue:52
 msgid "1 direct report"
@@ -562,11 +558,6 @@ msgstr ""
 #, python-brace-format
 msgid "Account type should be set {0} for payroll payable account {1}, please set and try again"
 msgstr "Le type de compte doit être défini à {0} pour le compte de paie à payer {1}, veuillez le définir et réessayer"
-
-#: hrms/overrides/company.py:224
-#, python-brace-format
-msgid "Account {0} does not belong to company: {1}"
-msgstr "Le compte {0} n'appartient pas à la société: {1}"
 
 #: hrms/hr/doctype/expense_claim_type/expense_claim_type.py:45
 #, python-brace-format
@@ -3112,12 +3103,6 @@ msgstr "Candidat"
 msgid "Candidate {0} is already a member of this pool."
 msgstr "Le candidat {0} est déjà membre de ce vivier."
 
-#. Label of the candidates (Table) field in DocType 'Succession Plan'
-#: dokosrh/src/components/recruitment/RecruitmentDashboard.vue:30
-#: hrms/hr/doctype/succession_plan/succession_plan.json:121
-msgid "Candidates"
-msgstr "Candidats"
-
 #: dokosrh/src/data/kpis/recruitment.js:15
 msgid "Candidates this month"
 msgstr "Candidats ce mois-ci"
@@ -4033,6 +4018,12 @@ msgstr "Copie de l'invitation / annonce"
 #, python-brace-format
 msgid "Cost Center {1} does not belong to company {2}"
 msgstr "Le centre de coûts {1} n'appartient pas à la société : {2}"
+
+#. Label of the costing_details (Section Break) field in DocType 'Travel
+#. Request'
+#: hrms/hr/doctype/travel_request/travel_request.json:166
+msgid "Costing Details"
+msgstr "Détails du calcul des coûts"
 
 #: dokosrh/src/components/interview/InterviewDetail.vue:203
 msgid "Could not add interviewer"
@@ -5304,11 +5295,6 @@ msgstr "Documents au dossier"
 #: hrms/hr/doctype/employee_document_type/employee_document_type.json:65
 msgid "Documents that expire are reported ahead of their end of validity."
 msgstr "Les documents qui arrivent à expiration sont signalés avant leur date de fin de validité."
-
-#. Label of the account (Link) field in DocType 'Payfit Connection Account'
-#: hrms/hr/doctype/payfit_connection_account/payfit_connection_account.json:32
-msgid "Dokos Account"
-msgstr ""
 
 #. Label of the employee (Link) field in DocType 'Payfit Connection Employee'
 #: hrms/hr/doctype/payfit_connection_employee/payfit_connection_employee.json:54
@@ -6999,11 +6985,6 @@ msgstr "Estimé"
 msgid "Estimated Cost Per Position"
 msgstr "Coût estimé par poste"
 
-#: dokosrh/src/components/training/TrainingRequestDetail.vue:311
-#: dokosrh/src/data/recordViews.js:993
-msgid "Estimated cost"
-msgstr "Coût estimé"
-
 #: dokosrh/src/pages/MyTraining.vue:384
 msgid "Evaluate"
 msgstr "Évaluer"
@@ -7631,6 +7612,12 @@ msgstr "Échec du téléchargement du PDF"
 #, python-brace-format
 msgid "Failed to download PDF: {0}"
 msgstr "Échec du téléchargement du PDF : {0}"
+
+#: hrms/setup_wizard.py:32
+#: hrms/setup_wizard.py:42
+#: hrms/setup_wizard.py:49
+msgid "Failed to personalize your setup"
+msgstr "Échec de la personnalisation de votre configuration"
 
 #: frontend/src/views/ForgotPassword.vue:83
 msgid "Failed to send reset link"
@@ -11470,6 +11457,13 @@ msgstr "Congés à vérifier"
 msgid "Leaves you can avail against a holiday you worked on. You can claim Compensatory Off Leave using Compensatory Leave Request. Click {0} to know more"
 msgstr "Congés que vous pouvez réclamer pour un jour de congés pendant lequel vous avez travaillé. Vous pouvez demander des congés compensatoires en utilisant le formulaire de demande de congés compensatoires. Cliquer sur {0} pour en savoir plus."
 
+#: hrms/hr/report/employee_leave_balance/employee_leave_balance.js:57
+#: hrms/hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js:54
+#: hrms/hr/report/leave_ledger/leave_ledger.js:48
+msgctxt "Employee"
+msgid "Left"
+msgstr "Parti"
+
 #: hrms/hr/page/organizational_chart/organizational_chart.vue:61
 msgid "Left to right"
 msgstr "De gauche à droite"
@@ -14613,10 +14607,6 @@ msgstr "Solde restant"
 msgid "Over Allocation"
 msgstr "Sur-allocation"
 
-#: dokosrh/src/components/training/TrainingPlansBudgetTab.vue:310
-msgid "Over budget"
-msgstr "Budget dépassé"
-
 #: hrms/public/js/templates/interview_feedback.html:4
 msgid "Overall Average Rating"
 msgstr "Note moyenne globale"
@@ -15090,11 +15080,6 @@ msgstr "Compte de connexion PayFit"
 #: hrms/hr/doctype/payfit_connection_employee/payfit_connection_employee.json:81
 msgid "Payfit Connection Employee"
 msgstr "Salarié de connexion PayFit"
-
-#. Label of the payload (Code) field in DocType 'Payfit Absence Sync'
-#: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json:177
-msgid "Payload"
-msgstr ""
 
 #. Label of the payload_hash (Data) field in DocType 'Payfit Absence Sync'
 #: hrms/hr/doctype/payfit_absence_sync/payfit_absence_sync.json:164
@@ -16653,10 +16638,6 @@ msgstr "Référence reconnue qui définit la pratique."
 msgid "Recommended for a single biometric device / checkins via mobile app"
 msgstr "Recommandé pour un appareil biométrique unique / pointages via l'application mobile"
 
-#: dokosrh/src/pages/RecordPage.vue:152
-msgid "Record"
-msgstr "Enregistrement"
-
 #. Title of an Onboarding Step
 #: hrms/shift_and_attendance/onboarding_step/create_employee_checkin/create_employee_checkin.json:19
 msgid "Record a check-in"
@@ -16806,30 +16787,6 @@ msgstr "Remboursé"
 msgid "Reimbursed amount"
 msgstr "Montant remboursé"
 
-#: dokosrh/src/components/approvals/ApprovalsList.vue:414
-#: dokosrh/src/components/approvals/ApprovalsList.vue:441
-#: dokosrh/src/components/approvals/ExpenseApprovalsWorkspace.vue:198
-#: dokosrh/src/components/dashboard/ManagerDashboard.vue:191
-#: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:347
-#: dokosrh/src/components/record/RecordWorkflowActions.vue:250
-#: dokosrh/src/components/record/RecordWorkflowActions.vue:293
-#: dokosrh/src/components/roster/MonthViewTable.vue:376
-#: dokosrh/src/components/training/TrainingRequestDetail.vue:243
-#: frontend/src/components/RequestActionSheet.vue:96
-#: hrms/hr/doctype/job_applicant/job_applicant.js:74
-#: hrms/hr/doctype/shift_assignment_tool/shift_assignment_tool.js:133
-#: hrms/hr/doctype/training_request/training_request.js:15
-#: hrms/hr/doctype/training_request/training_request.js:28
-#: hrms/hr/page/employee_profile/components/AssetsSection.vue:491
-#: hrms/hr/page/employee_profile/components/AssetsSection.vue:497
-#: hrms/hr/page/employee_profile/components/BankSection.vue:263
-#: hrms/hr/page/employee_profile/components/BankSection.vue:428
-#: hrms/hr/page/employee_profile/components/DocumentsSection.vue:449
-#: hrms/hr/page/employee_profile/components/DocumentsSection.vue:456
-#: hrms/hr/page/resource_planning_view/resource_planning_view.py:661
-msgid "Reject"
-msgstr "Rejeter"
-
 #: hrms/hr/doctype/employee_referral/employee_referral.js:7
 msgid "Reject Employee Referral"
 msgstr "Rejeter la recommandation d'employé"
@@ -16881,14 +16838,6 @@ msgstr ""
 #: frontend/src/components/RequestActionSheet.vue:335
 msgid "Rejection"
 msgstr "Rejet"
-
-#. Label of the rejection_reason (Small Text) field in DocType 'Asset Request'
-#. Label of the rejection_reason (Small Text) field in DocType 'Bank Details
-#. Change Request'
-#: hrms/hr/doctype/asset_request/asset_request.json:144
-#: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.json:139
-msgid "Rejection Reason"
-msgstr ""
 
 #: hrms/hr/doctype/asset_request/asset_request.py:55
 #: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.py:50
@@ -17073,17 +17022,6 @@ msgstr "Signalé avant cette date afin que le document puisse être renouvelé �
 #: dokosrh/src/components/org/OrgChart.vue:31
 msgid "Reporting line updated"
 msgstr "Ligne hiérarchique mise à jour"
-
-#. Label of the reports_to (Link) field in DocType 'Employee Grievance'
-#. Label of the reports_to (Link) field in DocType 'Exit Interview'
-#. Label of the reports_to (Link) field in DocType 'Job Offer'
-#: hrms/hr/doctype/employee_grievance/employee_grievance.json:148
-#: hrms/hr/doctype/exit_interview/exit_interview.json:140
-#: hrms/hr/doctype/job_offer/job_offer.json:194
-#: hrms/hr/report/employee_exits/employee_exits.js:59
-#: hrms/hr/report/employee_exits/employee_exits.py:79
-msgid "Reports To"
-msgstr "Responsable hiérarchique"
 
 #: hrms/public/js/utils/employee_quick_entry.js:14
 msgid "Reports to and branch"
@@ -17604,12 +17542,6 @@ msgstr "Arrondir à l'entier le plus proche"
 #, python-brace-format
 msgid "Round {0}"
 msgstr "Étape {0}"
-
-#. Label of the rounding (Select) field in DocType 'Leave Type'
-#: hrms/hr/doctype/leave_type/leave_type.json:186
-#: hrms/hr/doctype/leave_type/leave_type_tour.js:79
-msgid "Rounding"
-msgstr "Arrondi"
 
 #. Description of the 'Application Web Form Route' (Data) field in DocType 'Job
 #. Opening'
@@ -19263,6 +19195,16 @@ msgstr "Affichage"
 msgid "Sick Leave"
 msgstr "Congés maladie"
 
+#. Label of the side (Select) field in DocType 'Employee Document Type'
+#. Label of the side (Select) field in DocType 'Employee Vault Document'
+#: dokosrh/src/data/recordViews.js:299
+#: dokosrh/src/data/recordViews.js:317
+#: dokosrh/src/data/recordViews.js:552
+#: hrms/hr/doctype/employee_document_type/employee_document_type.json:37
+#: hrms/hr/doctype/employee_vault_document/employee_vault_document.json:71
+msgid "Side"
+msgstr "Partie"
+
 #. Label of the signature (Attach Image) field in DocType 'Appointment Letter'
 #: hrms/hr/doctype/appointment_letter/appointment_letter.json:187
 msgid "Sign to show on appointment letter"
@@ -19378,10 +19320,6 @@ msgstr "Ne pas enregistrer automatiquement les présences"
 #, python-brace-format
 msgid "Skipping Salary Structure Assignment for the following employees, as Salary Structure Assignment records already exists against them. {0}"
 msgstr "Omission de l'attribution d'une grille de salaire pour les employés suivants, car ils ont déjà une structure attribuée: {0}"
-
-#: dokosrh/src/data/config.js:85
-msgid "Société"
-msgstr ""
 
 #. Description of the Onboarding Step 'Add an applicant'
 #: hrms/recruitment/onboarding_step/create_job_applicant/create_job_applicant.json:5
@@ -20763,6 +20701,11 @@ msgstr "Feuilles de temps"
 #: hrms/payroll/doctype/taxable_salary_slab/taxable_salary_slab.json:30
 msgid "To Amount"
 msgstr "Au montant"
+
+#: hrms/hr/doctype/training_plan/training_plan.py:42
+#: hrms/hr/report/headcount_movements/headcount_movements.py:26
+msgid "To Date cannot be before From Date."
+msgstr "La date de fin ne peut pas être antérieure à la date de début."
 
 # | msgid "Allow User"
 #. Label of the to_user (Link) field in DocType 'PWA Notification'
@@ -22209,6 +22152,10 @@ msgstr "Valider la présence"
 msgid "Validating Employee Attendance..."
 msgstr "Validation de la présence de l'employé..."
 
+#: dokosrh/src/data/areas/expenses.js:27
+msgid "Validation"
+msgstr "Validation"
+
 #. Label of the value (Small Text) field in DocType 'Job Offer Term'
 #: hrms/hr/doctype/job_offer_term/job_offer_term.json:29
 msgid "Value / Description"
@@ -23310,11 +23257,6 @@ msgstr "ces champs sont obligatoires"
 msgid "for details."
 msgstr "pour plus d'informations"
 
-#: dokosrh/src/pages/Attendance.vue:121
-#, python-brace-format
-msgid "from {0}"
-msgstr "depuis {0}"
-
 #: hrms/hr/doctype/goal/goal_list.js:70
 #: hrms/hr/doctype/goal/goal_list.js:81
 msgid "goal"
@@ -24174,11 +24116,6 @@ msgstr "{0} {1} {2}?"
 #, python-brace-format
 msgid "{0} — PayFit contract: {1} — account {2}"
 msgstr "{0} — contrat PayFit : {1} — compte {2}"
-
-#: hrms/integrations/esignature.py:105
-#, python-brace-format
-msgid "{0} — {1}"
-msgstr "{0} — {1}"
 
 #: dokosrh/src/components/lifecycle/OnboardingProgressRing.vue:32
 #, python-brace-format, python-format
