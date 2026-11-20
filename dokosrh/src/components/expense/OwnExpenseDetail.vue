@@ -32,7 +32,7 @@ const status = computed(() =>
 		>
 			<div class="space-y-2 lg:flex lg:items-center lg:gap-5 lg:space-y-0">
 				<p class="hidden text-sm font-medium text-ink-gray-5 lg:block">
-					{{ __("Total déclaré") }}
+					{{ __("Total claimed") }}
 				</p>
 				<StatusBadge :status="status" />
 				<p class="text-sm text-ink-gray-5">{{ formatDate(values.posting_date) }}</p>
@@ -41,13 +41,13 @@ const status = computed(() =>
 				</p>
 			</div>
 			<Button v-if="editable" variant="solid" @click="$emit('edit')"
-				><span class="lg:hidden">{{ __("Modifier les dépenses et justificatifs") }}</span
-				><span class="hidden lg:inline">{{ __("Modifier la note") }}</span></Button
+				><span class="lg:hidden">{{ __("Edit expenses and receipts") }}</span
+				><span class="hidden lg:inline">{{ __("Edit claim") }}</span></Button
 			>
 		</div>
 		<section class="min-w-0 space-y-3">
 			<h2 class="text-base font-semibold text-ink-gray-9">
-				{{ __("Dépenses et justificatifs") }}
+				{{ __("Expenses and receipts") }}
 			</h2>
 			<ErrorMessage v-if="lines.error" :message="lines.error" />
 			<p v-if="lines.loading" class="text-sm text-ink-gray-5">{{ __("Loading…") }}</p>
@@ -79,10 +79,10 @@ const status = computed(() =>
 					target="_blank"
 					variant="subtle"
 					icon-left="paperclip"
-					>{{ __("Voir le justificatif") }}</Button
+					>{{ __("View receipt") }}</Button
 				>
 				<p v-else class="mt-3 text-sm text-ink-gray-5 lg:mt-0 lg:text-right">
-					{{ __("Justificatif manquant") }}
+					{{ __("Missing receipt") }}
 				</p>
 			</div>
 		</section>

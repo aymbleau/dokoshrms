@@ -128,11 +128,12 @@ const values = computed(() => {
 
 // The record as the registry's filters(record) callbacks expect it: field values
 // plus `name`, so a panel can exclude the record it is displayed on.
+// A claim is shown in its self-service layout whenever it is the session
+// employee's own, HR users included: nobody pays out their own claim.
 const isOwnExpense = computed(
 	() =>
 		doctype.value === "Expense Claim" &&
 		!!session.user &&
-		!session.isHR &&
 		!!session.employee?.name &&
 		values.value.employee === session.employee.name,
 );
@@ -321,12 +322,12 @@ watch(
 
 <template>
 	<BPage>
-		<BHeader v-if="isOwnExpense" :title="__('Note de frais')">
+		<BHeader v-if="isOwnExpense" :title="__('Expense claim')">
 			<template #title>
 				<div class="space-y-2">
 					<AppBackButton
 						:to="{ name: 'MyExpenses' }"
-						:label="__('Mes notes de frais')"
+						:label="__('My expense claims')"
 					/>
 					<AppBreadcrumbs
 						:items="[

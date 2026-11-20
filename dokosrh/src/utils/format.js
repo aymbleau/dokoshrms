@@ -1,11 +1,16 @@
 import dayjs from "@/utils/dayjs";
 
+// BCP 47 tag of the account language injected by Frappe (e.g. "fr", "en-GB").
+export function userLocale() {
+	return (window.lang || "en").replaceAll("_", "-");
+}
+
 // Use the account language injected by Frappe, including regional variants.
 export function formatDate(value) {
 	if (!value) return "";
 	const d = dayjs(value);
 	if (!d.isValid()) return String(value);
-	const language = (window.lang || "en").replaceAll("_", "-");
+	const language = userLocale();
 	return new Intl.DateTimeFormat(language, {
 		day: "2-digit",
 		month: "short",
@@ -17,7 +22,7 @@ export function formatDateTime(value) {
 	if (!value) return "";
 	const d = dayjs(value);
 	if (!d.isValid()) return String(value);
-	const language = (window.lang || "en").replaceAll("_", "-");
+	const language = userLocale();
 	return new Intl.DateTimeFormat(language, {
 		day: "2-digit",
 		month: "short",
@@ -37,7 +42,7 @@ export function formatUserDateTime(value) {
 	const [hour = 0, minute = 0, second = 0] = time.split(":").map(Number);
 	const instant = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
 	if (Number.isNaN(instant.getTime())) return String(value);
-	const language = (window.lang || "en").replaceAll("_", "-");
+	const language = userLocale();
 	return new Intl.DateTimeFormat(language, {
 		day: "2-digit",
 		month: "short",
