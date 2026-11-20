@@ -1035,10 +1035,6 @@ msgstr "Avances détenues par cet employé"
 msgid "Advances to Settle"
 msgstr "Avances à solder"
 
-#: dokosrh/src/components/expense/ExpenseClaimDialog.vue:350
-msgid "Add a line"
-msgstr "Ajouter une ligne"
-
 #: dokosrh/src/components/approvals/ApprovalsList.vue:59
 msgid "All Approvals"
 msgstr "Toutes les validations"
@@ -1481,11 +1477,6 @@ msgstr "Montant annuel imposable"
 msgid "Annual reviews assess performance. Professional development reviews are a distinct, legally-scheduled conversation about career and training."
 msgstr "Les entretiens annuels évaluent la performance. Les entretiens professionnels constituent un échange distinct, prévu par la loi, consacré à la carrière et à la formation."
 
-#: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:65
-#: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:73
-msgid "Cancelled"
-msgstr "Annulée"
-
 #: hrms/hr/doctype/feedback_campaign/feedback_campaign.py:75
 msgid "Anonymity cannot be changed once the campaign has been launched."
 msgstr "L’anonymat ne peut pas être modifié une fois la campagne lancée."
@@ -1885,11 +1876,6 @@ msgstr "Apprenti"
 #: dokosrh/src/data/config.js:238
 msgid "Approbations"
 msgstr "Approbations"
-
-#: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:60
-#: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:71
-msgid "Approved"
-msgstr "Approuvée"
 
 #: hrms/hr/doctype/expense_claim/expense_claim.py:318
 msgid "Approval Status must be 'Approved' or 'Rejected'"
@@ -5392,10 +5378,6 @@ msgctxt "HRMS Scan"
 msgid "Duplicate as timer"
 msgstr "Dupliquer en minuteur"
 
-#: dokosrh/src/components/planning/EmployeePlanning.vue:296
-msgid "Duration"
-msgstr "Durée"
-
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:251
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:256
 msgid "Approval decision"
@@ -5404,12 +5386,6 @@ msgstr "Décision de validation"
 #: dokosrh/src/data/config.js:30
 msgid "Defines each leave type (annual, sick, RTT…) and its rules."
 msgstr "Définit chaque type de congé (annual, maladie, RTT…) et ses règles."
-
-#: dokosrh/src/components/expense/ExpenseClaimDialog.vue:264
-#: dokosrh/src/data/config.js:65
-#: dokosrh/src/data/config.js:67
-msgid "Expenses"
-msgstr "Dépenses"
 
 #. Option for the 'Delivery Mode' (Select) field in DocType 'Training Event'
 #: hrms/hr/doctype/training_event/training_event.json:159
@@ -6713,17 +6689,9 @@ msgstr "Types de poste"
 msgid "Employment type"
 msgstr "Type de poste"
 
-#: dokosrh/src/components/recruitment/OnboardingBoard.vue:96
-msgid "Pending"
-msgstr "En attente"
-
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:59
 msgid "Awaiting approval"
 msgstr "En attente de validation"
-
-#: dokosrh/src/components/recruitment/OnboardingBoard.vue:146
-msgid "In progress"
-msgstr "En cours"
 
 # | msgid "Enable Auto Attendance"
 #. Label of the enable_auto_attendance (Check) field in DocType 'Shift Type'
@@ -6877,10 +6845,6 @@ msgstr "Entrez les montants d'avantages annuels"
 #: frontend/src/views/ForgotPassword.vue:22
 msgid "Enter your email address and we'll send you a link to reset your password."
 msgstr "Saisissez votre adresse e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe."
-
-#: dokosrh/src/components/expense/ExpenseClaimDialog.vue:382
-msgid "Submit for approval"
-msgstr "Envoyer pour validation"
 
 #: dokosrh/src/components/roster/MonthViewTable.vue:629
 msgid "Error approving leave"
@@ -10447,10 +10411,6 @@ msgstr "Juin"
 msgid "Just the basics to create the record. Add the rest now or later."
 msgstr "Uniquement l'essentiel pour créer la fiche. Complétez le reste maintenant ou plus tard."
 
-#: dokosrh/src/components/expense/ExpenseClaimDialog.vue:308
-msgid "Receipt"
-msgstr "Justificatif"
-
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:307
 msgid "Receipt attached"
 msgstr "Justificatif joint"
@@ -12252,10 +12212,6 @@ msgstr "Mode de paiement est requis pour effectuer un paiement"
 msgid "Modified {0}"
 msgstr "a modifié {0}"
 
-#: dokosrh/src/components/record/RecordWorkflowActions.vue:229
-msgid "Edit"
-msgstr "Modifier"
-
 #: dokosrh/src/components/expense/OwnExpenseDetail.vue:45
 msgid "Edit claim"
 msgstr "Modifier la note"
@@ -12305,10 +12261,6 @@ msgstr "Lun"
 #: hrms/expenses/onboarding_step/create_employee_advance/create_employee_advance.json:5
 msgid "Money paid before the expense, settled later against the claim. See [Employee Advance](https://docs.frappe.io/hr/employee-advance)."
 msgstr "Une somme versée avant la dépense, régularisée ensuite sur la note de frais. Voir [Avance sur salaire](https://docs.frappe.io/hr/employee-advance)."
-
-#: dokosrh/src/components/expense/ExpenseClaimDialog.vue:295
-msgid "Amount"
-msgstr "Montant"
 
 #. Label of the month_to_date (Currency) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json:501
@@ -15281,10 +15233,6 @@ msgstr "Écriture de paie générée"
 msgid "Payroll this year"
 msgstr "Paie de l'année"
 
-#: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:63
-msgid "Paid"
-msgstr "Payée"
-
 #. Option for the 'Reviewer Relationship' (Select) field in DocType 'Employee
 #. Performance Feedback'
 #. Option for the 'Relationship' (Select) field in DocType 'Feedback Reviewer'
@@ -16408,10 +16356,6 @@ msgstr "Affecte un employé à une structure salariale avec son salaire de base 
 msgid "Puts an employee on a shift from a date. See [Shift Assignment](https://docs.frappe.io/hr/shift-assignment)."
 msgstr "Affecte un employé à un quart à partir d'une date. Voir [Affectation de quart](https://docs.frappe.io/hr/shift-assignment)."
 
-#: dokosrh/src/components/planning/EmployeePlanning.vue:329
-msgid "Period"
-msgstr "Période"
-
 #: dokosrh/src/data/config.js:38
 msgid "Leave periods"
 msgstr "Périodes de congés"
@@ -16448,10 +16392,6 @@ msgstr "Filtres rapides"
 #: frontend/src/views/Home.vue:6
 msgid "Quick Links"
 msgstr "Liens rapides"
-
-#: dokosrh/src/components/expense/ExpenseClaimDialog.vue:366
-msgid "Close"
-msgstr "Quitter"
 
 #: hrms/regional/france/hr/leave_types.py:9
 #: hrms/regional/france/hr/leave_types.py:10
@@ -16817,11 +16757,6 @@ msgstr ""
 #, python-brace-format
 msgid "Rejection reason: {0}"
 msgstr ""
-
-#: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:64
-#: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:72
-msgid "Rejected"
-msgstr "Rejetée"
 
 #. Label of the relationship (Select) field in DocType 'Feedback Reviewer'
 #: dokosrh/src/data/areas/performance.js:214
@@ -18074,10 +18009,6 @@ msgstr "Montant sanctionné hors taxes incluses. Égal au montant sanctionné lo
 #: roster/src/components/MonthViewTable.vue:521
 msgid "Sat"
 msgstr "Sam"
-
-#: dokosrh/src/components/expense/ExpenseClaimDialog.vue:373
-msgid "Save draft"
-msgstr "Sauvegarder"
 
 #: dokosrh/src/components/employee/EmployeeDetail.vue:611
 msgid "Save roles"
@@ -24107,17 +24038,10 @@ msgstr "{} est invalide. Valeurs acceptées : {}"
 msgid "{} {} open for this position."
 msgstr "{} {}  ouverts pour ce poste."
 
-#: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:61
-msgid "Unpaid"
-msgstr "À payer"
-
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:239
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:244
 msgid "Claim status"
 msgstr "État de la note"
-
-msgid "Company"
-msgstr "Société"
 
 msgid "Attach receipt"
 msgstr "Joindre un justificatif"
@@ -24133,12 +24057,6 @@ msgstr "Dernier jour ({0})"
 
 msgid "New opening"
 msgstr "Nouvelle offre d'emploi"
-
-msgid "Refresh"
-msgstr "Actualiser"
-
-msgid "Upcoming events"
-msgstr "Événements à venir"
 
 msgid "Training events this year"
 msgstr "Événements de formation cette année"
@@ -24163,3 +24081,6 @@ msgstr "Participants obligatoires"
 
 msgid "Approved requests"
 msgstr "Demandes approuvées"
+
+msgid "Expense lines"
+msgstr "Dépenses"

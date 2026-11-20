@@ -27,14 +27,18 @@ export const configCategories = [
 			{
 				key: "leave-type",
 				label: __("Leave types"),
-				description: __("Defines each leave type (annual, sick, RTT…) and its rules."),
+				description: __(
+					"Defines each leave type (annual, sick, RTT…) and its rules.",
+				),
 				kind: "config-master",
 				doctype: "Leave Type",
 			},
 			{
 				key: "leave-period",
 				label: __("Leave periods"),
-				description: __("The date windows over which leaves are counted."),
+				description: __(
+					"The date windows over which leaves are counted.",
+				),
 				kind: "config-master",
 				doctype: "Leave Period",
 			},
@@ -48,7 +52,9 @@ export const configCategories = [
 			{
 				key: "leave-block-list",
 				label: __("Blocked days"),
-				description: __("Dates on which some leave types cannot be taken."),
+				description: __(
+					"Dates on which some leave types cannot be taken.",
+				),
 				kind: "config-master",
 				doctype: "Leave Block List",
 			},
@@ -56,9 +62,9 @@ export const configCategories = [
 	},
 	{
 		key: "expenses",
-		label: __("Expenses"),
+		label: __("Expense Claims"),
 		icon: Receipt,
-		title: __("Expenses"),
+		title: __("Expense Claims"),
 		description: __(
 			"For each company, link an expense account and a tax template to the expense types.",
 		),
@@ -175,7 +181,9 @@ export const configCategories = [
 		label: __("Appraisal"),
 		icon: ClipboardCheck,
 		title: __("Appraisal"),
-		description: __("Annual review templates, cycles, goals and feedback criteria."),
+		description: __(
+			"Annual review templates, cycles, goals and feedback criteria.",
+		),
 		sections: [
 			{
 				key: "appraisal-template",
@@ -242,8 +250,6 @@ export const configCategories = [
 				doctype: "HR Settings",
 				fields: [
 					"leave_approver_mandatory_in_leave_application",
-					"leave_approval_notification_template",
-					"send_leave_notification",
 					"restrict_backdated_leave_application",
 					"auto_leave_encashment",
 					"expense_approver_mandatory_in_expense_claim",
