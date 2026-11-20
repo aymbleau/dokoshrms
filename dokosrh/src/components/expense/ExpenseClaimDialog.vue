@@ -265,7 +265,7 @@ defineExpose({ openDraft });
 				</BAlert>
 
 				<div class="space-y-2">
-					<div class="text-xs font-medium text-ink-gray-6">{{ __("Expenses") }}</div>
+					<div class="text-xs font-medium text-ink-gray-6">{{ __("Expense lines") }}</div>
 					<div
 						v-for="(row, idx) in form.expenses"
 						:key="idx"
