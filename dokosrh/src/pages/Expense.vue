@@ -168,7 +168,7 @@ async function withdraw(claim) {
 					<FormControl v-model="sortBy" type="select" :label="__('Sort by')" :options="sortByOptions" />
 				</div>
 
-				<div class="w-28">
+				<div class="w-36">
 					<FormControl v-model="sortOrder" type="select" :label="__('Order')" :options="sortOrderOptions" />
 				</div>
 			</div>

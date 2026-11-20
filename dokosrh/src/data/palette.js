@@ -9,7 +9,6 @@
 //
 // This module only answers "which area is this?". Status colour is NOT part of
 // it — a status means the same thing in every area (see statusColors.js).
-import { analyticsArea } from "@/data/areas/analytics";
 import { attendanceArea } from "@/data/areas/attendance";
 import { expensesArea } from "@/data/areas/expenses";
 import { leavesArea } from "@/data/areas/leaves";
@@ -18,7 +17,6 @@ import { peopleArea } from "@/data/areas/people";
 import { performanceArea } from "@/data/areas/performance";
 import { recruitmentArea } from "@/data/areas/recruitment";
 import { skillsArea } from "@/data/areas/skills";
-import { talentArea } from "@/data/areas/talent";
 import { trainingArea } from "@/data/areas/training";
 
 const AREAS = [
@@ -30,9 +28,7 @@ const AREAS = [
 	lifecycleArea,
 	performanceArea,
 	skillsArea,
-	talentArea,
 	trainingArea,
-	analyticsArea,
 ];
 
 // A doctype listed under two areas: say which one owns its record page, rather

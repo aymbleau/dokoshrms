@@ -133,7 +133,7 @@ function safeDescription(html) {
 			{{ __("Unable to load this onboarding.") }}
 		</div>
 
-		<div v-else-if="onboarding.data" data-area="lifecycle" class="space-y-4 p-4">
+		<div v-else-if="onboarding.data" data-area="recruitment" class="space-y-4 p-4">
 			<div
 				class="flex items-center justify-between rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-5"
 			>

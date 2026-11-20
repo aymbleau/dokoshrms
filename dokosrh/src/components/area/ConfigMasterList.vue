@@ -103,13 +103,13 @@ function label(row) {
 						>
 							{{ account.company }} · {{ __("Compte") }}:
 							{{ account.default_account || "—" }} · {{ __("Taxes") }}:
-							{{ account.tax_template || __("Aucun modèle de taxes") }}
+							{{ account.tax_template || __("No tax template") }}
 						</p>
 						<p
 							v-if="!expenseTaxes.loading && !(expenseTaxes.data?.[row.name] || []).length"
 							class="text-xs text-ink-gray-5"
 						>
-							{{ __("Aucun compte par entreprise configuré") }}
+							{{ __("No account configured per company") }}
 						</p>
 					</div>
 				</div>

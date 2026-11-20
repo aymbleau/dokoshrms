@@ -93,7 +93,7 @@ function openOnboarding(item) {
             <div class="flex min-h-[300px] flex-col rounded-xl border border-outline-gray-2 bg-surface-gray-1 p-3">
                 <div class="mb-3 flex items-center justify-between border-b border-outline-gray-2 px-1 pb-3">
                     <h3 class="text-sm font-semibold text-ink-gray-8">
-                        {{ __("En attente") }}
+                        {{ __("Pending") }}
                     </h3>
 
                     <span
@@ -143,7 +143,7 @@ function openOnboarding(item) {
             <div class="flex min-h-[300px] flex-col rounded-xl border border-outline-gray-2 bg-surface-gray-1 p-3">
                 <div class="mb-3 flex items-center justify-between border-b border-outline-gray-2 px-1 pb-3">
                     <h3 class="text-sm font-semibold text-ink-gray-8">
-                        {{ __("En cours") }}
+                        {{ __("In progress") }}
                     </h3>
 
                     <span

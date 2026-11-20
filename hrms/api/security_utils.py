@@ -88,7 +88,7 @@ def _is_manager(user: str | None = None) -> bool:
 def _assert_is_manager() -> None:
 	"""Gate Manager-only endpoints: raise PermissionError if caller lacks Manager role.
 
-	This must be used by all Manager endpoints (get_manager_summary, etc.)
+	This must be used by all Manager endpoints (e.g. the roster manager views)
 	and must NOT depend on hierarchy or team size.
 	"""
 	if not _is_manager():

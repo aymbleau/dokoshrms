@@ -4,6 +4,7 @@
 import { reactive, computed, watch } from "vue";
 import { Dialog, FormControl, ErrorMessage, toast } from "frappe-ui";
 import { leaveTypes, leaveApprovalDetails, applyLeave } from "@/data/leave";
+import { formatDate } from "@/utils/format";
 
 const open = defineModel({ type: Boolean, default: false });
 const props = defineProps({
@@ -52,11 +53,33 @@ watch(
 	{ immediate: true },
 );
 
-// Half-day only makes sense on a single-day request.
-const isSingleDay = computed(() => form.from_date && form.from_date === form.to_date);
-watch(isSingleDay, (single) => {
-	if (!single) form.half_day = false;
-});
+// Most requests are a single day: start the end date on the start date.
+watch(
+	() => form.from_date,
+	(from) => {
+		if (from && (!form.to_date || form.to_date < from)) form.to_date = from;
+	},
+);
+
+const hasDates = computed(() => Boolean(form.from_date && form.to_date));
+const isSingleDay = computed(() => hasDates.value && form.from_date === form.to_date);
+
+// On a multi-day request the half day is the first day (leaving at noon) or
+// the last day (back at noon).
+const halfDayDateOptions = computed(() => [
+	{ label: __("First day ({0})", [formatDate(form.from_date)]), value: form.from_date },
+	{ label: __("Last day ({0})", [formatDate(form.to_date)]), value: form.to_date },
+]);
+watch(
+	() => [form.from_date, form.to_date, form.half_day],
+	() => {
+		if (!form.half_day || isSingleDay.value) {
+			form.half_day_date = form.half_day ? form.from_date : "";
+		} else if (![form.from_date, form.to_date].includes(form.half_day_date)) {
+			form.half_day_date = form.to_date;
+		}
+	},
+);
 
 async function submit() {
 	try {
@@ -65,7 +88,7 @@ async function submit() {
 			from_date: form.from_date,
 			to_date: form.to_date,
 			half_day: form.half_day ? 1 : 0,
-			half_day_date: form.half_day ? form.from_date : null,
+			half_day_date: form.half_day ? form.half_day_date || form.from_date : null,
 			description: form.description,
 			leave_approver: form.leave_approver || null,
 		});
@@ -94,10 +117,17 @@ async function submit() {
 					<FormControl type="date" :label="__('To')" v-model="form.to_date" />
 				</div>
 				<FormControl
-					v-if="isSingleDay"
+					v-if="hasDates"
 					type="checkbox"
 					:label="__('Half day')"
 					v-model="form.half_day"
+				/>
+				<FormControl
+					v-if="hasDates && form.half_day && !isSingleDay"
+					type="select"
+					:label="__('Half day on')"
+					:options="halfDayDateOptions"
+					v-model="form.half_day_date"
 				/>
 				<FormControl
 					type="select"

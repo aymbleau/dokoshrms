@@ -20,7 +20,7 @@ export const hrArea = {
         actions: [
             {
                 key: "refresh",
-                label: __("refresh"),
+                label: __("Refresh"),
                 icon: "refresh-cw",
             },
         ],
@@ -31,31 +31,31 @@ export const hrArea = {
         widgets: [
             {
                 key: "active_employees",
-                label: __("active employees"),
+                label: __("Active employees"),
                 icon: "users",
                 route: "/people/employees",
             },
             {
                 key: "open_applicants",
-                label: __("open applicants"),
+                label: __("Open applicants"),
                 icon: "user-plus",
                 route: "/recruitment",
             },
             {
                 key: "active_onboardings",
-                label: __("actives onboardings"),
+                label: __("Active onboardings"),
                 icon: "user-check",
-                route: "/lifecycle/onboarding",
+                route: "/recruitment/onboarding",
             },
             {
                 key: "pending_actions",
-                label: __("pending actions"),
+                label: __("Pending actions"),
                 icon: "clipboard",
                 route: "/tasks",
             },
             {
                 key: "overdue_actions",
-                label: __("overdue actions"),
+                label: __("Overdue actions"),
                 icon: "alert-circle",
                 route: "/tasks",
             },
