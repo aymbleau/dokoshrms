@@ -262,11 +262,16 @@ Workspaces and sidebars (desk navigation JSON)
   links together  -> HERE (TestWorkspaceNavigationJsonDokos.test_payroll_workspace_keeps_fork_layout)
 - sidebars live in the app-level hrms/workspace_sidebar/ folder (Workspace Sidebar doctype),
   which Dodock 5.18 imports. Dodock v5-dev (5.55) imports per-module `Sidebar` documents
-  instead, so hrms ships one per fork module: hr/sidebar/hr/ and payroll/sidebar/payroll/
-  (MR !3185, generated with `convert-sidebar-fixtures`). Any other
-  `<module>/sidebar/<name>/<name>.json` comes from upstream: resolving its "deleted by us"
-  conflict as "theirs" adds files for modules hrms does not have (MR !2876 added seven)
+  instead. hrms ships one per old fixture, inside the fork modules: seven under hr/sidebar/ and
+  two under payroll/sidebar/, plus the hrms `Dock` that lists them. One merged sidebar per
+  module (MR !3185) put every HR area in one long menu. A `<module>/sidebar/` folder for a
+  module hrms does not have comes from upstream: resolving its "deleted by us" conflict as
+  "theirs" adds files for modules hrms does not have (MR !2876 added seven)
   -> HERE (TestWorkspaceNavigationJsonDokos)
+- hooks.py has no `code_only_modules`. Upstream's {"HR": ["HR Setup"]} only works with its
+  module split: on the fork it removed the HR module, and with it every HR sidebar, from the
+  desk navigation. The HR app icon opened /desk/hr-setup under the previous app's sidebar
+  -> HERE (TestWorkspaceNavigationJsonDokos.test_hr_module_is_navigable)
 
 Test bootstrap (hrms/tests/utils.py)
 - HRMSTestSuite.tearDown resets frappe.flags.current_date / current_datetime, the Dodock-only
@@ -335,12 +340,12 @@ dokosrh.py lazy imports
 """
 
 import importlib.util
+import json
 import os
 import re
+import unittest
 from typing import ClassVar
 from unittest.mock import MagicMock, patch
-
-import unittest
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
@@ -2028,8 +2033,8 @@ class TestWorkspaceNavigationJsonDokos(FrappeTestCase):
 	"""@dokos: the fork's desk navigation does not have upstream's shape. Workspace pages still
 	render their cards from `links` (upstream moved to `sidebar_items`, which the fork's
 	Workspace doctype lacks, and ships `"links": []`), and sidebars are Workspace Sidebar
-	documents in the app-level hrms/workspace_sidebar/ folder, plus one per-module `Sidebar`
-	document for each fork module (HR, Payroll) for Dodock v5-dev. Upstream ships `Sidebar`
+	documents in the app-level hrms/workspace_sidebar/ folder, plus one `Sidebar` document per
+	old fixture, inside the fork modules (HR, Payroll), for Dodock v5-dev. Upstream ships `Sidebar`
 	documents for modules hrms does not have.
 
 	Neither carries an `@dokos` marker — JSON cannot — so a port resolves both towards upstream
@@ -2081,30 +2086,66 @@ class TestWorkspaceNavigationJsonDokos(FrappeTestCase):
 			"Payroll workspace lost its links",
 		)
 
+	FORK_SIDEBARS: ClassVar[dict[str, str]] = {
+		"hr/sidebar/expenses/expenses.json": "Expenses",
+		"hr/sidebar/hr_setup/hr_setup.json": "HR Setup",
+		"hr/sidebar/leaves/leaves.json": "Leaves",
+		"hr/sidebar/performance/performance.json": "Performance",
+		"hr/sidebar/recruitment/recruitment.json": "Recruitment",
+		"hr/sidebar/shift_&_attendance/shift_&_attendance.json": "Shift & Attendance",
+		"hr/sidebar/tenure/tenure.json": "Tenure",
+		"payroll/sidebar/payroll/payroll.json": "Payroll",
+		"payroll/sidebar/tax_&_benefits/tax_&_benefits.json": "Tax & Benefits",
+	}
+
 	def test_no_upstream_module_level_sidebar_documents(self):
 		import glob
 
-		fork_sidebars = {"hr/sidebar/hr/hr.json", "payroll/sidebar/payroll/payroll.json"}
 		found = {
 			os.path.relpath(path, self.APP_ROOT)
 			for path in glob.glob(os.path.join(self.APP_ROOT, "*", "sidebar", "*", "*.json"))
 		}
 		self.assertEqual(
-			sorted(found - fork_sidebars),
+			sorted(found - set(self.FORK_SIDEBARS)),
 			[],
-			"hrms ships one `Sidebar` per module (HR, Payroll); these come from upstream",
-		)
-		self.assertEqual(sorted(fork_sidebars - found), [], "a fork module lost its `Sidebar` document")
-
-	def test_no_upstream_dock_document(self):
-		import glob
-
-		dead = sorted(
-			os.path.relpath(path, self.APP_ROOT)
-			for path in glob.glob(os.path.join(self.APP_ROOT, "dock", "*", "*.json"))
+			"hrms ships its `Sidebar` documents in the HR / Payroll modules; these come from upstream",
 		)
 		self.assertEqual(
-			dead, [], "`Dock` documents are not imported by Dodock; edit hrms/desktop_icon/ instead"
+			sorted(set(self.FORK_SIDEBARS) - found), [], "an HR area lost its `Sidebar` document"
+		)
+
+	def test_sidebars_keep_old_fixture_links(self):
+		for path, name in self.FORK_SIDEBARS.items():
+			with open(os.path.join(self.APP_ROOT, path), encoding="utf-8") as f:
+				sidebar = json.load(f)
+			with open(
+				os.path.join(self.APP_ROOT, "workspace_sidebar", os.path.basename(path)), encoding="utf-8"
+			) as f:
+				fixture = json.load(f)
+
+			self.assertEqual(sidebar["name"], name)
+			self.assertEqual(sidebar["module"], fixture["module"])
+			targets = {(i.get("link_type"), i.get("link_to"), i.get("label")) for i in sidebar["items"]}
+			missing = [
+				(i.get("link_type"), i.get("link_to"), i.get("label"))
+				for i in fixture["items"]
+				if (i.get("link_type"), i.get("link_to"), i.get("label")) not in targets
+			]
+			self.assertEqual(missing, [], f"{name} sidebar lost links of its old fixture")
+
+	def test_dock_lists_every_sidebar(self):
+		with open(os.path.join(self.APP_ROOT, "dock", "hrms", "hrms.json"), encoding="utf-8") as f:
+			dock = json.load(f)
+		linked = {row["link_to"] for row in dock["items"] if row.get("link_type") == "Sidebar"}
+		self.assertEqual(linked, set(self.FORK_SIDEBARS.values()))
+
+	def test_hr_module_is_navigable(self):
+		from hrms import hooks
+
+		code_only = set(getattr(hooks, "code_only_modules", None) or ())
+		self.assertFalse(
+			code_only & {"HR", "Payroll"},
+			"`code_only_modules` hides a fork module, and every HR sidebar with it, from the desk",
 		)
 
 	def test_modules_stay_hr_and_payroll(self):
@@ -2374,6 +2415,6 @@ class TestRecordPageExpenseSectionsDokos(unittest.TestCase):
 		details = (frontend / "components/expense/ExpenseClaimAccountingDetails.vue").read_text(
 			encoding="utf-8"
 		)
-		self.assertIn('<ExpenseClaimAccountingDetails', page)
-		self.assertIn('<RecordSections', details)
+		self.assertIn("<ExpenseClaimAccountingDetails", page)
+		self.assertIn("<RecordSections", details)
 		self.assertIn(":locked-fields=\"['approval_status']\"", details)
