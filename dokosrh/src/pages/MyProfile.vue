@@ -285,33 +285,10 @@ onMounted(loadProfile);
                 </div>
               </div>
             </SectionCard>
-
-            <!-- Professional information -->
-            <SectionCard :title="__('Professional information')">
-              <div class="grid gap-4 sm:grid-cols-2">
-                <div
-                  v-for="field in professionalFields"
-                  :key="field.fieldname"
-                  class="flex flex-col gap-1"
-                >
-                  <dt class="text-sm text-ink-gray-5">{{ field.label }}</dt>
-                  <dd class="text-sm font-medium text-ink-gray-9 break-words">
-                    {{ field.value }}
-                  </dd>
-                </div>
-
-                <div
-                  v-if="!professionalFields.length"
-                  class="col-span-full text-center text-sm text-ink-gray-5 py-8"
-                >
-                  —
-                </div>
-              </div>
-            </SectionCard>
           </div>
 
           <!-- Sidebar: Organization -->
-          <aside class="lg:w-80 shrink-0 space-y-6">
+          <aside class="min-w-0 space-y-6">
             <SectionCard :title="__('Organization')">
               <div class="space-y-4">
                 <div

@@ -678,7 +678,7 @@ msgid "Action unavailable"
 msgstr "Action non disponible"
 
 #: dokosrh/src/components/dashboard/EmployeeDashboard.vue:85
-msgid "Actions rapides"
+msgid "Quick actions"
 msgstr "Actions rapides"
 
 #: hrms/hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js:51
@@ -1036,7 +1036,7 @@ msgid "Advances to Settle"
 msgstr "Avances à solder"
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:350
-msgid "Ajouter une ligne"
+msgid "Add a line"
 msgstr "Ajouter une ligne"
 
 #: dokosrh/src/components/approvals/ApprovalsList.vue:59
@@ -1483,7 +1483,7 @@ msgstr "Les entretiens annuels évaluent la performance. Les entretiens professi
 
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:65
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:73
-msgid "Annulée"
+msgid "Cancelled"
 msgstr "Annulée"
 
 #: hrms/hr/doctype/feedback_campaign/feedback_campaign.py:75
@@ -1881,11 +1881,6 @@ msgstr "Personnes évaluées: {0}"
 msgid "Apprentice"
 msgstr "Apprenti"
 
-#: dokosrh/src/components/expense/ExpenseClaimDialog.vue:245
-#: dokosrh/src/components/planning/EmployeePlanning.vue:304
-msgid "Approbateur"
-msgstr "Approbateur"
-
 #: dokosrh/src/data/config.js:236
 #: dokosrh/src/data/config.js:238
 msgid "Approbations"
@@ -1893,7 +1888,7 @@ msgstr "Approbations"
 
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:60
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:71
-msgid "Approuvée"
+msgid "Approved"
 msgstr "Approuvée"
 
 #: hrms/hr/doctype/expense_claim/expense_claim.py:318
@@ -2255,8 +2250,8 @@ msgid "Associated Document Type"
 msgstr "Type de document associé"
 
 #: dokosrh/src/data/config.js:48
-msgid "Associe types de congés, périodes et droits d'allocation."
-msgstr "Associe les types de congés, les périodes et les droits d'allocation."
+msgid "Links leave types, periods and allocation entitlements."
+msgstr "Associe types de congés, périodes et droits d'allocation."
 
 # | msgid "No Interview has been scheduled."
 #: hrms/hr/doctype/exit_interview/exit_interview.py:142
@@ -2498,15 +2493,15 @@ msgid "Aucun approbateur de notes de frais n'est défini pour cet employé ni so
 msgstr "Aucun approbateur de notes de frais n'est défini pour cet employé ni son département."
 
 #: dokosrh/src/components/area/ConfigMasterList.vue:112
-msgid "Aucun compte par entreprise configuré"
-msgstr "Aucun compte configuré pour cette société"
+msgid "No account configured per company"
+msgstr "Aucun compte par entreprise configuré"
 
 #: dokosrh/src/components/area/ConfigMasterList.vue:106
-msgid "Aucun modèle de taxes"
+msgid "No tax template"
 msgstr "Aucun modèle de taxes"
 
 #: dokosrh/src/components/planning/EmployeePlanning.vue:119
-msgid "Aucun événement"
+msgid "No event"
 msgstr "Aucun événement"
 
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:43
@@ -3265,7 +3260,7 @@ msgid "Catalogue"
 msgstr "Catalogue"
 
 #: dokosrh/src/data/config.js:168
-msgid "Catalogue des programmes de formation proposés aux employés."
+msgid "Catalogue of the training programmes offered to employees."
 msgstr "Catalogue des programmes de formation proposés aux employés."
 
 #. Description of the 'Training Program' (Link) field in DocType 'Training
@@ -3275,24 +3270,24 @@ msgid "Catalogue entry, when the need matches an existing programme."
 msgstr "Entrée du catalogue lorsque le besoin correspond à un programme existant."
 
 #: dokosrh/src/data/config.js:126
-msgid "Catégories d'emploi"
+msgid "Employment categories"
 msgstr "Catégories d'emploi"
 
 #: dokosrh/src/data/config.js:120
-msgid "Catégories de contrats (CDI, CDD, prestation…)."
+msgid "Contract categories (permanent, fixed-term, contractor…)."
 msgstr "Catégories de contrats (CDI, CDD, prestation…)."
 
 #: dokosrh/src/data/config.js:75
-msgid "Catégories de dépenses et modèles de taxes associés à chaque entreprise."
+msgid "Expense categories and the tax templates linked to each company."
 msgstr "Catégories de dépenses et modèles de taxes associés à chaque entreprise."
 
 #: dokosrh/src/data/config.js:228
-msgid "Catégories de pièces du dossier employé (contrat, diplôme…)."
+msgid "Categories of employee file documents (contract, diploma…)."
 msgstr "Catégories de pièces du dossier employé (contrat, diplôme…)."
 
 #: dokosrh/src/data/config.js:157
-msgid "Catégories de réclamations employés (harcèlement, salaire…)."
-msgstr "Catégories de réclamations des employés (harcèlement, salaire…)."
+msgid "Categories of employee grievances (harassment, salary…)."
+msgstr "Catégories de réclamations employés (harcèlement, salaire…)."
 
 # | msgid "Grievance"
 #. Label of the cause_of_grievance (Text) field in DocType 'Employee Grievance'
@@ -3793,7 +3788,7 @@ msgid "Component properties and references "
 msgstr "Propriétés des composantes et références "
 
 #: dokosrh/src/data/config.js:82
-msgid "Comptabilité et taxes par société"
+msgid "Accounting and taxes per company"
 msgstr "Comptabilité et taxes par société"
 
 #: dokosrh/src/components/area/ConfigMasterList.vue:104
@@ -3801,8 +3796,8 @@ msgid "Compte"
 msgstr "Compte"
 
 #: dokosrh/src/data/config.js:86
-msgid "Compte de charge par défaut"
-msgstr "Compte de charges par défaut"
+msgid "Default expense account"
+msgstr "Compte de charge par défaut"
 
 # | msgid "Condition & Formula"
 #. Label of the configure_component_tab (Tab Break) field in DocType 'Salary
@@ -3854,7 +3849,7 @@ msgstr "Les documents confidentiels sont visibles uniquement par les responsable
 #: dokosrh/src/data/sidebar.js:156
 #: dokosrh/src/pages/HRConfiguration.vue:24
 #: dokosrh/src/pages/HRConfiguration.vue:28
-msgid "Configuration RH"
+msgid "HR Configuration"
 msgstr "Configuration RH"
 
 #: dokosrh/src/components/area/SetupDialog.vue:73
@@ -3875,22 +3870,13 @@ msgstr ""
 msgid "Confirm {0}"
 msgstr "Confirmer {0}"
 
-#: dokosrh/src/components/planning/EmployeePlanning.vue:293
-msgid "Congé"
-msgstr "Congé"
-
 #: dokosrh/src/components/planning/EmployeePlanning.vue:268
-msgid "Congé en attente"
+msgid "Pending leave"
 msgstr "Congé en attente"
 
 #: dokosrh/src/components/planning/EmployeePlanning.vue:264
-msgid "Congé validé"
+msgid "Approved leave"
 msgstr "Congé validé"
-
-#: dokosrh/src/data/config.js:20
-#: dokosrh/src/data/config.js:22
-msgid "Congés"
-msgstr "Congés"
 
 #: hrms/regional/france/hr/leave_types.py:23
 #: hrms/regional/france/hr/leave_types.py:24
@@ -3898,8 +3884,8 @@ msgid "Congés Payés"
 msgstr "Congés Payés"
 
 #: dokosrh/src/components/planning/EmployeePlanning.vue:174
-msgid "Congés, shifts et pointages"
-msgstr "Congés, quarts et pointages"
+msgid "Leaves, shifts and check-ins"
+msgstr "Congés, shifts et pointages"
 
 #: hrms/regional/france/integrations/payfit/connection.py:64
 msgid "Connect to PayFit"
@@ -3995,11 +3981,11 @@ msgid "Contrats"
 msgstr "Contrats"
 
 #: dokosrh/src/data/config.js:112
-msgid "Contrats d'emploi"
+msgid "Employment contracts"
 msgstr "Contrats d'emploi"
 
 #: dokosrh/src/data/config.js:108
-msgid "Contrats d'emploi, types de contrats et catégories d'emploi."
+msgid "Employment contracts, contract types and employment categories."
 msgstr "Contrats d'emploi, types de contrats et catégories d'emploi."
 
 #: hrms/hr/page/employee_profile/components/ProfileCard.vue:180
@@ -4588,11 +4574,11 @@ msgid "Criteria based on which employee should be rated in Performance Feedback 
 msgstr "Critère sur la base duquel noter l'employé dans les évaluations de performance et auto-évaluations"
 
 #: dokosrh/src/data/config.js:211
-msgid "Critères de feedback"
+msgid "Feedback criteria"
 msgstr "Critères de feedback"
 
 #: dokosrh/src/data/config.js:212
-msgid "Critères de notation pour le feedback 360°."
+msgid "Rating criteria for 360° feedback."
 msgstr "Critères de notation pour le feedback 360°."
 
 #: hrms/hr/report/skill_gap_analysis/skill_gap_analysis.py:291
@@ -4722,7 +4708,7 @@ msgid "Cycles"
 msgstr "Cycles"
 
 #: dokosrh/src/data/config.js:197
-msgid "Cycles d'évaluation"
+msgid "Appraisal cycles"
 msgstr "Cycles d'évaluation"
 
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:200
@@ -4778,7 +4764,7 @@ msgid "Dates Based On"
 msgstr "Dates basées sur"
 
 #: dokosrh/src/data/config.js:55
-msgid "Dates pendant lesquelles certains types de congés sont interdits."
+msgid "Dates on which some leave types cannot be taken."
 msgstr "Dates pendant lesquelles certains types de congés sont interdits."
 
 #. Description of the 'Legacy Bookend Dates' (Check) field in DocType 'Leave
@@ -5332,10 +5318,6 @@ msgstr "Déposez les candidats ici"
 msgid "Drop here to make top-level (no manager)"
 msgstr "Déposez ici pour placer au niveau supérieur (sans responsable)"
 
-#: dokosrh/src/components/planning/EmployeePlanning.vue:300
-msgid "Du → Au"
-msgstr "Du → Au"
-
 #: hrms/hr/report/professional_reviews_due/professional_reviews_due.py:62
 msgid "Due On"
 msgstr "Échéance"
@@ -5411,27 +5393,23 @@ msgid "Duplicate as timer"
 msgstr "Dupliquer en minuteur"
 
 #: dokosrh/src/components/planning/EmployeePlanning.vue:296
-msgid "Durée"
+msgid "Duration"
 msgstr "Durée"
 
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:251
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:256
-msgid "Décision de validation"
+msgid "Approval decision"
 msgstr "Décision de validation"
 
 #: dokosrh/src/data/config.js:30
-msgid "Définit chaque type de congé (annual, maladie, RTT…) et ses règles."
+msgid "Defines each leave type (annual, sick, RTT…) and its rules."
 msgstr "Définit chaque type de congé (annual, maladie, RTT…) et ses règles."
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:264
 #: dokosrh/src/data/config.js:65
 #: dokosrh/src/data/config.js:67
-msgid "Dépenses"
+msgid "Expenses"
 msgstr "Dépenses"
-
-#: dokosrh/src/components/expense/OwnExpenseDetail.vue:50
-msgid "Dépenses et justificatifs"
-msgstr "Dépenses et justificatifs"
 
 #. Option for the 'Delivery Mode' (Select) field in DocType 'Training Event'
 #: hrms/hr/doctype/training_event/training_event.json:159
@@ -6736,15 +6714,15 @@ msgid "Employment type"
 msgstr "Type de poste"
 
 #: dokosrh/src/components/recruitment/OnboardingBoard.vue:96
-msgid "En attente"
+msgid "Pending"
 msgstr "En attente"
 
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:59
-msgid "En attente de validation"
+msgid "Awaiting approval"
 msgstr "En attente de validation"
 
 #: dokosrh/src/components/recruitment/OnboardingBoard.vue:146
-msgid "En cours"
+msgid "In progress"
 msgstr "En cours"
 
 # | msgid "Enable Auto Attendance"
@@ -6901,7 +6879,7 @@ msgid "Enter your email address and we'll send you a link to reset your password
 msgstr "Saisissez votre adresse e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe."
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:382
-msgid "Envoyer pour validation"
+msgid "Submit for approval"
 msgstr "Envoyer pour validation"
 
 #: dokosrh/src/components/roster/MonthViewTable.vue:629
@@ -8063,7 +8041,7 @@ msgid "Formula/Amount"
 msgstr "Formule/Montant"
 
 #: dokosrh/src/data/config.js:191
-msgid "Formulaires réutilisables avec objectifs et KRA."
+msgid "Reusable forms with goals and KRAs."
 msgstr "Formulaires réutilisables avec objectifs et KRA."
 
 #. Label of the fraction_of_applicable_earnings (Float) field in DocType
@@ -9531,7 +9509,7 @@ msgid "Indicates the number of leaves that cannot be encashed from the leave bal
 msgstr "Indique le nombre de congés qui peuvent être encaissés sur le solde de congés. Ex. avec un solde de congés de 10 et 4 non encaissables, vous pouvez en encaisser 6, pendant que les 4 restants peuvent être reportés pour expirer"
 
 #: dokosrh/src/components/planning/EmployeePlanning.vue:330
-msgid "Indéfinie"
+msgid "Open-ended"
 msgstr "Indéfinie"
 
 #. Option for the 'Type' (Select) field in DocType 'Vehicle Service'
@@ -10449,7 +10427,7 @@ msgid "Journal Entry Lines"
 msgstr "Lignes de l’écriture comptable"
 
 #: dokosrh/src/data/config.js:54
-msgid "Jours bloqués"
+msgid "Blocked days"
 msgstr "Jours bloqués"
 
 #: dokosrh/src/components/roster/MonthViewHeader.vue:177
@@ -10471,17 +10449,12 @@ msgid "Just the basics to create the record. Add the rest now or later."
 msgstr "Uniquement l'essentiel pour créer la fiche. Complétez le reste maintenant ou plus tard."
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:308
-msgid "Justificatif"
+msgid "Receipt"
 msgstr "Justificatif"
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:307
-msgid "Justificatif joint"
+msgid "Receipt attached"
 msgstr "Justificatif joint"
-
-#: dokosrh/src/components/expense/ExpenseClaimDialog.vue:258
-#: dokosrh/src/components/expense/OwnExpenseDetail.vue:85
-msgid "Justificatif manquant"
-msgstr "Justificatif manquant"
 
 #. Label of the justification (Small Text) field in DocType 'Training Request'
 #: dokosrh/src/components/training/TrainingRequestDetail.vue:328
@@ -10591,8 +10564,8 @@ msgid "LWP Days Reversed ({0}) does not match actual Payroll Corrections total (
 msgstr "Jours CSS inversés ({0}) ne correspond pas au total réel des corrections de paie ({1}) pour l'employé {2} du {3} au {4}"
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:218
-msgid "La note de frais a été envoyée à votre manager pour validation"
-msgstr "La note de frais a été envoyée à votre responsable pour validation"
+msgid "The expense claim was sent to your manager for approval"
+msgstr "La note de frais a été envoyée à votre manager pour validation"
 
 #: hrms/hr/doctype/payfit_connection/payfit_connection.js:293
 msgid "Last 30 days"
@@ -11475,11 +11448,11 @@ msgid "Legacy Bookend Dates"
 msgstr "Dates de délimitation héritées"
 
 #: dokosrh/src/data/config.js:39
-msgid "Les fenêtres de dates sur lesquelles les congés sont comptabilisés."
+msgid "The date windows over which leaves are counted."
 msgstr "Les fenêtres de dates sur lesquelles les congés sont comptabilisés."
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:380
-msgid "Les justificatifs sont requis pour envoyer la note"
+msgid "Receipts are required to submit the claim"
 msgstr "Les justificatifs sont requis pour envoyer la note"
 
 #. Label of the letter_body (Text Editor) field in DocType 'Appointment Letter'
@@ -11606,11 +11579,11 @@ msgid "Links must start with http:// or https://"
 msgstr ""
 
 #: dokosrh/src/data/config.js:150
-msgid "Listes de tâches déroulées lors d'une séparation."
+msgid "Task lists run when an employee leaves."
 msgstr "Listes de tâches déroulées lors d'une séparation."
 
 #: dokosrh/src/data/config.js:143
-msgid "Listes de tâches déroulées à l'arrivée d'un nouvel employé."
+msgid "Task lists run when a new employee joins."
 msgstr "Listes de tâches déroulées à l'arrivée d'un nouvel employé."
 
 #: hrms/hr/doctype/payfit_connection/payfit_connection.js:85
@@ -11744,10 +11717,6 @@ msgstr "Fourchette basse"
 #: hrms/payroll/report/salary_payments_via_ecs/salary_payments_via_ecs.py:63
 msgid "MICR"
 msgstr "MICR"
-
-#: dokosrh/src/components/dashboard/EmployeeDashboard.vue:26
-msgid "Ma fiche"
-msgstr "Ma fiche"
 
 # | msgid "Bank Entries"
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.js:184
@@ -12160,15 +12129,15 @@ msgid "Medical Check-up"
 msgstr "Visite médicale"
 
 #: dokosrh/src/components/dashboard/EmployeeDashboard.vue:29
-msgid "Mes documents"
+msgid "My documents"
 msgstr "Mes documents"
 
 #: dokosrh/src/pages/RecordPage.vue:329
-msgid "Mes notes de frais"
+msgid "My expense claims"
 msgstr "Mes notes de frais"
 
 #: dokosrh/src/data/sidebar.js:120
-msgid "Mes validations"
+msgid "My approvals"
 msgstr "Mes validations"
 
 # | msgid "Mileage"
@@ -12285,47 +12254,47 @@ msgid "Modified {0}"
 msgstr "a modifié {0}"
 
 #: dokosrh/src/components/record/RecordWorkflowActions.vue:229
-msgid "Modifier"
+msgid "Edit"
 msgstr "Modifier"
 
 #: dokosrh/src/components/expense/OwnExpenseDetail.vue:45
-msgid "Modifier la note"
+msgid "Edit claim"
 msgstr "Modifier la note"
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:236
-msgid "Modifier la note de frais"
+msgid "Edit expense claim"
 msgstr "Modifier la note de frais"
 
 #: dokosrh/src/components/expense/OwnExpenseDetail.vue:44
-msgid "Modifier les dépenses et justificatifs"
+msgid "Edit expenses and receipts"
 msgstr "Modifier les dépenses et justificatifs"
 
 #: dokosrh/src/data/config.js:87
-msgid "Modèle de taxes"
+msgid "Tax template"
 msgstr "Modèle de taxes"
 
 #: dokosrh/src/data/config.js:184
-msgid "Modèles d'entretiens annuels, cycles, objectifs et critères de feedback."
+msgid "Annual review templates, cycles, goals and feedback criteria."
 msgstr "Modèles d'entretiens annuels, cycles, objectifs et critères de feedback."
 
 #: dokosrh/src/data/config.js:142
-msgid "Modèles d'onboarding"
+msgid "Onboarding templates"
 msgstr "Modèles d'onboarding"
 
 #: dokosrh/src/data/config.js:190
-msgid "Modèles d'évaluation"
+msgid "Appraisal templates"
 msgstr "Modèles d'évaluation"
 
 #: dokosrh/src/data/config.js:113
-msgid "Modèles de contrats définissant termes et conditions."
-msgstr "Modèles de contrats définissant les termes et conditions."
+msgid "Contract templates that define terms and conditions."
+msgstr "Modèles de contrats définissant termes et conditions."
 
 #: dokosrh/src/data/config.js:149
-msgid "Modèles de départ"
+msgid "Separation templates"
 msgstr "Modèles de départ"
 
 #: dokosrh/src/data/config.js:138
-msgid "Modèles de parcours d'accueil, de départ et catégories de réclamations."
+msgid "Onboarding and separation templates, and grievance categories."
 msgstr "Modèles de parcours d'accueil, de départ et catégories de réclamations."
 
 #: dokosrh/src/components/roster/MonthViewTable.vue:849
@@ -12339,7 +12308,7 @@ msgid "Money paid before the expense, settled later against the claim. See [Empl
 msgstr "Une somme versée avant la dépense, régularisée ensuite sur la note de frais. Voir [Avance sur salaire](https://docs.frappe.io/hr/employee-advance)."
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:295
-msgid "Montant"
+msgid "Amount"
 msgstr "Montant"
 
 #. Label of the month_to_date (Currency) field in DocType 'Salary Slip'
@@ -13695,12 +13664,8 @@ msgid "Not yet"
 msgstr ""
 
 #: dokosrh/src/pages/RecordPage.vue:324
-msgid "Note de frais"
+msgid "Expense claim"
 msgstr "Note de frais"
-
-#: dokosrh/src/components/expense/ExpenseClaimDialog.vue:212
-msgid "Note de frais envoyée pour validation"
-msgstr "Note de frais envoyée pour validation"
 
 #. Description of the 'Shift' (Link) field in DocType 'Attendance Request'
 #: hrms/hr/doctype/attendance_request/attendance_request.json:125
@@ -13822,7 +13787,7 @@ msgid "Notify users by email"
 msgstr "Notifier les utilisateurs par email"
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:236
-msgid "Nouvelle demande"
+msgid "New expense claim"
 msgstr "Nouvelle demande"
 
 #: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:46
@@ -13910,7 +13875,7 @@ msgid "OUT"
 msgstr "OUT"
 
 #: dokosrh/src/data/config.js:204
-msgid "Objectifs (KRA)"
+msgid "Goals (KRA)"
 msgstr "Objectifs (KRA)"
 
 #. Label of the average_rating (Rating) field in DocType 'Interview'
@@ -14067,7 +14032,7 @@ msgid "Onboard a new hire"
 msgstr "Intégrer une nouvelle recrue"
 
 #: dokosrh/src/data/config.js:137
-msgid "Onboarding & départs"
+msgid "Onboarding & separations"
 msgstr "Onboarding & départs"
 
 #. Label of the table_for_activity (Section Break) field in DocType 'Employee
@@ -14822,7 +14787,7 @@ msgid "Paid via Salary Slip"
 msgstr "Payé par bulletin de salaire"
 
 #: dokosrh/src/data/config.js:245
-msgid "Paramètres d'approbation"
+msgid "Approval settings"
 msgstr "Paramètres d'approbation"
 
 #. Label of the parent_goal (Link) field in DocType 'Goal'
@@ -14857,7 +14822,7 @@ msgid "Participation request submitted"
 msgstr "Demande de participation envoyée"
 
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:62
-msgid "Partiellement payée"
+msgid "Partially paid"
 msgstr "Partiellement payée"
 
 #. Option for the 'Status' (Select) field in DocType 'Employee Advance'
@@ -15318,7 +15283,7 @@ msgid "Payroll this year"
 msgstr "Paie de l'année"
 
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:63
-msgid "Payée"
+msgid "Paid"
 msgstr "Payée"
 
 #. Option for the 'Reviewer Relationship' (Select) field in DocType 'Employee
@@ -15951,7 +15916,7 @@ msgid "Please wait for the file upload to finish."
 msgstr "Veuillez attendre la fin du téléchargement du fichier."
 
 #: dokosrh/src/components/planning/EmployeePlanning.vue:276
-msgid "Pointage"
+msgid "Punch"
 msgstr "Pointage"
 
 #: dokosrh/src/components/planning/EmployeePlanning.vue:346
@@ -15963,7 +15928,7 @@ msgid "Points of attention"
 msgstr "Points d'attention"
 
 #: dokosrh/src/data/config.js:47
-msgid "Politiques de congés"
+msgid "Leave policies"
 msgstr "Politiques de congés"
 
 #: dokosrh/src/data/areas/talent.js:94
@@ -16011,7 +15976,7 @@ msgid "Potential"
 msgstr "Potentiel"
 
 #: dokosrh/src/data/config.js:68
-msgid "Pour chaque société, associez un compte de charge et un modèle de taxes aux types de dépenses."
+msgid "For each company, link an expense account and a tax template to the expense types."
 msgstr "Pour chaque société, associez un compte de charge et un modèle de taxes aux types de dépenses."
 
 #: hrms/hr/doctype/leave_type/leave_type_tour.js:75
@@ -16278,7 +16243,7 @@ msgid "Programme"
 msgstr "Programme"
 
 #: dokosrh/src/data/config.js:172
-msgid "Programmes de formation"
+msgid "Training programmes"
 msgstr "Programmes de formation"
 
 #: hrms/regional/france/hr/professional_review.py:36
@@ -16445,15 +16410,15 @@ msgid "Puts an employee on a shift from a date. See [Shift Assignment](https://d
 msgstr "Affecte un employé à un quart à partir d'une date. Voir [Affectation de quart](https://docs.frappe.io/hr/shift-assignment)."
 
 #: dokosrh/src/components/planning/EmployeePlanning.vue:329
-msgid "Période"
+msgid "Period"
 msgstr "Période"
 
 #: dokosrh/src/data/config.js:38
-msgid "Périodes de congés"
+msgid "Leave periods"
 msgstr "Périodes de congés"
 
 #: dokosrh/src/data/config.js:198
-msgid "Périodes de revue et population des évalués."
+msgid "Review periods and the employees to appraise."
 msgstr "Périodes de revue et population des évalués."
 
 #: hrms/regional/france/hr/professional_review.py:35
@@ -16486,7 +16451,7 @@ msgid "Quick Links"
 msgstr "Liens rapides"
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:366
-msgid "Quitter"
+msgid "Close"
 msgstr "Quitter"
 
 #: hrms/regional/france/hr/leave_types.py:9
@@ -16856,7 +16821,7 @@ msgstr ""
 
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:64
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:72
-msgid "Rejetée"
+msgid "Rejected"
 msgstr "Rejetée"
 
 #. Label of the relationship (Select) field in DocType 'Feedback Reviewer'
@@ -17329,7 +17294,7 @@ msgid "Retirement Age (In Years)"
 msgstr "Age de la retraite (en Années)"
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:330
-msgid "Retirer le justificatif"
+msgid "Remove the receipt"
 msgstr "Retirer le justificatif"
 
 #. Label of the retry_failed_allocations (Button) field in DocType 'Leave
@@ -17651,11 +17616,11 @@ msgid "Run your first payroll"
 msgstr "Lancer votre première paie"
 
 #: dokosrh/src/data/config.js:239
-msgid "Règles d'approbation des congés et dépenses, notifications et demandes rétroactives."
+msgid "Approval rules for leaves and expenses, notifications and backdated requests."
 msgstr "Règles d'approbation des congés et dépenses, notifications et demandes rétroactives."
 
 #: dokosrh/src/data/config.js:205
-msgid "Résultats clés pouvant être attribués aux évaluations."
+msgid "Key results that can be assigned to appraisals."
 msgstr "Résultats clés pouvant être attribués aux évaluations."
 
 #. Label of the salary_component (Link) field in DocType 'Overtime Salary
@@ -18112,8 +18077,8 @@ msgid "Sat"
 msgstr "Sam"
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:373
-msgid "Sauvegarder"
-msgstr "Enregistrer"
+msgid "Save draft"
+msgstr "Sauvegarder"
 
 #: dokosrh/src/components/employee/EmployeeDetail.vue:611
 msgid "Save roles"
@@ -20009,7 +19974,7 @@ msgid "Team Requests"
 msgstr "Demandes de l'équipe"
 
 #: dokosrh/src/data/config.js:127
-msgid "Temps plein, temps partiel, etc."
+msgid "Full time, part time, etc."
 msgstr "Temps plein, temps partiel, etc."
 
 #. Label of a Desktop Icon
@@ -20627,7 +20592,7 @@ msgid "Thu"
 msgstr "Jeu"
 
 #: dokosrh/src/data/config.js:173
-msgid "Thèmes, objectifs et coûts des formations du catalogue."
+msgid "Topics, goals and costs of the catalogue trainings."
 msgstr "Thèmes, objectifs et coûts des formations du catalogue."
 
 #. Description of the 'Review Cycle' (Link) field in DocType 'Talent Review'
@@ -21195,7 +21160,7 @@ msgstr "Total débit des écritures générées"
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:355
 #: dokosrh/src/components/expense/OwnExpenseDetail.vue:35
-msgid "Total déclaré"
+msgid "Total claimed"
 msgstr "Total déclaré"
 
 #. Label of the total_in_words (Data) field in DocType 'Salary Slip'
@@ -21678,7 +21643,7 @@ msgid "Type a name"
 msgstr "Saisissez un nom"
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:280
-msgid "Type de frais"
+msgid "Expense type"
 msgstr "Type de frais"
 
 #. Label of the type_of_proof (Data) field in DocType 'Employee Tax Exemption
@@ -21688,39 +21653,39 @@ msgid "Type of Proof"
 msgstr "Type de preuve"
 
 #: dokosrh/src/data/config.js:29
-msgid "Types de congés"
+msgid "Leave types"
 msgstr "Types de congés"
 
 #: dokosrh/src/data/config.js:23
-msgid "Types de congés, périodes d'acquisition, politiques d'allocation et jours bloqués."
+msgid "Leave types, accrual periods, allocation policies and blocked days."
 msgstr "Types de congés, périodes d'acquisition, politiques d'allocation et jours bloqués."
 
 #: dokosrh/src/data/config.js:119
-msgid "Types de contrats"
+msgid "Contract types"
 msgstr "Types de contrats"
 
 #: dokosrh/src/data/config.js:227
-msgid "Types de documents employés"
+msgid "Employee document types"
 msgstr "Types de documents employés"
 
 #: dokosrh/src/data/config.js:223
-msgid "Types de documents employés et documents d'identité."
+msgid "Employee document types and identity documents."
 msgstr "Types de documents employés et documents d'identité."
 
 #: dokosrh/src/data/config.js:74
-msgid "Types de dépenses"
+msgid "Expense types"
 msgstr "Types de dépenses"
 
 #: dokosrh/src/data/config.js:156
-msgid "Types de réclamations"
+msgid "Grievance types"
 msgstr "Types de réclamations"
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:259
-msgid "Un justificatif est requis pour envoyer cette note de frais en validation."
+msgid "A receipt is required to submit this expense claim for approval."
 msgstr "Un justificatif est requis pour envoyer cette note de frais en validation."
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:314
-msgid "Un justificatif est requis pour envoyer la note"
+msgid "A receipt is required to submit the claim"
 msgstr "Un justificatif est requis pour envoyer la note"
 
 #: dokosrh/src/components/recruitment/JobOpeningsBoard.vue:210
@@ -22113,8 +22078,8 @@ msgid "Vacancies fulfilled"
 msgstr "Postes vacants pourvus"
 
 #: dokosrh/src/data/config.js:246
-msgid "Valeurs issues de HR Settings appliquées aux flux d'approbation."
-msgstr "Valeurs issues des paramètres RH appliquées aux flux d'approbation."
+msgid "Values from HR Settings applied to approval flows."
+msgstr "Valeurs issues de HR Settings appliquées aux flux d'approbation."
 
 #. Label of the valid_until (Date) field in DocType 'Employee Vault Document'
 #: hrms/hr/doctype/employee_vault_document/employee_vault_document.json:129
@@ -22324,10 +22289,6 @@ msgstr "Voir la carte de compétences"
 #: hrms/hr/doctype/shift_type/shift_type.json:199
 msgid "Violet"
 msgstr "Violet"
-
-#: dokosrh/src/components/expense/OwnExpenseDetail.vue:82
-msgid "Voir le justificatif"
-msgstr "Voir le justificatif"
 
 #: hrms/patches/v15_0/notify_about_loan_app_separation.py:16
 msgid "WARNING: Loan Management module has been separated from ERPNext."
@@ -24148,15 +24109,58 @@ msgid "{} {} open for this position."
 msgstr "{} {}  ouverts pour ce poste."
 
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:61
-msgid "À payer"
+msgid "Unpaid"
 msgstr "À payer"
 
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:239
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:244
-msgid "État de la note"
+msgid "Claim status"
 msgstr "État de la note"
 
-#: dokosrh/src/data/config.js:181
-#: dokosrh/src/data/config.js:183
-msgid "Évaluation"
-msgstr "Évaluation"
+msgid "Company"
+msgstr "Société"
+
+msgid "Attach receipt"
+msgstr "Joindre un justificatif"
+
+msgid "Half day on"
+msgstr "Demi-journée le"
+
+msgid "First day ({0})"
+msgstr "Premier jour ({0})"
+
+msgid "Last day ({0})"
+msgstr "Dernier jour ({0})"
+
+msgid "New opening"
+msgstr "Nouvelle offre d'emploi"
+
+msgid "Refresh"
+msgstr "Actualiser"
+
+msgid "Upcoming events"
+msgstr "Événements à venir"
+
+msgid "Training events this year"
+msgstr "Événements de formation cette année"
+
+msgid "Pending requests"
+msgstr "Demandes en attente"
+
+msgid "Pending actions"
+msgstr "Actions en attente"
+
+msgid "Overdue actions"
+msgstr "Actions en retard"
+
+msgid "Open requests"
+msgstr "Demandes ouvertes"
+
+msgid "Open applicants"
+msgstr "Candidatures ouvertes"
+
+msgid "Mandatory participants"
+msgstr "Participants obligatoires"
+
+msgid "Approved requests"
+msgstr "Demandes approuvées"

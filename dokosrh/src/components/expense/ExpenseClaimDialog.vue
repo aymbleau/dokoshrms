@@ -56,8 +56,12 @@ const approverOptions = computed(() =>
 	})),
 );
 const total = computed(() => form.expenses.reduce((sum, r) => sum + Number(r.amount || 0), 0));
-const hasAllReceipts = computed(() =>
-	form.expenses.every((r) => r.receipt || r.receipt_file),
+// Warn only about lines the employee has filled in: an empty new line is not
+// "missing" anything yet.
+const missingReceipt = computed(() =>
+	form.expenses.some(
+		(r) => r.expense_type && Number(r.amount) > 0 && !r.receipt && !r.receipt_file,
+	),
 );
 // Validation for saving a draft: requires expense_type and amount > 0 only.
 // Receipts are NOT required for drafts.
@@ -209,13 +213,13 @@ async function submit() {
 				expenses: form.expenses,
 				expense_approver: form.expense_approver || null,
 			});
-			toast.success(__("Note de frais envoyée pour validation"));
+			toast.success(__("Expense claim submitted for approval"));
 		} else {
 			await createClaim({
 				expenses: form.expenses,
 				expense_approver: form.expense_approver || null,
 			});
-			toast.success(__("La note de frais a été envoyée à votre manager pour validation"));
+			toast.success(__("The expense claim was sent to your manager for approval"));
 		}
 		reset();
 		open.value = false;
@@ -233,7 +237,7 @@ defineExpose({ openDraft });
 <template>
 	<Dialog
 		v-model="open"
-		:title="editing ? __('Modifier la note de frais') : __('Nouvelle demande')"
+		:title="editing ? __('Edit expense claim') : __('New expense claim')"
 		size="3xl"
 		:dismissible="!saving"
 		:show-close-button="!saving"
@@ -242,57 +246,50 @@ defineExpose({ openDraft });
 			<div class="space-y-4">
 				<FormControl
 					type="select"
-					:label="__('Approbateur')"
+					:label="__('Approver')"
 					:options="approverOptions"
 					v-model="form.expense_approver"
 				/>
 
 				<BAlert
-					v-if="!hasAllReceipts && form.expenses.length"
+					v-if="missingReceipt"
 					theme="orange"
 					variant="soft"
 					icon="lucide-alert-triangle"
 					class="flex items-center gap-2"
 				>
 					<span class="flex-1">
-						<p class="font-medium">{{ __("Justificatif manquant") }}</p>
-						<p class="text-sm opacity-80">{{ __("Un justificatif est requis pour envoyer cette note de frais en validation.") }}</p>
+						<p class="font-medium">{{ __("Missing receipt") }}</p>
+						<p class="text-sm opacity-80">{{ __("A receipt is required to submit this expense claim for approval.") }}</p>
 					</span>
 				</BAlert>
 
 				<div class="space-y-2">
-					<div class="text-xs font-medium text-ink-gray-6">{{ __("Dépenses") }}</div>
+					<div class="text-xs font-medium text-ink-gray-6">{{ __("Expenses") }}</div>
 					<div
 						v-for="(row, idx) in form.expenses"
 						:key="idx"
 						class="grid grid-cols-1 items-end gap-3 rounded-lg border border-outline-gray-2 p-3 sm:grid-cols-2 md:grid-cols-12"
 					>
-						<div class="col-span-1 md:col-span-2">
+						<div class="col-span-1 md:col-span-3">
 							<FormControl
 								type="date"
 								:label="__('Date')"
 								v-model="row.expense_date"
 							/>
 						</div>
-						<div class="col-span-1 md:col-span-2">
+						<div class="col-span-1 md:col-span-3">
 							<FormControl
 								type="select"
-								:label="__('Type de frais')"
+								:label="__('Expense type')"
 								:options="typeOptions"
 								v-model="row.expense_type"
-							/>
-						</div>
-						<div class="col-span-1 sm:col-span-2 md:col-span-2">
-							<FormControl
-								type="text"
-								:label="__('Description')"
-								v-model="row.description"
 							/>
 						</div>
 						<div class="col-span-1 md:col-span-2">
 							<FormControl
 								type="number"
-								:label="__('Montant')"
+								:label="__('Amount')"
 								v-model="row.amount"
 							/>
 						</div>
@@ -304,14 +301,14 @@ defineExpose({ openDraft });
 										row.receipt_file
 											? row.receipt_file.name
 											: row.receipt
-												? row.receipt_name || __("Justificatif joint")
-												: __("Justificatif")
+												? row.receipt_name || __("Receipt attached")
+												: __("Attach receipt")
 									}}
 								</span>
 								<span
 									v-if="!row.receipt && !row.receipt_file"
 									class="text-xs text-ink-red-7 font-medium"
-									:title="__('Un justificatif est requis pour envoyer la note')"
+									:title="__('A receipt is required to submit the claim')"
 								>
 									*
 								</span>
@@ -327,7 +324,7 @@ defineExpose({ openDraft });
 								class="shrink-0"
 								variant="ghost"
 								theme="red"
-								:title="__('Retirer le justificatif')"
+								:title="__('Remove the receipt')"
 								@click="clearReceipt(idx)"
 							>
 								<X class="h-3 w-3" />
@@ -343,16 +340,23 @@ defineExpose({ openDraft });
 								<Trash2 class="h-4 w-4" />
 							</Button>
 						</div>
+						<div class="col-span-1 sm:col-span-2 md:col-span-12">
+							<FormControl
+								type="text"
+								:label="__('Description')"
+								v-model="row.description"
+							/>
+						</div>
 					</div>
 
 					<Button variant="subtle" @click="addRow">
 						<template #prefix><Plus class="h-4 w-4" /></template>
-						{{ __("Ajouter une ligne") }}
+						{{ __("Add a line") }}
 					</Button>
 				</div>
 
 				<div class="flex items-center justify-end gap-2 border-t pt-3 text-sm">
-					<span class="text-ink-gray-5">{{ __("Total déclaré") }}</span>
+					<span class="text-ink-gray-5">{{ __("Total claimed") }}</span>
 					<span class="text-base font-semibold text-ink-gray-9">
 						{{ formatNumber(total) }}
 					</span>
@@ -363,23 +367,23 @@ defineExpose({ openDraft });
 		</template>
 		<template #actions>
 			<div class="flex justify-end gap-2">
-				<Button :disabled="saving" @click="open = false">{{ __("Quitter") }}</Button>
+				<Button :disabled="saving" @click="open = false">{{ __("Close") }}</Button>
 				<Button
 					variant="subtle"
 					:loading="saving"
 					:disabled="!canSaveDraft"
 					@click="saveDraft"
 				>
-					{{ __("Sauvegarder") }}
+					{{ __("Save draft") }}
 				</Button>
 				<Button
 					variant="solid"
 					:loading="saving"
 					:disabled="!canSubmit"
 					@click="submit"
-					:title="!canSubmit && form.expenses.some((r) => !r.receipt && !r.receipt_file) ? __('Les justificatifs sont requis pour envoyer la note') : ''"
+					:title="!canSubmit && form.expenses.some((r) => !r.receipt && !r.receipt_file) ? __('Receipts are required to submit the claim') : ''"
 				>
-					{{ __("Envoyer pour validation") }}
+					{{ __("Submit for approval") }}
 				</Button>
 			</div>
 		</template>

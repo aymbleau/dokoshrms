@@ -21,11 +21,11 @@ const currentCategory = computed(
 
 <template>
   <BPage>
-    <BHeader :title="__('Configuration RH')">
+    <BHeader :title="__('HR Configuration')">
       <template #title>
         <div class="flex items-center gap-2">
           <AppBackButton :to="{ name: 'HR' }" />
-          <AppBreadcrumbs :items="[{ label: __('HR'), route: { name: 'HR' } }, { label: __('Configuration RH') }]" />
+          <AppBreadcrumbs :items="[{ label: __('HR'), route: { name: 'HR' } }, { label: __('HR Configuration') }]" />
         </div>
       </template>
     </BHeader>
