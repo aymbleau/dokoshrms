@@ -21,6 +21,7 @@ from frappe.utils import (
 )
 
 import hrms
+from hrms import get_region
 from hrms.hr.doctype.appointment_letter.appointment_letter import get_working_hours
 
 
