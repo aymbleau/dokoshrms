@@ -1,0 +1,279 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-07-28 09:00:00.000000",
+ "description": "A training need expressed for an employee, by themselves, their manager, an appraisal or a skill gap.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "employee",
+  "employee_name",
+  "department",
+  "column_break_employee",
+  "company",
+  "request_date",
+  "requested_by",
+  "status",
+  "section_need",
+  "source",
+  "linked_skill",
+  "training_program",
+  "training_event",
+  "column_break_need",
+  "priority",
+  "currency",
+  "estimated_cost",
+  "section_detail",
+  "training_need",
+  "justification",
+  "section_plan",
+  "training_plan"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "HR-TRQ-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.department",
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Department",
+   "options": "Department",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_employee",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "request_date",
+   "fieldtype": "Date",
+   "label": "Request Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "requested_by",
+   "fieldtype": "Link",
+   "label": "Requested By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "default": "Open",
+   "description": "Only the employee's manager (or HR) can move a request out of Open — an employee must not approve their own.",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Open\nApproved\nRejected\nPlanned\nCompleted",
+   "permlevel": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_need",
+   "fieldtype": "Section Break",
+   "label": "Need"
+  },
+  {
+   "default": "Employee",
+   "description": "Where this need came from. Skill Gap requests carry the skill they close.",
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Source",
+   "options": "Employee\nManager\nAppraisal\nSkill Gap",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.source==\"Skill Gap\"",
+   "fieldname": "linked_skill",
+   "fieldtype": "Link",
+   "label": "Skill to Close",
+   "options": "Skill"
+  },
+  {
+   "description": "Catalogue entry, when the need matches an existing programme.",
+   "fieldname": "training_program",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Training Program",
+   "options": "Training Program"
+  },
+  {
+   "description": "The upcoming session requested by the employee.",
+   "fieldname": "training_event",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Requested Session",
+   "options": "Training Event"
+  },
+  {
+   "fieldname": "column_break_need",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Medium",
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh"
+  },
+  {
+   "fetch_from": "company.default_currency",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "estimated_cost",
+   "fieldtype": "Currency",
+   "label": "Estimated Cost",
+   "options": "currency"
+  },
+  {
+   "fieldname": "section_detail",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "What the employee needs to be able to do afterwards.",
+   "fieldname": "training_need",
+   "fieldtype": "Small Text",
+   "label": "Training Need"
+  },
+  {
+   "fieldname": "justification",
+   "fieldtype": "Small Text",
+   "label": "Justification"
+  },
+  {
+   "fieldname": "section_plan",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "Set when this request is taken into a development plan.",
+   "fieldname": "training_plan",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Training Plan",
+   "options": "Training Plan",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-07-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Training Request",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "if_owner": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Employee",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Employee"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Employee"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "HR User",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "HR Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "employee_name,training_program",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name",
+ "track_changes": 1
+}

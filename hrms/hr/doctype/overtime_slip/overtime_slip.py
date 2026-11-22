@@ -2,7 +2,7 @@
 # For license information, please see license.txt
 
 import json
-from datetime import timedelta
+from datetime import datetime, timedelta
 from email.utils import formatdate
 
 import frappe
@@ -10,7 +10,7 @@ from frappe import _, bold
 from frappe.model.docstatus import DocStatus
 from frappe.model.document import Document
 from frappe.utils import cstr, flt
-from frappe.utils.data import format_time, get_link_to_form, getdate
+from frappe.utils.data import format_time, get_link_to_form, get_time, getdate
 
 from hrms.payroll.doctype.payroll_entry.payroll_entry import get_start_end_dates
 from hrms.payroll.doctype.salary_structure_assignment.salary_structure_assignment import (
@@ -51,8 +51,26 @@ class OvertimeSlip(Document):
 		if self.start_date > self.end_date:
 			frappe.throw(_("Start date cannot be greater than end date"))
 
+		self.calculate_overtime_durations()
 		self.validate_overlap()
 		self.validate_overtime_date_and_duration()
+
+	def calculate_overtime_durations(self):
+		for detail in self.overtime_details:
+			if not (detail.start_time or detail.end_time):
+				continue
+			if not (detail.start_time and detail.end_time):
+				frappe.throw(
+					_("Start time and end time are both required for {0}").format(detail.date)
+				)
+
+			start = datetime.combine(getdate(detail.date), get_time(detail.start_time))
+			end = datetime.combine(getdate(detail.date), get_time(detail.end_time))
+			if end == start:
+				frappe.throw(_("Start time and end time cannot be the same for {0}").format(detail.date))
+			if end < start:
+				end += timedelta(days=1)
+			detail.overtime_duration = (end - start).total_seconds() / 3600
 
 	def on_submit(self):
 		self.process_overtime_slip()
@@ -119,7 +137,7 @@ class OvertimeSlip(Document):
 				)
 			)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def get_emp_and_overtime_details(self):
 		records = self.get_attendance_records()
 		if len(records):
@@ -374,13 +392,10 @@ class OvertimeSlip(Document):
 		return amount
 
 	def get_holiday_map(self):
-		from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
+		from hrms.utils.holiday_list import get_holiday_dates_between_range
 
-		from hrms.utils.holiday_list import get_holiday_dates_between
-
-		holiday_list = get_holiday_list_for_employee(self.employee)
-		holiday_dates = get_holiday_dates_between(
-			holiday_list, self.start_date, self.end_date, select_weekly_off=True, as_dict=True
+		holiday_dates = get_holiday_dates_between_range(
+			self.employee, self.start_date, self.end_date, select_weekly_offs=True, as_dict=True
 		)
 
 		holiday_date_map = {}
@@ -531,7 +546,7 @@ def submit_overtime_slips_for_employees(overtime_slips, payroll_entry):
 		error_list_html = "".join(f"<li>{err}</li>" for err in errors)
 		frappe.msgprint(
 			title=_("Overtime Slip Submission Failed"),
-			msg=_(f"<ul>{error_list_html}</ul>"),
+			msg=f"<ul>{error_list_html}</ul>",
 			indicator="red",
 		)
 

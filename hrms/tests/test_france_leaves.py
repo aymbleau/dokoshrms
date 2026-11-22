@@ -377,7 +377,12 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 		)
 		contract.append("leave_types", {"leave_type": leave_type})
 		contract.insert(ignore_if_duplicate=True)
-		contract.run_method("update_leaves")
+
+		frappe.flags.current_date = "2026-04-01"
+		try:
+			contract.run_method("update_leaves")
+		finally:
+			frappe.flags.current_date = None
 
 		leave_application = frappe.new_doc("Leave Application")
 		leave_application.employee = self.employee
@@ -412,7 +417,12 @@ class TestFranceLeavesCalculation(HRMSTestSuite):
 		)
 		contract.append("leave_types", {"leave_type": leave_type})
 		contract.insert(ignore_if_duplicate=True)
-		contract.run_method("update_leaves")
+
+		frappe.flags.current_date = "2026-01-01"
+		try:
+			contract.run_method("update_leaves")
+		finally:
+			frappe.flags.current_date = None
 
 		leave_application = frappe.new_doc("Leave Application")
 		leave_application.employee = self.employee

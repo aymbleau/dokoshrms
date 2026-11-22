@@ -128,7 +128,7 @@ class SalaryBreakupReport:
 				"component_type": "employer_contributions",
 			}
 			for component in evaluated_components["employer_contributions"]
-			if not component.statistical_component
+			if not component.statistical_component and component.condition_met
 		]
 
 	def calculate_yearly_amounts_and_percent_of_ctc(self):
@@ -185,8 +185,14 @@ class SalaryBreakupReport:
 				"Tax Deductions": self.tax_components,
 				"Employer Contributions": self.employer_contribution_components,
 			}.get(component_type)
+			label = {
+				"Earnings": _("Earnings"),
+				"Deductions": _("Deductions"),
+				"Tax Deductions": _("Tax Deductions"),
+				"Employer Contributions": _("Employer Contributions"),
+			}.get(component_type)
 			totals_row = {
-				"salary_component": component_type,
+				"salary_component": label,
 				"type": "",
 				"formula": "",
 				"bold": True,
@@ -202,7 +208,7 @@ class SalaryBreakupReport:
 	def set_net_and_gross_earning_rows(self):
 		self.total_net_earnings = [
 			{
-				"salary_component": "Total Net Earnings",
+				"salary_component": _("Total Net Earnings"),
 				"type": "",
 				"formula": "",
 				"per_cycle": self.net_pay,
@@ -213,7 +219,7 @@ class SalaryBreakupReport:
 		]
 		self.total_gross_earnings = [
 			{
-				"salary_component": "Total Gross Earnings",
+				"salary_component": _("Total Gross Earnings"),
 				"type": "",
 				"formula": "",
 				"per_cycle": self.gross_pay,

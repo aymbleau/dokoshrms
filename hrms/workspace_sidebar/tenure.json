@@ -3,13 +3,13 @@
  "creation": "2025-10-26 21:53:46.569705",
  "docstatus": 0,
  "doctype": "Workspace Sidebar",
- "header_icon": "customer",
+ "header_icon": "user",
  "idx": 0,
  "items": [
   {
    "child": 0,
    "collapsible": 1,
-   "icon": "home",
+   "icon": "house",
    "indent": 0,
    "keep_closed": 0,
    "label": "Home",
@@ -50,6 +50,18 @@
    "keep_closed": 0,
    "label": "Employee Separation",
    "link_to": "Employee Separation",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "arrow-right-left",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Employee Transfer",
+   "link_to": "Employee Transfer",
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link"
@@ -222,7 +234,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-01-08 14:16:38.897628",
+ "modified": "2026-11-04 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Tenure",

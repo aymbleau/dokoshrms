@@ -7,10 +7,11 @@ from frappe.utils import add_days, add_months, get_year_ending, get_year_start, 
 from hrms.hr.doctype.attendance.attendance import mark_attendance
 from hrms.hr.doctype.attendance_request.attendance_request import OverlappingAttendanceRequestError
 from hrms.hr.doctype.leave_application.test_leave_application import make_allocation_record
+from hrms.hr.doctype.leave_type.test_leave_type import create_leave_type
 from hrms.payroll.doctype.salary_slip.test_salary_slip import (
 	make_leave_application,
 )
-from hrms.tests.test_utils import add_date_to_holiday_list, get_first_sunday
+from hrms.tests.test_utils import add_date_to_holiday_list, get_first_sunday, get_non_holiday_date
 from hrms.tests.utils import HRMSTestSuite
 
 
@@ -18,6 +19,9 @@ class TestAttendanceRequest(HRMSTestSuite):
 	def setUp(self):
 		self.holiday_list = "Salary Slip Test Holiday List"
 		self.employee = get_employee()
+		# anchor to a working day so tests that mark attendance for "today" do not
+		# fail when the suite runs on a weekend / holiday
+		self.date = get_non_holiday_date(self.employee.name)
 
 		# Clean up any existing attendance records and requests for today and yesterday to avoid overlap
 		today = getdate()
@@ -72,8 +76,8 @@ class TestAttendanceRequest(HRMSTestSuite):
 			employee=self.employee.name,
 			reason="On Duty",
 			company="_Test Company",
-			from_date=getdate(),
-			to_date=getdate(),
+			from_date=self.date,
+			to_date=self.date,
 		)
 		records = self.get_attendance_records(attendance_request.name)
 
@@ -104,10 +108,14 @@ class TestAttendanceRequest(HRMSTestSuite):
 		self.assertEqual(records[0].docstatus, 2)
 
 	def test_overwrite_attendance(self):
-		attendance_name = mark_attendance(self.employee.name, getdate(), "Absent")
+		attendance_name = mark_attendance(self.employee.name, self.date, "Absent")
 
 		attendance_request = create_attendance_request(
-			employee=self.employee.name, reason="Work From Home", company="_Test Company"
+			employee=self.employee.name,
+			reason="Work From Home",
+			company="_Test Company",
+			from_date=self.date,
+			to_date=self.date,
 		)
 		prev_attendance = frappe.get_doc("Attendance", attendance_name)
 
@@ -219,11 +227,11 @@ class TestAttendanceRequest(HRMSTestSuite):
 			{
 				"doctype": "Attendance Request",
 				"employee": self.employee.name,
-				"from_date": getdate(),
-				"to_date": getdate(),
+				"from_date": self.date,
+				"to_date": self.date,
 				"reason": "On Duty",
 				"half_day": 1,
-				"half_day_date": getdate(),
+				"half_day_date": self.date,
 				"company": "_Test Company",
 			}
 		).save()
@@ -240,7 +248,7 @@ class TestAttendanceRequest(HRMSTestSuite):
 			{
 				"doctype": "Attendance",
 				"employee": self.employee.name,
-				"attendance_date": getdate(),
+				"attendance_date": self.date,
 				"status": "Absent",
 				"company": "_Test Company",
 			}
@@ -250,11 +258,11 @@ class TestAttendanceRequest(HRMSTestSuite):
 			{
 				"doctype": "Attendance Request",
 				"employee": self.employee.name,
-				"from_date": getdate(),
-				"to_date": getdate(),
+				"from_date": self.date,
+				"to_date": self.date,
 				"reason": "On Duty",
 				"half_day": 1,
-				"half_day_date": getdate(),
+				"half_day_date": self.date,
 				"company": "_Test Company",
 			}
 		).save()
@@ -267,7 +275,7 @@ class TestAttendanceRequest(HRMSTestSuite):
 
 	def test_half_day_absent_half_to_present(self):
 		"""Test attendance request updates half_day_status from Absent to Present when existing Half Day attendance has the other half marked absent"""
-		today = getdate()
+		today = self.date
 
 		mark_attendance(self.employee.name, today, "Half Day", half_day_status="Absent")
 
@@ -295,7 +303,7 @@ class TestAttendanceRequest(HRMSTestSuite):
 		self.assertEqual(updated.half_day_status, "Present")
 
 	def test_half_day_with_shift_auto_absent(self):
-		"""Test half-day attendance request when shift_type auto-flags the other half as absent due to missing checkins"""
+		"""Test half-day attendance request after shift_type auto-flags the other half as absent due to missing checkins"""
 		from_date = get_year_start(add_months(getdate(), -1))
 		to_date = get_year_ending(getdate())
 		today = getdate()
@@ -328,7 +336,16 @@ class TestAttendanceRequest(HRMSTestSuite):
 		shift_type.save()
 		create_shift_assignment(self.employee.name, shift_type.name, add_days(today, -1), add_days(today, 1))
 
-		# 3) Attendance request for the other half — creates half-day attendance
+		# 3) Shift auto-attendance marks the other half absent when no checkins exist
+		frappe.get_doc("Shift Type", shift_type.name).mark_absent_for_half_day_dates(self.employee.name)
+		self.assertEqual(
+			frappe.db.get_value(
+				"Attendance", {"leave_application": leave_application.name}, "half_day_status"
+			),
+			"Absent",
+		)
+
+		# 4) Attendance request for the other half updates the same attendance
 		attendance_request = frappe.get_doc(
 			{
 				"doctype": "Attendance Request",
@@ -343,20 +360,86 @@ class TestAttendanceRequest(HRMSTestSuite):
 		).save()
 		attendance_request.submit()
 
-		# 4) Shift auto-attendance marks the other half absent when no checkins exist
-		frappe.get_doc("Shift Type", shift_type.name).mark_absent_for_half_day_dates(self.employee.name)
-
 		# Verify
-		attendance = frappe.db.get_value(
+		attendance = frappe.get_all(
 			"Attendance",
-			{"attendance_request": attendance_request.name},
-			["name", "status", "half_day_status", "modify_half_day_status"],
-			as_dict=True,
+			filters={"employee": self.employee.name, "attendance_date": today, "docstatus": 1},
+			fields=[
+				"status",
+				"half_day_status",
+				"modify_half_day_status",
+				"attendance_request",
+			],
 		)
-		self.assertTrue(attendance)
-		self.assertEqual(attendance.status, "Half Day")
-		self.assertEqual(attendance.half_day_status, "Absent")
-		self.assertEqual(attendance.modify_half_day_status, 0)
+		self.assertEqual(len(attendance), 1)
+		self.assertEqual(attendance[0].status, "Half Day")
+		self.assertEqual(attendance[0].half_day_status, "Present")
+		self.assertEqual(attendance[0].modify_half_day_status, 0)
+		self.assertEqual(attendance[0].attendance_request, attendance_request.name)
+
+	def test_half_day_request_on_full_leave_day(self):
+		"""Half day leave on a different date of a multi-day leave must not unblock a half day request"""
+		today = getdate()
+		leave_start = add_days(today, -2)
+		frappe.db.delete("Holiday", {"parent": self.holiday_list})
+		leave_type = create_leave_type(leave_type_name="Test Half Day Leave")
+		make_allocation_record(
+			leave_type=leave_type.name,
+			from_date=get_year_start(add_months(today, -1)),
+			to_date=get_year_ending(today),
+		)
+		make_leave_application(
+			self.employee.name, leave_start, today, leave_type.name, half_day=1, half_day_date=leave_start
+		)
+
+		attendance_request = frappe.get_doc(
+			{
+				"doctype": "Attendance Request",
+				"employee": self.employee.name,
+				"from_date": today,
+				"to_date": today,
+				"reason": "On Duty",
+				"half_day": 1,
+				"half_day_date": today,
+				"company": "_Test Company",
+			}
+		)
+		self.assertEqual(
+			attendance_request.get_attendance_warnings(),
+			[{"date": today, "reason": "On Leave", "action": "Skip"}],
+		)
+
+	def test_half_day_request_on_two_half_day_leaves(self):
+		"""Two half day leaves on the same date cover the whole day, so a half day request is blocked"""
+		today = getdate()
+		frappe.db.delete("Holiday", {"parent": self.holiday_list})
+		leave_type = create_leave_type(leave_type_name="Test Half Day Leave")
+		make_allocation_record(
+			leave_type=leave_type.name,
+			from_date=get_year_start(add_months(today, -1)),
+			to_date=get_year_ending(today),
+		)
+		for _ in range(2):
+			make_leave_application(
+				self.employee.name, today, today, leave_type.name, half_day=1, half_day_date=today
+			)
+
+		attendance_request = frappe.get_doc(
+			{
+				"doctype": "Attendance Request",
+				"employee": self.employee.name,
+				"from_date": today,
+				"to_date": today,
+				"reason": "On Duty",
+				"half_day": 1,
+				"half_day_date": today,
+				"company": "_Test Company",
+			}
+		)
+		self.assertEqual(
+			attendance_request.get_attendance_warnings(),
+			[{"date": today, "reason": "On Leave", "action": "Skip"}],
+		)
 
 	def test_expired_shift_assignment_is_auto_fetched(self):
 		"""Backdated attendance requests should auto-fetch the shift even after the
@@ -396,19 +479,121 @@ class TestAttendanceRequest(HRMSTestSuite):
 
 		self.assertEqual(attendance_request.shift, shift_type.name)
 
+	def test_open_ended_shift_assignment_is_auto_fetched(self):
+		frappe.db.delete("Holiday", {"parent": self.holiday_list})
+		shift_type = create_shift("Test Open Ended Shift", "09:00:00", "17:00:00")
+		create_shift_assignment(self.employee.name, shift_type.name, getdate(), None)
+
+		attendance_request = frappe.get_doc(
+			{
+				"doctype": "Attendance Request",
+				"employee": self.employee.name,
+				"from_date": getdate(),
+				"to_date": getdate(),
+				"reason": "On Duty",
+			}
+		).save()
+
+		self.assertEqual(attendance_request.shift, shift_type.name)
+
+	def test_default_shift_is_auto_fetched(self):
+		frappe.db.delete("Holiday", {"parent": self.holiday_list})
+		shift_type = create_shift("Test Default Shift", "09:00:00", "17:00:00")
+		frappe.db.set_value("Employee", self.employee.name, "default_shift", shift_type.name)
+		# an assignment stopped before its end date no longer applies
+		stopped_shift = create_shift("Test Stopped Shift", "09:00:00", "17:00:00")
+		create_shift_assignment(self.employee.name, stopped_shift.name, getdate(), getdate()).db_set(
+			"status", "Inactive"
+		)
+
+		attendance_request = frappe.get_doc(
+			{
+				"doctype": "Attendance Request",
+				"employee": self.employee.name,
+				"from_date": getdate(),
+				"to_date": getdate(),
+				"reason": "On Duty",
+			}
+		).save()
+
+		self.assertEqual(attendance_request.shift, shift_type.name)
+
+		# the stopped shift may still have applied on the requested date, so it can be selected
+		attendance_request.shift = stopped_shift.name
+		attendance_request.save()
+
+	def test_shift_not_assigned_to_employee(self):
+		frappe.db.delete("Holiday", {"parent": self.holiday_list})
+		assigned_shift = create_shift("Test Assigned Shift", "09:00:00", "17:00:00")
+		other_shift = create_shift("Test Other Shift", "09:00:00", "17:00:00")
+		create_shift_assignment(self.employee.name, assigned_shift.name, getdate(), getdate())
+
+		attendance_request = frappe.get_doc(
+			{
+				"doctype": "Attendance Request",
+				"employee": self.employee.name,
+				"from_date": getdate(),
+				"to_date": getdate(),
+				"reason": "On Duty",
+				"shift": other_shift.name,
+			}
+		)
+
+		self.assertRaises(frappe.ValidationError, attendance_request.save)
+
+	def test_shift_change_within_request_period(self):
+		frappe.db.delete("Holiday", {"parent": self.holiday_list})
+		shift_1 = create_shift("Test Assigned Shift", "09:00:00", "17:00:00")
+		shift_2 = create_shift("Test Other Shift", "09:00:00", "17:00:00")
+		create_shift_assignment(
+			self.employee.name, shift_1.name, add_days(getdate(), -1), add_days(getdate(), -1)
+		)
+		create_shift_assignment(self.employee.name, shift_2.name, getdate(), getdate())
+
+		attendance_request = frappe.get_doc(
+			{
+				"doctype": "Attendance Request",
+				"employee": self.employee.name,
+				"from_date": add_days(getdate(), -1),
+				"to_date": getdate(),
+				"reason": "On Duty",
+			}
+		)
+
+		# the shift changes within the period, so no single shift is filled in
+		attendance_request.save()
+		self.assertFalse(attendance_request.shift)
+
+		# attendance is not marked on a holiday, so only the working day's shift is filled in
+		add_date_to_holiday_list(getdate(), self.holiday_list)
+		attendance_request.save()
+		self.assertEqual(attendance_request.shift, shift_1.name)
+
+	def test_overwrite_attendance_without_shift(self):
+		frappe.db.delete("Holiday", {"parent": self.holiday_list})
+		shift_type = create_shift("Test Assigned Shift", "09:00:00", "17:00:00")
+		create_shift_assignment(self.employee.name, shift_type.name, getdate(), getdate())
+		attendance_name = mark_attendance(self.employee.name, getdate(), "Absent")
+
+		create_attendance_request(employee=self.employee.name, from_date=getdate(), to_date=getdate())
+
+		attendance = frappe.db.get_value("Attendance", attendance_name, ["status", "shift"], as_dict=True)
+		self.assertEqual(attendance.status, "Present")
+		self.assertEqual(attendance.shift, shift_type.name)
+
 	@HRMSTestSuite.change_settings("HR Settings", {"allow_multiple_shift_assignments": True})
 	def test_overlap_with_different_shifts(self):
 		shift_1 = create_shift("Morning Shift", "08:00:00", "12:00:00")
 		shift_2 = create_shift("Evening Shift", "14:00:00", "18:00:00")
 
 		create_shift_assignment(
-			self.employee.name, shift_1.name, add_days(getdate(), -1), add_days(getdate(), 1)
+			self.employee.name, shift_1.name, add_days(self.date, -1), add_days(self.date, 1)
 		)
 		create_shift_assignment(
-			self.employee.name, shift_2.name, add_days(getdate(), -1), add_days(getdate(), 1)
+			self.employee.name, shift_2.name, add_days(self.date, -1), add_days(self.date, 1)
 		)
 
-		today = getdate()
+		today = self.date
 
 		frappe.get_doc(
 			{

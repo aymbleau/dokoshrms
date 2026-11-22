@@ -1,4 +1,5 @@
 import os
+from collections import defaultdict
 
 import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
@@ -8,13 +9,18 @@ from frappe.desk.page.setup_wizard.install_fixtures import (
 from frappe.desk.page.setup_wizard.setup_wizard import make_records
 from frappe.permissions import add_permission, update_permission_property
 
+from hrms.hr.doctype.appointment_letter_template.appointment_letter_template import create_default_template
 from hrms.overrides.company import delete_company_fixtures
+from hrms.subscription_utils import is_new_hr_site, set_hrms_as_default_app
 
 
 def after_install():
 	create_custom_fields(get_custom_fields(), ignore_validate=True)
+	rename_employee_details_tab()
+	set_employee_form_layout()
 	create_salary_slip_loan_fields()
 	make_fixtures()
+	create_default_template()
 	setup_notifications()
 	update_hr_defaults()
 	# add_non_standard_user_types() # @dokos
@@ -22,33 +28,231 @@ def after_install():
 	setup_repost_defaults()
 	create_default_role_profiles()
 	run_post_install_patches()
+	create_custom_role("Manager")
 	add_default_hr_permissions()
+
+	if is_new_hr_site():
+		set_hrms_as_default_app()
 
 
 def before_uninstall():
 	delete_custom_fields(get_custom_fields())
 	delete_custom_fields(get_salary_slip_loan_fields())
+	frappe.db.delete("Property Setter", EMPLOYEE_DETAILS_TAB_LABEL)
+	for setter in get_employee_layout_setters():
+		frappe.db.delete("Property Setter", setter)
 	delete_company_fixtures()
 
 
-def after_app_install(app_name):
-	"""Set up loan integration with payroll"""
-	if app_name != "lending":
+# @dokos: the site hides this app's customizations when the app is disabled, and shows them
+# again when it is enabled (hooks.py before_disable / after_enable).
+def before_disable():
+	"""Hide the customizations of this app. The site calls this while the app is still active."""
+	from frappe.custom import hide_customizations
+
+	hide_customizations(get_customizations())
+
+
+def after_enable():
+	"""Show the customizations of this app again. The site calls this after the app is active."""
+	from frappe.custom import unhide_customizations
+
+	unhide_customizations(get_customizations())
+
+
+def get_regional_custom_fields():
+	"""Return the custom fields that the country of each company adds.
+
+	A country with no regional module, or with no function for these fields, adds nothing.
+	"""
+	sources = []
+	for country in frappe.get_all("Company", pluck="country", distinct=True):
+		try:
+			getter = frappe.get_attr(f"hrms.regional.{frappe.scrub(country)}.setup.get_custom_fields")
+		except (ImportError, AttributeError):
+			continue
+		sources.append(getter())
+
+	return sources
+
+
+def get_customizations():
+	field_sources = [get_custom_fields(), *get_regional_custom_fields()]
+	if "lending" in frappe.get_installed_apps():
+		field_sources.append(get_salary_slip_loan_fields())
+
+	fieldnames = defaultdict(list)
+	for custom_fields in field_sources:
+		for doctype, fields in custom_fields.items():
+			fieldnames[doctype].extend(field["fieldname"] for field in fields)
+
+	return {
+		"Custom Field": [
+			{"dt": doctype, "fieldname": ("in", fields)} for doctype, fields in fieldnames.items()
+		],
+		"Property Setter": [
+			{"doc_type": "Salary Slip", "field_name": "rounded_total", "property": "hidden"},
+			{"doc_type": "Salary Slip", "field_name": "rounded_total", "property": "print_hide"},
+		],
+		"Custom DocPerm": [
+			{"parent": doctype, "role": role}
+			for role, permissions in HR_ROLE_PERMISSIONS.items()
+			for doctype in permissions
+		],
+	}
+
+
+# @dokos
+
+
+EMPLOYEE_DETAILS_TAB_LABEL = {"doc_type": "Employee", "field_name": "basic_details_tab", "property": "label"}
+
+
+def rename_employee_details_tab():
+	"""The first tab is also labelled Overview, so it is renamed to Details."""
+	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+	make_property_setter(
+		"Employee", "basic_details_tab", "label", "Details", "Data", validate_fields_for_doctype=False
+	)
+
+
+# The Employee form, grouped as the profile shows it. Only the layout changes: these ERPNext tabs
+# become sections, each moved with its fields to the end of the tab it is grouped under.
+EMPLOYEE_TABS_TO_SECTIONS = {
+	"personal_details": "contact_details",
+	"employment_details": "attendance_and_leave_details",
+	"profile_tab": "attendance_and_leave_details",
+}
+EMPLOYEE_TAB_LABELS = {
+	"contact_details": "Personal",
+	"attendance_and_leave_details": "Employment",
+	"salary_information": "Payroll",
+	# ERPNext labels it Profile, the same as the profile tab this app adds
+	"profile_tab": "Background",
+}
+
+
+def set_employee_form_layout():
+	"""Group the Employee form into Personal, Employment and Payroll.
+
+	A site that arranged the form itself in Customize Form keeps its order. Those property setters
+	are not system generated, and the ones made here are, so disabling the app leaves the site's own.
+	"""
+	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+	def make(fieldname, property, value, property_type="Data"):
+		make_property_setter(
+			"Employee", fieldname, property, value, property_type, validate_fields_for_doctype=False
+		)
+
+	make("profile_tab", "label", EMPLOYEE_TAB_LABELS["profile_tab"])
+	if frappe.db.exists(
+		"Property Setter", {"doc_type": "Employee", "property": "field_order", "is_system_generated": 0}
+	):
 		return
 
-	print("Updating payroll setup for loans")
-	create_custom_fields(get_salary_slip_loan_fields(), ignore_validate=True)
-	add_lending_docperms_to_ess()
+	make_property_setter(
+		"Employee", None, "field_order", frappe.as_json(get_employee_field_order()), "Data", for_doctype=True
+	)
+	for fieldname in EMPLOYEE_TABS_TO_SECTIONS:
+		make(fieldname, "fieldtype", "Section Break")
+		make(fieldname, "collapsible", "0", "Check")
+	for fieldname, label in EMPLOYEE_TAB_LABELS.items():
+		make(fieldname, "label", label)
+
+
+def get_employee_field_order() -> list[str]:
+	"""ERPNext's own fields in the grouped order. The custom fields follow their insert_after, and
+	a field ERPNext adds later follows the field before it."""
+	fields = frappe.get_doc("DocType", "Employee").fields
+	order = [field.fieldname for field in fields]
+	tab_breaks = {field.fieldname for field in fields if field.fieldtype == "Tab Break"}
+	kept_tabs = tab_breaks - set(EMPLOYEE_TABS_TO_SECTIONS)
+
+	def up_to_next(start: str, tabs: set[str]) -> list[str]:
+		end = order.index(start) + 1
+		while end < len(order) and order[end] not in tabs:
+			end += 1
+		return order[order.index(start) : end]
+
+	for section, tab in EMPLOYEE_TABS_TO_SECTIONS.items():
+		moved = up_to_next(section, tab_breaks)
+		for fieldname in moved:
+			order.remove(fieldname)
+		position = order.index(up_to_next(tab, kept_tabs)[-1]) + 1
+		order[position:position] = moved
+
+	return order
+
+
+def get_employee_layout_setters() -> list[dict]:
+	setters = [{"doc_type": "Employee", "property": "field_order", "is_system_generated": 1}]
+	for fieldname in EMPLOYEE_TABS_TO_SECTIONS:
+		for property in ("fieldtype", "collapsible"):
+			setters.append(
+				{
+					"doc_type": "Employee",
+					"field_name": fieldname,
+					"property": property,
+					"is_system_generated": 1,
+				}
+			)
+	for fieldname in EMPLOYEE_TAB_LABELS:
+		setters.append(
+			{"doc_type": "Employee", "field_name": fieldname, "property": "label", "is_system_generated": 1}
+		)
+	return setters
+
+
+def after_app_install(app_name):
+	"""Set up integrations that only make sense once another app is present"""
+	if app_name == "lending":
+		print("Updating payroll setup for loans")
+		create_custom_fields(get_salary_slip_loan_fields(), ignore_validate=True)
+		add_lending_docperms_to_ess()
+
+	if app_name == "lms":
+		print("Linking training programs to the course catalogue")
+		create_custom_fields(get_lms_training_fields(), ignore_validate=True)
+
+	if app_name == "helpdesk":
+		print("Setting up the HR service desk")
+		from hrms.integrations.helpdesk import setup_hr_desk
+
+		setup_hr_desk()
 
 
 def before_app_uninstall(app_name):
-	"""Clean up loan integration with payroll"""
-	if app_name != "lending":
-		return
+	"""Clean up integrations when the app they depend on goes away"""
+	if app_name == "lending":
+		print("Updating payroll setup for loans")
+		delete_custom_fields(get_salary_slip_loan_fields())
+		remove_lending_docperms_from_ess()
 
-	print("Updating payroll setup for loans")
-	delete_custom_fields(get_salary_slip_loan_fields())
-	remove_lending_docperms_from_ess()
+	if app_name == "lms":
+		print("Unlinking training programs from the course catalogue")
+		delete_custom_fields(get_lms_training_fields())
+
+
+def get_lms_training_fields():
+	"""Link a Training Program to an LMS course, when the LMS app provides one.
+
+	Kept out of get_custom_fields() because the field's Link target only exists
+	while the `lms` app is installed — a dangling Link would break the form.
+	"""
+	return {
+		"Training Program": [
+			{
+				"fieldname": "lms_course",
+				"fieldtype": "Link",
+				"label": _("Course"),
+				"options": "LMS Course",
+				"description": _("Course learners follow for this programme."),
+				"insert_after": "description",
+			}
+		]
+	}
 
 
 def get_custom_fields():
@@ -211,6 +415,57 @@ def get_custom_fields():
 			},
 		],
 		"Employee": [
+			# no insert_after, so the profile is the first tab
+			{
+				"fieldname": "profile",
+				"fieldtype": "Tab Break",
+				"label": _("Profile"),
+			},
+			{
+				"fieldname": "employee_profile",
+				"fieldtype": "Vue Component",
+				"options": "hrms.page.employee-profile",
+				"label": _("Profile"),
+				"insert_after": "profile",
+				"depends_on": "eval:!doc.__islocal",
+			},
+			# what the employee writes about themselves, shown and edited in the profile above
+			{
+				"fieldname": "profile_sections",
+				"fieldtype": "Table",
+				"options": "Employee Profile Section",
+				"label": _("Profile Sections"),
+				"insert_after": "employee_profile",
+				"hidden": 1,
+			},
+			{
+				"fieldname": "overview_tab",
+				"fieldtype": "Tab Break",
+				"label": _("Overview"),
+				"insert_after": "profile_sections",
+			},
+			# The employee uploads these from their profile, and HR verifies them here. Before Passport
+			# Details: after a tab's last field, a custom section would land in the next tab.
+			{
+				"fieldname": "documents_section",
+				"fieldtype": "Section Break",
+				"label": _("Documents"),
+				"insert_after": "health_insurance_no",
+			},
+			{
+				"fieldname": "documents",
+				"fieldtype": "Table",
+				"options": "Employee Document",
+				"label": _("Documents"),
+				"insert_after": "documents_section",
+			},
+			{
+				"fieldname": "overview_html",
+				"fieldtype": "HTML",
+				"label": _("Overview HTML"),
+				"insert_after": "overview_tab",
+				"depends_on": "eval:!doc.__islocal",
+			},
 			{
 				"fieldname": "employment_type",
 				"fieldtype": "Link",
@@ -226,6 +481,17 @@ def get_custom_fields():
 				"label": "Job Applicant",
 				"options": "Job Applicant",
 				"insert_after": "employment_details",
+				"depends_on": "eval:doc.job_applicant",
+				"read_only": 1,
+			},
+			{
+				"fieldname": "job_offer",
+				"fieldtype": "Link",
+				"label": _("Job Offer"),
+				"options": "Job Offer",
+				"insert_after": "job_applicant",
+				"depends_on": "eval:doc.job_offer",
+				"read_only": 1,
 			},
 			{
 				"fieldname": "grade",
@@ -233,6 +499,14 @@ def get_custom_fields():
 				"label": "Grade",
 				"options": "Employee Grade",
 				"insert_after": "branch",
+			},
+			{
+				"fieldname": "job_profile",
+				"fieldtype": "Link",
+				"label": "Job Profile",
+				"options": "Job Profile",
+				"description": "Reference job this employee is measured against in skill gap analysis.",
+				"insert_after": "grade",
 			},
 			{
 				"fieldname": "default_shift",
@@ -448,6 +722,99 @@ def make_fixtures():
 		{"doctype": "Offer Term", "offer_term": frappe._("Leaves per Year")},
 		{"doctype": "Offer Term", "offer_term": frappe._("Notice Period")},
 		{"doctype": "Offer Term", "offer_term": frappe._("Incentives")},
+		# Skill Proficiency Level — gives the 5-star proficiency rating a shared meaning,
+		# without which declared levels cannot be compared between employees.
+		{
+			"doctype": "Skill Proficiency Level",
+			"level_name": frappe._("Awareness"),
+			"level": 1,
+			"description": frappe._("Understands the basics and works under supervision."),
+		},
+		{
+			"doctype": "Skill Proficiency Level",
+			"level_name": frappe._("Working Knowledge"),
+			"level": 2,
+			"description": frappe._("Applies the skill with occasional guidance."),
+		},
+		{
+			"doctype": "Skill Proficiency Level",
+			"level_name": frappe._("Proficient"),
+			"level": 3,
+			"description": frappe._("Works autonomously in standard situations."),
+		},
+		{
+			"doctype": "Skill Proficiency Level",
+			"level_name": frappe._("Advanced"),
+			"level": 4,
+			"description": frappe._("Handles complex situations and guides others."),
+		},
+		{
+			"doctype": "Skill Proficiency Level",
+			"level_name": frappe._("Expert"),
+			"level": 5,
+			"description": frappe._("Recognised reference who defines the practice."),
+		},
+		# Employee Document Type — the two sides of the employee vault. Required and
+		# expiring flags drive the "missing documents" and "expiring soon" reporting.
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Identity Document"),
+			"side": "Employee",
+			"has_number": 1,
+			"is_required": 1,
+			"has_expiry": 1,
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Proof of Address"),
+			"side": "Employee",
+			"is_required": 1,
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Bank Details"),
+			"side": "Employee",
+			"is_required": 1,
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Diploma"),
+			"side": "Employee",
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Work Permit"),
+			"side": "Employee",
+			"has_number": 1,
+			"has_expiry": 1,
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Employment Contract"),
+			"side": "Employer",
+			"is_required": 1,
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Contract Amendment"),
+			"side": "Employer",
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Payslip"),
+			"side": "Employer",
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Work Certificate"),
+			"side": "Employer",
+		},
+		{
+			"doctype": "Employee Document Type",
+			"document_type": frappe._("Medical Check-up"),
+			"side": "Employer",
+			"has_expiry": 1,
+		},
 		# Email Account
 		{"doctype": "Email Account", "email_id": "jobs@example.com", "append_to": "Job Applicant"},
 	]
@@ -688,7 +1055,7 @@ def get_user_types_data():
 				# misc
 				"Employee Grievance": ["read", "write", "create", "delete"],
 				"Employee Referral": ["read", "write", "create", "delete"],
-				"Travel Request": ["read", "write", "create", "delete"],
+				"Travel Request": ["read", "write", "create", "delete", "submit"],
 			},
 		}
 	}
@@ -702,11 +1069,15 @@ def get_lending_docperms_for_ess():
 	}
 
 
-def create_custom_role(data):
-	if data.get("role") and not frappe.db.exists("Role", data.get("role")):
-		frappe.get_doc(
-			{"doctype": "Role", "role_name": data.get("role"), "desk_access": 1, "is_custom": 1}
-		).insert(ignore_permissions=True)
+def create_custom_role(role):
+	if isinstance(role, str):
+		role_name = role
+	else:
+		role_name = role.get("role")
+	if role_name and not frappe.db.exists("Role", role_name):
+		frappe.get_doc({"doctype": "Role", "role_name": role_name, "desk_access": 1, "is_custom": 1}).insert(
+			ignore_permissions=True
+		)
 
 
 def create_user_type(user_type, data):
@@ -895,30 +1266,44 @@ def get_salary_slip_loan_fields():
 	}
 
 
-# Add default permission for hr roles
-def add_default_hr_permissions():
-	# Project and Task perms are needed for the Employee Onboarding / Separation flow,
-	# which creates a Project and Tasks and assigns them to users. assign_to.add() does a
-	# read check on Task, and on_cancel deletes the Project and its Tasks.
-	project_task_perms = {
-		"Project": {"read": 1, "write": 1, "create": 1, "delete": 1},
-		"Task": {"read": 1, "write": 1, "create": 1, "delete": 1},
-	}
-	role_permissions = {
-		"HR User": {
-			"Role": {"read": 1},
-			"Currency": {"read": 1},
-			**project_task_perms,
-		},
-		"HR Manager": {
-			"Role": {"read": 1},
-			"Currency": {"read": 1},
-			"Email Account": {"read": 1},
-			**project_task_perms,
-		},
-	}
+# Project and Task perms are needed for the Employee Onboarding / Separation flow, which
+# creates a Project and Tasks and assigns them to users. assign_to.add() does a read check
+# on Task, and on_cancel deletes the Project and its Tasks.
+_PROJECT_TASK_PERMS = {
+	"Project": {"read": 1, "write": 1, "create": 1, "delete": 1},
+	"Task": {"read": 1, "write": 1, "create": 1, "delete": 1},
+}
 
-	for role, permissions in role_permissions.items():
+# permissions this app grants on other apps' doctypes
+HR_ROLE_PERMISSIONS = {
+	"HR User": {
+		"Role": {"read": 1},
+		"Currency": {"read": 1},
+		"Account": {"read": 1, "select": 1},
+		"Payment Entry": {"read": 1, "write": 1, "create": 1, "submit": 1},
+		**_PROJECT_TASK_PERMS,
+	},
+	"HR Manager": {
+		"Role": {"read": 1},
+		"Currency": {"read": 1},
+		"Account": {"read": 1, "select": 1},
+		"Payment Entry": {"read": 1, "write": 1, "create": 1, "submit": 1},
+		"Email Account": {"read": 1},
+		**_PROJECT_TASK_PERMS,
+	},
+	"Manager": {
+		"Company": {"read": 1, "select": 1},
+		"Department": {"read": 1, "select": 1},
+		"Branch": {"read": 1, "select": 1},
+		"Designation": {"read": 1, "select": 1},
+		"Shift Type": {"read": 1, "select": 1},
+		"Shift Location": {"read": 1, "select": 1},
+	},
+}
+
+
+def add_default_hr_permissions():
+	for role, permissions in HR_ROLE_PERMISSIONS.items():
 		for doctype, ptypes in permissions.items():
 			add_permission(doctype, role)
 

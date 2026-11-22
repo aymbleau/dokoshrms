@@ -37,6 +37,9 @@ class ExpenseApproverIdentityError(frappe.ValidationError):
 	pass
 
 
+SELF_SERVICE_ROLES = {"Employee", "Employee Self Service"}
+
+
 class MismatchError(frappe.ValidationError):
 	pass
 
@@ -83,7 +86,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		posting_date: DF.Date
 		project: DF.Link | None
 		remark: DF.SmallText | None
-		status: DF.Literal["Draft", "Paid", "Unpaid", "Rejected", "Submitted", "Cancelled"]
+		status: DF.Literal["Draft", "Paid", "Partially Paid", "Unpaid", "Rejected", "Submitted", "Cancelled"]
 		task: DF.Link | None
 		taxes: DF.Table[ExpenseTaxesandCharges]
 		total_advance_amount: DF.Currency
@@ -106,8 +109,11 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 	def validate(self):
 		validate_active_employee(self.employee)
+		self.validate_employee_scope()
 		set_employee_name(self)
+		self.set_company_currency_if_multi_currency_disabled()
 		self.validate_sanctioned_amount()
+		self.validate_linked_expenses()  # @dokos
 		self.calculate_total_amount()
 		self.validate_advances()
 		self.set_expense_account(validate=True)
@@ -145,7 +151,10 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 				):
 					status = "Paid"
 				elif flt(self.total_sanctioned_amount) > 0:
-					status = "Unpaid"
+					if flt(self.total_amount_reimbursed, precision) > 0:
+						status = "Partially Paid"
+					else:
+						status = "Unpaid"
 			elif self.approval_status == "Rejected":
 				status = "Rejected"
 
@@ -155,6 +164,55 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 			self.notify_update()
 		else:
 			self.status = status
+
+	def validate_employee_scope(self):
+		if not self.employee:
+			return
+
+		employee_company, employee_user = frappe.db.get_value(
+			"Employee", self.employee, ["company", "user_id"]
+		)
+		if not self.company:
+			self.company = employee_company
+		elif self.company != employee_company:
+			frappe.throw(
+				_("Employee {0} does not belong to company: {1}").format(self.employee, self.company),
+				exc=MismatchError,
+			)
+
+		if self.flags.ignore_permissions:
+			return
+
+		# @dokos: Manager decision workflow (FE-16, df347521d). `_decide_request()` runs
+		# `_assert_can_approve()` first, which authorises the caller against the employee's
+		# hierarchy scope, and only then sets this flag. It stands the ownership check below
+		# down without touching a single Frappe permission, so the "did you authorise the
+		# caller?" question stays with the endpoint and this validation keeps only its
+		# business meaning. The Manager role holds no Expense Claim DocPerm, so upstream's
+		# can_claim_for_others() alone would refuse it.
+		#
+		# `not self.is_new()` is the safety rail: the flag can only ever apply to a claim
+		# that already exists, so it cannot be used to insert a claim on somebody else's
+		# behalf, even if a future caller sets it more carelessly than the endpoint does.
+		if self.flags.ignore_employee_scope and not self.is_new():
+			return
+
+		if employee_user != frappe.session.user and not self.can_claim_for_others():
+			frappe.throw(
+				_("You are not allowed to create or modify an Expense Claim for Employee {0}").format(
+					self.employee
+				),
+				frappe.PermissionError,
+			)
+
+	def can_claim_for_others(self):
+		# write access from self-service roles is meant for the employee's own claims only
+		roles_with_write = {
+			perm.role
+			for perm in frappe.get_meta(self.doctype).permissions
+			if perm.write and not perm.permlevel
+		}
+		return bool((roles_with_write - SELF_SERVICE_ROLES) & set(frappe.get_roles()))
 
 	def validate_company_and_department(self):
 		if self.department:
@@ -183,8 +241,19 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		self.notify_approval_status()
 		self.update_linked_expenses()
 
+	def on_trash(self):
+		# @dokos FE-12: capture the Expenses before the child rows go away. They
+		# are unreachable afterwards, and Expense refuses deletion while a Link
+		# still points at it. A submitted claim is rejected by delete_doc before
+		# reaching on_trash at all; the check keeps a cancelled one from claiming
+		# Expenses it must keep.
+		self.flags.fe12_expenses = (
+			[d.expense for d in self.get("expenses") or [] if d.expense] if self.docstatus == 0 else []
+		)
+
 	def after_delete(self):
 		self.publish_update()
+		self.purge_linked_expenses()  # @dokos
 
 	def on_discard(self):
 		self.db_set("status", "Cancelled")
@@ -192,6 +261,34 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 
 	def before_submit(self):
 		self.validate_for_self_approval()
+		self.validate_expense_receipts()
+
+	def validate_expense_receipts(self):
+		"""Validate that every expense line backed by an Expense has a receipt attached.
+
+		This runs in before_submit so it applies regardless of how the claim is submitted
+		(UI, API, direct .submit() call, etc.). The receipt lives on the Expense document,
+		not on the Expense Claim Detail, because FE-12 creates one Expense per line.
+		"""
+		missing_lines = []
+		for detail in self.get("expenses") or []:
+			if not detail.expense:
+				continue
+
+			expense_receipt = frappe.db.get_value("Expense", detail.expense, "receipt")
+			if not expense_receipt:
+				missing_lines.append(str(detail.idx))
+
+		if missing_lines:
+			if len(missing_lines) == 1:
+				msg = _("Cannot submit the expense claim: a receipt is missing for row {0}.").format(
+					missing_lines[0]
+				)
+			else:
+				msg = _("Cannot submit the expense claim: receipts are missing for rows {0}.").format(
+					", ".join(missing_lines)
+				)
+			frappe.throw(msg, exc=frappe.ValidationError)
 
 	def publish_update(self):
 		employee_user = frappe.db.get_value("Employee", self.employee, "user_id", cache=True)
@@ -212,6 +309,8 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		if self.approval_status == "Draft":
 			frappe.throw(_("""Approval Status must be 'Approved' or 'Rejected'"""))
 
+		# @dokos FE-12: first, so a bad line rolls the request back before any GL.
+		self.submit_linked_expenses()
 		self.update_task_and_project()
 		self.make_gl_entries()
 		update_reimbursed_amount(self)
@@ -251,6 +350,45 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		for expense in self.expenses:
 			if expense.expense:
 				frappe.get_doc("Expense", expense.expense).run_method("set_status")
+
+	def submit_linked_expenses(self):  # @dokos
+		"""Submit the Expense documents backing this claim's lines.
+
+		FE-12 holds every Expense in DRAFT for as long as the claim is a draft.
+		That is forced by the DocType, not a style choice: no Expense field
+		carries ``allow_on_submit`` (so ``receipt`` can only be written on a
+		draft), and Frappe rejects any write on a cancelled document
+		("Cannot edit cancelled document"), which makes cancel -> edit -> submit
+		impossible. The cascade therefore starts here, at submit time.
+
+		Called first in ``on_submit`` so that a failing line aborts the request
+		before ``make_gl_entries`` produces any accounting side effect.
+
+		The ``docstatus == 0`` guard keeps an Expense submitted behind our back --
+		the Desk lets its owner submit it -- from being submitted a second time,
+		which would degrade into an update-after-submit and fail, no field being
+		allow_on_submit.
+		"""
+		for d in self.get("expenses") or []:
+			if not d.expense:
+				continue
+
+			expense = frappe.get_doc("Expense", d.expense)
+			if expense.employee != self.employee or expense.company != self.company:
+				frappe.throw(
+					_("Row #{0}: Expense {1} does not belong to this employee or company.").format(
+						d.idx, d.expense
+					),
+					exc=frappe.PermissionError,
+				)
+
+			if expense.docstatus == 0:
+				# Document.submit() takes no keyword argument (`def submit(self)`),
+				# so `submit(ignore_permissions=True)` raised TypeError on every
+				# single claim submission. save() does accept it; submit() does not,
+				# hence the flag.
+				expense.flags.ignore_permissions = True
+				expense.submit()
 
 	def update_claimed_amount_in_employee_advance(self):
 		for d in self.get("advances"):
@@ -503,7 +641,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		per_advance_gain_loss = 0
 		total_advance_exchange_gain_loss = 0
 		for advance in self.advances:
-			if advance.base_allocated_amount and self.base_total_advance_amount:
+			if advance.exchange_rate and advance.base_allocated_amount and self.base_total_advance_amount:
 				allocated_amount_in_adv_exchange_rate = flt(advance.allocated_amount) * flt(
 					advance.exchange_rate
 				)
@@ -561,9 +699,21 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 					)
 				)
 
+		for data in self.advances:
+			self.validate_advance_linkage(data)
+
 		if self.is_paid:
 			if not self.mode_of_payment:
 				frappe.throw(_("Mode of payment is required to make a payment").format(self.employee))
+
+	def set_company_currency_if_multi_currency_disabled(self):
+		if frappe.db.get_single_value("HR Settings", "enable_multi_currency_expense_claim"):
+			return
+
+		self.currency = erpnext.get_company_currency(self.company)
+		self.exchange_rate = 1.0
+		for advance in self.get("advances"):
+			advance.exchange_rate = 1.0
 
 	def calculate_total_amount(self):
 		self.total_claimed_amount = 0
@@ -753,41 +903,62 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		precision = self.precision("total_advance_amount")
 
 		for d in self.get("advances"):
-			advance_details = frappe.db.get_value(
-				"Employee Advance",
-				d.employee_advance,
-				["employee", "currency", "advance_account", "paid_amount"],
-				as_dict=True,
-			)
-			if not advance_details or self.employee != advance_details.employee:
-				frappe.throw(_("Selected employee advance is not of employee {}").format(self.employee))
-
-			validate_employee_advance_currency_and_account(self, d.employee_advance, advance_details)
-
-			self.round_floats_in(d)
-			if d.allocated_amount and flt(d.allocated_amount) > flt(
-				flt(d.unclaimed_amount) - flt(d.return_amount), precision
-			):
-				frappe.throw(
-					_("Row {0}# Allocated amount {1} cannot be greater than unclaimed amount {2}").format(
-						d.idx, d.allocated_amount, d.unclaimed_amount
-					)
-				)
+			self.validate_advance_row(d, precision)
 
 			self.total_advance_amount += flt(d.allocated_amount)
 			self.set_base_fields_amount(d, ["advance_paid", "unclaimed_amount"], d.exchange_rate)
 			self.set_base_fields_amount(d, ["allocated_amount"])
 
 		if self.total_advance_amount:
-			self.round_floats_in(self, ["total_advance_amount"])
-			amount_with_taxes = flt(
-				(flt(self.total_sanctioned_amount, precision) + flt(self.total_taxes_and_charges, precision)),
-				precision,
-			)
-			self.set_base_fields_amount(self, ["total_advance_amount"])
+			self.validate_total_advance_amount(precision)
 
-			if flt(self.total_advance_amount, precision) > amount_with_taxes:
-				frappe.throw(_("Total advance amount cannot be greater than total sanctioned amount"))
+	def validate_advance_row(self, d, precision):
+		advance_details = frappe.db.get_value(
+			"Employee Advance",
+			d.employee_advance,
+			["employee", "currency", "advance_account", "paid_amount"],
+			as_dict=True,
+		)
+		if not advance_details or self.employee != advance_details.employee:
+			frappe.throw(_("Selected employee advance is not of employee {}").format(self.employee))
+
+		validate_employee_advance_currency_and_account(self, d.employee_advance, advance_details)
+		self.validate_advance_linkage(d)
+
+		self.round_floats_in(d)
+		if d.allocated_amount and flt(d.allocated_amount) > flt(
+			flt(d.unclaimed_amount) - flt(d.return_amount), precision
+		):
+			frappe.throw(
+				_("Row {0}# Allocated amount {1} cannot be greater than unclaimed amount {2}").format(
+					d.idx, d.allocated_amount, d.unclaimed_amount
+				)
+			)
+
+	def validate_advance_linkage(self, d):
+		# advance_account and the payment reference are set by get_advances; a row added
+		# without them cannot book its accounting entry against the advance
+		if d.allocated_amount and not (d.advance_account and d.reference_type and d.reference_name):
+			frappe.throw(
+				_("Row {0}: {1}, {2} and {3} are required against advance {4}.").format(
+					d.idx,
+					frappe.bold(_("Advance Account")),
+					frappe.bold(_("Reference Type")),
+					frappe.bold(_("Reference Name")),
+					frappe.bold(d.employee_advance),
+				)
+			)
+
+	def validate_total_advance_amount(self, precision):
+		self.round_floats_in(self, ["total_advance_amount"])
+		amount_with_taxes = flt(
+			(flt(self.total_sanctioned_amount, precision) + flt(self.total_taxes_and_charges, precision)),
+			precision,
+		)
+		self.set_base_fields_amount(self, ["total_advance_amount"])
+
+		if flt(self.total_advance_amount, precision) > amount_with_taxes:
+			frappe.throw(_("Total advance amount cannot be greater than total sanctioned amount"))
 
 	def validate_sanctioned_amount(self):
 		for d in self.get("expenses"):
@@ -795,6 +966,72 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 				frappe.throw(
 					_("Sanctioned Amount cannot be greater than Claim Amount in Row {0}.").format(d.idx)
 				)
+
+	def validate_linked_expenses(self):  # @dokos
+		"""Server-side boundary on ``Expense Claim Detail.expense`` (FE-12).
+
+		The field is read_only in the DocType, but the generic SPA form dialog
+		sends Link columns back (``save_area_doc`` only filters on editable
+		fieldtype), so this is what stops a client from attaching another
+		employee's Expense — or an Expense already claimed elsewhere — to this
+		claim. Desk rows without a link are unaffected.
+		"""
+		for d in self.get("expenses"):
+			if not d.expense:
+				continue
+
+			expense = frappe.db.get_value("Expense", d.expense, ["employee", "company"], as_dict=True)
+			if not expense:
+				frappe.throw(
+					_("Row #{0}: Expense {1} does not exist.").format(d.idx, d.expense),
+					exc=frappe.LinkValidationError,
+				)
+
+			if expense.employee != self.employee or expense.company != self.company:
+				frappe.throw(
+					_("Row #{0}: Expense {1} does not belong to this employee or company.").format(
+						d.idx, d.expense
+					),
+					exc=frappe.PermissionError,
+				)
+
+			if not self.name:
+				continue
+
+			already_used = frappe.db.exists(
+				"Expense Claim Detail",
+				{
+					"expense": d.expense,
+					"parenttype": "Expense Claim",
+					"parent": ("!=", self.name),
+					"docstatus": ("!=", 2),
+				},
+			)
+			if already_used:
+				frappe.throw(
+					_("Row #{0}: Expense {1} is already used by another expense claim.").format(
+						d.idx, d.expense
+					)
+				)
+
+	def purge_linked_expenses(self):  # @dokos
+		"""Delete the DRAFT Expenses backing a DELETED DRAFT claim, receipts included.
+
+		``after_delete`` used to clean up nothing, so dropping a draft left its
+		Expenses -- and their private receipt blobs -- behind. Only docstatus 0 is
+		removed, and that is not a shortcut: it is the state FE-12 holds them in,
+		it is the only state ``delete_doc`` accepts without a cancel first, and a
+		submitted Expense belongs to real accounting history.
+
+		Anything still referenced by another line, or no longer a draft, is left
+		untouched, so this can never remove an Expense it does not exclusively own.
+		"""
+		for expense_name in self.flags.pop("fe12_expenses", None) or []:
+			if frappe.db.exists("Expense Claim Detail", {"expense": expense_name, "docstatus": ("!=", 2)}):
+				continue
+			if frappe.db.get_value("Expense", expense_name, "docstatus") != 0:
+				continue
+			frappe.delete_doc("Expense", expense_name, ignore_permissions=True)
 
 	def set_expense_account(self, validate=False):
 		for expense in self.expenses:
@@ -906,7 +1143,7 @@ def get_tax_template(expense_claim_type, company):
 
 # @dokos
 @frappe.whitelist()
-def get_expense_claim_tax_account(expense_claim_type, company):
+def get_expense_claim_tax_account(expense_claim_type: str, company: str) -> dict:
 	template = frappe.db.get_value(
 		"Expense Claim Account", {"parent": expense_claim_type, "company": company}, "tax_template"
 	)
@@ -1044,9 +1281,6 @@ def get_expense_claim(employee_advance: str | dict) -> Document:
 		employee_advance = frappe.get_doc("Employee Advance", employee_advance)
 
 	company = employee_advance.company
-	default_payable_account = frappe.get_cached_value(
-		"Company", company, "default_expense_claim_payable_account"
-	)
 	default_cost_center = frappe.get_cached_value("Company", company, "cost_center")
 
 	expense_claim = frappe.new_doc("Expense Claim")
@@ -1054,7 +1288,7 @@ def get_expense_claim(employee_advance: str | dict) -> Document:
 	expense_claim.currency = employee_advance.currency
 	expense_claim.employee = employee_advance.employee
 	expense_claim.payable_account = (
-		default_payable_account
+		get_default_payable_account(company)
 		if employee_advance.currency == erpnext.get_company_currency(company)
 		else None
 	)
@@ -1062,6 +1296,14 @@ def get_expense_claim(employee_advance: str | dict) -> Document:
 	expense_claim.is_paid = 1 if flt(employee_advance.paid_amount) else 0
 	get_expense_claim_advances(expense_claim, employee_advance)
 	return expense_claim
+
+
+@frappe.whitelist()
+def get_default_payable_account(company: str) -> str | None:
+	frappe.has_permission("Company", "read", company, throw=True)
+	return frappe.get_cached_value(
+		"Company", company, "default_expense_claim_payable_account"
+	) or frappe.get_cached_value("Company", company, "default_payroll_payable_account")
 
 
 def get_expense_claim_advances(expense_claim, employee_advance):
@@ -1084,31 +1326,28 @@ def get_expense_claim_advances(expense_claim, employee_advance):
 	advance_payments.sort(key=lambda x: x.get("creation"))
 	advance_payment_voucher_nos = [payment["voucher_no"] for payment in advance_payments]
 
-	claimed_payments = frappe.get_all(
-		"Advance Payment Ledger Entry",
-		filters={
-			"company": expense_claim.company,
-			"event": "Adjustment",
-			"against_voucher_no": ["in", advance_payment_voucher_nos],
-			"delinked": False,
-		},
-		fields=[
-			"against_voucher_type",
-			"against_voucher_no",
-			"amount",
-		],
-	)
-
-	adjustment_map = {}
-	for adjustment_entry in claimed_payments:
-		payment_reference = (adjustment_entry["against_voucher_type"], adjustment_entry["against_voucher_no"])
-		adjustment_map[payment_reference] = adjustment_map.get(payment_reference, 0) + abs(
-			adjustment_entry["amount"]
+	# one payment voucher can pay several advances, so count only claims against this advance
+	ec = frappe.qb.DocType("Expense Claim")
+	eca = frappe.qb.DocType("Expense Claim Advance")
+	claimed_payments = (
+		frappe.qb.from_(ec)
+		.join(eca)
+		.on(ec.name == eca.parent)
+		.select(eca.reference_type, eca.reference_name, Sum(eca.allocated_amount).as_("claimed_amount"))
+		.where(
+			(eca.employee_advance == employee_advance.name)
+			& (eca.reference_name.isin(advance_payment_voucher_nos))
+			& (ec.approval_status == "Approved")
+			& (ec.docstatus == 1)
 		)
+		.groupby(eca.reference_type, eca.reference_name)
+	).run(as_dict=True)
+
+	claimed_map = {(d.reference_type, d.reference_name): flt(d.claimed_amount) for d in claimed_payments}
 
 	for advance in advance_payments:
 		paid_amount = flt(advance["amount"])
-		claimed_amount = adjustment_map.get((advance["voucher_type"], advance["voucher_no"]), 0)
+		claimed_amount = claimed_map.get((advance["voucher_type"], advance["voucher_no"]), 0)
 		unclaimed_amount = paid_amount - claimed_amount
 		return_amount = flt(employee_advance.return_amount)
 		allocated_amount = get_allocation_amount(

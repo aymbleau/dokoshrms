@@ -1,0 +1,461 @@
+<script setup>
+// "Mes validations" list — one of the approvalsArea tabs (all / expenses /
+// leaves). Renders the single server-scoped dataset of get_approvals_inbox
+// (pending items + authorised history): the tab narrows it by doctype, the
+// quick filters below narrow it further, and neither can widen it — access is
+// restricted server-side (designated approver + Frappe permissions).
+//
+// Approve/Reject only ever appear on rows the SERVER flagged `pending`.
+// Decided history is display-only: _decide_request refuses to change an
+// already-submitted document, so a stale row fails server-side, never
+// silently.
+//
+// Status conventions (kept distinct on purpose):
+//   Leave Application → `status` IS the decision (Open = awaiting).
+//   Expense Claim     → `approval_status` is the decision; `status` is the
+//                       accounting cascade (Unpaid, Paid, …), shown as a
+//                       muted line under the decision badge.
+//
+// Filtering and sorting are client-side on purpose: the dataset is already
+// scoped server-side to the caller's own approver perimeter and bounded by it.
+import { computed, ref } from "vue";
+import { useRouter } from "vue-router";
+import { detailRoute } from "@/utils/recordRoute";
+import { FormControl, toast } from "frappe-ui";
+import { BBadge } from "dokos-ui";
+import { Check, Eye, X } from "lucide-vue-next";
+import {
+	List,
+	ListCell,
+	ListHeader,
+	ListHeaderCell,
+	ListHeaderCellSort,
+	ListRow,
+	ListRows,
+} from "frappe-ui/list";
+import AppEmptyState from "@/components/AppEmptyState.vue";
+import ExpenseApprovalsWorkspace from "@/components/approvals/ExpenseApprovalsWorkspace.vue";
+import StatusBadge from "@/components/StatusBadge.vue";
+import { approvalsInbox, approveRequest, rejectRequest } from "@/data/approvals";
+import { session } from "@/data/session";
+import { formatAmount, formatDate, formatDateRange, formatNumber } from "@/utils/format";
+
+const router = useRouter();
+
+const props = defineProps({
+	// The current view: pending decisions or read-only history.
+	view: {
+		type: String,
+		default: "pending",
+		validator: (value) => ["pending", "history"].includes(value),
+	},
+});
+
+const search = ref("");
+
+const typeFilter = ref("all");
+
+const typeOptions = computed(() => [
+	{ label: __("All Approvals"), value: "all" },
+	...(session.isHR ||
+	session.roles.includes("Expense Approver") ||
+	(approvalsInbox.data || []).some((row) => row.doctype === "Expense Claim")
+		? [{ label: __("Expense Claims"), value: "Expense Claim" }]
+		: []),
+	{ label: __("Leave Applications"), value: "Leave Application" },
+	...((approvalsInbox.data || []).some((row) => row.doctype === "Training Request")
+		? [{ label: __("Training Requests"), value: "Training Request" }]
+		: []),
+]);
+
+// all | pending | Approved | Rejected | Cancelled — the validation DECISION.
+const statusFilter = ref("all");
+// null = the server order (pending first, then most recent); a header click overrides it.
+const sort = ref(null); // { key: "date" | "employee" | "decision" | "days" | "amount", direction }
+
+const busy = ref("");
+const selectedExpenseName = ref(null);
+
+function openDetails(row) {
+	if (!row?.doctype || !row?.name) return;
+	if (row.doctype === "Expense Claim") {
+		selectedExpenseName.value = row.name;
+		typeFilter.value = "Expense Claim";
+		return;
+	}
+	router.push(detailRoute(row.doctype, row.name));
+}
+
+const statusOptions = computed(() =>
+	props.view === "pending"
+		? [
+				{ label: __("All Statuses"), value: "all" },
+				{ label: __("Pending"), value: "pending" },
+			]
+		: [
+				{ label: __("All Statuses"), value: "all" },
+				{ label: __("Approved"), value: "Approved" },
+				{ label: __("Rejected"), value: "Rejected" },
+				{ label: __("Cancelled"), value: "Cancelled" },
+			],
+);
+
+const allRows = computed(() => approvalsInbox.data || []);
+
+const scopedRows = computed(() =>
+	allRows.value.filter((row) => {
+		if (props.view === "pending" && row.pending !== true) {
+			return false;
+		}
+
+		if (props.view === "history" && row.pending !== false) {
+			return false;
+		}
+
+		if (typeFilter.value !== "all" && row.doctype !== typeFilter.value) {
+			return false;
+		}
+
+		return true;
+	}),
+);
+
+// The validation decision, normalised across doctypes.
+function decisionOf(row) {
+	if (row.pending) return "pending";
+	if (row.doctype === "Expense Claim") return row.approval_status || row.status || "";
+	return row.status || "";
+}
+
+function periodOf(row) {
+	if (row.from_date) return formatDateRange(row.from_date, row.to_date);
+	if (row.posting_date) return formatDate(row.posting_date);
+	return row.creation ? formatDate(row.creation) : "";
+}
+
+// The meaningful date for sorting: leave period, claim posting date, else creation.
+function dateOf(row) {
+	return row.from_date || row.posting_date || row.creation || "";
+}
+
+function daysOf(row) {
+	return row.doctype === "Leave Application" && row.total_leave_days != null
+		? Number(row.total_leave_days)
+		: null;
+}
+
+function amountOf(row) {
+	return row.doctype === "Expense Claim" && row.total_claimed_amount != null
+		? Number(row.total_claimed_amount)
+		: null;
+}
+
+const filteredRows = computed(() => {
+	const term = search.value.trim().toLowerCase();
+	let rows = scopedRows.value.filter((row) => {
+		if (statusFilter.value !== "all" && decisionOf(row) !== statusFilter.value) return false;
+		if (!term) return true;
+		return [row.employee_name, row.title, row.name, row.doctype].some((value) =>
+			String(value || "")
+				.toLowerCase()
+				.includes(term),
+		);
+	});
+
+	if (sort.value) {
+		const { key, direction } = sort.value;
+		const factor = direction === "asc" ? 1 : -1;
+		rows = [...rows].sort((a, b) => {
+			if (key === "days" || key === "amount") {
+				const getter = key === "days" ? daysOf : amountOf;
+				const left = getter(a);
+				const right = getter(b);
+				// Rows without the value sink to the same side in both directions.
+				if (left == null || right == null) return (left == null) - (right == null);
+				return factor * (left - right);
+			}
+			const left =
+				key === "date"
+					? dateOf(a)
+					: key === "employee"
+						? a.employee_name || ""
+						: decisionOf(a);
+			const right =
+				key === "date"
+					? dateOf(b)
+					: key === "employee"
+						? b.employee_name || ""
+						: decisionOf(b);
+			return factor * String(left).localeCompare(String(right));
+		});
+	}
+	return rows;
+});
+
+const pendingCount = computed(() => scopedRows.value.filter((row) => row.pending).length);
+
+const isNarrowed = computed(
+	() =>
+		!!(
+			search.value.trim() ||
+			typeFilter.value !== "all" ||
+			statusFilter.value !== "all" ||
+			sort.value
+		),
+);
+
+function resetView() {
+	search.value = "";
+	typeFilter.value = "all";
+	statusFilter.value = "all";
+	sort.value = null;
+}
+
+function toggleSort(key) {
+	sort.value =
+		sort.value && sort.value.key === key
+			? { key, direction: sort.value.direction === "asc" ? "desc" : "asc" }
+			: { key, direction: key === "employee" ? "asc" : "desc" };
+}
+
+async function decide(row, approve) {
+	busy.value = `${row.doctype}:${row.name}`;
+	try {
+		const fn = approve ? approveRequest : rejectRequest;
+		await fn.submit({ doctype: row.doctype, name: row.name });
+		toast.success(approve ? __("Approved") : __("Rejected"));
+		approvalsInbox.reload();
+	} catch (e) {
+		const err = (approve ? approveRequest : rejectRequest).error;
+		toast.error(err?.messages?.[0] || __("Action failed"));
+	} finally {
+		busy.value = "";
+	}
+}
+</script>
+
+<template>
+	<div class="approvals-list min-w-0 max-w-full space-y-3">
+		<!-- Filter approvals by document type. -->
+		<div class="flex flex-wrap gap-2" role="group" :aria-label="__('Filter by type')">
+			<button
+				v-for="opt in typeOptions"
+				:key="opt.value"
+				type="button"
+				class="shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
+				:class="
+					typeFilter === opt.value
+						? 'border-outline-gray-4 bg-surface-gray-2 text-ink-gray-9 font-medium'
+						: 'border-outline-gray-2 text-ink-gray-5 hover:text-ink-gray-8'
+				"
+				:aria-pressed="typeFilter === opt.value"
+				@click="typeFilter = opt.value"
+			>
+				{{ opt.label }}
+			</button>
+		</div>
+
+		<!-- Search and status filters. -->
+		<div class="flex items-end gap-2 flex-wrap">
+			<div class="w-56">
+				<label for="approvals-search" class="sr-only">
+					{{ __("Search this list") }}
+				</label>
+				<input
+					id="approvals-search"
+					v-model="search"
+					type="search"
+					:placeholder="__('Search…')"
+					class="w-full text-sm text-ink-gray-9 placeholder:text-ink-gray-4 bg-[var(--surface-white)] border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
+				/>
+			</div>
+
+			<div v-if="view === 'history'" class="w-48">
+				<label
+					for="approvals-status-filter"
+					class="mb-1 block text-xs font-medium text-ink-gray-5"
+				>
+					{{ __("Decision") }}
+				</label>
+				<select
+					id="approvals-status-filter"
+					v-model="statusFilter"
+					class="w-full text-sm text-ink-gray-9 bg-[var(--surface-white)] border border-outline-gray-3 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-theme-primary focus:border-theme-primary transition-colors"
+				>
+					<option v-for="opt in statusOptions" :key="opt.value" :value="opt.value">
+						{{ opt.label }}
+					</option>
+				</select>
+			</div>
+
+			<Button v-if="isNarrowed" variant="ghost" @click="resetView">
+				{{ __("Reset") }}
+			</Button>
+
+			<p class="ml-auto text-xs text-ink-gray-5">
+				{{
+					view === "pending"
+						? pendingCount === 1
+							? __("{0} request awaiting your decision", [pendingCount])
+							: __("{0} requests awaiting your decision", [pendingCount])
+						: scopedRows.length === 1
+							? __("{0} item in history", [scopedRows.length])
+							: __("{0} items in history", [scopedRows.length])
+				}}
+			</p>
+		</div>
+
+		<div class="flex flex-wrap items-center gap-2 lg:hidden">
+			<FormControl
+				:model-value="sort?.key || ''"
+				type="select"
+				:label="__('Sort by')"
+				:options="[
+					{ label: __('Default'), value: '' },
+					{ label: __('Employee'), value: 'employee' },
+					{ label: __('Period'), value: 'date' },
+					{ label: __('Days'), value: 'days' },
+					{ label: __('Amount'), value: 'amount' },
+					{ label: __('Decision'), value: 'decision' },
+				]"
+				@update:model-value="sort = $event ? { key: $event, direction: 'asc' } : null"
+			/>
+			<Button v-if="sort" variant="ghost" @click="toggleSort(sort.key)">
+				{{ sort.direction === "asc" ? __("Ascending") : __("Descending") }}
+			</Button>
+		</div>
+
+		<p aria-live="polite" class="sr-only">
+			{{
+				approvalsInbox.loading
+					? __("Loading…")
+					: __("{0} records shown", [filteredRows.length])
+			}}
+		</p>
+
+		<div
+			v-if="approvalsInbox.loading && !allRows.length"
+			class="py-8 text-center text-ink-gray-5"
+		>
+			{{ __("Loading…") }}
+		</div>
+
+		<AppEmptyState
+			v-else-if="!filteredRows.length && isNarrowed"
+			icon="lucide-search-x"
+			:title="__('No matching records')"
+			:description="__('No record matches this search and filters.')"
+		>
+			<Button variant="subtle" @click="resetView">
+				{{ __("Clear search and filters") }}
+			</Button>
+		</AppEmptyState>
+
+		<AppEmptyState
+			v-else-if="!filteredRows.length"
+			:icon="view === 'pending' ? 'lucide-inbox' : 'lucide-history'"
+			:title="view === 'pending' ? __('All caught up') : __('No history yet')"
+			:description="
+				view === 'pending'
+					? __('Nothing is waiting for your approval.')
+					: __('No decided requests match this view.')
+			"
+		/>
+
+		<ExpenseApprovalsWorkspace
+			v-else-if="typeFilter === 'Expense Claim'"
+			:claims="filteredRows"
+			:view="view"
+			:initial-name="selectedExpenseName"
+		/>
+
+		<div v-else class="overflow-hidden rounded-5 border border-outline-gray-1 bg-surface-white">
+			<div class="overflow-x-auto">
+				<List
+					class="min-w-full text-sm lg:min-w-[76rem]"
+					:columns="{
+						base: ['minmax(0,1fr)'],
+						lg: ['minmax(8rem,1fr)', 'minmax(8rem,1fr)', 'minmax(10rem,1fr)', '5rem', '8rem', '8rem', 'minmax(21rem,auto)'],
+					}"
+				>
+					<ListHeader>
+						<ListHeaderCell class="lg:hidden">{{ __('Approvals') }}</ListHeaderCell>
+						<ListHeaderCell class="hidden lg:flex">{{ __('Type') }}</ListHeaderCell>
+						<ListHeaderCellSort class="hidden lg:flex" :direction="sort?.key === 'employee' ? sort.direction : null" @click="toggleSort('employee')">{{ __('Employee') }}</ListHeaderCellSort>
+						<ListHeaderCellSort class="hidden lg:flex" :direction="sort?.key === 'date' ? sort.direction : null" @click="toggleSort('date')">{{ __('Period') }}</ListHeaderCellSort>
+						<ListHeaderCellSort class="hidden lg:flex" align="end" :direction="sort?.key === 'days' ? sort.direction : null" @click="toggleSort('days')">{{ __('Days') }}</ListHeaderCellSort>
+						<ListHeaderCellSort class="hidden lg:flex" align="end" :direction="sort?.key === 'amount' ? sort.direction : null" @click="toggleSort('amount')">{{ __('Amount') }}</ListHeaderCellSort>
+						<ListHeaderCellSort class="hidden lg:flex" :direction="sort?.key === 'decision' ? sort.direction : null" @click="toggleSort('decision')">{{ __('Decision') }}</ListHeaderCellSort>
+						<ListHeaderCell class="hidden lg:flex">{{ __('Actions') }}</ListHeaderCell>
+					</ListHeader>
+					<ListRows :items="filteredRows" :row-key="(row) => `${row.doctype}:${row.name}`" v-slot="{ item: row, value }">
+						<ListRow :value="value" class="relative">
+							<ListCell class="lg:hidden">
+								<button type="button" class="absolute inset-0 z-0" :aria-label="`${__('Open')} ${row.employee_name || row.name}`" @click="openDetails(row)" />
+								<div class="relative z-[1] flex min-w-0 flex-col gap-2 pointer-events-none">
+									<div class="flex min-w-0 items-start justify-between gap-2">
+										<div class="flex min-w-0 flex-col items-start gap-1">
+											<BBadge theme="gray" variant="subtle" class="shrink-0 whitespace-nowrap">{{ __(row.doctype) }}</BBadge>
+											<span v-if="row.title" class="max-w-full break-words text-sm">{{ __(row.title) }}</span>
+										</div>
+										<span class="shrink-0">{{ row.pending ? __('Pending') : __(row.approval_status || row.status) }}</span>
+									</div>
+									<div class="truncate font-medium text-ink-gray-9">{{ row.employee_name || row.employee }}</div>
+									<div class="flex flex-wrap gap-x-3 gap-y-1 text-ink-gray-6">
+										<span>{{ periodOf(row) }}</span>
+										<span v-if="daysOf(row) != null">{{ formatNumber(daysOf(row)) }} {{ __('days') }}</span>
+										<span v-if="amountOf(row) != null">{{ formatAmount(amountOf(row), row.currency) }}</span>
+									</div>
+								</div>
+								<div class="relative z-10 flex flex-wrap items-center gap-1.5">
+									<Button variant="subtle" @click="openDetails(row)"><template #prefix><Eye class="h-4 w-4" /></template>{{ __('View Details') }}</Button>
+									<template v-if="view === 'pending' && row.pending === true">
+										<Button theme="green" variant="subtle" :loading="busy === `${row.doctype}:${row.name}`" @click="decide(row, true)"><template #prefix><Check class="h-4 w-4" /></template>{{ __('Approve') }}</Button>
+										<Button theme="red" variant="subtle" :loading="busy === `${row.doctype}:${row.name}`" @click="decide(row, false)"><template #prefix><X class="h-4 w-4" /></template>{{ __('Reject') }}</Button>
+									</template>
+								</div>
+							</ListCell>
+							<ListCell class="relative hidden lg:flex">
+								<button type="button" class="absolute inset-0 z-0" :aria-label="`${__('Open')} ${row.employee_name || row.name}`" @click="openDetails(row)" />
+								<div class="relative z-[1] flex min-w-0 flex-col items-start gap-1 pointer-events-none">
+									<BBadge theme="gray" variant="subtle" class="shrink-0 whitespace-nowrap">{{ __(row.doctype) }}</BBadge>
+									<span v-if="row.title" class="max-w-full break-words text-sm">{{ __(row.title) }}</span>
+								</div>
+							</ListCell>
+							<ListCell class="hidden lg:flex">{{ row.employee_name || row.employee }}</ListCell>
+							<ListCell class="hidden whitespace-nowrap lg:flex">{{ periodOf(row) }}</ListCell>
+							<ListCell class="hidden justify-end whitespace-nowrap text-right lg:flex">{{ daysOf(row) != null ? formatNumber(daysOf(row)) : '' }}</ListCell>
+							<ListCell class="hidden justify-end whitespace-nowrap text-right lg:flex">{{ amountOf(row) != null ? formatAmount(amountOf(row), row.currency) : '' }}</ListCell>
+							<ListCell class="hidden lg:flex">
+								<div v-if="row.pending"><BBadge theme="orange" variant="subtle">{{ __('Pending') }}</BBadge></div>
+								<div v-else class="flex flex-col gap-0.5">
+									<StatusBadge :status="row.approval_status || row.status" :doctype="row.doctype" />
+									<span v-if="row.doctype === 'Expense Claim' && row.status && row.status !== row.approval_status" class="text-xs text-ink-gray-5">{{ __(row.status) }}</span>
+								</div>
+							</ListCell>
+							<ListCell class="relative z-10 hidden lg:flex">
+								<div class="flex flex-nowrap items-center gap-1.5">
+									<Button variant="subtle" @click="openDetails(row)"><template #prefix><Eye class="h-4 w-4" /></template>{{ __('View Details') }}</Button>
+									<template v-if="view === 'pending' && row.pending === true">
+										<Button theme="green" variant="subtle" :loading="busy === `${row.doctype}:${row.name}`" @click="decide(row, true)"><template #prefix><Check class="h-4 w-4" /></template>{{ __('Approve') }}</Button>
+										<Button theme="red" variant="subtle" :loading="busy === `${row.doctype}:${row.name}`" @click="decide(row, false)"><template #prefix><X class="h-4 w-4" /></template>{{ __('Reject') }}</Button>
+									</template>
+								</div>
+							</ListCell>
+						</ListRow>
+					</ListRows>
+				</List>
+			</div>
+		</div>
+	</div>
+</template>
+
+<style scoped>
+@media (max-width: 1023px) {
+	.approvals-list :deep([data-slot="list-row"]) {
+		height: auto;
+		min-height: 56px;
+		padding-block: 0.75rem;
+	}
+}
+</style>

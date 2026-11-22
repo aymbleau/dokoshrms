@@ -8,6 +8,9 @@ requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
 
+[project.optional-dependencies]
+test = ["freezegun~=1.5.1"]
+
 [build-system]
 requires = ["flit_core >=3.4,<4"]
 build-backend = "flit_core.buildapi"
@@ -67,7 +70,17 @@ Homepage = "https://dokos.io/"
 Repository = "https://gitlab.com/dokos/hrms.git"
 "Bug Reports" = "https://gitlab.com/dokos/hrms/issues"
 
+[[tool.bench.assets]]
+build_dir = "./frontend"
+out_dir = "./hrms/public/frontend"
+index_html_path = "./hrms/www/hrms.html"
+
+[[tool.bench.assets]]
+build_dir = "./roster"
+out_dir = "./hrms/public/roster"
+index_html_path = "./hrms/www/roster.html"
+
 
 [tool.bench.frappe-dependencies]
-frappe = ">=16.0.0,<17.0.0"
-erpnext = ">=16.0.0,<17.0.0"
+frappe = ">=16.60.0,<17.0.0"
+erpnext = ">=16.50.0,<17.0.0"

@@ -12,6 +12,7 @@ from frappe.utils import add_days, cint, cstr, get_link_to_form, get_time, getda
 
 from hrms.hr.utils import validate_active_employee
 from hrms.utils import generate_date_range
+from hrms.api.security_utils import _is_manager_acting_in_scope
 
 
 class OverlappingShiftError(frappe.ValidationError):
@@ -51,6 +52,12 @@ class ShiftAssignment(Document):
 		if self.end_date:
 			self.validate_from_to_dates("start_date", "end_date")
 		self.validate_overlapping_shifts()
+
+	def has_permission(self, permtype="read", *, debug=False, user=None):
+		"""Allow Manager to write/delete/submit/cancel Shift Assignments within their team scope."""
+		if permtype in ("write", "delete", "create", "submit", "cancel") and _is_manager_acting_in_scope(self.employee):
+			return True
+		return super().has_permission(permtype, debug=debug, user=user)
 
 	def on_update_after_submit(self):
 		if self.end_date:
@@ -303,8 +310,8 @@ def get_shift_type_timing(shift_types):
 	return shift_timing_map
 
 
-def get_shift_for_time(shifts: list[dict], for_timestamp: datetime) -> dict:
-	"""Returns shift with details for given timestamp"""
+def get_valid_shifts_for_time(shifts: list[dict], for_timestamp: datetime) -> list[dict]:
+	"""Returns all shifts active at the given timestamp, sorted with overlapping timings adjusted"""
 	valid_shifts = []
 
 	for assignment in shifts:
@@ -320,7 +327,12 @@ def get_shift_for_time(shifts: list[dict], for_timestamp: datetime) -> dict:
 	valid_shifts.sort(key=lambda x: x["actual_start"])
 	_adjust_overlapping_shifts(valid_shifts)
 
-	return get_exact_shift(valid_shifts, for_timestamp)
+	return valid_shifts
+
+
+def get_shift_for_time(shifts: list[dict], for_timestamp: datetime) -> dict:
+	"""Returns shift with details for given timestamp"""
+	return get_exact_shift(get_valid_shifts_for_time(shifts, for_timestamp), for_timestamp)
 
 
 def _is_shift_outside_assignment_period(shift_details: dict, assignment: dict) -> bool:

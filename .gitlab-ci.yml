@@ -45,15 +45,19 @@ tests:
     # dependencies straight from github.com; retry to absorb transient failures
     # there (e.g. GitHub anonymous rate-limiting) instead of failing the whole job.
     - 'retry() { for i in 1 2 3; do "$@" && return 0; echo "retrying: $*" >&2; sleep 5; done; return 1; }'
+    # Dokos is installed under the Python package name "erpnext". If its
+    # install fails after the rename (for example, during yarn install), remove
+    # both paths before retrying so bench can clone and rename it cleanly.
+    - 'retry_dokos() { for i in 1 2 3; do bench get-app https://gitlab.com/dokos/dokos.git --branch ${DOKOS_BRANCH:-$APPS_BRANCH} && return 0; echo "retrying dokos install" >&2; rm -rf apps/dokos apps/erpnext; sleep 5; done; return 1; }'
     - export APPS_BRANCH="$(/ci-utils/get-branch.sh)"
     - retry bench init . --ignore-exist --no-backups --skip-redis-config-generation --skip-assets --frappe-branch ${FRAPPE_BRANCH:-$APPS_BRANCH}
     - retry bench get-app https://gitlab.com/dokos/payments.git --branch ${PAYMENTS_BRANCH:-$APPS_BRANCH}
-    - retry bench get-app https://gitlab.com/dokos/dokos.git --branch ${DOKOS_BRANCH:-$APPS_BRANCH}
+    - retry_dokos
     - bench get-app hrms "$CI_PROJECT_DIR"
     - /ci-utils/setup-redis.sh v1
     - /ci-utils/patch-procfile.sh v1
     - cp -r apps/frappe/test_sites/test_site sites/
-    - env/bin/python -m pip install --quiet unittest-xml-reporting
+    - env/bin/python -m pip install --quiet unittest-xml-reporting "freezegun~=1.5.1"
     - bench --site test_site add-to-hosts
     - bench start &> bench_start.log &
     - bench build --apps frappe,hrms &

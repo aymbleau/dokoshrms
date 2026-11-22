@@ -2,10 +2,11 @@
 # See license.txt
 
 import frappe
-from frappe.utils import get_first_day, nowdate
+from frappe.utils import add_months, get_first_day, get_last_day, nowdate
 
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
+from hrms.payroll.doctype.salary_structure.salary_structure import make_salary_slip
 from hrms.payroll.doctype.salary_structure.test_salary_structure import make_salary_structure
 from hrms.tests.utils import HRMSTestSuite
 
@@ -19,7 +20,47 @@ def _make_component(name, abbr, comp_type="Earning", **flags):
 	return doc.insert()
 
 
+def _make_slip_custom_field(fieldname, fieldtype="Float", default=None):
+	if frappe.db.exists("Custom Field", {"dt": "Salary Slip", "fieldname": fieldname}):
+		return
+	return frappe.get_doc(
+		doctype="Custom Field",
+		dt="Salary Slip",
+		fieldname=fieldname,
+		label=fieldname.replace("_", " ").title(),
+		fieldtype=fieldtype,
+		default=default,
+		insert_after="net_pay",
+	).insert()
+
+
 class TestSalaryStructureAssignment(HRMSTestSuite):
+	def tearDown(self):
+		for user_email in frappe.get_all(
+			"User",
+			filters={"email": ["like", "ssa_%@test.com"]},
+			pluck="email",
+		):
+			for emp_name in frappe.get_all(
+				"Employee",
+				filters={"user_id": user_email},
+				pluck="name",
+			):
+				frappe.delete_doc(
+					"Employee",
+					emp_name,
+					force=True,
+					ignore_permissions=True,
+				)
+			frappe.delete_doc(
+				"User",
+				user_email,
+				force=True,
+				ignore_permissions=True,
+			)
+
+		super().tearDown()
+
 	def test_ctc_and_annual_gross_exclude_statistical_and_include_employer(self):
 		"""base=50000; gross = Basic (50000) only - statistical earning (1000) is
 		excluded; CTC = gross + employer contribution (6000)."""
@@ -61,6 +102,47 @@ class TestSalaryStructureAssignment(HRMSTestSuite):
 
 		self.assertEqual(ssa.annual_gross_earning, 50000 * 12)
 		self.assertEqual(ssa.ctc, (50000 + 6000) * 12)
+
+	def test_regional_ctc_hook_reaches_ctc_but_not_gross(self):
+		emp = make_employee("ssa_regional_ctc@test.com", company="_Test Company")
+
+		_make_component("SSA Test Basic", "SSATB", "Earning", amount_based_on_formula=1, formula="base")
+		_make_component("SSA Test Regional Employer", "SSATRE", "Employer Contribution")
+
+		make_salary_structure(
+			"SSA Test Regional CTC Structure",
+			"Monthly",
+			employee=emp,
+			company="_Test Company",
+			base=50000,
+			earnings=[
+				{
+					"salary_component": "SSA Test Basic",
+					"abbr": "SSATB",
+					"amount_based_on_formula": 1,
+					"formula": "base",
+				}
+			],
+			deductions=[],
+		)
+		ssa = frappe.get_last_doc("Salary Structure Assignment", filters={"employee": emp})
+
+		def inject(rows_by_type, data):
+			rows_by_type["employer_contributions"].append(
+				frappe._dict(
+					salary_component="SSA Test Regional Employer",
+					abbr="SSATRE",
+					default_amount=2700,
+					statistical_component=0,
+					do_not_include_in_total=0,
+				)
+			)
+
+		ssa.apply_regional_ctc_components = inject
+		ssa.calculate_ctc_and_gross()
+
+		self.assertEqual(ssa.annual_gross_earning, 50000 * 12)
+		self.assertEqual(ssa.ctc, (50000 + 2700) * 12)
 
 	def test_ctc_reset_when_base_missing(self):
 		emp = make_employee("ssa_ctc_nobase@test.com", company="_Test Company")
@@ -168,6 +250,104 @@ class TestSalaryStructureAssignment(HRMSTestSuite):
 
 		components = {r.salary_component: r.default_amount for r in ssa.get_evaluated_components().deductions}
 		self.assertEqual(components["SSA Test YTD Guard"], 50000)
+
+	def test_get_evaluated_components_resolves_salary_slip_custom_field(self):
+		"""A formula referencing a Custom Field on Salary Slip must not raise NameError
+		when the assignment evaluates it without a slip (#5141)."""
+		emp = make_employee("ssa_custom_field@test.com", company="_Test Company")
+		_make_slip_custom_field("custom_shift_allowance_rate")
+
+		formula = "base + custom_shift_allowance_rate"
+		_make_component(
+			"SSA Test Shift Allowance", "SSATSA", "Earning", amount_based_on_formula=1, formula=formula
+		)
+		earnings = [
+			{
+				"salary_component": "SSA Test Shift Allowance",
+				"abbr": "SSATSA",
+				"amount_based_on_formula": 1,
+				"formula": formula,
+			},
+		]
+
+		make_salary_structure(
+			"SSA Test Custom Field Structure",
+			"Monthly",
+			employee=emp,
+			company="_Test Company",
+			base=50000,
+			earnings=earnings,
+			deductions=[],
+		)
+		ssa = frappe.get_last_doc("Salary Structure Assignment", filters={"employee": emp})
+
+		components = {r.salary_component: r.default_amount for r in ssa.get_evaluated_components().earnings}
+		self.assertEqual(components["SSA Test Shift Allowance"], 50000)
+
+	def test_get_evaluated_components_uses_declared_field_defaults(self):
+		"""A slip field's declared default must reach the formula. exchange_rate
+		defaults to 1.0, so seeding a bare 0 would zero out any formula using it."""
+		emp = make_employee("ssa_field_default@test.com", company="_Test Company")
+		_make_slip_custom_field("custom_shift_multiplier", fieldtype="Float", default="2")
+
+		formula = "base * exchange_rate * custom_shift_multiplier"
+		_make_component(
+			"SSA Test Shift Multiplier", "SSATSM", "Earning", amount_based_on_formula=1, formula=formula
+		)
+		earnings = [
+			{
+				"salary_component": "SSA Test Shift Multiplier",
+				"abbr": "SSATSM",
+				"amount_based_on_formula": 1,
+				"formula": formula,
+			},
+		]
+
+		make_salary_structure(
+			"SSA Test Field Default Structure",
+			"Monthly",
+			employee=emp,
+			company="_Test Company",
+			base=1000,
+			earnings=earnings,
+			deductions=[],
+		)
+		ssa = frappe.get_last_doc("Salary Structure Assignment", filters={"employee": emp})
+
+		components = {r.salary_component: r.default_amount for r in ssa.get_evaluated_components().earnings}
+		self.assertEqual(components["SSA Test Shift Multiplier"], 2000)
+
+	def test_get_evaluated_components_seeds_posting_date(self):
+		"""A full cycle seeds posting_date to the cycle end date."""
+		emp = make_employee("ssa_posting_date@test.com", company="_Test Company")
+
+		formula = "base * getdate(posting_date).day"
+		_make_component(
+			"SSA Test Posting Bonus", "SSATPOB", "Earning", amount_based_on_formula=1, formula=formula
+		)
+		earnings = [
+			{
+				"salary_component": "SSA Test Posting Bonus",
+				"abbr": "SSATPOB",
+				"amount_based_on_formula": 1,
+				"formula": formula,
+			},
+		]
+
+		make_salary_structure(
+			"SSA Test Posting Date Structure",
+			"Monthly",
+			employee=emp,
+			company="_Test Company",
+			base=1000,
+			earnings=earnings,
+			deductions=[],
+		)
+		ssa = frappe.get_last_doc("Salary Structure Assignment", filters={"employee": emp})
+
+		expected = 1000 * get_last_day(ssa.from_date).day
+		components = {r.salary_component: r.default_amount for r in ssa.get_evaluated_components().earnings}
+		self.assertEqual(components["SSA Test Posting Bonus"], expected)
 
 	def test_do_not_include_in_total_earning_is_in_ctc_but_not_gross(self):
 		"""A 'Do Not Include in Total' earning is part of CTC but not payable - it
@@ -282,3 +462,98 @@ class TestSalaryStructureAssignment(HRMSTestSuite):
 		components = [r.salary_component for r in ssa.get_evaluated_components().earnings]
 		self.assertNotIn("SSA TS2 Wage", components)
 		self.assertIn("SSA TS2 Basic", components)
+
+	def test_assignment_dated_before_any_fiscal_year(self):
+		"""Long-running assignments can predate the oldest fiscal year. Evaluating their
+		components (on submit and for every salary slip) must not require a fiscal year
+		covering from_date."""
+		formula = "getdate(start_date).day * 100 + getdate(end_date).day"
+		_make_component(
+			"SSA Test Cycle Days", "SSATCD", "Earning", amount_based_on_formula=1, formula=formula
+		)
+		earnings = [
+			{
+				"salary_component": "SSA Test Cycle Days",
+				"abbr": "SSATCD",
+				"amount_based_on_formula": 1,
+				"formula": formula,
+			},
+		]
+
+		# expected = start day * 100 + end day of the full cycle containing from_date
+		cases = (
+			("Monthly", "2005-04-10", 130),  # 01-30 April
+			("Bimonthly", "2005-04-10", 115),  # 01-15 April
+			("Bimonthly", "2004-02-20", 1629),  # 16-29 February, leap year
+		)
+		for idx, (frequency, from_date, expected) in enumerate(cases):
+			with self.subTest(frequency=frequency, from_date=from_date):
+				self.assertFalse(
+					frappe.db.exists(
+						"Fiscal Year",
+						{"year_start_date": ("<=", from_date), "year_end_date": (">=", from_date)},
+					)
+				)
+				emp = make_employee(
+					f"ssa_old_assignment_{idx}@test.com",
+					company="_Test Company",
+					date_of_joining="2004-01-01",
+				)
+				structure = make_salary_structure(
+					f"SSA Test Old Assignment {idx}",
+					frequency,
+					employee=emp,
+					from_date=from_date,
+					company="_Test Company",
+					base=1000,
+					earnings=earnings,
+					deductions=[],
+				)
+				ssa = frappe.get_last_doc("Salary Structure Assignment", filters={"employee": emp})
+				self.assertEqual(ssa.docstatus, 1)
+
+				components = {
+					r.salary_component: r.default_amount for r in ssa.get_evaluated_components().earnings
+				}
+				self.assertEqual(components["SSA Test Cycle Days"], expected)
+
+				slip = make_salary_slip(structure.name, employee=emp)
+				self.assertIn("SSA Test Cycle Days", [r.salary_component for r in slip.earnings])
+
+	def test_employee_currency_ignores_draft_and_cancelled_assignments(self):
+		from hrms.payroll.doctype.salary_structure_assignment.salary_structure_assignment import (
+			get_employee_currency,
+		)
+
+		emp = make_employee("ssa_employee_currency@test.com", company="_Test Company")
+		make_salary_structure(
+			"SSA Test Currency INR",
+			"Monthly",
+			employee=emp,
+			company="_Test Company",
+			currency="INR",
+			from_date=add_months(nowdate(), -2),
+		)
+		usd_structure = make_salary_structure(
+			"SSA Test Currency USD", "Monthly", company="_Test Company", currency="USD"
+		)
+
+		inr_assignment = frappe.get_last_doc("Salary Structure Assignment", filters={"employee": emp})
+		usd_assignment = frappe.copy_doc(inr_assignment)
+		usd_assignment.update(
+			{
+				"salary_structure": usd_structure.name,
+				"docstatus": 0,
+				"currency": "USD",
+				"income_tax_slab": None,
+				"from_date": add_months(nowdate(), -1),
+			}
+		)
+		usd_assignment.insert()
+		self.assertEqual(get_employee_currency(emp), "INR")
+
+		usd_assignment.submit()
+		self.assertEqual(get_employee_currency(emp), "USD")
+
+		usd_assignment.cancel()
+		self.assertEqual(get_employee_currency(emp), "INR")

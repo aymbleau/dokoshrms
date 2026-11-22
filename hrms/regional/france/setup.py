@@ -1,20 +1,31 @@
 # Copyright (c) 2022, Dokos SAS and Contributors
 # License: GNU General Public License v3. See license.txt
 
+import json
+
 import frappe
 from frappe import _, make_property_setter
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 from frappe.permissions import setup_custom_perms
 
+from hrms.hr.doctype.leave_type.leave_type import STANDARD_EARNED_LEAVES_FREQUENCIES
 from hrms.regional.france.hr.expense_types import setup_default_expense_types
 from hrms.regional.france.hr.leave_types import setup_default_leaves
+from hrms.regional.france.hr.professional_review import setup_professional_review_template
+
+# The two French modes are appended to the shipped frequencies rather than replacing them, so a
+# French company can still use a plain Monthly earned leave type (RTT, congés d'ancienneté…).
+FRANCE_EARNED_LEAVE_FREQUENCIES = [
+	"Congés payés sur jours ouvrables",
+	"Congés payés sur jours ouvrés",
+]
 
 property_setters = [
 	{
 		"doctype": "Leave Type",
 		"fieldname": "earned_leave_frequency",
 		"property": "options",
-		"value": "Monthly\nQuarterly\nHalf-Yearly\nYearly\nCongés payés sur jours ouvrables\nCongés payés sur jours ouvrés",
+		"value": "\n".join(STANDARD_EARNED_LEAVES_FREQUENCIES + FRANCE_EARNED_LEAVE_FREQUENCIES),
 		"property_type": "Select",
 	},
 	{
@@ -24,18 +35,17 @@ property_setters = [
 		"value": "1",
 		"property_type": "Check",
 	},
-	{
-		"doctype": "Leave Type",
-		"fieldname": "based_on_date_of_joining",
-		"property": "depends_on",
-		"value": 'eval:doc.is_earned_leave&&["Monthly", "Quarterly", "Half-Yearly", "Yearly"].includes(doc.earned_leave_frequency)',
-		"property_type": "Code",
-	},
+	# NOTE: there used to be a `based_on_date_of_joining` setter here. That column was dropped by
+	# hrms/patches/post_install/update_allocate_on_in_leave_type.py (replaced by `allocate_on_day`),
+	# so the setter targeted a field that no longer exists. Removed; the orphan rows left on
+	# existing sites are cleaned up by patches/v2_0/remove_stale_france_property_setters.py.
 	{
 		"doctype": "Leave Type",
 		"fieldname": "rounding",
 		"property": "depends_on",
-		"value": 'eval:doc.is_earned_leave&&["Monthly", "Quarterly", "Half-Yearly", "Yearly"].includes(doc.earned_leave_frequency)',
+		# `rounding` only applies to the shipped frequencies; the congés payés modes round up to
+		# the next whole day at period end (L3141-3) instead, which is not a per-accrual setting.
+		"value": f"eval:doc.is_earned_leave&&{json.dumps(STANDARD_EARNED_LEAVES_FREQUENCIES)}.includes(doc.earned_leave_frequency)",
 		"property_type": "Code",
 	},
 	{
@@ -83,6 +93,7 @@ def setup(company=None, patch=True):
 	make_custom_fields()
 	setup_default_leaves()
 	setup_default_expense_types(company)
+	setup_professional_review_template()
 	setup_document_permissions()
 	hide_payroll_workspace()
 

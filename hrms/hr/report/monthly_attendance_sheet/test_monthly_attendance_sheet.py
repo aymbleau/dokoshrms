@@ -3,6 +3,7 @@ from dateutil.relativedelta import relativedelta
 import frappe
 from frappe.utils import add_days, get_year_ending, get_year_start, getdate
 
+from erpnext.setup.doctype.employee.employee import is_holiday
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
 from hrms.hr.doctype.attendance.attendance import mark_attendance
@@ -238,13 +239,10 @@ class TestMonthlyAttendanceSheet(HRMSTestSuite):
 		except OverlapError:
 			pass
 
-		# half day date cannot be a holiday: skip weekly offs
-		leave_backed_day = previous_month_first + relativedelta(days=5)
-		while frappe.db.exists(
-			"Holiday", {"parent": "Salary Slip Test Holiday List", "holiday_date": leave_backed_day}
-		):
-			leave_backed_day += relativedelta(days=1)
-
+		# @dokos: also skips weekends, not only holidays (1c17bda2d). The fork-only half-day
+		# check rejects weekly offs, so upstream's is_holiday() loop fails in any month whose
+		# 3rd day is a weekend.
+		leave_backed_day = get_first_working_day(self.employee, previous_month_first + relativedelta(days=2))
 		make_leave_application(
 			self.employee,
 			leave_backed_day,
@@ -716,6 +714,36 @@ class TestMonthlyAttendanceSheet(HRMSTestSuite):
 		self.assertIn(emp_branch1, employees_in_report)
 		self.assertNotIn(emp_branch2, employees_in_report)
 
+	def test_attendance_with_employment_type_filter(self):
+		previous_month_first = get_first_day_for_prev_month()
+
+		emp_contract = make_employee(
+			"emp_contract@example.com", company=self.company, employment_type="Contract"
+		)
+		emp_full_time = make_employee(
+			"emp_full_time@example.com", company=self.company, employment_type="Full-time"
+		)
+
+		mark_attendance(emp_contract, previous_month_first, "Present")
+		mark_attendance(emp_full_time, previous_month_first, "Present")
+
+		filters = frappe._dict(
+			{
+				"month": previous_month_first.month,
+				"year": previous_month_first.year,
+				"company": self.company,
+				"employment_type": "Contract",
+				"filter_based_on": self.filter_based_on,
+			}
+		)
+		report = execute(filters=filters)
+
+		employees_in_report = [row.get("employee") for row in report[1] if row.get("employee")]
+
+		# only emp_contract should appear; emp_full_time has a different employment type
+		self.assertIn(emp_contract, employees_in_report)
+		self.assertNotIn(emp_full_time, employees_in_report)
+
 	def test_attendance_with_department_and_branch_filter_combined(self):
 		previous_month_first = get_first_day_for_prev_month()
 
@@ -913,6 +941,22 @@ def get_leave_application(employee, date=None):
 	to_date = date.replace(day=8)
 
 	return make_leave_application(employee, from_date, to_date, "_Test Leave Type")
+
+
+def get_first_working_day(employee, from_date):
+	"""First day on or after ``from_date`` that is neither a weekend nor a holiday.
+
+	LeaveApplication.validate_half_day_date() rejects weekly offs and holidays, so a
+	leave-backed half day must sit on a real working day. A fixed day offset off the
+	first of the previous month breaks whenever that month happens to start on a
+	weekday that puts the chosen day on the weekly off (e.g. day 5 is a Sunday when
+	the month starts on a Tuesday), which is what this helper replaces.
+	"""
+	date = getdate(from_date)
+	while date.weekday() > 4 or is_holiday(employee=employee, date=date, raise_exception=False):
+		date = add_days(date, 1)
+
+	return date
 
 
 def execute_report_with_invalid_filters(invalid_filter_name):

@@ -11,7 +11,11 @@ from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employe
 
 if TYPE_CHECKING:
 	from frappe.workflow.doctype.workflow.workflow import Workflow
-
+from hrms.api.security_utils import (
+	HR_ROLES,
+	_assert_can_view_employee,
+	_session_employee,
+)
 
 SUPPORTED_FIELD_TYPES = [
 	"Link",
@@ -40,6 +44,7 @@ def get_current_user_info() -> dict:
 		"User", current_user, ["name", "first_name", "full_name", "user_image"], as_dict=True
 	)
 	user["roles"] = frappe.get_roles(current_user)
+	user["hr_roles"] = list(HR_ROLES)
 
 	return user
 
@@ -62,6 +67,11 @@ def get_current_employee_info() -> dict:
 		],
 		as_dict=True,
 	)
+	# No active employee linked to this user — return an empty payload rather than
+	# raising, so callers can cleanly distinguish "no employee" from a server error.
+	if not employee:
+		return {}
+
 	employee["country"] = frappe.db.get_value("Company", employee.company, "country")
 	return employee
 
@@ -111,6 +121,7 @@ def get_hr_settings() -> dict:
 		allow_employee_checkin_from_mobile_app=settings.allow_employee_checkin_from_mobile_app,
 		allow_geolocation_tracking=settings.allow_geolocation_tracking,
 		prevent_self_leave_approval=settings.prevent_self_leave_approval,
+		enable_multi_currency_expense_claim=settings.enable_multi_currency_expense_claim,
 	)
 
 
@@ -123,7 +134,7 @@ def get_unread_notifications_count() -> int:
 	)
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def mark_all_notifications_as_read() -> None:
 	frappe.db.set_value(
 		"PWA Notification",
@@ -173,14 +184,11 @@ def get_attendance_for_calendar(employee: str, from_date: str, to_date: str) -> 
 
 
 def get_holidays_for_calendar(employee: str, from_date: str, to_date: str) -> list[str]:
-	if holiday_list := get_holiday_list_for_employee(employee, raise_exception=False):
-		return frappe.get_all(
-			"Holiday",
-			filters={"parent": holiday_list, "holiday_date": ["between", [from_date, to_date]]},
-			pluck="holiday_date",
-		)
+	from hrms.utils.holiday_list import get_holiday_dates_between_range
 
-	return []
+	return get_holiday_dates_between_range(
+		employee, from_date, to_date, raise_exception_for_holiday_list=False
+	)
 
 
 @frappe.whitelist()
@@ -302,7 +310,6 @@ def get_shift_request_approvers(employee: str) -> str | list[str]:
 
 	department_approvers = []
 	if department:
-		frappe.has_permission("Department", "read", department, throw=True)
 		department_approvers = get_department_approvers(department, "shift_request_approver")
 		if not shift_request_approver:
 			shift_request_approver = frappe.db.get_value(
@@ -352,11 +359,23 @@ def get_shifts() -> list[dict[str, str]]:
 # Leaves and Holidays
 @frappe.whitelist()
 def get_leave_applications(
-	employee: str,
+	employee: str | None = None,
 	approver_id: str | None = None,
 	for_approval: bool = False,
 	limit: int | None = None,
 ) -> list[dict]:
+	# Self-service scope (/leave, /dashboard/leaves, planning): ALWAYS filter to the
+	# session user's own Employee. The HR role does NOT widen this scope.
+	# The client-side `employee` parameter is ignored for self-service.
+	if not for_approval:
+		employee = _session_employee()
+		if not employee:
+			return []
+	else:
+		# Approval inbox: employee is the approver; validate access if provided.
+		if employee:
+			_assert_can_view_employee(employee)
+
 	filters = get_filters("Leave Application", employee, approver_id, for_approval)
 	fields = [
 		"name",
@@ -365,6 +384,7 @@ def get_leave_applications(
 		"employee_name",
 		"leave_type",
 		"status",
+		"docstatus",
 		"from_date",
 		"to_date",
 		"half_day",
@@ -396,6 +416,19 @@ def get_leave_applications(
 	for application in applications:
 		application["include_holiday"] = include_holiday_by_type.get(application.get("leave_type"), False)
 
+	# Defense-in-depth: ensure every returned row belongs to the session employee
+	# when in self-service mode. This guards against any future filter bypass.
+	if not for_approval and employee:
+		applications = [a for a in applications if a.get("employee") == employee]
+
+	include_holiday_by_type = {
+		leave_type: bool(frappe.get_cached_value("Leave Type", leave_type, "include_holiday"))
+		for leave_type in {application.get("leave_type") for application in applications}
+		if leave_type
+	}
+	for application in applications:
+		application["include_holiday"] = include_holiday_by_type.get(application.get("leave_type"), False)
+
 	if workflow_state_field:
 		for application in applications:
 			application["workflow_state_field"] = workflow_state_field
@@ -404,7 +437,7 @@ def get_leave_applications(
 
 
 @frappe.whitelist()
-def get_leave_balance_map() -> dict[str, dict[str, float]]:
+def get_leave_balance_map(employee: str | None = None) -> dict[str, dict[str, float]]:
 	"""
 	Returns a map of leave type and balance details like:
 	{
@@ -414,7 +447,14 @@ def get_leave_balance_map() -> dict[str, dict[str, float]]:
 	"""
 	from hrms.hr.doctype.leave_application.leave_application import get_leave_details
 
-	employee = get_current_employee()
+	if employee:
+		# An explicit employee may be another person's record: authorise the
+		# caller against their visibility (self + managed subtree; all for HR/Admin).
+		from hrms.api.security_utils import _assert_can_view_employee
+
+		_assert_can_view_employee(employee)
+	else:
+		employee = get_current_employee()
 
 	date = getdate()
 	leave_map = {}
@@ -433,11 +473,19 @@ def get_leave_balance_map() -> dict[str, dict[str, float]]:
 
 @frappe.whitelist()
 def get_holidays_for_employee(employee: str) -> list[dict]:
+	frappe.has_permission("Employee", "read", employee, throw=True)
+
 	holiday_list = get_holiday_list_for_employee(employee, raise_exception=False)
 	if not holiday_list:
 		return []
 
-	frappe.has_permission("Holiday List", "read", holiday_list, throw=True)
+	# @dokos: Self-service: if the requested employee is the session employee, allow access
+	# without requiring explicit Holiday List read permission. Upstream removed this check
+	# and dropped the Holiday List read gate for every caller, so colleagues' holidays became
+	# readable by anyone with Employee read. Keep the gate for non-self requests.
+	session_employee = _session_employee()
+	if employee != session_employee:
+		frappe.has_permission("Holiday List", "read", holiday_list, throw=True)
 
 	Holiday = frappe.qb.DocType("Holiday")
 	holidays = (
@@ -463,7 +511,6 @@ def get_leave_approval_details(employee: str) -> dict:
 	)
 
 	if not leave_approver and department:
-		frappe.has_permission("Department", "read", department, throw=True)
 		leave_approver = frappe.db.get_value(
 			"Department Approver",
 			{"parent": department, "parentfield": "leave_approvers", "idx": 1},
@@ -534,8 +581,47 @@ def get_expense_claims(
 	approver_id: str | None = None,
 	for_approval: bool = False,
 	limit: int | None = None,
+	page: int | None = None,
+	page_size: int | None = None,
+	search: str | None = None,
+	status_filter: str | None = None,
+	receipt_filter: str | None = None,
+	sort_by: str | None = None,
+	sort_order: str | None = None,
 ) -> list[dict]:
+	# Self-service scope (/expenses, dashboard, PWA my claims): ALWAYS filter
+	# to the session user's own Employee. The client-side `employee` parameter
+	# is ignored for self-service — mirroring get_leave_applications.
+	if not for_approval:
+		employee = _session_employee()
+		if not employee:
+			return []
+	else:
+		# Approval inbox: employee is the approver's scope; validate access if
+		# a specific employee is provided.
+		if employee:
+			_assert_can_view_employee(employee)
+
 	filters = get_filters("Expense Claim", employee, approver_id, for_approval)
+
+	# For personal list (not for_approval), include cancelled (docstatus=2) notes
+	# The user should see all their own claims including cancelled ones
+	if not for_approval:
+		# Remove the docstatus != 2 filter that get_filters adds by default
+		# We want to include all docstatus for personal list
+		filters.docstatus = ("!=", -1)  # Include all docstatus (0, 1, 2)
+	else:
+		# For manager approval queue, keep the original logic (docstatus=0)
+		pass
+
+	# Search on note name
+	if search:
+		filters.name = ["like", f"%{search}%"]
+
+	# Filter by status (uses the business status field)
+	if status_filter and status_filter != "all":
+		filters.status = status_filter
+
 	fields = [
 		"`tabExpense Claim`.name",
 		"`tabExpense Claim`.posting_date",
@@ -544,11 +630,13 @@ def get_expense_claims(
 		"`tabExpense Claim`.currency",
 		"`tabExpense Claim`.approval_status",
 		"`tabExpense Claim`.status",
+		"`tabExpense Claim`.docstatus",
 		"`tabExpense Claim`.expense_approver",
 		"`tabExpense Claim`.total_claimed_amount",
 		"`tabExpense Claim`.posting_date",
 		"`tabExpense Claim`.company",
 		"`tabExpense Claim`.creation",
+		"`tabExpense Claim`.remark",
 		"`tabExpense Claim Detail`.expense_type",
 		{"COUNT": "`tabExpense Claim Detail`.expense_type", "as": "total_expenses"},
 	]
@@ -556,18 +644,74 @@ def get_expense_claims(
 	if workflow_state_field := get_workflow_state_field("Expense Claim"):
 		fields.append(workflow_state_field)
 
-	claims = frappe.get_list(
+	# Determine sorting
+	order_by = "`tabExpense Claim`.posting_date desc"
+	if sort_by:
+		valid_sort_fields = {
+			"posting_date": "`tabExpense Claim`.posting_date",
+			"total_claimed_amount": "`tabExpense Claim`.total_claimed_amount",
+			"name": "`tabExpense Claim`.name",
+			"status": "`tabExpense Claim`.status",
+		}
+		sort_field = valid_sort_fields.get(sort_by)
+		if sort_field:
+			sort_order = sort_order or "desc"
+			order_by = f"{sort_field} {sort_order}"
+
+	# Pagination
+	page = page or 1
+	page_size = page_size or 50
+	start = (page - 1) * page_size
+
+	# Self-service claims are explicitly scoped to the active session employee
+	# above. Use get_all here because Employee users may not have generic
+	# Expense Claim read permission; get_list silently hides their own records.
+	list_claims = frappe.get_list if for_approval else frappe.get_all
+	claims = list_claims(
 		"Expense Claim",
 		fields=fields,
 		filters=filters,
-		order_by="`tabExpense Claim`.posting_date desc",
+		order_by=order_by,
 		group_by="`tabExpense Claim`.name",
-		limit=limit,
+		start=start,
+		page_length=page_size,
 	)
 
-	if workflow_state_field:
+	# Compute has_missing_receipts for each claim
+	# A claim has missing receipts if any of its lines has an Expense with empty receipt
+	if claims:
+		claim_names = [c["name"] for c in claims]
+		missing_receipt_claims = set(
+			frappe.db.sql_list(
+				"""
+				SELECT DISTINCT ecd.parent
+				FROM `tabExpense Claim Detail` ecd
+				INNER JOIN `tabExpense` e ON ecd.expense = e.name
+				WHERE ecd.parent IN %(claim_names)s
+				AND (e.receipt IS NULL OR e.receipt = '')
+			""",
+				{"claim_names": tuple(claim_names)},
+			)
+		)
+
+		for claim in claims:
+			claim["has_missing_receipts"] = claim["name"] in missing_receipt_claims
+
+	if workflow_state_field := get_workflow_state_field("Expense Claim"):
 		for claim in claims:
 			claim["workflow_state_field"] = workflow_state_field
+
+	# Apply receipt filter (all, missing, complete)
+	if receipt_filter and receipt_filter != "all":
+		if receipt_filter == "missing":
+			claims = [c for c in claims if c.get("has_missing_receipts")]
+		elif receipt_filter == "complete":
+			claims = [c for c in claims if not c.get("has_missing_receipts")]
+
+	# Defense-in-depth: ensure every returned row belongs to the session
+	# employee when in self-service mode, mirroring get_leave_applications.
+	if not for_approval and employee:
+		claims = [c for c in claims if c.get("employee") == employee]
 
 	return claims
 
@@ -642,7 +786,6 @@ def get_expense_approval_details(employee: str) -> dict:
 	)
 
 	if not expense_approver and department:
-		frappe.has_permission("Department", "read", department, throw=True)
 		expense_approver = frappe.db.get_value(
 			"Department Approver",
 			{"parent": department, "parentfield": "expense_approvers", "idx": 1},
@@ -670,6 +813,11 @@ def get_expense_approval_details(employee: str) -> dict:
 def get_expense_summary(employee: str) -> dict:
 	from frappe.query_builder.functions import Sum
 	from frappe.utils.data import get_first_day
+
+	current_employee = get_current_employee()
+	is_hr = any(role in HR_ROLES for role in frappe.get_roles())
+	if not is_hr:
+		employee = current_employee
 
 	Expense = frappe.qb.DocType("Expense")
 
@@ -754,23 +902,13 @@ def get_employee_advance_balance() -> list[dict]:
 # Company
 @frappe.whitelist()
 def get_company_currencies() -> dict:
-	Company = frappe.qb.DocType("Company")
-	Currency = frappe.qb.DocType("Currency")
-
-	query = (
-		frappe.qb.from_(Company)
-		.join(Currency)
-		.on(Company.default_currency == Currency.name)
-		.select(
-			Company.name,
-			Company.default_currency,
-			Currency.name.as_("currency"),
-			Currency.symbol.as_("symbol"),
-		)
-	)
-
-	companies = query.run(as_dict=True)
-	return {company.name: (company.default_currency, company.symbol) for company in companies}
+	companies = frappe.get_list("Company", fields=["name", "default_currency"])
+	symbols = get_currency_symbols()
+	return {
+		company.name: (company.default_currency, symbols.get(company.default_currency))
+		for company in companies
+		if company.default_currency in symbols
+	}
 
 
 @frappe.whitelist()
@@ -786,7 +924,10 @@ def get_currency_symbols() -> dict:
 def get_company_cost_center_and_expense_account(company: str) -> dict:
 	frappe.has_permission("Company", "read", company, throw=True)
 	return frappe.db.get_value(
-		"Company", company, ["cost_center", "default_expense_claim_payable_account"], as_dict=True
+		"Company",
+		company,
+		["cost_center", "default_expense_claim_payable_account", "default_payroll_payable_account"],
+		as_dict=True,
 	)
 
 
@@ -822,6 +963,7 @@ def get_doctype_states(doctype: str) -> dict:
 # File
 @frappe.whitelist()
 def get_attachments(dt: str, dn: str):
+	frappe.has_permission(dt, "read", dn, throw=True)
 	return frappe.get_list(
 		"File",
 		fields=["name", "file_name", "file_url", "is_private"],
@@ -829,7 +971,7 @@ def get_attachments(dt: str, dn: str):
 	)
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def upload_base64_file(
 	content: str, filename: str, dt: str | None = None, dn: str | None = None, fieldname: str | None = None
 ):
@@ -873,7 +1015,7 @@ def upload_base64_file(
 	).insert()
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def delete_attachment(filename: str):
 	attached_to_doctype, attached_to_name = frappe.db.get_value(
 		"File", filename, ["attached_to_doctype", "attached_to_name"]
@@ -953,6 +1095,14 @@ def get_website_settings() -> dict:
 def submit_timesheets(names: list[str]) -> dict:
 	names = frappe.parse_json(names)  # type: ignore
 
+	current_employee = get_current_employee()
+	is_hr = any(role in HR_ROLES for role in frappe.get_roles())
+
 	for name in names:
 		timesheet = frappe.get_doc("Timesheet", name)
+		if not is_hr and timesheet.employee != current_employee:
+			frappe.throw(
+				_("You can only submit your own timesheets."),
+				frappe.PermissionError,
+			)
 		timesheet.submit()

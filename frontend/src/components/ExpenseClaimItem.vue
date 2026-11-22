@@ -58,8 +58,10 @@ const statusMap = {
 	Submitted: "blue",
 	Cancelled: "red",
 	Paid: "green",
+	"Partially Paid": "blue",
 	Unpaid: "orange",
 	"Approved & Draft": "gray",
+	"Approved & Partially Paid": "blue",
 	"Approved & Unpaid": "orange",
 	"Approved & Submitted": "blue",
 	Rejected: "red",
@@ -70,7 +72,7 @@ const status = computed(() => {
 		return props.doc[props.workflowStateField]
 	} else if (
 		props.doc.approval_status === "Approved" &&
-		["Draft", "Unpaid", "Submitted"].includes(props.doc.status)
+		["Draft", "Partially Paid", "Unpaid", "Submitted"].includes(props.doc.status)
 	) {
 		return `${props.doc.approval_status} & ${props.doc.status}`
 	} else if (props.doc.approval_status === "Rejected") {

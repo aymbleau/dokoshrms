@@ -1,0 +1,50 @@
+@import "frappe-ui/style.css";
+@import "dokos-ui/src/style.css";
+
+html,
+body,
+#app {
+	height: 100%;
+}
+
+:root {
+	--surface-white: #fff;
+}
+
+[data-theme="dark"] {
+	--surface-white: #212121;
+}
+
+/*
+ * Base text colour.
+ *
+ * Nothing in frappe-ui's or dokos-ui's reset sets one, so any element without an
+ * explicit `text-*` class inherits the user-agent default — pure black. That is
+ * invisible-by-luck on a white page and unreadable in dark mode: the clearest
+ * casualty was dokos-ui's BHeader <h1> (`.BHeader1.text-title-1` sets a size and
+ * weight but no colour), which rendered black-on-dark-grey on every page.
+ *
+ * Set it once so unstyled text follows the theme instead of every component
+ * having to remember a text-ink-* class. Applied through the utility rather than
+ * a hand-written var(): the runtime variable is `--ink-gray-9`, not the
+ * `--text-ink-gray-9` the preset source suggests, and @apply resolves whichever
+ * one the build actually emits.
+ */
+body {
+	@apply text-ink-gray-9;
+}
+
+/* Neutral area surfaces keep the HR workspace aligned with CRM and Helpdesk.
+   Status colours remain defined separately in data/statusColors.js. */
+[data-area] {
+	--area-tint: theme(colors.gray.50);
+	--area-line: theme(colors.gray.200);
+	--area-ink: theme(colors.gray.700);
+}
+
+/* data-theme is set before mount by data/theme.js to avoid a theme flash. */
+[data-theme="dark"] [data-area] {
+	--area-tint: theme(colors.gray.800);
+	--area-line: theme(colors.gray.700);
+	--area-ink: theme(colors.gray.300);
+}

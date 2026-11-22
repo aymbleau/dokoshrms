@@ -28,6 +28,7 @@ class Appraisal(Document, AppraisalMixin):
 
 		amended_from: DF.Link | None
 		appraisal_cycle: DF.Link
+		appraisal_type: DF.Literal["Annual", "Professional Development"]
 		appraisal_kra: DF.Table[AppraisalKRA]
 		appraisal_template: DF.Link | None
 		avg_feedback_score: DF.Float
@@ -246,7 +247,7 @@ class Appraisal(Document, AppraisalMixin):
 
 		self.final_score = flt(final_score, self.precision("final_score"))
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def add_feedback(self, feedback: str, feedback_ratings: list) -> Document:
 		feedback = frappe.get_doc(
 			{

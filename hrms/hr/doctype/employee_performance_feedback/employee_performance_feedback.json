@@ -1,9 +1,11 @@
 {
  "actions": [],
+ "allow_import": 1,
  "allow_rename": 1,
  "autoname": "format:HR-PF-{YYYY}-{#####}",
  "creation": "2022-09-01 01:05:44.869523",
  "doctype": "DocType",
+ "documentation": "https://docs.frappe.io/hr/employee-performance-feedback",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
@@ -21,6 +23,8 @@
   "column_break_f0bz",
   "added_on",
   "appraisal_cycle",
+  "feedback_campaign",
+  "reviewer_relationship",
   "section_break_3",
   "appraisal",
   "feedback_ratings",
@@ -60,9 +64,10 @@
    "fieldtype": "Column Break"
   },
   {
+   "description": "Required to submit, but not to save: a 360 campaign creates one empty draft per reviewer for them to fill in.",
    "fieldname": "feedback",
    "fieldtype": "Text Editor",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.docstatus===1"
   },
   {
    "default": "Now",
@@ -148,6 +153,23 @@
    "read_only": 1
   },
   {
+   "description": "Set when this feedback was requested as part of a 360 round.",
+   "fieldname": "feedback_campaign",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Feedback Campaign",
+   "options": "Feedback Campaign",
+   "read_only": 1
+  },
+  {
+   "description": "Where the reviewer stands relative to the employee. Stamped by the campaign.",
+   "fieldname": "reviewer_relationship",
+   "fieldtype": "Select",
+   "label": "Reviewer Relationship",
+   "options": "\nManager\nPeer\nSubordinate\nExternal",
+   "read_only": 1
+  },
+  {
    "fieldname": "feedback_ratings",
    "fieldtype": "Table",
    "label": "Feedback Ratings",
@@ -180,10 +202,11 @@
    "reqd": 1
   }
  ],
+ "icon": "message-square-text",
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-27 13:09:40.430183",
+ "modified": "2026-10-05 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Employee Performance Feedback",

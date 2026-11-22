@@ -13,6 +13,7 @@ from frappe.utils import get_link_to_form
 from erpnext.accounts.utils import build_qb_match_conditions
 
 from hrms.hr.utils import validate_bulk_tool_fields
+from hrms.api.security_utils import _assert_employee_in_manager_scope, _is_manager_acting_in_scope
 
 
 class ShiftAssignmentTool(Document):
@@ -202,7 +203,7 @@ class ShiftAssignmentTool(Document):
 			.where((end_time_case >= shift_start) & (ShiftType.start_time <= shift_end))
 		)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def bulk_assign(self, employees: list):
 		if self.action == "Assign Shift":
 			mandatory_fields = ["shift_type"]
@@ -280,7 +281,7 @@ class ShiftAssignmentTool(Document):
 			after_commit=True,
 		)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def bulk_process_shift_requests(self, shift_requests: list, status: str):
 		if not shift_requests:
 			frappe.throw(
@@ -357,6 +358,12 @@ def create_shift_assignment(
 	shift_location: str | None = None,
 	shift_schedule_assignment: str | None = None,
 ) -> str:
+	_assert_employee_in_manager_scope(employee)
+
+	# Manager acting within their team scope doesn't need global Shift Assignment create permission
+	if not _is_manager_acting_in_scope(employee):
+		frappe.has_permission("Shift Assignment", "create", throw=True)
+
 	assignment = frappe.new_doc("Shift Assignment")
 	assignment.employee = employee
 	assignment.company = company

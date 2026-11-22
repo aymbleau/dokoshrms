@@ -4,11 +4,12 @@ app_publisher = "Frappe Technologies Pvt. Ltd."
 app_description = "Modern HR and Payroll Software"
 app_email = "contact@frappe.io"
 app_license = "GNU General Public License (v3)"
+# @dokos: fork branding and dependency. Upstream ports rewrite these to frappe/erpnext,
+# github.com/frappe/hrms and the Frappe HR logo (ddbf6e9b1, MR !3124).
 required_apps = ["erpnext"]
 source_link = "http://gitlab.com/dokos/hrms"
 app_logo_url = "/assets/hrms/images/dokos-hr-logo.svg"
 app_home = "/desk/hr-setup"
-
 
 add_to_apps_screen = [
 	{
@@ -16,7 +17,9 @@ add_to_apps_screen = [
 		"logo": "/assets/hrms/images/dokos-hr-logo.svg",
 		"title": "HR",
 		"route": app_home,
+		"setup_wizard_text": "Let's build a workplace your team will love.",
 		"has_permission": "hrms.hr.utils.check_app_permission",
+		"sequence_id": 2,
 	}
 ]
 
@@ -28,6 +31,10 @@ app_include_js = [
 	"hrms.bundle.js",
 ]
 app_include_css = "hrms.bundle.css"
+# @dokos: no `code_only_modules`. Upstream declares {"HR": ["HR Setup"]} because it split HR into
+# HR Setup, Leaves, Expenses... modules. The fork keeps every HR workspace in the HR module, so the
+# hook removed the whole HR area from the desk navigation.
+app_include_icons = ["/assets/hrms/icons/module-icons.svg"]
 
 # website
 
@@ -47,7 +54,7 @@ app_include_css = "hrms.bundle.css"
 
 # include js in doctype views
 doctype_js = {
-	"Employee": "public/js/erpnext/employee.js",
+	"Employee": ["public/js/erpnext/employee.js", "public/js/erpnext/employee_overview.js"],
 	"Company": "public/js/erpnext/company.js",
 	"Department": "public/js/erpnext/department.js",
 	"Timesheet": "public/js/erpnext/timesheet.js",
@@ -87,6 +94,16 @@ website_generators = ["Job Opening"]
 website_route_rules = [
 	{"from_route": "/hrms/<path:app_path>", "to_route": "hrms"},
 	{"from_route": "/hr/<path:app_path>", "to_route": "roster"},
+	{"from_route": "/dokosrh", "to_route": "dokosrh"},
+	{"from_route": "/dokosrh/<path:app_path>", "to_route": "dokosrh"},
+]
+
+# Send the legacy standalone roster URL to the roster view now hosted inside the
+# /dokosrh frontend. The old roster SPA (www/roster.*, public/roster) is kept in
+# place; only the entry URL is redirected.
+website_redirects = [
+	{"source": "/hr/roster", "target": "/dokosrh/roster"},
+	{"source": r"/hr/roster/(.*)", "target": "/dokosrh/roster"},
 ]
 # Jinja
 # ----------
@@ -105,13 +122,23 @@ jinja = {
 after_install = "hrms.install.after_install"
 after_migrate = "hrms.setup.update_select_perm_after_install"
 
+setup_wizard_requires = "assets/hrms/js/setup_wizard.js"
+setup_wizard_stages = "hrms.setup_wizard.get_setup_stages"
 setup_wizard_complete = "hrms.subscription_utils.update_erpnext_access"
+
+extend_bootinfo = "hrms.utils.extend_bootinfo"
 
 # Uninstallation
 # ------------
 
 before_uninstall = "hrms.uninstall.before_uninstall"
 # after_uninstall = "hrms.uninstall.after_uninstall"
+
+# Disable / Enable
+# ----------------
+
+before_disable = "hrms.setup.before_disable"
+after_enable = "hrms.setup.after_enable"
 
 # Integration Setup
 # ------------------
@@ -140,13 +167,21 @@ before_app_uninstall = "hrms.setup.before_app_uninstall"
 # -----------
 # Permissions evaluated in scripted ways
 
-# permission_query_conditions = {
-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
-#
-# has_permission = {
-# 	"Event": "frappe.desk.doctype.event.event.has_permission",
-# }
+# The employee document vault is scoped per row, not per role: an employee sees
+# their own file only, and confidential documents are HR-Manager-only. Both hooks
+# are needed — the query condition covers list views and reports, has_permission
+# covers direct access to a single record.
+permission_query_conditions = {
+	"Employee Vault Document": "hrms.hr.doctype.employee_vault_document.employee_vault_document.get_permission_query_conditions",
+	"Department": "hrms.api.permissions.get_department_permission_query_conditions",
+	"Company": "hrms.api.permissions.get_company_permission_query_conditions",
+	"Training Request": "hrms.hr.doctype.training_request.training_request.get_permission_query_conditions",
+}
+
+has_permission = {
+	"Employee Vault Document": "hrms.hr.doctype.employee_vault_document.employee_vault_document.has_permission",
+	"Training Request": "hrms.hr.doctype.training_request.training_request.has_permission",
+}
 
 has_upload_permission = {"Employee": "erpnext.setup.doctype.employee.employee.has_upload_permission"}
 
@@ -177,6 +212,9 @@ doc_events = {
 		"on_update": [
 			"hrms.overrides.company.make_company_fixtures",
 			"hrms.overrides.company.set_default_hr_accounts",
+			"hrms.overrides.company.set_expense_claim_type_accounts",
+			# @dokos: Holiday List Assignment is a fork-only doctype; keeping this handler
+			# wired is what turns Company.default_holiday_list into an actual assignment.
 			"hrms.overrides.company.sync_default_holiday_list_assignment",
 		],
 		"on_trash": "hrms.overrides.company.handle_linked_docs",
@@ -200,6 +238,7 @@ doc_events = {
 			"hrms.hr.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
 			"hrms.hr.doctype.full_and_final_statement.full_and_final_statement.update_full_and_final_statement_status",
 			"hrms.payroll.doctype.salary_withholding.salary_withholding.update_salary_withholding_payment_status",
+			"hrms.regional.france.integrations.payfit.accounting.on_journal_entry_submit",  # @dokos
 		],
 		"on_update_after_submit": "hrms.hr.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
 		"on_cancel": [
@@ -207,7 +246,9 @@ doc_events = {
 			"hrms.payroll.doctype.salary_slip.salary_slip.unlink_ref_doc_from_salary_slip",
 			"hrms.hr.doctype.full_and_final_statement.full_and_final_statement.update_full_and_final_statement_status",
 			"hrms.payroll.doctype.salary_withholding.salary_withholding.update_salary_withholding_payment_status",
+			"hrms.regional.france.integrations.payfit.accounting.on_journal_entry_cancel",  # @dokos
 		],
+		"on_trash": "hrms.regional.france.integrations.payfit.accounting.on_journal_entry_trash",  # @dokos
 	},
 	"Loan": {"validate": "hrms.hr.utils.validate_loan_repay_from_salary"},
 	"Employee": {
@@ -219,6 +260,7 @@ doc_events = {
 		"after_insert": [
 			"hrms.overrides.employee_master.update_job_applicant_and_offer",
 			"hrms.telemetry.on_milestone_insert",
+			"hrms.telemetry.on_employee_from_job_offer",
 		],
 		"on_trash": "hrms.overrides.employee_master.update_employee_transfer",
 		"after_delete": "hrms.overrides.employee_master.publish_update",
@@ -239,6 +281,13 @@ doc_events = {
 	"Attendance Request": {"on_submit": "hrms.telemetry.on_attendance_request_submit"},
 	"Shift Request": {"on_submit": "hrms.telemetry.on_shift_request_submit"},
 	"Employee Checkin": {"after_insert": "hrms.telemetry.on_employee_checkin"},
+	"Payroll Entry": {"on_submit": "hrms.telemetry.on_payroll_entry_submit"},
+	"Job Offer": {
+		"on_submit": "hrms.telemetry.on_job_offer_submit",
+		"on_change": "hrms.telemetry.on_job_offer_change",
+	},
+	"Appraisal": {"on_submit": "hrms.telemetry.on_appraisal_submit"},
+	"Interview": {"on_submit": "hrms.telemetry.on_interview_submit"},
 	# ---- Activation telemetry: post-install setup funnel (first-time milestones) ----
 	"Shift Type": {"after_insert": "hrms.telemetry.on_milestone_insert"},
 	"Leave Type": {"after_insert": "hrms.telemetry.on_milestone_insert"},
@@ -247,7 +296,6 @@ doc_events = {
 	"Appraisal Cycle": {"after_insert": "hrms.telemetry.on_milestone_insert"},
 	"Employee Onboarding": {"after_insert": "hrms.telemetry.on_milestone_insert"},
 	"Salary Slip": {"on_submit": "hrms.telemetry.on_milestone_submit"},
-	"Payroll Entry": {"on_submit": "hrms.telemetry.on_milestone_submit"},
 }
 
 # Scheduled Tasks
@@ -257,9 +305,6 @@ scheduler_events = {
 	"all": [
 		"hrms.hr.doctype.interview.interview.send_interview_reminder",
 	],
-	"hourly": [
-		"hrms.hr.doctype.daily_work_summary_group.daily_work_summary_group.trigger_emails",
-	],
 	"hourly_long": [
 		"hrms.hr.doctype.shift_type.shift_type.update_last_sync_of_checkin",
 		"hrms.hr.doctype.shift_type.shift_type.process_auto_attendance_for_all_shifts",
@@ -268,16 +313,17 @@ scheduler_events = {
 	"daily": [
 		"hrms.controllers.employee_reminders.send_birthday_reminders",
 		"hrms.controllers.employee_reminders.send_work_anniversary_reminders",
-		"hrms.hr.doctype.daily_work_summary_group.daily_work_summary_group.send_summary",
 		"hrms.hr.doctype.interview.interview.send_daily_feedback_reminder",
 		"hrms.hr.doctype.shift_assignment.shift_assignment.mark_expired_shift_assignments_as_inactive",
 		"hrms.hr.doctype.job_opening.job_opening.close_expired_job_openings",
+		"hrms.hr.doctype.employee_vault_document.employee_vault_document.notify_expiring_documents",
 		"hrms.telemetry.capture_daily_attendance_pulse",
 	],
 	"daily_long": [
 		"hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry.process_expired_allocation",
 		"hrms.hr.utils.generate_leave_encashment",
 		"hrms.hr.utils.allocate_earned_leaves",
+		"hrms.regional.france.integrations.payfit.tasks.sync_all_leaves",  # @dokos
 	],
 	"weekly": ["hrms.controllers.employee_reminders.send_reminders_in_advance_weekly"],
 	"monthly": ["hrms.controllers.employee_reminders.send_reminders_in_advance_monthly"],
@@ -298,6 +344,8 @@ accounting_dimension_doctypes = [
 ]
 
 bank_reconciliation_doctypes = ["Expense Claim"]
+
+audit_trail_doctypes = ["Expense Claim", "Payroll Entry", "Salary Slip", "Leave Encashment", "Gratuity"]
 
 # Testing
 # -------
@@ -362,6 +410,9 @@ override_doctype_dashboards = {
 
 ignore_links_on_delete = ["PWA Notification"]
 
+# @dokos: unpaid employee advances as a cash flow forecast source
+cash_flow_forecast_providers = ["hrms.hr.cash_flow.get_providers"]
+
 # User Data Protection
 # --------------------
 
@@ -403,6 +454,7 @@ ignore_links_on_delete = ["PWA Notification"]
 
 company_data_to_be_ignored = [
 	"Salary Component Account",
+	"Expense Claim Account",
 	"Salary Structure",
 	"Salary Structure Assignment",
 	"Payroll Period",

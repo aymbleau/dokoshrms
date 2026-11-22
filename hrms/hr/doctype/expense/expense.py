@@ -26,9 +26,10 @@ class Expense(Document):
 		elif self.docstatus.is_cancelled():
 			status = "Cancelled"
 
-		if commit and self.status != status:
-			self.db_set("status", status)
+		previous_status = self.status
 		self.status = status
+		if commit and previous_status != status:
+			self.db_set("status", status)
 
 	def validate_tax_rates(self):
 		for expense in self.expense_details:
@@ -49,7 +50,8 @@ class Expense(Document):
 			self.tax_amount += row.tax_amount
 
 	def on_cancel(self):
-		self.set_status(False)
+		# The document is already written: store the status, not only set it.
+		self.set_status()
 
 	def validate_cost_center(self):
 		if not self.cost_center:

@@ -197,6 +197,13 @@ class TestCompensatoryLeaveRequest(HRMSTestSuite):
 
 		employee = get_employee()
 		boundary_date = "2023-12-31"
+		# @dokos: the holiday list only covers the employee while it is assigned to them, so the
+		# assignment created in setUp has to be restarted at the beginning of the period tested here
+		frappe.db.delete(
+			"Holiday List Assignment",
+			{"assigned_to": employee.name, "holiday_list": self.holiday_list},
+		)
+		create_holiday_list_assignment("Employee", employee.name, self.holiday_list, from_date="2023-01-01")
 		add_date_to_holiday_list(boundary_date, self.holiday_list)
 		mark_attendance(employee, boundary_date, "Present")
 

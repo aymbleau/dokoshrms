@@ -2,6 +2,8 @@
 # License: GNU General Public License v3. See license.txt
 
 
+import datetime
+
 import frappe
 from frappe import _, msgprint
 from frappe.model.document import Document
@@ -16,6 +18,7 @@ from frappe.utils import (
 	date_diff,
 	floor,
 	flt,
+	format_datetime,
 	formatdate,
 	get_first_day,
 	get_last_day,
@@ -28,7 +31,6 @@ from frappe.utils.background_jobs import enqueue
 
 import erpnext
 from erpnext.accounts.utils import get_fiscal_year
-from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
 from erpnext.utilities.transaction_base import TransactionBase
 
 import hrms
@@ -52,102 +54,29 @@ from hrms.payroll.doctype.salary_slip.salary_slip_loan_utils import (
 )
 from hrms.payroll.utils import (
 	COMPONENT_EVAL_GLOBALS,
+	COMPONENT_PARENTFIELDS,
+	# @dokos: re-exported for test_salary_slip.clear_cache — keep even if unused here (MR !2793)
+	SALARY_COMPONENT_VALUES,
 	_safe_eval,
 	get_component_eval_context,
 	throw_error_message,
 )
-from hrms.utils.holiday_list import get_holiday_dates_between
+from hrms.utils.holiday_list import (
+	get_holiday_dates_between,
+	get_holiday_list_ranges_for_employee,
+	get_holidays_in_ranges_map,
+)
 
 # cache keys
 HOLIDAYS_BETWEEN_DATES = "holidays_between_dates"
 LEAVE_TYPE_MAP = "leave_type_map"
-SALARY_COMPONENT_VALUES = "salary_component_values"
 TAX_COMPONENTS_BY_COMPANY = "tax_components_by_company"
+
+# fraction of a working day contributed by a holiday marked as half day
+HALF_DAY_HOLIDAY_FRACTION = 0.5
 
 
 class SalarySlip(TransactionBase):
-	# begin: auto-generated types
-	# This code is auto-generated. Do not modify anything in this block.
-
-	from typing import TYPE_CHECKING
-
-	if TYPE_CHECKING:
-		from frappe.types import DF
-
-		from hrms.payroll.doctype.employee_benefit_detail.employee_benefit_detail import EmployeeBenefitDetail
-		from hrms.payroll.doctype.salary_detail.salary_detail import SalaryDetail
-		from hrms.payroll.doctype.salary_slip_leave.salary_slip_leave import SalarySlipLeave
-		from hrms.payroll.doctype.salary_slip_timesheet.salary_slip_timesheet import SalarySlipTimesheet
-
-		absent_days: DF.Float
-		accrued_benefits: DF.Table[EmployeeBenefitDetail]
-		amended_from: DF.Link | None
-		annual_taxable_amount: DF.Currency
-		bank_account_no: DF.Data | None
-		bank_name: DF.Data | None
-		base_gross_pay: DF.Currency
-		base_gross_year_to_date: DF.Currency
-		base_hour_rate: DF.Currency
-		base_month_to_date: DF.Currency
-		base_net_pay: DF.Currency
-		base_rounded_total: DF.Currency
-		base_total_deduction: DF.Currency
-		base_total_in_words: DF.Data | None
-		base_year_to_date: DF.Currency
-		branch: DF.Link | None
-		company: DF.Link
-		ctc: DF.Currency
-		currency: DF.Link
-		current_month_income_tax: DF.Currency
-		current_payroll_period: DF.Link | None
-		deduct_tax_for_unsubmitted_tax_exemption_proof: DF.Check
-		deductions: DF.Table[SalaryDetail]
-		deductions_before_tax_calculation: DF.Currency
-		department: DF.Link | None
-		designation: DF.Link | None
-		earnings: DF.Table[SalaryDetail]
-		employee: DF.Link
-		employee_name: DF.ReadOnly
-		end_date: DF.Date | None
-		exchange_rate: DF.Float
-		future_income_tax_deductions: DF.Currency
-		gross_pay: DF.Currency
-		gross_year_to_date: DF.Currency
-		hour_rate: DF.Currency
-		income_from_other_sources: DF.Currency
-		income_tax_deducted_till_date: DF.Currency
-		journal_entry: DF.Link | None
-		leave_details: DF.Table[SalarySlipLeave]
-		leave_without_pay: DF.Float
-		letter_head: DF.Link | None
-		mode_of_payment: DF.Literal[None]
-		month_to_date: DF.Currency
-		net_pay: DF.Currency
-		non_taxable_earnings: DF.Currency
-		payment_days: DF.Float
-		payroll_entry: DF.Link | None
-		payroll_frequency: DF.Literal["", "Monthly", "Fortnightly", "Bimonthly", "Weekly", "Daily"]
-		posting_date: DF.Date
-		rounded_total: DF.Currency
-		salary_slip_based_on_timesheet: DF.Check
-		salary_structure: DF.Link
-		salary_withholding: DF.Link | None
-		salary_withholding_cycle: DF.Data | None
-		standard_tax_exemption_amount: DF.Currency
-		start_date: DF.Date | None
-		status: DF.Literal["Draft", "Submitted", "Cancelled", "Withheld"]
-		tax_exemption_declaration: DF.Currency
-		timesheets: DF.Table[SalarySlipTimesheet]
-		total_deduction: DF.Currency
-		total_earnings: DF.Currency
-		total_in_words: DF.Data | None
-		total_income_tax: DF.Currency
-		total_working_days: DF.Float
-		total_working_hours: DF.Float
-		unmarked_days: DF.Float
-		year_to_date: DF.Currency
-	# end: auto-generated types
-
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
 		self.whitelisted_globals = COMPONENT_EVAL_GLOBALS.copy()
@@ -165,67 +94,47 @@ class SalarySlip(TransactionBase):
 
 	@property
 	def has_custom_naming_series(self):
-		if not hasattr(self, "__has_custom_naming_series"):
-			self.__has_custom_naming_series = frappe.db.exists(
-				"Property Setter",
-				{
-					"doc_type": "Salary Slip",
-					"property": "autoname",
-				},
-			)
-
-		return self.__has_custom_naming_series
+		return frappe.db.exists(
+			"Property Setter",
+			{
+				"doc_type": "Salary Slip",
+				"property": "autoname",
+			},
+		)
 
 	@property
 	def joining_date(self):
-		if not hasattr(self, "__joining_date"):
-			self.__joining_date = frappe.get_cached_value(
-				"Employee",
-				self.employee,
-				"date_of_joining",
-			)
-
-		return self.__joining_date
+		return frappe.get_cached_value(
+			"Employee",
+			self.employee,
+			"date_of_joining",
+		)
 
 	@property
 	def relieving_date(self):
-		if not hasattr(self, "__relieving_date"):
-			self.__relieving_date = frappe.get_cached_value(
-				"Employee",
-				self.employee,
-				"relieving_date",
-			)
-
-		return self.__relieving_date
+		return frappe.get_cached_value(
+			"Employee",
+			self.employee,
+			"relieving_date",
+		)
 
 	@property
 	def payroll_period(self):
-		if not hasattr(self, "__payroll_period"):
-			self.__payroll_period = get_payroll_period(self.start_date, self.end_date, self.company)
-
-		return self.__payroll_period
+		return get_payroll_period(self.start_date, self.end_date, self.company)
 
 	@property
 	def actual_start_date(self):
-		if not hasattr(self, "__actual_start_date"):
-			self.__actual_start_date = self.start_date
+		if self.joining_date and getdate(self.start_date) < self.joining_date <= getdate(self.end_date):
+			return self.joining_date
 
-			if self.joining_date and getdate(self.start_date) < self.joining_date <= getdate(self.end_date):
-				self.__actual_start_date = self.joining_date
-
-		return self.__actual_start_date
+		return self.start_date
 
 	@property
 	def actual_end_date(self):
-		if not hasattr(self, "__actual_end_date"):
-			self.__actual_end_date = self.end_date
+		if self.relieving_date and getdate(self.start_date) <= self.relieving_date < getdate(self.end_date):
+			return self.relieving_date
 
-			if self.relieving_date and getdate(self.start_date) <= self.relieving_date < getdate(
-				self.end_date
-			):
-				self.__actual_end_date = self.relieving_date
-
-		return self.__actual_end_date
+		return self.end_date
 
 	def validate(self):
 		self.check_salary_withholding()
@@ -437,6 +346,7 @@ class SalarySlip(TransactionBase):
 		if self.employee:
 			self.set("earnings", [])
 			self.set("deductions", [])
+			self.set("employer_contributions", [])
 			if hasattr(self, "loans"):
 				self.set("loans", [])
 
@@ -581,12 +491,20 @@ class SalarySlip(TransactionBase):
 			return
 
 		holidays = self.get_holidays_for_employee(self.start_date, self.end_date)
+		# holidays marked as half day are half a working day, so they are only excluded by half
+		# when holidays are included in total working days, they are counted in full like any other holiday
+		half_day_holidays = (
+			[]
+			if cint(payroll_settings.include_holidays_in_total_working_days)
+			else self.get_half_day_holidays_for_employee(self.start_date, self.end_date)
+		)
+		full_day_holidays = [date for date in holidays if date not in half_day_holidays]
 		working_days_list = [add_days(getdate(self.start_date), days=day) for day in range(0, working_days)]
 
 		if not cint(payroll_settings.include_holidays_in_total_working_days):
-			working_days_list = [i for i in working_days_list if i not in holidays]
+			working_days_list = [i for i in working_days_list if i not in full_day_holidays]
 
-			working_days -= len(holidays)
+			working_days -= len(full_day_holidays) + HALF_DAY_HOLIDAY_FRACTION * len(half_day_holidays)
 			if working_days < 0:
 				frappe.throw(_("There are more holidays than working days this month."))
 
@@ -595,12 +513,15 @@ class SalarySlip(TransactionBase):
 
 		if payroll_settings.payroll_based_on == "Attendance":
 			actual_lwp, absent = self.calculate_lwp_ppl_and_absent_days_based_on_attendance(
-				holidays, daily_wages_fraction_for_half_day, consider_marked_attendance_on_holidays
+				full_day_holidays,
+				half_day_holidays,
+				daily_wages_fraction_for_half_day,
+				consider_marked_attendance_on_holidays,
 			)
 			self.absent_days = absent
 		else:
 			actual_lwp = self.calculate_lwp_or_ppl_based_on_leave_application(
-				holidays, working_days_list, daily_wages_fraction_for_half_day
+				full_day_holidays, half_day_holidays, working_days_list, daily_wages_fraction_for_half_day
 			)
 
 		if not lwp:
@@ -628,13 +549,15 @@ class SalarySlip(TransactionBase):
 			if payroll_settings.payroll_based_on == "Attendance":
 				if consider_unmarked_attendance_as == "Absent":
 					unmarked_days = self.get_unmarked_days(
-						payroll_settings.include_holidays_in_total_working_days, holidays
+						payroll_settings.include_holidays_in_total_working_days,
+						full_day_holidays,
+						half_day_holidays,
 					)
 					self.absent_days += unmarked_days  # will be treated as absent
 					self.payment_days -= unmarked_days
 				half_absent_days = self.get_half_absent_days(
 					consider_marked_attendance_on_holidays,
-					holidays,
+					full_day_holidays,
 				)
 				self.absent_days += half_absent_days * daily_wages_fraction_for_half_day
 				self.payment_days -= half_absent_days * daily_wages_fraction_for_half_day
@@ -646,13 +569,18 @@ class SalarySlip(TransactionBase):
 				self.payment_days += lwp_days_corrected
 
 	def get_unmarked_days(
-		self, include_holidays_in_total_working_days: bool, holidays: list | None = None
+		self,
+		include_holidays_in_total_working_days: bool,
+		holidays: list | None = None,
+		half_day_holidays: list | None = None,
 	) -> float:
 		"""Calculates the number of unmarked days for an employee within a date range"""
 		unmarked_days = (
 			self.total_working_days
-			- self._get_days_outside_period(include_holidays_in_total_working_days, holidays)
-			- self._get_marked_attendance_days(holidays)
+			- self._get_days_outside_period(
+				include_holidays_in_total_working_days, holidays, half_day_holidays
+			)
+			- self._get_marked_attendance_days(holidays, half_day_holidays)
 		)
 
 		if include_holidays_in_total_working_days and holidays:
@@ -679,9 +607,13 @@ class SalarySlip(TransactionBase):
 		return query.run()[0][0]
 
 	def _get_days_outside_period(
-		self, include_holidays_in_total_working_days: bool, holidays: list | None = None
+		self,
+		include_holidays_in_total_working_days: bool,
+		holidays: list | None = None,
+		half_day_holidays: list | None = None,
 	):
 		"""Returns days before DOJ or after relieving date"""
+		half_day_holidays = half_day_holidays or []
 
 		def _get_days(start_date, end_date):
 			no_of_days = date_diff(end_date, start_date) + 1
@@ -693,7 +625,9 @@ class SalarySlip(TransactionBase):
 				end_date = getdate(end_date)
 				for day in range(no_of_days):
 					date = add_days(end_date, -day)
-					if date not in holidays:
+					if date in half_day_holidays:
+						days += HALF_DAY_HOLIDAY_FRACTION
+					elif date not in holidays:
 						days += 1
 				return days
 
@@ -717,7 +651,9 @@ class SalarySlip(TransactionBase):
 
 		return no_of_holidays
 
-	def _get_marked_attendance_days(self, holidays: list | None = None) -> float:
+	def _get_marked_attendance_days(
+		self, holidays: list | None = None, half_day_holidays: list | None = None
+	) -> float:
 		Attendance = frappe.qb.DocType("Attendance")
 		query = (
 			frappe.qb.from_(Attendance)
@@ -731,7 +667,16 @@ class SalarySlip(TransactionBase):
 		if holidays:
 			query = query.where(Attendance.attendance_date.notin(holidays))
 
-		return query.run()[0][0]
+		marked_days = query.run()[0][0]
+
+		if half_day_holidays:
+			# attendance marked on a half day holiday accounts for half a working day
+			marked_days -= (
+				HALF_DAY_HOLIDAY_FRACTION
+				* (query.where(Attendance.attendance_date.isin(half_day_holidays)).run()[0][0])
+			)
+
+		return marked_days
 
 	def get_payment_days(self, include_holidays_in_total_working_days):
 		if self.joining_date and self.joining_date > getdate(self.end_date):
@@ -751,23 +696,53 @@ class SalarySlip(TransactionBase):
 
 		if not cint(include_holidays_in_total_working_days):
 			holidays = self.get_holidays_for_employee(self.actual_start_date, self.actual_end_date)
-			payment_days -= len(holidays)
+			half_day_holidays = self.get_half_day_holidays_for_employee(
+				self.actual_start_date, self.actual_end_date
+			)
+			# half day holidays are working days for half the day, so only half of them is deducted
+			payment_days -= len(holidays) - HALF_DAY_HOLIDAY_FRACTION * len(half_day_holidays)
 
 		return payment_days
 
 	def get_holidays_for_employee(self, start_date, end_date):
-		holiday_list = get_holiday_list_for_employee(self.employee)
-		key = f"{holiday_list}:{start_date}:{end_date}"
-		holiday_dates = frappe.cache().hget(HOLIDAYS_BETWEEN_DATES, key)
+		holidays_by_range = {}
+		uncached_ranges = {}
+		for holiday_list_range in get_holiday_list_ranges_for_employee(self.employee, start_date, end_date):
+			key = "{holiday_list}:{from_date}:{to_date}".format(**holiday_list_range)
+			holidays_by_range[key] = frappe.cache().hget(HOLIDAYS_BETWEEN_DATES, key)
+			if not holidays_by_range[key]:
+				uncached_ranges[key] = [holiday_list_range]
 
-		if not holiday_dates:
-			holiday_dates = get_holiday_dates_between(holiday_list, start_date, end_date)
-			frappe.cache().hset(HOLIDAYS_BETWEEN_DATES, key, holiday_dates)
+		if uncached_ranges:
+			fetched = get_holidays_in_ranges_map(uncached_ranges)
+			for key in uncached_ranges:
+				holidays_by_range[key] = [holiday.holiday_date for holiday in fetched.get(key, [])]
+				frappe.cache().hset(HOLIDAYS_BETWEEN_DATES, key, holidays_by_range[key])
 
-		return holiday_dates
+		return [holiday_date for holidays in holidays_by_range.values() for holiday_date in holidays]
+
+	def get_half_day_holidays_for_employee(self, start_date, end_date):
+		"""Returns holidays marked as half day, they count as half a working day"""
+		half_day_holidays = []
+		for holiday_list_range in get_holiday_list_ranges_for_employee(self.employee, start_date, end_date):
+			key = "half_day:{holiday_list}:{from_date}:{to_date}".format(**holiday_list_range)
+			holiday_dates = frappe.cache().hget(HOLIDAYS_BETWEEN_DATES, key)
+
+			if holiday_dates is None:
+				holiday_dates = get_holiday_dates_between(
+					holiday_list_range.holiday_list,
+					holiday_list_range.from_date,
+					holiday_list_range.to_date,
+					only_half_days=True,
+				)
+				frappe.cache().hset(HOLIDAYS_BETWEEN_DATES, key, holiday_dates)
+
+			half_day_holidays.extend(holiday_dates)
+
+		return half_day_holidays
 
 	def calculate_lwp_or_ppl_based_on_leave_application(
-		self, holidays, working_days_list, daily_wages_fraction_for_half_day
+		self, holidays, half_day_holidays, working_days_list, daily_wages_fraction_for_half_day
 	):
 		lwp = 0
 		leaves = get_lwp_or_ppl_for_date_range(
@@ -801,6 +776,10 @@ class SalarySlip(TransactionBase):
 				equivalent_lwp_count *= (
 					(1 - fraction_of_daily_salary_per_leave) if fraction_of_daily_salary_per_leave else 1
 				)
+
+			if not leave.include_holiday and getdate(d) in half_day_holidays:
+				# only half of the day was a working day, so only half of it can be unpaid
+				equivalent_lwp_count *= HALF_DAY_HOLIDAY_FRACTION
 
 			lwp += equivalent_lwp_count
 
@@ -841,7 +820,11 @@ class SalarySlip(TransactionBase):
 		return attendance_details
 
 	def calculate_lwp_ppl_and_absent_days_based_on_attendance(
-		self, holidays, daily_wages_fraction_for_half_day, consider_marked_attendance_on_holidays
+		self,
+		holidays,
+		half_day_holidays,
+		daily_wages_fraction_for_half_day,
+		consider_marked_attendance_on_holidays,
 	):
 		lwp = 0
 		absent = 0
@@ -873,25 +856,26 @@ class SalarySlip(TransactionBase):
 					"fraction_of_daily_salary_per_leave"
 				]
 
+			# only half of the day was a working day, so a full day of leave or absence is unpaid by half
+			# a half day leave already covers just that half, so it is left as is
+			day_fraction = HALF_DAY_HOLIDAY_FRACTION if getdate(d.attendance_date) in half_day_holidays else 1
+
 			if d.status == "Half Day" and d.leave_type and d.leave_type in leave_type_map.keys():
 				equivalent_lwp = 1 - daily_wages_fraction_for_half_day
 
 				if leave_type_map[d.leave_type]["is_ppl"]:
-					equivalent_lwp *= (
-						fraction_of_daily_salary_per_leave if fraction_of_daily_salary_per_leave else 1
-					)
+					# fraction is the paid share of the day, so the rest is leave without pay
+					equivalent_lwp *= 1 - flt(fraction_of_daily_salary_per_leave)
 				lwp += equivalent_lwp
 
 			elif d.status == "On Leave" and d.leave_type and d.leave_type in leave_type_map.keys():
 				equivalent_lwp = 1
 				if leave_type_map[d.leave_type]["is_ppl"]:
-					equivalent_lwp *= (
-						fraction_of_daily_salary_per_leave if fraction_of_daily_salary_per_leave else 1
-					)
-				lwp += equivalent_lwp
+					equivalent_lwp *= 1 - flt(fraction_of_daily_salary_per_leave)
+				lwp += equivalent_lwp * day_fraction
 
 			elif d.status == "Absent":
-				absent += 1
+				absent += day_fraction
 
 		return lwp, absent
 
@@ -953,6 +937,12 @@ class SalarySlip(TransactionBase):
 		# by process_salary_structure, before totals are finalised below.
 		self.apply_regional_deductions()
 
+		# shown on the slip, but never part of gross, deduction or net pay
+		if self.salary_structure:
+			self.calculate_component_amounts("employer_contributions")
+
+		self.apply_regional_employer_contributions()
+
 		self.set_precision_for_component_amounts()
 		self.set_net_pay()
 		if not skip_tax_breakup_computation:
@@ -961,6 +951,11 @@ class SalarySlip(TransactionBase):
 	@hrms.allow_regional
 	def apply_regional_deductions(self):
 		"Hook point for region-specific salary slip deductions."
+		pass
+
+	@hrms.allow_regional
+	def apply_regional_employer_contributions(self):
+		"Hook point for region-specific employer contributions, after the structure rows are added."
 		pass
 
 	def set_net_pay(self):
@@ -1096,7 +1091,7 @@ class SalarySlip(TransactionBase):
 				- self.income_tax_deducted_till_date
 			)
 
-			self.current_month_income_tax = self.get("current_tax_amount", 0)
+			self.current_month_income_tax = self.get("current_tax_amount_for_payment_days", 0)
 
 			# non included current_month_income_tax separately as its already considered
 			# while calculating income_tax_deducted_till_date
@@ -1242,7 +1237,7 @@ class SalarySlip(TransactionBase):
 		for tax_component in self.get("_component_based_variable_tax") or {}:
 			tax_deducted += (
 				self._component_based_variable_tax[tax_component]["previous_total_paid_taxes"]
-				+ self._component_based_variable_tax[tax_component]["current_tax_amount"]
+				+ self._component_based_variable_tax[tax_component]["current_tax_amount_for_payment_days"]
 			)
 		return tax_deducted
 
@@ -1255,6 +1250,11 @@ class SalarySlip(TransactionBase):
 			self._set_evaluated_components()
 
 		self.add_structure_components(component_type)
+
+		if component_type == "employer_contributions":
+			# additional salary, tax and flexi benefits are earning/deduction only
+			return
+
 		self.add_additional_salary_components(component_type)
 		if component_type == "earnings":
 			self.add_employee_benefits()
@@ -1297,6 +1297,8 @@ class SalarySlip(TransactionBase):
 		#   - self.default_data: full-cycle values            -> the `default_amount`
 		# (proration cascades through dependent formulas, e.g. SA = BS * 0.5 inherits BS's proration).
 		amount = self.eval_condition_and_formula(struct_row, self.data)
+		# amount is None when the component's condition is false for this slip
+		condition_met = amount is not None
 		if struct_row.statistical_component or struct_row.accrual_component:
 			# update statistical component amount in reference data based on payment days
 			# since row for statistical component is not added to salary slip
@@ -1310,7 +1312,8 @@ class SalarySlip(TransactionBase):
 				self.data[struct_row.abbr] = flt(amount, struct_row.precision)
 
 			is_accrual_component = (
-				component_type == "earnings"
+				condition_met
+				and component_type == "earnings"
 				and struct_row.accrual_component
 				and hasattr(self, "benefit_ledger_components")
 			)
@@ -1349,6 +1352,9 @@ class SalarySlip(TransactionBase):
 				# full-cycle default comes from SSA (period-independent); the slip only
 				# computes the prorated `amount` above (proration is a period concern)
 				default_amount = flt(struct_row.default_amount)
+				if not struct_row.condition_met:
+					default_amount = flt(self.eval_condition_and_formula(struct_row, self.default_data))
+				self.default_data[struct_row.abbr] = default_amount
 				self.update_component_row(
 					struct_row,
 					amount,
@@ -1376,7 +1382,7 @@ class SalarySlip(TransactionBase):
 		# shallow copy to store default amounts (without payment-days proration) for tax calculation
 		default_data = data.copy()
 
-		for key in ("earnings", "deductions"):
+		for key in COMPONENT_PARENTFIELDS:
 			for d in self.get(key):
 				default_data[d.abbr] = d.default_amount or 0
 				data[d.abbr] = d.amount or 0
@@ -1637,10 +1643,19 @@ class SalarySlip(TransactionBase):
 
 		for additional_salary in additional_salaries:
 			component_data = get_salary_component_data(additional_salary.component)
-			remove_if_zero_valued = frappe.get_cached_value(
-				"Salary Component", additional_salary.component, "remove_if_zero_valued"
+			# keep a zero tax overwrite so tax is not recalculated from the slabs
+			remove_if_zero_valued = (
+				frappe.get_cached_value(
+					"Salary Component", additional_salary.component, "remove_if_zero_valued"
+				)
+				and not component_data.variable_based_on_taxable_salary
 			)
-			if flt(additional_salary.amount) == 0 and remove_if_zero_valued:
+			# apply a zero overwrite so the structure amount is removed
+			if (
+				flt(additional_salary.amount) == 0
+				and remove_if_zero_valued
+				and not additional_salary.overwrite
+			):
 				continue
 			self.update_component_row(
 				component_data,
@@ -1648,9 +1663,14 @@ class SalarySlip(TransactionBase):
 				component_type,
 				additional_salary,
 				is_recurring=additional_salary.is_recurring,
+				remove_if_zero_valued=remove_if_zero_valued,
 			)
 
-			if component_type == "earnings" and hasattr(self, "benefit_ledger_components"):
+			if (
+				component_type == "earnings"
+				and hasattr(self, "benefit_ledger_components")
+				and flt(additional_salary.amount)
+			):
 				if (
 					additional_salary.ref_doctype == "Employee Benefit Claim"
 					and component_data.is_flexible_benefit
@@ -1889,7 +1909,7 @@ class SalarySlip(TransactionBase):
 			self.remove(component_row)
 
 	def set_precision_for_component_amounts(self):
-		for component_type in ("earnings", "deductions"):
+		for component_type in COMPONENT_PARENTFIELDS:
 			for component_row in self.get(component_type):
 				component_row.amount = flt(component_row.amount, component_row.precision("amount"))
 
@@ -1918,12 +1938,28 @@ class SalarySlip(TransactionBase):
 			eval_locals,
 		)
 
+		# the tax row is prorated by payment days, so the current period counts only as that share
+		payment_days_share = 1
+		if not has_additional_salary_tax_component:
+			tax_row = next(
+				(
+					d
+					for d in self.get("deductions")
+					if d.salary_component == tax_component and not d.additional_salary
+				),
+				None,
+			) or get_salary_component_data(tax_component)
+			if cint(tax_row.depends_on_payment_days) and cint(self.total_working_days):
+				payment_days_share = flt(self.payment_days) / cint(self.total_working_days)
+
+		remaining_sub_periods = self.remaining_sub_periods - 1 + payment_days_share
+
 		if has_additional_salary_tax_component:
 			self.current_structured_tax_amount = self.additional_salary_amount
-		elif self.remaining_sub_periods > 0:
+		elif remaining_sub_periods > 0:
 			self.current_structured_tax_amount = (
 				self.total_structured_tax_amount - self.previous_total_paid_taxes
-			) / self.remaining_sub_periods
+			) / remaining_sub_periods
 		else:
 			self.current_structured_tax_amount = 0.0
 
@@ -1943,6 +1979,7 @@ class SalarySlip(TransactionBase):
 				else (self.current_structured_tax_amount + self.full_tax_on_additional_earnings)
 			),
 		)
+		self.current_tax_amount_for_payment_days = flt(self.current_tax_amount * payment_days_share)
 
 		self._component_based_variable_tax[tax_component].update(
 			{
@@ -1951,6 +1988,7 @@ class SalarySlip(TransactionBase):
 				"current_structured_tax_amount": self.current_structured_tax_amount,
 				"full_tax_on_additional_earnings": self.full_tax_on_additional_earnings,
 				"current_tax_amount": self.current_tax_amount,
+				"current_tax_amount_for_payment_days": self.current_tax_amount_for_payment_days,
 			}
 		)
 
@@ -2185,7 +2223,11 @@ class SalarySlip(TransactionBase):
 			and cint(row.depends_on_payment_days)
 		):
 			amount, additional_amount = 0, 0
-		elif not row.amount and row.additional_amount:
+		elif (
+			not row.amount
+			and row.additional_amount
+			and not (row.additional_salary and row.default_amount)  # overwritten amount is final
+		):
 			amount = flt(row.additional_amount)
 
 		# apply rounding
@@ -2429,7 +2471,7 @@ class SalarySlip(TransactionBase):
 		ss = frappe.qb.DocType("Salary Slip")
 		sd = frappe.qb.DocType("Salary Detail")
 
-		for key in ("earnings", "deductions"):
+		for key in COMPONENT_PARENTFIELDS:
 			for component in self.get(key):
 				year_to_date = 0
 				component_sum = (
@@ -2534,9 +2576,43 @@ def unlink_ref_doc_from_salary_slip(doc, method=None):
 			frappe.db.set_value("Salary Slip", ss_doc.name, "journal_entry", "")
 
 
+class SystemFormattedDate(datetime.date):
+	"""Date that renders in the system date format when interpolated into a password policy.
+
+	Subclasses `date` so that policies relying on the underlying object, like
+	`{date_of_birth.year}` or `{date_of_birth:%d%m%Y}`, keep working.
+	"""
+
+	def __str__(self):
+		return formatdate(datetime.date(self.year, self.month, self.day))
+
+
+class SystemFormattedDatetime(datetime.datetime):
+	"""Datetime counterpart of `SystemFormattedDate`."""
+
+	def __str__(self):
+		return format_datetime(
+			datetime.datetime(
+				self.year, self.month, self.day, self.hour, self.minute, self.second, self.microsecond
+			)
+		)
+
+
+def format_dates_in_system_format(value):
+	# datetime is a subclass of date, so it has to be checked first
+	if isinstance(value, datetime.datetime):
+		return SystemFormattedDatetime(
+			value.year, value.month, value.day, value.hour, value.minute, value.second, value.microsecond
+		)
+	if isinstance(value, datetime.date):
+		return SystemFormattedDate(value.year, value.month, value.day)
+	return value
+
+
 def generate_password_for_pdf(policy_template, employee):
 	employee = frappe.get_cached_doc("Employee", employee)
-	return policy_template.format(**employee.as_dict())
+	values = {key: format_dates_in_system_format(value) for key, value in employee.as_dict().items()}
+	return policy_template.format(**values)
 
 
 def get_salary_component_data(component):
@@ -2620,6 +2696,31 @@ def make_salary_slip_from_timesheet(source_name: str, target_doc: str | Document
 	frappe.has_permission("Timesheet", "read", source_name, throw=True)
 	target = frappe.new_doc("Salary Slip")
 	set_missing_values(source_name, target)
+	if not target.check_sal_struct():
+		frappe.throw(
+			_("Cannot create Salary Slip: no active Salary Structure is assigned to employee {0}.").format(
+				frappe.bold(target.employee_name)
+			)
+		)
+
+	timesheet_config = frappe.get_cached_value(
+		"Salary Structure",
+		target.salary_structure,
+		["salary_slip_based_on_timesheet", "salary_component"],
+		as_dict=True,
+	)
+	if not timesheet_config or not timesheet_config.salary_slip_based_on_timesheet:
+		frappe.throw(
+			_(
+				"The Assigned Salary Structure {0} for the employee {1} is not configured for Salary Slip based on Timesheet."
+			).format(frappe.bold(target.salary_structure), frappe.bold(target.employee_name))
+		)
+	if not timesheet_config.salary_component:
+		frappe.throw(
+			_(
+				"The Assigned Salary Structure {0} for the employee {1} does not have a Salary Component configured for Salary Slip based on Timesheet."
+			).format(frappe.bold(target.salary_structure), frappe.bold(target.employee_name))
+		)
 	target.run_method("get_emp_and_working_day_details")
 
 	return target
@@ -2672,7 +2773,7 @@ def on_doctype_update():
 	frappe.db.add_index("Salary Slip", ["employee", "start_date", "end_date"])
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def enqueue_email_salary_slips(names: list | str) -> None:
 	"""enqueue bulk emailing salary slips"""
 	import json

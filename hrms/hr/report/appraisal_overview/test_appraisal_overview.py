@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 import frappe
 
 from erpnext.setup.doctype.designation.test_designation import create_designation
@@ -8,7 +10,7 @@ from hrms.hr.doctype.appraisal_template.test_appraisal_template import create_ap
 from hrms.hr.doctype.employee_performance_feedback.test_employee_performance_feedback import (
 	create_performance_feedback,
 )
-from hrms.hr.report.appraisal_overview.appraisal_overview import execute
+from hrms.hr.report.appraisal_overview.appraisal_overview import execute, get_data
 from hrms.tests.test_utils import create_company
 from hrms.tests.utils import HRMSTestSuite
 
@@ -39,8 +41,8 @@ class TestAppraisalOverview(HRMSTestSuite):
 		appraisal = frappe.get_doc("Appraisal", appraisal.name)
 
 		self.create_appraisal_data(appraisal)
-		report = execute()
-		data = report[1]
+		report = execute({"appraisal_cycle": cycle.name})
+		data = [row for row in report[1] if row.employee in {self.employee1, self.employee2, self.reviewer}]
 
 		expected_data = {
 			"employee": self.employee1,
@@ -57,17 +59,58 @@ class TestAppraisalOverview(HRMSTestSuite):
 		}
 
 		self.assertEqual(len(data), 3)
-		self.assertEqual(data[0], expected_data)
+		self.assertEqual(next(row for row in data if row.employee == self.employee1), expected_data)
 
 	def test_appraisal_filters(self):
 		cycle = create_appraisal_cycle(kra_evaluation_method="Manual Rating")
 		cycle.create_appraisals()
 
-		report = execute({"designation": "Consultant"})
-		data = report[1]
+		report = execute({"designation": "Consultant", "appraisal_cycle": cycle.name})
+		data = [row for row in report[1] if row.employee in {self.employee1, self.employee2, self.reviewer}]
 
 		self.assertEqual(len(data), 1)
 		self.assertEqual(data[0].employee, self.employee2)
+
+	def test_feedback_counts(self):
+		cycle = create_appraisal_cycle(kra_evaluation_method="Manual Rating")
+		cycle.create_appraisals()
+		appraisals = dict(
+			frappe.get_all(
+				"Appraisal",
+				filters={"appraisal_cycle": cycle.name},
+				fields=["employee", "name"],
+				as_list=True,
+			)
+		)
+
+		for _ in range(2):
+			create_performance_feedback(self.employee1, self.reviewer, appraisals[self.employee1]).submit()
+		create_performance_feedback(self.employee1, self.reviewer, appraisals[self.employee1])
+		cancelled = create_performance_feedback(self.employee1, self.reviewer, appraisals[self.employee1])
+		cancelled.submit()
+		cancelled.cancel()
+		create_performance_feedback(self.employee2, self.reviewer, appraisals[self.employee2]).submit()
+
+		with patch.object(frappe.db, "sql", wraps=frappe.db.sql) as sql:
+			data = get_data({"appraisal_cycle": cycle.name})
+		self.assertEqual(sql.call_count, 2, sql.call_args_list)
+
+		self.assertEqual(
+			{row.employee: row.feedback_count for row in data},
+			{self.employee1: 2, self.employee2: 1, self.reviewer: 0},
+		)
+
+		with patch.object(frappe.db, "sql", wraps=frappe.db.sql) as sql:
+			data = get_data({"appraisal_cycle": cycle.name, "employee": self.employee2})
+		self.assertEqual(sql.call_count, 2, sql.call_args_list)
+		self.assertEqual(len(data), 1)
+		self.assertEqual(data[0].feedback_count, 1)
+
+	def test_empty_appraisal_overview(self):
+		with patch.object(frappe.db, "sql", wraps=frappe.db.sql) as sql:
+			data = get_data({"appraisal_cycle": "_Test Missing Appraisal Cycle"})
+		self.assertEqual(sql.call_count, 1, sql.call_args_list)
+		self.assertEqual(data, [])
 
 	def create_appraisal_data(self, appraisal):
 		# GOAL SCORE
