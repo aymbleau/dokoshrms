@@ -7,14 +7,31 @@
 		/>
 		<div class="overflow-hidden rounded-lg border border-outline-gray-2 bg-surface-white">
 			<section v-for="day in daysOfMonth" :key="day.date" class="border-b border-outline-gray-1 last:border-b-0">
-				<header class="sticky top-0 z-[5] flex items-center justify-between gap-2 bg-surface-gray-2 px-3 py-2.5">
-					<h3 class="text-sm font-semibold text-ink-gray-8">
-						{{ __(day.dayName) }} {{ dayjs(day.date).format("D MMMM") }}
-					</h3>
-					<span class="text-xs text-ink-gray-5">{{ employeesWithEvents(day.date).length }} {{ __("employees") }}</span>
+				<header class="sticky top-0 z-[5] bg-surface-gray-2">
+					<button
+						type="button"
+						class="flex w-full items-center justify-between gap-2 px-3 py-3 text-left"
+						:aria-expanded="expandedDay === day.date"
+						:aria-controls="`planning-day-${day.date}`"
+						@click="toggleDay(day.date)"
+					>
+						<span class="min-w-0">
+							<span class="block text-sm font-semibold text-ink-gray-8">
+								{{ __(day.dayName) }} {{ dayjs(day.date).format("D MMMM") }}
+							</span>
+							<span class="block text-xs text-ink-gray-5">
+								{{ employeesWithEvents(day.date).length }} {{ __("employees") }}
+							</span>
+						</span>
+						<ChevronDown
+							class="h-4 w-4 shrink-0 text-ink-gray-5 transition-transform"
+							:class="expandedDay === day.date && 'rotate-180'"
+						/>
+					</button>
 				</header>
-				<div v-if="employeesWithEvents(day.date).length" class="divide-y divide-outline-gray-1">
-					<article v-for="employee in employeesWithEvents(day.date)" :key="employee.name" class="space-y-2.5 p-3">
+				<div v-if="expandedDay === day.date" :id="`planning-day-${day.date}`">
+					<div v-if="employeesWithEvents(day.date).length" class="divide-y divide-outline-gray-1">
+						<article v-for="employee in employeesWithEvents(day.date)" :key="employee.name" class="space-y-2.5 p-3">
 						<div class="flex min-w-0 items-center gap-2.5">
 							<Avatar :label="employee.employee_name" :image="employee.image" size="sm" />
 							<div class="min-w-0 flex-1">
@@ -53,9 +70,10 @@
 								<span class="mt-1 block text-xs text-ink-gray-6">{{ shift.start_time }}–{{ shift.end_time }}<span v-if="shift.shift_location"> · {{ shift.shift_location }}</span></span>
 							</button>
 						</div>
-					</article>
+						</article>
+					</div>
+					<p v-else class="px-3 py-4 text-center text-sm text-ink-gray-5">{{ __("No scheduled events") }}</p>
 				</div>
-				<p v-else class="px-3 py-4 text-center text-sm text-ink-gray-5">{{ __("No scheduled events") }}</p>
 			</section>
 		</div>
 	</div>
@@ -394,6 +412,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch } from "vue";
+import { ChevronDown } from "lucide-vue-next";
 import colors from "tailwindcss/colors";
 import {
 	Avatar,
@@ -488,6 +507,7 @@ const props = defineProps<{
 
 const loading = ref(true);
 const employeeSearch = ref<string[]>([]);
+const expandedDay = ref<string | null>(null);
 const shiftAssignment = ref<string>();
 const selectedShiftCell = ref({ employee: "", date: "" });
 const showShiftAssignmentDialog = ref(false);
@@ -578,6 +598,10 @@ const employeesWithEvents = (date: string) =>
 		const day = events.data?.[employee.name]?.[date];
 		return !!(day?.holiday || day?.leave?.length || day?.shift?.length);
 	});
+
+const toggleDay = (date: string) => {
+	expandedDay.value = expandedDay.value === date ? null : date;
+};
 
 watch(
 	() => [props.firstOfMonth, props.viewMode, props.employeeFilters, props.shiftFilters],
