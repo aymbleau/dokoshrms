@@ -64,8 +64,10 @@ tests:
     - build_pid=$!
     - bench --site test_site reinstall --yes --mariadb-root-password test_dodock
     - bench --site test_site install-app payments
-    - bench --site test_site install-app hrms
+    # HRMS adds a Vue Component field that references its employee-profile page
+    # island, which the parallel asset build registers in assets.json.
     - wait $build_pid
+    - bench --site test_site install-app hrms
 
   script:
     - bench --site test_site run-parallel-tests --app hrms --lightmode --build-number $CI_NODE_INDEX --total-builds $CI_NODE_TOTAL

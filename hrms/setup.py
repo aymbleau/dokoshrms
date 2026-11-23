@@ -286,6 +286,16 @@ def get_custom_fields():
 	__ = _("HR")
 
 	return {
+		"File": [
+			{
+				"fieldname": "document_type",
+				"fieldtype": "Select",
+				"label": _("Document Type"),
+				"options": "Resume\nOffer\nContract\nOther",
+				"insert_after": "file_name",
+				"hidden": 1,
+			},
+		],
 		"Company": [
 			{
 				"fieldname": "hr_and_payroll_tab",
