@@ -61,11 +61,14 @@
 	</div>
 
 	<div class="hidden overflow-auto rounded-lg border max-h-[45rem] xl:block" :class="loading && 'animate-pulse pointer-events-none'">
-		<table class="border-separate border-spacing-0">
+		<table
+			class="border-separate border-spacing-0"
+			:class="viewMode === 'week' && 'w-full table-fixed'"
+		>
 			<thead>
 				<tr class="sticky top-0 bg-[var(--surface-white)] z-10">
 					<!-- Employee Search -->
-					<th class="p-2 border-b">
+					<th class="w-64 p-2 border-b">
 						<MultiSelect
 							:options="employeeSearchOptions"
 							v-model="employeeSearch"
@@ -92,7 +95,7 @@
 						v-if="
 						!employeeSearch?.length || employeeSearch.includes(employee?.name)
 						"
-						class="px-2 py-7 z-[5]"
+						class="w-64 px-2 py-7 z-[5]"
 						:class="{ 'border-t': rowIdx }"
 					>
 						<div class="flex" :class="!employee.designation && 'items-center'">
