@@ -92,3 +92,8 @@ hrms.patches.dokos.v5_0.point_hr_icon_to_hr_setup
 hrms.patches.dokos.v5_0.add_hr_payment_permissions
 hrms.patches.dokos.v5_0.merge_employee_document_type_fields
 #@dokos
+
+hrms.patches.v16_0.move_appointment_letter_terms_to_letter_body
+hrms.patches.v16_0.create_default_appointment_letter_template
+hrms.patches.v16_0.add_employee_profile_fields #2026-11-18
+hrms.patches.v16_0.add_document_type_to_file
