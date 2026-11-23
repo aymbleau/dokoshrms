@@ -361,7 +361,8 @@ def create_shift_assignment(
 	_assert_employee_in_manager_scope(employee)
 
 	# Manager acting within their team scope doesn't need global Shift Assignment create permission
-	if not _is_manager_acting_in_scope(employee):
+	manager_in_scope = _is_manager_acting_in_scope(employee)
+	if not manager_in_scope:
 		frappe.has_permission("Shift Assignment", "create", throw=True)
 
 	assignment = frappe.new_doc("Shift Assignment")
@@ -373,6 +374,8 @@ def create_shift_assignment(
 	assignment.status = status
 	assignment.shift_location = shift_location
 	assignment.shift_schedule_assignment = shift_schedule_assignment
+	if manager_in_scope:
+		assignment.flags.ignore_permissions = True
 	assignment.save()
 	assignment.submit()
 	return assignment
