@@ -95,6 +95,10 @@ patches.txt
   column is in the meta but missing from the table, which otherwise breaks every patch below
   that saves one of those documents  -> HERE (TestPatchesTxtDokosBlock,
   TestPermissionTypeColumnDriftDokos)
+- No patch line may be registered twice. A cherry-pick of a develop commit that appends a
+  patch onto a v5-dev file resolved with -Xtheirs re-adds the develop tail (already listed
+  above the `#@dokos` block on v5-dev) after the block (backport MR !3253)
+  -> HERE (TestPatchesTxtDokosBlock)
 
 Expense Claim
 - ExpenseClaim.set_expense_account() populates the fork-only per-expense-type tax_template
@@ -811,6 +815,18 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 				importlib.util.find_spec(entry),
 				f"patches.txt registers {entry}, but that module does not exist.",
 			)
+
+	def test_no_duplicate_patch_entries(self):
+		"""@dokos: -Xtheirs backports of a develop commit that touches the patches.txt tail
+		re-append develop's last upstream patches after the #@dokos block, although v5-dev
+		already lists them above it (backport MR !3253)."""
+		path = os.path.join(os.path.dirname(hrms.__file__), "patches.txt")
+		with open(path, encoding="utf-8") as f:
+			lines = [line.strip() for line in f]
+		patches = [line for line in lines if line and not line.startswith(("#", "["))]
+		duplicates = sorted({line for line in patches if patches.count(line) > 1})
+
+		self.assertFalse(duplicates, f"patches.txt registers these patches twice: {duplicates}")
 
 	def test_dokos_block_present(self):
 		patches_txt = os.path.join(os.path.dirname(hrms.__file__), "patches.txt")
