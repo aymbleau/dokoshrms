@@ -303,11 +303,20 @@ const editReadonly = ref(false);
 // Optional per-field overrides from the tab config (link filters, helper text)
 // for the generic create/edit dialog. Only bound when present so bespoke
 // dialogs never receive props they don't declare.
-const dialogExtras = computed(() => ({
-	...(props.config.dialogProps || {}),
-	...(props.config.fieldFilters && { fieldFilters: props.config.fieldFilters }),
-	...(props.config.fieldHelp && { fieldHelp: props.config.fieldHelp }),
-}));
+const dialogExtras = computed(() => {
+	const configured = props.config.dialogProps || {};
+	const defaults =
+		typeof configured.defaults === "function"
+			? configured.defaults(route.query)
+			: configured.defaults;
+
+	return {
+		...configured,
+		...(defaults && { defaults }),
+		...(props.config.fieldFilters && { fieldFilters: props.config.fieldFilters }),
+		...(props.config.fieldHelp && { fieldHelp: props.config.fieldHelp }),
+	};
+});
 
 function openNew() {
 	editName.value = null;

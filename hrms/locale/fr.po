@@ -16117,6 +16117,10 @@ msgstr "Le traitement des demandes de quart est en file d'attente. Cela peut pre
 msgid "Professional Development"
 msgstr "Développement professionnel"
 
+#: hrms/hr/doctype/professional_review/professional_review.json
+msgid "Professional Review Date"
+msgstr "Date de l’entretien professionnel"
+
 #: dokosrh/src/data/areas/performance.js:142
 msgid "Professional Reviews"
 msgstr "Entretiens professionnels"
