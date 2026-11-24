@@ -1,6 +1,6 @@
 <script setup>
 import { BAlert } from "dokos-ui";
-import { useRouter } from "vue-router";
+import { computed } from "vue";
 import {
     Search,
     UserRoundCheck,
@@ -13,7 +13,6 @@ import PipelineColumn from "@/components/recruitment/PipelineColumn.vue";
 import ScheduleInterviewDialog from "@/components/recruitment/ScheduleInterviewDialog.vue";
 import SendOfferDialog from "@/components/recruitment/SendOfferDialog.vue";
 import { useCandidatePipeline } from "@/composables/useCandidatePipeline";
-import { detailRoute } from "@/utils/recordRoute";
 
 /* -------------------------------------------------------------------------- */
 /* Props                                                                      */
@@ -25,8 +24,6 @@ const props = defineProps({
         required: true,
     },
 });
-
-const router = useRouter();
 
 /* -------------------------------------------------------------------------- */
 /* Stage labels                                                               */
@@ -90,13 +87,16 @@ const {
     resetFilters,
     getTotalApplicants,
     getColumnCountLabel,
+    movableStatuses,
     dragOverStatus,
     moveError,
+    moveAnnouncement,
     onDragStart,
     onDragEnd,
     onDragOver,
     onDragLeave,
     onDrop,
+    requestApplicantMove,
     scheduleInterviewDialog,
     sendOfferDialog,
     onInterviewScheduled,
@@ -104,15 +104,12 @@ const {
     closeScheduleInterviewDialog,
     closeSendOfferDialog,
 } = useCandidatePipeline(props.dashboard);
-
-/* -------------------------------------------------------------------------- */
-/* Applicant navigation                                                       */
-/* -------------------------------------------------------------------------- */
-
-function openApplicant(applicant) {
-	if (!applicant?.name) return;
-	router.push(detailRoute("Job Applicant", applicant.name));
-}
+const moveTargets = computed(() =>
+	movableStatuses.map((status) => ({
+		value: status,
+		label: stageLabels[status]?.label || status,
+	})),
+);
 
 </script>
 
@@ -179,6 +176,9 @@ function openApplicant(applicant) {
         <BAlert v-if="moveError" theme="red" variant="soft" size="sm">
             {{ moveError }}
         </BAlert>
+        <p class="sr-only" aria-live="polite" aria-atomic="true">
+            {{ moveAnnouncement }}
+        </p>
 
         <!-- =============================================================== -->
         <!-- Loading                                                         -->
@@ -211,12 +211,13 @@ function openApplicant(applicant) {
 				:total-applicants="getTotalApplicants(column.status)"
 				:is-filtered="isFiltered"
 				:is-drag-over="dragOverStatus === column.status"
+                :move-targets="moveTargets"
 				@drag-over="onDragOver"
 				@drag-leave="onDragLeave"
 				@drop="onDrop"
 				@drag-start="onDragStart"
 				@drag-end="onDragEnd"
-				@open-applicant="openApplicant"
+                @move-applicant="requestApplicantMove"
 			/>
         </div>
 
