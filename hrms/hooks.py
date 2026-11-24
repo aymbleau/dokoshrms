@@ -213,6 +213,7 @@ doc_events = {
 			# holiday-list-assignment model (see patches.v16_0.create_holiday_list_assignments).
 			# Upstream has no equivalent - do not drop when porting Company doc_events.
 			"hrms.overrides.company.sync_default_holiday_list_assignment",
+			"hrms.overrides.company.add_expense_claim_journal_rule",  # @dokos
 		],
 		"on_trash": "hrms.overrides.company.handle_linked_docs",
 	},
