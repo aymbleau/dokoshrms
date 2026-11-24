@@ -39,8 +39,6 @@ declare module 'vue' {
     EmployeeDashboard: typeof import('./src/components/dashboard/EmployeeDashboard.vue')['default']
     EmployeeDetail: typeof import('./src/components/employee/EmployeeDetail.vue')['default']
     EmployeeDialog: typeof import('./src/components/people/EmployeeDialog.vue')['default']
-    EmployeeLeaveTab: typeof import('./src/components/employee/EmployeeLeaveTab.vue')['default']
-    EmployeePanels: typeof import('./src/components/employee/EmployeePanels.vue')['default']
     EmployeePlanning: typeof import('./src/components/planning/EmployeePlanning.vue')['default']
     EmployeeSkillsTab: typeof import('./src/components/employee/EmployeeSkillsTab.vue')['default']
     ExpenseApprovalsWorkspace: typeof import('./src/components/approvals/ExpenseApprovalsWorkspace.vue')['default']
