@@ -104,9 +104,10 @@ const routes = [
 	{
 		// Employee file. Authorisation is enforced server-side by
 		// get_employee_file / get_employee_file_tab.
+		// Keep the legacy URL working while routing to the canonical record page.
 		path: "/directory/:employee/:tab?",
 		name: "EmployeeDetail",
-		component: () => import("@/pages/EmployeeDetail.vue"),
+		redirect: (to) => ({ name: "Record", params: { slug: "employee", name: to.params.employee } }),
 		meta: { title: "Employee" },
 	},
 
