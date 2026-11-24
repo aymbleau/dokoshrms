@@ -1,7 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
 import { BAvatar, BButton, BHeader, BPage } from "dokos-ui";
-import { Pencil } from "lucide-vue-next";
 
 import AppBackButton from "@/components/AppBackButton.vue";
 import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
@@ -186,19 +185,16 @@ onMounted(loadProfile);
         <AppBreadcrumbs :items="[{ label: __('My Space'), route: { name: 'Home' } }, { label: __('My profile') }]" />
         </div>
       </template>
-      <template #actions>
-      <div class="flex items-center gap-2">
-
-        <BButton
-          variant="subtle"
-          :disabled="loading"
-          leading-icon="lucide-pencil"
-          @click="openEdit"
-        >
-          {{ __("Edit") }}
-        </BButton>
-      </div>
-      </template>
+		<div class="flex items-center gap-2">
+			<BButton
+				variant="subtle"
+				:disabled="loading"
+				leading-icon="lucide-pencil"
+				@click="openEdit"
+			>
+				{{ __("Edit") }}
+			</BButton>
+		</div>
     </BHeader>
 
     <div class="mx-auto w-full max-w-5xl py-6">
