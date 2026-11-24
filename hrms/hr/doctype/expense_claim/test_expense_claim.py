@@ -1,6 +1,8 @@
 # Copyright (c) 2015, Frappe Technologies Pvt. Ltd. and Contributors and Contributors
 # See license.txt
 
+from unittest.mock import patch
+
 import frappe
 from frappe.utils import flt, nowdate, random_string, today
 
@@ -11,6 +13,7 @@ from erpnext.setup.doctype.employee.test_employee import make_employee
 from erpnext.setup.utils import get_exchange_rate
 
 from hrms.hr.doctype.expense_claim.expense_claim import (
+	ExpenseClaim,
 	MismatchError,
 	get_advances,
 	get_outstanding_amount_for_claim,
@@ -1520,6 +1523,96 @@ class TestExpenseClaim(HRMSTestSuite):
 
 		# every voucher of the claim, cancelled lines included, still balances
 		self.assert_gl_entries_balance(claim.name)
+
+	def test_french_claim_posts_amounts_to_the_cent(self):
+		# @dokos: with a 3-decimal currency precision, each net and VAT line kept a third
+		# decimal (net 43.636 for 48.00 incl. 10%). The FEC and MyUnisoft reject such lines,
+		# and rounding them on export left the entry 0.01 out of balance.
+		payable_account = get_payable_account(company_name)
+		expense_account = "Travel Expenses - _TC3"
+		lines = [(48, 10), (14, 10), (95, 20), (31, 20), (11, 20)]
+		templates = {rate: create_tax_included_template(company_name, rate) for _amount, rate in lines}
+		employee = frappe.db.get_value(
+			"Employee", {"status": "Active", "company": company_name}
+		) or make_employee("test_employee@expenseclaim.com", company=company_name)
+		currency, cost_center = frappe.db.get_value(
+			"Company", company_name, ["default_currency", "cost_center"]
+		)
+
+		with patch.object(ExpenseClaim, "rounds_amounts_to_cents", return_value=True):
+			claim = frappe.get_doc(
+				{
+					"doctype": "Expense Claim",
+					"employee": employee,
+					"payable_account": payable_account,
+					"approval_status": "Approved",
+					"company": company_name,
+					"currency": currency,
+					"exchange_rate": 1,
+					"expenses": [
+						{
+							"expense_type": "Travel",
+							"default_account": expense_account,
+							"currency": currency,
+							"amount": amount,
+							"sanctioned_amount": amount,
+							"cost_center": cost_center,
+							"tax_template": templates[rate],
+						}
+						for amount, rate in lines
+					],
+				}
+			).submit()
+
+		for expense in claim.expenses:
+			self.assertEqual(flt(expense.net_expense_amount, 2), flt(expense.net_expense_amount, 9))
+		for tax in claim.taxes:
+			self.assertEqual(flt(tax.tax_amount, 2), flt(tax.tax_amount, 9))
+
+		total_net = sum(flt(d.net_expense_amount) for d in claim.expenses)
+		self.assertAlmostEqual(
+			total_net + flt(claim.total_taxes_and_charges), sum(a for a, _r in lines), places=9
+		)
+
+		for entry in frappe.get_all(
+			"GL Entry",
+			filters={"voucher_type": "Expense Claim", "voucher_no": claim.name},
+			fields=["debit", "credit"],
+		):
+			self.assertEqual(flt(entry.debit, 2), flt(entry.debit, 9))
+			self.assertEqual(flt(entry.credit, 2), flt(entry.credit, 9))
+		self.assert_gl_entries_balance(claim.name)
+
+	def test_expense_claim_journal_rule_is_added_once(self):
+		# @dokos: Expense Claims had no accounting journal rule, so their GL entries were
+		# posted without a journal.
+		from hrms.overrides.company import add_expense_claim_journal_rule
+
+		journal = frappe.get_doc(
+			{
+				"doctype": "Accounting Journal",
+				"journal_code": "_TNDF",
+				"journal_name": "_Test Purchases",
+				"type": "Purchase",
+				"company": company_name,
+			}
+		)
+		frappe.db.delete(
+			"Accounting Journal Rule", {"parenttype": "Accounting Journal", "document_type": "Expense Claim"}
+		)
+		if not frappe.db.exists("Accounting Journal", {"company": company_name, "type": "Purchase"}):
+			journal.insert()
+
+		add_expense_claim_journal_rule(company_name)
+		add_expense_claim_journal_rule(company_name)
+
+		rules = frappe.get_all(
+			"Accounting Journal Rule",
+			filters={"parenttype": "Accounting Journal", "document_type": "Expense Claim"},
+			pluck="parent",
+		)
+		self.assertEqual(len(rules), 1)
+		self.assertEqual(frappe.db.get_value("Accounting Journal", rules[0], "type"), "Purchase")
 
 	def assert_gl_entries_balance(self, voucher_no):
 		"""Assert debit == credit overall *and* per accounting entry number.

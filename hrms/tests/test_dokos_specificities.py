@@ -90,6 +90,11 @@ patches.txt
   `v16_0.enable_multi_currency_expense_claim_for_existing_users`, which at the time lived
   only on the unmerged ft-pr-5219), and `bench migrate` then dies on the first site
   -> HERE (TestPatchesTxtDokosBlock)
+- No entry may be registered twice: a backport whose patches.txt hunk is resolved to the
+  develop side re-adds develop patches that the stable branch already lists (MR !3260 put
+  three v16_0 appointment-letter/profile patches in twice), and configparser then refuses
+  the whole file with DuplicateOptionError, so `bench install-app hrms` fails
+  -> HERE (TestPatchesTxtDokosBlock)
 - `hrms.patches.dokos.v5_0.sync_permission_type_columns` must stay registered *first* in
   `[post_model_sync]`: it repairs Custom DocPerm / DocPerm / DocShare when a Permission Type
   column is in the meta but missing from the table, which otherwise breaks every patch below
@@ -811,6 +816,19 @@ class TestPatchesTxtDokosBlock(FrappeTestCase):
 				importlib.util.find_spec(entry),
 				f"patches.txt registers {entry}, but that module does not exist.",
 			)
+
+	def test_no_patch_entry_registered_twice(self):
+		"""@dokos: frappe reads patches.txt with configparser, which rejects a duplicate entry
+		in a section and aborts the install. Backports resolved to the develop side of the
+		file tail (MR !3260) re-add develop patches that the stable branch already lists."""
+		patches = [
+			entry
+			for entry in self._entries()
+			if entry and not entry.startswith("[") and not entry.startswith("execute:")
+		]
+		duplicates = sorted({entry for entry in patches if patches.count(entry) > 1})
+
+		self.assertFalse(duplicates, f"patches.txt registers these patches twice: {duplicates}")
 
 	def test_dokos_block_present(self):
 		patches_txt = os.path.join(os.path.dirname(hrms.__file__), "patches.txt")
