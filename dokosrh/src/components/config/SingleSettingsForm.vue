@@ -1,9 +1,7 @@
 <script setup>
-// Inline form to edit an allow-listed Single settings doctype (currently HR
-// Settings), rendered directly in a page — not inside a dialog. Reuses the same
-// backend contract as SetupDialog (get_single_settings / save_single_settings)
-// and the same ProfileFieldControl rendering. An optional `fields` array filters
-// which settings are shown (default: all writable ones).
+// Shared form for an allow-listed Single settings doctype (currently HR Settings).
+// It can render its own Save button on a page or expose save() to a parent dialog.
+// An optional `fields` array filters which settings are shown.
 import { reactive, ref, computed, onMounted } from "vue";
 import { createResource, toast, ErrorMessage } from "frappe-ui";
 import ProfileFieldControl from "@/components/profile/ProfileFieldControl.vue";
@@ -11,6 +9,7 @@ import ProfileFieldControl from "@/components/profile/ProfileFieldControl.vue";
 const props = defineProps({
 	doctype: { type: String, required: true },
 	fields: { type: Array, default: null },
+	showSaveButton: { type: Boolean, default: true },
 });
 
 const schema = createResource({ url: "hrms.api.dokosrh.get_single_settings" });
@@ -45,6 +44,9 @@ async function save() {
 	}
 }
 
+const saving = computed(() => saveSingle.loading);
+defineExpose({ save, saving });
+
 onMounted(load);
 </script>
 
@@ -62,7 +64,7 @@ onMounted(load);
 			/>
 		</div>
 		<ErrorMessage class="mt-3" :message="error" />
-		<div class="mt-4 flex justify-end">
+		<div v-if="showSaveButton" class="mt-4 flex justify-end">
 			<Button variant="solid" :loading="saveSingle.loading" @click="save">
 				{{ __("Save") }}
 			</Button>

@@ -4,11 +4,11 @@
 // (Type/Category/Template — inline CRUD via ConfigMasterList) or a Single settings
 // doctype (HR Settings — a field form saved through save_single_settings). This is
 // where ALL configuration lives, keeping the area tabs to transactions + masters.
-import { reactive, ref, computed, watch } from "vue";
-import { Dialog, ErrorMessage, createResource, toast } from "frappe-ui";
+import { ref, computed, watch } from "vue";
+import { Dialog } from "frappe-ui";
 import { DialogTitle, DialogDescription } from "reka-ui";
 import ConfigMasterList from "@/components/area/ConfigMasterList.vue";
-import ProfileFieldControl from "@/components/profile/ProfileFieldControl.vue";
+import SingleSettingsForm from "@/components/config/SingleSettingsForm.vue";
 
 const open = defineModel({ type: Boolean, default: false });
 const props = defineProps({
@@ -19,45 +19,11 @@ const props = defineProps({
 const sections = computed(() => props.setup.sections || []);
 const activeKey = ref(sections.value[0]?.key || "");
 const activeSection = computed(() => sections.value.find((s) => s.key === activeKey.value));
+const singleSettingsForm = ref(null);
 
-// ---- Single settings panel state (lazy, per active 'single' section) ----------
-const singleSchema = createResource({ url: "hrms.api.dokosrh.get_single_settings" });
-const saveSingle = createResource({ url: "hrms.api.dokosrh.save_single_settings" });
-const singleForm = reactive({});
-const singleFields = computed(() => singleSchema.data?.fields || []);
-const error = ref("");
-
-async function loadSingle(doctype) {
-	error.value = "";
-	await singleSchema.fetch({ doctype });
-	for (const k of Object.keys(singleForm)) delete singleForm[k];
-	for (const f of singleFields.value) singleForm[f.fieldname] = f.value;
+function saveSingleSettings() {
+	return singleSettingsForm.value?.save();
 }
-
-async function saveSingleSettings() {
-	error.value = "";
-	const writable = {};
-	for (const f of singleFields.value)
-		if (!f.read_only) writable[f.fieldname] = singleForm[f.fieldname];
-	try {
-		await saveSingle.submit({ doctype: activeSection.value.doctype, values: writable });
-		toast.success(__("Settings saved"));
-	} catch (e) {
-		error.value =
-			saveSingle.error?.messages?.[0] || saveSingle.error?.message || __("Could not save");
-	}
-}
-
-// Load the Single schema whenever a 'single' section becomes active (or on open).
-watch(
-	[open, activeKey],
-	() => {
-		if (!open.value) return;
-		const s = activeSection.value;
-		if (s?.kind === "single") loadSingle(s.doctype);
-	},
-	{ immediate: true },
-);
 
 // Reset to the first section each time the dialog opens.
 watch(open, (isOpen) => {
@@ -119,23 +85,13 @@ watch(open, (isOpen) => {
 						/>
 
 						<!-- Single settings: field form -->
-						<template v-else-if="activeSection?.kind === 'single'">
-							<div
-								v-if="singleSchema.loading"
-								class="py-8 text-center text-ink-gray-5"
-							>
-								{{ __("Loading…") }}
-							</div>
-							<div v-else class="grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2">
-								<ProfileFieldControl
-									v-for="field in singleFields"
-									:key="field.fieldname"
-									:field="field"
-									v-model="singleForm[field.fieldname]"
-								/>
-							</div>
-							<ErrorMessage class="mt-3" :message="error" />
-						</template>
+						<SingleSettingsForm
+							v-else-if="open && activeSection?.kind === 'single'"
+							:key="activeSection.key"
+							ref="singleSettingsForm"
+							:doctype="activeSection.doctype"
+							:show-save-button="false"
+						/>
 					</div>
 
 					<!-- Save bar (Single settings only; config masters save inline) -->
@@ -146,7 +102,7 @@ watch(open, (isOpen) => {
 						<Button @click="close">{{ __("Close") }}</Button>
 						<Button
 							variant="solid"
-							:loading="saveSingle.loading"
+							:loading="singleSettingsForm?.saving"
 							@click="saveSingleSettings"
 						>
 							{{ __("Save") }}
