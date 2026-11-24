@@ -45,7 +45,7 @@ REQUEST_APPROVER = "Administrator"
 MANAGER_FORBIDDEN_PTYPES = ("create", "cancel", "amend", "delete", "share", "report", "print", "email")
 
 
-class TestFE15ManagerApproval(HRMSTestSuite):
+class TestManagerLeaveApproval(HRMSTestSuite):
 	"""FE-15: approve_request()/reject_request() must let a Manager decide a
 	report's Leave Application through the native doc.submit(), while leaving the
 	hierarchical scope guard in charge of everything outside that subtree.
