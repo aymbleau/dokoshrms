@@ -175,7 +175,7 @@ Expense Claim
   claim. The upstream port of 46e2ca1245 (MR !2954, can_claim_for_others) dropped the early
   return while the flag setter survived, so every Manager decision 403'd again
   -> HERE (TestExpenseClaimDecisionScopeFlagDokos)
-  + hrms/api/test_manager_expense_claim_approval.py
+  + hrms/api/test/test_manager_expense_claim_approval.py
 - ExpenseClaim.reverse_gl_entries() cancels by reversing the GL Entries actually posted,
   one make_reverse_gl_entries() call per accounting_entry_number. The port of upstream
   commit f7c8e8e4c0 (ft-commit-f7c8e8e4c009e6 / MR !3243) resolved its conflict to
