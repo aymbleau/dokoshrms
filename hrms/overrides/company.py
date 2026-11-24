@@ -183,6 +183,40 @@ def set_expense_claim_type_accounts(doc, method=None):
 		claim_type_doc.save(ignore_permissions=True)
 
 
+# @dokos: Expense Claims posted their GL entries without an accounting journal, because
+# erpnext's default journals only cover erpnext doctypes. The FEC and the accounting
+# connectors (MyUnisoft) then reject them. Route them to the company's purchase journal.
+def add_expense_claim_journal_rule(doc, method=None):  # @dokos
+	"""Add an Expense Claim rule to the company's purchase journal, unless one exists."""
+	company = doc if isinstance(doc, str) else doc.name
+	journals = frappe.get_all(
+		"Accounting Journal",
+		filters={"company": company, "disabled": 0},
+		fields=["name", "type"],
+		order_by="creation",
+	)
+	if not journals:
+		return
+
+	if frappe.db.exists(
+		"Accounting Journal Rule",
+		{
+			"parenttype": "Accounting Journal",
+			"parent": ("in", [journal.name for journal in journals]),
+			"document_type": "Expense Claim",
+		},
+	):
+		return
+
+	purchase_journal = next((journal.name for journal in journals if journal.type == "Purchase"), None)
+	if not purchase_journal:
+		return
+
+	journal = frappe.get_doc("Accounting Journal", purchase_journal)
+	journal.append("conditions", {"document_type": "Expense Claim"})
+	journal.save(ignore_permissions=True)
+
+
 def get_or_create_expense_claim_account(doc) -> str | None:
 	account = frappe.db.get_value(
 		"Account", {"account_name": _("Expense Claims"), "company": doc.name, "is_group": 0}
