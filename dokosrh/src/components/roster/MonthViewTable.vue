@@ -54,9 +54,8 @@
 								<span class="min-w-0 truncate text-sm font-medium text-ink-gray-8">{{ leave.leave_type }}</span>
 								<span class="shrink-0 text-xs text-ink-gray-5">{{ leave.status === "Open" ? __("Pending Request") : __("Approved") }}</span>
 							</button>
+							<template v-for="shift in events.data?.[employee.name]?.[day.date]?.shift || []" :key="shift.name">
 							<button
-								v-for="shift in events.data?.[employee.name]?.[day.date]?.shift || []"
-								:key="shift.name"
 								type="button"
 								class="min-h-11 w-full rounded-md border-2 px-3 py-2 text-left"
 								:class="shift.status === 'Inactive' && 'border-dashed'"
@@ -69,6 +68,8 @@
 								<span class="block truncate text-sm font-semibold text-ink-gray-9">{{ shift.shift_type }}</span>
 								<span class="mt-1 block text-xs text-ink-gray-6">{{ shift.start_time }}–{{ shift.end_time }}<span v-if="shift.shift_location"> · {{ shift.shift_location }}</span></span>
 							</button>
+							<Button v-if="!props.readOnly" variant="ghost" class="w-full justify-start" :aria-label="__('Move shift {0} for {1} on {2}', [shift.shift_type, employee.employee_name, dayjs(day.date).format('LL')])" @click="openMoveDialog(shift.name, employee.name, day.date)">{{ __('Move shift') }}</Button>
+							</template>
 						</div>
 						</article>
 					</div>
@@ -216,10 +217,8 @@
 							</div>
 
 							<!-- Shifts -->
+							<template v-for="shift in events.data?.[employee.name]?.[day.date]?.shift || []" :key="shift.name">
 							<div
-								v-for="
-									shift in events.data?.[employee.name]?.[day.date]?.shift || []
-								"
 								@mouseenter="
 									hoveredCell.shift = shift.name;
 									hoveredCell.shift_type = shift.shift_type;
@@ -235,8 +234,6 @@
 								@dragenter="dropCell.shift = shift.name"
 								@dragleave="dropCell.shift = ''"
 								:draggable="!props.readOnly"
-								role="button"
-								tabindex="0"
 								:role="props.readOnly ? 'group' : 'button'"
 								:tabindex="props.readOnly ? undefined : 0"
 								:aria-label="!props.readOnly ? __('Edit shift {0} for {1} on {2}', [shift.shift_type, employee.employee_name, dayjs(day.date).format('D MMMM YYYY')]) : undefined"
@@ -323,6 +320,8 @@
 									</div>
 								</div>
 							</div>
+							<Button v-if="!props.readOnly" variant="ghost" class="-mt-1 mb-1 w-full justify-start opacity-70 hover:opacity-100 focus-visible:opacity-100" :aria-label="__('Move shift {0} for {1} on {2}', [shift.shift_type, employee.employee_name, dayjs(day.date).format('LL')])" @click="openMoveDialog(shift.name, employee.name, day.date)">{{ __('Move shift') }}</Button>
+							</template>
 
 							<!-- Add Shift -->
 							<Button
@@ -359,6 +358,17 @@
 		:selectedCell="selectedShiftCell"
 		:employees="employees"
 		@fetchEvents="events.fetch()"
+	/>
+	<MoveShiftDialog
+		v-if="!props.readOnly"
+		v-model="showMoveDialog"
+		:source-employee="moveSourceEmployee"
+		:source-date="sourceDate"
+		:employees="employees"
+		:days="daysOfMonth"
+		:events="events.data || {}"
+		:loading="swapShift.loading"
+		@move="submitMove"
 	/>
 
 	<Dialog
@@ -439,6 +449,7 @@ import { Dayjs } from "dayjs";
 import { dayjs, raiseToast } from "./utils";
 import type { EmployeeFilters, ShiftFilters } from "./types";
 import ShiftAssignmentDialog from "./ShiftAssignmentDialog.vue";
+import MoveShiftDialog from "./MoveShiftDialog.vue";
 
 interface Holiday {
 	holiday: string;
@@ -521,6 +532,8 @@ const expandedDay = ref<string | null>(null);
 const shiftAssignment = ref<string>();
 const selectedShiftCell = ref({ employee: "", date: "" });
 const showShiftAssignmentDialog = ref(false);
+const showMoveDialog = ref(false);
+const moveSourceEmployee = ref("");
 const showLeaveDialog = ref(false);
 const selectedLeave = ref<Leave | null>(null);
 
@@ -555,6 +568,21 @@ function openShiftAssignment(shiftName: string, employee: string, date: string) 
 	shiftAssignment.value = shiftName;
 	selectedShiftCell.value = { employee, date };
 	showShiftAssignmentDialog.value = true;
+}
+
+function openMoveDialog(shiftName: string, employee: string, date: string) {
+	if (props.readOnly) return;
+	sourceShift.value = shiftName;
+	sourceDate.value = date;
+	moveSourceEmployee.value = employee;
+	dropCell.value = { employee, date, shift: "" };
+	showMoveDialog.value = true;
+}
+
+function submitMove(target: { employee: string; date: string; shift: string }) {
+	dropCell.value = target;
+	loading.value = true;
+	swapShift.submit();
 }
 
 function handleDrop(employee: string, date: string) {
@@ -746,6 +774,8 @@ const swapShift = createResource({
 			} successfully!`,
 		);
 		events.fetch();
+		sourceShift.value = "";
+		sourceDate.value = "";
 	},
 
 	onError(error: { messages: string[] }) {
