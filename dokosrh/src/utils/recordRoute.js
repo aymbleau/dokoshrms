@@ -92,15 +92,11 @@ export function hasRecordPage(doctype) {
 	return !!doctype && Object.hasOwn(BY_SLUG, slugOf(doctype));
 }
 
-export function recordRoute(doctype, name) {
-	return { name: "Record", params: { slug: slugOf(doctype), name } };
-}
-
 // Doctypes with a dedicated page of their own rather than the generic one.
-// Employee is the whole reason this exists: it is the single most-linked field in
-// HR, so every `employee` Link on every record page should reach the bespoke
-// Employee file rendered by RecordPage.
 const DETAIL_ROUTES = {
+	// Keep richer recruitment workflows on one detail route from every link.
+	"Job Applicant": (name) => ({ name: "ApplicantDetail", params: { name } }),
+	"Employee Onboarding": (name) => ({ name: "OnboardingDetail", params: { name } }),
 	// Employee now uses the BESPOKE_PAGE in RecordPage.vue (/r/employee/:name).
 	// The old /directory URL redirects there for backwards compatibility.
 	// Employee: handled by hasRecordPage below via RECORD_DOCTYPES.
@@ -110,6 +106,11 @@ const DETAIL_ROUTES = {
 	"Training Program": (name) => ({ name: "TrainingProgramDetail", params: { name } }),
 };
 
+export function recordRoute(doctype, name) {
+	const bespoke = DETAIL_ROUTES[doctype];
+	return bespoke ? bespoke(name) : { name: "Record", params: { slug: slugOf(doctype), name } };
+}
+
 /** True when this doctype can be opened at all — bespoke page or generic. */
 export function hasDetailPage(doctype) {
 	return !!doctype && (Object.hasOwn(DETAIL_ROUTES, doctype) || hasRecordPage(doctype));
@@ -117,6 +118,5 @@ export function hasDetailPage(doctype) {
 
 /** Where to send the user for one document, whichever kind of page it has. */
 export function detailRoute(doctype, name) {
-	const bespoke = DETAIL_ROUTES[doctype];
-	return bespoke ? bespoke(name) : recordRoute(doctype, name);
+	return recordRoute(doctype, name);
 }

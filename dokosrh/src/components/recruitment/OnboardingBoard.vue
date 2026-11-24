@@ -5,6 +5,7 @@ import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { createResource } from "frappe-ui";
 import { UserRound, ArrowRight } from "lucide-vue-next";
+import { detailRoute } from "@/utils/recordRoute";
 
 const props = defineProps({
     dashboard: {
@@ -51,12 +52,7 @@ const inProgress = computed(() =>
 function openOnboarding(item) {
     if (!item?.name) return;
 
-    router.push({
-        name: "OnboardingDetail",
-        params: {
-            name: item.name,
-        },
-    });
+    router.push(detailRoute("Employee Onboarding", item.name));
 }
 </script>
 

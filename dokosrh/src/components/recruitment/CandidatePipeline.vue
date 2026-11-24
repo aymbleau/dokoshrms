@@ -14,6 +14,7 @@ import {
 import ApplicantCard from "@/components/recruitment/ApplicantCard.vue";
 import ScheduleInterviewDialog from "@/components/recruitment/ScheduleInterviewDialog.vue";
 import SendOfferDialog from "@/components/recruitment/SendOfferDialog.vue";
+import { detailRoute } from "@/utils/recordRoute";
 
 /* -------------------------------------------------------------------------- */
 /* Props                                                                      */
@@ -218,12 +219,8 @@ function getColumnCountLabel(status) {
 /* -------------------------------------------------------------------------- */
 
 function openApplicant(applicant) {
-    router.push({
-        name: "ApplicantDetail",
-        params: {
-            name: applicant.name,
-        },
-    });
+	if (!applicant?.name) return;
+	router.push(detailRoute("Job Applicant", applicant.name));
 }
 
 /* -------------------------------------------------------------------------- */
