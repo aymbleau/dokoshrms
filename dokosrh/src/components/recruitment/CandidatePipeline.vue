@@ -11,7 +11,7 @@ import {
     UserRound,
 } from "lucide-vue-next";
 
-import ApplicantCard from "@/components/recruitment/ApplicantCard.vue";
+import PipelineColumn from "@/components/recruitment/PipelineColumn.vue";
 import ScheduleInterviewDialog from "@/components/recruitment/ScheduleInterviewDialog.vue";
 import SendOfferDialog from "@/components/recruitment/SendOfferDialog.vue";
 import { detailRoute } from "@/utils/recordRoute";
@@ -706,156 +706,22 @@ function closeSendOfferDialog() {
             v-else-if="localColumns.length"
             class="flex gap-4 overflow-x-auto pb-3"
         >
-            <div
-                v-for="column in filteredColumns"
-                :key="column.status"
-                class="flex h-[calc(100vh-280px)] w-80 shrink-0 flex-col rounded-xl border p-3 transition-colors"
-                :class="
-                    dragOverStatus ===
-                    column.status
-                        ? 'border-[color:var(--area-ink,#1f2937)] bg-surface-gray-2'
-                        : 'border-outline-gray-2 bg-surface-gray-1'
-                "
-                @dragover.prevent="
-                    onDragOver(
-                        column.status,
-                    )
-                "
-                @dragleave="
-                    onDragLeave(
-                        column.status,
-                    )
-                "
-                @drop.prevent="
-                    onDrop(
-                        column.status,
-                    )
-                "
-            >
-                <!-- ======================================================= -->
-                <!-- Column header                                            -->
-                <!-- ======================================================= -->
-
-                <div
-                    class="mb-3 shrink-0 border-b border-outline-gray-2 px-1 pb-3"
-                >
-                    <div
-                        class="flex items-center justify-between gap-2"
-                    >
-                        <h3
-                            class="flex min-w-0 items-center gap-2 text-sm font-semibold text-ink-gray-8"
-                        >
-                            <component
-                                :is="
-                                    stageLabels[
-                                        column.status
-                                    ]?.icon
-                                "
-                                v-if="
-                                    stageLabels[
-                                        column.status
-                                    ]?.icon
-                                "
-                                class="h-4 w-4 shrink-0 text-ink-gray-6"
-                            />
-
-                            <span
-                                class="truncate"
-                            >
-                                {{
-                                    stageLabels[
-                                        column.status
-                                    ]?.label ||
-                                    column.status
-                                }}
-                            </span>
-                        </h3>
-
-                        <span
-                            class="shrink-0 rounded-full bg-surface-gray-3 px-2 py-0.5 text-xs font-semibold text-ink-gray-6"
-                        >
-                            {{
-                                getColumnCountLabel(
-                                    column.status,
-                                )
-                            }}
-                        </span>
-                    </div>
-
-                    <p
-                        class="mt-1 text-xs text-ink-gray-5"
-                    >
-                        {{
-                            getTotalApplicants(
-                                column.status,
-                            ) === 1
-                                ? __(
-                                      "1 candidate",
-                                  )
-                                : __(
-                                      "{0} candidates",
-                                      [
-                                          getTotalApplicants(
-                                              column.status,
-                                          ),
-                                      ],
-                                  )
-                        }}
-                    </p>
-                </div>
-
-                <!-- ======================================================= -->
-                <!-- Cards                                                     -->
-                <!-- ======================================================= -->
-
-                <div
-                    class="min-h-0 flex-1 space-y-2 overflow-y-auto pr-1"
-                >
-                    <ApplicantCard
-                        v-for="applicant in column.applicants"
-                        :key="applicant.name"
-                        :applicant="applicant"
-                        :status="column.status"
-                        draggable="true"
-                        @dragstart="
-                            onDragStart(
-                                applicant,
-                                column.status,
-                            )
-                        "
-                        @dragend="
-                            onDragEnd
-                        "
-                        @click="
-                            openApplicant(
-                                applicant,
-                            )
-                        "
-                    />
-
-                    <div
-                        v-if="
-                            !column.applicants
-                                .length
-                        "
-                        class="flex min-h-24 items-center justify-center rounded-lg border border-dashed border-outline-gray-2 px-3 py-6 text-center"
-                    >
-                        <p
-                            class="text-xs text-ink-gray-4"
-                        >
-                            {{
-                                isFiltered
-                                    ? __(
-                                          "No matching candidates",
-                                      )
-                                    : __(
-                                          "Drop candidates here",
-                                      )
-                            }}
-                        </p>
-                    </div>
-                </div>
-            </div>
+			<PipelineColumn
+				v-for="column in filteredColumns"
+				:key="column.status"
+				:column="column"
+				:stage="stageLabels[column.status]"
+				:count-label="getColumnCountLabel(column.status)"
+				:total-applicants="getTotalApplicants(column.status)"
+				:is-filtered="isFiltered"
+				:is-drag-over="dragOverStatus === column.status"
+				@drag-over="onDragOver"
+				@drag-leave="onDragLeave"
+				@drop="onDrop"
+				@drag-start="onDragStart"
+				@drag-end="onDragEnd"
+				@open-applicant="openApplicant"
+			/>
         </div>
 
         <!-- =============================================================== -->
