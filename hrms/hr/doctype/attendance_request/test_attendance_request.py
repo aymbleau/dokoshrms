@@ -12,7 +12,7 @@ from hrms.payroll.doctype.salary_slip.test_salary_slip import (
 	make_leave_application,
 )
 from hrms.tests.test_utils import add_date_to_holiday_list, get_first_sunday, get_non_holiday_date
-from hrms.tests.utils import HRMSTestSuite
+from hrms.tests.utils import HRMSTestSuite, get_test_employee_name
 
 
 class TestAttendanceRequest(HRMSTestSuite):
@@ -648,7 +648,7 @@ class TestAttendanceRequest(HRMSTestSuite):
 
 
 def get_employee():
-	return frappe.get_doc("Employee", "_T-Employee-00001")
+	return frappe.get_doc("Employee", get_test_employee_name())
 
 
 def create_attendance_request(**args: dict) -> dict:

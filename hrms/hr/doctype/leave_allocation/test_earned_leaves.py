@@ -1,6 +1,7 @@
 from unittest.mock import patch
 
 import frappe
+from frappe.core.doctype.error_log.error_log import ErrorLog
 from frappe.utils import (
 	add_days,
 	add_months,
@@ -1051,11 +1052,11 @@ class TestLeaveAllocation(HRMSTestSuite):
 		self.assertEqual(total_leaves_allocated, 2)
 		frappe.db.set_value("Leave Type", self.leave_type, "max_leaves_allowed", 2)
 		frappe.flags.current_date = add_months(get_year_start(getdate()), 1)
-		error_logs = frappe.get_all("Error Log", {"reference_doctype": "Leave Allocation"}, limit=0)
+		error_logs = ErrorLog.get_count("Error Log", filters={"reference_doctype": "Leave Allocation"})
 		allocate_earned_leaves()
 		self.assertGreater(
-			len(frappe.get_all("Error Log", {"reference_doctype": "Leave Allocation"}, limit=0)),
-			len(error_logs),
+			ErrorLog.get_count("Error Log", filters={"reference_doctype": "Leave Allocation"}),
+			error_logs,
 		)
 
 	def test_send_email_for_failed_allocations(self):
