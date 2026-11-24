@@ -169,7 +169,7 @@
 						"
 						@drop="handleDrop(employee.name, day.date)"
 					>
-						<div class="flex flex-col space-y-1.5 translate-x-0 translate-y-0">
+						<div class="group flex flex-col space-y-1.5 translate-x-0 translate-y-0">
 							<!-- Holiday -->
 							<div
 								v-if="events.data?.[employee.name]?.[day.date]?.holiday"
@@ -235,11 +235,19 @@
 								@dragenter="dropCell.shift = shift.name"
 								@dragleave="dropCell.shift = ''"
 								:draggable="!props.readOnly"
+								role="button"
+								tabindex="0"
+								:role="props.readOnly ? 'group' : 'button'"
+								:tabindex="props.readOnly ? undefined : 0"
+								:aria-label="!props.readOnly ? __('Edit shift {0} for {1} on {2}', [shift.shift_type, employee.employee_name, dayjs(day.date).format('D MMMM YYYY')]) : undefined"
 								@dragstart="onDragstart($event, shift.name, day.date)"
 								@dragend="onDragend"
+								@keydown.enter.prevent="openShiftAssignment(shift.name, employee.name, day.date)"
+								@keydown.space.prevent="openShiftAssignment(shift.name, employee.name, day.date)"
 								class="rounded border-2 p-2"
 								:class="[
 									!props.readOnly && 'cursor-pointer',
+									'focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-4',
 									shift.status === 'Inactive' && 'border-dashed',
 									dropCell.employee === employee.name &&
 										dropCell.date === day.date &&
@@ -322,13 +330,15 @@
 								variant="outline"
 								icon="lucide-plus"
 								class="border-2 active:bg-[var(--surface-white)] w-full"
-								:class="
+								:aria-label="__('Add shift for {0} on {1}', [employee.employee_name, dayjs(day.date).format('LL')])"
+								:class="[
 									hoveredCell.employee === employee.name &&
 									hoveredCell.date === day.date &&
 									!dropCell.employee
-										? 'visible'
-										: 'invisible'
-								"
+										? 'opacity-100'
+										: 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100',
+									'focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-outline-gray-4',
+								]"
 								@click="
 									shiftAssignment = '';
 									selectedShiftCell = { employee: employee.name, date: day.date };
