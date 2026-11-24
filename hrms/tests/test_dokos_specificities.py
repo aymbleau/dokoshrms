@@ -161,77 +161,36 @@ Employee Self Service
   patch add_leave_type_permission_for_ess must no-op when no user relies on it, instead of
   re-saving every Custom DocPerm of the ESS role  -> HERE (TestEssPatchSkippedWithoutEssUsers)
 
-Job Applicant
-- the web-form default source ("Website Listing") is installed translated (hrms/setup.py,
-  commit f8ce727e5), so it must be looked up and assigned via frappe._() and only if the
-  record exists  -> HERE (TestJobApplicantWebFormSourceDokos)
+Expense Claim
+- ExpenseClaim.set_expense_account() populates the fork-only per-expense-type tax_template
+  via the module-level get_tax_template() helper, and expense_claim.js's "Grand total with
+  tax included" call pulls the tax accounts through the whitelisted
+  get_expense_claim_tax_account() API. Both are dropped wholesale by a port that mirrors
+  upstream's expense_claim.py while their call sites survive (MR !2623 backporting commit
+  41357569a3), producing a NameError on every Expense Claim validate and a dangling frappe.call
+  target  -> HERE (TestExpenseClaimTaxTemplateDokos)
+- ExpenseClaim.validate_employee_scope() stands down on an *existing* claim when
+  `flags.ignore_employee_scope` is set — only by dokosrh `_decide_request()`, after
+  `_assert_can_approve()` authorised a Manager (no write DocPerm) to decide a team member's
+  claim. The upstream port of 46e2ca1245 (MR !2954, can_claim_for_others) dropped the early
+  return while the flag setter survived, so every Manager decision 403'd again
+  -> HERE (TestExpenseClaimDecisionScopeFlagDokos)
+  + hrms/api/test/test_manager_expense_claim_approval.py
+- ExpenseClaim.reverse_gl_entries() cancels by reversing the GL Entries actually posted,
+  one make_reverse_gl_entries() call per accounting_entry_number. The port of upstream
+  commit f7c8e8e4c0 (ft-commit-f7c8e8e4c009e6 / MR !3243) resolved its conflict to
+  upstream's import line and dropped the fork-only make_reverse_gl_entries import:
+  NameError on every Expense Claim cancellation  -> HERE (TestExpenseClaimReverseGLEntriesDokos)
 
-Generated DocType annotations
-- the fork generates the ``# begin: auto-generated types`` DF block for ~170 controllers where
-  upstream ships ~7. The block sits at the top of the class body, right where a backport's
-  conflict hunks land, so "take upstream's class body" deletes it silently (MR !2744 ate the
-  HR Settings and Leave Adjustment blocks)  -> HERE (TestGeneratedDocTypeAnnotationsDokos)
-
-DocType JSON `field_order`
-- `field_order` is a flat list git merges line-by-line, so a field the fork moved and the port
-  also moved is kept *twice* by a clean 3-way merge. Meta.sort_fields does not dedupe: the
-  duplicate breaks its `len(field_order) == len(fields)` fast path and the field is then
-  appended twice, rendering twice on the form (MR !2744 duplicated Leave Control Panel's
-  fork-added `company`)  -> HERE (TestDocTypeFieldOrderIntegrityDokos)
-
-DocType JSON `modified` stamps
-- fork JSONs carry stamps newer than upstream's; taking an upstream file wholesale rolls the
-  stamp backwards, and frappe.modules.import_file falls back to that stamp whenever it has no
-  stored content hash, so the port's own changes can be skipped at migrate time (MR !2744 rolled
-  Leave Encashment and Leave Control Panel back from 2026-08-06 to 2026-07-16)
-  -> HERE (TestDocTypeJsonModifiedNotRolledBackDokos; also covers print_format/ and
-  notification/ JSONs)
-
-Notifications
-- the standard "Training Feedback" notification goes to the trained employees
-  (receiver_by_document_field = employee_emails) and its message links the Training Event
-  through `doc.training_event` (3902ab1bd). Upstream's message uses `message`, `event_link`,
-  `location`... which a Notification never receives, so it renders an empty mail. Release
-  merges resolved with -Xtheirs put the upstream message back (MR !3179)
-  -> HERE (TestTrainingFeedbackNotificationDokos)
-- every standard Notification shipped by hrms carries a body: a non-empty JSON `message` or a
-  non-empty sibling `<name>.html` template. The v5-dev backport of MR !3170 brought only the
-  JSON of the develop-only "Expense Claim Pending Approval" notification (message "", no .html),
-  so v5-dev would have mailed approvers an empty email (MR !3189)
-  -> HERE (TestStandardNotificationsHaveABodyDokos)
-
-PWA frontend translations (frontend/src)
-- translationsPlugin.js exports the bare `__` once, at the end of the module. The fork added
-  that export before upstream did (PR #5224 adds an identical one right after
-  makeTranslationFunction()); replaying the upstream hunk yields two `export const __`
-  declarations and rollup refuses to build the whole PWA
-  -> HERE (TestPwaTranslationBindingDokos) + inline // @dokos in
-  frontend/src/plugins/translationsPlugin.js
-- `__()` is only auto-injected into *templates* (app.config.globalProperties). A port that
-  wraps a string living in a <script setup> block or a plain .js module without also adding
-  `inject("$translate")` / `import { __ }` compiles fine and throws ReferenceError the moment
-  the code path runs (PR #5224 did this in expense_claim/List.vue and salary_slip/Detail.vue)
-  -> HERE (TestPwaTranslationBindingDokos)
-- expense_claim/List.vue status filter must offer every Expense Claim.status option; the fork
-  added "Partially Paid" (7a56d6597) and upstream v16 release merges that predate it drop it
-  again (MR !2793)  -> HERE (TestExpenseClaimPwaStatusFilterDokos) + inline // @dokos in
-  frontend/src/views/expense_claim/List.vue
-
-Salary Slip print formats
-- the Classic / Compact / Detailed print formats show "Total Loan Repayment" (b7bcf900e). An
-  upstream release merge built before that cherry-pick takes the older format_data wholesale
-  and silently drops the row — and rolls the `modified` stamp back, so print_format JSONs are
-  covered by the stamp guard too (MR !2793)
-  -> HERE (TestSalarySlipPrintFormatLoanRepaymentDokos, TestDocTypeJsonModifiedNotRolledBackDokos)
-
-- salary_slip.py re-exports SALARY_COMPONENT_VALUES (imported by test_salary_slip, and so by
-  every test that builds a holiday list); upstream drops it as unused (MR !2793)
-  -> HERE (TestSalarySlipCacheKeyReExportDokos)
-
-- payroll/utils.py keeps its `DocType` / `Extract` query-builder imports, used by the salary
-  register filters (get_conditions) and get_years. The "version-16 into hotfix" release merges
-  replay an older utils.py that lacks them: ruff flags F821, but nothing fails until the
-  report runs (MR !2908)  -> HERE (TestPayrollUtilsQueryBuilderImportsDokos)
+Attendance calendar events (get_events)
+- get_events must not gate on `frappe.db.get_value("Employee", {"user_id": frappe.session.user})`
+  / `if not employee: return []` — dokos disables that upstream restriction because
+  permission filtering is done via the `employees` list built from the query filters (any
+  user permitted to see the records, not only Employee-linked session users, e.g. HR/managers
+  viewing a team calendar). get_events must also add holidays for every employee in that
+  `employees` list, not just the session user's own. A textual port merge (MR !2676 / ft-pr-5088,
+  commit b3144bb28) silently reactivated the gate and collapsed the holiday loop to a single
+  employee  -> HERE (TestAttendanceCalendarEventsDokos)
 
 Payment Entry override (employee_payment_entry.py)
 - get_payment_reference_details and get_reference_details_for_employee must skip
