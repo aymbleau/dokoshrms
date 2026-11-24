@@ -10,7 +10,7 @@ from hrms.api.roster import (
 	insert_shift,
 	update_shift_status_for_date,
 )
-from hrms.api._manager_approval_test_helpers import create_employee_for_user, make_user_with_roles
+from hrms.api.test._manager_approval_test_helpers import create_employee_for_user, make_user_with_roles
 from hrms.tests.utils import HRMSTestSuite
 
 
