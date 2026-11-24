@@ -1,6 +1,7 @@
 from unittest.mock import patch
 
 import frappe
+from frappe.core.doctype.error_log.error_log import ErrorLog
 from frappe.utils import (
 	add_days,
 	add_months,
@@ -1050,11 +1051,12 @@ class TestLeaveAllocation(HRMSTestSuite):
 		self.assertEqual(total_leaves_allocated, 2)
 		frappe.db.set_value("Leave Type", self.leave_type, "max_leaves_allowed", 2)
 		frappe.flags.current_date = add_months(get_year_start(getdate()), 1)
+		error_logs = ErrorLog.get_count("Error Log", filters={"reference_doctype": "Leave Allocation"})
 		allocate_earned_leaves()
-		# @dokos: Error Log is a virtual (SQLite log DB) DocType on dodock develop (frappe #43000) and a
-		# regular table on v5-dev; frappe.get_all goes through the controller on both, frappe.db does not
-		error_log = frappe.get_all("Error Log", filters={"reference_doctype": "Leave Allocation"}, limit=1)
-		self.assertTrue(error_log)
+		self.assertGreater(
+			ErrorLog.get_count("Error Log", filters={"reference_doctype": "Leave Allocation"}),
+			error_logs,
+		)
 
 	def test_send_email_for_failed_allocations(self):
 		frappe.flags.current_date = get_year_start(getdate())

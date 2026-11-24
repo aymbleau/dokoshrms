@@ -8,7 +8,7 @@ from erpnext.setup.doctype.employee.test_employee import make_employee
 
 from hrms.hr.doctype.shift_request.shift_request import OverlappingShiftRequestError
 from hrms.hr.doctype.shift_type.test_shift_type import setup_shift_type
-from hrms.tests.utils import HRMSTestSuite
+from hrms.tests.utils import HRMSTestSuite, get_test_employee_name
 
 
 class TestShiftRequest(HRMSTestSuite):
@@ -19,7 +19,7 @@ class TestShiftRequest(HRMSTestSuite):
 	def test_make_shift_request(self):
 		"Test creation/updation of Shift Assignment from Shift Request."
 		setup_shift_type(shift_type="Day Shift")
-		department = frappe.get_value("Employee", "_T-Employee-00001", "department")
+		department = frappe.get_value("Employee", get_test_employee_name(), "department")
 		set_shift_approver(department)
 		DepartmentApprover = frappe.qb.DocType("Department Approver")
 		approver = (
@@ -51,7 +51,7 @@ class TestShiftRequest(HRMSTestSuite):
 
 	def test_shift_request_approver_perms(self):
 		setup_shift_type(shift_type="Day Shift")
-		employee = frappe.get_doc("Employee", "_T-Employee-00001")
+		employee = frappe.get_doc("Employee", get_test_employee_name())
 		user = "test_approver_perm_emp@example.com"
 		make_employee(user, "_Test Company")
 
@@ -65,7 +65,7 @@ class TestShiftRequest(HRMSTestSuite):
 
 		# check shared doc revoked
 		shift_request.reload()
-		department = frappe.get_value("Employee", "_T-Employee-00001", "department")
+		department = frappe.get_value("Employee", get_test_employee_name(), "department")
 		set_shift_approver(department)
 		DepartmentApprover = frappe.qb.DocType("Department Approver")
 		department_approver = (
@@ -244,7 +244,7 @@ class TestShiftRequest(HRMSTestSuite):
 
 	def test_status_on_discard(self):
 		setup_shift_type(shift_type="Day Shift")
-		employee = frappe.get_doc("Employee", "_T-Employee-00001")
+		employee = frappe.get_doc("Employee", get_test_employee_name())
 		user = "test_approver_emp@example.com"
 		make_employee(user, "_Test Company")
 
@@ -268,13 +268,14 @@ def set_shift_approver(department):
 
 def make_shift_request(
 	approver=None,
-	employee="_T-Employee-00001",
+	employee=None,
 	employee_name="_Test Employee",
 	status="Approved",
 	from_date=None,
 	to_date=None,
 	do_not_submit=0,
 ):
+	employee = employee or get_test_employee_name()
 	from_date = from_date or nowdate()
 	to_date = to_date or add_days(nowdate(), 10)
 	approver = approver or frappe.db.get_value("Employee", employee, "shift_request_approver")

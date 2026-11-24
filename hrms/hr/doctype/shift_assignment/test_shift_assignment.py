@@ -19,13 +19,13 @@ from hrms.hr.doctype.shift_assignment.shift_assignment import (
 )
 from hrms.hr.doctype.shift_type.test_shift_type import make_shift_assignment, setup_shift_type
 from hrms.payroll.doctype.salary_component.test_salary_component import create_salary_component
-from hrms.tests.utils import HRMSTestSuite
+from hrms.tests.utils import HRMSTestSuite, get_test_employee_name
 
 
 class TestShiftAssignment(HRMSTestSuite):
 	def test_overlapping_for_ongoing_shift(self):
 		shift = "Day Shift"
-		employee = "_T-Employee-00001"
+		employee = get_test_employee_name()
 		date = nowdate()
 		frappe.db.set_single_value("HR Settings", "allow_multiple_shift_assignments", 1)
 		# shift should be Ongoing if Only start_date is present and status = Active
@@ -40,7 +40,7 @@ class TestShiftAssignment(HRMSTestSuite):
 		self.assertRaises(OverlappingShiftError, overlapping_shift.save)
 
 	def test_multiple_shift_assignments_for_same_date(self):
-		employee = "_T-Employee-00001"
+		employee = get_test_employee_name()
 		date = nowdate()
 
 		setup_shift_type(shift_type="Day Shift")
@@ -56,7 +56,7 @@ class TestShiftAssignment(HRMSTestSuite):
 
 	def test_overlapping_for_fixed_period_shift(self):
 		shift = "Day Shift"
-		employee = "_T-Employee-00001"
+		employee = get_test_employee_name()
 		date = nowdate()
 
 		setup_shift_type(shift_type=shift)
