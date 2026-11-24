@@ -51,6 +51,7 @@ declare module 'vue' {
     ExpensePaymentButton: typeof import('./src/components/expenses/ExpensePaymentButton.vue')['default']
     HRDashboard: typeof import('./src/components/dashboard/HRDashboard.vue')['default']
     InterviewDetail: typeof import('./src/components/interview/InterviewDetail.vue')['default']
+    InterviewFeedbackForm: typeof import('./src/components/interview/InterviewFeedbackForm.vue')['default']
     JobOpeningDialog: typeof import('./src/components/recruitment/JobOpeningDialog.vue')['default']
     JobOpeningsBoard: typeof import('./src/components/recruitment/JobOpeningsBoard.vue')['default']
     LeaveCalendar: typeof import('./src/components/leave/LeaveCalendar.vue')['default']

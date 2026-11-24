@@ -19,7 +19,7 @@ import {
 import AppBackButton from "@/components/AppBackButton.vue";
 import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
-import RatingInput from "@/components/interview/RatingInput.vue";
+import InterviewFeedbackForm from "@/components/interview/InterviewFeedbackForm.vue";
 import { session } from "@/data/session";
 import { recordRoute } from "@/utils/recordRoute";
 import { formatDate, getInitials } from "@/utils/format";
@@ -725,49 +725,19 @@ const duration = computed(() =>
 							</div>
 						</div>
 
-						<!-- Feedback form -->
-						<div
-							v-if="showFeedbackForm"
-							id="feedback-form"
-							class="mt-4 rounded-lg border border-outline-gray-2 bg-surface-gray-1 p-4"
-						>
-						<h5 class="mb-3 text-sm font-medium text-ink-gray-8">
-							{{ editMode ? __("Edit your feedback") : __("Submit your feedback") }}
-						</h5>
-							<div v-if="skillSetResource.loading" class="text-sm text-ink-gray-5">
-							{{ __("Loading…") }}
-							</div>
-							<div v-else class="space-y-3">
-								<div
-									v-for="row in skills"
-									:key="row.skill"
-									class="flex items-center justify-between gap-3"
-								>
-									<span class="text-sm text-ink-gray-8">{{ row.skill }}</span>
-									<RatingInput v-model="row.rating" />
-								</div>
-								<FormControl
-									v-model="result"
-									type="select"
-									:label="__('Result')"
-									:options="[
-										{ label: '', value: '' },
-										{ label: __('Cleared'), value: 'Cleared' },
-										{ label: __('Rejected'), value: 'Rejected' },
-									]"
-									required
-								/>
-								<FormControl v-model="feedbackText" type="textarea" :label="__('Feedback')" />
-								<Button
-									variant="solid"
-									:loading="submitFeedback.loading"
-									:disabled="!canSubmit"
-									@click="submit"
-								>
-									{{ editMode ? __("Update feedback") : __("Submit feedback") }}
-								</Button>
-							</div>
-						</div>
+						<InterviewFeedbackForm
+							:visible="showFeedbackForm"
+							:editing="editMode"
+							:skill-set-loading="skillSetResource.loading"
+							:skills="skills"
+							:result="result"
+							:feedback-text="feedbackText"
+							:submitting="submitFeedback.loading"
+							:can-submit="canSubmit"
+							@update:result="result = $event"
+							@update:feedback-text="feedbackText = $event"
+							@submit="submit"
+						/>
 					</div>
 
 					<!-- Stepper -->
