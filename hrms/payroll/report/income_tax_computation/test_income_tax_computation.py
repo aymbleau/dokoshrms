@@ -177,7 +177,7 @@ class TestIncomeTaxComputation(HRMSTestSuite):
 		self.assertNotIn(employee, employees_in_report)
 
 	def test_get_report_for_all_employees(self):
-		frappe.db.delete("Employee")
+		frappe.db.delete("Employee", {"name": self.employee})
 		users = [
 			{"email": "test_itrc1@example.com", "args": {"status": "Active"}},
 			{"email": "test_itrc2@example.com", "args": {"status": "Inactive"}},
