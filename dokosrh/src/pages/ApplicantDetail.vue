@@ -21,6 +21,7 @@ import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import RecordComments from "@/components/record/RecordComments.vue";
 import { detailRoute } from "@/utils/recordRoute";
+import { getInitials } from "@/utils/format";
 
 const route = useRoute();
 const router = useRouter();
@@ -599,19 +600,6 @@ function onDocumentUploadError(error) {
 /* Helpers                                                                    */
 /* -------------------------------------------------------------------------- */
 
-function initials(name) {
-	if (!name) {
-		return "?";
-	}
-
-	return name
-		.split(" ")
-		.map((part) => part[0])
-		.slice(0, 2)
-		.join("")
-		.toUpperCase();
-}
-
 function formatWhen(value) {
 	if (!value) {
 		return "";
@@ -731,7 +719,7 @@ function openInterview(interview) {
 						<div
 							class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-surface-gray-2 text-lg font-semibold text-ink-gray-8"
 						>
-							{{ initials(applicant.data.applicant_name) }}
+								{{ getInitials(applicant.data.applicant_name, "?") }}
 						</div>
 
 						<div>

@@ -1,5 +1,5 @@
 <script setup>
-import { userLocale } from "@/utils/format";
+import { getInitials, userLocale } from "@/utils/format";
 import { BBadge } from "dokos-ui";
 import { statusTheme } from "@/data/statusColors";
 import {
@@ -19,18 +19,6 @@ const props = defineProps({
 		required: true,
 	},
 });
-
-function initials(name) {
-	return (
-		name
-			?.split(" ")
-			.filter(Boolean)
-			.map((n) => n[0])
-			.join("")
-			.substring(0, 2)
-			.toUpperCase() || "?"
-	);
-}
 
 function formatDate(date) {
 	if (!date) return "";
@@ -79,7 +67,7 @@ function interviewStatusLabel(status) {
 		<div class="flex items-start gap-3">
 			<div
 				class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-gray-2 text-sm font-semibold text-ink-gray-7">
-				{{ initials(applicant.applicant_name) }}
+				{{ getInitials(applicant.applicant_name, "?") }}
 			</div>
 
 			<div class="min-w-0 flex-1">
