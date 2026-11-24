@@ -20,6 +20,7 @@ declare module 'vue' {
     AppKpiCard: typeof import('./src/components/cards/AppKpiCard.vue')['default']
     AppKpiGrid: typeof import('./src/components/cards/AppKpiGrid.vue')['default']
     ApplicantCard: typeof import('./src/components/recruitment/ApplicantCard.vue')['default']
+    ApplicantDocumentsPanel: typeof import('./src/components/applicant/ApplicantDocumentsPanel.vue')['default']
     ApprovalsList: typeof import('./src/components/approvals/ApprovalsList.vue')['default']
     AppSidebar: typeof import('./src/components/AppSidebar.vue')['default']
     AppSidebarGroup: typeof import('./src/components/AppSidebarGroup.vue')['default']
