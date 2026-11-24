@@ -30,7 +30,7 @@ from frappe.exceptions import PermissionError as FrappePermissionError
 
 from hrms.api.dokosrh import approve_request, get_approvals_inbox, reject_request
 from hrms.hr.doctype.leave_application.test_leave_application import make_allocation_record
-from hrms.api.test._manager_approval_test_helpers import create_employee_for_user, make_user_with_roles
+from hrms.api._manager_approval_test_helpers import create_employee_for_user, make_user_with_roles
 from hrms.tests.utils import HRMSTestSuite
 
 LEAVE_TYPE = "_Test Leave Type"
