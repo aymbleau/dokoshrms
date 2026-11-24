@@ -25,7 +25,7 @@ from hrms.api.dokosrh import (
 	get_expense_claim_lines,
 	update_expense_claim_ex,
 )
-from hrms.api._expense_claim_test_helpers import _employee, _line, _user, company_name
+from hrms.api.test._expense_claim_test_helpers import _employee, _line, _user, company_name
 from hrms.tests.test_utils import ensure_expense_claim_setup
 
 PNG = base64.b64decode(
