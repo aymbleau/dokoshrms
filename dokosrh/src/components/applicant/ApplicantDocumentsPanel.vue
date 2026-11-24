@@ -162,7 +162,7 @@ function documentBadgeTheme(document) {
 			<div class="space-y-5">
 				<FormControl type="select" :label="_('Document type')" v-model="selectedDocumentType" :options="documentTypes" />
 				<div><label class="mb-2 block text-sm font-medium text-ink-gray-8">{{ _("File") }}</label>
-					<FileUploader :upload-args="{ doctype: 'Job Applicant', docname: applicantName, private: true }" @success="onDocumentUploaded" @failure="onDocumentUploadError">
+					<FileUploader doctype="Job Applicant" :docname="applicantName" :private="true" @success="onDocumentUploaded" @failure="onDocumentUploadError">
 						<template #default="{ progress, uploading, openFileSelector }"><Button variant="subtle" :loading="uploading" @click="openFileSelector"><template #prefix><Upload class="h-4 w-4" /></template>{{ uploading ? `${_("Uploading…")} ${progress}%` : _("Choose a file") }}</Button></template>
 					</FileUploader>
 				</div>
