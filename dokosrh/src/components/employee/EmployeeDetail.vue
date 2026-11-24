@@ -14,7 +14,7 @@
 import { computed, reactive, ref, watch } from "vue";
 import { Button, createListResource, createResource, Dialog, Dropdown, toast } from "frappe-ui";
 import { ExternalLink, MoreVertical } from "lucide-vue-next";
-import { BAvatar, BBadge } from "dokos-ui";
+import { BAvatar, BBadge, BButton } from "dokos-ui";
 import AppBackButton from "@/components/AppBackButton.vue";
 import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
@@ -23,6 +23,7 @@ import EmployeeActivitySidebar from "@/components/employee/EmployeeActivitySideb
 import LeaveRequestDialog from "@/components/leave/LeaveRequestDialog.vue";
 import { employeeFile, cachedTab, fetchEmployeeFile, fetchEmployeeTab } from "@/data/employeeFile";
 import { makeEmployeeUserRoles, setEmployeeUserRoles } from "@/data/employeeRoles";
+import { openProfileSettings } from "@/data/profileSettings";
 import { session } from "@/data/session";
 import { detailRoute, hasDetailPage, recordRoute } from "@/utils/recordRoute";
 import { formatDate, formatDateRange, formatNumber } from "@/utils/format";
@@ -468,6 +469,14 @@ async function saveRoles() {
 					</div>
 				</div>
 				<div class="flex shrink-0 items-center gap-2">
+					<BButton
+						v-if="isSelf"
+						variant="subtle"
+						leading-icon="lucide-pencil"
+						@click="openProfileSettings"
+					>
+						{{ __("Edit my details") }}
+					</BButton>
 					<Button
 						v-if="isSelf"
 						variant="solid"
