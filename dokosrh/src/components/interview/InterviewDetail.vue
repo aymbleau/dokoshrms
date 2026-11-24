@@ -963,7 +963,7 @@ function initialsOf(name) {
 									<ExternalLink class="h-3 w-3" aria-hidden="true" />
 								</a>
 								<router-link
-									:to="{ name: 'ApplicantDetail', params: { name: values.job_applicant } }"
+									:to="recordRoute('Job Applicant', values.job_applicant)"
 									class="inline-flex items-center gap-1 text-sm text-ink-blue-5 hover:underline"
 								>
 									{{ __("All documents") }}

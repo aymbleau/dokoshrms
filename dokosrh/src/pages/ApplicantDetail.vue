@@ -695,12 +695,7 @@ function openOnboarding() {
 		return;
 	}
 
-	router.push({
-		name: "OnboardingDetail",
-		params: {
-			name: currentOnboarding.value.name,
-		},
-	});
+	router.push(detailRoute("Employee Onboarding", currentOnboarding.value.name));
 }
 
 function openInterview(interview) {
