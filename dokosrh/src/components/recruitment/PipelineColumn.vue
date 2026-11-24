@@ -8,16 +8,21 @@ defineProps({
 	totalApplicants: { type: Number, required: true },
 	isFiltered: { type: Boolean, default: false },
 	isDragOver: { type: Boolean, default: false },
+	moveTargets: { type: Array, default: () => [] },
 });
 
-defineEmits([
+const emit = defineEmits([
 	"drag-over",
 	"drag-leave",
 	"drop",
 	"drag-start",
 	"drag-end",
-	"open-applicant",
+	"move-applicant",
 ]);
+
+function forwardMove(...args) {
+	emit("move-applicant", ...args);
+}
 </script>
 
 <template>
@@ -31,7 +36,7 @@ defineEmits([
 		"
 		@dragover.prevent="$emit('drag-over', column.status)"
 		@dragleave="$emit('drag-leave', column.status)"
-		@drop.prevent="$emit('drop', column.status)"
+		@drop.prevent="$emit('drop', column.status, stage.label || column.status)"
 	>
 		<div class="mb-3 shrink-0 border-b border-outline-gray-2 px-1 pb-3">
 			<div class="flex items-center justify-between gap-2">
@@ -69,10 +74,12 @@ defineEmits([
 				:key="applicant.name"
 				:applicant="applicant"
 				:status="column.status"
+				:status-label="stage.label || column.status"
+				:move-targets="moveTargets"
 				draggable="true"
 				@dragstart="$emit('drag-start', applicant, column.status)"
 				@dragend="$emit('drag-end')"
-				@click="$emit('open-applicant', applicant)"
+				@move-applicant="forwardMove"
 			/>
 
 			<div
