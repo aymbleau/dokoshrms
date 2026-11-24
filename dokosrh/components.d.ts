@@ -29,7 +29,6 @@ declare module 'vue' {
     AreaDashboard: typeof import('./src/components/area/AreaDashboard.vue')['default']
     AreaInternalSidebar: typeof import('./src/components/area/AreaInternalSidebar.vue')['default']
     AreaPage: typeof import('./src/components/area/AreaPage.vue')['default']
-    AreaSummaryRow: typeof import('./src/components/area/AreaSummaryRow.vue')['default']
     AttendanceCalendar: typeof import('./src/components/attendance/AttendanceCalendar.vue')['default']
     AttendanceRequestDialog: typeof import('./src/components/attendance/AttendanceRequestDialog.vue')['default']
     AttendanceToolDialog: typeof import('./src/components/attendance/AttendanceToolDialog.vue')['default']
