@@ -38,6 +38,7 @@ declare module 'vue' {
     ConfigPanel: typeof import('./src/components/config/ConfigPanel.vue')['default']
     DocumentComplianceOverview: typeof import('./src/components/people/DocumentComplianceOverview.vue')['default']
     EmployeeActivitySidebar: typeof import('./src/components/employee/EmployeeActivitySidebar.vue')['default']
+    EmployeeContextSidebar: typeof import('./src/components/employee/EmployeeContextSidebar.vue')['default']
     EmployeeDashboard: typeof import('./src/components/dashboard/EmployeeDashboard.vue')['default']
     EmployeeDetail: typeof import('./src/components/employee/EmployeeDetail.vue')['default']
     EmployeeDialog: typeof import('./src/components/people/EmployeeDialog.vue')['default']
