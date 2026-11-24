@@ -1,5 +1,5 @@
 """
-FE-14 — France leave regression suite.
+France leave regression tests.
 
 Covers the three tickets that stayed open in the FE-15 audit:
 
