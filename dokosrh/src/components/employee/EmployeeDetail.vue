@@ -25,7 +25,7 @@ import { employeeFile, cachedTab, fetchEmployeeFile, fetchEmployeeTab } from "@/
 import { makeEmployeeUserRoles, setEmployeeUserRoles } from "@/data/employeeRoles";
 import { session } from "@/data/session";
 import { detailRoute, hasDetailPage, recordRoute } from "@/utils/recordRoute";
-import { formatDate, formatDateRange, formatNumber } from "@/utils/format";
+import { formatDate, formatDateRange, formatNumber, getInitials } from "@/utils/format";
 import { errorMessage } from "@/utils/errors";
 import dayjs from "@/utils/dayjs";
 
@@ -54,16 +54,7 @@ const companyEmail = computed(() => props.values?.company_email || "");
 const personalEmail = computed(() => props.values?.personal_email || "");
 const cellNumber = computed(() => props.values?.cell_number || "");
 
-const initials = computed(() => {
-	const name = employeeName.value;
-	if (!name) return "";
-	return name
-		.split(" ")
-		.map((p) => p[0])
-		.join("")
-		.toUpperCase()
-		.slice(0, 2);
-});
+const initials = computed(() => getInitials(employeeName.value));
 
 const isHR = computed(() => session.isHR);
 // apply_leave files for the SESSION user only, so self-service actions are

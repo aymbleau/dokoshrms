@@ -22,7 +22,7 @@ import StatusBadge from "@/components/StatusBadge.vue";
 import RatingInput from "@/components/interview/RatingInput.vue";
 import { session } from "@/data/session";
 import { recordRoute } from "@/utils/recordRoute";
-import { formatDate } from "@/utils/format";
+import { formatDate, getInitials } from "@/utils/format";
 import { errorMessage } from "@/utils/errors";
 
 const props = defineProps({
@@ -51,16 +51,7 @@ const candidateResource = createListResource({
 const candidate = computed(() => candidateResource.data?.[0] || null);
 const candidateName = computed(() => candidate.value?.applicant_name || "");
 const candidateEmail = computed(() => candidate.value?.email_id || "");
-const initials = computed(() => {
-	const name = candidateName.value;
-	if (!name) return "";
-	return name
-		.split(" ")
-		.map((p) => p[0])
-		.join("")
-		.toUpperCase()
-		.slice(0, 2);
-});
+const initials = computed(() => getInitials(candidateName.value));
 
 const isHR = computed(() => session.isHR);
 
@@ -518,15 +509,6 @@ const duration = computed(() =>
 	computeDuration(props.values?.from_time, props.values?.to_time),
 );
 
-function initialsOf(name) {
-	if (!name) return "";
-	return name
-		.split(" ")
-		.map((p) => p[0])
-		.join("")
-		.toUpperCase()
-		.slice(0, 2);
-}
 </script>
 
 <template>
@@ -685,7 +667,7 @@ function initialsOf(name) {
 								:key="iv.user"
 								class="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
 							>
-								<BAvatar :label="initialsOf(iv.reviewer_name)" size="md" />
+								<BAvatar :label="getInitials(iv.reviewer_name)" size="md" />
 								<div class="min-w-0 flex-1">
 									<div class="flex flex-wrap items-center justify-between gap-2">
 										<div>

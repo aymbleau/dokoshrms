@@ -8,6 +8,7 @@ import ProfileSettingsDialog from "@/components/profile/ProfileSettingsDialog.vu
 import SectionCard from "@/components/SectionCard.vue";
 import { employeeResource, session, userResource } from "@/data/session";
 import { profileSettings } from "@/data/profileSettings";
+import { getInitials } from "@/utils/format";
 
 const showEditDialog = ref(false);
 const loading = ref(true);
@@ -83,14 +84,7 @@ const avatarImage = computed(
   () => getFieldValue(getUserField("user_image")) || null,
 );
 
-const initials = computed(() => {
-  const parts = fullName.value
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2);
-
-  return parts.map((part) => part.charAt(0).toUpperCase()).join("") || "?";
-});
+const initials = computed(() => getInitials(fullName.value, "?"));
 
 const designation = computed(() => {
   const field = getEmployeeField("designation");
