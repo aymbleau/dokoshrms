@@ -60,6 +60,7 @@ declare module 'vue' {
     MonthView: typeof import('./src/components/roster/MonthView.vue')['default']
     MonthViewHeader: typeof import('./src/components/roster/MonthViewHeader.vue')['default']
     MonthViewTable: typeof import('./src/components/roster/MonthViewTable.vue')['default']
+    MoveShiftDialog: typeof import('./src/components/roster/MoveShiftDialog.vue')['default']
     OnboardingBoard: typeof import('./src/components/recruitment/OnboardingBoard.vue')['default']
     OnboardingCard: typeof import('./src/components/onboarding/OnboardingCard.vue')['default']
     OnboardingDashboardWidget: typeof import('./src/components/onboarding/OnboardingDashboardWidget.vue')['default']
