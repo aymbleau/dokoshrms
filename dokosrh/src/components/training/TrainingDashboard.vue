@@ -225,13 +225,7 @@ const reload = () => {
 
 			<AppCard
 				v-if="featuredEvent"
-				class="!bg-[var(--surface-white)] cursor-pointer overflow-hidden !rounded-2xl transition hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
-				role="button"
-				tabindex="0"
-				:aria-label="__('Open session {0}', [featuredEvent.event_name])"
-				@click="openTrainingEvent(featuredEvent)"
-				@keydown.enter.prevent="openTrainingEvent(featuredEvent)"
-				@keydown.space.prevent="openTrainingEvent(featuredEvent)"
+				class="!bg-[var(--surface-white)] overflow-hidden !rounded-2xl"
 			>
 				<div class="border-b border-outline-gray-1 px-5 py-4 sm:px-6">
 					<div class="flex items-center justify-between gap-3">
@@ -486,13 +480,6 @@ const reload = () => {
 
 					<StatusBadge :status="request.status" doctype="Training Request" />
 
-					<Button
-						appearance="minimal"
-						size="sm"
-						@click.stop="openTrainingRequest(request)"
-					>
-									<AppIcon name="arrow-right" class="h-4 w-4" />
-					</Button>
 				</div>
 			</div>
 
@@ -577,13 +564,7 @@ const reload = () => {
 			<!-- BUDGET -->
 
 			<AppCard
-				class="!bg-[var(--surface-white)] cursor-pointer overflow-hidden !rounded-2xl transition hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
-				role="button"
-				tabindex="0"
-				:aria-label="__('Open training plans and budgets')"
-				@click="openTab('plans')"
-				@keydown.enter.prevent="openTab('plans')"
-				@keydown.space.prevent="openTab('plans')"
+				class="!bg-[var(--surface-white)] overflow-hidden !rounded-2xl"
 			>
 				<div class="border-b border-outline-gray-1 px-5 py-4">
 					<p class="text-xs font-semibold uppercase tracking-wider text-ink-gray-5">
