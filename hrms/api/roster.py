@@ -326,6 +326,8 @@ def update_shift_status_for_date(assignment: str, date: str, status: str) -> Non
 
 	if doc.end_date and getdate(doc.start_date) == date == getdate(doc.end_date):
 		doc.status = status
+		if _is_manager_acting_in_scope(doc.employee):
+			doc.flags.ignore_permissions = True
 		doc.save()
 		return
 
@@ -355,7 +357,9 @@ def break_shift(assignment: str | ShiftAssignment, date: str) -> None:
 		assignment = frappe.get_doc("Shift Assignment", assignment)
 
 	frappe.has_permission("Employee", "read", assignment.employee, throw=True)
-	assignment.check_permission("write")
+	_assert_can_manage_shift("write", assignment.employee, assignment.name)
+	if _is_manager_acting_in_scope(assignment.employee):
+		assignment.flags.ignore_permissions = True
 
 	if assignment.end_date and date_diff(assignment.end_date, date) < 0:
 		frappe.throw(_("Cannot break shift after end date"))

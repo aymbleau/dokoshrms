@@ -216,6 +216,7 @@ doc_events = {
 			# @dokos: Holiday List Assignment is a fork-only doctype; keeping this handler
 			# wired is what turns Company.default_holiday_list into an actual assignment.
 			"hrms.overrides.company.sync_default_holiday_list_assignment",
+			"hrms.overrides.company.add_expense_claim_journal_rule",  # @dokos
 		],
 		"on_trash": "hrms.overrides.company.handle_linked_docs",
 	},

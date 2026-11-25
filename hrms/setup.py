@@ -30,9 +30,18 @@ def after_install():
 	run_post_install_patches()
 	create_custom_role("Manager")
 	add_default_hr_permissions()
+	add_expense_claim_journal_rules()  # @dokos
 
 	if is_new_hr_site():
 		set_hrms_as_default_app()
+
+
+def add_expense_claim_journal_rules():  # @dokos
+	"""Companies created before HRMS was installed have no Expense Claim journal rule."""
+	from hrms.overrides.company import add_expense_claim_journal_rule
+
+	for company in frappe.get_all("Company", pluck="name"):
+		add_expense_claim_journal_rule(company)
 
 
 def before_uninstall():
