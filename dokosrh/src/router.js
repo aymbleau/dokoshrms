@@ -104,9 +104,10 @@ const routes = [
 	{
 		// Employee file. Authorisation is enforced server-side by
 		// get_employee_file / get_employee_file_tab.
+		// Keep the legacy URL working while routing to the canonical record page.
 		path: "/directory/:employee/:tab?",
 		name: "EmployeeDetail",
-		component: () => import("@/pages/EmployeeDetail.vue"),
+		redirect: (to) => ({ name: "Record", params: { slug: "employee", name: to.params.employee } }),
 		meta: { title: "Employee" },
 	},
 
@@ -115,15 +116,20 @@ const routes = [
 	// ---------------------------------------------------------------------------
 
 	{
-		path: "/recruitment/onboarding/:name",
-		// Onboarding moved from Lifecycle to Recruitment: keep old links working.
-		alias: ["/lifecycle/onboarding/:name", "/onboarding/:name"],
+		// Canonical onboarding URL. The former Recruitment/Lifecycle paths below
+		// redirect here so every onboarding link reaches the same page.
+		path: "/r/employee-onboarding/:name",
 		name: "OnboardingDetail",
 		component: () => import("@/pages/OnboardingDetail.vue"),
 		meta: {
 			title: "Onboarding",
 			requiresHR: true,
 		},
+	},
+	{
+		path: "/recruitment/onboarding/:name",
+		alias: ["/lifecycle/onboarding/:name", "/onboarding/:name"],
+		redirect: (to) => ({ name: "OnboardingDetail", params: { name: to.params.name } }),
 	},
 
 	{
@@ -134,22 +140,27 @@ const routes = [
 	},
 
 	{
-		// Generic record page.
-		// The slug is the doctype slug, not the raw doctype name.
-		path: "/r/:slug/:name",
-		name: "Record",
-		component: () => import("@/pages/RecordPage.vue"),
-		meta: { title: "Record" },
-	},
-
-	{
-		path: "/recruitment/applicants/:name",
+		// The applicant workflow has its own richer page; match this explicit path
+		// before the generic /r/:slug/:name route.
+		path: "/r/job-applicant/:name",
 		name: "ApplicantDetail",
 		component: () => import("@/pages/ApplicantDetail.vue"),
 		meta: {
 			title: "Applicant",
 			requiresHR: true,
 		},
+	},
+	{
+		path: "/recruitment/applicants/:name",
+		redirect: (to) => ({ name: "ApplicantDetail", params: { name: to.params.name } }),
+	},
+	{
+		// Generic record page.
+		// The slug is the doctype slug, not the raw doctype name.
+		path: "/r/:slug/:name",
+		name: "Record",
+		component: () => import("@/pages/RecordPage.vue"),
+		meta: { title: "Record" },
 	},
 
 	// ---------------------------------------------------------------------------

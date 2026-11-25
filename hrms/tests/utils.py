@@ -5,6 +5,16 @@ from erpnext.accounts.utils import get_fiscal_year
 from erpnext.tests.utils import ERPNextTestSuite
 
 
+def get_test_employee_name(first_name: str = "_Test Employee") -> str:
+	"""Resolve a standard test employee without relying on its naming-series number."""
+	employee = frappe.db.get_value(
+		"Employee", {"first_name": first_name, "company": "_Test Company"}, "name"
+	)
+	if not employee:
+		frappe.throw(f"Missing standard test Employee: {first_name}")
+	return employee
+
+
 class BootStrapTestData:
 	def __init__(self):
 		frappe.flags.country = "India"
@@ -203,11 +213,13 @@ class BootStrapTestData:
 	def make_leave_allocations(self):
 		"""Create test leave applications"""
 		# Create test leave applications here
+		employee_1 = get_test_employee_name("_Test Employee")
+		employee_2 = get_test_employee_name("_Test Employee 1")
 		records = [
 			{
 				"docstatus": 1,
 				"doctype": "Leave Allocation",
-				"employee": "_T-Employee-00001",
+				"employee": employee_1,
 				"from_date": "2013-01-01",
 				"to_date": "2019-12-31",
 				"leave_type": "_Test Leave Type",
@@ -216,7 +228,7 @@ class BootStrapTestData:
 			{
 				"docstatus": 1,
 				"doctype": "Leave Allocation",
-				"employee": "_T-Employee-00002",
+				"employee": employee_2,
 				"from_date": "2013-01-01",
 				"to_date": "2013-12-31",
 				"leave_type": "_Test Leave Type",
@@ -226,11 +238,13 @@ class BootStrapTestData:
 		self.make_records(["employee", "from_date", "to_date"], records)
 
 	def make_leave_applications(self):
+		employee_1 = get_test_employee_name("_Test Employee")
+		employee_2 = get_test_employee_name("_Test Employee 1")
 		records = [
 			{
 				"company": "_Test Company",
 				"doctype": "Leave Application",
-				"employee": "_T-Employee-00001",
+				"employee": employee_1,
 				"from_date": "2013-05-01",
 				"description": "_Test Reason",
 				"leave_type": "_Test Leave Type",
@@ -241,7 +255,7 @@ class BootStrapTestData:
 			{
 				"company": "_Test Company",
 				"doctype": "Leave Application",
-				"employee": "_T-Employee-00002",
+				"employee": employee_2,
 				"from_date": "2013-05-01",
 				"description": "_Test Reason",
 				"leave_type": "_Test Leave Type",
@@ -252,7 +266,7 @@ class BootStrapTestData:
 			{
 				"company": "_Test Company",
 				"doctype": "Leave Application",
-				"employee": "_T-Employee-00001",
+				"employee": employee_1,
 				"from_date": "2013-01-15",
 				"description": "_Test Reason",
 				"leave_type": "_Test Leave Type LWP",

@@ -27,14 +27,18 @@ class TestAppraisalOverview(HRMSTestSuite):
 		consultant.appraisal_template = create_appraisal_template("Consultant").name
 		consultant.save()
 
-		self.employee1 = make_employee("employee1@example.com", company=self.company, designation="Engineer")
-		self.employee2 = make_employee(
-			"employee3@example.com", company=self.company, designation="Consultant"
+		self.employee1 = make_employee(
+			"appraisal_overview_employee1@example.com", company=self.company, designation="Engineer"
 		)
-		self.reviewer = make_employee("reviewer@example.com", company=self.company, designation="Engineer")
+		self.employee2 = make_employee(
+			"appraisal_overview_employee2@example.com", company=self.company, designation="Consultant"
+		)
+		self.reviewer = make_employee(
+			"appraisal_overview_reviewer@example.com", company=self.company, designation="Engineer"
+		)
 
 	def test_appraisal_overview(self):
-		cycle = create_appraisal_cycle(kra_evaluation_method="Manual Rating")
+		cycle = create_appraisal_cycle(company=self.company, kra_evaluation_method="Manual Rating")
 		cycle.create_appraisals()
 
 		appraisal = frappe.get_doc("Appraisal", {"employee": self.employee1})
@@ -62,7 +66,7 @@ class TestAppraisalOverview(HRMSTestSuite):
 		self.assertEqual(next(row for row in data if row.employee == self.employee1), expected_data)
 
 	def test_appraisal_filters(self):
-		cycle = create_appraisal_cycle(kra_evaluation_method="Manual Rating")
+		cycle = create_appraisal_cycle(company=self.company, kra_evaluation_method="Manual Rating")
 		cycle.create_appraisals()
 
 		report = execute({"designation": "Consultant", "appraisal_cycle": cycle.name})
@@ -72,7 +76,7 @@ class TestAppraisalOverview(HRMSTestSuite):
 		self.assertEqual(data[0].employee, self.employee2)
 
 	def test_feedback_counts(self):
-		cycle = create_appraisal_cycle(kra_evaluation_method="Manual Rating")
+		cycle = create_appraisal_cycle(company=self.company, kra_evaluation_method="Manual Rating")
 		cycle.create_appraisals()
 		appraisals = dict(
 			frappe.get_all(

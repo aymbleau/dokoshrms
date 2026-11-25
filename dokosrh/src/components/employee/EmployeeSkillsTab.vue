@@ -3,6 +3,7 @@ import { computed, watch } from "vue";
 import { createListResource } from "frappe-ui";
 import { BAvatar } from "dokos-ui";
 import { recordRoute } from "@/utils/recordRoute";
+import { getInitials } from "@/utils/format";
 
 const props = defineProps({
 	// EmployeeDetail path: payload from the employee-file tab + employee ID.
@@ -44,16 +45,7 @@ const empDepartment = computed(() => employeeInfo.data?.[0]?.department || "");
 const empImage = computed(() => employeeInfo.data?.[0]?.image || "");
 const jobProfile = computed(() => employeeInfo.data?.[0]?.job_profile || "");
 
-const initials = computed(() => {
-	const name = employeeName.value;
-	if (!name) return "";
-	return name
-		.split(" ")
-		.map((p) => p[0])
-		.join("")
-		.toUpperCase()
-		.slice(0, 2);
-});
+const initials = computed(() => getInitials(employeeName.value));
 
 // ── Skills ───────────────────────────────────────────────────────────────────
 // RecordPage: rows come from the `employee_skills` child table descriptor.

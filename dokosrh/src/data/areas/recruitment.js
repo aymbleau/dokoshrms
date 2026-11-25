@@ -6,6 +6,7 @@
 
 import { createResource } from "frappe-ui";
 import JobOpeningDialog from "@/components/recruitment/JobOpeningDialog.vue";
+import { detailRoute } from "@/utils/recordRoute";
 
 const recruitmentSummary = createResource({
 	url: "hrms.api.dokosrh.get_recruitment_summary",
@@ -196,12 +197,7 @@ export const recruitmentArea = {
 
 				newLabel: __("New applicant"),
 
-				getRowRoute: (row) => ({
-					name: "ApplicantDetail",
-					params: {
-						name: row.name,
-					},
-				}),
+				getRowRoute: (row) => detailRoute("Job Applicant", row.name),
 
 				columns: [
 					{
@@ -234,7 +230,7 @@ export const recruitmentArea = {
 				orderBy: "creation desc",
 				statusField: "boarding_status",
 				newLabel: __("New onboarding"),
-				getRowRoute: (row) => ({ name: "OnboardingDetail", params: { name: row.name } }),
+				getRowRoute: (row) => detailRoute("Employee Onboarding", row.name),
 				columns: [
 					{ key: "employee_name", label: __("Employee") },
 					{ key: "job_applicant", label: __("Applicant") },

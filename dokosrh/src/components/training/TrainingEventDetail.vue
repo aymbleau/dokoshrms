@@ -14,7 +14,7 @@ import AppBackButton from "@/components/AppBackButton.vue";
 import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import { recordRoute } from "@/utils/recordRoute";
-import { formatAmount } from "@/utils/format";
+import { formatAmount, getInitials } from "@/utils/format";
 import { errorMessage } from "@/utils/errors";
 
 const props = defineProps({
@@ -44,16 +44,6 @@ const contextLine = computed(() => {
 	if (props.values.delivery_mode) parts.push(__(props.values.delivery_mode));
 	return parts.join(" · ");
 });
-
-function initialsOf(name) {
-	if (!name) return "";
-	return name
-		.split(" ")
-		.map((p) => p[0])
-		.join("")
-		.toUpperCase()
-		.slice(0, 2);
-}
 
 // --- Participants -----------------------------------------------------------
 
@@ -504,7 +494,7 @@ function durationLabel() {
 								:key="participant.id"
 								class="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
 							>
-								<BAvatar :label="initialsOf(participant.employee_name)" :image="participant.image" size="md" />
+								<BAvatar :label="getInitials(participant.employee_name)" :image="participant.image" size="md" />
 								<div class="min-w-0 flex-1">
 									<div class="flex flex-wrap items-center justify-between gap-2">
 										<div class="min-w-0">
