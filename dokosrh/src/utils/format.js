@@ -5,6 +5,19 @@ export function userLocale() {
 	return (window.lang || "en").replaceAll("_", "-");
 }
 
+export function getInitials(name, fallback = "") {
+	const initials = String(name || "")
+		.trim()
+		.split(/\s+/)
+		.filter(Boolean)
+		.slice(0, 2)
+		.map((part) => part.charAt(0))
+		.join("")
+		.toUpperCase();
+
+	return initials || fallback;
+}
+
 // Use the account language injected by Frappe, including regional variants.
 export function formatDate(value) {
 	if (!value) return "";

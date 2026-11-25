@@ -19,10 +19,10 @@ import {
 import AppBackButton from "@/components/AppBackButton.vue";
 import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
-import RatingInput from "@/components/interview/RatingInput.vue";
+import InterviewFeedbackForm from "@/components/interview/InterviewFeedbackForm.vue";
 import { session } from "@/data/session";
 import { recordRoute } from "@/utils/recordRoute";
-import { formatDate } from "@/utils/format";
+import { formatDate, getInitials } from "@/utils/format";
 import { errorMessage } from "@/utils/errors";
 
 const props = defineProps({
@@ -51,16 +51,7 @@ const candidateResource = createListResource({
 const candidate = computed(() => candidateResource.data?.[0] || null);
 const candidateName = computed(() => candidate.value?.applicant_name || "");
 const candidateEmail = computed(() => candidate.value?.email_id || "");
-const initials = computed(() => {
-	const name = candidateName.value;
-	if (!name) return "";
-	return name
-		.split(" ")
-		.map((p) => p[0])
-		.join("")
-		.toUpperCase()
-		.slice(0, 2);
-});
+const initials = computed(() => getInitials(candidateName.value));
 
 const isHR = computed(() => session.isHR);
 
@@ -518,15 +509,6 @@ const duration = computed(() =>
 	computeDuration(props.values?.from_time, props.values?.to_time),
 );
 
-function initialsOf(name) {
-	if (!name) return "";
-	return name
-		.split(" ")
-		.map((p) => p[0])
-		.join("")
-		.toUpperCase()
-		.slice(0, 2);
-}
 </script>
 
 <template>
@@ -685,7 +667,7 @@ function initialsOf(name) {
 								:key="iv.user"
 								class="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
 							>
-								<BAvatar :label="initialsOf(iv.reviewer_name)" size="md" />
+								<BAvatar :label="getInitials(iv.reviewer_name)" size="md" />
 								<div class="min-w-0 flex-1">
 									<div class="flex flex-wrap items-center justify-between gap-2">
 										<div>
@@ -743,49 +725,19 @@ function initialsOf(name) {
 							</div>
 						</div>
 
-						<!-- Feedback form -->
-						<div
-							v-if="showFeedbackForm"
-							id="feedback-form"
-							class="mt-4 rounded-lg border border-outline-gray-2 bg-surface-gray-1 p-4"
-						>
-						<h5 class="mb-3 text-sm font-medium text-ink-gray-8">
-							{{ editMode ? __("Edit your feedback") : __("Submit your feedback") }}
-						</h5>
-							<div v-if="skillSetResource.loading" class="text-sm text-ink-gray-5">
-							{{ __("Loading…") }}
-							</div>
-							<div v-else class="space-y-3">
-								<div
-									v-for="row in skills"
-									:key="row.skill"
-									class="flex items-center justify-between gap-3"
-								>
-									<span class="text-sm text-ink-gray-8">{{ row.skill }}</span>
-									<RatingInput v-model="row.rating" />
-								</div>
-								<FormControl
-									v-model="result"
-									type="select"
-									:label="__('Result')"
-									:options="[
-										{ label: '', value: '' },
-										{ label: __('Cleared'), value: 'Cleared' },
-										{ label: __('Rejected'), value: 'Rejected' },
-									]"
-									required
-								/>
-								<FormControl v-model="feedbackText" type="textarea" :label="__('Feedback')" />
-								<Button
-									variant="solid"
-									:loading="submitFeedback.loading"
-									:disabled="!canSubmit"
-									@click="submit"
-								>
-									{{ editMode ? __("Update feedback") : __("Submit feedback") }}
-								</Button>
-							</div>
-						</div>
+						<InterviewFeedbackForm
+							:visible="showFeedbackForm"
+							:editing="editMode"
+							:skill-set-loading="skillSetResource.loading"
+							:skills="skills"
+							:result="result"
+							:feedback-text="feedbackText"
+							:submitting="submitFeedback.loading"
+							:can-submit="canSubmit"
+							@update:result="result = $event"
+							@update:feedback-text="feedbackText = $event"
+							@submit="submit"
+						/>
 					</div>
 
 					<!-- Stepper -->
@@ -963,7 +915,7 @@ function initialsOf(name) {
 									<ExternalLink class="h-3 w-3" aria-hidden="true" />
 								</a>
 								<router-link
-									:to="{ name: 'ApplicantDetail', params: { name: values.job_applicant } }"
+									:to="recordRoute('Job Applicant', values.job_applicant)"
 									class="inline-flex items-center gap-1 text-sm text-ink-blue-5 hover:underline"
 								>
 									{{ __("All documents") }}

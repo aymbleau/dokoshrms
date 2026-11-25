@@ -20,12 +20,13 @@ import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import ProfileFieldControl from "@/components/profile/ProfileFieldControl.vue";
 import EmployeeActivitySidebar from "@/components/employee/EmployeeActivitySidebar.vue";
+import EmployeeContextSidebar from "@/components/employee/EmployeeContextSidebar.vue";
 import LeaveRequestDialog from "@/components/leave/LeaveRequestDialog.vue";
 import { employeeFile, cachedTab, fetchEmployeeFile, fetchEmployeeTab } from "@/data/employeeFile";
 import { makeEmployeeUserRoles, setEmployeeUserRoles } from "@/data/employeeRoles";
 import { session } from "@/data/session";
 import { detailRoute, hasDetailPage, recordRoute } from "@/utils/recordRoute";
-import { formatDate, formatDateRange, formatNumber } from "@/utils/format";
+import { formatDate, formatDateRange, formatNumber, getInitials } from "@/utils/format";
 import { errorMessage } from "@/utils/errors";
 import dayjs from "@/utils/dayjs";
 
@@ -54,16 +55,7 @@ const companyEmail = computed(() => props.values?.company_email || "");
 const personalEmail = computed(() => props.values?.personal_email || "");
 const cellNumber = computed(() => props.values?.cell_number || "");
 
-const initials = computed(() => {
-	const name = employeeName.value;
-	if (!name) return "";
-	return name
-		.split(" ")
-		.map((p) => p[0])
-		.join("")
-		.toUpperCase()
-		.slice(0, 2);
-});
+const initials = computed(() => getInitials(employeeName.value));
 
 const isHR = computed(() => session.isHR);
 // apply_leave files for the SESSION user only, so self-service actions are
@@ -930,91 +922,13 @@ async function saveRoles() {
 							:event-map="eventMap"
 							:loading="activityLoading"
 						/>
-
-						<!-- Contact -->
-						<div v-if="companyEmail || personalEmail || cellNumber">
-							<h4
-								class="mb-3 text-sm font-medium text-ink-gray-7"
-							>
-								{{ __("Contact") }}
-							</h4>
-							<div class="space-y-3">
-								<div v-if="companyEmail">
-									<p class="text-[10px] uppercase text-ink-gray-4">
-										{{ __("Email") }}
-									</p>
-									<p class="truncate text-sm text-ink-gray-8">
-										{{ companyEmail }}
-									</p>
-								</div>
-								<div v-if="personalEmail">
-									<p class="text-[10px] uppercase text-ink-gray-4">
-										{{ __("Personal email") }}
-									</p>
-									<p class="truncate text-sm text-ink-gray-8">
-										{{ personalEmail }}
-									</p>
-								</div>
-								<div v-if="cellNumber">
-									<p class="text-[10px] uppercase text-ink-gray-4">
-										{{ __("Phone") }}
-									</p>
-									<p class="text-sm text-ink-gray-8">{{ cellNumber }}</p>
-								</div>
-							</div>
-						</div>
-
-						<!-- Manager -->
-						<div v-if="manager">
-							<h4
-								class="mb-3 text-sm font-medium text-ink-gray-7"
-							>
-								{{ __("Reports to") }}
-							</h4>
-							<router-link
-								:to="recordRoute('Employee', manager.name)"
-								class="flex items-center gap-2 rounded-lg bg-surface-white p-2 text-sm text-ink-gray-8 hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-							>
-								<BAvatar
-									:label="manager.employee_name"
-									:image="manager.image"
-									size="sm"
-								/>
-								<div class="min-w-0">
-									<p class="truncate font-medium">{{ manager.employee_name }}</p>
-									<p
-										v-if="manager.designation"
-										class="truncate text-xs text-ink-gray-5"
-									>
-										{{ manager.designation }}
-									</p>
-								</div>
-							</router-link>
-						</div>
-
-						<!-- Direct reports -->
-						<div v-if="directReports.length">
-							<h4
-								class="mb-3 text-sm font-medium text-ink-gray-7"
-							>
-								{{ __("Direct reports") }} ({{ directReports.length }})
-							</h4>
-							<ul class="space-y-1">
-								<li v-for="report in directReports" :key="report.name">
-									<router-link
-										:to="recordRoute('Employee', report.name)"
-										class="flex items-center gap-2 rounded-lg p-2 text-sm text-ink-gray-8 hover:bg-surface-gray-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3"
-									>
-										<BAvatar
-											:label="report.employee_name"
-											:image="report.image"
-											size="sm"
-										/>
-										<span class="truncate">{{ report.employee_name }}</span>
-									</router-link>
-								</li>
-							</ul>
-						</div>
+						<EmployeeContextSidebar
+							:company-email="companyEmail"
+							:personal-email="personalEmail"
+							:cell-number="cellNumber"
+							:manager="manager"
+							:direct-reports="directReports"
+						/>
 					</div>
 				</div>
 			</div>

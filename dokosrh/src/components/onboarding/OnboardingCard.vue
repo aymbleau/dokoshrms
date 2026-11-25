@@ -38,6 +38,7 @@
 // of the codebase.
 import { computed } from "vue";
 import { useRouter } from "vue-router";
+import { detailRoute } from "@/utils/recordRoute";
 
 const props = defineProps({
 	onboarding: { type: Object, required: true },
@@ -51,9 +52,6 @@ const progress = computed(() => {
 });
 
 function open() {
-	// Dedicated route, not the generic Record page — OnboardingDetail.vue is a
-	// bespoke screen (task-based checklist + progress ring), same precedent as
-	// People -> EmployeeDetail deviating from Record via getRowRoute.
-	router.push({ name: "OnboardingDetail", params: { name: props.onboarding.name } });
+	router.push(detailRoute("Employee Onboarding", props.onboarding.name));
 }
 </script>

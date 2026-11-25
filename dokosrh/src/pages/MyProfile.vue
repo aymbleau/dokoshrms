@@ -1,7 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
 import { BAvatar, BButton, BHeader, BPage } from "dokos-ui";
-import { Pencil } from "lucide-vue-next";
 
 import AppBackButton from "@/components/AppBackButton.vue";
 import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
@@ -9,6 +8,7 @@ import ProfileSettingsDialog from "@/components/profile/ProfileSettingsDialog.vu
 import SectionCard from "@/components/SectionCard.vue";
 import { employeeResource, session, userResource } from "@/data/session";
 import { profileSettings } from "@/data/profileSettings";
+import { getInitials } from "@/utils/format";
 
 const showEditDialog = ref(false);
 const loading = ref(true);
@@ -84,14 +84,7 @@ const avatarImage = computed(
   () => getFieldValue(getUserField("user_image")) || null,
 );
 
-const initials = computed(() => {
-  const parts = fullName.value
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2);
-
-  return parts.map((part) => part.charAt(0).toUpperCase()).join("") || "?";
-});
+const initials = computed(() => getInitials(fullName.value, "?"));
 
 const designation = computed(() => {
   const field = getEmployeeField("designation");
@@ -186,19 +179,16 @@ onMounted(loadProfile);
         <AppBreadcrumbs :items="[{ label: __('My Space'), route: { name: 'Home' } }, { label: __('My profile') }]" />
         </div>
       </template>
-      <template #actions>
-      <div class="flex items-center gap-2">
-
-        <BButton
-          variant="subtle"
-          :disabled="loading"
-          leading-icon="lucide-pencil"
-          @click="openEdit"
-        >
-          {{ __("Edit") }}
-        </BButton>
-      </div>
-      </template>
+		<div class="flex items-center gap-2">
+			<BButton
+				variant="subtle"
+				:disabled="loading"
+				leading-icon="lucide-pencil"
+				@click="openEdit"
+			>
+				{{ __("Edit") }}
+			</BButton>
+		</div>
     </BHeader>
 
     <div class="mx-auto w-full max-w-5xl py-6">

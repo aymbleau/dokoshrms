@@ -14,7 +14,7 @@ import AppBackButton from "@/components/AppBackButton.vue";
 import AppBreadcrumbs from "@/components/AppBreadcrumbs.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import { recordRoute } from "@/utils/recordRoute";
-import { formatDate, formatAmount } from "@/utils/format";
+import { formatDate, formatAmount, getInitials } from "@/utils/format";
 import { errorMessage } from "@/utils/errors";
 
 const props = defineProps({
@@ -53,14 +53,7 @@ watch(
 	},
 );
 
-const initials = computed(() =>
-	(props.values.employee_name || "")
-		.split(" ")
-		.map((p) => p[0])
-		.join("")
-		.toUpperCase()
-		.slice(0, 2),
-);
+const initials = computed(() => getInitials(props.values.employee_name));
 const employeeImage = computed(() => employeeResource.data?.[0]?.image || "");
 
 const contextLine = computed(() => {
