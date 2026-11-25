@@ -815,22 +815,30 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 			self.round_floats_in(tax)
 
 			if tax.rate:
+				precision = self.get_tax_precision(tax)  # @dokos
 				if self.tax_included:
 					tax.tax_amount = flt(
 						flt(self.total_sanctioned_amount)
 						- (flt(self.total_sanctioned_amount) / (1 + flt(tax.rate / 100.0))),
-						tax.precision("tax_amount"),
+						precision,
 					)
 					for d in self.expenses:
 						d.net_expense_amount = flt(
 							flt(d.sanctioned_amount) / (1 + flt(tax.rate / 100.0)),
-							tax.precision("tax_amount"),
+							precision,
+						)
+
+					# @dokos: the expense lines debit the rounded nets, so the tax takes the
+					# rest. Rounding it on its own left the entry unbalanced by a cent.
+					if self.rounds_amounts_to_cents():
+						tax.tax_amount = flt(
+							flt(self.total_sanctioned_amount)
+							- sum(flt(d.net_expense_amount) for d in self.expenses),
+							precision,
 						)
 
 				else:
-					tax.tax_amount = flt(
-						flt(self.total_sanctioned_amount) * flt(tax.rate / 100), tax.precision("tax_amount")
-					)
+					tax.tax_amount = flt(flt(self.total_sanctioned_amount) * flt(tax.rate / 100), precision)
 
 			self.total_taxes_and_charges += flt(tax.tax_amount)
 			self.set_base_fields_amount(tax, ["tax_amount", "total"])
@@ -870,24 +878,29 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 							},
 						)
 
+					precision = self.get_tax_precision(row)  # @dokos
 					if row.included_in_print_rate and row.rate:
 						tax_amount = flt(
 							(expense.sanctioned_amount or 0.0)
 							- (expense.sanctioned_amount or 0.0) / (1 + (row.rate or 0.0) / 100.0),
-							row.precision("tax_amount"),
+							precision,
 						)
 
 						expense.net_expense_amount = flt(
 							(expense.sanctioned_amount or 0.0) / (1 + row.rate / 100.0),
-							row.precision("tax_amount"),
+							precision,
 						)
+
+						# @dokos: net + tax must give back the sanctioned amount exactly.
+						if self.rounds_amounts_to_cents():
+							tax_amount = flt(
+								(expense.sanctioned_amount or 0.0) - expense.net_expense_amount, precision
+							)
 
 						total = expense.sanctioned_amount or 0.0
 
 					else:
-						tax_amount = flt(
-							expense.sanctioned_amount * row.rate / 100, row.precision("tax_amount")
-						)
+						tax_amount = flt(expense.sanctioned_amount * row.rate / 100, precision)
 
 						total = tax_amount + expense.sanctioned_amount
 
@@ -896,7 +909,21 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 							tax.tax_amount += tax_amount
 							tax.total += total
 
+		# @dokos: summing per-expense amounts leaves float noise (53.550000000001).
+		if self.rounds_amounts_to_cents():
+			for tax in self.taxes:
+				tax.tax_amount = flt(tax.tax_amount, 2)
+				tax.total = flt(tax.total, 2)
+
 		self.total_taxes_and_charges = sum(tax.tax_amount for tax in self.taxes)
+
+	def rounds_amounts_to_cents(self) -> bool:  # @dokos
+		"""French books are kept to the cent: the FEC and the accounting connectors
+		(MyUnisoft) reject an entry whose lines carry a third decimal, even when it balances."""
+		return erpnext.get_region(self.company) == "France"
+
+	def get_tax_precision(self, tax_row) -> int:  # @dokos
+		return 2 if self.rounds_amounts_to_cents() else tax_row.precision("tax_amount")
 
 	def validate_advances(self):
 		self.total_advance_amount = 0
