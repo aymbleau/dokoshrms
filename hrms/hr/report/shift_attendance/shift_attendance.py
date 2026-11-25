@@ -287,6 +287,14 @@ def get_base_attendance_query(filters):
 		else:
 			query = query.where(attendance[field] == filters[field])
 
+	# Attendance has no permission query hook of its own. Query Employee through
+	# frappe.get_list so Employee-specific permissions (including reportees) are
+	# applied before their attendance is included in the report.
+	employee_filters = {"company": filters.company} if filters.get("company") else {}
+	permitted_employees = frappe.get_list(
+		"Employee", filters=employee_filters, pluck="name", limit=0
+	)
+	query = query.where(attendance.employee.isin(permitted_employees))
 	query = query.where(Criterion.all(build_qb_match_conditions("Attendance")))
 
 	return query

@@ -254,15 +254,11 @@ function openApplicants(opening) {
                             column.value,
                         ).length
                     " class="min-h-0 flex-1 space-y-2 overflow-y-auto pr-1">
-                        <button v-for="opening in openingsForStatus(
+                        <div v-for="opening in openingsForStatus(
                             column.value,
-                        )" :key="opening.name" type="button"
+                        )" :key="opening.name"
                             class="group w-full rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-4 text-left shadow-sm transition hover:border-outline-gray-3 hover:shadow-md"
-                            @click="
-                                openJobOpening(
-                                    opening,
-                                )
-                                ">
+                        >
                             <!-- Card header -->
 
                             <div class="flex items-start justify-between gap-3">
@@ -350,7 +346,7 @@ function openApplicants(opening) {
                                     {{ __("Open job opening") }}
                                 </button>
                             </div>
-                        </button>
+                        </div>
                     </div>
 
                     <!-- ===================================================== -->

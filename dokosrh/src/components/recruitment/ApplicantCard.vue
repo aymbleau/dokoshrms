@@ -1,5 +1,8 @@
 <script setup>
-import { userLocale } from "@/utils/format";
+import { computed } from "vue";
+import { RouterLink } from "vue-router";
+import { getInitials, userLocale } from "@/utils/format";
+import { detailRoute } from "@/utils/recordRoute";
 import { BBadge } from "dokos-ui";
 import { statusTheme } from "@/data/statusColors";
 import {
@@ -18,18 +21,21 @@ const props = defineProps({
 		type: String,
 		required: true,
 	},
+	statusLabel: { type: String, default: "" },
+	moveTargets: { type: Array, default: () => [] },
 });
 
-function initials(name) {
-	return (
-		name
-			?.split(" ")
-			.filter(Boolean)
-			.map((n) => n[0])
-			.join("")
-			.substring(0, 2)
-			.toUpperCase() || "?"
-	);
+const emit = defineEmits(["move-applicant"]);
+const availableMoveTargets = computed(() =>
+	props.moveTargets.filter((option) => option.value !== props.status),
+);
+
+function requestMove(event) {
+	const target = props.moveTargets.find((option) => option.value === event.target.value);
+	if (target && target.value !== props.status) {
+		emit("move-applicant", props.applicant, props.status, target.value, target.label);
+	}
+	event.target.value = props.status;
 }
 
 function formatDate(date) {
@@ -70,8 +76,13 @@ function interviewStatusLabel(status) {
 </script>
 
 <template>
-	<div
-		class="cursor-grab rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] p-4 transition-all hover:-translate-y-0.5 hover:shadow-md active:cursor-grabbing active:translate-y-0">
+	<article
+		class="cursor-grab overflow-hidden rounded-xl border border-outline-gray-2 bg-[var(--surface-white)] transition-all hover:-translate-y-0.5 hover:shadow-md active:cursor-grabbing active:translate-y-0">
+		<RouterLink
+			:to="detailRoute('Job Applicant', applicant.name)"
+			:aria-label="__('Open applicant {0}', [applicant.applicant_name])"
+			class="block p-4 text-left no-underline focus-visible:relative focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--area-ink,#1f2937)] focus-visible:ring-offset-2"
+		>
 		<!-- ============================================================= -->
 		<!-- Identity                                                       -->
 		<!-- ============================================================= -->
@@ -79,7 +90,7 @@ function interviewStatusLabel(status) {
 		<div class="flex items-start gap-3">
 			<div
 				class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-gray-2 text-sm font-semibold text-ink-gray-7">
-				{{ initials(applicant.applicant_name) }}
+				{{ getInitials(applicant.applicant_name, "?") }}
 			</div>
 
 			<div class="min-w-0 flex-1">
@@ -225,7 +236,7 @@ function interviewStatusLabel(status) {
 		<div class="mt-4 flex items-center justify-between gap-2 border-t border-outline-gray-2 pt-3">
 			<span class="truncate rounded-full bg-surface-gray-2 px-2 py-1 text-xs font-medium text-ink-gray-6"
 				:title="status">
-				{{ status }}
+				{{ statusLabel || status }}
 			</span>
 
 			<span class="flex shrink-0 items-center gap-1 text-xs text-ink-gray-5">
@@ -234,5 +245,24 @@ function interviewStatusLabel(status) {
 				{{ formatDate(applicant.creation) }}
 			</span>
 		</div>
-	</div>
+		</RouterLink>
+
+		<label class="flex items-center gap-2 border-t border-outline-gray-2 px-4 py-2 text-xs text-ink-gray-6">
+			<span>{{ __("Move to") }}</span>
+			<select
+				:aria-label="__('Move {0} to another stage', [applicant.applicant_name])"
+				:value="status"
+				class="min-w-0 flex-1 rounded-md border border-outline-gray-2 bg-surface-white px-2 py-1 text-xs text-ink-gray-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--area-ink,#1f2937)]"
+				draggable="false"
+				@change="requestMove"
+			>
+				<option :value="status">
+					{{ __("Current: {0}", [statusLabel || status]) }}
+				</option>
+				<option v-for="target in availableMoveTargets" :key="target.value" :value="target.value">
+					{{ target.label }}
+				</option>
+			</select>
+		</label>
+	</article>
 </template>

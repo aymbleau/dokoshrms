@@ -220,6 +220,7 @@ function rangeLabel(from, to) {
 							isToday(day) ? 'ring-2 ring-blue-500 ring-offset-1' : '',
 						]"
 						:aria-label="dayAriaLabel(day)"
+						:title="dayAriaLabel(day)"
 						@click="openDay(day)"
 					>
 						{{ day }}

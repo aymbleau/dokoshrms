@@ -8,12 +8,12 @@ import {
 
 import { useRouter } from "vue-router";
 import AppCard from "@/components/AppCard.vue";
-import { recordRoute } from "@/utils/recordRoute";
+import { detailRoute, recordRoute } from "@/utils/recordRoute";
 
 const router = useRouter();
 
 function openOnboarding(name) {
-    router.push({ name: "OnboardingDetail", params: { name } });
+    router.push(detailRoute("Employee Onboarding", name));
 }
 
 /*
@@ -203,9 +203,7 @@ watch(
                             :key="applicant.name"
                             class="flex cursor-pointer items-center justify-between rounded-lg p-2 -mx-2 transition-colors hover:bg-surface-gray-2"
                             @click="
-                                router.push(
-                                    `/recruitment/applicants/${applicant.name}`,
-                                )
+                                router.push(detailRoute('Job Applicant', applicant.name))
                             "
                         >
                             <span>
