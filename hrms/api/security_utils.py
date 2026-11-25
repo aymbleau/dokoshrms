@@ -295,6 +295,7 @@ _AREA_FORM_DOCTYPES = frozenset(
 		"Training Program",
 		# Performance
 		"Appraisal",
+		"Professional Review",
 		"Goal",
 		"Employee Performance Feedback",
 		# Performance config masters (Setup dialog)

@@ -44,7 +44,7 @@ from hrms.payroll.doctype.salary_slip.test_salary_slip import (
 	make_leave_application,
 )
 from hrms.tests.test_utils import add_date_to_holiday_list, get_first_sunday
-from hrms.tests.utils import HRMSTestSuite
+from hrms.tests.utils import HRMSTestSuite, get_test_employee_name
 
 
 class TestLeaveApplication(HRMSTestSuite):
@@ -265,7 +265,7 @@ class TestLeaveApplication(HRMSTestSuite):
 			self.assertTrue(getdate(d) in dates)
 
 	def test_overwrite_half_day_attendance(self):
-		mark_attendance("_T-Employee-00001", "2023-01-02", "Absent")
+		mark_attendance(get_test_employee_name(), "2023-01-02", "Absent")
 
 		make_allocation_record(from_date="2023-01-01", to_date="2023-12-31")
 		application = self.get_application(self.leave_application)
@@ -1697,7 +1697,7 @@ def make_allocation_record(
 	allocation = frappe.get_doc(
 		{
 			"doctype": "Leave Allocation",
-			"employee": employee or "_T-Employee-00001",
+			"employee": employee or get_test_employee_name(),
 			"leave_type": leave_type or "_Test Leave Type",
 			"from_date": from_date or "2013-01-01",
 			"to_date": to_date or "2019-12-31",
@@ -1713,7 +1713,7 @@ def make_allocation_record(
 
 
 def get_employee():
-	return frappe.get_doc("Employee", "_T-Employee-00001")
+	return frappe.get_doc("Employee", get_test_employee_name())
 
 
 def get_leave_period(current=False):

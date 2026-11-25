@@ -17,6 +17,7 @@ import {
 
 import AppErrorState from "@/components/AppErrorState.vue";
 import ResourceFormDialog from "@/components/area/ResourceFormDialog.vue";
+import AllEmployeeDocuments from "@/components/people/AllEmployeeDocuments.vue";
 import { recordRoute } from "@/utils/recordRoute";
 
 const props = defineProps({
@@ -106,60 +107,6 @@ const documentsResource = createResource({
 /* -------------------------------------------------------------------------- */
 /* All documents                                                              */
 /* -------------------------------------------------------------------------- */
-
-const allDocuments = computed(
-	() => documentsResource.data?.documents || [],
-);
-
-const allDocumentsSearch = ref("");
-const allDocumentsSide = ref("All");
-const allDocumentsSort = ref("modified");
-
-const filteredAllDocuments = computed(() => {
-	let documents = [...allDocuments.value];
-
-	const search = allDocumentsSearch.value.trim().toLowerCase();
-
-	if (search) {
-		documents = documents.filter((document) =>
-			[
-				document.employee_name,
-				document.employee,
-				document.document_type,
-			]
-				.filter(Boolean)
-				.some((value) =>
-					String(value).toLowerCase().includes(search),
-				),
-		);
-	}
-
-	if (allDocumentsSide.value !== "All") {
-		documents = documents.filter(
-			(document) => document.side === allDocumentsSide.value,
-		);
-	}
-
-	documents.sort((a, b) => {
-		if (allDocumentsSort.value === "employee") {
-			return String(a.employee_name || "").localeCompare(
-				String(b.employee_name || ""),
-			);
-		}
-
-		if (allDocumentsSort.value === "document_type") {
-			return String(a.document_type || "").localeCompare(
-				String(b.document_type || ""),
-			);
-		}
-
-		return String(b.modified || "").localeCompare(
-			String(a.modified || ""),
-		);
-	});
-
-	return documents;
-});
 
 function refreshAllDocuments() {
 	documentsResource.reload();
@@ -777,128 +724,11 @@ function onDocumentAdded() {
 		<!-- ALL DOCUMENTS TAB                                                 -->
 		<!-- ================================================================= -->
 
-		<div v-else class="space-y-4">
-			<div class="rounded-xl border border-outline-gray-2 bg-[var(--surface-white)]">
-				<div
-					class="flex flex-col gap-3 border-b border-outline-gray-1 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-					<div class="flex items-center gap-3">
-						<div class="flex h-9 w-9 items-center justify-center rounded-lg bg-surface-gray-2">
-							<FileText class="h-5 w-5 text-ink-gray-7" />
-						</div>
-
-						<div>
-							<h3 class="text-base font-semibold text-ink-gray-9">
-								{{ __("All documents") }}
-							</h3>
-
-							<p class="text-sm text-ink-gray-5">
-								{{
-									__("{0} documents", [
-										allDocuments.length,
-									])
-								}}
-							</p>
-						</div>
-					</div>
-
-					<Button variant="subtle" :loading="documentsResource.loading" @click="loadAllDocuments">
-						{{ __("Refresh") }}
-					</Button>
-				</div>
-
-				<!-- Loading -->
-
-				<div v-if="
-					documentsResource.loading &&
-					!documentsResource.data
-				" class="p-10 text-center text-sm text-ink-gray-5">
-					{{ __("Loading documents…") }}
-				</div>
-
-				<!-- Error -->
-
-				<AppErrorState
-					v-else-if="documentsResource.error"
-					:error="documentsResource.error"
-					:retry="loadAllDocuments"
-				/>
-
-				<!-- Empty -->
-
-				<div v-else-if="!allDocuments.length" class="p-10 text-center">
-					<FileText class="mx-auto h-8 w-8 text-ink-gray-5" />
-
-					<p class="mt-3 text-sm font-medium text-ink-gray-8">
-						{{ __("No documents found") }}
-					</p>
-
-					<p class="mt-1 text-xs text-ink-gray-5">
-						{{
-							__(
-								"No employee documents are currently available.",
-							)
-						}}
-					</p>
-				</div>
-
-				<!-- Documents -->
-
-				<ul v-else class="divide-y divide-outline-gray-1">
-					<li v-for="document in filteredAllDocuments" :key="document.name"
-						class="flex items-center justify-between gap-4 px-5 py-3 transition-colors hover:bg-surface-gray-1">
-						<div class="flex min-w-0 items-center gap-3">
-							<Avatar :label="document.employee_name ||
-								document.employee ||
-								__('Employee')
-								" size="sm" />
-
-							<div class="min-w-0">
-								<p class="truncate text-sm font-medium text-ink-gray-9">
-									{{ document.document_type }}
-								</p>
-
-								<p class="truncate text-xs text-ink-gray-5">
-									{{
-										document.employee_name ||
-										document.employee
-									}}
-								</p>
-							</div>
-						</div>
-
-						<div class="flex shrink-0 items-center gap-2">
-							<BBadge :theme="document.side ===
-								'Employee'
-								? 'orange'
-								: 'blue'
-								">
-								{{
-									document.side === "Employee"
-										? __("Employee")
-										: __("Employer")
-								}}
-							</BBadge>
-
-							<BBadge v-if="document.is_confidential" theme="violet">
-								{{ __("Confidential") }}
-							</BBadge>
-
-							<span v-if="document.valid_until" class="hidden text-xs text-ink-gray-5 sm:inline">
-								{{ __("Valid until") }}
-								{{ document.valid_until }}
-							</span>
-
-							<a v-if="document.file" :href="document.file" target="_blank" rel="noopener"
-								class="flex items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium text-ink-gray-6 hover:bg-surface-gray-2 hover:text-ink-gray-9 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3">
-								{{ __("Open") }}
-
-								<ExternalLink class="h-3.5 w-3.5" />
-							</a>
-						</div>
-					</li>
-				</ul>
-			</div>
-		</div>
+		<AllEmployeeDocuments
+			v-else
+			:resource="documentsResource"
+			@refresh="loadAllDocuments"
+		/>
 
 		<!-- ---------------------------------------------------------------- -->
 		<!-- Add document dialog                                              -->
