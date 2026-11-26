@@ -176,11 +176,16 @@ const sections = computed(() => {
 	);
 });
 
-// A submitted or cancelled document cannot be saved through save_area_doc, and a
-// caller without write permission must not be offered an Edit button at all.
+// Shift Assignments allow status and end_date changes after submission.
 const canEdit = computed(
-	() => !!record.value && record.value.docstatus === 0 && record.value.permissions?.write,
+	() =>
+		!!record.value &&
+		record.value.permissions?.write &&
+		(record.value.docstatus === 0 ||
+			(doctype.value === "Shift Assignment" && record.value.docstatus === 1)),
 );
+const dialogEditableDoctypes = ["Appraisal", "Shift Assignment"];
+const hasResourceEditor = computed(() => dialogEditableDoctypes.includes(doctype.value));
 
 const deskUrl = computed(() => {
 	if (!doctype.value || !record.value) return null;
@@ -189,11 +194,11 @@ const deskUrl = computed(() => {
 });
 
 const expenseClaimDialog = ref(null);
-const appraisalDialogOpen = ref(false);
+const resourceEditorOpen = ref(false);
 
-async function onAppraisalSaved() {
+async function onResourceEditorSaved() {
 	await recordResource.reload();
-	toast.success(__("Evaluation saved"));
+	toast.success(doctype.value === "Appraisal" ? __("Evaluation saved") : __("Saved"));
 }
 
 const campaignMethod = createResource({ url: "frappe.client.run_doc_method" });
@@ -372,18 +377,18 @@ watch(
 				</div>
 			</template>
 			<Button
-				v-if="deskUrl && !isApprovalRecord && doctype !== 'Appraisal'"
+				v-if="deskUrl && !isApprovalRecord && !hasResourceEditor"
 				:link="deskUrl"
 				variant="solid"
 			>
 				{{ __("Edit") }}
 			</Button>
 			<Button
-				v-if="doctype === 'Appraisal' && canEdit"
+				v-if="hasResourceEditor && canEdit"
 				variant="solid"
-				@click="appraisalDialogOpen = true"
+				@click="resourceEditorOpen = true"
 			>
-				{{ __("Edit evaluation") }}
+				{{ doctype === 'Appraisal' ? __("Edit evaluation") : __("Edit") }}
 			</Button>
 			<Button
 				v-if="canManageFeedbackCampaign && values.status === 'Draft'"
@@ -684,11 +689,11 @@ watch(
 			@submitted="onExpenseClaimSubmitted"
 		/>
 		<ResourceFormDialog
-			v-if="doctype === 'Appraisal' && record && appraisalDialogOpen"
-			v-model="appraisalDialogOpen"
-			doctype="Appraisal"
+			v-if="hasResourceEditor && record && resourceEditorOpen"
+			v-model="resourceEditorOpen"
+			:doctype="doctype"
 			:name="record.name"
-			@submitted="onAppraisalSaved"
+			@submitted="onResourceEditorSaved"
 		/>
 	</BPage>
 </template>
