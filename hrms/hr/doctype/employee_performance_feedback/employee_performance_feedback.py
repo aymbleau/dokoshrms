@@ -7,6 +7,7 @@ from frappe.model.document import Document
 from frappe.utils import flt, get_link_to_form
 
 from hrms.hr.doctype.appraisal_cycle.appraisal_cycle import validate_active_appraisal_cycle
+from hrms.hr.doctype.feedback_campaign.privacy import anonymize_feedback_dict, is_anonymous_feedback
 from hrms.hr.utils import validate_active_employee
 from hrms.mixins.appraisal import AppraisalMixin
 
@@ -41,6 +42,11 @@ class EmployeePerformanceFeedback(Document, AppraisalMixin):
 		total_score: DF.Float
 		user: DF.Link | None
 	# end: auto-generated types
+
+	def as_dict(self, *args, **kwargs):
+		"""Remove reviewer identifiers whenever this response belongs to an anonymous round."""
+		data = super().as_dict(*args, **kwargs)
+		return anonymize_feedback_dict(data) if is_anonymous_feedback(self) else data
 
 	def validate(self):
 		validate_active_appraisal_cycle(self.appraisal_cycle)

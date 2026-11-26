@@ -75,7 +75,7 @@ def get_employees(filters: Filters) -> dict[str, frappe._dict]:
 	if filters.get("employee"):
 		conditions["name"] = filters.get("employee")
 
-	rows = frappe.get_all(
+	rows = frappe.get_list(
 		"Employee",
 		filters=conditions,
 		fields=["name", "employee_name", "company", "department", "date_of_joining"],
@@ -93,7 +93,7 @@ def get_last_professional_reviews(
 
 	as_of = getdate(as_of or today())
 	last = {}
-	reviews = frappe.get_all(
+	reviews = frappe.get_list(
 		"Professional Review",
 		filters={"employee": ("in", employees), "review_date": ("<=", as_of)},
 		fields=["employee", "review_date"],
@@ -103,7 +103,7 @@ def get_last_professional_reviews(
 		last.setdefault(review.employee, review.review_date)
 
 	# Keep reviews created before the dedicated DocType was introduced in the due-date history.
-	legacy_reviews = frappe.get_all(
+	legacy_reviews = frappe.get_list(
 		"Appraisal",
 		filters={
 			"employee": ("in", employees),
