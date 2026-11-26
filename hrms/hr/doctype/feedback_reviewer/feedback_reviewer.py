@@ -3,6 +3,11 @@
 
 from frappe.model.document import Document
 
+from hrms.hr.doctype.feedback_campaign.privacy import (
+	anonymize_reviewer_row_dict,
+	is_launched_anonymous_campaign,
+)
+
 
 class FeedbackReviewer(Document):
 	# begin: auto-generated types
@@ -22,5 +27,12 @@ class FeedbackReviewer(Document):
 		reviewer_name: DF.Data | None
 		status: DF.Literal["Pending", "Submitted"]
 	# end: auto-generated types
+
+	def as_dict(self, *args, **kwargs):
+		"""Remove reviewer details from a directly serialized launched anonymous roster row."""
+		data = super().as_dict(*args, **kwargs)
+		if self.parenttype == "Feedback Campaign" and is_launched_anonymous_campaign(self.parent):
+			return anonymize_reviewer_row_dict(data)
+		return data
 
 	pass
