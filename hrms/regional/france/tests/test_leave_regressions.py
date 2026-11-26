@@ -77,7 +77,9 @@ class FE14FranceLeaveTestBase(HRMSTestSuite):
 		)
 		return flt(number_of_days)
 
-	def make_leave(self, from_date, to_date, half_day=0, half_day_date=None, leave_type=OUVRES):
+	def make_leave(
+		self, from_date, to_date, half_day=0, half_day_date=None, half_day_type=None, leave_type=OUVRES
+	):
 		leave = frappe.get_doc(
 			{
 				"doctype": "Leave Application",
@@ -87,6 +89,7 @@ class FE14FranceLeaveTestBase(HRMSTestSuite):
 				"to_date": to_date,
 				"half_day": cint(half_day),
 				"half_day_date": half_day_date,
+				"half_day_type": half_day_type,
 				"company": "_Test Company",
 				"status": "Approved",
 				"leave_approver": "test@example.com",
@@ -110,6 +113,19 @@ class TestFranceHalfDayLeaveDays(FE14FranceLeaveTestBase):
 			self.number_of_leave_days(WEDNESDAY, WEDNESDAY, half_day=1, half_day_date=WEDNESDAY),
 			0.5,
 		)
+
+	def test_half_day_type_is_saved_with_the_real_leave_dates(self):
+		leave = self.make_leave(
+			MONDAY,
+			MONDAY,
+			half_day=1,
+			half_day_date=MONDAY,
+			half_day_type="Early Departure",
+		)
+
+		self.assertEqual(leave.from_date, MONDAY)
+		self.assertEqual(leave.to_date, MONDAY)
+		self.assertEqual(leave.half_day_type, "Early Departure")
 
 	def test_half_day_on_last_day_reduces_full_week_by_half(self):
 		full = self.number_of_leave_days(MONDAY, FRIDAY)

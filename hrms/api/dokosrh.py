@@ -134,6 +134,7 @@ def apply_leave(
 	to_date: str,
 	half_day: int = 0,
 	half_day_date: str | None = None,
+	half_day_type: str | None = None,
 	description: str | None = None,
 	leave_approver: str | None = None,
 ) -> str:
@@ -157,6 +158,7 @@ def apply_leave(
 			"to_date": to_date,
 			"half_day": half_day,
 			"half_day_date": half_day_date or (from_date if half_day else None),
+			"half_day_type": half_day_type if half_day else None,
 			"description": description,
 			"leave_approver": leave_approver,
 			"company": company,
@@ -1238,7 +1240,7 @@ def get_dashboard() -> dict:
 		"todays_shift": todays_shift,
 		"recent_leaves": recent_leaves,
 		"recent_expenses": recent_expenses,
-		"pending_approvals_count": len(approvals),
+		"pending_approvals_count": len(approvals["items"]),
 		"team": _team_overview(),
 	}
 
@@ -1392,7 +1394,17 @@ _APPROVAL_HISTORY_SPECS = (
 )
 
 
-def _approvals_history(employee: str, user: str) -> list[dict]:
+def _load_approval_category(category: str, loader, failed_categories: list[str]):
+	"""Load one inbox category and record a safe identifier when it fails."""
+	try:
+		return loader()
+	except Exception:
+		frappe.logger("hrms.api.dokosrh").exception("Failed to load approvals category: %s", category)
+		failed_categories.append(category)
+		return []
+
+
+def _approvals_history(employee: str, user: str, failed_categories: list[str]) -> list[dict]:
 	"""Decided/cancelled requests this user was the DESIGNATED approver of.
 
 	``docstatus in (1, 2)`` is the decided-or-cancelled state of both doctypes
@@ -1404,15 +1416,20 @@ def _approvals_history(employee: str, user: str) -> list[dict]:
 	"""
 	rows: list[dict] = []
 	for spec in _APPROVAL_HISTORY_SPECS:
-		decided = frappe.get_list(
-			spec["doctype"],
-			fields=list(spec["fields"]),
-			filters=[
-				[spec["approver_field"], "=", user],
-				["employee", "!=", employee],
-				["docstatus", "in", [1, 2]],
-			],
-			order_by="creation desc",
+		category = f"{frappe.scrub(spec['doctype'])}_history"
+		decided = _load_approval_category(
+			category,
+			lambda spec=spec: frappe.get_list(
+				spec["doctype"],
+				fields=list(spec["fields"]),
+				filters=[
+					[spec["approver_field"], "=", user],
+					["employee", "!=", employee],
+					["docstatus", "in", [1, 2]],
+				],
+				order_by="creation desc",
+			),
+			failed_categories,
 		)
 		for record in decided:
 			rows.append(
@@ -1439,7 +1456,7 @@ def _approvals_history(employee: str, user: str) -> list[dict]:
 
 
 @frappe.whitelist()
-def get_approvals_inbox(include_history: bool = False) -> list[dict]:
+def get_approvals_inbox(include_history: bool = False) -> dict:
 	"""Unified list of items pending the current user's approval.
 
 	Spans Leave Application, Expense Claim, Shift Request and Attendance Request,
@@ -1454,7 +1471,8 @@ def get_approvals_inbox(include_history: bool = False) -> list[dict]:
 	permission-checked ``frappe.get_list``. Rows flagged ``pending`` keep their
 	action endpoint; decided rows are display-only — ``_decide_request`` still
 	refuses to change an already-submitted document, so history can never
-	become validable by being listed. The default (False) payload is unchanged.
+	become validable by being listed. Category errors are reported separately
+	so the UI can retain successful results and warn about partial data.
 	"""
 	user = frappe.session.user
 	include_history = cint(include_history)
@@ -1462,6 +1480,7 @@ def get_approvals_inbox(include_history: bool = False) -> list[dict]:
 	# approver has no Employee record of their own.
 	employee = _session_employee() or ""
 	items: list[dict] = []
+	failed_categories: list[str] = []
 
 	def add(rows, doctype, title_field, route_slug):
 		for row in rows or []:
@@ -1486,47 +1505,50 @@ def get_approvals_inbox(include_history: bool = False) -> list[dict]:
 				item["pending"] = True
 			items.append(item)
 
-	try:
-		add(
-			get_leave_applications(employee, approver_id=user, for_approval=True),
-			"Leave Application",
-			"leave_type",
-			"leave-application",
-		)
-	except Exception:
-		pass
-
-	try:
-		add(
-			get_expense_claims(employee, approver_id=user, for_approval=True),
-			"Expense Claim",
-			"employee_name",
-			"expense-claim",
-		)
-	except Exception:
-		pass
-
-	try:
-		add(
-			get_shift_requests(employee, approver_id=user, for_approval=True),
-			"Shift Request",
-			"shift_type",
-			"shift-request",
-		)
-	except Exception:
-		pass
-
-	try:
-		add(
-			get_attendance_requests(employee, for_approval=True),
-			"Attendance Request",
-			"reason",
-			"attendance-request",
-		)
-	except Exception:
-		pass
-
-	for row in get_training_requests_awaiting_decision(user):
+	add(
+		_load_approval_category(
+			"leave_applications",
+			lambda: get_leave_applications(employee, approver_id=user, for_approval=True),
+			failed_categories,
+		),
+		"Leave Application",
+		"leave_type",
+		"leave-application",
+	)
+	add(
+		_load_approval_category(
+			"expense_claims",
+			lambda: get_expense_claims(employee, approver_id=user, for_approval=True),
+			failed_categories,
+		),
+		"Expense Claim",
+		"employee_name",
+		"expense-claim",
+	)
+	add(
+		_load_approval_category(
+			"shift_requests",
+			lambda: get_shift_requests(employee, approver_id=user, for_approval=True),
+			failed_categories,
+		),
+		"Shift Request",
+		"shift_type",
+		"shift-request",
+	)
+	add(
+		_load_approval_category(
+			"attendance_requests",
+			lambda: get_attendance_requests(employee, for_approval=True),
+			failed_categories,
+		),
+		"Attendance Request",
+		"reason",
+		"attendance-request",
+	)
+	training_requests = _load_approval_category(
+		"training_requests", lambda: get_training_requests_awaiting_decision(user), failed_categories
+	)
+	for row in training_requests:
 		items.append(
 			{
 				"doctype": "Training Request",
@@ -1542,7 +1564,7 @@ def get_approvals_inbox(include_history: bool = False) -> list[dict]:
 		)
 
 	if include_history:
-		items.extend(_approvals_history(employee, user))
+		items.extend(_approvals_history(employee, user, failed_categories))
 
 	# Most recent first…
 	items.sort(key=lambda d: d.get("creation") or "", reverse=True)
@@ -1550,7 +1572,11 @@ def get_approvals_inbox(include_history: bool = False) -> list[dict]:
 	# sort: the date order above is preserved within each group).
 	if include_history:
 		items.sort(key=lambda d: 0 if d.get("pending") else 1)
-	return items
+	return {
+		"items": items,
+		"complete": not failed_categories,
+		"failed_categories": failed_categories,
+	}
 
 
 # ---------------------------------------------------------------------------
