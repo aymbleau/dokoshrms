@@ -9,6 +9,8 @@ launch, and must not leak through a relationship group small enough to identify
 the single person in it.
 """
 
+from werkzeug.wrappers import Request, Response
+
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
@@ -349,6 +351,183 @@ class TestFeedbackCampaign(FrappeTestCase):
 		self.assertTrue(results["is_anonymous"])
 		for group in results["results"]:
 			self.assertEqual(group["reviewers"], [])
+
+	def test_anonymous_documents_and_reviewer_rows_are_redacted(self):
+		"""Direct document serialization must keep launched reviewer links private."""
+		subject = _employee(f"{PREFIX}anon-serialization", self.company)
+		self._appraisal(subject)
+		campaign = self._campaign(
+			subject, [{"reviewer": self.peer_a, "relationship": "Peer"}], is_anonymous=1
+		)
+		campaign.launch()
+		campaign.reload()
+		row = campaign.reviewers[0]
+		feedback = frappe.get_doc("Employee Performance Feedback", row.feedback)
+
+		self.assertEqual(campaign.as_dict()["reviewers"], [])
+		self.assertNotIn("reviewer", row.as_dict())
+		self.assertNotIn("feedback", row.as_dict())
+		for fieldname in ("reviewer", "reviewer_name", "reviewer_designation", "user", "owner"):
+			self.assertNotIn(fieldname, feedback.as_dict())
+
+	def test_anonymous_reads_are_limited_to_the_assigned_reviewer(self):
+		"""Direct reads reject HR and other employees while retaining reviewer access."""
+		subject = _employee(f"{PREFIX}anon-permissions", self.company)
+		self._appraisal(subject)
+		campaign = self._campaign(
+			subject, [{"reviewer": self.peer_a, "relationship": "Peer"}], is_anonymous=1
+		)
+		campaign.launch()
+		campaign.reload()
+		feedback_name = campaign.reviewers[0].feedback
+		feedback = frappe.get_doc("Employee Performance Feedback", feedback_name)
+		reviewer_user = frappe.db.get_value("Employee", self.peer_a, "user_id")
+		other_user = frappe.db.get_value("Employee", self.peer_b, "user_id")
+		frappe.get_doc("User", other_user).add_roles("HR User")
+
+		self.assertFalse(
+			frappe.has_permission("Employee Performance Feedback", "read", doc=feedback, user=other_user)
+		)
+		self.assertTrue(
+			frappe.has_permission("Employee Performance Feedback", "read", doc=feedback, user=reviewer_user)
+		)
+		# Frappe's Administrator bypass is retained, while serialized output is still redacted.
+		self.assertTrue(
+			frappe.has_permission("Employee Performance Feedback", "read", doc=feedback, user="Administrator")
+		)
+		self.assertEqual(campaign.as_dict()["reviewers"], [])
+
+	def test_anonymous_feedback_is_absent_from_list_api_and_scalar_api(self):
+		"""List filters and get_value redaction cover IDs and projected field queries."""
+		subject = _employee(f"{PREFIX}anon-api", self.company)
+		self._appraisal(subject)
+		campaign = self._campaign(
+			subject, [{"reviewer": self.peer_a, "relationship": "Peer"}], is_anonymous=1
+		)
+		campaign.launch()
+		campaign.reload()
+		feedback_name = campaign.reviewers[0].feedback
+
+		self.assertEqual(
+			frappe.get_list(
+				"Employee Performance Feedback",
+				filters={"feedback_campaign": campaign.name},
+				fields=["name", "reviewer_name"],
+			),
+			[],
+		)
+		self.assertEqual(
+			frappe.get_list(
+				"Feedback Reviewer", filters={"parent": campaign.name}, fields=["name", "reviewer"]
+			),
+			[],
+		)
+
+		from hrms.hr.doctype.feedback_campaign.privacy import after_request
+
+		request = Request.from_values(
+			path="/api/method/frappe.client.get_value",
+			query_string={
+				"doctype": "Employee Performance Feedback",
+				"filters": feedback_name,
+				"fieldname": "reviewer_name",
+			},
+		)
+		response = Response('{"message":{"reviewer_name":"Private Reviewer"}}', mimetype="application/json")
+		after_request(response, request)
+		self.assertNotIn("reviewer_name", response.get_json()["message"])
+
+		list_request = Request.from_values(
+			path="/api/method/frappe.client.get_list",
+			query_string={
+				"doctype": "Employee Performance Feedback",
+				"filters": frappe.as_json({"feedback_campaign": campaign.name}),
+				"fields": frappe.as_json(["reviewer_name"]),
+			},
+		)
+		list_response = Response(
+			'{"message":[{"reviewer_name":"Private Reviewer"}]}', mimetype="application/json"
+		)
+		after_request(list_response, list_request)
+		self.assertNotIn("reviewer_name", list_response.get_json()["message"][0])
+
+		alias_request = Request.from_values(
+			path="/api/method/frappe.client.get_list",
+			query_string={
+				"doctype": "Employee Performance Feedback",
+				"filters": frappe.as_json({"feedback_campaign": campaign.name}),
+				"fields": frappe.as_json(["reviewer_name as identity"]),
+				"as_dict": "0",
+			},
+		)
+		alias_response = Response('{"message":[["Private Reviewer"]]}', mimetype="application/json")
+		after_request(alias_response, alias_request)
+		self.assertEqual(alias_response.get_json()["message"], [[None]])
+
+		timeline_request = Request.from_values(
+			path="/api/method/frappe.desk.form.activity.get_activity_timeline",
+			query_string={"doctype": "Employee Performance Feedback", "name": feedback_name},
+		)
+		timeline_response = Response(
+			'{"message":{"activities":[{"owner":"Private Reviewer"}]}}',
+			mimetype="application/json",
+		)
+		after_request(timeline_response, timeline_request)
+		self.assertEqual(timeline_response.get_json()["message"]["activities"], [])
+
+		attachment_request = Request.from_values(
+			path="/api/method/frappe.desk.form.load.get_filtered_attachments",
+			query_string={"dt": "Employee Performance Feedback", "dn": feedback_name},
+		)
+		attachment_response = Response(
+			'{"message":[{"owner":"Private Reviewer","file_name":"answer.pdf"}]}',
+			mimetype="application/json",
+		)
+		after_request(attachment_response, attachment_request)
+		self.assertEqual(attachment_response.get_json()["message"], [])
+
+		linked_request = Request.from_values(
+			path="/api/method/frappe.desk.form.linked_with.get",
+			query_string={"doctype": "Employee Performance Feedback", "docname": feedback_name},
+		)
+		linked_response = Response(
+			'{"message":{"Employee":[{"name":"Private Reviewer"}]}}', mimetype="application/json"
+		)
+		after_request(linked_response, linked_request)
+		self.assertEqual(linked_response.get_json()["message"], {})
+
+	def test_named_campaign_serialization_keeps_reviewer_identities(self):
+		"""Anonymity projection does not change regular campaign behavior."""
+		subject = _employee(f"{PREFIX}named-serialization", self.company)
+		self._appraisal(subject)
+		campaign = self._campaign(
+			subject, [{"reviewer": self.peer_a, "relationship": "Peer"}], is_anonymous=0
+		)
+		campaign.launch()
+		campaign.reload()
+		row = campaign.reviewers[0]
+		feedback = frappe.get_doc("Employee Performance Feedback", row.feedback)
+
+		self.assertEqual(campaign.as_dict()["reviewers"][0]["reviewer"], self.peer_a)
+		self.assertEqual(row.as_dict()["reviewer"], self.peer_a)
+		self.assertEqual(feedback.as_dict()["reviewer"], self.peer_a)
+
+	def test_appraisal_feedback_history_omits_anonymous_responses(self):
+		"""The legacy appraisal history endpoint cannot bypass campaign anonymity."""
+		from hrms.hr.doctype.appraisal.appraisal import get_feedback_history
+
+		subject = _employee(f"{PREFIX}anon-history", self.company)
+		appraisal = self._appraisal(subject)
+		campaign = self._campaign(
+			subject, [{"reviewer": self.peer_a, "relationship": "Peer"}], is_anonymous=1
+		)
+		campaign.launch()
+		campaign.reload()
+		feedback_name = campaign.reviewers[0].feedback
+		self._submit_feedback(feedback_name, 4)
+
+		history = get_feedback_history(subject, appraisal)
+		self.assertNotIn(feedback_name, {row.name for row in history.feedback_history})
 
 	def test_anonymous_group_of_one_is_folded_away(self):
 		"""A lone subordinate would be identified by their relationship alone."""

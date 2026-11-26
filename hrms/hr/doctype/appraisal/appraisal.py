@@ -324,9 +324,32 @@ def get_feedback_history(employee: str, appraisal: str) -> dict:
 			"employee",
 			"total_score",
 			"name",
+			"feedback_campaign",
 		],
 		order_by="added_on desc",
 	)
+	if data.feedback_history:
+		campaigns = {row.feedback_campaign for row in data.feedback_history if row.feedback_campaign}
+		private_campaigns = (
+			set(
+				frappe.get_all(
+					"Feedback Campaign",
+					filters={
+						"name": ["in", campaigns],
+						"is_anonymous": 1,
+						"launched_on": ["is", "set"],
+					},
+					pluck="name",
+				)
+			)
+			if campaigns
+			else set()
+		)
+		data.feedback_history = [
+			row for row in data.feedback_history if row.feedback_campaign not in private_campaigns
+		]
+		for row in data.feedback_history:
+			row.pop("feedback_campaign", None)
 
 	# get percentage of reviews per rating
 	reviews_per_rating = []

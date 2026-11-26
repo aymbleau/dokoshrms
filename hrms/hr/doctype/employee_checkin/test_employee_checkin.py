@@ -678,6 +678,35 @@ class TestEmployeeCheckin(HRMSTestSuite):
 		log.reload()
 		log.time = timestamp
 		self.assertRaises(frappe.ValidationError, log.save)
+		self.assertRaises(frappe.ValidationError, frappe.delete_doc, "Employee Checkin", log.name)
+
+	def test_employee_user_permissions_scope_checkins(self):
+		user = "checkin_scope_owner@example.com"
+		employee = make_employee(user, company="_Test Company")
+		other = make_employee("checkin_scope_other@example.com", company="_Test Company")
+		own_log = make_checkin(employee)
+		other_log = make_checkin(other)
+		frappe.set_user(user)
+		try:
+			for permission in ("read", "write", "delete"):
+				self.assertTrue(frappe.has_permission("Employee Checkin", permission, own_log.name))
+				self.assertFalse(frappe.has_permission("Employee Checkin", permission, other_log.name))
+			own_log.employee = other
+			self.assertRaises(frappe.PermissionError, own_log.save)
+			self.assertRaises(frappe.PermissionError, frappe.delete_doc, "Employee Checkin", other_log.name)
+		finally:
+			frappe.set_user("Administrator")
+
+	def test_employee_cannot_delete_checkin_linked_to_attendance(self):
+		user = "checkin_linked_owner@example.com"
+		employee = make_employee(user, company="_Test Company")
+		log = make_checkin(employee)
+		mark_attendance_and_link_log([log], "Present", nowdate(), 8)
+		frappe.set_user(user)
+		try:
+			self.assertRaises(frappe.ValidationError, frappe.delete_doc, "Employee Checkin", log.name)
+		finally:
+			frappe.set_user("Administrator")
 
 	def test_modifying_half_attendance_created_from_leave(self):
 		# @dokos
