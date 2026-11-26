@@ -2504,7 +2504,10 @@ def _form_field_descriptors(meta, doc=None) -> list[dict]:
 		if df.hidden or df.fieldname not in readable:
 			continue
 		value = doc.get(df.fieldname) if doc else None
-		fields.append(_field_descriptor(df, value, df.fieldname in writable))
+		is_editable = df.fieldname in writable
+		if meta.name == "Shift Assignment" and doc and doc.docstatus == 1:
+			is_editable = is_editable and bool(df.allow_on_submit)
+		fields.append(_field_descriptor(df, value, is_editable))
 	return fields
 
 
@@ -3226,6 +3229,11 @@ def save_area_doc(
 		if (
 			df
 			and fieldname in writable
+			and not (
+				doctype == "Shift Assignment"
+				and doc.docstatus == 1
+				and not df.allow_on_submit
+			)
 			and (df.fieldtype in _EDITABLE_FIELD_TYPES or df.fieldtype == "Attach" or is_appraisal_reflection)
 		):
 			doc.set(fieldname, value)
