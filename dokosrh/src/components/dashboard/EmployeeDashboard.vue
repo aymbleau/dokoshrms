@@ -5,7 +5,7 @@ import { Button, toast } from "frappe-ui";
 import { Calendar, CreditCard, BookOpen, User, FolderOpen, LogIn, LogOut } from "lucide-vue-next";
 import { session } from "@/data/session";
 import { dashboard } from "@/data/dashboard";
-import { checkin, checkinStatus } from "@/data/attendance";
+import { checkin, checkinStatus, submitCheckin } from "@/data/attendance";
 import AppErrorState from "@/components/AppErrorState.vue";
 import SectionCard from "@/components/SectionCard.vue";
 import EmployeePlanning from "@/components/planning/EmployeePlanning.vue";
@@ -41,12 +41,16 @@ const quickActions = computed(() => {
 
 async function punch() {
 	try {
-		await checkin.submit({ log_type: nextLog.value });
+		await submitCheckin(nextLog.value);
 		toast.success(nextLog.value === "IN" ? __("Checked in") : __("Checked out"));
 		checkinStatus.reload();
 		planningRef.value?.reload();
-	} catch {
-		toast.error(checkin.error?.messages?.[0] || __("Check-in failed"));
+	} catch (error) {
+		toast.error(
+			error?.name === "GeolocationError"
+				? error.message
+				: checkin.error?.messages?.[0] || __("Check-in failed"),
+		);
 	}
 }
 </script>
