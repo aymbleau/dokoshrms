@@ -14,6 +14,7 @@ import {
 } from "frappe-ui";
 import { BFrappeLink } from "dokos-ui";
 import dayjs from "@/utils/dayjs";
+import { resourceLoadState } from "@/utils/resourceLoadState";
 
 const open = defineModel({ type: Boolean, default: false });
 const emit = defineEmits(["submitted"]);
@@ -22,6 +23,15 @@ const form = reactive({ date: dayjs().format("YYYY-MM-DD"), status: "Present", s
 const selected = ref(new Set());
 const query = ref("");
 const error = ref("");
+const employeeLoadError = ref("");
+const employeesLoading = ref(false);
+const employeesReady = ref(false);
+const employeeState = computed(() => resourceLoadState({
+	loading: employeesLoading.value,
+	error: employeeLoadError.value,
+	loaded: employeesReady.value,
+	hasData: rows.value.length > 0,
+}));
 
 const employees = createListResource({
 	doctype: "Employee",
@@ -54,11 +64,29 @@ const STATUSES = ["Present", "Absent", "Half Day", "Work From Home"];
 watch(open, (isOpen) => {
 	if (!isOpen) return;
 	error.value = "";
+	employeeLoadError.value = "";
+	employeesReady.value = false;
 	query.value = "";
 	selected.value = new Set();
 	Object.assign(form, { date: dayjs().format("YYYY-MM-DD"), status: "Present", shift: "" });
-	employees.fetch();
+	loadEmployees();
 });
+
+async function loadEmployees() {
+	employeesLoading.value = true;
+	employeesReady.value = false;
+	employeeLoadError.value = "";
+	try {
+		await employees.fetch();
+		employeesReady.value = true;
+	} catch (e) {
+		employeeLoadError.value =
+			e?.messages?.[0] || e?.message || __("Could not load employees. Please try again.");
+	}
+	finally {
+		employeesLoading.value = false;
+	}
+}
 
 function toggle(name) {
 	const next = new Set(selected.value);
@@ -74,6 +102,7 @@ function toggleAll() {
 
 async function submit() {
 	error.value = "";
+	if (!employeesReady.value || employeesLoading.value || employeeLoadError.value || !rows.value.length) return;
 	try {
 		await mark.submit({
 			employee_list: [...selected.value],
@@ -123,7 +152,22 @@ async function submit() {
 							{{ __("Select all") }}
 						</label>
 					</div>
-					<ul
+					<div v-if="employeeState === 'loading'" class="rounded-lg border border-outline-gray-2 px-3 py-6 text-center text-sm text-ink-gray-5">
+						{{ __("Loading employees…") }}
+					</div>
+					<div v-else-if="employeeState === 'error'" class="space-y-3 rounded-lg border border-outline-red-2 p-4">
+						<ErrorMessage :message="employeeLoadError" />
+						<div class="flex justify-center">
+							<Button :loading="employeesLoading" @click="loadEmployees">{{ __("Try again") }}</Button>
+						</div>
+					</div>
+					<div v-else-if="employeeState === 'empty'" class="rounded-lg border border-outline-gray-2 px-3 py-6 text-center text-sm text-ink-gray-5">
+						{{ __("No active employees found.") }}
+					</div>
+					<div v-else-if="employeesReady && !filtered.length" class="rounded-lg border border-outline-gray-2 px-3 py-6 text-center text-sm text-ink-gray-5">
+						{{ __("No employees match this search.") }}
+					</div>
+					<ul v-else
 						class="max-h-64 divide-y divide-outline-gray-1 overflow-y-auto rounded-lg border border-outline-gray-2"
 					>
 						<li v-for="e in filtered" :key="e.name">
@@ -159,7 +203,7 @@ async function submit() {
 					<Button
 						variant="solid"
 						:loading="mark.loading"
-						:disabled="!selected.size || !form.date || mark.loading"
+						:disabled="!employeesReady || employeesLoading || !!employeeLoadError || !rows.length || !selected.size || !form.date || mark.loading"
 						@click="submit"
 					>
 						{{ __("Mark attendance") }}

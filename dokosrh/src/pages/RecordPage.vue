@@ -26,6 +26,8 @@ import RecordRelatedPanel from "@/components/record/RecordRelatedPanel.vue";
 import RecordSections from "@/components/record/RecordSections.vue";
 import RecordSignature from "@/components/record/RecordSignature.vue";
 import RecordWorkflowActions from "@/components/record/RecordWorkflowActions.vue";
+import AppraisalWorkflowActions from "@/components/record/AppraisalWorkflowActions.vue";
+import ResourceFormDialog from "@/components/area/ResourceFormDialog.vue";
 import { fetchRecord, recordFigures, recordResource, saveRecord } from "@/data/record";
 import { areaOfDoctype } from "@/data/palette";
 import { recordView } from "@/data/recordViews";
@@ -187,6 +189,12 @@ const deskUrl = computed(() => {
 });
 
 const expenseClaimDialog = ref(null);
+const appraisalDialogOpen = ref(false);
+
+async function onAppraisalSaved() {
+	await recordResource.reload();
+	toast.success(__("Evaluation saved"));
+}
 
 const campaignMethod = createResource({ url: "frappe.client.run_doc_method" });
 const campaignResults = ref(null);
@@ -364,11 +372,18 @@ watch(
 				</div>
 			</template>
 			<Button
-				v-if="deskUrl && !isApprovalRecord"
+				v-if="deskUrl && !isApprovalRecord && doctype !== 'Appraisal'"
 				:link="deskUrl"
 				variant="solid"
 			>
 				{{ __("Edit") }}
+			</Button>
+			<Button
+				v-if="doctype === 'Appraisal' && canEdit"
+				variant="solid"
+				@click="appraisalDialogOpen = true"
+			>
+				{{ __("Edit evaluation") }}
 			</Button>
 			<Button
 				v-if="canManageFeedbackCampaign && values.status === 'Draft'"
@@ -527,6 +542,11 @@ watch(
 				:reload="refreshExpenseClaim"
 				@edit-expense-claim="onEditExpenseClaim"
 			/>
+			<AppraisalWorkflowActions
+				v-if="!bespokePage && doctype === 'Appraisal'"
+				:record="record"
+				:reload="() => recordResource.reload()"
+			/>
 			<ExpenseClaimApprovalDetail
 				v-if="!bespokePage && doctype === 'Expense Claim' && !isOwnExpense"
 				:key="record.name"
@@ -662,6 +682,13 @@ watch(
 			ref="expenseClaimDialog"
 			v-if="doctype === 'Expense Claim'"
 			@submitted="onExpenseClaimSubmitted"
+		/>
+		<ResourceFormDialog
+			v-if="doctype === 'Appraisal' && record"
+			v-model="appraisalDialogOpen"
+			doctype="Appraisal"
+			:name="record.name"
+			@submitted="onAppraisalSaved"
 		/>
 	</BPage>
 </template>
