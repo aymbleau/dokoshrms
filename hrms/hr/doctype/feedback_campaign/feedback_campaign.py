@@ -6,6 +6,10 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt, now_datetime
 
+from hrms.hr.doctype.feedback_campaign.privacy import (
+	anonymize_campaign_dict,
+)
+
 # Below this many responses, a relationship group is small enough that naming it
 # identifies the person who answered — "your one subordinate said X" is not
 # anonymous. Such groups are folded into a combined bucket instead.
@@ -40,6 +44,13 @@ class FeedbackCampaign(Document):
 		self.validate_reviewers()
 		self.validate_anonymity_not_changed_after_launch()
 		self.refresh_progress()
+
+	def as_dict(self, *args, **kwargs):
+		"""Hide the launched anonymous roster in every serialized document response."""
+		data = super().as_dict(*args, **kwargs)
+		if self.is_anonymous and self.launched_on:
+			return anonymize_campaign_dict(data)
+		return data
 
 	def validate_reviewers(self):
 		seen = set()

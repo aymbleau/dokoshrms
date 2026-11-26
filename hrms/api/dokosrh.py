@@ -59,6 +59,11 @@ from hrms.api.security_utils import (
 	_explicit_user_roles,
 	_is_manager,
 )
+from hrms.hr.doctype.feedback_campaign.privacy import (
+	FEEDBACK_IDENTITY_FIELDS,
+	is_anonymous_feedback,
+	is_launched_anonymous_campaign,
+)
 from hrms.hr.doctype.training_request.training_request import (
 	decide as decide_training_request,
 	get_awaiting_decision as get_training_requests_awaiting_decision,
@@ -1971,6 +1976,8 @@ def _load_panels(employee: str, tab: str) -> list[dict]:
 				limit=_FILE_PANEL_LIMIT,
 				ignore_permissions=True,
 			)
+			if spec["doctype"] == "Employee Performance Feedback" and spec["field"] == "employee":
+				rows = _exclude_anonymous_feedback_rows(rows)
 			columns = _panel_columns(spec)
 		except Exception:
 			# Doctype missing (app not installed) or a field renamed upstream.
@@ -1985,6 +1992,36 @@ def _load_panels(employee: str, tab: str) -> list[dict]:
 			}
 		)
 	return panels
+
+
+def _exclude_anonymous_feedback_rows(rows: list[dict]) -> list[dict]:
+	"""Do not expose individual responses from launched anonymous campaigns in employee files."""
+	names = [row.name for row in rows]
+	if not names:
+		return rows
+	feedback = frappe.get_all(
+		"Employee Performance Feedback",
+		filters={"name": ["in", names]},
+		fields=["name", "feedback_campaign"],
+	)
+	campaigns = [row.feedback_campaign for row in feedback if row.feedback_campaign]
+	private_campaigns = (
+		set(
+			frappe.get_all(
+				"Feedback Campaign",
+				filters={
+					"name": ["in", campaigns],
+					"is_anonymous": 1,
+					"launched_on": ["is", "set"],
+				},
+				pluck="name",
+			)
+		)
+		if campaigns
+		else set()
+	)
+	private_feedback = {row.name for row in feedback if row.feedback_campaign in private_campaigns}
+	return [row for row in rows if row.name not in private_feedback]
 
 
 def _panel_columns(spec: dict) -> list[dict]:
@@ -2145,6 +2182,14 @@ def _file_tab_count(employee: str, tab: str) -> int:
 	total = 0
 	for spec in _FILE_PANELS.get(tab, ()):
 		try:
+			if spec["doctype"] == "Employee Performance Feedback" and spec["field"] == "employee":
+				rows = frappe.get_all(
+					"Employee Performance Feedback",
+					filters={spec["field"]: employee, "docstatus": ["!=", 2]},
+					fields=["name", "feedback_campaign"],
+				)
+				total += len(_exclude_anonymous_feedback_rows(rows))
+				continue
 			total += frappe.db.count(spec["doctype"], {spec["field"]: employee, "docstatus": ["!=", 2]})
 		except Exception:
 			continue
@@ -2660,16 +2705,20 @@ def get_record(doctype: str, name: str) -> dict:
 	_assert_record_access(doctype, name, "read")
 	meta = frappe.get_meta(doctype)
 	doc = frappe.get_doc(doctype, name)
+	private_campaign = doctype == "Feedback Campaign" and is_launched_anonymous_campaign(doc.name)
+	private_feedback = doctype == "Employee Performance Feedback" and is_anonymous_feedback(doc)
 	approval_scope_read = doctype in _APPROVABLE_DOCTYPES and not frappe.has_permission(
 		doctype, ptype="read", doc=doc
 	)
-	approval_readable_fields = (
+	readable_fields = (
 		{
 			df.fieldname
 			for df in meta.fields
 			if df.fieldname and not df.hidden and not cint(df.permlevel)
 		}
 		if approval_scope_read
+		else set(meta.get_permitted_fieldnames(permission_type="read")) - FEEDBACK_IDENTITY_FIELDS
+		if private_feedback
 		else None
 	)
 	return {
@@ -2679,7 +2728,7 @@ def get_record(doctype: str, name: str) -> dict:
 		"docstatus": doc.docstatus,
 		"is_submittable": bool(meta.is_submittable),
 		"modified": str(doc.modified),
-		"owner": doc.owner,
+		**({} if private_feedback else {"owner": doc.owner}),
 		"creation": str(doc.creation),
 		"permissions": {
 			"read": True,  # implied by reaching here
@@ -2691,10 +2740,10 @@ def get_record(doctype: str, name: str) -> dict:
 		"sections": _record_sections(
 			meta,
 			doc,
-			readable_fields=approval_readable_fields,
+			readable_fields=readable_fields,
 			writable_fields=set() if approval_scope_read else None,
 		),
-		"child_tables": _child_table_descriptors(meta, doc),
+		"child_tables": [] if private_campaign else _child_table_descriptors(meta, doc),
 	}
 
 
@@ -3020,6 +3069,9 @@ def get_doctype_form_fields(doctype: str, name: str | None = None) -> dict:
 	_assert_area_doctype(doctype, _AREA_FORM_DOCTYPES, "read", doc=name)
 	meta = frappe.get_meta(doctype)
 	doc = frappe.get_doc(doctype, name) if name else None
+	private_campaign = bool(
+		doc and doctype == "Feedback Campaign" and is_launched_anonymous_campaign(doc.name)
+	)
 	return {
 		"doctype": doctype,
 		"name": name,
@@ -3027,7 +3079,7 @@ def get_doctype_form_fields(doctype: str, name: str | None = None) -> dict:
 		"is_submittable": bool(meta.is_submittable),
 		"docstatus": doc.docstatus if doc else 0,
 		"fields": _form_field_descriptors(meta, doc),
-		"child_tables": _child_table_descriptors(meta, doc),
+		"child_tables": [] if private_campaign else _child_table_descriptors(meta, doc),
 		"attach_field": _attach_field_descriptor(meta, doc),
 	}
 
@@ -3235,6 +3287,8 @@ def get_record_comments(doctype: str, name: str) -> list[dict]:
 	``frappe.desk.form.utils.add_comment`` instead of a dokosrh-local endpoint.
 	"""
 	_assert_record_access(doctype, name, "read")
+	if _record_has_launched_anonymous_feedback(doctype, name):
+		return []
 	return frappe.get_all(
 		"Comment",
 		filters={"reference_doctype": doctype, "reference_name": name, "comment_type": "Comment"},
@@ -3247,6 +3301,8 @@ def get_record_comments(doctype: str, name: str) -> list[dict]:
 def get_record_versions(doctype: str, name: str) -> list[dict]:
 	"""Field-change summaries for an authorized record, without Version read access."""
 	_assert_record_access(doctype, name, "read")
+	if _record_has_launched_anonymous_feedback(doctype, name):
+		return []
 	meta = frappe.get_meta(doctype)
 	child_metas = {}
 
@@ -3320,6 +3376,15 @@ def get_record_versions(doctype: str, name: str) -> list[dict]:
 				}
 			)
 	return result
+
+
+def _record_has_launched_anonymous_feedback(doctype: str, name: str) -> bool:
+	"""Whether this campaign or feedback response belongs to a launched anonymous round."""
+	if doctype == "Feedback Campaign":
+		return is_launched_anonymous_campaign(name)
+	if doctype == "Employee Performance Feedback":
+		return is_anonymous_feedback(frappe.get_doc(doctype, name))
+	return False
 
 
 @frappe.whitelist()
