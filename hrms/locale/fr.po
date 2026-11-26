@@ -24103,3 +24103,6 @@ msgstr "Dernier jour du congé"
 
 msgid "Late Arrival"
 msgstr "Arrivée tardive"
+
+msgid "Scheduled hours / contract hours"
+msgstr "Heures planifiées / heures contractuelles"
