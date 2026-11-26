@@ -14,6 +14,7 @@ import math
 from zoneinfo import ZoneInfo
 
 import frappe
+from frappe.model.workflow import get_transitions, get_workflow, has_approval_access
 from frappe.query_builder.functions import Count
 from frappe.utils import (
 	add_days,
@@ -2594,12 +2595,17 @@ def _form_field_descriptors(meta, doc=None) -> list[dict]:
 	writable = set(meta.get_permitted_fieldnames(permission_type="write" if doc else "create"))
 	fields = []
 	for df in meta.fields:
-		if df.fieldtype not in _EDITABLE_FIELD_TYPES:
+		if df.fieldtype not in _EDITABLE_FIELD_TYPES and not (
+			meta.name == "Appraisal" and df.fieldname == "reflections"
+		):
 			continue
 		if df.hidden or df.fieldname not in readable:
 			continue
 		value = doc.get(df.fieldname) if doc else None
-		fields.append(_field_descriptor(df, value, df.fieldname in writable))
+		is_editable = df.fieldname in writable
+		if meta.name == "Shift Assignment" and doc and doc.docstatus == 1:
+			is_editable = is_editable and bool(df.allow_on_submit)
+		fields.append(_field_descriptor(df, value, is_editable))
 	return fields
 
 
@@ -2817,6 +2823,24 @@ def get_record(doctype: str, name: str) -> dict:
 			writable_fields=set() if approval_scope_read else None,
 		),
 		"child_tables": [] if private_campaign else _child_table_descriptors(meta, doc),
+	}
+
+
+@frappe.whitelist()
+def get_appraisal_workflow_actions(name: str) -> dict:
+	"""Return workflow actions for a readable Appraisal, respecting its conditions."""
+	_assert_record_access("Appraisal", name, "read")
+	doc = frappe.get_doc("Appraisal", name)
+	workflow = get_workflow("Appraisal", doc)
+	transitions = get_transitions(doc, workflow) if workflow else []
+	transitions = [
+		transition
+		for transition in transitions
+		if has_approval_access(frappe.session.user, doc, transition)
+	]
+	return {
+		"has_workflow": bool(workflow),
+		"transitions": transitions,
 	}
 
 
@@ -3306,10 +3330,16 @@ def save_area_doc(
 		if doctype == "Expense Claim" and fieldname == "approval_status":
 			continue
 		df = meta.get_field(fieldname)
+		is_appraisal_reflection = doctype == "Appraisal" and fieldname == "reflections"
 		if (
 			df
 			and fieldname in writable
-			and (df.fieldtype in _EDITABLE_FIELD_TYPES or df.fieldtype == "Attach")
+			and not (
+				doctype == "Shift Assignment"
+				and doc.docstatus == 1
+				and not df.allow_on_submit
+			)
+			and (df.fieldtype in _EDITABLE_FIELD_TYPES or df.fieldtype == "Attach" or is_appraisal_reflection)
 		):
 			doc.set(fieldname, value)
 

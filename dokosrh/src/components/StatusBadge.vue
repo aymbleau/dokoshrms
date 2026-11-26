@@ -7,7 +7,7 @@ import { BBadge } from "dokos-ui";
 import { statusTheme } from "@/data/statusColors";
 
 const props = defineProps({
-	status: { type: String, default: "" },
+	status: { type: [String, Number], default: "" },
 	// Optional: disambiguates statuses that mean different things per doctype.
 	doctype: { type: String, default: "" },
 });
@@ -19,14 +19,19 @@ const props = defineProps({
 const STATUS_LABELS_BY_DOCTYPE = {
 	"Expense Claim": { Submitted: "Awaiting validation" },
 	Timesheet: { Payslip: "Submitted" },
+	Appraisal: { 0: "Draft", 1: "Submitted", 2: "Cancelled" },
 };
 
-const theme = computed(() => statusTheme(props.status, props.doctype));
-const label = computed(
-	() => STATUS_LABELS_BY_DOCTYPE[props.doctype]?.[props.status] || props.status,
-);
+const label = computed(() => STATUS_LABELS_BY_DOCTYPE[props.doctype]?.[props.status] || props.status);
+const theme = computed(() => statusTheme(label.value, props.doctype));
 </script>
 
 <template>
-	<BBadge v-if="status" :theme="theme" variant="subtle">{{ __(label) }}</BBadge>
+	<BBadge
+		v-if="status !== '' && status !== null && status !== undefined"
+		:theme="theme"
+		variant="subtle"
+	>
+		{{ __(label) }}
+	</BBadge>
 </template>
