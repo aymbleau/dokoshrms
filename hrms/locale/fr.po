@@ -24088,3 +24088,18 @@ msgstr "Demandes approuvées"
 
 msgid "Expense lines"
 msgstr "Dépenses"
+
+msgid "Early Departure"
+msgstr "Départ anticipé"
+
+msgid "First day of leave"
+msgstr "Premier jour du congé"
+
+msgid "Half Day Type"
+msgstr "Type de demi-journée"
+
+msgid "Last day of leave"
+msgstr "Dernier jour du congé"
+
+msgid "Late Arrival"
+msgstr "Arrivée tardive"

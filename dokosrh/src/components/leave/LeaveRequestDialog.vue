@@ -19,6 +19,7 @@ const blank = () => ({
 	to_date: "",
 	half_day: false,
 	half_day_date: "",
+	half_day_type: "",
 	description: "",
 	leave_approver: "",
 });
@@ -78,6 +79,7 @@ watch(
 		} else if (![form.from_date, form.to_date].includes(form.half_day_date)) {
 			form.half_day_date = form.to_date;
 		}
+		if (!form.half_day) form.half_day_type = "";
 	},
 );
 
@@ -89,6 +91,7 @@ async function submit() {
 			to_date: form.to_date,
 			half_day: form.half_day ? 1 : 0,
 			half_day_date: form.half_day ? form.half_day_date || form.from_date : null,
+			half_day_type: form.half_day ? form.half_day_type : null,
 			description: form.description,
 			leave_approver: form.leave_approver || null,
 		});
@@ -123,6 +126,16 @@ async function submit() {
 					v-model="form.half_day"
 				/>
 				<FormControl
+					v-if="hasDates && form.half_day"
+					type="select"
+					:label="__('Half Day Type')"
+					:options="[
+						{ label: __('Late Arrival'), value: 'Late Arrival' },
+						{ label: __('Early Departure'), value: 'Early Departure' },
+					]"
+					v-model="form.half_day_type"
+				/>
+				<FormControl
 					v-if="hasDates && form.half_day && !isSingleDay"
 					type="select"
 					:label="__('Half day on')"
@@ -145,7 +158,7 @@ async function submit() {
 				<Button
 					variant="solid"
 					:loading="applyLeave.loading"
-					:disabled="!form.leave_type || !form.from_date || !form.to_date"
+					:disabled="!form.leave_type || !form.from_date || !form.to_date || (form.half_day && !form.half_day_type)"
 					@click="submit"
 				>
 					{{ __("Submit request") }}

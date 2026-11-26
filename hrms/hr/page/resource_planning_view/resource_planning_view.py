@@ -237,15 +237,20 @@ class ResourceQuery:
 
 @frappe.whitelist()
 def get_resources_total(start, end, group_by=None):
-	assignments = get_assignments(start, end, group_by=group_by)
+	"""Return assigned shift hours for FullCalendar's exclusive date interval."""
+	period_start = getdate(start)
+	period_end = add_days(getdate(end), -1)
+	assignments = get_assignments(period_start, period_end, group_by=group_by)
 
 	total = defaultdict(float)
 	for a in assignments:
-		if not a.get("docstatus") == 1 or a.get("start") > getdate(end):
+		assignment_start = getdate(a.get("start"))
+		assignment_end = getdate(a.get("end"))
+		if a.get("docstatus") != 1 or assignment_start > period_end or assignment_end < period_start:
 			continue
 
-		calc_start = a.get("start") if getdate(end) >= a.get("start") >= getdate(start) else getdate(start)
-		calc_end = a.get("end") if a.get("end") <= getdate(end) else getdate(end)
+		calc_start = assignment_start if assignment_start >= period_start else period_start
+		calc_end = assignment_end if assignment_end <= period_end else period_end
 		number_of_days = date_diff(calc_end, calc_start) or 1
 		total[a.get("resourceId")] += flt(a.get("duration")) * flt(number_of_days)
 
