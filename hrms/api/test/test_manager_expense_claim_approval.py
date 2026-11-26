@@ -107,8 +107,10 @@ class TestManagerExpenseClaimApproval(FrappeTestCase):
 		cls.manager_employee = _employee(cls.manager_user, ("Employee", "Manager"))
 		# Actually below the manager: this is the reports_to subtree the guard allows.
 		cls.report_employee = _under(cls.manager_employee, cls.report_user)
+		frappe.db.set_value("Employee", cls.report_employee, "expense_approver", cls.manager_user)
 		# Same company, no reports_to link: outside the manager's subtree.
 		cls.outsider_employee = _employee(cls.outsider_user)
+		frappe.db.set_value("Employee", cls.outsider_employee, "expense_approver", OUT_OF_SCOPE_APPROVER)
 
 		_user(OUT_OF_SCOPE_APPROVER, ("Employee", "HR User"))
 		cls.hr_users = {

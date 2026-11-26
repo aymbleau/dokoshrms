@@ -21,6 +21,7 @@ from hrms.api.dokosrh import (
 	_AREA_FORM_DOCTYPES,
 	_FILE_PANELS,
 	_RECORD_FIGURES,
+	_permission_count,
 	create_expense_claim_ex,
 	get_attendance_summary,
 	get_checkin_status,
@@ -398,6 +399,19 @@ class TestDokosRHVisibility(FrappeTestCase):
 		frappe.set_user(self.hr_user)
 		self.assertTrue(_sees_all_employees())
 		self.assertIsNone(_visible_employee_names())
+
+	def test_performance_counts_match_permission_filtered_lists(self):
+		"""HR counters use the same company and row permissions as Performance lists."""
+		frappe.set_user(self.hr_user)
+		filters = {"docstatus": 0}
+		visible_appraisals = frappe.get_list("Appraisal", filters=filters, pluck="name", limit=1000)
+		self.assertEqual(_permission_count("Appraisal", filters), len(visible_appraisals))
+		self.assertEqual(_permission_count("Appraisal", {"name": "__no_such_appraisal__"}), 0)
+
+		dashboard = get_performance_dashboard()
+		self.assertEqual(dashboard["stats"]["open_appraisals"], len(visible_appraisals))
+		visible_employees = set(frappe.get_list("Employee", pluck="name", limit=1000))
+		self.assertTrue(all(row["employee"] in visible_employees for row in dashboard["professional_reviews"]))
 
 	def test_manager_does_not_see_all(self):
 		frappe.set_user(self.mgr_user)
@@ -1071,6 +1085,8 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 			get_people_summary,
 			get_skills_summary,
 			get_skill_gap,
+			get_performance_summary,
+			get_performance_dashboard,
 		):
 			with self.assertRaises(frappe.PermissionError):
 				fn()

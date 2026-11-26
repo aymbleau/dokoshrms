@@ -174,12 +174,20 @@ permission_query_conditions = {
 	"Department": "hrms.api.permissions.get_department_permission_query_conditions",
 	"Company": "hrms.api.permissions.get_company_permission_query_conditions",
 	"Training Request": "hrms.hr.doctype.training_request.training_request.get_permission_query_conditions",
+	"Employee Performance Feedback": "hrms.hr.doctype.feedback_campaign.privacy.feedback_permission_query",
+	"Feedback Reviewer": "hrms.hr.doctype.feedback_campaign.privacy.reviewer_permission_query",
 }
 
 has_permission = {
 	"Employee Vault Document": "hrms.hr.doctype.employee_vault_document.employee_vault_document.has_permission",
 	"Training Request": "hrms.hr.doctype.training_request.training_request.has_permission",
+	"Employee Performance Feedback": "hrms.hr.doctype.feedback_campaign.privacy.feedback_has_permission",
+	"Feedback Reviewer": "hrms.hr.doctype.feedback_campaign.privacy.reviewer_row_has_permission",
 }
+
+# Direct Frappe APIs also return scalar fields and form timelines, which bypass
+# Document.as_dict() and therefore need the same anonymity projection.
+after_request = ["hrms.hr.doctype.feedback_campaign.privacy.after_request"]
 
 # DocType Class
 # ---------------
