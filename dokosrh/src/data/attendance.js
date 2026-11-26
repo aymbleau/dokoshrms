@@ -41,4 +41,44 @@ export function fetchAttendanceData() {
 
 // Mutations
 export const checkin = createResource({ url: "hrms.api.dokosrh.employee_checkin" });
+
+export async function submitCheckin(log_type) {
+	const params = { log_type };
+	if (checkinStatus.data?.geolocation_required) {
+		const position = await getCurrentPosition();
+		params.latitude = position.coords.latitude;
+		params.longitude = position.coords.longitude;
+	}
+	return checkin.submit(params);
+}
+
+function getCurrentPosition() {
+	if (!navigator.geolocation) {
+		return Promise.reject(
+			geolocationError(
+				__("Geolocation is unavailable. Open DokosRH over HTTPS or use a supported browser."),
+			),
+		);
+	}
+	return new Promise((resolve, reject) => {
+		navigator.geolocation.getCurrentPosition(resolve, reject, {
+			enableHighAccuracy: true,
+			timeout: 10000,
+			maximumAge: 0,
+		});
+	}).catch((error) => {
+		const message =
+			error.code === 1
+				? __("Location access was denied. Allow location access in your browser settings, then try again.")
+				: __("Your location is unavailable. Check your device location settings and try again.");
+		throw geolocationError(message);
+	});
+}
+
+function geolocationError(message) {
+	const error = new Error(message);
+	error.name = "GeolocationError";
+	return error;
+}
+
 export { withdrawRequest } from "@/data/requests";
