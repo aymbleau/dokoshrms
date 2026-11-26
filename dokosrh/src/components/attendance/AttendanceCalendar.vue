@@ -7,7 +7,7 @@ import { ref, computed, nextTick } from "vue";
 import { createResource, Dialog, toast } from "frappe-ui";
 import { ChevronLeft, ChevronRight, Clock } from "lucide-vue-next";
 import dayjs from "@/utils/dayjs";
-import { checkin, checkinStatus } from "@/data/attendance";
+import { checkin, checkinStatus, submitCheckin } from "@/data/attendance";
 import { statusDot } from "@/data/statusColors";
 import AttendanceRequestDialog from "@/components/attendance/AttendanceRequestDialog.vue";
 
@@ -111,12 +111,16 @@ const lastPunch = computed(() => {
 
 async function punch() {
 	try {
-		await checkin.submit({ log_type: nextLog.value });
+		await submitCheckin(nextLog.value);
 		toast.success(nextLog.value === "IN" ? __("Checked in") : __("Checked out"));
 		checkinStatus.reload();
 		calendarEvents.reload();
-	} catch {
-		toast.error(checkin.error?.messages?.[0] || __("Check-in failed"));
+	} catch (error) {
+		toast.error(
+			error?.name === "GeolocationError"
+				? error.message
+				: checkin.error?.messages?.[0] || __("Check-in failed"),
+		);
 	}
 }
 

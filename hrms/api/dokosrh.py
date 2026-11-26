@@ -949,6 +949,7 @@ def pay_expense_claim(name: str, reference: str, payment_date: str, mode_of_paym
 def get_checkin_status() -> dict:
 	"""Whether web check-in is enabled and what the next punch should be."""
 	allowed = bool(frappe.db.get_single_value("HR Settings", "allow_employee_checkin_from_mobile_app"))
+	geolocation_required = bool(frappe.db.get_single_value("HR Settings", "allow_geolocation_tracking"))
 	employee = _session_employee()
 	last = None
 	next_log_type = "IN"
@@ -965,7 +966,13 @@ def get_checkin_status() -> dict:
 		if last and last.log_type == "IN":
 			next_log_type = "OUT"
 
-	return {"allowed": allowed, "employee": employee, "last": last, "next_log_type": next_log_type}
+	return {
+		"allowed": allowed,
+		"geolocation_required": geolocation_required,
+		"employee": employee,
+		"last": last,
+		"next_log_type": next_log_type,
+	}
 
 
 @frappe.whitelist()

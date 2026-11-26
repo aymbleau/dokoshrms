@@ -12,6 +12,7 @@ import {
 	myAttendanceRequests,
 	checkinStatus,
 	checkin,
+	submitCheckin,
 	withdrawRequest,
 	fetchAttendanceData,
 } from "@/data/attendance";
@@ -40,12 +41,16 @@ watch(() => session.employee?.name, loadAll);
 
 async function punch() {
 	try {
-		await checkin.submit({ log_type: nextLog.value });
+		await submitCheckin(nextLog.value);
 		toast.success(nextLog.value === "IN" ? __("Checked in") : __("Checked out"));
 		checkinStatus.reload();
 		loadAll();
-	} catch {
-		toast.error(checkin.error?.messages?.[0] || __("Check-in failed"));
+	} catch (error) {
+		toast.error(
+			error?.name === "GeolocationError"
+				? error.message
+				: checkin.error?.messages?.[0] || __("Check-in failed"),
+		);
 	}
 }
 
