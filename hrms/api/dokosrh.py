@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 
 import frappe
 from frappe.model.workflow import get_transitions, get_workflow, has_approval_access
-from frappe.query_builder.functions import Count
+from frappe.query_builder.functions import Count, IfNull
 from frappe.utils import (
 	add_days,
 	add_months,
@@ -24,6 +24,7 @@ from frappe.utils import (
 	getdate,
 	get_system_timezone,
 	now_datetime,
+	nowdate,
 	today,
 )
 from frappe.utils.file_manager import safe_b64decode, save_file
@@ -1597,10 +1598,12 @@ _DIRECTORY_FIELDS = (
 
 
 @frappe.whitelist()
-def get_employees(filters: dict | str | None = None) -> list[dict]:
-    """Employees visible to the session user, optionally narrowed by Employee filters."""
-    if isinstance(filters, str):
-        filters = frappe.parse_json(filters)
+def get_employees(
+	filters: dict | str | None = None, include_contract_hours: bool = False
+) -> list[dict]:
+	"""Employees visible to the session user, optionally narrowed by Employee filters."""
+	if isinstance(filters, str):
+		filters = frappe.parse_json(filters)
 
     if filters is None:
         filters = {}
@@ -1614,10 +1617,17 @@ def get_employees(filters: dict | str | None = None) -> list[dict]:
 
     _validate_employee_filters(filters)
 
-    visible = _visible_employee_names()
-    query_filters = dict(filters)
-    if visible is not None:
-        query_filters["name"] = ["in", visible]
+	employees = frappe.get_list(
+		"Employee",
+		fields=list(_DIRECTORY_FIELDS),
+		filters=query_filters,
+		limit=999999,
+		ignore_permissions=True,  # access control is the visibility filter above
+		order_by="employee_name asc",
+	)
+	if include_contract_hours:
+		_add_contract_hours_by_weekday(employees)
+	return employees
 
     return frappe.get_list(
         "Employee",
@@ -1629,7 +1639,9 @@ def get_employees(filters: dict | str | None = None) -> list[dict]:
     )
 
 @frappe.whitelist()
-def get_planning_employees(filters: dict | str | None = None) -> list[dict]:
+def get_planning_employees(
+	filters: dict | str | None = None, include_contract_hours: bool = False
+) -> list[dict]:
 	"""Employees available in Planning: self, modifiable team, or all for HR."""
 	if isinstance(filters, str):
 		filters = frappe.parse_json(filters)
@@ -1644,11 +1656,11 @@ def get_planning_employees(filters: dict | str | None = None) -> list[dict]:
 	_validate_employee_filters(filters)
 	visible = _visible_employee_names()
 	if visible is None:
-		return get_employees(filters)
+		return get_employees(filters, include_contract_hours)
 
 	employee = _require_employee()
 	visible = visible if _is_manager() else [employee]
-	return frappe.get_list(
+	employees = frappe.get_list(
 		"Employee",
 		fields=list(_DIRECTORY_FIELDS),
 		filters={**filters, "name": ["in", visible]},
@@ -1656,6 +1668,34 @@ def get_planning_employees(filters: dict | str | None = None) -> list[dict]:
 		ignore_permissions=True,
 		order_by="employee_name asc",
 	)
+	if include_contract_hours:
+		_add_contract_hours_by_weekday(employees)
+	return employees
+
+
+def _add_contract_hours_by_weekday(employees: list[dict]) -> None:
+	"""Attach current contract hours only to employees already in the visible result."""
+	if not employees:
+		return
+	weekday_fields = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+	Contract = frappe.qb.DocType("Employment Contract")
+	contracts = (
+		frappe.qb.from_(Contract)
+		.select(Contract.employee, *[getattr(Contract, field) for field in weekday_fields])
+		.where(Contract.employee.isin([employee.name for employee in employees]))
+		.where(Contract.date_of_joining <= nowdate())
+		.where(IfNull(Contract.relieving_date, "3999-12-31") >= nowdate())
+		.orderby(Contract.date_of_joining, order=frappe.qb.desc)
+		.run(as_dict=True)
+	)
+	by_employee = {}
+	for contract in contracts:
+		by_employee.setdefault(
+			contract.get("employee"),
+			{field: contract.get(field) or 0 for field in weekday_fields},
+		)
+	for employee in employees:
+		employee["contract_hours_by_weekday"] = by_employee.get(employee.name, {})
 
 
 # @dokos: the Directory's org chart counts each node's active reports here. It used to import
