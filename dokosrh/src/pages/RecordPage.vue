@@ -684,7 +684,7 @@ watch(
 			@submitted="onExpenseClaimSubmitted"
 		/>
 		<ResourceFormDialog
-			v-if="doctype === 'Appraisal' && record"
+			v-if="doctype === 'Appraisal' && record && appraisalDialogOpen"
 			v-model="appraisalDialogOpen"
 			doctype="Appraisal"
 			:name="record.name"
