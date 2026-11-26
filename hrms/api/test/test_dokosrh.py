@@ -23,6 +23,7 @@ from hrms.api.dokosrh import (
 	_RECORD_FIGURES,
 	create_expense_claim_ex,
 	get_attendance_summary,
+	get_checkin_status,
 	get_dashboard,
 	get_doctype_form_fields,
 	get_employee_file,
@@ -77,6 +78,18 @@ from hrms.hr.doctype.employee_vault_document.employee_vault_document import remi
 from hrms.tests.test_utils import create_company, ensure_expense_claim_setup, ensure_manager_role
 
 PREFIX = "dokosrh-test-"
+
+
+class TestCheckinStatus(FrappeTestCase):
+	def test_status_reports_when_geolocation_is_required(self):
+		with (
+			patch("hrms.api.dokosrh.frappe.db.get_single_value", side_effect=[1, 1]),
+			patch("hrms.api.dokosrh._session_employee", return_value=None),
+		):
+			status = get_checkin_status()
+
+		self.assertTrue(status["allowed"])
+		self.assertTrue(status["geolocation_required"])
 
 
 def _company() -> str:
