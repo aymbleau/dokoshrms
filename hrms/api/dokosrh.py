@@ -3721,7 +3721,7 @@ def get_performance_summary() -> dict:
 
 def _permission_count(doctype: str, filters: dict | None = None) -> int:
 	"""Count rows through get_list so DocType and User Permission filters apply."""
-	rows = frappe.get_list(doctype, filters=filters or {}, fields=["count(name) as count"], limit=1)
+	rows = frappe.get_list(doctype, filters=filters or {}, fields=[{"COUNT": "*", "as": "count"}], limit=1)
 	return cint(rows[0].count) if rows else 0
 
 
