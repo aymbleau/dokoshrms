@@ -21,6 +21,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt, today
 
 from hrms.api.dokosrh import (
+	create_expense_claim,
 	create_expense_claim_ex,
 	get_expense_claim_lines,
 	update_expense_claim_ex,
@@ -41,8 +42,6 @@ def _receipt(name="receipt.png", content=PNG):
 	_receipt_counter += 1
 	unique_name = f"receipt_{_receipt_counter}.png"
 	return {"file_name": unique_name, "content": base64.b64encode(content + uuid4().bytes).decode()}
-
-
 
 
 class TestExpenseClaimDraft(FrappeTestCase):
@@ -575,9 +574,9 @@ class TestExpenseClaimSubmission(FrappeTestCase):
 		before_expenses = frappe.db.count("Expense", {"employee": unique_employee})
 
 		# An invalid expense_approver makes Expense Claim.insert() throw, after
-		# every Expense (and File) of the request has already been written.
+		# the server has rejected a client-selected user outside the approver scope.
 		self.assertRaises(
-			frappe.LinkValidationError,
+			frappe.ValidationError,
 			create_expense_claim_ex,
 			expenses=[_line(100, receipt=_receipt())],
 			expense_approver="fe12.no.such.approver@expenseclaim.com",
@@ -593,6 +592,24 @@ class TestExpenseClaimSubmission(FrappeTestCase):
 		self.assertFalse(
 			frappe.db.exists("Expense Claim", {"expense_approver": "fe12.no.such.approver@expenseclaim.com"})
 		)
+
+	def test_client_cannot_assign_an_existing_but_unconfigured_approver(self):
+		"""A valid User link outside the employee's configured approvers is refused."""
+		unauthorized = _user("fe12.unconfigured.approver@expenseclaim.com")
+		with self.assertRaises(frappe.ValidationError):
+			create_expense_claim_ex(expenses=[_line(100, receipt=_receipt())], expense_approver=unauthorized)
+		with self.assertRaises(frappe.ValidationError):
+			create_expense_claim(expenses=[_line(100)], expense_approver=unauthorized)
+
+	def test_legacy_creation_uses_the_server_configured_approver(self):
+		"""The older API also derives its approver from the employee configuration."""
+		name = create_expense_claim(expenses=[_line(100)])
+		self.assertEqual(frappe.db.get_value("Expense Claim", name, "expense_approver"), self.user)
+
+	def test_fe12_creation_uses_the_server_configured_approver(self):
+		"""A legitimate submission without an explicit field uses the employee default."""
+		result = create_expense_claim_ex(expenses=[_line(100, receipt=_receipt())])
+		self.assertEqual(frappe.db.get_value("Expense Claim", result["name"], "expense_approver"), self.user)
 
 	def test_submit_fails_when_no_receipt_on_any_line(self):
 		"""Receipt validation: submit must fail when no line has a receipt."""
