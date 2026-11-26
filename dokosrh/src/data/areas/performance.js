@@ -44,6 +44,7 @@ export const performanceArea = {
 				doctype: "Appraisal",
 				fields: ["name", "employee_name", "appraisal_cycle", "department", "total_score"],
 				orderBy: "creation desc",
+				statusField: "docstatus",
 				newLabel: __("New appraisal"),
 				dialogProps: {
 					title: __("New evaluation"),
@@ -63,6 +64,7 @@ export const performanceArea = {
 					{ key: "appraisal_cycle", label: __("Cycle") },
 					{ key: "department", label: __("Department") },
 					{ key: "total_score", label: __("Score"), type: "number" },
+					{ key: "docstatus", label: __("Status") },
 				],
 			},
 		},
