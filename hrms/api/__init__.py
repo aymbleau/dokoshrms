@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 import frappe
 from frappe import _
 from frappe.model import get_permitted_fields
-from frappe.model.workflow import get_workflow_name
+from frappe.model.workflow import apply_workflow, get_transitions, get_workflow_name, has_approval_access
 from frappe.query_builder import Order
 from frappe.utils import add_days, date_diff, getdate, strip_html
 
@@ -1086,8 +1086,28 @@ def get_website_settings() -> dict:
 
 # Timesheet
 @frappe.whitelist(allow_guest=False)
-def submit_timesheets(names: list[str]) -> dict:
+def get_timesheet_workflow_actions(name: str) -> dict:
+	"""Return available workflow actions for a Timesheet the caller may access."""
+	timesheet = frappe.get_doc("Timesheet", name)
+	current_employee = get_current_employee()
+	is_hr = any(role in HR_ROLES for role in frappe.get_roles())
+	if not is_hr and timesheet.employee != current_employee:
+		frappe.throw(_("You can only access your own timesheets."), frappe.PermissionError)
+	timesheet.check_permission("read")
+	workflow = get_workflow_name("Timesheet", timesheet)
+	transitions = get_transitions(timesheet) if workflow else []
+	transitions = [
+		transition
+		for transition in transitions
+		if has_approval_access(frappe.session.user, timesheet, transition)
+	]
+	return {"has_workflow": bool(workflow), "actions": transitions}
+
+
+@frappe.whitelist(allow_guest=False)
+def submit_timesheets(names: list[str], actions: dict | str | None = None) -> dict:
 	names = frappe.parse_json(names)  # type: ignore
+	actions = frappe.parse_json(actions) if actions else {}
 
 	current_employee = get_current_employee()
 	is_hr = any(role in HR_ROLES for role in frappe.get_roles())
@@ -1099,4 +1119,14 @@ def submit_timesheets(names: list[str]) -> dict:
 				_("You can only submit your own timesheets."),
 				frappe.PermissionError,
 			)
-		timesheet.submit()
+		workflow = get_workflow_name("Timesheet", timesheet)
+		action = actions.get(name)
+		if workflow:
+			if not action:
+				frappe.throw(_("Choose a workflow action for {0}.").format(name))
+			apply_workflow({"doctype": "Timesheet", "name": name}, action)
+		else:
+			if action:
+				frappe.throw(_("No workflow applies to {0}.").format(name))
+			timesheet.submit()
+	return {"submitted": len(names)}
