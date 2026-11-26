@@ -187,8 +187,6 @@ has_permission = {
 	"Feedback Reviewer": "hrms.hr.doctype.feedback_campaign.privacy.reviewer_row_has_permission",
 }
 
-has_upload_permission = {"Employee": "erpnext.setup.doctype.employee.employee.has_upload_permission"}
-
 # Direct Frappe APIs also return scalar fields and form timelines, which bypass
 # Document.as_dict() and therefore need the same anonymity projection.
 after_request = ["hrms.hr.doctype.feedback_campaign.privacy.after_request"]
