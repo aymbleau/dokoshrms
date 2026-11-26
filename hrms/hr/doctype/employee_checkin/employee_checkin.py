@@ -84,6 +84,15 @@ class EmployeeCheckin(Document):
 				),
 			)
 
+	def on_trash(self):
+		"""Prevent deletion while this check-in is linked to an attendance record."""
+		if self.attendance:
+			message = _(
+				"Cannot delete this check-in because it is linked to Attendance {0}. "
+				"Cancel the attendance first."
+			).format(frappe.bold(self.attendance))
+			frappe.throw(message, title=_("Cannot Delete Check-in"))
+
 	@frappe.whitelist()
 	def set_geolocation(self):
 		set_geolocation_from_coordinates(self)
