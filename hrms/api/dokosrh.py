@@ -70,6 +70,11 @@ from hrms.hr.doctype.feedback_campaign.privacy import (
 	is_anonymous_feedback,
 	is_launched_anonymous_campaign,
 )
+from hrms.hr.doctype.feedback_campaign.privacy import (
+	FEEDBACK_IDENTITY_FIELDS,
+	is_anonymous_feedback,
+	is_launched_anonymous_campaign,
+)
 from hrms.hr.doctype.training_request.training_request import (
 	decide as decide_training_request,
 	get_awaiting_decision as get_training_requests_awaiting_decision,
