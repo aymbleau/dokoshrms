@@ -1622,54 +1622,60 @@ def get_approvals_inbox(include_history: bool = False) -> dict:
 				item["pending"] = True
 			items.append(item)
 
-	try:
-		add(
-			get_leave_applications(employee, approver_id=user, for_approval=True),
-			"Leave Application",
-			"leave_type",
-			"leave-application",
-		)
-	except Exception:
-		pass
-
-	try:
-		add(
-			get_expense_claims(employee, approver_id=user, for_approval=True),
-			"Expense Claim",
-			"employee_name",
-			"expense-claim",
-		)
-	except Exception:
-		pass
-
-	try:
-		add(
-			get_shift_requests(employee, approver_id=user, for_approval=True),
-			"Shift Request",
-			"shift_type",
-			"shift-request",
-		)
-	except Exception:
-		pass
-
-	try:
-		add(
-			get_attendance_requests(employee, for_approval=True),
-			"Attendance Request",
-			"reason",
-			"attendance-request",
-		)
-	except Exception:
-		pass
-
 	add(
-		_pending_checkin_correction_approvals(user, employee),
+		_load_approval_category(
+			"leave_applications",
+			lambda: get_leave_applications(employee, approver_id=user, for_approval=True),
+			failed_categories,
+		),
+		"Leave Application",
+		"leave_type",
+		"leave-application",
+	)
+	add(
+		_load_approval_category(
+			"expense_claims",
+			lambda: get_expense_claims(employee, approver_id=user, for_approval=True),
+			failed_categories,
+		),
+		"Expense Claim",
+		"employee_name",
+		"expense-claim",
+	)
+	add(
+		_load_approval_category(
+			"shift_requests",
+			lambda: get_shift_requests(employee, approver_id=user, for_approval=True),
+			failed_categories,
+		),
+		"Shift Request",
+		"shift_type",
+		"shift-request",
+	)
+	add(
+		_load_approval_category(
+			"attendance_requests",
+			lambda: get_attendance_requests(employee, for_approval=True),
+			failed_categories,
+		),
+		"Attendance Request",
+		"reason",
+		"attendance-request",
+	)
+	add(
+		_load_approval_category(
+			"checkin_correction_requests",
+			lambda: _pending_checkin_correction_approvals(user, employee),
+			failed_categories,
+		),
 		"Employee Checkin Correction Request",
 		"correction_type",
 		"employee-checkin-correction-request",
 	)
-
-	for row in get_training_requests_awaiting_decision(user):
+	training_requests = _load_approval_category(
+		"training_requests", lambda: get_training_requests_awaiting_decision(user), failed_categories
+	)
+	for row in training_requests:
 		items.append(
 			{
 				"doctype": "Training Request",
@@ -1749,14 +1755,6 @@ def get_employees(
 		_add_contract_hours_by_weekday(employees)
 	return employees
 
-    return frappe.get_list(
-        "Employee",
-        fields=list(_DIRECTORY_FIELDS),
-        filters=query_filters,
-        limit=999999,
-        ignore_permissions=True,  # access control is the visibility filter above
-        order_by="employee_name asc",
-    )
 
 @frappe.whitelist()
 def get_planning_employees(
@@ -1816,19 +1814,6 @@ def _add_contract_hours_by_weekday(employees: list[dict]) -> None:
 		)
 	for employee in employees:
 		employee["contract_hours_by_weekday"] = by_employee.get(employee.name, {})
-
-
-# @dokos: the Directory's org chart counts each node's active reports here. It used to import
-# get_connections from the desk Organizational Chart page, which upstream rewrote without it
-# (frappe/hrms#5535), so the count lives next to its only caller.
-def _count_active_reports(employee: str, lft: int, rgt: int) -> int:
-	"""Number of active employees below ``employee`` in the reporting tree."""
-	Employee = frappe.qb.DocType("Employee")
-	return (
-		frappe.qb.from_(Employee)
-		.select(Count(Employee.name))
-		.where((Employee.lft > lft) & (Employee.rgt < rgt) & (Employee.status == "Active"))
-	).run()[0][0]
 
 
 _ORG_NODE_FIELDS = (
@@ -4081,7 +4066,7 @@ def get_my_performance_tasks() -> dict:
 	)
 	if not frappe.has_permission("Employee Performance Feedback", ptype="read"):
 		raise frappe.PermissionError
-	feedback = frappe.get_all(
+	feedback = frappe.get_list(
 		"Employee Performance Feedback",
 		filters={"reviewer": employee, "docstatus": 0},
 		fields=["name", "employee_name", "appraisal_cycle", "feedback_campaign", "added_on"],

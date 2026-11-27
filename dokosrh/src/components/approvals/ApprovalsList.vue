@@ -60,6 +60,7 @@ const categoryLabels = {
 	shift_requests: __("Shift Requests"),
 	attendance_requests: __("Attendance Requests"),
 	training_requests: __("Training Requests"),
+	checkin_correction_requests: __("Check-in correction requests"),
 	leave_application_history: __("Leave Application History"),
 	expense_claim_history: __("Expense Claim History"),
 };

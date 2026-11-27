@@ -23,7 +23,7 @@ a developer site that holds real leave data.
 """
 
 import frappe
-from frappe.utils import cint, flt
+from frappe.utils import cint, flt, getdate
 
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
@@ -123,8 +123,8 @@ class TestFranceHalfDayLeaveDays(FE14FranceLeaveTestBase):
 			half_day_type="Early Departure",
 		)
 
-		self.assertEqual(leave.from_date, MONDAY)
-		self.assertEqual(leave.to_date, MONDAY)
+		self.assertEqual(getdate(leave.from_date), getdate(MONDAY))
+		self.assertEqual(getdate(leave.to_date), getdate(MONDAY))
 		self.assertEqual(leave.half_day_type, "Early Departure")
 
 	def test_half_day_on_last_day_reduces_full_week_by_half(self):

@@ -1,4 +1,5 @@
 from collections import defaultdict
+from datetime import date
 
 import frappe
 from frappe import _
@@ -60,6 +61,7 @@ class ResourceQuery:
 		for k, v in kwargs.items():
 			setattr(self, k, v)
 
+		self.group_by = kwargs.get("group_by")
 		self.start = getdate(self.start)
 		self.end = getdate(self.end)
 		self.groups = defaultdict(set)
@@ -242,7 +244,7 @@ class ResourceQuery:
 
 
 @frappe.whitelist()
-def get_resources_total(start, end, group_by=None):
+def get_resources_total(start: date | str, end: date | str, group_by: str | None = None):
 	"""Return assigned shift hours for FullCalendar's exclusive date interval."""
 	period_start = getdate(start)
 	period_end = add_days(getdate(end), -1)

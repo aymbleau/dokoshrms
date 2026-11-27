@@ -77,21 +77,14 @@ class Appraisal(Document, AppraisalMixin):
 		employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user, "status": "Active"})
 		if not employee or self.employee != employee:
 			frappe.throw(_("You can only update your own self-appraisal."), frappe.PermissionError)
-		if self.is_new():
-			frappe.throw(_("Employees cannot create appraisals."), frappe.PermissionError)
-
 		previous = self.get_doc_before_save()
 		if not previous:
-			return
+			frappe.throw(_("Employees cannot create appraisals."), frappe.PermissionError)
 		if previous.self_score:
 			frappe.throw(_("A completed self-appraisal can no longer be changed."), frappe.PermissionError)
 
 		self_fields = {"self_ratings", "reflections"}
-		changed_fields = {
-			field.fieldname
-			for field in self.meta.fields
-			if field.fieldname and previous.get(field.fieldname) != self.get(field.fieldname)
-		}
+		changed_fields = self.get_changed_employee_fields(previous)
 		if changed_fields - self_fields:
 			frappe.throw(
 				_("Employees may only update their self-ratings and reflections."),
@@ -102,6 +95,27 @@ class Appraisal(Document, AppraisalMixin):
 			after = {row.name: (row.criteria, row.per_weightage) for row in self.self_ratings}
 			if before != after:
 				frappe.throw(_("Self-appraisal criteria and weightings cannot be changed."), frappe.PermissionError)
+
+	def get_changed_employee_fields(self, previous) -> set[str]:
+		"""Compare child table contents instead of transient Document object identity."""
+		changed = set()
+		for field in self.meta.fields:
+			if not field.fieldname:
+				continue
+			before, after = previous.get(field.fieldname), self.get(field.fieldname)
+			if field.fieldtype == "Table":
+				before = self.get_child_table_values(before)
+				after = self.get_child_table_values(after)
+			if before != after:
+				changed.add(field.fieldname)
+		return changed
+
+	def get_child_table_values(self, rows) -> list[tuple]:
+		"""Build stable values for a child table, retaining row identity and fields."""
+		return [
+			(row.name, tuple(row.get(field.fieldname) for field in row.meta.fields if field.fieldname))
+			for row in rows or []
+		]
 
 	def validate_duplicate(self):
 		Appraisal = frappe.qb.DocType("Appraisal")
