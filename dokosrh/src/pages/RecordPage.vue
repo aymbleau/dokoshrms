@@ -56,6 +56,7 @@ const approvalDoctypes = [
 	"Expense Claim",
 	"Shift Request",
 	"Attendance Request",
+	"Employee Checkin Correction Request",
 ];
 const isApprovalRecord = computed(() => approvalDoctypes.includes(doctype.value));
 // Mirror of SIGNABLE_DOCTYPES in hrms/integrations/esignature.py: only these

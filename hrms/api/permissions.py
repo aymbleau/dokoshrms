@@ -68,6 +68,42 @@ def has_performance_record_permission(
 	return False
 
 
+def get_checkin_correction_permission_query_conditions(
+	user: str | None = None, doctype: str | None = None
+) -> str:
+	"""Limit correction request lists to the requester, approver, HR, or scoped manager."""
+	user = user or frappe.session.user
+	if user == "Administrator" or set(frappe.get_roles(user)) & PERFORMANCE_ADMIN_ROLES:
+		return ""
+	conditions = []
+	employee = _performance_employee(user)
+	if employee:
+		conditions.append(f"`tabEmployee Checkin Correction Request`.`employee` = {frappe.db.escape(employee)}")
+	conditions.append(f"`tabEmployee Checkin Correction Request`.`approver` = {frappe.db.escape(user)}")
+	if MANAGER_ROLE in frappe.get_roles(user):
+		visible = _visible_employee_names(user)
+		if visible:
+			quoted = ", ".join(frappe.db.escape(name) for name in visible)
+			conditions.append(f"`tabEmployee Checkin Correction Request`.`employee` in ({quoted})")
+	return f"({' OR '.join(conditions)})" if conditions else "1 = 0"
+
+
+def has_checkin_correction_permission(doc, ptype: str = "read", user: str | None = None, debug=False) -> bool:
+	"""Restrict direct correction request reads to its owner or authorised approver scope."""
+	user = user or frappe.session.user
+	if user == "Administrator" or set(frappe.get_roles(user)) & PERFORMANCE_ADMIN_ROLES:
+		return True
+	if ptype == "create":
+		return bool(_performance_employee(user))
+	if ptype != "read":
+		return False
+	if not doc:
+		return False
+	if doc.approver == user or doc.employee == _performance_employee(user):
+		return True
+	return MANAGER_ROLE in frappe.get_roles(user) and doc.employee in (_visible_employee_names(user) or [])
+
+
 def _get_user_employee(user: str) -> str | None:
 	"""Get the Employee linked to a user, if any."""
 	return frappe.db.get_value("Employee", {"user_id": user, "status": "Active"}, "name")

@@ -76,6 +76,8 @@ class EmployeeCheckin(Document):
 			)
 
 	def validate_time_change(self):
+		if self.flags.get("approved_correction_request"):
+			return
 		if self.attendance and self.has_value_changed("time"):
 			frappe.throw(
 				title=_("Cannot Modify Time"),
@@ -129,6 +131,8 @@ class EmployeeCheckin(Document):
 			self.overtime_type = shift_actual_timings.overtime_type or None
 
 	def validate_distance_from_shift_location(self):
+		if self.flags.get("approved_correction_request"):
+			return
 		if not frappe.db.get_single_value("HR Settings", "allow_geolocation_tracking"):
 			return
 
