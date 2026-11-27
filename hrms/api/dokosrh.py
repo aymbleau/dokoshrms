@@ -4087,7 +4087,8 @@ def get_my_performance_tasks() -> dict:
 	employee = _require_employee()
 	appraisals = frappe.get_list(
 		"Appraisal",
-		filters={"employee": employee, "docstatus": 0, "self_score": 0},
+		filters={"employee": employee, "docstatus": 0},
+		or_filters=[["self_score", "=", 0], ["self_score", "is", "not set"]],
 		fields=["name", "appraisal_cycle", "appraisal_type", "end_date", "modified"],
 		order_by="end_date asc, modified desc",
 		limit_page_length=999999,
