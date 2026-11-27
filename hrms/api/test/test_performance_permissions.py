@@ -45,7 +45,9 @@ class TestPerformanceTaskPermissions(FrappeTestCase):
 		frappe.db.set_value("Employee", self.employee, "designation", designation.name)
 		frappe.db.set_value("Employee", self.other_employee, "designation", designation.name)
 		cycle = create_appraisal_cycle(
-			name=f"{PREFIX}performance-cycle", company=company, designation=designation.name
+			name=f"{PREFIX}performance-cycle-{frappe.generate_hash(length=8)}",
+			company=company,
+			designation=designation.name,
 		)
 		cycle.create_appraisals()
 		self.appraisal = frappe.db.get_value("Appraisal", {"employee": self.employee, "appraisal_cycle": cycle.name})
