@@ -59,6 +59,7 @@ from hrms.api.security_utils import (
 	_assert_area_doctype,
 	_assert_hr_area,
 	_assert_record_access,
+	_assert_can_manage_user_roles,
 	_can_access_assigned_feedback,
 	_explicit_user_roles,
 	_is_manager,
@@ -1731,17 +1732,22 @@ def get_employees(
 	if isinstance(filters, str):
 		filters = frappe.parse_json(filters)
 
-    if filters is None:
-        filters = {}
-    if not isinstance(filters, dict):
-        frappe.throw("Invalid employee filters", frappe.PermissionError)
+	if filters is None:
+		filters = {}
+	if not isinstance(filters, dict):
+		frappe.throw("Invalid employee filters", frappe.PermissionError)
 
-    filters = {key: value for key, value in filters.items() if value not in (None, "")}
+	filters = {key: value for key, value in filters.items() if value not in (None, "")}
 
-    # Reuse the roster allow-list to reject unsupported Employee fields.
-    from hrms.api.roster import _validate_employee_filters
+	# Reuse the roster allow-list to reject unsupported Employee fields.
+	from hrms.api.roster import _validate_employee_filters
 
-    _validate_employee_filters(filters)
+	_validate_employee_filters(filters)
+
+	visible = _visible_employee_names()
+	query_filters = dict(filters)
+	if visible is not None:
+		query_filters["name"] = ["in", visible]
 
 	employees = frappe.get_list(
 		"Employee",
@@ -1814,6 +1820,19 @@ def _add_contract_hours_by_weekday(employees: list[dict]) -> None:
 		)
 	for employee in employees:
 		employee["contract_hours_by_weekday"] = by_employee.get(employee.name, {})
+
+
+# @dokos: the Directory's org chart counts each node's active reports here. It used to import
+# get_connections from the desk Organizational Chart page, which upstream rewrote without it
+# (frappe/hrms#5535), so the count lives next to its only caller.
+def _count_active_reports(employee: str, lft: int, rgt: int) -> int:
+	"""Number of active employees below ``employee`` in the reporting tree."""
+	Employee = frappe.qb.DocType("Employee")
+	return (
+		frappe.qb.from_(Employee)
+		.select(Count(Employee.name))
+		.where((Employee.lft > lft) & (Employee.rgt < rgt) & (Employee.status == "Active"))
+	).run()[0][0]
 
 
 _ORG_NODE_FIELDS = (

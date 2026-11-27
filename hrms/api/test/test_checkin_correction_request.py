@@ -20,7 +20,8 @@ class TestCheckinCorrectionRequest(FrappeTestCase):
 		cls.employee = _make_employee(cls.employee_user, company)
 		cls.other_employee = _make_employee(cls.other_user, company)
 		frappe.db.set_value("Employee", cls.employee, "leave_approver", cls.approver_user)
-		frappe.db.commit()
+		# class fixtures (users, employees) must outlive the per-test rollback
+		frappe.db.commit()  # nosemgrep
 
 	def tearDown(self):
 		frappe.set_user("Administrator")

@@ -352,7 +352,14 @@ def submit_shift_assignment(doctype, name):
 
 
 @frappe.whitelist()
-def get_events(start, end, filters=None, group_by=None, with_tasks=False, resources_view="Employee"):
+def get_events(
+	start: date | str,
+	end: date | str,
+	filters: dict | str | None = None,
+	group_by: str | None = None,
+	with_tasks: bool | int = False,
+	resources_view: str = "Employee",
+):
 	if filters:
 		filters = frappe.parse_json(filters)
 
@@ -514,6 +521,7 @@ def get_assignments(start, end, filters=None, group_by=None, return_records=Fals
 	if return_records:
 		return records
 
+	events = []
 	has_group_by_field = False
 	if group_by:
 		has_group_by_field = meta.has_field(group_by.lower())
