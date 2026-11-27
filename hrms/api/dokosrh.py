@@ -4085,14 +4085,17 @@ def get_performance_dashboard() -> dict:
 def get_my_performance_tasks() -> dict:
 	"""Return only this employee's open self-appraisals and assigned feedback."""
 	employee = _require_employee()
-	appraisals = frappe.get_list(
-		"Appraisal",
-		filters={"employee": employee, "docstatus": 0},
-		or_filters=[["self_score", "=", 0], ["self_score", "is", "not set"]],
-		fields=["name", "appraisal_cycle", "appraisal_type", "end_date", "modified"],
-		order_by="end_date asc, modified desc",
-		limit_page_length=999999,
-	)
+	appraisals = [
+		task
+		for task in frappe.get_list(
+			"Appraisal",
+			filters={"employee": employee, "docstatus": 0},
+			fields=["name", "appraisal_cycle", "appraisal_type", "end_date", "modified", "self_score"],
+			order_by="end_date asc, modified desc",
+			limit_page_length=999999,
+		)
+		if not task.self_score
+	]
 	if not frappe.has_permission("Employee Performance Feedback", ptype="read"):
 		raise frappe.PermissionError
 	feedback = frappe.get_list(
