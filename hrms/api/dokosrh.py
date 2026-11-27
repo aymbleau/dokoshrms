@@ -21,6 +21,7 @@ from frappe.utils import (
 	add_months,
 	cint,
 	flt,
+	get_datetime,
 	getdate,
 	get_system_timezone,
 	now_datetime,
@@ -908,6 +909,12 @@ def withdraw_request(doctype: str, name: str) -> None:
 	if doc.get("employee") != employee:
 		frappe.throw(frappe._("You can only withdraw your own requests."), frappe.PermissionError)
 
+	if doctype == "Employee Checkin Correction Request":
+		if doc.docstatus != 0 or doc.status != "Draft":
+			frappe.throw(frappe._("Only a pending correction request can be withdrawn."))
+		doc.delete(ignore_permissions=True)
+		return
+
 	if doc.docstatus == 1:
 		doc.cancel()
 	else:
@@ -1121,6 +1128,73 @@ def create_attendance_request(
 	return doc.name
 
 
+def _parse_user_datetime(value: str):
+	"""Convert a browser-local datetime into the site's naive system datetime."""
+	local_time = get_datetime(value)
+	if local_time.tzinfo is None:
+		user_timezone = frappe.get_cached_value("User", frappe.session.user, "time_zone") or get_system_timezone()
+		local_time = local_time.replace(tzinfo=ZoneInfo(user_timezone))
+	return local_time.astimezone(ZoneInfo(get_system_timezone())).replace(tzinfo=None)
+
+
+@frappe.whitelist()
+def get_my_employee_checkins(limit: int = 50) -> list[dict]:
+	"""Return recent check-ins for the current employee to select for correction."""
+	employee = _require_employee()
+	rows = frappe.get_list(
+		"Employee Checkin",
+		filters={"employee": employee},
+		fields=["name", "log_type", "time", "shift", "attendance"],
+		order_by="time desc",
+		limit=min(cint(limit) or 50, 100),
+	)
+	for row in rows:
+		row.user_time = _format_datetime_for_user(row.time)
+	return rows
+
+
+@frappe.whitelist()
+def get_my_checkin_correction_requests(limit: int = 20) -> list[dict]:
+	"""Return correction requests and their decision history for the current employee."""
+	employee = _require_employee()
+	return frappe.get_list(
+		"Employee Checkin Correction Request",
+		filters={"employee": employee},
+		fields=[
+			"name", "correction_type", "employee_checkin", "log_type", "requested_time",
+			"original_time", "status", "decision_by", "decision_on", "decision_comment",
+			"applied_checkin", "creation", "docstatus",
+		],
+		order_by="creation desc",
+		limit=min(cint(limit) or 20, 50),
+	)
+
+
+@frappe.whitelist(methods=["POST"])
+def create_checkin_correction_request(
+	correction_type: str,
+	requested_time: str,
+	explanation: str,
+	employee_checkin: str | None = None,
+	log_type: str | None = None,
+) -> str:
+	"""Create a pending correction request for the logged-in employee only."""
+	employee = _require_employee()
+	doc = frappe.get_doc(
+		{
+			"doctype": "Employee Checkin Correction Request",
+			"employee": employee,
+			"correction_type": correction_type,
+			"employee_checkin": employee_checkin,
+			"log_type": log_type,
+			"requested_time": _parse_user_datetime(requested_time),
+			"explanation": explanation,
+		}
+	)
+	doc.insert()
+	return doc.name
+
+
 def _decide_request(doctype: str, name: str, approve: bool, reason: str | None = None) -> str:
 	if doctype == "Training Request":
 		return decide_training_request(name, approve, reason)
@@ -1130,6 +1204,19 @@ def _decide_request(doctype: str, name: str, approve: bool, reason: str | None =
 
 	doc = frappe.get_doc(doctype, name)
 	_assert_can_approve(doc)
+	if doctype == "Employee Checkin Correction Request":
+		if doc.docstatus != 0 or doc.status != "Draft":
+			frappe.throw(frappe._("This check-in correction has already been decided."))
+		doc.status = "Approved" if approve else "Rejected"
+		doc.decision_by = frappe.session.user
+		doc.decision_on = now_datetime()
+		doc.decision_comment = (reason or "").strip()
+		doc.flags.ignore_permissions = True
+		doc.flags.ignore_permlevel_for_fields = [
+			"status", "decision_by", "decision_on", "decision_comment"
+		]
+		doc.submit()
+		return doc.status
 
 	# `ExpenseClaim.validate_employee_scope()` refuses any caller who is neither the
 	# claim's own employee nor holds a non-self-service role with write access on
@@ -1373,6 +1460,15 @@ _APPROVAL_HISTORY_SPECS = (
 			"creation",
 		),
 	},
+	{
+		"doctype": "Employee Checkin Correction Request",
+		"approver_field": "approver",
+		"title_field": "correction_type",
+		"route_slug": "employee-checkin-correction-request",
+		"fields": (
+			"name", "employee", "employee_name", "correction_type", "requested_time", "status", "creation"
+		),
+	},
 )
 
 
@@ -1420,6 +1516,26 @@ def _approvals_history(employee: str, user: str) -> list[dict]:
 				}
 			)
 	return rows
+
+
+def _pending_checkin_correction_approvals(user: str, employee: str) -> list[dict]:
+	"""Return only pending check-in correction requests this user may decide."""
+	filters = {"docstatus": 0, "status": "Draft", "employee": ["!=", employee]}
+	roles = set(frappe.get_roles(user))
+	or_filters = None
+	if user != "Administrator" and not roles & {"HR Manager", "System Manager"}:
+		if _is_manager(user):
+			visible = _visible_employee_names(user) or []
+			or_filters = [["approver", "=", user], ["employee", "in", visible]]
+		else:
+			filters["approver"] = user
+	return frappe.get_list(
+		"Employee Checkin Correction Request",
+		filters=filters,
+		or_filters=or_filters,
+		fields=["name", "employee", "employee_name", "correction_type", "requested_time", "status", "creation"],
+		order_by="creation desc",
+	)
 
 
 @frappe.whitelist()
@@ -1509,6 +1625,13 @@ def get_approvals_inbox(include_history: bool = False) -> list[dict]:
 		)
 	except Exception:
 		pass
+
+	add(
+		_pending_checkin_correction_approvals(user, employee),
+		"Employee Checkin Correction Request",
+		"correction_type",
+		"employee-checkin-correction-request",
+	)
 
 	for row in get_training_requests_awaiting_decision(user):
 		items.append(

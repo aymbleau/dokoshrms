@@ -162,6 +162,7 @@ _APPROVAL_FIELDS = {
 	"Leave Application": ("status", "Approved", "Rejected"),
 	"Expense Claim": ("approval_status", "Approved", "Rejected"),
 	"Shift Request": ("status", "Approved", "Rejected"),
+	"Employee Checkin Correction Request": ("status", "Approved", "Rejected"),
 }
 
 # doctype -> field holding the assigned approver's User. Used to authorise the
@@ -170,6 +171,7 @@ _APPROVER_FIELDS = {
 	"Leave Application": "leave_approver",
 	"Expense Claim": "expense_approver",
 	"Shift Request": "approver",
+	"Employee Checkin Correction Request": "approver",
 }
 
 # Doctypes the approvals inbox can act on (decision-field doctypes + the
@@ -182,6 +184,7 @@ _OWN_REQUEST_DOCTYPES = (
 	"Expense Claim",
 	"Shift Request",
 	"Attendance Request",
+	"Employee Checkin Correction Request",
 	"Employee Advance",
 )
 
@@ -195,6 +198,10 @@ def _assert_can_approve(doc) -> None:
 	(client-side / filtered) — the endpoint is callable directly with any name.
 	"""
 	user = frappe.session.user
+	if doc.doctype == "Employee Checkin Correction Request" and frappe.db.get_value(
+		"Employee", doc.employee, "user_id"
+	) == user:
+		frappe.throw(frappe._("You cannot approve your own check-in correction request."), frappe.PermissionError)
 	approver_field = _APPROVER_FIELDS.get(doc.doctype)
 	if approver_field and doc.get(approver_field) == user:
 		return
@@ -245,6 +252,7 @@ _AREA_FORM_DOCTYPES = frozenset(
 		# Shift & Attendance
 		"Attendance",
 		"Attendance Request",
+		"Employee Checkin Correction Request",
 		"Employee Checkin",
 		"Shift Assignment",
 		"Shift Request",

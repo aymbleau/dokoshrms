@@ -179,6 +179,7 @@ permission_query_conditions = {
 		"hrms.hr.doctype.feedback_campaign.privacy.feedback_permission_query",
 		"hrms.api.permissions.get_employee_feedback_permission_query_conditions",
 	],
+	"Employee Checkin Correction Request": "hrms.api.permissions.get_checkin_correction_permission_query_conditions",
 	"Feedback Reviewer": "hrms.hr.doctype.feedback_campaign.privacy.reviewer_permission_query",
 }
 
@@ -190,6 +191,7 @@ has_permission = {
 		"hrms.hr.doctype.feedback_campaign.privacy.feedback_has_permission",
 		"hrms.api.permissions.has_performance_record_permission",
 	],
+	"Employee Checkin Correction Request": "hrms.api.permissions.has_checkin_correction_permission",
 	"Feedback Reviewer": "hrms.hr.doctype.feedback_campaign.privacy.reviewer_row_has_permission",
 }
 
