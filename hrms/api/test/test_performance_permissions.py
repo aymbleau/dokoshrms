@@ -113,17 +113,17 @@ class TestPerformanceTaskPermissions(FrappeTestCase):
 
 	def test_task_endpoint_queries_only_the_current_employees_tasks(self):
 		frappe.set_user(self.user)
-		with (
-			patch("hrms.api.dokosrh.frappe.get_list", return_value=[]) as get_list,
-			patch("hrms.api.dokosrh.frappe.get_all", return_value=[]) as get_all,
-		):
+		with patch("hrms.api.dokosrh.frappe.get_list", return_value=[]) as get_list:
 			result = get_my_performance_tasks()
 		self.assertEqual(result, {"self_appraisals": [], "reviewer_feedback": []})
 		self.assertEqual(
 			get_list.call_args_list[0].kwargs["filters"],
 			{"employee": self.employee, "docstatus": 0, "self_score": 0},
 		)
-		self.assertEqual(get_all.call_args.kwargs["filters"], {"reviewer": self.employee, "docstatus": 0})
+		self.assertEqual(
+			get_list.call_args_list[1].kwargs["filters"],
+			{"reviewer": self.employee, "docstatus": 0},
+		)
 
 	def test_task_endpoint_returns_only_owned_and_assigned_records(self):
 		frappe.set_user(self.user)

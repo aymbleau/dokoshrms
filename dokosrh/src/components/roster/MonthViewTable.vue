@@ -37,6 +37,7 @@
 							<div class="min-w-0 flex-1">
 								<p class="truncate text-sm font-semibold text-ink-gray-9">{{ employee.employee_name }}</p>
 								<p v-if="employee.designation" class="truncate text-xs text-ink-gray-5">{{ employee.designation }}</p>
+								<p v-if="employee.contract_hours_by_weekday" class="text-xs text-ink-gray-5" :title="__('Scheduled hours / contract hours')">{{ formatHours(scheduledHours(employee)) }} h / {{ formatHours(contractHours(employee)) }} h</p>
 							</div>
 						</div>
 						<div class="space-y-2 pl-10">
@@ -114,14 +115,14 @@
 						v-if="
 						!employeeSearch?.length || employeeSearch.includes(employee?.name)
 						"
-						class="w-64 px-2 py-7 z-[5]"
+						class="w-64 px-2 py-2 z-[5]"
 						:class="{ 'border-t': rowIdx }"
 					>
 						<div class="flex" :class="!employee.designation && 'items-center'">
 							<Avatar
 								:label="employee.employee_name"
 								:image="employee.image"
-								size="2xl"
+								size="lg"
 							/>
 							<div class="flex flex-col ml-2 my-0.5 truncate">
 								<div class="truncate text-base font-medium">
@@ -129,6 +130,9 @@
 								</div>
 								<div class="mt-auto text-xs text-ink-gray-5 truncate">
 									{{ employee.designation }}
+								</div>
+								<div v-if="employee.contract_hours_by_weekday" class="text-xs text-ink-gray-5" :title="__('Scheduled hours / contract hours')">
+									{{ formatHours(scheduledHours(employee)) }} h / {{ formatHours(contractHours(employee)) }} h
 								</div>
 							</div>
 						</div>
@@ -241,7 +245,7 @@
 								@dragend="onDragend"
 								@keydown.enter.prevent="openShiftAssignment(shift.name, employee.name, day.date)"
 								@keydown.space.prevent="openShiftAssignment(shift.name, employee.name, day.date)"
-								class="rounded border-2 p-2"
+				class="rounded border-2 p-1.5"
 								:class="[
 									!props.readOnly && 'cursor-pointer',
 									'focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-4',
@@ -273,51 +277,23 @@
 								@click="openShiftAssignment(shift.name, employee.name, day.date)"
 							>
 								<div
-									class="truncate mb-1.5 pointer-events-none text-base font-medium"
+					class="truncate pointer-events-none text-sm font-medium"
 								>
 									{{ shift["shift_type"] }}
 								</div>
 
 								<div
-									class="text-xs pointer-events-none space-y-1.5"
+					class="text-xs pointer-events-none"
 									:class="
 										currentTheme === 'dark'
 											? 'text-ink-gray-8'
 											: 'text-ink-gray-5'
 									"
 								>
-									<div class="flex items-center space-x-1">
-										<AppIcon
-											name="clock"
-											class="stroke-gray-400"
-											style="
-												{
-													height: 0.82rem;
-													width: 0.82rem;
-												}
-											"
-										/>
-										<span>
-											{{ shift["start_time"] }} - {{ shift["end_time"] }}
-										</span>
-									</div>
+					<div class="truncate">
+						{{ shift["start_time"] }}–{{ shift["end_time"] }}<span v-if="shift['shift_location']"> · {{ shift["shift_location"] }}</span>
+					</div>
 
-									<div
-										v-if="shift['shift_location']"
-										class="flex items-center space-x-1"
-									>
-										<AppIcon
-											name="map-pin"
-											class="stroke-gray-400"
-											style="
-												{
-													height: 0.82rem;
-													width: 0.82rem;
-												}
-											"
-										/>
-										<span>{{ shift["shift_location"] }}</span>
-									</div>
 								</div>
 							</div>
 							<Button v-if="!props.readOnly" variant="ghost" class="-mt-1 mb-1 w-full justify-start opacity-70 hover:opacity-100 focus-visible:opacity-100" :aria-label="__('Move shift {0} for {1} on {2}', [shift.shift_type, employee.employee_name, dayjs(day.date).format('LL')])" @click="openMoveDialog(shift.name, employee.name, day.date)">{{ __('Move shift') }}</Button>
@@ -517,9 +493,9 @@ type MappedEvents = Record<string, Record<string, DateEvents>>;
 const props = defineProps<{
 	firstOfMonth: Dayjs;
 	viewMode?: "month" | "week";
-	employees: {
+	employees: Array<{
 		[K in "name" | "employee_name" | "designation" | "image"]: string;
-	}[];
+	} & { contract_hours_by_weekday?: Record<string, number> }>;
 	employeeFilters: { [K in keyof EmployeeFilters]?: string };
 	shiftFilters: { [K in keyof ShiftFilters]?: string };
 	eventsUrl?: string;
@@ -620,6 +596,28 @@ const daysOfMonth = computed(() => {
 
 	return daysOfMonth;
 });
+
+const contractHours = (employee: (typeof props.employees)[number]) =>
+	daysOfMonth.value.reduce((total, day) => {
+		const date = dayjs(day.date);
+		if (events.data?.[employee.name]?.[day.date]?.holiday) return total;
+		return total + Number(employee.contract_hours_by_weekday?.[date.format("dddd").toLowerCase()] || 0);
+	}, 0);
+
+const scheduledHours = (employee: (typeof props.employees)[number]) =>
+	daysOfMonth.value.reduce((total, day) => {
+		const shifts = events.data?.[employee.name]?.[day.date]?.shift || [];
+		return total + shifts.reduce((dayTotal, shift) => {
+			const [startHour, startMinute] = shift.start_time.split(":").map(Number);
+			const [endHour, endMinute] = shift.end_time.split(":").map(Number);
+			let duration = endHour * 60 + endMinute - (startHour * 60 + startMinute);
+			if (duration < 0) duration += 24 * 60;
+			return dayTotal + duration / 60;
+		}, 0);
+	}, 0);
+
+const formatHours = (hours: number) =>
+	new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(hours);
 
 const employeeSearchOptions = computed(() => {
 	return props.employees.map(

@@ -38,7 +38,7 @@ const isActionableDraft = computed(
 		["Draft", "Approved"].includes(props.values.approval_status),
 );
 const isPendingForUser = computed(() =>
-	(approvalsInbox.data || []).some(
+	(approvalsInbox.data?.items || []).some(
 		(row) =>
 			row.doctype === props.record?.doctype &&
 			row.name === props.record?.name &&

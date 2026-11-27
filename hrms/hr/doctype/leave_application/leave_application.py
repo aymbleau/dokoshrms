@@ -92,6 +92,7 @@ class LeaveApplication(Document, PWANotificationsMixin):
 		from_date: DF.Date
 		half_day: DF.Check
 		half_day_date: DF.Date | None
+		half_day_type: DF.Literal["Late Arrival", "Early Departure"] | None
 		leave_approver: DF.Link | None
 		leave_approver_name: DF.Data | None
 		leave_balance: DF.Float
@@ -126,6 +127,7 @@ class LeaveApplication(Document, PWANotificationsMixin):
 		self.validate_salary_processed_days()
 		self.validate_attendance()
 		self.set_half_day_date()
+		self.set_half_day_type()
 		if frappe.db.get_value("Leave Type", self.leave_type, "is_optional_leave"):
 			self.validate_optional_leave()
 		self.validate_applicable_after()
@@ -726,6 +728,10 @@ class LeaveApplication(Document, PWANotificationsMixin):
 
 		if self.half_day == 0:
 			self.half_day_date = None
+
+	def set_half_day_type(self):
+		if not self.half_day:
+			self.half_day_type = None
 
 	def create_leave_ledger_entry(self, submit=True):
 		if self.status != "Approved" and submit:

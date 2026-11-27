@@ -8,7 +8,7 @@ Employee plus the whole reports_to subtree below them (the people they manage).
 The drill-down endpoints authorise the caller against that visible set.
 """
 
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import frappe
 from frappe.permissions import remove_user_permission
@@ -19,10 +19,12 @@ import erpnext
 from hrms.api import get_leave_balance_map
 from hrms.api.dokosrh import (
 	_AREA_FORM_DOCTYPES,
+	apply_leave,
 	_FILE_PANELS,
 	_RECORD_FIGURES,
 	_permission_count,
 	create_expense_claim_ex,
+	get_approvals_inbox,
 	get_attendance_summary,
 	get_checkin_status,
 	get_dashboard,
@@ -92,6 +94,69 @@ class TestCheckinStatus(FrappeTestCase):
 
 		self.assertTrue(status["allowed"])
 		self.assertTrue(status["geolocation_required"])
+
+
+class TestApprovalsInboxPartialLoad(FrappeTestCase):
+	def test_failed_category_is_reported_and_successful_rows_are_kept(self):
+		with (
+			patch("hrms.api.dokosrh._session_employee", return_value=None),
+			patch(
+				"hrms.api.dokosrh.get_leave_applications",
+				return_value=[{"name": "LEAVE-1", "employee": "EMP-1", "leave_type": "Casual Leave"}],
+			),
+			patch("hrms.api.dokosrh.get_expense_claims", side_effect=RuntimeError("private details")),
+			patch("hrms.api.dokosrh.get_shift_requests", return_value=[]),
+			patch("hrms.api.dokosrh.get_attendance_requests", return_value=[]),
+			patch("hrms.api.dokosrh.get_training_requests_awaiting_decision", return_value=[]),
+			patch("hrms.api.dokosrh.frappe.logger") as logger,
+		):
+			result = get_approvals_inbox()
+
+		self.assertFalse(result["complete"])
+		self.assertEqual(result["failed_categories"], ["expense_claims"])
+		self.assertEqual([row["name"] for row in result["items"]], ["LEAVE-1"])
+		self.assertNotIn("private details", str(result))
+		logger.return_value.exception.assert_called_once()
+
+	def test_successful_categories_report_a_complete_inbox(self):
+		with (
+			patch("hrms.api.dokosrh._session_employee", return_value=None),
+			patch("hrms.api.dokosrh.get_leave_applications", return_value=[]),
+			patch("hrms.api.dokosrh.get_expense_claims", return_value=[]),
+			patch("hrms.api.dokosrh.get_shift_requests", return_value=[]),
+			patch("hrms.api.dokosrh.get_attendance_requests", return_value=[]),
+			patch("hrms.api.dokosrh.get_training_requests_awaiting_decision", return_value=[]),
+		):
+			result = get_approvals_inbox()
+
+		self.assertTrue(result["complete"])
+		self.assertEqual(result["failed_categories"], [])
+		self.assertEqual(result["items"], [])
+
+
+class TestApplyLeave(FrappeTestCase):
+	def test_half_day_type_is_forwarded_for_real_leave_dates(self):
+		doc = Mock()
+		with (
+			patch("hrms.api.dokosrh._require_employee", return_value="EMP-1"),
+			patch("hrms.api.dokosrh.frappe.db.get_value", return_value="Company"),
+			patch("hrms.api.dokosrh.get_employee_leave_approver", return_value="manager@example.com"),
+			patch("hrms.api.dokosrh._validate_requested_approver", return_value="manager@example.com"),
+			patch("hrms.api.dokosrh.frappe.get_doc", return_value=doc) as get_doc,
+		):
+			apply_leave(
+				leave_type="Paid Leave",
+				from_date="2026-11-30",
+				to_date="2026-11-30",
+				half_day=1,
+				half_day_type="Early Departure",
+			)
+
+		payload = get_doc.call_args.args[0]
+		self.assertEqual(payload["from_date"], "2026-11-30")
+		self.assertEqual(payload["to_date"], "2026-11-30")
+		self.assertEqual(payload["half_day_date"], "2026-11-30")
+		self.assertEqual(payload["half_day_type"], "Early Departure")
 
 
 def _company() -> str:
