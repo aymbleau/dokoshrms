@@ -47,6 +47,7 @@ from hrms.api.dokosrh import (
 	get_org_children,
 	get_people_summary,
 	get_performance_dashboard,
+	_record_child_table_descriptors,
 	get_performance_summary,
 	get_profile_settings,
 	get_recruitment_pipeline,
@@ -943,6 +944,30 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 	def tearDown(self):
 		frappe.set_user("Administrator")
 
+	def test_timesheet_record_rows_keep_time_project_and_task_columns(self):
+		table = {
+			"fieldname": "time_logs",
+			"child_doctype": "Timesheet Detail",
+			"columns": [
+				{"fieldname": name}
+				for name in (
+					"description", "task", "project", "hours", "to_time", "activity_type", "from_time"
+				)
+			],
+			"rows": [{name: name for name in ("description", "task", "project", "hours", "to_time", "activity_type", "from_time")}],
+		}
+		result = _record_child_table_descriptors("Timesheet", None, None, [table])
+		self.assertEqual(
+			[column["fieldname"] for column in result[0]["columns"]],
+			["activity_type", "from_time", "to_time", "hours", "project", "task", "description"],
+		)
+		self.assertEqual(
+			set(result[0]["rows"][0]),
+			{"activity_type", "from_time", "to_time", "hours", "project", "task", "description"},
+		)
+		self.assertEqual(result[0]["rows"][0]["project"], "project")
+		self.assertEqual(result[0]["rows"][0]["task"], "task")
+
 	# -- get_doctype_form_fields --------------------------------------------
 
 	def test_form_fields_for_allowed_doctype(self):
@@ -1117,6 +1142,13 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 		frappe.set_user("Administrator")
 		dashboard = get_performance_dashboard()
 		stats = dashboard["stats"]
+		pending_feedback = frappe.get_list(
+			"Employee Performance Feedback",
+			filters={"docstatus": 0},
+			fields=["name"],
+			limit_page_length=0,
+		)
+		self.assertEqual(stats["pending_feedback"], len(pending_feedback))
 		# Joined in 2015 with no review: the biennial professional review is overdue.
 		self.assertGreaterEqual(stats["professional_reviews_overdue"], 1)
 		self.assertGreaterEqual(stats["professional_reviews_due"], stats["professional_reviews_overdue"])

@@ -22,7 +22,7 @@ export function getSidebarSections() {
 		icon: "lucide-user",
 		storageKey: "my-space",
 		routeNames: ["Home"],
-		routePrefixes: ["/leave", "/expenses", "/documents", "/my-training", "/directory"],
+		routePrefixes: ["/leave", "/expenses", "/documents", "/my-training", "/my-performance", "/directory"],
 		items: [
     {
         route: { name: "Home" },
@@ -53,6 +53,11 @@ export function getSidebarSections() {
         route: { name: "MyTraining" },
         label: __("My Training"),
         icon: "lucide-graduation-cap",
+    },
+    {
+        route: { name: "MyPerformance" },
+        label: __("My evaluations"),
+        icon: "lucide-clipboard-check",
     },
 ],
 	};
