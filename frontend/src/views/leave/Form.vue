@@ -66,16 +66,17 @@ const formFields = createResource({
 
 		return fields.map((field) => {
 			if (field.fieldname === "half_day_date") field.hidden = true
+			if (field.fieldname === "half_day_type") field.hidden = true
 
 			if (field.fieldname === "posting_date") field.default = today
 
 			if (sessionEmployee.data.country == "France") {
 				if (field.fieldname === "to_date") {
-					field.label = "First working day after leave"
+					field.label = "Last day of leave"
 				}
 
 				if (field.fieldname === "from_date") {
-					field.label = "Last working day before leave"
+					field.label = "First day of leave"
 				}
 			}
 
@@ -263,10 +264,20 @@ function setHalfDayDate(half_day) {
 	const half_day_date = formFields.data.find(
 		(field) => field.fieldname === "half_day_date"
 	)
+	const half_day_type = formFields.data.find(
+		(field) => field.fieldname === "half_day_type"
+	)
 	half_day_date.hidden = !half_day
 	half_day_date.reqd = half_day
+	if (half_day_type) {
+		half_day_type.hidden = !half_day
+		half_day_type.reqd = half_day
+	}
 
-	if (!half_day) return
+	if (!half_day) {
+		leaveApplication.value.half_day_type = null
+		return
+	}
 
 	if (leaveApplication.value.from_date === leaveApplication.value.to_date) {
 		leaveApplication.value.half_day_date = leaveApplication.value.from_date
