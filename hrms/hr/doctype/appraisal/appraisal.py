@@ -53,6 +53,7 @@ class Appraisal(Document, AppraisalMixin):
 	# end: auto-generated types
 
 	def validate(self):
+		self.validate_employee_edits()
 		self.set_kra_evaluation_method()
 
 		validate_active_employee(self.employee)
@@ -65,6 +66,42 @@ class Appraisal(Document, AppraisalMixin):
 		self.calculate_self_appraisal_score()
 		self.calculate_avg_feedback_score()
 		self.calculate_final_score()
+
+	def validate_employee_edits(self):
+		"""Let employees edit only their self-rating and reflection on their own appraisal."""
+		if frappe.session.user == "Administrator" or {"HR Manager", "HR User", "System Manager"} & set(
+			frappe.get_roles(frappe.session.user)
+		):
+			return
+
+		employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user, "status": "Active"})
+		if not employee or self.employee != employee:
+			frappe.throw(_("You can only update your own self-appraisal."), frappe.PermissionError)
+		if self.is_new():
+			frappe.throw(_("Employees cannot create appraisals."), frappe.PermissionError)
+
+		previous = self.get_doc_before_save()
+		if not previous:
+			return
+		if previous.self_score:
+			frappe.throw(_("A completed self-appraisal can no longer be changed."), frappe.PermissionError)
+
+		self_fields = {"self_ratings", "reflections"}
+		changed_fields = {
+			field.fieldname
+			for field in self.meta.fields
+			if field.fieldname and previous.get(field.fieldname) != self.get(field.fieldname)
+		}
+		if changed_fields - self_fields:
+			frappe.throw(
+				_("Employees may only update their self-ratings and reflections."),
+				frappe.PermissionError,
+			)
+		if "self_ratings" in changed_fields:
+			before = {row.name: (row.criteria, row.per_weightage) for row in previous.self_ratings}
+			after = {row.name: (row.criteria, row.per_weightage) for row in self.self_ratings}
+			if before != after:
+				frappe.throw(_("Self-appraisal criteria and weightings cannot be changed."), frappe.PermissionError)
 
 	def validate_duplicate(self):
 		Appraisal = frappe.qb.DocType("Appraisal")

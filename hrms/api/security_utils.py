@@ -398,6 +398,19 @@ def _assert_can_view_expense_claim(claim: str) -> None:
 	)
 
 
+def _can_access_assigned_feedback(name: str, perm: str) -> bool:
+	"""Check a reviewer task without applying the reviewee's Employee User Permission."""
+	if _sees_all_employees() or not frappe.has_permission("Employee Performance Feedback", ptype=perm):
+		return False
+	employee = _session_employee()
+	feedback = frappe.db.get_value(
+		"Employee Performance Feedback", name, ["reviewer", "docstatus"], as_dict=True
+	)
+	if not employee or not feedback or feedback.reviewer != employee:
+		return False
+	return perm == "read" or (perm in {"write", "submit"} and not feedback.docstatus)
+
+
 # Doctypes needing a row-level check beyond frappe.has_permission before a record
 # page may read or write them.
 #
@@ -417,6 +430,13 @@ _RECORD_EXTRA_GUARDS = {
 
 def _assert_record_access(doctype: str, name: str, perm: str) -> None:
 	"""Allow-list + Frappe permission + any row-level guard, for a record page."""
+	# A reviewer is assigned a specific feedback row even though an Employee User
+	# Permission normally hides rows whose reviewee is another employee. The
+	# scoped helper checks the assignment and the DocType role permission first.
+	if doctype == "Employee Performance Feedback" and not _sees_all_employees():
+		if _can_access_assigned_feedback(name, perm):
+			return
+		frappe.throw(frappe._("You are not permitted to access this feedback."), frappe.PermissionError)
 	# Expense Claim owners are allowed to read their own claims through the
 	# self-service API even when their role has no generic DocPerm read grant.
 	if doctype == "Expense Claim" and perm == "read":

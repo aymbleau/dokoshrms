@@ -72,6 +72,7 @@ declare module 'vue' {
     OvertimeSlipDialog: typeof import('./src/components/attendance/OvertimeSlipDialog.vue')['default']
     OwnExpenseDetail: typeof import('./src/components/expense/OwnExpenseDetail.vue')['default']
     PerformanceDashboard: typeof import('./src/components/performance/PerformanceDashboard.vue')['default']
+    PerformanceTaskEditor: typeof import('./src/components/performance/PerformanceTaskEditor.vue')['default']
     PipelineColumn: typeof import('./src/components/recruitment/PipelineColumn.vue')['default']
     ProfileFieldControl: typeof import('./src/components/profile/ProfileFieldControl.vue')['default']
     ProfileSettingsDialog: typeof import('./src/components/profile/ProfileSettingsDialog.vue')['default']

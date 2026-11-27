@@ -54,6 +54,7 @@ from hrms.api.security_utils import (
 	_assert_can_view_employee,
 	_assert_hr_area,
 	_assert_record_access,
+	_can_access_assigned_feedback,
 	_explicit_user_roles,
 	_is_manager,
 	_require_employee,
@@ -2800,6 +2801,12 @@ def get_record(doctype: str, name: str) -> dict:
 		if private_feedback
 		else None
 	)
+	self_appraisal = (
+		doctype == "Appraisal"
+		and not _sees_all_employees()
+		and doc.employee == _session_employee()
+	)
+	self_appraisal_fields = {"self_ratings", "reflections"} if self_appraisal else None
 	return {
 		"doctype": doctype,
 		"name": doc.name,
@@ -2811,8 +2818,17 @@ def get_record(doctype: str, name: str) -> dict:
 		"creation": str(doc.creation),
 		"permissions": {
 			"read": True,  # implied by reaching here
-			"write": not approval_scope_read and frappe.has_permission(doctype, ptype="write", doc=doc),
-			"submit": bool(meta.is_submittable) and frappe.has_permission(doctype, ptype="submit", doc=doc),
+			"write": (
+				_can_access_assigned_feedback(name, "write")
+				if doctype == "Employee Performance Feedback" and not _sees_all_employees()
+				else not approval_scope_read and frappe.has_permission(doctype, ptype="write", doc=doc)
+			),
+			"submit": bool(meta.is_submittable)
+			and (
+				_can_access_assigned_feedback(name, "submit")
+				if doctype == "Employee Performance Feedback" and not _sees_all_employees()
+				else frappe.has_permission(doctype, ptype="submit", doc=doc)
+			),
 			"cancel": bool(meta.is_submittable) and frappe.has_permission(doctype, ptype="cancel", doc=doc),
 			"delete": frappe.has_permission(doctype, ptype="delete", doc=doc),
 		},
@@ -2820,9 +2836,11 @@ def get_record(doctype: str, name: str) -> dict:
 			meta,
 			doc,
 			readable_fields=readable_fields,
-			writable_fields=set() if approval_scope_read else None,
+			writable_fields=set() if approval_scope_read else self_appraisal_fields,
 		),
-		"child_tables": [] if private_campaign else _child_table_descriptors(meta, doc),
+		"child_tables": (
+			[] if private_campaign else _record_child_table_descriptors(doctype, meta, doc)
+		),
 	}
 
 
@@ -3058,7 +3076,7 @@ def _child_table_descriptors(meta, doc=None) -> list[dict]:
 		rows = []
 		if doc:
 			for child in doc.get(df.fieldname) or []:
-				rows.append({fn: child.get(fn) for fn in colnames})
+				rows.append({"name": child.name, **{fn: child.get(fn) for fn in colnames}})
 		table_defaults = {}
 		if meta.name == "Expense Claim Type" and df.fieldname == "accounts":
 			company = frappe.defaults.get_user_default("Company")
@@ -3080,6 +3098,24 @@ def _child_table_descriptors(meta, doc=None) -> list[dict]:
 				"defaults": table_defaults,
 			}
 		)
+	return tables
+
+
+def _record_child_table_descriptors(doctype: str, meta, doc, tables=None) -> list[dict]:
+	"""Keep project, task and time fields visible in Timesheet record rows."""
+	tables = tables if tables is not None else _child_table_descriptors(meta, doc)
+	if doctype != "Timesheet":
+		return tables
+	preferred = ("activity_type", "from_time", "to_time", "hours", "project", "task", "description")
+	for table in tables:
+		if table["child_doctype"] != "Timesheet Detail":
+			continue
+		columns = {column["fieldname"]: column for column in table["columns"]}
+		selected = [columns[fieldname] for fieldname in preferred if fieldname in columns]
+		table["columns"] = selected
+		table["rows"] = [
+			{column["fieldname"]: row.get(column["fieldname"]) for column in selected} for row in table["rows"]
+		]
 	return tables
 
 
@@ -3832,18 +3868,13 @@ def get_performance_dashboard() -> dict:
 		limit_page_length=8,
 	)
 
-	active_campaign_names = _permission_names("Feedback Campaign", {"status": "In Progress"})
-	pending_feedback = (
-		frappe.db.count(
-			"Feedback Reviewer",
-			{
-				"parenttype": "Feedback Campaign",
-				"parent": ["in", active_campaign_names],
-				"status": "Pending",
-			},
+	pending_feedback = len(
+		frappe.get_list(
+			"Employee Performance Feedback",
+			filters={"docstatus": 0},
+			fields=["name"],
+			limit_page_length=0,
 		)
-		if active_campaign_names
-		else 0
 	)
 
 	return {
@@ -3860,6 +3891,95 @@ def get_performance_dashboard() -> dict:
 		"campaigns": campaigns,
 		"professional_reviews": due_reviews[:8],
 	}
+
+
+@frappe.whitelist()
+def get_my_performance_tasks() -> dict:
+	"""Return only this employee's open self-appraisals and assigned feedback."""
+	employee = _require_employee()
+	appraisals = frappe.get_list(
+		"Appraisal",
+		filters={"employee": employee, "docstatus": 0, "self_score": 0},
+		fields=["name", "appraisal_cycle", "appraisal_type", "end_date", "modified"],
+		order_by="end_date asc, modified desc",
+		limit_page_length=999999,
+	)
+	if not frappe.has_permission("Employee Performance Feedback", ptype="read"):
+		raise frappe.PermissionError
+	feedback = frappe.get_all(
+		"Employee Performance Feedback",
+		filters={"reviewer": employee, "docstatus": 0},
+		fields=["name", "employee_name", "appraisal_cycle", "feedback_campaign", "added_on"],
+		order_by="added_on desc",
+		limit_page_length=999999,
+	)
+	for task in feedback:
+		task["due_date"] = (
+			frappe.db.get_value("Feedback Campaign", task.feedback_campaign, "due_date")
+			if task.feedback_campaign
+			else None
+		)
+	for task in appraisals + feedback:
+		task["status"] = "Pending"
+	return {"self_appraisals": appraisals, "reviewer_feedback": feedback}
+
+
+def _validated_rating_updates(ratings: list | str, rows, label: str) -> dict[str, float]:
+	"""Validate rating-only updates against the existing criteria rows."""
+	ratings = frappe.parse_json(ratings) if isinstance(ratings, str) else ratings
+	if not isinstance(ratings, list) or any(
+		not isinstance(row, dict)
+		or set(row) != {"name", "rating"}
+		or not isinstance(row.get("rating"), (int, float))
+		or not math.isfinite(row["rating"])
+		or not 0 <= row["rating"] <= 1
+		for row in ratings
+	):
+		frappe.throw(frappe._("Invalid {0} ratings.").format(label), frappe.ValidationError)
+	existing = {row.name: row for row in rows}
+	if len(ratings) != len(existing) or {row["name"] for row in ratings} != set(existing):
+		frappe.throw(frappe._("The {0} criteria cannot be changed.").format(label), frappe.PermissionError)
+	return {row["name"]: row["rating"] for row in ratings}
+
+
+@frappe.whitelist()
+def save_self_appraisal(name: str, ratings: list | str, reflections: str | None = None) -> dict:
+	"""Save only the current employee's self-ratings and reflections."""
+	_assert_record_access("Appraisal", name, "write")
+	doc = frappe.get_doc("Appraisal", name)
+	if doc.employee != _require_employee() or doc.docstatus or doc.self_score:
+		frappe.throw(frappe._("This self-appraisal is no longer available."), frappe.PermissionError)
+	for row_name, rating in _validated_rating_updates(ratings, doc.self_ratings, "self-appraisal").items():
+		next(row for row in doc.self_ratings if row.name == row_name).rating = rating
+	doc.reflections = reflections
+	doc.save()
+	return {"name": doc.name, "modified": str(doc.modified)}
+
+
+@frappe.whitelist()
+def save_assigned_feedback(name: str, ratings: list | str, feedback: str | None = None) -> dict:
+	"""Save only the response fields of an open feedback task assigned to the caller."""
+	_assert_record_access("Employee Performance Feedback", name, "write")
+	doc = frappe.get_doc("Employee Performance Feedback", name)
+	if doc.reviewer != _require_employee() or doc.docstatus:
+		frappe.throw(frappe._("This feedback task is no longer available."), frappe.PermissionError)
+	for row_name, rating in _validated_rating_updates(ratings, doc.feedback_ratings, "feedback").items():
+		next(row for row in doc.feedback_ratings if row.name == row_name).rating = rating
+	doc.feedback = feedback
+	doc.save(ignore_permissions=True)
+	return {"name": doc.name, "modified": str(doc.modified)}
+
+
+@frappe.whitelist()
+def submit_assigned_feedback(name: str) -> dict:
+	"""Submit a draft feedback record only for its assigned reviewer."""
+	_assert_record_access("Employee Performance Feedback", name, "submit")
+	doc = frappe.get_doc("Employee Performance Feedback", name)
+	if doc.reviewer != _require_employee() or doc.docstatus:
+		frappe.throw(frappe._("This feedback task is no longer available."), frappe.PermissionError)
+	doc.flags.ignore_permissions = True
+	doc.submit()
+	return {"name": doc.name, "docstatus": doc.docstatus}
 
 
 @frappe.whitelist()

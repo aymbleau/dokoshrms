@@ -16,6 +16,57 @@ import frappe
 
 from hrms.api.security_utils import HR_ROLES, MANAGER_ROLE, _sees_all_employees, _visible_employee_names, _session_employee
 
+PERFORMANCE_ADMIN_ROLES = {*HR_ROLES, "System Manager"}
+
+
+def _performance_employee(user: str) -> str | None:
+	"""Return the active employee linked to a performance-task user."""
+	return frappe.db.get_value("Employee", {"user_id": user, "status": "Active"}, "name")
+
+
+def _performance_scope(user: str, doctype: str, fieldname: str) -> str:
+	"""Build the row condition limiting a performance DocType to its task owner."""
+	if user == "Administrator" or set(frappe.get_roles(user)) & PERFORMANCE_ADMIN_ROLES:
+		return ""
+	employee = _performance_employee(user)
+	if not employee:
+		return "1 = 0"
+	return f"`tab{doctype}`.`{fieldname}` = {frappe.db.escape(employee)}"
+
+
+def get_appraisal_permission_query_conditions(user: str | None = None) -> str:
+	"""Limit employee appraisal lists to their own records; HR keeps DocPerm scope."""
+	return _performance_scope(user or frappe.session.user, "Appraisal", "employee")
+
+
+def get_employee_feedback_permission_query_conditions(user: str | None = None) -> str:
+	"""Limit feedback lists to the assigned reviewer; HR keeps DocPerm scope."""
+	return _performance_scope(user or frappe.session.user, "Employee Performance Feedback", "reviewer")
+
+
+def has_performance_record_permission(
+	doc, ptype: str = "read", user: str | None = None, debug: bool = False
+) -> bool:
+	"""Restrict direct performance reads and edits to an employee's assigned task."""
+	user = user or frappe.session.user
+	if user == "Administrator" or set(frappe.get_roles(user)) & PERFORMANCE_ADMIN_ROLES:
+		return True
+	if not doc:
+		return False
+	employee = _performance_employee(user)
+	if not employee:
+		return False
+	if doc.doctype == "Appraisal":
+		return ptype in {"read", "write"} and doc.employee == employee
+	if doc.doctype == "Employee Performance Feedback":
+		assigned = doc.reviewer == employee
+		if ptype == "read":
+			return assigned
+		if ptype in {"write", "submit"}:
+			return assigned and not doc.docstatus
+		return False
+	return False
+
 
 def _get_user_employee(user: str) -> str | None:
 	"""Get the Employee linked to a user, if any."""
