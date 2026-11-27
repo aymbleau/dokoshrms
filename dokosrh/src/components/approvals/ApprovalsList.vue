@@ -66,6 +66,9 @@ const typeOptions = computed(() => [
 	...((approvalsInbox.data || []).some((row) => row.doctype === "Training Request")
 		? [{ label: __("Training Requests"), value: "Training Request" }]
 		: []),
+	...((approvalsInbox.data || []).some((row) => row.doctype === "Employee Checkin Correction Request")
+		? [{ label: __("Check-in Corrections"), value: "Employee Checkin Correction Request" }]
+		: []),
 ]);
 
 // all | pending | Approved | Rejected | Cancelled — the validation DECISION.
@@ -128,6 +131,7 @@ function decisionOf(row) {
 }
 
 function periodOf(row) {
+	if (row.requested_time) return formatDate(row.requested_time);
 	if (row.from_date) return formatDateRange(row.from_date, row.to_date);
 	if (row.posting_date) return formatDate(row.posting_date);
 	return row.creation ? formatDate(row.creation) : "";

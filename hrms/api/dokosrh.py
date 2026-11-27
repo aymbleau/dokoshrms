@@ -21,6 +21,7 @@ from frappe.utils import (
 	add_months,
 	cint,
 	flt,
+	get_datetime,
 	getdate,
 	get_system_timezone,
 	now_datetime,
@@ -54,6 +55,7 @@ from hrms.api.security_utils import (
 	_assert_can_view_employee,
 	_assert_hr_area,
 	_assert_record_access,
+	_can_access_assigned_feedback,
 	_explicit_user_roles,
 	_is_manager,
 	_require_employee,
@@ -907,6 +909,12 @@ def withdraw_request(doctype: str, name: str) -> None:
 	if doc.get("employee") != employee:
 		frappe.throw(frappe._("You can only withdraw your own requests."), frappe.PermissionError)
 
+	if doctype == "Employee Checkin Correction Request":
+		if doc.docstatus != 0 or doc.status != "Draft":
+			frappe.throw(frappe._("Only a pending correction request can be withdrawn."))
+		doc.delete(ignore_permissions=True)
+		return
+
 	if doc.docstatus == 1:
 		doc.cancel()
 	else:
@@ -1120,6 +1128,73 @@ def create_attendance_request(
 	return doc.name
 
 
+def _parse_user_datetime(value: str):
+	"""Convert a browser-local datetime into the site's naive system datetime."""
+	local_time = get_datetime(value)
+	if local_time.tzinfo is None:
+		user_timezone = frappe.get_cached_value("User", frappe.session.user, "time_zone") or get_system_timezone()
+		local_time = local_time.replace(tzinfo=ZoneInfo(user_timezone))
+	return local_time.astimezone(ZoneInfo(get_system_timezone())).replace(tzinfo=None)
+
+
+@frappe.whitelist()
+def get_my_employee_checkins(limit: int = 50) -> list[dict]:
+	"""Return recent check-ins for the current employee to select for correction."""
+	employee = _require_employee()
+	rows = frappe.get_list(
+		"Employee Checkin",
+		filters={"employee": employee},
+		fields=["name", "log_type", "time", "shift", "attendance"],
+		order_by="time desc",
+		limit=min(cint(limit) or 50, 100),
+	)
+	for row in rows:
+		row.user_time = _format_datetime_for_user(row.time)
+	return rows
+
+
+@frappe.whitelist()
+def get_my_checkin_correction_requests(limit: int = 20) -> list[dict]:
+	"""Return correction requests and their decision history for the current employee."""
+	employee = _require_employee()
+	return frappe.get_list(
+		"Employee Checkin Correction Request",
+		filters={"employee": employee},
+		fields=[
+			"name", "correction_type", "employee_checkin", "log_type", "requested_time",
+			"original_time", "status", "decision_by", "decision_on", "decision_comment",
+			"applied_checkin", "creation", "docstatus",
+		],
+		order_by="creation desc",
+		limit=min(cint(limit) or 20, 50),
+	)
+
+
+@frappe.whitelist(methods=["POST"])
+def create_checkin_correction_request(
+	correction_type: str,
+	requested_time: str,
+	explanation: str,
+	employee_checkin: str | None = None,
+	log_type: str | None = None,
+) -> str:
+	"""Create a pending correction request for the logged-in employee only."""
+	employee = _require_employee()
+	doc = frappe.get_doc(
+		{
+			"doctype": "Employee Checkin Correction Request",
+			"employee": employee,
+			"correction_type": correction_type,
+			"employee_checkin": employee_checkin,
+			"log_type": log_type,
+			"requested_time": _parse_user_datetime(requested_time),
+			"explanation": explanation,
+		}
+	)
+	doc.insert()
+	return doc.name
+
+
 def _decide_request(doctype: str, name: str, approve: bool, reason: str | None = None) -> str:
 	if doctype == "Training Request":
 		return decide_training_request(name, approve, reason)
@@ -1129,6 +1204,19 @@ def _decide_request(doctype: str, name: str, approve: bool, reason: str | None =
 
 	doc = frappe.get_doc(doctype, name)
 	_assert_can_approve(doc)
+	if doctype == "Employee Checkin Correction Request":
+		if doc.docstatus != 0 or doc.status != "Draft":
+			frappe.throw(frappe._("This check-in correction has already been decided."))
+		doc.status = "Approved" if approve else "Rejected"
+		doc.decision_by = frappe.session.user
+		doc.decision_on = now_datetime()
+		doc.decision_comment = (reason or "").strip()
+		doc.flags.ignore_permissions = True
+		doc.flags.ignore_permlevel_for_fields = [
+			"status", "decision_by", "decision_on", "decision_comment"
+		]
+		doc.submit()
+		return doc.status
 
 	# `ExpenseClaim.validate_employee_scope()` refuses any caller who is neither the
 	# claim's own employee nor holds a non-self-service role with write access on
@@ -1372,6 +1460,15 @@ _APPROVAL_HISTORY_SPECS = (
 			"creation",
 		),
 	},
+	{
+		"doctype": "Employee Checkin Correction Request",
+		"approver_field": "approver",
+		"title_field": "correction_type",
+		"route_slug": "employee-checkin-correction-request",
+		"fields": (
+			"name", "employee", "employee_name", "correction_type", "requested_time", "status", "creation"
+		),
+	},
 )
 
 
@@ -1419,6 +1516,26 @@ def _approvals_history(employee: str, user: str) -> list[dict]:
 				}
 			)
 	return rows
+
+
+def _pending_checkin_correction_approvals(user: str, employee: str) -> list[dict]:
+	"""Return only pending check-in correction requests this user may decide."""
+	filters = {"docstatus": 0, "status": "Draft", "employee": ["!=", employee]}
+	roles = set(frappe.get_roles(user))
+	or_filters = None
+	if user != "Administrator" and not roles & {"HR Manager", "System Manager"}:
+		if _is_manager(user):
+			visible = _visible_employee_names(user) or []
+			or_filters = [["approver", "=", user], ["employee", "in", visible]]
+		else:
+			filters["approver"] = user
+	return frappe.get_list(
+		"Employee Checkin Correction Request",
+		filters=filters,
+		or_filters=or_filters,
+		fields=["name", "employee", "employee_name", "correction_type", "requested_time", "status", "creation"],
+		order_by="creation desc",
+	)
 
 
 @frappe.whitelist()
@@ -1508,6 +1625,13 @@ def get_approvals_inbox(include_history: bool = False) -> list[dict]:
 		)
 	except Exception:
 		pass
+
+	add(
+		_pending_checkin_correction_approvals(user, employee),
+		"Employee Checkin Correction Request",
+		"correction_type",
+		"employee-checkin-correction-request",
+	)
 
 	for row in get_training_requests_awaiting_decision(user):
 		items.append(
@@ -2800,6 +2924,12 @@ def get_record(doctype: str, name: str) -> dict:
 		if private_feedback
 		else None
 	)
+	self_appraisal = (
+		doctype == "Appraisal"
+		and not _sees_all_employees()
+		and doc.employee == _session_employee()
+	)
+	self_appraisal_fields = {"self_ratings", "reflections"} if self_appraisal else None
 	return {
 		"doctype": doctype,
 		"name": doc.name,
@@ -2811,8 +2941,17 @@ def get_record(doctype: str, name: str) -> dict:
 		"creation": str(doc.creation),
 		"permissions": {
 			"read": True,  # implied by reaching here
-			"write": not approval_scope_read and frappe.has_permission(doctype, ptype="write", doc=doc),
-			"submit": bool(meta.is_submittable) and frappe.has_permission(doctype, ptype="submit", doc=doc),
+			"write": (
+				_can_access_assigned_feedback(name, "write")
+				if doctype == "Employee Performance Feedback" and not _sees_all_employees()
+				else not approval_scope_read and frappe.has_permission(doctype, ptype="write", doc=doc)
+			),
+			"submit": bool(meta.is_submittable)
+			and (
+				_can_access_assigned_feedback(name, "submit")
+				if doctype == "Employee Performance Feedback" and not _sees_all_employees()
+				else frappe.has_permission(doctype, ptype="submit", doc=doc)
+			),
 			"cancel": bool(meta.is_submittable) and frappe.has_permission(doctype, ptype="cancel", doc=doc),
 			"delete": frappe.has_permission(doctype, ptype="delete", doc=doc),
 		},
@@ -2820,9 +2959,11 @@ def get_record(doctype: str, name: str) -> dict:
 			meta,
 			doc,
 			readable_fields=readable_fields,
-			writable_fields=set() if approval_scope_read else None,
+			writable_fields=set() if approval_scope_read else self_appraisal_fields,
 		),
-		"child_tables": [] if private_campaign else _child_table_descriptors(meta, doc),
+		"child_tables": (
+			[] if private_campaign else _record_child_table_descriptors(doctype, meta, doc)
+		),
 	}
 
 
@@ -3058,7 +3199,7 @@ def _child_table_descriptors(meta, doc=None) -> list[dict]:
 		rows = []
 		if doc:
 			for child in doc.get(df.fieldname) or []:
-				rows.append({fn: child.get(fn) for fn in colnames})
+				rows.append({"name": child.name, **{fn: child.get(fn) for fn in colnames}})
 		table_defaults = {}
 		if meta.name == "Expense Claim Type" and df.fieldname == "accounts":
 			company = frappe.defaults.get_user_default("Company")
@@ -3080,6 +3221,24 @@ def _child_table_descriptors(meta, doc=None) -> list[dict]:
 				"defaults": table_defaults,
 			}
 		)
+	return tables
+
+
+def _record_child_table_descriptors(doctype: str, meta, doc, tables=None) -> list[dict]:
+	"""Keep project, task and time fields visible in Timesheet record rows."""
+	tables = tables if tables is not None else _child_table_descriptors(meta, doc)
+	if doctype != "Timesheet":
+		return tables
+	preferred = ("activity_type", "from_time", "to_time", "hours", "project", "task", "description")
+	for table in tables:
+		if table["child_doctype"] != "Timesheet Detail":
+			continue
+		columns = {column["fieldname"]: column for column in table["columns"]}
+		selected = [columns[fieldname] for fieldname in preferred if fieldname in columns]
+		table["columns"] = selected
+		table["rows"] = [
+			{column["fieldname"]: row.get(column["fieldname"]) for column in selected} for row in table["rows"]
+		]
 	return tables
 
 
@@ -3832,18 +3991,13 @@ def get_performance_dashboard() -> dict:
 		limit_page_length=8,
 	)
 
-	active_campaign_names = _permission_names("Feedback Campaign", {"status": "In Progress"})
-	pending_feedback = (
-		frappe.db.count(
-			"Feedback Reviewer",
-			{
-				"parenttype": "Feedback Campaign",
-				"parent": ["in", active_campaign_names],
-				"status": "Pending",
-			},
+	pending_feedback = len(
+		frappe.get_list(
+			"Employee Performance Feedback",
+			filters={"docstatus": 0},
+			fields=["name"],
+			limit_page_length=0,
 		)
-		if active_campaign_names
-		else 0
 	)
 
 	return {
@@ -3860,6 +4014,95 @@ def get_performance_dashboard() -> dict:
 		"campaigns": campaigns,
 		"professional_reviews": due_reviews[:8],
 	}
+
+
+@frappe.whitelist()
+def get_my_performance_tasks() -> dict:
+	"""Return only this employee's open self-appraisals and assigned feedback."""
+	employee = _require_employee()
+	appraisals = frappe.get_list(
+		"Appraisal",
+		filters={"employee": employee, "docstatus": 0, "self_score": 0},
+		fields=["name", "appraisal_cycle", "appraisal_type", "end_date", "modified"],
+		order_by="end_date asc, modified desc",
+		limit_page_length=999999,
+	)
+	if not frappe.has_permission("Employee Performance Feedback", ptype="read"):
+		raise frappe.PermissionError
+	feedback = frappe.get_all(
+		"Employee Performance Feedback",
+		filters={"reviewer": employee, "docstatus": 0},
+		fields=["name", "employee_name", "appraisal_cycle", "feedback_campaign", "added_on"],
+		order_by="added_on desc",
+		limit_page_length=999999,
+	)
+	for task in feedback:
+		task["due_date"] = (
+			frappe.db.get_value("Feedback Campaign", task.feedback_campaign, "due_date")
+			if task.feedback_campaign
+			else None
+		)
+	for task in appraisals + feedback:
+		task["status"] = "Pending"
+	return {"self_appraisals": appraisals, "reviewer_feedback": feedback}
+
+
+def _validated_rating_updates(ratings: list | str, rows, label: str) -> dict[str, float]:
+	"""Validate rating-only updates against the existing criteria rows."""
+	ratings = frappe.parse_json(ratings) if isinstance(ratings, str) else ratings
+	if not isinstance(ratings, list) or any(
+		not isinstance(row, dict)
+		or set(row) != {"name", "rating"}
+		or not isinstance(row.get("rating"), (int, float))
+		or not math.isfinite(row["rating"])
+		or not 0 <= row["rating"] <= 1
+		for row in ratings
+	):
+		frappe.throw(frappe._("Invalid {0} ratings.").format(label), frappe.ValidationError)
+	existing = {row.name: row for row in rows}
+	if len(ratings) != len(existing) or {row["name"] for row in ratings} != set(existing):
+		frappe.throw(frappe._("The {0} criteria cannot be changed.").format(label), frappe.PermissionError)
+	return {row["name"]: row["rating"] for row in ratings}
+
+
+@frappe.whitelist()
+def save_self_appraisal(name: str, ratings: list | str, reflections: str | None = None) -> dict:
+	"""Save only the current employee's self-ratings and reflections."""
+	_assert_record_access("Appraisal", name, "write")
+	doc = frappe.get_doc("Appraisal", name)
+	if doc.employee != _require_employee() or doc.docstatus or doc.self_score:
+		frappe.throw(frappe._("This self-appraisal is no longer available."), frappe.PermissionError)
+	for row_name, rating in _validated_rating_updates(ratings, doc.self_ratings, "self-appraisal").items():
+		next(row for row in doc.self_ratings if row.name == row_name).rating = rating
+	doc.reflections = reflections
+	doc.save()
+	return {"name": doc.name, "modified": str(doc.modified)}
+
+
+@frappe.whitelist()
+def save_assigned_feedback(name: str, ratings: list | str, feedback: str | None = None) -> dict:
+	"""Save only the response fields of an open feedback task assigned to the caller."""
+	_assert_record_access("Employee Performance Feedback", name, "write")
+	doc = frappe.get_doc("Employee Performance Feedback", name)
+	if doc.reviewer != _require_employee() or doc.docstatus:
+		frappe.throw(frappe._("This feedback task is no longer available."), frappe.PermissionError)
+	for row_name, rating in _validated_rating_updates(ratings, doc.feedback_ratings, "feedback").items():
+		next(row for row in doc.feedback_ratings if row.name == row_name).rating = rating
+	doc.feedback = feedback
+	doc.save(ignore_permissions=True)
+	return {"name": doc.name, "modified": str(doc.modified)}
+
+
+@frappe.whitelist()
+def submit_assigned_feedback(name: str) -> dict:
+	"""Submit a draft feedback record only for its assigned reviewer."""
+	_assert_record_access("Employee Performance Feedback", name, "submit")
+	doc = frappe.get_doc("Employee Performance Feedback", name)
+	if doc.reviewer != _require_employee() or doc.docstatus:
+		frappe.throw(frappe._("This feedback task is no longer available."), frappe.PermissionError)
+	doc.flags.ignore_permissions = True
+	doc.submit()
+	return {"name": doc.name, "docstatus": doc.docstatus}
 
 
 @frappe.whitelist()

@@ -24,6 +24,11 @@ export const myAttendanceRequests = createResource({
 	makeParams: () => ({ employee: session.employee?.name, limit: 20 }),
 });
 
+export const myCheckins = createResource({ url: "hrms.api.dokosrh.get_my_employee_checkins" });
+export const myCheckinCorrectionRequests = createResource({
+	url: "hrms.api.dokosrh.get_my_checkin_correction_requests",
+});
+
 export const checkinStatus = createResource({
 	url: "hrms.api.dokosrh.get_checkin_status",
 	cache: "dokosrh-checkin-status",
@@ -36,6 +41,8 @@ export function fetchAttendanceData() {
 	myShifts.fetch();
 	myShiftRequests.fetch();
 	myAttendanceRequests.fetch();
+	myCheckins.fetch();
+	myCheckinCorrectionRequests.fetch();
 	checkinStatus.fetch();
 }
 

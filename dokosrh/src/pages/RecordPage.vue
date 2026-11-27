@@ -36,6 +36,7 @@ import { session } from "@/data/session";
 import OwnExpenseDetail from "@/components/expense/OwnExpenseDetail.vue";
 import ExpenseClaimApprovalDetail from "@/components/expense/ExpenseClaimApprovalDetail.vue";
 import ExpenseClaimAccountingDetails from "@/components/expense/ExpenseClaimAccountingDetails.vue";
+import PerformanceTaskEditor from "@/components/performance/PerformanceTaskEditor.vue";
 import { errorMessage } from "@/utils/errors";
 
 const ExpenseClaimDialog = defineAsyncComponent(
@@ -55,6 +56,7 @@ const approvalDoctypes = [
 	"Expense Claim",
 	"Shift Request",
 	"Attendance Request",
+	"Employee Checkin Correction Request",
 ];
 const isApprovalRecord = computed(() => approvalDoctypes.includes(doctype.value));
 // Mirror of SIGNABLE_DOCTYPES in hrms/integrations/esignature.py: only these
@@ -140,6 +142,18 @@ const isOwnExpense = computed(
 		values.value.employee === session.employee.name,
 );
 const isHROwnedExpenseView = computed(() => isExpenseClaim.value && session.isHR && !isOwnExpense.value);
+const isOwnAppraisal = computed(
+	() => doctype.value === "Appraisal" && !session.isHR && values.value.employee === session.employee?.name,
+);
+const isAssignedFeedbackRecord = computed(
+	() => doctype.value === "Employee Performance Feedback" && !session.isHR && values.value.reviewer === session.employee?.name,
+);
+const isSelfAppraisal = computed(
+	() => isOwnAppraisal.value && record.value?.docstatus === 0 && Number(values.value.self_score || 0) === 0,
+);
+const isAssignedFeedback = computed(() => isAssignedFeedbackRecord.value && record.value?.docstatus === 0);
+const isOwnPerformanceRecord = computed(() => isOwnAppraisal.value || isAssignedFeedbackRecord.value);
+const isPerformanceTask = computed(() => isSelfAppraisal.value || isAssignedFeedback.value);
 
 const recordContext = computed(() => ({ ...values.value, name: record.value?.name }));
 
@@ -180,6 +194,7 @@ const sections = computed(() => {
 const canEdit = computed(
 	() =>
 		!!record.value &&
+		!isOwnPerformanceRecord.value &&
 		record.value.permissions?.write &&
 		(record.value.docstatus === 0 ||
 			(doctype.value === "Shift Assignment" && record.value.docstatus === 1)),
@@ -369,7 +384,7 @@ watch(
 								{ label: record.name },
 							]
 							: [
-								{ label: isApprovalRecord ? __('My Space') : __('HR'), route: { name: isApprovalRecord ? 'Home' : 'HR' } },
+								{ label: isApprovalRecord || isOwnPerformanceRecord ? __('My Space') : __('HR'), route: { name: isApprovalRecord || isOwnPerformanceRecord ? 'Home' : 'HR' } },
 								...(isApprovalRecord ? [{ label: __('My Approvals'), route: { name: 'Approvals', params: { tab: 'pending' } } }] : []),
 								{ label: heroTitle },
 							]"
@@ -377,12 +392,19 @@ watch(
 				</div>
 			</template>
 			<Button
-				v-if="deskUrl && !isApprovalRecord && !hasResourceEditor"
+				v-if="deskUrl && !isApprovalRecord && !hasResourceEditor && !isOwnPerformanceRecord"
 				:link="deskUrl"
 				variant="solid"
 			>
 				{{ __("Edit") }}
 			</Button>
+			<PerformanceTaskEditor
+				v-if="record && isPerformanceTask"
+				:doctype="doctype"
+				:record="record"
+				:values="values"
+				@saved="recordResource.reload()"
+			/>
 			<Button
 				v-if="hasResourceEditor && canEdit"
 				variant="solid"
