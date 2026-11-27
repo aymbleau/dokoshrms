@@ -53,67 +53,6 @@ def before_uninstall():
 	delete_company_fixtures()
 
 
-# @dokos: the site hides this app's customizations when the app is disabled, and shows them
-# again when it is enabled (hooks.py before_disable / after_enable).
-def before_disable():
-	"""Hide the customizations of this app. The site calls this while the app is still active."""
-	from frappe.custom import hide_customizations
-
-	hide_customizations(get_customizations())
-
-
-def after_enable():
-	"""Show the customizations of this app again. The site calls this after the app is active."""
-	from frappe.custom import unhide_customizations
-
-	unhide_customizations(get_customizations())
-
-
-def get_regional_custom_fields():
-	"""Return the custom fields that the country of each company adds.
-
-	A country with no regional module, or with no function for these fields, adds nothing.
-	"""
-	sources = []
-	for country in frappe.get_all("Company", pluck="country", distinct=True):
-		try:
-			getter = frappe.get_attr(f"hrms.regional.{frappe.scrub(country)}.setup.get_custom_fields")
-		except (ImportError, AttributeError):
-			continue
-		sources.append(getter())
-
-	return sources
-
-
-def get_customizations():
-	field_sources = [get_custom_fields(), *get_regional_custom_fields()]
-	if "lending" in frappe.get_installed_apps():
-		field_sources.append(get_salary_slip_loan_fields())
-
-	fieldnames = defaultdict(list)
-	for custom_fields in field_sources:
-		for doctype, fields in custom_fields.items():
-			fieldnames[doctype].extend(field["fieldname"] for field in fields)
-
-	return {
-		"Custom Field": [
-			{"dt": doctype, "fieldname": ("in", fields)} for doctype, fields in fieldnames.items()
-		],
-		"Property Setter": [
-			{"doc_type": "Salary Slip", "field_name": "rounded_total", "property": "hidden"},
-			{"doc_type": "Salary Slip", "field_name": "rounded_total", "property": "print_hide"},
-		],
-		"Custom DocPerm": [
-			{"parent": doctype, "role": role}
-			for role, permissions in HR_ROLE_PERMISSIONS.items()
-			for doctype in permissions
-		],
-	}
-
-
-# @dokos
-
-
 EMPLOYEE_DETAILS_TAB_LABEL = {"doc_type": "Employee", "field_name": "basic_details_tab", "property": "label"}
 
 
@@ -159,6 +98,64 @@ def set_employee_form_layout():
 	if frappe.db.exists(
 		"Property Setter", {"doc_type": "Employee", "property": "field_order", "is_system_generated": 0}
 	):
+		return
+
+	make_property_setter(
+		"Employee", None, "field_order", frappe.as_json(get_employee_field_order()), "Data", for_doctype=True
+	)
+	for fieldname in EMPLOYEE_TABS_TO_SECTIONS:
+		make(fieldname, "fieldtype", "Section Break")
+		make(fieldname, "collapsible", "0", "Check")
+	for fieldname, label in EMPLOYEE_TAB_LABELS.items():
+		make(fieldname, "label", label)
+
+
+def get_employee_field_order() -> list[str]:
+	"""ERPNext's own fields in the grouped order. The custom fields follow their insert_after, and
+	a field ERPNext adds later follows the field before it."""
+	fields = frappe.get_doc("DocType", "Employee").fields
+	order = [field.fieldname for field in fields]
+	tab_breaks = {field.fieldname for field in fields if field.fieldtype == "Tab Break"}
+	kept_tabs = tab_breaks - set(EMPLOYEE_TABS_TO_SECTIONS)
+
+	def up_to_next(start: str, tabs: set[str]) -> list[str]:
+		end = order.index(start) + 1
+		while end < len(order) and order[end] not in tabs:
+			end += 1
+		return order[order.index(start) : end]
+
+	for section, tab in EMPLOYEE_TABS_TO_SECTIONS.items():
+		moved = up_to_next(section, tab_breaks)
+		for fieldname in moved:
+			order.remove(fieldname)
+		position = order.index(up_to_next(tab, kept_tabs)[-1]) + 1
+		order[position:position] = moved
+
+	return order
+
+
+def get_employee_layout_setters() -> list[dict]:
+	setters = [{"doc_type": "Employee", "property": "field_order", "is_system_generated": 1}]
+	for fieldname in EMPLOYEE_TABS_TO_SECTIONS:
+		for property in ("fieldtype", "collapsible"):
+			setters.append(
+				{
+					"doc_type": "Employee",
+					"field_name": fieldname,
+					"property": property,
+					"is_system_generated": 1,
+				}
+			)
+	for fieldname in EMPLOYEE_TAB_LABELS:
+		setters.append(
+			{"doc_type": "Employee", "field_name": fieldname, "property": "label", "is_system_generated": 1}
+		)
+	return setters
+
+
+def after_app_install(app_name):
+	"""Set up loan integration with payroll"""
+	if app_name != "lending":
 		return
 
 	make_property_setter(
