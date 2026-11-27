@@ -121,13 +121,20 @@ class TestPerformanceTaskPermissions(FrappeTestCase):
 			{"employee": self.employee, "docstatus": 0},
 		)
 		self.assertEqual(
-			get_list.call_args_list[0].kwargs["or_filters"],
-			[["self_score", "=", 0], ["self_score", "is", "not set"]],
-		)
-		self.assertEqual(
 			get_list.call_args_list[1].kwargs["filters"],
 			{"reviewer": self.employee, "docstatus": 0},
 		)
+
+	def test_task_endpoint_excludes_completed_self_appraisals(self):
+		frappe.set_user(self.user)
+		pending = frappe._dict(name="APR-PENDING", self_score=0)
+		completed = frappe._dict(name="APR-COMPLETED", self_score=4.5)
+		with patch(
+			"hrms.api.dokosrh.frappe.get_list", side_effect=[[pending, completed], []]
+		):
+			result = get_my_performance_tasks()
+
+		self.assertEqual([task.name for task in result["self_appraisals"]], ["APR-PENDING"])
 
 	def test_task_endpoint_returns_only_owned_and_assigned_records(self):
 		frappe.set_user(self.user)
