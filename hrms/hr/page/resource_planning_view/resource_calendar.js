@@ -86,7 +86,6 @@ erpnext.resource_calendar.resourceCalendar = class ResourceCalendar {
 			weekText: __("Week"),
 			slotMinWidth: 50,
 			contentHeight: "auto",
-			expandRows: true,
 			refetchResourcesOnNavigate: true,
 			buttonText: {
 				today: __("Today"),
@@ -179,17 +178,18 @@ erpnext.resource_calendar.resourceCalendar = class ResourceCalendar {
 				width: '100%',
 				cellContent: function (arg) {
 					const green = (arg.resource.extendedProps.working_time || 0) >= (arg.resource.extendedProps.total || 0);
+					const scheduled = frappe.format(arg.resource.extendedProps.total || 0, { fieldtype: "Float", precision: 1 });
+					const contracted = frappe.format(arg.resource.extendedProps.working_time || 0, { fieldtype: "Float", precision: 1 });
 					const html = me.resources_view != "Shift Type" ? `
-						<div class="flex align-items-start">
+						<div class="d-flex align-items-center">
 							<div>${frappe.avatar(arg.resource.extendedProps.user_id || arg.fieldValue)}</div>
 							<div class="ml-2">
-								<div>${arg.fieldValue}</div>
-								<div class="small text-muted fc-${green ? 'green' : 'red'}">
-									${arg.resource.extendedProps.total || 0} ${__("Hours")} /
-									${arg.resource.extendedProps.working_time || 0} ${__("Hours")}
+								<div class="text-truncate">${arg.fieldValue}</div>
+								<div class="small text-muted text-truncate fc-${green ? 'green' : 'red'}" title="${__("Scheduled hours / contract hours")}">
+									${__("Scheduled")} / ${__("Contract")}: ${scheduled} / ${contracted} ${__("Hours")}
 								</div>
 							</div>
-						</div
+						</div>
 					` : `<div>${arg.fieldValue}</div>`
 					return { html: html }
 				}
@@ -216,7 +216,6 @@ erpnext.resource_calendar.resourceCalendar = class ResourceCalendar {
 				with_tasks: this.task_enabled
 			}).then(r => {
 				callback(r)
-				this.get_resource_total(info)
 			})
 		}
 	}
@@ -240,18 +239,6 @@ erpnext.resource_calendar.resourceCalendar = class ResourceCalendar {
 			with_tasks: this.task_enabled
 		}).then(r => {
 			callback(r);
-		})
-	}
-
-	get_resource_total(info) {
-		frappe.xcall("hrms.hr.page.resource_planning_view.resource_planning_view.get_resources_total", {
-			start: moment(info.start).format("YYYY-MM-DD"),
-			end: moment(info.end).format("YYYY-MM-DD"),
-			group_by: this.group,
-		}).then(r => {
-			Object.keys(r).forEach(key => {
-				this.calendar.getResourceById(key) && this.calendar.getResourceById(key).setExtendedProp("total", r[key])
-			})
 		})
 	}
 

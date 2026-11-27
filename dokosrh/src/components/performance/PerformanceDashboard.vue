@@ -31,7 +31,8 @@ const summaryCards = computed(() => [
 		label: __("Feedback pending"),
 		value: stats.value.pending_feedback || 0,
 		icon: MessageSquare,
-		tab: "campaigns",
+		tab: "feedback",
+		query: { docstatus: 0 },
 	},
 	{
 		label: __("Professional reviews overdue"),

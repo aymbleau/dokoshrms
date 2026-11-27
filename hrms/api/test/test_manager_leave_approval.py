@@ -207,7 +207,11 @@ class TestManagerLeaveApproval(HRMSTestSuite):
 		frappe.get_doc("Leave Application", name).db_set("leave_approver", self.manager_user)
 
 		frappe.set_user(self.manager_user)
-		names = {item["name"] for item in get_approvals_inbox() if item.get("doctype") == "Leave Application"}
+		names = {
+			item["name"]
+			for item in get_approvals_inbox()["items"]
+			if item.get("doctype") == "Leave Application"
+		}
 
 		self.assertIn(name, names)
 
