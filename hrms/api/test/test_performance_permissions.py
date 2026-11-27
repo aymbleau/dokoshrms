@@ -118,7 +118,11 @@ class TestPerformanceTaskPermissions(FrappeTestCase):
 		self.assertEqual(result, {"self_appraisals": [], "reviewer_feedback": []})
 		self.assertEqual(
 			get_list.call_args_list[0].kwargs["filters"],
-			{"employee": self.employee, "docstatus": 0, "self_score": 0},
+			{"employee": self.employee, "docstatus": 0},
+		)
+		self.assertEqual(
+			get_list.call_args_list[0].kwargs["or_filters"],
+			[["self_score", "=", 0], ["self_score", "is", "not set"]],
 		)
 		self.assertEqual(
 			get_list.call_args_list[1].kwargs["filters"],
