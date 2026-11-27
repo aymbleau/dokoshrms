@@ -4061,12 +4061,20 @@ def get_my_performance_tasks() -> dict:
 		task
 		for task in frappe.get_list(
 			"Appraisal",
-			filters={"employee": employee, "docstatus": 0},
-			fields=["name", "appraisal_cycle", "appraisal_type", "end_date", "modified", "self_score"],
+			filters={"docstatus": 0},
+			fields=[
+				"name",
+				"employee",
+				"appraisal_cycle",
+				"appraisal_type",
+				"end_date",
+				"modified",
+				"self_score",
+			],
 			order_by="end_date asc, modified desc",
 			limit_page_length=999999,
 		)
-		if not task.self_score
+		if task.employee == employee and not task.self_score
 	]
 	if not frappe.has_permission("Employee Performance Feedback", ptype="read"):
 		raise frappe.PermissionError
