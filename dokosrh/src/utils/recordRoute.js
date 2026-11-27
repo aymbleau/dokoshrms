@@ -27,6 +27,7 @@ export const RECORD_DOCTYPES = [
 	"Attendance",
 	"Attendance Request",
 	"Employee Checkin",
+	"Employee Checkin Correction Request",
 	"Shift Assignment",
 	"Shift Request",
 	"Timesheet",

@@ -1,4 +1,5 @@
 from collections import defaultdict
+from datetime import date
 
 import frappe
 from frappe import _
@@ -8,6 +9,7 @@ from frappe.utils import (
 	add_days,
 	cstr,
 	date_diff,
+	escape_html,
 	flt,
 	format_date,
 	format_time,
@@ -59,6 +61,7 @@ class ResourceQuery:
 		for k, v in kwargs.items():
 			setattr(self, k, v)
 
+		self.group_by = kwargs.get("group_by")
 		self.start = getdate(self.start)
 		self.end = getdate(self.end)
 		self.groups = defaultdict(set)
@@ -81,6 +84,11 @@ class ResourceQuery:
 
 		if not self.resources:
 			self.get_individual_resources()
+
+		if self.resources_view == "Employee":
+			totals = get_resources_total(self.start, self.end, group_by=self.group_by)
+			for resource in self.resources:
+				resource["total"] = totals.get(resource["id"], 0.0)
 
 		return self.resources
 
@@ -236,17 +244,22 @@ class ResourceQuery:
 
 
 @frappe.whitelist()
-def get_resources_total(start, end, group_by=None):
-	assignments = get_assignments(start, end, group_by=group_by)
+def get_resources_total(start: date | str, end: date | str, group_by: str | None = None):
+	"""Return assigned shift hours for FullCalendar's exclusive date interval."""
+	period_start = getdate(start)
+	period_end = add_days(getdate(end), -1)
+	assignments = get_assignments(period_start, period_end, group_by=group_by)
 
 	total = defaultdict(float)
 	for a in assignments:
-		if not a.get("docstatus") == 1 or a.get("start") > getdate(end):
+		assignment_start = getdate(a.get("start"))
+		assignment_end = getdate(a.get("end"))
+		if a.get("docstatus") != 1 or assignment_start > period_end or assignment_end < period_start:
 			continue
 
-		calc_start = a.get("start") if getdate(end) >= a.get("start") >= getdate(start) else getdate(start)
-		calc_end = a.get("end") if a.get("end") <= getdate(end) else getdate(end)
-		number_of_days = date_diff(calc_end, calc_start) or 1
+		calc_start = assignment_start if assignment_start >= period_start else period_start
+		calc_end = assignment_end if assignment_end <= period_end else period_end
+		number_of_days = date_diff(calc_end, calc_start) + 1
 		total[a.get("resourceId")] += flt(a.get("duration")) * flt(number_of_days)
 
 	return total
@@ -364,7 +377,7 @@ def get_events(start, end, filters=None, group_by=None, with_tasks=False, resour
 		out.extend(get_leave_applications(start, end, filters))
 		out.extend(get_trainings(start, end, filters))
 		out.extend(get_assignment_requests(start, end, filters, group_by=group_by))
-		out.extend(get_assignments(start, end, filters, group_by=group_by))
+		out.extend(get_assignments(start, add_days(getdate(end), -1), filters, group_by=group_by))
 
 	return out
 
@@ -478,31 +491,26 @@ def get_trainings(start, end, filters=None):
 
 
 def get_assignments(start, end, filters=None, group_by=None, return_records=False):
-	from frappe.desk.reportview import get_filters_cond
-
-	events = []
-	query = "select name, start_date, end_date, employee_name, employee, docstatus, shift_type "
+	query_filters = {
+		"start_date": ("<=", getdate(end)),
+		"end_date": (">=", getdate(start)),
+	}
+	query_filters.update(filters or {})
+	query_fields = ["name", "start_date", "end_date", "employee_name", "employee", "docstatus", "shift_type"]
 
 	meta = frappe.get_meta("Shift Assignment")
 	if meta.has_field("department"):
-		query += ", department "
+		query_fields.append("department")
 
 	if meta.has_field("designation"):
-		query += ", designation "
+		query_fields.append("designation")
 
 	if meta.has_field("project"):
-		query += ", project "
+		query_fields.append("project")
 
-	query += f"""from `tabShift Assignment` where
-		(start_date >= {frappe.db.escape(start)}
-		or (end_date <= {frappe.db.escape(end)} and end_date >= {frappe.db.escape(end)})
-		or ({frappe.db.escape(start)} between start_date and end_date and {frappe.db.escape(end)} between start_date and end_date))
-		"""
-
-	if filters:
-		query += get_filters_cond("Shift Assignment", filters, [])
-
-	records = frappe.db.sql(query, as_dict=True, debug=False)
+	records = frappe.get_list(
+		"Shift Assignment", filters=query_filters, fields=query_fields, limit_page_length=0
+	)
 	if return_records:
 		return records
 
@@ -524,10 +532,12 @@ def get_assignments(start, end, filters=None, group_by=None, return_records=Fals
 		daily_event_start = d.start_date
 		daily_event_end = d.end_date if d.end_date else getdate()
 
+		role = " | ".join(escape_html(value) for value in [d.get("department"), d.get("designation")] if value)
+		shift = escape_html(cstr(d.shift_type))
+		role_suffix = f" — {role}" if role else ""
 		html_title = f"""
-			<div>{cstr(d.shift_type)}</div>
-			<div class="small">{d.get("department") or ""}{" | " if d.get("department") and d.get("designation") else ""}{d.get("designation") or ""}</div>
-			<div class="small">
+			<div class="text-truncate">{shift}{role_suffix}</div>
+			<div class="small text-truncate">
 				<span>{format_time(shift_type_data.get(d.shift_type)[0])}</span>
 					-
 				<span>{format_time(shift_type_data.get(d.shift_type)[1])}</span>
@@ -624,10 +634,12 @@ def get_assignment_requests(start, end, filters=None, group_by=None):
 		daily_event_start = d.from_date
 		daily_event_end = d.to_date if d.to_date else getdate()
 
+		role = " | ".join(escape_html(value) for value in [d.get("department"), d.get("designation")] if value)
+		shift = escape_html(cstr(d.shift_type))
+		role_suffix = f" — {role}" if role else ""
 		html_title = f"""
-			<div>{cstr(d.shift_type)}</div>
-			<div class="small">{d.get("department") or ""}{" | " if d.get("department") and d.get("designation") else ""}{d.get("designation") or ""}</div>
-			<div class="small">
+			<div class="text-truncate">{shift}{role_suffix}</div>
+			<div class="small text-truncate">
 				<span>{format_time(shift_type_data.get(d.shift_type)[0])}</span>
 					-
 				<span>{format_time(shift_type_data.get(d.shift_type)[1])}</span>
@@ -739,7 +751,8 @@ def get_assigned_tasks(start, end, filters=None, group_by=None):
 
 def get_shift_type_totals(start, end, filters, group_by=None):
 	shift_types = get_shift_types()
-	assignments = get_assignments(start, end, filters, return_records=True)
+	period_end = add_days(getdate(end), -1)
+	assignments = get_assignments(start, period_end, filters, return_records=True)
 
 	meta = frappe.get_meta("Shift Assignment")
 	has_group_by_field = False
@@ -748,7 +761,7 @@ def get_shift_type_totals(start, end, filters, group_by=None):
 
 	out = []
 	for shift_type in shift_types:
-		for date in get_dates_from_timegrain(start, end):
+		for date in get_dates_from_timegrain(start, period_end):
 			ass_by_res = defaultdict(int)
 			for assignment in assignments:
 				resourceId = shift_type.get("name")
