@@ -176,7 +176,8 @@ const displayFields = computed(() =>
 			if (!(field.fieldname in props.fieldVisibility))
 				return true;
 
-			return props.fieldVisibility[field.fieldname];
+			const visibility = props.fieldVisibility[field.fieldname];
+			return typeof visibility === "function" ? visibility(form) : visibility;
 		})
 		.map((field) => {
 			const forcedReadOnly =
@@ -184,6 +185,9 @@ const displayFields = computed(() =>
 
 			return {
 				...field,
+				reqd: Boolean(
+					field.reqd || (field.mandatory_depends_on === "eval:doc.half_day" && form.half_day),
+				),
 				read_only:
 					props.readonly ||
 					forcedReadOnly ||
@@ -394,6 +398,10 @@ async function save() {
 	error.value = "";
 	if (!schemaReady.value || !schema.data) {
 		error.value = __("The form is not ready. Please reload it before saving.");
+		return;
+	}
+	if (props.doctype === "Leave Application" && form.half_day && !form.half_day_type) {
+		error.value = __("Half Day Type is required");
 		return;
 	}
 

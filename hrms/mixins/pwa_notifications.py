@@ -61,6 +61,7 @@ class PWANotificationsMixin:
 			"Leave Application": "status",
 			"Expense Claim": "approval_status",
 			"Shift Request": "status",
+			"Employee Checkin Correction Request": "status",
 		}
 		return APPROVAL_STATUS_FIELD[self.doctype]
 
@@ -69,6 +70,7 @@ class PWANotificationsMixin:
 			"Leave Application": "leave_approver",
 			"Expense Claim": "expense_approver",
 			"Shift Request": "approver",
+			"Employee Checkin Correction Request": "approver",
 		}
 		approver_field = APPROVER_FIELD[self.doctype]
 		return self.get(approver_field)

@@ -42,6 +42,13 @@ export const leavesArea = {
 				orderBy: "from_date desc",
 				statusField: "status",
 				newLabel: __("New application"),
+				dialogProps: {
+					fieldVisibility: {
+						half_day_date: (form) =>
+							Boolean(form.half_day && form.from_date && form.to_date && form.from_date !== form.to_date),
+						half_day_type: (form) => Boolean(form.half_day),
+					},
+				},
 				columns: [
 					{ key: "employee_name", label: __("Employee") },
 					{ key: "leave_type", label: __("Type") },
