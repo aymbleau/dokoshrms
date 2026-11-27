@@ -392,10 +392,10 @@ watch(
 </script>
 
 <template>
-	<div class="space-y-3">
-		<div class="flex flex-wrap items-center justify-between gap-2">
-			<div class="flex flex-wrap items-end gap-2">
-				<div role="search" class="w-48">
+	<div class="min-w-0 space-y-3">
+		<div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
+			<div class="flex min-w-0 flex-1 flex-wrap items-end gap-2">
+				<div role="search" class="w-full sm:w-48">
 					<FormControl v-model="search" type="text" size="sm" :placeholder="__('Search…')"
 						:aria-label="__('Search this list')">
 						<template #prefix>
@@ -476,8 +476,8 @@ watch(
 		<AppEmptyState v-else-if="!rows.length" icon="lucide-inbox" :title="__('Nothing here yet')"
 			:description="config.newLabel || __('Create the first record to get started.')" />
 
-		<div v-else class="overflow-hidden rounded-5 border border-outline-gray-1 bg-surface-white">
-			<div class="divide-y divide-outline-gray-1 lg:hidden">
+		<div v-else class="min-w-0 overflow-hidden rounded-5 border border-outline-gray-1 bg-surface-white">
+			<div class="divide-y divide-outline-gray-1 xl:hidden">
 				<button
 					v-for="row in rows"
 					:key="row.name"
@@ -506,9 +506,9 @@ watch(
 					</span>
 				</button>
 			</div>
-			<div class="hidden overflow-x-auto lg:block">
+			<div class="hidden overflow-x-auto xl:block">
 				<List
-					class="min-w-max w-full list-row-px-3 text-sm"
+					class="min-w-full w-full list-row-px-3 text-sm"
 					:columns="columns.map(() => 'minmax(0, 1fr)')"
 					:row-height="56"
 				>
@@ -529,7 +529,7 @@ watch(
 							:aria-label="`${__('Open')} ${row[columns[0].key] || row.name}`"
 							@click="openRow(row)"
 						>
-							<ListCell v-for="col in columns" :key="col.key" class="whitespace-nowrap text-ink-gray-8" :class="listColumnAlignmentClass(col)">
+							<ListCell v-for="col in columns" :key="col.key" class="break-words text-ink-gray-8" :class="listColumnAlignmentClass(col)">
 								<StatusBadge
 									v-if="config.statusField && col.key === config.statusField"
 									:status="row[col.key]"

@@ -22,7 +22,7 @@ export function getSidebarSections() {
 		icon: "lucide-user",
 		storageKey: "my-space",
 		routeNames: ["Home"],
-		routePrefixes: ["/leave", "/expenses", "/documents", "/my-training", "/directory"],
+		routePrefixes: ["/leave", "/attendance", "/expenses", "/documents", "/my-training", "/my-performance", "/directory"],
 		items: [
     {
         route: { name: "Home" },
@@ -40,6 +40,11 @@ export function getSidebarSections() {
         icon: "lucide-calendar-days",
     },
     {
+        route: { name: "MyAttendance" },
+        label: __("My attendance"),
+        icon: "lucide-clock",
+    },
+    {
         route: { name: "MyExpenses" },
         label: __("My Expenses"),
         icon: "lucide-receipt",
@@ -53,6 +58,11 @@ export function getSidebarSections() {
         route: { name: "MyTraining" },
         label: __("My Training"),
         icon: "lucide-graduation-cap",
+    },
+    {
+        route: { name: "MyPerformance" },
+        label: __("My evaluations"),
+        icon: "lucide-clipboard-check",
     },
 ],
 	};

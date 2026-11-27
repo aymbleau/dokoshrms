@@ -634,6 +634,16 @@ recordViews["Employee Grievance"] = {
 // Performance
 // ---------------------------------------------------------------------------
 
+recordViews.Timesheet = {
+	hero: { subtitle: ["employee_name", "start_date", "end_date"], status: "status" },
+	figures: [
+		{ key: "total_hours", label: __("Total hours"), from: "field", type: "number" },
+		{ key: "start_date", label: __("Start"), from: "field", type: "date" },
+		{ key: "end_date", label: __("End"), from: "field", type: "date" },
+	],
+	sections: { rename: { _main: __("Timesheet") } },
+};
+
 recordViews.Appraisal = {
 	hero: { subtitle: ["employee_name", "appraisal_cycle"] },
 	figures: [

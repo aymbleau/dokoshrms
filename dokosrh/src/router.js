@@ -71,6 +71,13 @@ const routes = [
 	},
 
 	{
+		path: "/my-performance",
+		name: "MyPerformance",
+		component: () => import("@/pages/MyPerformance.vue"),
+		meta: { title: "My Performance" },
+	},
+
+	{
 		// Employee-facing training programme detail.
 		path: "/r/training-program/:name",
 		name: "TrainingProgramDetail",

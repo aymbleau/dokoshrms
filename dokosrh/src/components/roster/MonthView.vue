@@ -169,7 +169,7 @@ const employees = createResource({
 	url: restrictedPlanning
 		? "hrms.api.dokosrh.get_planning_employees"
 		: "hrms.api.dokosrh.get_employees",
-	makeParams: () => ({ filters: { ...employeeFilters } }),
+	makeParams: () => ({ filters: { ...employeeFilters }, include_contract_hours: true }),
 	auto: true,
 	onSuccess(data: Array<{ company?: string }>) {
 		isCompanySelected.value = true;
