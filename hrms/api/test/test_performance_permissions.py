@@ -33,8 +33,9 @@ class TestPerformanceTaskPermissions(FrappeTestCase):
 	def setUp(self):
 		self.original_user = frappe.session.user
 		frappe.set_user("Administrator")
-		self.user = _make_user(f"{PREFIX}performance@example.com", ["Employee"])
-		self.other_user = _make_user(f"{PREFIX}performance-other@example.com", ["Employee"])
+		test_id = frappe.generate_hash(length=8)
+		self.user = _make_user(f"{PREFIX}performance-{test_id}@example.com", ["Employee"])
+		self.other_user = _make_user(f"{PREFIX}performance-other-{test_id}@example.com", ["Employee"])
 		company = _company()
 		self.employee = _make_employee(self.user, company)
 		self.other_employee = _make_employee(self.other_user, company)
