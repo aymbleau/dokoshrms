@@ -10,9 +10,9 @@ from frappe.model.document import Document
 from frappe.query_builder import Criterion
 from frappe.utils import add_days, cint, cstr, get_link_to_form, get_time, getdate, now_datetime
 
+from hrms.api.security_utils import _is_manager_acting_in_scope
 from hrms.hr.utils import validate_active_employee
 from hrms.utils import generate_date_range
-from hrms.api.security_utils import _is_manager_acting_in_scope
 
 
 class OverlappingShiftError(frappe.ValidationError):
@@ -55,7 +55,9 @@ class ShiftAssignment(Document):
 
 	def has_permission(self, permtype="read", *, debug=False, user=None):
 		"""Allow Manager to write/delete/submit/cancel Shift Assignments within their team scope."""
-		if permtype in ("write", "delete", "create", "submit", "cancel") and _is_manager_acting_in_scope(self.employee):
+		if permtype in ("write", "delete", "create", "submit", "cancel") and _is_manager_acting_in_scope(
+			self.employee
+		):
 			return True
 		return super().has_permission(permtype, debug=debug, user=user)
 
@@ -194,14 +196,14 @@ def has_overlapping_timings(shift_1: str, shift_2: str) -> bool:
 
 
 @frappe.whitelist()
-def get_events(start: str | date, end: str | date, filters: list | None = None):
-	# employee = frappe.db.get_value( @dokos
-	# 	"Employee", {"user_id": frappe.session.user}, ["name", "company"], as_dict=True
-	# )
-	# if employee:
-	# 	employee = employee.name
-	# else:
-	# 	employee = ""
+def get_events(start: str | date, end: str | date, filters: str | list | None = None):
+	employee = frappe.db.get_value(
+		"Employee", {"user_id": frappe.session.user}, ["name", "company"], as_dict=True
+	)
+	if employee:
+		employee = employee.name
+	else:
+		employee = ""
 
 	assignments = get_shift_assignments(start, end, filters)
 	return get_shift_events(assignments)
