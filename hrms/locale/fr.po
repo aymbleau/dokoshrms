@@ -8654,7 +8654,7 @@ msgstr "Brut depuis le début de l'année (Devise société)"
 
 #: hrms/public/js/erpnext/employee_overview.js:399
 msgid "Gross and net pay from submitted salary slips"
-msgstr "Salaires brut et net issus des bulletins soumis"
+msgstr "Salaires brut et net issus des bulletins validés"
 
 #. Description of the 'Gross Pay' (Currency) field in DocType 'Job Offer'
 #: hrms/hr/doctype/job_offer/job_offer.json:273
@@ -20869,7 +20869,7 @@ msgstr "Coût total pour l'employeur (CTC)"
 
 #: hrms/hr/doctype/job_offer/job_offer.py:347
 msgid "Total Cost to Company (CTC)* (Includes Statutory Contributions)"
-msgstr "Coût total pour l'entreprise (CTC)* (cotisations légales comprises)"
+msgstr "Coût total pour l'employeur (CTC)* (cotisations légales comprises)"
 
 #. Label of the lwp_days (Float) field in DocType 'Payroll Correction'
 #: hrms/payroll/doctype/payroll_correction/payroll_correction.json:126
