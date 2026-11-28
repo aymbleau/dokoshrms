@@ -9,6 +9,7 @@ from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 from frappe.permissions import setup_custom_perms
 
 from hrms.hr.doctype.leave_type.leave_type import STANDARD_EARNED_LEAVES_FREQUENCIES
+from hrms.regional.france.hr.appointment_letter_template import setup_appointment_letter_template
 from hrms.regional.france.hr.expense_types import setup_default_expense_types
 from hrms.regional.france.hr.leave_types import setup_default_leaves
 from hrms.regional.france.hr.professional_review import setup_professional_review_template
@@ -55,6 +56,14 @@ property_setters = [
 		"value": "1",
 		"property_type": "Check",
 	},
+	# @dokos: the IFSC code is an Indian bank code. French accounts use the IBAN.
+	{
+		"doctype": "Bank Details Change Request",
+		"fieldname": "ifsc_code",
+		"property": "hidden",
+		"value": "1",
+		"property_type": "Check",
+	},
 ]
 
 
@@ -94,6 +103,7 @@ def setup(company=None, patch=True):
 	setup_default_leaves()
 	setup_default_expense_types(company)
 	setup_professional_review_template()
+	setup_appointment_letter_template()  # @dokos
 	setup_document_permissions()
 	hide_payroll_workspace()
 
