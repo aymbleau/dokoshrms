@@ -96,6 +96,9 @@ hrms.patches.dokos.v5_0.merge_employee_document_type_fields
 
 hrms.patches.v16_0.move_appointment_letter_terms_to_letter_body
 hrms.patches.v16_0.create_default_appointment_letter_template
+# @dokos: after the standard template exists, so its untouched body can be replaced
+hrms.patches.dokos.v5_0.setup_french_appointment_letter_and_ifsc
+# @dokos
 hrms.patches.v16_0.add_employee_profile_fields #2026-11-18
 hrms.patches.v16_0.add_document_type_to_file
 hrms.patches.v16_0.add_expense_claim_journal_rule
