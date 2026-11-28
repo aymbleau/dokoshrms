@@ -3,12 +3,16 @@
 
 """@dokos: synchronise PayFit absences into approved leave applications.
 
-PayFit is the source of truth: an approved absence becomes a submitted, approved
-Leave Application; a changed absence cancels and amends it; an absence that is no
-longer listed (cancelled or deleted in PayFit) cancels it. Each absence is tracked in
-a ``Payfit Absence Sync`` row and processed under its own savepoint, so a leave that
+An approved absence created in PayFit becomes a submitted, approved Leave
+Application; a changed absence cancels and amends it; an absence that is no longer
+listed (cancelled or deleted in PayFit) cancels it. Each absence is tracked in a
+``Payfit Absence Sync`` row and processed under its own savepoint, so a leave that
 Dokos refuses (no allocation, overlap...) is reported without stopping the others.
 Leave Application validation is never bypassed.
+
+Absences that Dokos pushed (``origin`` Dokos, see :mod:`.push`) are never rebuilt from
+PayFit data: the pull only cancels their leave when PayFit no longer lists them.
+Every leave the pull writes carries ``flags.from_payfit``, so it is not pushed back.
 """
 
 import datetime
@@ -20,7 +24,9 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, getdate, now_datetime, today
 
+from hrms.hr.doctype.hr_integration_log.hr_integration_log import record_run
 from hrms.regional.france.integrations.payfit.client import PayfitClient
+from hrms.regional.france.integrations.payfit.connection import PROVIDER
 from hrms.regional.france.integrations.payfit.employees import get_contract_employees
 
 if TYPE_CHECKING:
@@ -29,6 +35,9 @@ if TYPE_CHECKING:
 # PayFit describes each end of an absence with a moment of the day; any value naming
 # the middle of the day is a half day.
 HALF_DAY_MARKER = "middle"
+START_OF_DAY = "beginning-of-day"
+MIDDLE_OF_DAY = "middle-of-day"
+END_OF_DAY = "end-of-day"
 LOOKBACK_DAYS = 90
 LOOKAHEAD_DAYS = 365
 
@@ -105,6 +114,14 @@ def sync_absences(
 			"last_leave_sync_summary": format_summary(summary),
 		}
 	)
+	record_run(
+		connection.company,
+		PROVIDER,
+		"Leaves Import",
+		"Partial" if summary["failed"] else "Success",
+		format_summary(summary),
+		counts=summary,
+	)
 	return summary
 
 
@@ -137,8 +154,18 @@ def get_sync_doc(company: str, absence_id: str):
 
 def sync_absence(connection: "PayfitConnection", absence: dict, context: dict) -> str:
 	"""Bring one absence up to date; return the summary key of the outcome."""
-	sync = get_sync_doc(connection.company, str(absence_value(absence, "id", "absenceId")))
+	absence_id = str(absence_value(absence, "id", "absenceId"))
+	sync = get_sync_doc(connection.company, absence_id)
+	adopted = False
+	if sync.is_new():
+		# a push that reached PayFit but whose answer was lost: adopt the absence
+		employee = context["employees"].get(absence.get("contractId"))
+		if pushed := find_pushed_absence(connection.company, absence, employee):
+			sync, adopted = pushed, True
+		sync.payfit_absence_id = absence_id
 	digest = payload_hash(absence)
+	if sync.origin == "Dokos":
+		return keep_pushed_absence(sync, absence, digest, adopted)
 	current = active_leave_application(sync)
 	if sync.status == "Synced" and sync.payload_hash == digest and current:
 		return "unchanged"
@@ -182,6 +209,44 @@ def sync_absence(connection: "PayfitConnection", absence: dict, context: dict) -
 	return outcome
 
 
+def find_pushed_absence(company: str, absence: dict, employee: str | None):
+	"""The Dokos leave waiting for its PayFit id that this absence is the push of."""
+	if not employee:
+		return None
+	name = frappe.db.get_value(
+		"Payfit Absence Sync",
+		{
+			"company": company,
+			"origin": "Dokos",
+			"status": ("in", ("Queued", "Failed")),
+			"payfit_absence_id": ("is", "not set"),
+			"employee": employee,
+			"payfit_type": absence_type(absence),
+			"from_date": getdate(absence.get("startDate")),
+			"to_date": getdate(absence.get("endDate") or absence.get("startDate")),
+		},
+	)
+	return name and frappe.get_doc("Payfit Absence Sync", name)
+
+
+def keep_pushed_absence(sync, absence: dict, digest: str, adopted: bool = False) -> str:
+	"""An absence Dokos pushed: Dokos owns it, so PayFit data never changes the leave.
+
+	A queued row keeps waiting for its job: it may be a cancellation still to send. Only
+	an adopted absence whose leave is still active is up to date.
+	"""
+	if sync.status == "Synced" and sync.payload_hash == digest:
+		return "unchanged"
+	if adopted and active_leave_application(sync):
+		set_status(sync, "Synced")
+	sync.payfit_contract_id = sync.payfit_contract_id or absence.get("contractId")
+	sync.payload_hash = digest
+	sync.last_synced_at = now_datetime()
+	sync.flags.ignore_permissions = True
+	sync.save()
+	return "unchanged"
+
+
 def apply_leave_application(sync, absence: dict, current: str | None) -> str:
 	frappe.db.savepoint("payfit_absence")
 	try:
@@ -218,6 +283,7 @@ def make_leave_application(sync, half_day: bool, half_day_date, amended_from: st
 		}
 	)
 	leave_application.flags.ignore_permissions = True
+	leave_application.flags.from_payfit = True
 	leave_application.insert()
 	leave_application.submit()
 	return leave_application.name
@@ -240,6 +306,24 @@ def get_half_day(absence: dict, from_date, to_date) -> tuple[bool, datetime.date
 	return False, None
 
 
+def to_moments(from_date, to_date, half_day: bool, half_day_date) -> tuple[str, str]:
+	"""PayFit start and end moments of a leave; the inverse of :func:`get_half_day`.
+
+	A one-day half day is pushed as a morning: a leave does not say which half it is.
+	"""
+	from_date, to_date = getdate(from_date), getdate(to_date)
+	if not half_day:
+		return START_OF_DAY, END_OF_DAY
+	half_day_date = getdate(half_day_date) if half_day_date else from_date
+	if from_date == to_date:
+		return START_OF_DAY, MIDDLE_OF_DAY
+	if half_day_date == to_date:
+		return START_OF_DAY, MIDDLE_OF_DAY
+	if half_day_date == from_date:
+		return MIDDLE_OF_DAY, END_OF_DAY
+	frappe.throw(_("PayFit can only take a half day on the first or the last day of an absence"))
+
+
 def active_leave_application(sync) -> str | None:
 	if (
 		sync.leave_application
@@ -252,6 +336,7 @@ def active_leave_application(sync) -> str | None:
 def cancel_leave_application(name: str) -> None:
 	leave_application = frappe.get_doc("Leave Application", name)
 	leave_application.flags.ignore_permissions = True
+	leave_application.flags.from_payfit = True
 	leave_application.cancel()
 
 
@@ -269,7 +354,7 @@ def cancel_missing_absences(connection: "PayfitConnection", listed: set[str], fr
 		fields=["name", "payfit_absence_id"],
 	)
 	for row in rows:
-		if row.payfit_absence_id in listed:
+		if not row.payfit_absence_id or row.payfit_absence_id in listed:
 			continue
 		sync = frappe.get_doc("Payfit Absence Sync", row.name)
 		frappe.db.savepoint("payfit_absence")

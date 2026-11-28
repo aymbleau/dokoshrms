@@ -17,7 +17,9 @@ import frappe
 from frappe import _
 from frappe.utils import add_months, flt, get_first_day, get_last_day, getdate, today
 
+from hrms.hr.doctype.hr_integration_log.hr_integration_log import record_run
 from hrms.regional.france.integrations.payfit.client import PayfitClient
+from hrms.regional.france.integrations.payfit.connection import PROVIDER
 from hrms.regional.france.integrations.payfit.employees import (
 	EmployeeIndex,
 	get_contract_employees,
@@ -107,6 +109,14 @@ def create_accounting_run(connection: "PayfitConnection", year: int, month: int)
 		}
 	)
 	run.save()
+	record_run(
+		connection.company,
+		PROVIDER,
+		"Payroll",
+		"Success",
+		_("{0}: draft journal entry of {1} lines").format(journal_entry.title, len(journal_entry.accounts)),
+		reference=("Journal Entry", journal_entry.name),
+	)
 	return run.name
 
 

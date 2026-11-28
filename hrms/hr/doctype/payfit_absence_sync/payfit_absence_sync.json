@@ -9,6 +9,7 @@
   "payfit_absence_id",
   "payfit_contract_id",
   "payfit_type",
+  "origin",
   "column_break_main",
   "status",
   "employee",
@@ -43,8 +44,8 @@
    "fieldname": "payfit_absence_id",
    "fieldtype": "Data",
    "label": "PayFit Absence ID",
-   "reqd": 1,
-   "read_only": 1
+   "read_only": 1,
+   "search_index": 1
   },
   {
    "fieldname": "payfit_contract_id",
@@ -60,6 +61,17 @@
    "in_standard_filter": 1
   },
   {
+   "fieldname": "origin",
+   "fieldtype": "Select",
+   "label": "Origin",
+   "options": "PayFit\nDokos",
+   "default": "PayFit",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "The system the absence was created in. Only that system can change or cancel it."
+  },
+  {
    "fieldname": "column_break_main",
    "fieldtype": "Column Break"
   },
@@ -67,7 +79,7 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Synced\nSkipped\nFailed\nCancelled",
+   "options": "Queued\nSynced\nSkipped\nFailed\nCancelled",
    "read_only": 1,
    "in_list_view": 1,
    "in_standard_filter": 1
@@ -100,7 +112,8 @@
    "fieldtype": "Link",
    "label": "Leave Application",
    "options": "Leave Application",
-   "read_only": 1
+   "read_only": 1,
+   "search_index": 1
   },
   {
    "fieldname": "dates_section",
@@ -180,7 +193,7 @@
   }
  ],
  "links": [],
- "modified": "2026-10-01 09:00:00.000000",
+ "modified": "2026-11-28 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Payfit Absence Sync",
