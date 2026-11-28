@@ -94,4 +94,5 @@ hrms.patches.dokos.v5_0.point_hr_icon_to_hr_setup
 hrms.patches.dokos.v5_0.add_hr_payment_permissions
 hrms.patches.dokos.v5_0.merge_employee_document_type_fields
 hrms.patches.dokos.v5_0.restore_org_chart_visibility
+hrms.patches.dokos.v5_0.setup_french_appointment_letter_and_ifsc
 #@dokos
