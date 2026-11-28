@@ -93,4 +93,5 @@ hrms.patches.v16_0.create_manager_role #2026-09-25
 hrms.patches.dokos.v5_0.point_hr_icon_to_hr_setup
 hrms.patches.dokos.v5_0.add_hr_payment_permissions
 hrms.patches.dokos.v5_0.merge_employee_document_type_fields
+hrms.patches.dokos.v5_0.restore_org_chart_visibility
 #@dokos
