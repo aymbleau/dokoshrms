@@ -8,4 +8,6 @@ from frappe.model.document import Document
 class PayfitAbsenceSync(Document):
 	def autoname(self):
 		abbr = frappe.get_cached_value("Company", self.company, "abbr")
-		self.name = f"PAYFIT-{abbr}-{self.payfit_absence_id}"
+		# a leave pushed from Dokos has no PayFit id until the job created the absence
+		key = self.payfit_absence_id or f"DOKOS-{self.leave_application}"
+		self.name = f"PAYFIT-{abbr}-{key}"

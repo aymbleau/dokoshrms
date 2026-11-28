@@ -292,7 +292,13 @@ doc_events = {
 		"on_trash": "hrms.hr.doctype.expense.expense.on_file_deletion",
 	},
 	# ---- Usage telemetry: recurring feature usage (see hrms/telemetry.py) ----
-	"Leave Application": {"on_submit": "hrms.telemetry.on_leave_application_submit"},
+	"Leave Application": {
+		"on_submit": [
+			"hrms.telemetry.on_leave_application_submit",
+			"hrms.regional.france.integrations.payfit.push.on_leave_submit",  # @dokos
+		],
+		"on_cancel": "hrms.regional.france.integrations.payfit.push.on_leave_cancel",  # @dokos
+	},
 	"Expense Claim": {"on_submit": "hrms.telemetry.on_expense_claim_submit"},
 	"Attendance Request": {"on_submit": "hrms.telemetry.on_attendance_request_submit"},
 	"Shift Request": {"on_submit": "hrms.telemetry.on_shift_request_submit"},
@@ -363,6 +369,16 @@ bank_reconciliation_doctypes = ["Expense Claim"]
 
 audit_trail_doctypes = ["Expense Claim", "Payroll Entry", "Salary Slip", "Leave Encashment", "Gratuity"]
 
+# @dokos: the providers shown on the HR Integrations page, in tab order.
+hr_integration_providers = [
+	"hrms.regional.france.integrations.payfit.provider.PayfitProvider",
+]
+
+# @dokos
+default_log_clearing_doctypes = {
+	"HR Integration Log": 180,
+}
+
 # Testing
 # -------
 
@@ -424,7 +440,10 @@ override_doctype_dashboards = {
 #
 # auto_cancel_exempted_doctypes = ["Auto Repeat"]
 
-ignore_links_on_delete = ["PWA Notification"]
+ignore_links_on_delete = [
+	"PWA Notification",
+	"HR Integration Log",  # @dokos: history, it never holds a document back
+]
 
 # @dokos: unpaid employee advances as a cash flow forecast source
 cash_flow_forecast_providers = ["hrms.hr.cash_flow.get_providers"]

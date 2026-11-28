@@ -13,6 +13,7 @@ class PayfitConnection(Document):
 		self.validate_unique_rows("account_mappings", "payfit_account", _("PayFit account {0}"))
 		self.validate_unique_rows("employee_mappings", "payfit_contract_id", _("PayFit contract {0}"))
 		self.validate_unique_rows("absence_types", "payfit_type", _("Absence type {0}"))
+		self.validate_pushed_leave_types()
 		self.validate_accounts()
 		self.validate_urls()
 
@@ -24,6 +25,23 @@ class PayfitConnection(Document):
 			if value in seen:
 				frappe.throw(_("Row {0}: {1} is listed twice").format(row.idx, label.format(value)))
 			seen.add(value)
+
+	def validate_pushed_leave_types(self):
+		# a leave is pushed with the one PayFit type its leave type is mapped to
+		seen = {}
+		for row in self.absence_types:
+			if not row.push_to_payfit:
+				continue
+			if row.ignore or not row.leave_type:
+				row.push_to_payfit = 0
+				continue
+			if row.leave_type in seen:
+				frappe.throw(
+					_("Row {0}: leave type {1} is already pushed to PayFit as {2}").format(
+						row.idx, row.leave_type, seen[row.leave_type]
+					)
+				)
+			seen[row.leave_type] = row.payfit_type
 
 	def validate_accounts(self):
 		for row in self.account_mappings:

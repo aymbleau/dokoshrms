@@ -91,9 +91,9 @@ hooks.py doc_events
 
 HR Setup sidebar (navigation)
 - The HR Setup Sidebar fixture (hrms/hr_setup/sidebar/hr_setup/hr_setup.json), the one the
-  dock opens, keeps an « Integrations » section with the PayFit link (Payfit Connection).
-  The per-module Sidebar fixtures (e149a6691) replaced the legacy Workspace Sidebar, and the
-  PayFit commit 063779a62 only added the link to the legacy file
+  dock opens, keeps an « Integrations » section with the HR Integrations page link, where
+  PayFit is set up and run. The per-module Sidebar fixtures (e149a6691) replaced the legacy
+  Workspace Sidebar, and the PayFit commit 063779a62 only added the link to the legacy file
   -> HERE (TestHRSetupSidebarPayfitDokos)
 
 France regional setup
@@ -1589,9 +1589,9 @@ class TestApprovalsRouteAllowsExpenseApprover(FrappeTestCase):
 
 
 class TestHRSetupSidebarPayfitDokos(FrappeTestCase):
-	"""@dokos: the HR Setup Sidebar fixture keeps the PayFit link in an Integrations section."""
+	"""@dokos: the HR Setup Sidebar fixture keeps the HR Integrations link in an Integrations section."""
 
-	def test_hr_setup_sidebar_links_payfit(self):
+	def test_hr_setup_sidebar_links_hr_integrations(self):
 		path = os.path.join(
 			os.path.dirname(hrms.__file__), "hr_setup", "sidebar", "hr_setup", "hr_setup.json"
 		)
@@ -1599,8 +1599,8 @@ class TestHRSetupSidebarPayfitDokos(FrappeTestCase):
 			items = json.load(f)["items"]
 		labels = [item["label"] for item in items]
 		self.assertIn("Integrations", labels)
-		self.assertIn("Payfit Connection", [item.get("link_to") for item in items])
-		self.assertLess(labels.index("Integrations"), labels.index("PayFit"))
+		self.assertIn("hr-integrations", [item.get("link_to") for item in items])
+		self.assertLess(labels.index("Integrations"), labels.index("HR Integrations"))
 
 
 class TestHidePayrollWorkspacesFranceDokos(FrappeTestCase):

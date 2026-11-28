@@ -6,6 +6,9 @@
 The API authenticates with a company API key sent as a Bearer token. List endpoints
 are paginated with ``nextPageToken`` / ``maxResults`` (max 50) and the key is rate
 limited (HTTP 429), so :meth:`PayfitClient.request` waits and retries.
+
+Absences can be created and cancelled (scope ``time:write``) but not updated: a change
+is a cancellation followed by a new absence.
 """
 
 import time
@@ -43,8 +46,13 @@ class PayfitClient:
 			frappe.throw(_("Test the PayFit connection first to retrieve the PayFit company."))
 		return f"{self.base_url}/companies/{self.connection.company_id}"
 
-	def request(self, method: str, url: str, **kwargs) -> requests.Response:
-		"""Send a request, retrying on rate limits; throw a readable error otherwise."""
+	def request(
+		self, method: str, url: str, accept_status: tuple[int, ...] = (), **kwargs
+	) -> requests.Response:
+		"""Send a request, retrying on rate limits; throw a readable error otherwise.
+
+		A status listed in ``accept_status`` is returned to the caller instead.
+		"""
 		headers = {
 			"Authorization": f"Bearer {self.api_key}",
 			"Content-Type": "application/json",
@@ -62,7 +70,7 @@ class PayfitClient:
 				continue
 			break
 
-		if not response.ok:
+		if not response.ok and response.status_code not in accept_status:
 			frappe.log_error(
 				title="PayFit API", message=f"{method} {url} -> {response.status_code}\n{response.text}"
 			)
@@ -102,8 +110,24 @@ class PayfitClient:
 			frappe.throw(_("Unexpected PayFit response: expected a list of accounting entries."))
 		return entries
 
-	def list_absences(self) -> list[dict]:
-		return list(self.paginate("absences", "absences"))
+	def list_absences(self, contract_id: str | None = None) -> list[dict]:
+		params = {"contractId": contract_id} if contract_id else None
+		return list(self.paginate("absences", "absences", params))
+
+	def create_absence(self, contract_id: str, absence_type: str, start: dict, end: dict) -> dict:
+		"""Create an approved absence. ``start`` and ``end`` are ``{"date", "moment"}``."""
+		payload = {"contractId": contract_id, "type": absence_type, "startDate": start, "endDate": end}
+		return self.request("POST", f"{self.company_path}/absences", json=payload).json() or {}
+
+	def cancel_absence(self, absence_id: str, comment: str | None = None) -> bool:
+		"""Cancel an absence. Return ``False`` when PayFit no longer knows it."""
+		response = self.request(
+			"DELETE",
+			f"{self.company_path}/absences/{absence_id}",
+			accept_status=(404,),
+			json={"comment": comment} if comment else None,
+		)
+		return response.status_code != 404
 
 	def list_contracts(self) -> list[dict]:
 		return list(self.paginate("contracts", "contracts"))

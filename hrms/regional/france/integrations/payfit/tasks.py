@@ -6,12 +6,14 @@
 import frappe
 
 from hrms.regional.france.integrations.payfit.absences import sync_absences
+from hrms.regional.france.integrations.payfit.push import retry_pending
 
 
 def sync_all_leaves():
 	"""Nightly leave synchronisation of every enabled connection.
 
-	Each company runs on its own, so one broken connection cannot stop the others.
+	Leaves waiting to be pushed go first, so the pull then sees their absences. Each
+	company runs on its own, so one broken connection cannot stop the others.
 	"""
 	connections = frappe.get_all(
 		"Payfit Connection",
@@ -20,7 +22,11 @@ def sync_all_leaves():
 	)
 	for name in connections:
 		try:
-			sync_absences(frappe.get_doc("Payfit Connection", name))
+			connection = frappe.get_doc("Payfit Connection", name)
+			if connection.enable_leave_push:
+				retry_pending(connection)
+				frappe.db.commit()
+			sync_absences(connection)
 			frappe.db.commit()
 		except Exception:
 			frappe.db.rollback()
