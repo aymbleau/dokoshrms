@@ -24433,3 +24433,210 @@ msgstr "{} est invalide. Valeurs acceptées : {}"
 #, python-brace-format
 msgid "{} {} open for this position."
 msgstr "{} {}  ouverts pour ce poste."
+
+msgid "Accounting runs"
+msgstr "Traitements comptables"
+
+msgid "Add the connection with the API key of the company in {0}."
+msgstr "Ajoutez la connexion avec la clé d'API de la société dans {0}."
+
+msgid "Approved leave applications of the leave types marked \"Push to PayFit\" are created in PayFit, and cancelled there when they are cancelled"
+msgstr "Les demandes de congés approuvées des types de congés marqués « Envoyer vers PayFit » sont créées dans PayFit, et y sont annulées quand elles sont annulées"
+
+msgid "Approved leave applications of this leave type are created in PayFit"
+msgstr "Les demandes de congés approuvées de ce type de congé sont créées dans PayFit"
+
+msgid "Can Write Absences"
+msgstr "Peut créer des absences"
+
+msgid "Cancelled in Dokos"
+msgstr "Annulée dans Dokos"
+
+msgid "Cancelled in Dokos before it reached PayFit"
+msgstr "Annulée dans Dokos avant son envoi à PayFit"
+
+msgid "Cancelled in Dokos; PayFit no longer had the absence"
+msgstr "Annulée dans Dokos ; PayFit n'avait plus l'absence"
+
+msgid "Contract Start Date"
+msgstr "Date de début du contrat"
+
+msgid "Draft payroll entry created"
+msgstr "Écriture de paie créée en brouillon"
+
+msgid "Employee {0} has {1} PayFit contracts on {2}: fetch the employees from PayFit again"
+msgstr "L'employé {0} a {1} contrats PayFit au {2} : récupérez à nouveau les employés depuis PayFit"
+
+msgid "Employee {0} is not linked to a PayFit contract"
+msgstr "L'employé {0} n'est lié à aucun contrat PayFit"
+
+msgid "Enter the API key in the settings, then test the connection."
+msgstr "Saisissez la clé d'API dans les paramètres, puis testez la connexion."
+
+msgid "Fetch employees"
+msgstr "Récupérer les employés"
+
+msgid "Fetch types"
+msgstr "Récupérer les types"
+
+msgid "Generate entry"
+msgstr "Générer l'écriture"
+
+msgid "HR Integrations"
+msgstr "Intégrations RH"
+
+msgid "HR tools"
+msgstr "Outils RH"
+
+msgid "Leave application {0} cancelled in Dokos"
+msgstr "Demande de congé {0} annulée dans Dokos"
+
+msgid "Leaves both ways"
+msgstr "Congés dans les deux sens"
+
+msgid "Leaves both ways (no write access)"
+msgstr "Congés dans les deux sens (sans droit d'écriture)"
+
+msgid "Leaves from PayFit"
+msgstr "Congés depuis PayFit"
+
+msgid "Leaves to PayFit"
+msgstr "Congés vers PayFit"
+
+msgid "Link them"
+msgstr "Les lier"
+
+msgid "Load accounts"
+msgstr "Charger les comptes"
+
+msgid "Managed in PayFit"
+msgstr "Géré dans PayFit"
+
+msgid "Map them"
+msgstr "Les associer"
+
+msgid "Nightly"
+msgstr "Chaque nuit"
+
+msgid "On approval"
+msgstr "À l'approbation"
+
+msgid "Open HR Integrations"
+msgstr "Ouvrir les intégrations RH"
+
+msgid "PayFit can only take a half day on the first or the last day of an absence"
+msgstr "PayFit n'accepte une demi-journée que le premier ou le dernier jour d'une absence"
+
+msgid "PayFit company {0}"
+msgstr "Société PayFit {0}"
+
+msgid "PayFit created the absence but did not return its id"
+msgstr "PayFit a créé l'absence mais n'a pas renvoyé son identifiant"
+
+msgid "Payroll accounting"
+msgstr "Comptabilisation de la paie"
+
+msgid "Push Leaves to PayFit"
+msgstr "Envoyer les congés vers PayFit"
+
+msgid "Push to PayFit"
+msgstr "Envoyer vers PayFit"
+
+msgid "Pushing leaves to PayFit is not enabled"
+msgstr "L'envoi des congés vers PayFit n'est pas activé"
+
+msgid "Row {0}: leave type {1} is already pushed to PayFit as {2}"
+msgstr "Ligne {0} : le type de congé {1} est déjà envoyé vers PayFit comme {2}"
+
+msgid "Sync now"
+msgstr "Synchroniser"
+
+msgid "Test"
+msgstr "Tester"
+
+msgid "Test connection"
+msgstr "Tester la connexion"
+
+msgid "Test the connection"
+msgstr "Testez la connexion"
+
+msgid "The API key cannot create absences (scope {0}): test the connection again"
+msgstr "La clé d'API ne peut pas créer d'absences (portée {0}) : testez à nouveau la connexion"
+
+msgid "The API key has the time:write scope, needed to push leaves to PayFit"
+msgstr "La clé d'API a la portée time:write, nécessaire pour envoyer les congés vers PayFit"
+
+msgid "The integration that ran, such as PayFit."
+msgstr "L'intégration exécutée, par exemple PayFit."
+
+msgid "The leaves are being sent again. The page updates when it ends."
+msgstr "Les congés sont renvoyés. La page se met à jour à la fin."
+
+msgid "The synchronisation has started. The page updates when it ends."
+msgstr "La synchronisation a démarré. La page se met à jour à la fin."
+
+msgid "The system the absence was created in. Only that system can change or cancel it."
+msgstr "Le système dans lequel l'absence a été créée. Seul ce système peut la modifier ou l'annuler."
+
+msgid "Tracked absences"
+msgstr "Absences suivies"
+
+msgid "Tracked absences and leaves"
+msgstr "Absences et congés suivis"
+
+msgid "Tracked leaves"
+msgstr "Congés suivis"
+
+msgid "Unknown HR integration: {0}"
+msgstr "Intégration RH inconnue : {0}"
+
+msgid "You are not allowed to see HR integrations."
+msgstr "Vous n'êtes pas autorisé à voir les intégrations RH."
+
+msgid "You do not have access to the HR integrations of {0}."
+msgstr "Vous n'avez pas accès aux intégrations RH de {0}."
+
+msgid "leaves imported"
+msgstr "congés importés"
+
+msgid "leaves sent"
+msgstr "congés envoyés"
+
+msgid "months booked this year"
+msgstr "mois comptabilisés cette année"
+
+msgid "{0} PayFit absence types are not mapped to a leave type."
+msgstr "{0} types d'absence PayFit ne sont associés à aucun type de congé."
+
+msgid "{0} PayFit absences could not become leave applications."
+msgstr "{0} absences PayFit n'ont pas pu devenir des demandes de congés."
+
+msgid "{0} PayFit accounts are not mapped to an account."
+msgstr "{0} comptes PayFit ne sont associés à aucun compte."
+
+msgid "{0} PayFit contracts are not linked to an employee."
+msgstr "{0} contrats PayFit ne sont liés à aucun employé."
+
+msgid "{0} leaves could not be sent to PayFit."
+msgstr "{0} congés n'ont pas pu être envoyés vers PayFit."
+
+msgid "{0} payroll journal entries are still drafts."
+msgstr "{0} écritures de paie sont encore en brouillon."
+
+msgid "{0} settings"
+msgstr "Paramètres {0}"
+
+msgid "{0}: absence cancelled in PayFit"
+msgstr "{0} : absence annulée dans PayFit"
+
+msgid "{0}: absence created in PayFit"
+msgstr "{0} : absence créée dans PayFit"
+
+msgid "{0}: could not be sent to PayFit"
+msgstr "{0} : envoi vers PayFit impossible"
+
+msgid "{0}: draft journal entry of {1} lines"
+msgstr "{0} : écriture en brouillon de {1} lignes"
+
+msgid "{0}: queued"
+msgstr "{0} : en attente"

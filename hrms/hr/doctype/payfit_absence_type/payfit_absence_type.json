@@ -7,7 +7,8 @@
  "field_order": [
   "payfit_type",
   "leave_type",
-  "ignore"
+  "ignore",
+  "push_to_payfit"
  ],
  "fields": [
   {
@@ -16,7 +17,7 @@
    "label": "PayFit Absence Type",
    "reqd": 1,
    "in_list_view": 1,
-   "columns": 4
+   "columns": 3
   },
   {
    "fieldname": "leave_type",
@@ -24,7 +25,7 @@
    "label": "Leave Type",
    "options": "Leave Type",
    "in_list_view": 1,
-   "columns": 4,
+   "columns": 3,
    "mandatory_depends_on": "eval:!doc.ignore"
   },
   {
@@ -34,11 +35,20 @@
    "in_list_view": 1,
    "columns": 2,
    "description": "Absences of this type are not imported"
+  },
+  {
+   "fieldname": "push_to_payfit",
+   "fieldtype": "Check",
+   "label": "Push to PayFit",
+   "in_list_view": 1,
+   "columns": 2,
+   "depends_on": "eval:!doc.ignore",
+   "description": "Approved leave applications of this leave type are created in PayFit"
   }
  ],
  "istable": 1,
  "links": [],
- "modified": "2026-10-01 09:00:00.000000",
+ "modified": "2026-11-28 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Payfit Absence Type",

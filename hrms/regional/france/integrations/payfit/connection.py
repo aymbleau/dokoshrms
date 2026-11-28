@@ -7,9 +7,13 @@ from typing import TYPE_CHECKING
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, add_months, get_first_day, getdate, now_datetime, today
+from frappe.utils import now_datetime
 
+from hrms.hr.doctype.hr_integration_log.hr_integration_log import record_run
 from hrms.regional.france.integrations.payfit.client import PayfitClient
+
+PROVIDER = "PayFit"
+WRITE_SCOPE = "time:write"
 
 if TYPE_CHECKING:
 	from hrms.hr.doctype.payfit_connection.payfit_connection import PayfitConnection
@@ -32,18 +36,30 @@ def test_connection(connection: "PayfitConnection") -> dict:
 				"last_health_message": frappe.utils.strip_html(str(e)),
 			}
 		)
+		record_run(connection.company, PROVIDER, "Connection", "Failed", connection.last_health_message)
 		return {"status": "Error", "message": connection.last_health_message}
 
-	message = _("Connected — scopes: {0}").format(data.get("scope") or "-")
+	scopes = get_scopes(data)
+	message = _("Connected — scopes: {0}").format(", ".join(scopes) or "-")
 	connection.db_set(
 		{
 			"company_id": data["company_id"],
 			"last_health_status": "OK",
 			"last_health_check": now_datetime(),
 			"last_health_message": message,
+			"has_write_scope": int(WRITE_SCOPE in scopes),
 		}
 	)
+	record_run(connection.company, PROVIDER, "Connection", "Success", message)
 	return {"status": "OK", "message": message, "company_id": data["company_id"]}
+
+
+def get_scopes(introspection: dict) -> list[str]:
+	"""The key's scopes: OAuth introspection gives them space-separated."""
+	scope = introspection.get("scope") or introspection.get("scopes") or []
+	if isinstance(scope, str):
+		scope = scope.replace(",", " ").split()
+	return sorted(str(item) for item in scope)
 
 
 def get_setup_status(connection: "PayfitConnection") -> list[dict]:
@@ -107,6 +123,15 @@ def _leaves_step(connection: "PayfitConnection") -> dict:
 	unmapped = sum(1 for row in types if not row.leave_type and not row.ignore)
 	if unmapped:
 		return _step("leaves", label, "warning", _("{0} absence types to map").format(unmapped))
+	if connection.enable_leave_push and not connection.has_write_scope:
+		return _step(
+			"leaves",
+			label,
+			"warning",
+			_("The API key cannot create absences (scope {0}): test the connection again").format(
+				WRITE_SCOPE
+			),
+		)
 	return _step(
 		"leaves",
 		label,
@@ -146,41 +171,3 @@ def get_runs(company: str, from_date, to_date) -> list[dict]:
 		run.payroll_summary_docstatus = payroll_summaries.get(run.payroll_summary)
 		run.owner_name = frappe.utils.get_fullname(run.owner)
 	return runs
-
-
-def get_overview(connection: "PayfitConnection") -> dict:
-	company = connection.company
-	this_month = getdate(get_first_day(today()))
-	runs = get_runs(company, add_months(this_month, -11), this_month)
-
-	year_start = this_month.replace(month=1)
-	booked = [run for run in runs if run.status != "Cancelled"]
-	ytd_total = sum(run.total_debit or 0 for run in booked if getdate(run.period_start) >= year_start)
-
-	synced_recently = frappe.db.count(
-		"Payfit Absence Sync",
-		{"company": company, "status": "Synced", "last_synced_at": (">=", add_days(today(), -30))},
-	)
-	failures = frappe.get_all(
-		"Payfit Absence Sync",
-		filters={"company": company, "status": "Failed"},
-		fields=["name", "employee", "employee_name", "payfit_type", "from_date", "to_date", "error"],
-		order_by="from_date desc",
-		limit=10,
-	)
-	failed_count = frappe.db.count("Payfit Absence Sync", {"company": company, "status": "Failed"})
-
-	return {
-		"setup": get_setup_status(connection),
-		"currency": frappe.get_cached_value("Company", company, "default_currency"),
-		"kpis": {
-			"last_run": booked[0] if booked else None,
-			"ytd_total": ytd_total,
-			"leaves_synced": synced_recently,
-			"absences_failed": failed_count,
-		},
-		"runs": runs,
-		"failures": failures,
-		"leave_sync_enabled": connection.enable_leave_sync,
-		"last_leave_sync": connection.last_leave_sync,
-	}

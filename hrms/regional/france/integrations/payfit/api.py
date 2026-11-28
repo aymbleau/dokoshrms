@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Dokos SAS and contributors
 # For license information, please see license.txt
 
-"""@dokos: desk endpoints of the PayFit connection form."""
+"""@dokos: PayFit actions of the HR Integrations page and of the PayFit forms."""
 
 import datetime
 
@@ -9,7 +9,8 @@ import frappe
 from frappe import _
 from frappe.utils import getdate
 
-from hrms.regional.france.integrations.payfit import absences, accounting, connection, employees
+from hrms.hr.doctype.hr_integration_log.hr_integration_log import record_run
+from hrms.regional.france.integrations.payfit import absences, accounting, connection, employees, push
 
 
 def get_connection(company: str, ptype: str = "write"):
@@ -36,11 +37,6 @@ def fetch_employees(company: str) -> dict:
 @frappe.whitelist()
 def fetch_absence_types(company: str) -> dict:
 	return absences.fetch_absence_types(get_connection(company))
-
-
-@frappe.whitelist()
-def get_overview(company: str) -> dict:
-	return connection.get_overview(get_connection(company, "read"))
 
 
 @frappe.whitelist()
@@ -80,27 +76,36 @@ def sync_leaves(company: str, from_date: str | None = None, to_date: str | None 
 		company=company,
 		from_date=from_date,
 		to_date=to_date,
-		user=frappe.session.user,
 	)
 
 
-def run_leave_sync(company: str, from_date: str | None, to_date: str | None, user: str) -> None:
+def run_leave_sync(company: str, from_date: str | None, to_date: str | None) -> None:
+	"""The queued synchronisation. Its log row tells the open HR Integrations page."""
 	try:
-		summary = absences.sync_absences(frappe.get_doc("Payfit Connection", company), from_date, to_date)
-	except Exception:
+		absences.sync_absences(frappe.get_doc("Payfit Connection", company), from_date, to_date)
+	except Exception as e:
 		frappe.db.rollback()
 		frappe.log_error(title=f"PayFit leave synchronisation failed for {company}")
-		frappe.publish_realtime(
-			"payfit_leave_sync", {"company": company, "error": _("The synchronisation failed")}, user=user
-		)
-		return
+		record_run(company, connection.PROVIDER, "Leaves Import", "Failed", absences.get_error_message(e))
 
-	frappe.publish_realtime(
-		"payfit_leave_sync",
-		{"company": company, "summary": summary, "message": absences.format_summary(summary)},
-		user=user,
-		after_commit=True,
+
+@frappe.whitelist(methods=["POST"])
+def retry_leave_push(company: str) -> None:
+	"""Send again the leaves that could not reach PayFit."""
+	doc = get_connection(company)
+	if not doc.enable_leave_push:
+		frappe.throw(_("Pushing leaves to PayFit is not enabled"))
+	frappe.enqueue(
+		run_leave_push_retry,
+		queue="long",
+		job_id=f"payfit_leave_push_retry::{company}",
+		deduplicate=True,
+		company=company,
 	)
+
+
+def run_leave_push_retry(company: str) -> None:
+	push.retry_pending(frappe.get_doc("Payfit Connection", company))
 
 
 @frappe.whitelist(methods=["POST"])

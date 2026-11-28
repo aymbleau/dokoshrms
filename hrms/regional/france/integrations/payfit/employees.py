@@ -13,6 +13,8 @@ import unicodedata
 from typing import TYPE_CHECKING
 
 import frappe
+from frappe import _
+from frappe.utils import getdate
 
 from hrms.regional.france.integrations.payfit.client import PayfitClient
 
@@ -94,6 +96,36 @@ def get_contract_employees(connection: "PayfitConnection") -> dict[str, str]:
 	}
 
 
+def contract_for(connection: "PayfitConnection", employee: str, on_date) -> str:
+	"""The PayFit contract of ``employee`` that covers ``on_date``.
+
+	An employee can have several contracts in PayFit (a fixed term then a permanent
+	one). Throw when no linked contract covers the date, or when several do.
+	"""
+	on_date = getdate(on_date)
+	rows = [
+		row for row in connection.employee_mappings if row.employee == employee and row.payfit_contract_id
+	]
+	if not rows:
+		frappe.throw(_("Employee {0} is not linked to a PayFit contract").format(employee))
+	if len(rows) == 1:
+		return rows[0].payfit_contract_id
+
+	covering = [
+		row
+		for row in rows
+		if (not row.contract_start_date or getdate(row.contract_start_date) <= on_date)
+		and (not row.contract_end_date or getdate(row.contract_end_date) >= on_date)
+	]
+	if len(covering) != 1:
+		frappe.throw(
+			_("Employee {0} has {1} PayFit contracts on {2}: fetch the employees from PayFit again").format(
+				employee, len(covering), frappe.format(on_date, "Date")
+			)
+		)
+	return covering[0].payfit_contract_id
+
+
 def fetch_employees(connection: "PayfitConnection") -> dict:
 	"""Add every PayFit contract to the connection and match it to an employee.
 
@@ -118,6 +150,8 @@ def fetch_employees(connection: "PayfitConnection") -> dict:
 		row.payfit_collaborator_id = collaborator.get("id")
 		row.payfit_name = collaborator_name(collaborator)
 		row.payfit_email = collaborator_email(collaborator)
+		row.contract_start_date = contract_date(contract, "startDate", "start_date")
+		row.contract_end_date = contract_date(contract, "endDate", "end_date")
 
 		if row.match_method == "Manual" and row.employee:
 			continue
@@ -129,6 +163,16 @@ def fetch_employees(connection: "PayfitConnection") -> dict:
 	connection.save()
 	matched = sum(1 for row in connection.employee_mappings if row.employee)
 	return {"total": len(connection.employee_mappings), "matched": matched}
+
+
+def contract_date(contract: dict, *keys: str):
+	for key in keys:
+		value = contract.get(key)
+		if isinstance(value, dict):
+			value = value.get("date")
+		if value:
+			return getdate(value)
+	return None
 
 
 def collaborator_name(collaborator: dict) -> str | None:

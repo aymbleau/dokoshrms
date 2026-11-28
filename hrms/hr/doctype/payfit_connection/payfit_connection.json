@@ -6,12 +6,10 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "overview_tab",
+  "general_tab",
   "company",
   "column_break_company",
   "enabled",
-  "overview_section",
-  "overview_html",
   "connection_tab",
   "api_key",
   "column_break_api",
@@ -21,6 +19,7 @@
   "last_health_check",
   "column_break_health",
   "last_health_message",
+  "has_write_scope",
   "advanced_section",
   "base_url",
   "column_break_advanced",
@@ -37,6 +36,7 @@
   "leaves_tab",
   "enable_leave_sync",
   "leave_sync_from_date",
+  "enable_leave_push",
   "column_break_leaves",
   "last_leave_sync",
   "last_leave_sync_summary",
@@ -45,9 +45,9 @@
  ],
  "fields": [
   {
-   "fieldname": "overview_tab",
+   "fieldname": "general_tab",
    "fieldtype": "Tab Break",
-   "label": "Overview"
+   "label": "General"
   },
   {
    "fieldname": "company",
@@ -70,15 +70,6 @@
    "default": "1",
    "in_list_view": 1,
    "description": "Disable to pause every automatic synchronisation for this company"
-  },
-  {
-   "fieldname": "overview_section",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "overview_html",
-   "fieldtype": "HTML",
-   "label": "Overview"
   },
   {
    "fieldname": "connection_tab",
@@ -128,6 +119,13 @@
    "fieldtype": "Small Text",
    "label": "Message",
    "read_only": 1
+  },
+  {
+   "fieldname": "has_write_scope",
+   "fieldtype": "Check",
+   "label": "Can Write Absences",
+   "read_only": 1,
+   "description": "The API key has the time:write scope, needed to push leaves to PayFit"
   },
   {
    "fieldname": "advanced_section",
@@ -226,6 +224,13 @@
    "description": "Absences starting before this date are never imported"
   },
   {
+   "fieldname": "enable_leave_push",
+   "fieldtype": "Check",
+   "label": "Push Leaves to PayFit",
+   "depends_on": "enable_leave_sync",
+   "description": "Approved leave applications of the leave types marked \"Push to PayFit\" are created in PayFit, and cancelled there when they are cancelled"
+  },
+  {
    "fieldname": "column_break_leaves",
    "fieldtype": "Column Break"
   },
@@ -255,7 +260,7 @@
   }
  ],
  "links": [],
- "modified": "2026-10-01 09:00:00.000000",
+ "modified": "2026-11-28 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "HR",
  "name": "Payfit Connection",
