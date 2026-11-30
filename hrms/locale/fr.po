@@ -117,7 +117,7 @@ msgstr "1 note de frais"
 
 #: hrms/hr/page/employee_profile/components/ProfileCard.vue:52
 msgid "1 direct report"
-msgstr ""
+msgstr "1 collaborateur direct"
 
 #: dokosrh/src/components/interview/InterviewDetail.vue:608
 msgid "1 feedback submitted"
@@ -126,11 +126,11 @@ msgstr "1 retour soumis"
 #: hrms/hr/page/employee_profile/components/ProfileCard.vue:33
 #, python-brace-format
 msgid "1 month at {0}"
-msgstr ""
+msgstr "1 mois chez {0}"
 
 #: hrms/hr/page/employee_profile/employee_profile.vue:141
 msgid "1 open request"
-msgstr ""
+msgstr "1 demande en cours"
 
 #: hrms/hr/page/organizational_chart/components/DirectoryView.vue:108
 msgid "1 person"
@@ -151,7 +151,7 @@ msgstr "1 bulletin de salaire"
 #: hrms/hr/page/employee_profile/components/ProfileCard.vue:28
 #, python-brace-format
 msgid "1 year at {0}"
-msgstr ""
+msgstr "1 an chez {0}"
 
 #: hrms/hr/page/organizational_chart/components/DirectoryView.vue:129
 msgid "1 year today"
@@ -347,11 +347,11 @@ msgstr "Une prime, un rappel ou une retenue pour une période de paie. Voir [Sal
 #. Request'
 #: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.json:115
 msgid "A cancelled cheque or a bank statement of the new account"
-msgstr ""
+msgstr "Un RIB ou un relevé bancaire du nouveau compte"
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:79
 msgid "A cancelled cheque or a bank statement of this account"
-msgstr ""
+msgstr "Un RIB ou un relevé bancaire de ce compte"
 
 #: hrms/hr/doctype/employee_checkin_correction_request/employee_checkin_correction_request.py:61
 msgid "A check-in correction request must start in Draft."
@@ -368,7 +368,7 @@ msgstr "Une formation que vous proposez aux employés, avec son formateur et son
 
 #: hrms/hr/page/employee_profile/employee_profile.py:833
 msgid "A document can only be verified or rejected"
-msgstr ""
+msgstr "Un document peut seulement être vérifié ou rejeté"
 
 #: hrms/controllers/employee_reminders.py:125
 #: hrms/controllers/employee_reminders.py:210
@@ -409,7 +409,7 @@ msgstr ""
 #: hrms/hr/page/employee_profile/employee_profile.py:610
 #, python-brace-format
 msgid "A profile can have at most {0} sections"
-msgstr ""
+msgstr "Un profil peut avoir au plus {0} sections"
 
 #. Description of the Onboarding Step 'Record a check-in'
 #: hrms/shift_and_attendance/onboarding_step/create_employee_checkin/create_employee_checkin.json:5
@@ -475,7 +475,7 @@ msgstr "URL de base de l’API"
 
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:135
 msgid "About me"
-msgstr ""
+msgstr "À propos de moi"
 
 #. Label of the absence_types_section (Section Break) field in DocType 'Payfit
 #. Connection'
@@ -570,12 +570,12 @@ msgstr "N° de compte"
 #: hrms/hr/page/employee_profile/components/BankSection.vue:375
 #: hrms/hr/page/employee_profile/components/BankSection.vue:400
 msgid "Account change"
-msgstr ""
+msgstr "Changement de compte"
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:39
 #: hrms/hr/page/employee_profile/components/BankSection.vue:65
 msgid "Account number"
-msgstr ""
+msgstr "Numéro de compte"
 
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:161
 #, python-brace-format
@@ -825,7 +825,7 @@ msgstr "Ajouter un type de congé"
 
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:187
 msgid "Add a line about you"
-msgstr ""
+msgstr "Ajoutez une phrase sur vous"
 
 #. Title of an Onboarding Step
 #: hrms/payroll/onboarding_step/create_salary_component/create_salary_component.json:19
@@ -834,7 +834,7 @@ msgstr "Ajouter une composante salariale"
 
 #: hrms/hr/page/employee_profile/components/SectionDialog.vue:78
 msgid "Add a topic"
-msgstr ""
+msgstr "Ajouter un sujet"
 
 #. Title of an Onboarding Step
 #: hrms/recruitment/onboarding_step/create_job_applicant/create_job_applicant.json:19
@@ -848,6 +848,11 @@ msgstr "Ajoutez au moins un détail d’heures supplémentaires"
 #: hrms/hr/doctype/feedback_campaign/feedback_campaign.py:116
 msgid "Add at least one reviewer before launching."
 msgstr "Ajoutez au moins un évaluateur avant de lancer."
+
+#: hrms/hr/page/employee_profile/components/BankSection.vue:310
+#: hrms/hr/page/employee_profile/components/BankSection.vue:318
+msgid "Add bank details"
+msgstr "Ajouter des coordonnées bancaires"
 
 #: dokosrh/src/components/applicant/ApplicantDocumentsPanel.vue:160
 msgid "Add candidate document"
@@ -874,7 +879,7 @@ msgstr "Ajouter un intervieweur"
 
 #: hrms/hr/page/employee_profile/components/SectionDialog.vue:135
 msgid "Add link"
-msgstr ""
+msgstr "Ajouter un lien"
 
 #: hrms/public/js/utils/employee_quick_entry.js:113
 msgid "Add more now"
@@ -892,7 +897,7 @@ msgstr "Ajouter un participant"
 
 #: hrms/hr/page/employee_profile/components/SectionDialog.vue:176
 msgid "Add photo"
-msgstr ""
+msgstr "Ajouter une photo"
 
 #: dokosrh/src/components/roster/MonthViewTable.vue:308
 #, python-brace-format
@@ -1978,11 +1983,11 @@ msgstr "Approuvez une note de frais et remboursez l'employé."
 #: hrms/hr/doctype/asset_request/asset_request.py:103
 #: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.py:90
 msgid "Approve or reject the request before submitting it"
-msgstr ""
+msgstr "Approuvez ou rejetez la demande avant de la valider"
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:249
 msgid "Approve this change?"
-msgstr ""
+msgstr "Approuver ce changement ?"
 
 #: dokosrh/src/components/expenses/ExpenseClaimsAdminList.vue:336
 #, python-brace-format
@@ -2113,21 +2118,21 @@ msgstr "La grille de salaire qui vous a été assignée ne vous permet pas de de
 
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:221
 msgid "Ask for a document"
-msgstr ""
+msgstr "Demander un document"
 
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:90
 msgid "Ask for it again"
-msgstr ""
+msgstr "Le redemander"
 
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:390
 #, python-brace-format
 msgid "Ask for {0}"
-msgstr ""
+msgstr "Demander {0}"
 
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:111
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:113
 msgid "Ask me about"
-msgstr ""
+msgstr "Posez-moi des questions sur"
 
 #: dokosrh/src/pages/Requests.vue:76
 msgid "Ask your administrator to install the Helpdesk application."
@@ -2137,12 +2142,12 @@ msgstr "Demandez à votre administrateur d’installer l’application Helpdesk.
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:472
 #, python-brace-format
 msgid "Asked on {0}"
-msgstr ""
+msgstr "Demandé le {0}"
 
 #: hrms/hr/doctype/asset_request/asset_request.py:89
 #, python-brace-format
 msgid "Asks for {0}"
-msgstr ""
+msgstr "Demande {0}"
 
 #: hrms/hr/doctype/full_and_final_statement/full_and_final_statement.py:131
 #, python-brace-format
@@ -2152,16 +2157,16 @@ msgstr "Coût de récupération de l'actif pour {0}:{1}"
 #. Name of a DocType
 #: hrms/hr/doctype/asset_request/asset_request.json:155
 msgid "Asset Request"
-msgstr ""
+msgstr "Demande d'actif"
 
 #: hrms/hr/page/employee_profile/employee_profile.py:727
 msgid "Asset request must be a set of fields"
-msgstr ""
+msgstr "La demande d'actif doit être un ensemble de champs"
 
 #: hrms/hr/doctype/asset_request/asset_request.py:81
 #, python-brace-format
 msgid "Asset {0} already has an open return request {1}"
-msgstr ""
+msgstr "L'actif {0} a déjà une demande de retour en cours {1}"
 
 # | msgid "Leaves Allocated"
 #. Label of the section_break_15 (Section Break) field in DocType 'Full and
@@ -2214,7 +2219,7 @@ msgstr "Affecter un quart"
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:261
 msgid "Assign asset"
-msgstr ""
+msgstr "Attribuer un actif"
 
 #. Title of an Onboarding Step
 #: hrms/payroll/onboarding_step/create_salary_structure_assignment/create_salary_structure_assignment.json:19
@@ -2696,7 +2701,7 @@ msgstr "Solde avant"
 #. Name of a DocType
 #: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.json:150
 msgid "Bank Details Change Request"
-msgstr ""
+msgstr "Demande de changement de coordonnées bancaires"
 
 #: hrms/hr/doctype/expense_claim/expense_claim.js:413
 msgid "Bank Entries"
@@ -2709,7 +2714,7 @@ msgstr "Virement bancaire"
 
 #: hrms/hr/page/employee_profile/employee_profile.py:695
 msgid "Bank details must be a set of fields"
-msgstr ""
+msgstr "Les coordonnées bancaires doivent être un ensemble de champs"
 
 #: hrms/hr/doctype/employee_advance/employee_advance.py:356
 msgid "Bank/Cash Account Not Set"
@@ -2894,7 +2899,7 @@ msgstr "Jours bloqués"
 #: hrms/hr/page/employee_profile/employee_profile.vue:158
 #: hrms/hr/page/employee_profile/employee_profile.vue:266
 msgid "Blood group"
-msgstr ""
+msgstr "Groupe sanguin"
 
 #. Label of the boarding_status (Select) field in DocType 'Employee Onboarding'
 #: hrms/hr/doctype/employee_onboarding/employee_onboarding.json:75
@@ -3100,7 +3105,7 @@ msgstr "Annuler la campagne"
 #: hrms/hr/page/employee_profile/components/BankSection.vue:245
 #: hrms/hr/page/employee_profile/components/BankSection.vue:418
 msgid "Cancel change"
-msgstr ""
+msgstr "Annuler le changement"
 
 #: dokosrh/src/components/training/TrainingEventDetail.vue:358
 msgid "Cancel event"
@@ -3121,7 +3126,7 @@ msgstr "Annuler cette campagne et supprimer les brouillons de retours en attente
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:238
 msgid "Cancel this change?"
-msgstr ""
+msgstr "Annuler ce changement ?"
 
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:194
 msgid "Cancellation Queued"
@@ -3294,7 +3299,7 @@ msgstr "Capacité à assumer davantage de responsabilités."
 
 #: hrms/hr/page/employee_profile/components/SectionDialog.vue:158
 msgid "Caption"
-msgstr ""
+msgstr "Légende"
 
 #: hrms/regional/france/hr/professional_review.py:30
 msgid "Career Path"
@@ -3356,7 +3361,7 @@ msgstr "Anniversaires du jour"
 
 #: hrms/hr/page/employee_profile/employee_profile.vue:486
 msgid "Change cover"
-msgstr ""
+msgstr "Changer la couverture"
 
 #: dokosrh/src/components/employee/EmployeeDetail.vue:971
 msgid "Change employee status"
@@ -3374,7 +3379,7 @@ msgstr ""
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:356
 #: hrms/hr/page/employee_profile/components/BankSection.vue:362
 msgid "Change request"
-msgstr ""
+msgstr "Demande de changement"
 
 #: dokosrh/src/components/training/TrainingRequestDetail.vue:402
 msgid "Change request status"
@@ -3383,7 +3388,7 @@ msgstr "Changer le statut de la demande"
 #: hrms/hr/page/employee_profile/components/BankSection.vue:164
 #: hrms/hr/page/employee_profile/components/BankSection.vue:194
 msgid "Change requested"
-msgstr ""
+msgstr "Changement demandé"
 
 #: dokosrh/src/components/employee/EmployeeDetail.vue:224
 #: dokosrh/src/components/interview/InterviewDetail.vue:389
@@ -3444,7 +3449,7 @@ msgstr "Vérifier les postes vacants lors de la création d'offres d'emploi"
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:365
 msgid "Check back later, or ask HR directly."
-msgstr ""
+msgstr "Revenez plus tard ou adressez-vous directement aux RH."
 
 #. Title of an Onboarding Step
 #: hrms/tax_and_benefits/onboarding_step/view_income_tax_computation/view_income_tax_computation.json:22
@@ -3678,7 +3683,7 @@ msgstr ""
 
 #: hrms/hr/page/employee_profile/employee_profile.py:741
 msgid "Choose whether to request or return an asset"
-msgstr ""
+msgstr "Choisissez si vous demandez ou rendez un actif"
 
 #: dokosrh/src/components/org/OrgNode.vue:164
 #, python-brace-format
@@ -4053,7 +4058,7 @@ msgstr "Numéro de contact"
 
 #: hrms/hr/page/employee_profile/employee_profile.vue:140
 msgid "Contact and emergency"
-msgstr ""
+msgstr "Coordonnées et urgence"
 
 #: hrms/public/js/utils/employee_quick_entry.js:10
 msgid "Contact and login"
@@ -4099,7 +4104,7 @@ msgstr "Contrats"
 #: hrms/hr/page/employee_profile/components/ProfileCard.vue:180
 #: hrms/hr/page/employee_profile/components/ProfileCard.vue:185
 msgid "Copy email"
-msgstr ""
+msgstr "Copier l'e-mail"
 
 # | msgid "Copy of Invitation/Announcement"
 #. Label of the travel_proof (Attach) field in DocType 'Travel Request'
@@ -4232,7 +4237,7 @@ msgstr "Impossible de charger le récapitulatif"
 
 #: dokosrh/src/components/area/ResourceFormDialog.vue:361
 msgid "Could not load this form. Please try again."
-msgstr ""
+msgstr "Impossible de charger ce formulaire. Veuillez réessayer."
 
 #: dokosrh/src/components/attendance/CheckinCorrectionDialog.vue:103
 msgid "Could not load your check-ins"
@@ -4434,7 +4439,7 @@ msgstr "Cours suivi par les participants dans le cadre de ce programme."
 #. Section'
 #: hrms/hr/doctype/employee_profile_section/employee_profile_section.json:21
 msgid "Cover"
-msgstr ""
+msgstr "Couverture"
 
 # | msgid "Cover Letter"
 #. Label of the cover_letter (Text) field in DocType 'Job Applicant'
@@ -4813,7 +4818,7 @@ msgstr "Expérience professionnelle en cours"
 #: hrms/hr/page/employee_profile/employee_profile.vue:167
 #: hrms/hr/page/employee_profile/employee_profile.vue:289
 msgid "Current address"
-msgstr ""
+msgstr "Adresse actuelle"
 
 #: dokosrh/src/components/recruitment/ApplicantCard.vue:260
 #, python-brace-format
@@ -4823,7 +4828,7 @@ msgstr ""
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:108
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:145
 msgid "Currently"
-msgstr ""
+msgstr "En ce moment"
 
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py:120
 #, python-brace-format
@@ -5207,7 +5212,7 @@ msgstr "Le département {0} n'appartient pas à la société : {1}"
 #: hrms/hr/page/employee_profile/employee_profile.py:581
 #, python-brace-format
 msgid "Department {0} is not in {1}"
-msgstr ""
+msgstr "Le département {0} n'appartient pas à {1}"
 
 # | msgid "Department Approver"
 #: hrms/payroll/doctype/payroll_entry/payroll_entry.py:286
@@ -5303,7 +5308,7 @@ msgstr "Postes"
 
 #: hrms/hr/page/employee_profile/employee_profile.py:547
 msgid "Details must be a set of fields"
-msgstr ""
+msgstr "Les informations doivent être un ensemble de champs"
 
 # | msgid "Details of Sponsor (Name, Location)"
 #. Label of the details_of_sponsor (Data) field in DocType 'Travel Request'
@@ -5416,7 +5421,7 @@ msgstr "Voulez-vous mettre à jour la candidature {0} à {1} sur la base des ré
 #. Label of the document_number (Data) field in DocType 'Employee Document'
 #: hrms/hr/doctype/employee_document/employee_document.json:39
 msgid "Document Number"
-msgstr ""
+msgstr "Numéro du document"
 
 #: dokosrh/src/components/people/DocumentComplianceOverview.vue:388
 msgid "Document compliance"
@@ -5741,7 +5746,7 @@ msgstr "Modifier les taxes liées aux dépenses"
 
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:195
 msgid "Edit bio"
-msgstr ""
+msgstr "Modifier la présentation"
 
 #: dokosrh/src/components/expense/OwnExpenseDetail.vue:45
 msgid "Edit claim"
@@ -5785,12 +5790,12 @@ msgstr "Modifier le profil"
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:423
 #, python-brace-format
 msgid "Edit request for {0}"
-msgstr ""
+msgstr "Modifier la demande de {0}"
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:330
 #, python-brace-format
 msgid "Edit return of {0}"
-msgstr ""
+msgstr "Modifier le retour de {0}"
 
 #: dokosrh/src/components/training/TrainingEventDetail.vue:716
 msgid "Edit session"
@@ -5855,7 +5860,7 @@ msgstr "Envoyer les fiches de paie par email"
 
 #: hrms/hr/page/employee_profile/components/ProfileCard.vue:78
 msgid "Email copied"
-msgstr ""
+msgstr "E-mail copié"
 
 #: hrms/hr/page/organizational_chart/components/EmployeePopover.vue:136
 #: hrms/hr/page/organizational_chart/components/EmployeePopover.vue:143
@@ -6300,7 +6305,7 @@ msgstr "Retour d'évaluation"
 #. Name of a DocType
 #: hrms/hr/doctype/employee_profile_section/employee_profile_section.json:44
 msgid "Employee Profile Section"
-msgstr ""
+msgstr "Section du profil employé"
 
 #. Name of a DocType
 #. Label of a Sidebar Item
@@ -7064,11 +7069,11 @@ msgstr "Entrez une valeur non nulle pour ajuster."
 
 #: hrms/hr/page/employee_profile/components/CardEditor.vue:93
 msgid "Enter a phone number of 7 to 15 digits"
-msgstr ""
+msgstr "Saisissez un numéro de téléphone de 7 à 15 chiffres"
 
 #: hrms/hr/page/employee_profile/components/CardEditor.vue:89
 msgid "Enter a whole number"
-msgstr ""
+msgstr "Saisissez un nombre entier"
 
 #: hrms/regional/france/integrations/payfit/connection.py:69
 msgid "Enter the API key and test the connection"
@@ -7312,12 +7317,12 @@ msgstr "Tous les bulletins de paie d'une période, composante par composante."
 #: hrms/hr/page/employee_profile/employee_profile.vue:535
 #, python-brace-format
 msgid "Everyone at {0}"
-msgstr ""
+msgstr "Tout le monde chez {0}"
 
 #: hrms/hr/page/employee_profile/employee_profile.vue:602
 #, python-brace-format
 msgid "Everyone at {0} sees this"
-msgstr ""
+msgstr "Tout le monde chez {0} voit cette partie"
 
 #: dokosrh/src/components/skills/SkillGapTab.vue:105
 msgid "Everyone meets the level their job profile requires — or no job profile defines required skills yet."
@@ -7792,7 +7797,7 @@ msgstr "Congé(s) expiré(s)"
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:127
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:428
 msgid "Expires on"
-msgstr ""
+msgstr "Expire le"
 
 #: dokosrh/src/components/employee/EmployeeDetail.vue:210
 msgid "Expires soon"
@@ -7801,7 +7806,7 @@ msgstr "Expire bientôt"
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:43
 #, python-brace-format
 msgid "Expires {0}"
-msgstr ""
+msgstr "Expire le {0}"
 
 #: hrms/hr/doctype/employee_checkin_correction_request/employee_checkin_correction_request.py:70
 msgid "Explain why this check-in needs correction."
@@ -8096,7 +8101,7 @@ msgstr "Fichier téléversé avec succès"
 
 #: hrms/hr/page/employee_profile/employee_profile.py:675
 msgid "Files must be uploaded from your profile"
-msgstr ""
+msgstr "Les fichiers doivent être importés depuis votre profil"
 
 #: hrms/hr/doctype/leave_application/leave_application.js:99
 #: hrms/hr/doctype/leave_encashment/leave_encashment.js:60
@@ -8216,7 +8221,7 @@ msgstr "Ajuster à l’écran"
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:394
 msgid "Fix what HR asked for and request the change again."
-msgstr ""
+msgstr "Corrigez ce que les RH ont demandé, puis refaites la demande de changement."
 
 #. Label of the fixed_components (Data) field in DocType 'Job Offer Component'
 #: hrms/hr/doctype/job_offer_component/job_offer_component.json:20
@@ -8268,7 +8273,7 @@ msgstr "En attente de la fiche de règlement final"
 
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:142
 msgid "Focus hours, how you prefer feedback, the best way to reach you."
-msgstr ""
+msgstr "Vos heures de concentration, la façon dont vous préférez recevoir des retours, le meilleur moyen de vous joindre."
 
 #: dokosrh/src/components/recruitment/OnboardingBoard.vue:68
 msgid "Follow employee onboarding currently in progress."
@@ -8424,12 +8429,12 @@ msgstr "D'ici vous pouvez activer l'encaissement des soldes de congés"
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:184
 msgid "From the first payroll after HR approves"
-msgstr ""
+msgstr "À partir de la première paie après l'approbation des RH"
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:216
 #, python-brace-format
 msgid "From the first payroll after {0}"
-msgstr ""
+msgstr "À partir de la première paie après le {0}"
 
 #: hrms/payroll/report/salary_register/salary_register.html:8
 #, python-brace-format
@@ -8609,7 +8614,7 @@ msgstr "Donner un retour"
 #: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.py:47
 #, python-brace-format
 msgid "Give a rejection reason, so {0} knows what to do next"
-msgstr ""
+msgstr "Indiquez un motif de rejet, pour que {0} sache quoi faire ensuite"
 
 #. Title of an Onboarding Step
 #: hrms/expenses/onboarding_step/create_employee_advance/create_employee_advance.json:19
@@ -8864,7 +8869,7 @@ msgstr "Brut depuis le début de l'année (Devise société)"
 
 #: hrms/public/js/erpnext/employee_overview.js:399
 msgid "Gross and net pay from submitted salary slips"
-msgstr "Salaires brut et net issus des bulletins soumis"
+msgstr "Salaires brut et net issus des bulletins validés"
 
 #. Description of the 'Gross Pay' (Currency) field in DocType 'Job Offer'
 #: hrms/hr/doctype/job_offer/job_offer.json:278
@@ -8962,20 +8967,20 @@ msgstr "Jalon de télémétrie RH"
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:179
 msgid "HR checks the proof before approving"
-msgstr ""
+msgstr "Les RH vérifient le justificatif avant d'approuver"
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:231
 msgid "HR hands it over next"
-msgstr ""
+msgstr "Les RH vous le remettent ensuite"
 
 #: hrms/hr/page/employee_profile/employee_profile.py:887
 #, python-brace-format
 msgid "HR has verified {0}. Ask HR to remove it."
-msgstr ""
+msgstr "Les RH ont vérifié {0}. Demandez aux RH de le supprimer."
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:222
 msgid "HR rejected the change"
-msgstr ""
+msgstr "Les RH ont rejeté le changement"
 
 #: dokosrh/src/pages/Requests.vue:75
 msgid "HR request management is not enabled"
@@ -8983,11 +8988,11 @@ msgstr "La gestion des demandes RH n’est pas activée"
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:209
 msgid "HR verified the new account"
-msgstr ""
+msgstr "Les RH ont vérifié le nouveau compte"
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:178
 msgid "HR verifies the new account"
-msgstr ""
+msgstr "Les RH vérifient le nouveau compte"
 
 #. Default value of the naming_series (Select) field in DocType 'Expense Claim'
 #: hrms/hr/doctype/expense_claim/expense_claim.json:76
@@ -9062,7 +9067,7 @@ msgstr "Type de demi-journée"
 
 #: dokosrh/src/components/area/ResourceFormDialog.vue:404
 msgid "Half Day Type is required"
-msgstr ""
+msgstr "Le type de demi-journée est obligatoire"
 
 #: dokosrh/src/components/leave/LeaveRequestDialog.vue:125
 #: dokosrh/src/data/recordViews.js:251
@@ -9080,11 +9085,11 @@ msgstr "Demi-journée le"
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:232
 msgid "Hand it back to HR"
-msgstr ""
+msgstr "Rendez-le aux RH"
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:409
 msgid "Hand over"
-msgstr ""
+msgstr "Remettre"
 
 #. Title of an Onboarding Step
 #: hrms/tenure/onboarding_step/create_employee_separation/create_employee_separation.json:19
@@ -9108,12 +9113,12 @@ msgstr "A une date d’expiration"
 #. Label of the has_number (Check) field in DocType 'Employee Document Type'
 #: hrms/hr/doctype/employee_document_type/employee_document_type.json:57
 msgid "Has a Number"
-msgstr ""
+msgstr "A un numéro"
 
 #. Label of the has_expiry (Check) field in DocType 'Employee Document Type'
 #: hrms/hr/doctype/employee_document_type/employee_document_type.json:63
 msgid "Has an Expiry Date"
-msgstr ""
+msgstr "A une date d'expiration"
 
 #. Name of a report
 #: hrms/hr/report/headcount_movements/headcount_movements.json:19
@@ -9124,7 +9129,7 @@ msgstr "Évolution des effectifs"
 #. Section'
 #: hrms/hr/doctype/employee_profile_section/employee_profile_section.json:21
 msgid "Headline"
-msgstr ""
+msgstr "Titre"
 
 #: hrms/setup.py:288
 msgid "Health Insurance"
@@ -9165,7 +9170,7 @@ msgstr "Bonjour, {0} 👋"
 
 #: hrms/hr/page/employee_profile/components/ProfileCard.vue:200
 msgid "Hide mobile"
-msgstr ""
+msgstr "Masquer le mobile"
 
 #: hrms/hr/page/organizational_chart/components/EmployeePopover.vue:146
 #: hrms/hr/page/organizational_chart/components/EmployeePopover.vue:149
@@ -9186,7 +9191,7 @@ msgstr "Masque l’auteur de chaque commentaire dans les résultats. Ne peut pas
 #: hrms/hr/page/employee_profile/components/PropertyRow.vue:67
 #, python-brace-format
 msgid "Hide {0}"
-msgstr ""
+msgstr "Masquer {0}"
 
 #. Label of the is_high_potential (Check) field in DocType 'Talent Review'
 #: hrms/hr/doctype/talent_review/talent_review.json:135
@@ -9266,7 +9271,7 @@ msgstr "Listes de jours fériés"
 
 #: hrms/hr/page/employee_profile/employee_profile.vue:196
 msgid "Holiday list"
-msgstr ""
+msgstr "Liste de jours fériés"
 
 #. Description of the 'Public Holidays' (Int) field in DocType 'Job Offer'
 #: hrms/hr/doctype/job_offer/job_offer.json:309
@@ -9320,7 +9325,7 @@ msgstr "Les dates de location du logement doivent être au moins à 15 jours d'i
 
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:140
 msgid "How I like to work"
-msgstr ""
+msgstr "Ma façon de travailler"
 
 #. Description of the Onboarding Step 'Choose flexible benefits'
 #: hrms/tax_and_benefits/onboarding_step/create_employee_benefit_application/create_employee_benefit_application.json:5
@@ -9401,7 +9406,7 @@ msgstr "IN"
 
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:301
 msgid "Ideas for your profile"
-msgstr ""
+msgstr "Idées pour votre profil"
 
 #. Label of the personal_id_number (Data) field in DocType 'Travel Request'
 #: hrms/hr/doctype/travel_request/travel_request.json:145
@@ -9626,7 +9631,7 @@ msgstr "En cas d'erreur pendant cette exécution en tâche de fond, le système 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:401
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:30
 msgid "In review"
-msgstr ""
+msgstr "En cours de vérification"
 
 #: hrms/hr/report/employee_leave_balance_summary/employee_leave_balance_summary.js:52
 #: hrms/hr/report/leave_ledger/leave_ledger.js:46
@@ -10223,7 +10228,7 @@ msgstr "Statut de quart invalide"
 #: hrms/api/dokosrh.py:4138
 #, python-brace-format
 msgid "Invalid {0} ratings."
-msgstr ""
+msgstr "Notes {0} non valides."
 
 # | msgid "Costing Details"
 #. Option for the 'Status' (Select) field in DocType 'Employee Grievance'
@@ -10366,7 +10371,7 @@ msgstr "Délivré par l’employeur"
 
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:359
 msgid "It comes off their record, with the file they gave."
-msgstr ""
+msgstr "Il est retiré de son dossier, avec le fichier fourni."
 
 #: dokosrh/src/components/roster/MonthViewHeader.vue:171
 #: roster/src/components/MonthViewHeader.vue:143
@@ -10645,7 +10650,7 @@ msgstr "La demande d'ouverture de poste {0} a été associée avec l'offre d'emp
 #: hrms/hr/page/employee_profile/employee_profile.vue:144
 #: hrms/hr/page/employee_profile/employee_profile.vue:752
 msgid "Job details"
-msgstr ""
+msgstr "Détails du poste"
 
 #: dokosrh/src/pages/JobProfileDetail.vue:162
 msgid "Job family"
@@ -10696,12 +10701,12 @@ msgstr "Rejoindre la liste d’attente"
 #: hrms/hr/page/employee_profile/employee_profile.vue:188
 #: hrms/hr/page/employee_profile/employee_profile.vue:332
 msgid "Joined"
-msgstr ""
+msgstr "Arrivé le"
 
 #: hrms/hr/page/employee_profile/components/ProfileCard.vue:36
 #, python-brace-format
 msgid "Joined {0} recently"
-msgstr ""
+msgstr "Arrivé récemment chez {0}"
 
 #: hrms/hr/report/headcount_movements/headcount_movements.py:38
 #: hrms/hr/report/headcount_movements/headcount_movements.py:131
@@ -10803,15 +10808,15 @@ msgstr "Indicateurs de performance"
 
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:365
 msgid "Keep"
-msgstr ""
+msgstr "Conserver"
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:244
 msgid "Keep request"
-msgstr ""
+msgstr "Conserver la demande"
 
 #: hrms/hr/page/employee_profile/employee_profile.vue:776
 msgid "Kept by HR. To change something here, talk to your manager or HR."
-msgstr ""
+msgstr "Tenu à jour par les RH. Pour modifier ces informations, adressez-vous à votre responsable ou aux RH."
 
 # | msgid "Key Performance Area"
 #. Description of the 'KRA' (Link) field in DocType 'Appraisal KRA'
@@ -11588,7 +11593,7 @@ msgstr "Congé ne peut être demandé / annulé avant le {0}, car le solde de co
 #: hrms/hr/page/employee_profile/components/BankSection.vue:106
 #, python-brace-format
 msgid "Leave empty to keep {0}"
-msgstr ""
+msgstr "Laissez vide pour conserver {0}"
 
 #. Label of the is_optional_leave (Check) field in DocType 'Leave Type'
 #: hrms/hr/doctype/leave_type/leave_type.json:110
@@ -11881,12 +11886,12 @@ msgstr "Liez le cycle et un indicateur à votre objectif pour mettre à jour le 
 #: hrms/hr/page/employee_profile/components/SectionDialog.vue:123
 #, python-brace-format
 msgid "Link {0} URL"
-msgstr ""
+msgstr "URL du lien {0}"
 
 #: hrms/hr/page/employee_profile/components/SectionDialog.vue:118
 #, python-brace-format
 msgid "Link {0} title"
-msgstr ""
+msgstr "Titre du lien {0}"
 
 #: hrms/overrides/employee_master.py:65
 #, python-brace-format
@@ -11904,7 +11909,7 @@ msgstr "Associe types de congés, périodes et droits d'allocation."
 
 #: hrms/hr/page/employee_profile/employee_profile.py:644
 msgid "Links must start with http:// or https://"
-msgstr ""
+msgstr "Les liens doivent commencer par http:// ou https://"
 
 #: hrms/hr/doctype/payfit_connection/payfit_connection.js:85
 msgid "Load Accounts from PayFit"
@@ -12112,7 +12117,7 @@ msgstr "Le manager {0} n’existe pas."
 
 #: hrms/hr/page/employee_profile/components/ProfileCard.vue:147
 msgid "Manages"
-msgstr ""
+msgstr "Encadre"
 
 #. Label of the mandatory_benefit_application (Check) field in DocType 'Payroll
 #. Settings'
@@ -12172,7 +12177,7 @@ msgstr "Mars"
 #: hrms/hr/page/employee_profile/employee_profile.vue:159
 #: hrms/hr/page/employee_profile/employee_profile.vue:273
 msgid "Marital status"
-msgstr ""
+msgstr "État civil"
 
 #. Label of an action in the Onboarding Step 'Mark attendance'
 #: hrms/hr/doctype/attendance/attendance_list.js:24
@@ -12622,12 +12627,16 @@ msgstr "Mois de {0}"
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:277
 #, python-brace-format
 msgid "More for {0}"
-msgstr ""
+msgstr "Plus pour {0}"
 
 #: hrms/hr/utils.py:275
 #, python-brace-format
 msgid "More than one selection for {0} not allowed"
 msgstr "Vous ne pouvez pas avoir plus d'une sélection pour {0}"
+
+#: hrms/hr/page/employee_profile/components/SectionDialog.vue:198
+msgid "Move down"
+msgstr "Descendre"
 
 #: dokosrh/src/components/roster/MonthViewTable.vue:72
 #: dokosrh/src/components/roster/MonthViewTable.vue:299
@@ -12649,6 +12658,10 @@ msgstr ""
 #: dokosrh/src/components/roster/MoveShiftDialog.vue:80
 msgid "Move to this date"
 msgstr ""
+
+#: hrms/hr/page/employee_profile/components/SectionDialog.vue:191
+msgid "Move up"
+msgstr "Monter"
 
 #: dokosrh/src/components/recruitment/ApplicantCard.vue:253
 #, python-brace-format
@@ -12811,7 +12824,7 @@ msgstr "Besoin créé"
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:122
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:165
 msgid "Needed by"
-msgstr ""
+msgstr "Nécessaire pour le"
 
 #: dokosrh/src/data/areas/training.js:114
 msgid "Needs"
@@ -12885,7 +12898,7 @@ msgstr "Nouvelle campagne 360°"
 #. Details Change Request'
 #: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.json:81
 msgid "New Bank Details"
-msgstr ""
+msgstr "Nouvelles coordonnées bancaires"
 
 #. Label of the new_employee_id (Link) field in DocType 'Employee Transfer'
 #: hrms/hr/doctype/employee_transfer/employee_transfer.json:101
@@ -12949,7 +12962,7 @@ msgstr "Nouvelle feuille de temps"
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:352
 msgid "New account"
-msgstr ""
+msgstr "Nouveau compte"
 
 #: dokosrh/src/data/areas/leaves.js:77
 msgid "New allocation"
@@ -12974,7 +12987,7 @@ msgstr "Nouvelle évaluation"
 #: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.py:81
 #: hrms/hr/page/employee_profile/components/BankSection.vue:147
 msgid "New bank"
-msgstr ""
+msgstr "Nouvelle banque"
 
 #: dokosrh/src/data/areas/attendance.js:119
 msgid "New check-in"
@@ -13391,7 +13404,7 @@ msgstr "Aucun article"
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:348
 msgid "No assets assigned"
-msgstr ""
+msgstr "Aucun actif attribué"
 
 #: hrms/public/js/erpnext/employee_overview.js:465
 msgid "No attendance marked in this period"
@@ -13458,7 +13471,7 @@ msgstr "Aucun document trouvé"
 
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:322
 msgid "No documents yet"
-msgstr ""
+msgstr "Aucun document pour l'instant"
 
 #: dokosrh/src/components/performance/PerformanceDashboard.vue:145
 msgid "No due date"
@@ -13466,7 +13479,7 @@ msgstr "Aucune date d’échéance"
 
 #: hrms/hr/page/employee_profile/employee_profile.vue:710
 msgid "No emergency contact yet"
-msgstr ""
+msgstr "Aucun contact d'urgence pour l'instant"
 
 #: dokosrh/src/components/people/AllEmployeeDocuments.vue:38
 msgid "No employee documents are currently available."
@@ -13938,7 +13951,7 @@ msgstr "Non végétarien"
 
 #: hrms/hr/page/employee_profile/employee_profile.vue:143
 msgid "None assigned"
-msgstr ""
+msgstr "Aucun attribué"
 
 #: hrms/integrations/esignature.py:62
 msgid "Not Signable"
@@ -13962,7 +13975,7 @@ msgstr "Non générée"
 
 #: hrms/hr/page/employee_profile/employee_profile.py:441
 msgid "Not permitted to see this bank account"
-msgstr ""
+msgstr "Vous n'êtes pas autorisé à voir ce compte bancaire"
 
 #: hrms/hr/doctype/payfit_connection/payfit_connection.js:277
 msgid "Not run yet"
@@ -13974,12 +13987,12 @@ msgstr "Non précisé"
 
 #: hrms/hr/doctype/asset_request/asset_request.py:68
 msgid "Not the Custodian"
-msgstr ""
+msgstr "Pas le dépositaire"
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:253
 #: hrms/hr/page/employee_profile/components/BankSection.vue:262
 msgid "Not yet"
-msgstr ""
+msgstr "Pas encore"
 
 #. Description of the 'Shift' (Link) field in DocType 'Attendance Request'
 #: hrms/hr/doctype/attendance_request/attendance_request.json:125
@@ -14007,7 +14020,7 @@ msgstr "Aucun élément en attente de validation"
 
 #: hrms/hr/page/employee_profile/employee_profile.vue:142
 msgid "Nothing due"
-msgstr ""
+msgstr "Rien à fournir"
 
 #: dokosrh/src/pages/MyDocuments.vue:153
 msgid "Nothing filed yet"
@@ -14024,6 +14037,10 @@ msgstr "Rien n'est en attente de votre approbation."
 #: dokosrh/src/components/record/RecordRelatedPanel.vue:115
 msgid "Nothing linked"
 msgstr "Aucun élément associé"
+
+#: hrms/public/js/erpnext/employee_overview.js:625
+msgid "Nothing outstanding"
+msgstr "Aucun solde restant"
 
 #: dokosrh/src/pages/Requests.vue:94
 msgid "Nothing published matches your search yet."
@@ -14067,7 +14084,7 @@ msgstr "Préavis pendant la période d'essai (jours)"
 #: hrms/hr/page/employee_profile/employee_profile.vue:201
 #: hrms/hr/page/employee_profile/employee_profile.vue:343
 msgid "Notice period"
-msgstr ""
+msgstr "Préavis"
 
 #: hrms/hr/doctype/exit_interview/exit_interview.py:159
 msgid "Notification Template"
@@ -14284,7 +14301,7 @@ msgstr "Sur les compétences essentielles"
 
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:31
 msgid "On file"
-msgstr ""
+msgstr "Au dossier"
 
 #: hrms/hr/page/organizational_chart/components/DirectoryView.vue:48
 #: hrms/hr/page/organizational_chart/utils.js:8
@@ -14368,7 +14385,7 @@ msgstr "Les notes d'un employé pour un cycle. Le cycle peut les créer pour tou
 
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:170
 msgid "One line about you, at the top of your profile"
-msgstr ""
+msgstr "Une phrase sur vous, en haut de votre profil"
 
 #. Name of the Number Card'Ongoing Appraisal Cycles'
 #. Label of a number card in the Performance Workspace
@@ -14399,11 +14416,11 @@ msgstr "Seuls les RH Managers et les administrateurs peuvent gérer les rôles d
 
 #: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.py:56
 msgid "Only HR can approve or reject a Bank Details Change Request"
-msgstr ""
+msgstr "Seuls les RH peuvent approuver ou rejeter une demande de changement de coordonnées bancaires"
 
 #: hrms/hr/doctype/asset_request/asset_request.py:60
 msgid "Only HR can approve or reject an Asset Request"
-msgstr ""
+msgstr "Seuls les RH peuvent approuver ou rejeter une demande d'actif"
 
 #: hrms/hr/doctype/employee_vault_document/employee_vault_document.py:75
 msgid "Only HR can mark a document confidential."
@@ -14454,7 +14471,7 @@ msgstr "Seule une note de frais à l’état de brouillon peut être modifiée."
 
 #: hrms/api/dokosrh.py:917
 msgid "Only a pending correction request can be withdrawn."
-msgstr ""
+msgstr "Seule une demande de correction en attente peut être retirée."
 
 #: hrms/hr/doctype/feedback_campaign/feedback_campaign.py:181
 msgid "Only an active campaign can be cancelled."
@@ -14478,11 +14495,11 @@ msgstr "Seules les notes de frais approuvées ayant un solde restant peuvent êt
 
 #: hrms/hr/page/employee_profile/employee_profile.py:776
 msgid "Only bank details and asset requests can be approved or rejected here"
-msgstr ""
+msgstr "Seules les demandes de coordonnées bancaires et d'actif peuvent être approuvées ou rejetées ici"
 
 #: hrms/hr/page/employee_profile/employee_profile.py:756
 msgid "Only bank details and asset requests can be withdrawn here"
-msgstr ""
+msgstr "Seules les demandes de coordonnées bancaires et d'actif peuvent être retirées ici"
 
 #: hrms/hr/doctype/leave_ledger_entry/leave_ledger_entry.py:60
 msgid "Only expired allocation can be cancelled"
@@ -14530,15 +14547,15 @@ msgstr "Seuls les utilisateurs avec le rôle {0} peuvent créer des demandes de 
 
 #: hrms/hr/page/employee_profile/employee_profile.vue:553
 msgid "Only you and HR"
-msgstr ""
+msgstr "Vous et les RH uniquement"
 
 #: hrms/hr/page/employee_profile/employee_profile.vue:604
 msgid "Only you and HR see this"
-msgstr ""
+msgstr "Seuls vous et les RH voyez cette partie"
 
 #: hrms/hr/page/employee_profile/employee_profile.py:766
 msgid "Only your own open requests can be changed"
-msgstr ""
+msgstr "Seules vos propres demandes en cours peuvent être modifiées"
 
 # | msgid "Employee {0} on Half day on {1}"
 #: hrms/hr/doctype/goal/goal_list.js:110
@@ -14549,12 +14566,12 @@ msgstr "Seuls {0} objectifs peuvent être {1}"
 #: hrms/hr/page/employee_profile/employee_profile.vue:554
 #, python-brace-format
 msgid "Only {0} and HR"
-msgstr ""
+msgstr "{0} et les RH uniquement"
 
 #: hrms/hr/page/employee_profile/employee_profile.vue:605
 #, python-brace-format
 msgid "Only {0} and HR see this"
-msgstr ""
+msgstr "Seuls {0} et les RH voient cette partie"
 
 #. Option for the 'Status' (Select) field in DocType 'Job Requisition'
 #: hrms/hr/doctype/job_requisition/job_requisition.json:73
@@ -14578,7 +14595,7 @@ msgstr "Ouvrir le solde de congés des employés"
 
 #: hrms/hr/page/employee_profile/employee_profile.vue:85
 msgid "Open Employee record"
-msgstr ""
+msgstr "Ouvrir la fiche employé"
 
 #. Label of an action in the Onboarding Step 'Settle employee expenses'
 #: hrms/hr_setup/onboarding_step/complete_expenses_onboarding/complete_expenses_onboarding.json:3
@@ -14637,7 +14654,7 @@ msgstr "Ouvrir l'analyse des recrutements"
 #: hrms/hr/doctype/asset_request/asset_request.py:84
 #: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.py:74
 msgid "Open Request Exists"
-msgstr ""
+msgstr "Une demande est déjà en cours"
 
 #. Label of the open_resume_button (Button) field in DocType 'Job Applicant'
 #: hrms/hr/doctype/job_applicant/job_applicant.json:213
@@ -15076,11 +15093,11 @@ msgstr "Numéro PAN"
 
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:327
 msgid "PDF or image. A document you upload for them counts as on file at once."
-msgstr ""
+msgstr "PDF ou image. Un document que vous importez à sa place est aussitôt au dossier."
 
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:328
 msgid "PDF or image. HR checks each upload before it counts as on file."
-msgstr ""
+msgstr "PDF ou image. Les RH vérifient chaque document importé avant de le classer au dossier."
 
 #: dokosrh/src/components/area/ResourceFormDialog.vue:560
 msgid "PDF, image or Word document"
@@ -15750,7 +15767,7 @@ msgstr "Périodes"
 #: hrms/hr/page/employee_profile/employee_profile.vue:169
 #: hrms/hr/page/employee_profile/employee_profile.vue:295
 msgid "Permanent address"
-msgstr ""
+msgstr "Adresse permanente"
 
 #: frontend/src/components/FormView.vue:291
 #: frontend/src/components/RequestActionSheet.vue:162
@@ -15770,7 +15787,7 @@ msgstr "Personne occupant actuellement le poste."
 
 #: hrms/hr/page/employee_profile/employee_profile.vue:622
 msgid "Personal details"
-msgstr ""
+msgstr "Informations personnelles"
 
 #: dokosrh/src/components/employee/EmployeeContextSidebar.vue:24
 #: hrms/hr/page/employee_profile/employee_profile.vue:166
@@ -15788,7 +15805,7 @@ msgstr "Informations personnelles"
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:116
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:118
 msgid "Photos"
-msgstr ""
+msgstr "Photos"
 
 #. Description of the Onboarding Step 'Pay the employee back'
 #: hrms/expenses/onboarding_step/pay_expense_claim/pay_expense_claim.json:5
@@ -15895,7 +15912,7 @@ msgstr "Veuillez remplir Employé, Date de publication et Société avant de ré
 #: hrms/hr/doctype/appointment_letter/appointment_letter.js:108
 #, python-brace-format
 msgid "Please find attached your letter of appointment with {0}, which sets out the terms and conditions of your employment."
-msgstr "Vous trouverez ci-joint votre lettre de nomination chez {0}, qui précise les conditions de votre emploi."
+msgstr "Vous trouverez ci-joint votre promesse d'embauche chez {0}, qui précise les conditions de votre emploi."
 
 #: hrms/hr/page/resource_planning_view/resource_calendar.js:127
 msgid "Please link this employee to a user to make an assignment."
@@ -16499,7 +16516,7 @@ msgstr "Maîtrisé"
 
 #: hrms/setup.py:454
 msgid "Profile Sections"
-msgstr ""
+msgstr "Sections du profil"
 
 #: dokosrh/src/components/profile/ProfileSettingsDialog.vue:171
 #: hrms/hr/page/employee_profile/employee_profile.vue:522
@@ -16508,7 +16525,7 @@ msgstr "Sections du profil"
 
 #: hrms/hr/page/employee_profile/employee_profile.py:606
 msgid "Profile sections must be a list"
-msgstr ""
+msgstr "Les sections du profil doivent être une liste"
 
 #: dokosrh/src/components/profile/ProfileSettingsDialog.vue:134
 msgid "Profile updated"
@@ -16580,12 +16597,12 @@ msgstr "Promotions (ce mois)"
 #: hrms/hr/page/employee_profile/components/BankSection.vue:75
 #: hrms/hr/page/employee_profile/components/BankSection.vue:151
 msgid "Proof"
-msgstr ""
+msgstr "Justificatif"
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:172
 #: hrms/hr/page/employee_profile/components/BankSection.vue:200
 msgid "Proof added"
-msgstr ""
+msgstr "Justificatif ajouté"
 
 #: hrms/setup.py:794
 msgid "Proof of Address"
@@ -16628,7 +16645,7 @@ msgstr "Jours fériés"
 #: hrms/hr/page/employee_profile/employee_profile.vue:128
 #: hrms/hr/page/employee_profile/employee_profile.vue:540
 msgid "Public profile"
-msgstr ""
+msgstr "Profil public"
 
 # | msgid "Applications Received"
 #. Label of the publish_applications_received (Check) field in DocType 'Job
@@ -16817,7 +16834,7 @@ msgstr "Atteindre le niveau {0} en {1}."
 
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:241
 msgid "Read more"
-msgstr ""
+msgstr "Lire la suite"
 
 #. Label of the readiness (Select) field in DocType 'Succession Candidate'
 #: hrms/hr/doctype/succession_candidate/succession_candidate.json:39
@@ -17058,7 +17075,7 @@ msgstr ""
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:258
 msgid "Reject this change?"
-msgstr ""
+msgstr "Rejeter ce changement ?"
 
 #: hrms/hr/doctype/training_request/training_request.js:27
 msgid "Reject this request?"
@@ -17084,12 +17101,12 @@ msgstr "Candidats rejetés"
 #: hrms/hr/page/employee_profile/components/BankSection.vue:223
 #, python-brace-format
 msgid "Rejected by {0}: {1}"
-msgstr ""
+msgstr "Rejeté par {0} : {1}"
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:227
 #, python-brace-format
 msgid "Rejected on {0}"
-msgstr ""
+msgstr "Rejeté le {0}"
 
 #: frontend/src/components/RequestActionSheet.vue:335
 msgid "Rejection"
@@ -17098,7 +17115,7 @@ msgstr "Rejet"
 #: hrms/hr/doctype/asset_request/asset_request.py:55
 #: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.py:50
 msgid "Rejection Reason Missing"
-msgstr ""
+msgstr "Motif de rejet manquant"
 
 #: dokosrh/src/components/record/RecordWorkflowActions.vue:305
 msgid "Rejection reason"
@@ -17170,7 +17187,7 @@ msgstr "À distance"
 
 #: hrms/hr/page/employee_profile/employee_profile.vue:470
 msgid "Remove cover"
-msgstr ""
+msgstr "Supprimer la couverture"
 
 #: dokosrh/src/components/expense/ExpenseClaimDialog.vue:337
 #, python-brace-format
@@ -17189,7 +17206,7 @@ msgstr "Supprimer l'intervieweur"
 
 #: hrms/hr/page/employee_profile/components/SectionDialog.vue:128
 msgid "Remove link"
-msgstr ""
+msgstr "Supprimer le lien"
 
 #: dokosrh/src/components/training/TrainingEventDetail.vue:551
 msgid "Remove participant"
@@ -17197,7 +17214,7 @@ msgstr "Retirer le participant"
 
 #: hrms/hr/page/employee_profile/components/SectionDialog.vue:154
 msgid "Remove photo"
-msgstr ""
+msgstr "Supprimer la photo"
 
 #: dokosrh/src/components/attendance/OvertimeSlipDialog.vue:205
 msgid "Remove row"
@@ -17223,7 +17240,7 @@ msgstr "Retirer {0} de cette session ?"
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:354
 #, python-brace-format
 msgid "Remove {0}?"
-msgstr ""
+msgstr "Supprimer {0} ?"
 
 #. Option for the 'Mode of Travel' (Select) field in DocType 'Travel Itinerary'
 #: hrms/hr/doctype/travel_itinerary/travel_itinerary.json:42
@@ -17257,7 +17274,7 @@ msgstr "Jours de répétition"
 
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:85
 msgid "Replace for them"
-msgstr ""
+msgstr "Remplacer à sa place"
 
 #: frontend/src/components/ExpenseDetailsCamera.vue:90
 msgid "Replace with a file"
@@ -17266,7 +17283,7 @@ msgstr "Remplacer par un fichier"
 #: hrms/hr/page/employee_profile/components/BankSection.vue:89
 #, python-brace-format
 msgid "Replaces {0}"
-msgstr ""
+msgstr "Remplace {0}"
 
 #. Option for the 'Request Type' (Select) field in DocType 'Employee Checkin
 #. Correction Request'
@@ -17307,7 +17324,7 @@ msgstr "Demander la présence"
 
 #: hrms/hr/page/employee_profile/employee_profile.py:780
 msgid "Request Closed"
-msgstr ""
+msgstr "Demande clôturée"
 
 #: frontend/src/views/Home.vue:63
 msgid "Request Compensatory Leave"
@@ -17342,7 +17359,7 @@ msgstr "Demander une avance"
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:356
 msgid "Request an asset"
-msgstr ""
+msgstr "Demander un actif"
 
 #: dokosrh/src/pages/MyTraining.vue:470
 msgid "Request approved"
@@ -17350,7 +17367,7 @@ msgstr "Demande approuvée"
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:253
 msgid "Request asset"
-msgstr ""
+msgstr "Demander un actif"
 
 #. Title of an Onboarding Step
 #: hrms/shift_and_attendance/onboarding_step/create_attendance_request/create_attendance_request.json:19
@@ -17359,7 +17376,7 @@ msgstr "Demander une validation de présence"
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:318
 msgid "Request change"
-msgstr ""
+msgstr "Demander un changement"
 
 #: dokosrh/src/components/training/TrainingRequestDetail.vue:257
 msgid "Request details"
@@ -17486,7 +17503,7 @@ msgstr "Document requis"
 #. 'Employee Document Type'
 #: hrms/hr/doctype/employee_document_type/employee_document_type.json:47
 msgid "Required documents are reported as missing until supplied."
-msgstr ""
+msgstr "Les documents obligatoires sont signalés comme manquants tant qu'ils ne sont pas fournis."
 
 #. Label of the required_for_employee_creation (Check) field in DocType
 #. 'Employee Boarding Activity'
@@ -17497,7 +17514,7 @@ msgstr "Obligatoire pour la création d'un employé"
 #. Label of the is_required (Check) field in DocType 'Employee Document Type'
 #: hrms/hr/doctype/employee_document_type/employee_document_type.json:46
 msgid "Required from Every Employee"
-msgstr ""
+msgstr "Obligatoire pour chaque employé"
 
 #: dokosrh/src/pages/JobProfileDetail.vue:90
 msgid "Required skills"
@@ -17638,25 +17655,25 @@ msgstr "Le montant remboursé ne peut pas être supérieur au montant non récla
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:216
 msgid "Return approved"
-msgstr ""
+msgstr "Retour approuvé"
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:210
 msgid "Return rejected"
-msgstr ""
+msgstr "Retour rejeté"
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:221
 msgid "Return requested"
-msgstr ""
+msgstr "Retour demandé"
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:437
 #, python-brace-format
 msgid "Return {0}"
-msgstr ""
+msgstr "Rendre {0}"
 
 #: hrms/hr/doctype/asset_request/asset_request.py:91
 #, python-brace-format
 msgid "Returns {0}"
-msgstr ""
+msgstr "Rend {0}"
 
 #: dokosrh/src/data/config.js:191
 msgid "Reusable forms with goals and KRAs."
@@ -17669,7 +17686,7 @@ msgstr "Cycle d'évaluation"
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:465
 msgid "Review asset request"
-msgstr ""
+msgstr "Examiner la demande d'actif"
 
 #: hrms/regional/france/hr/professional_review.py:31
 msgid "Review of the career path since the last interview and the employee's own wishes."
@@ -17690,7 +17707,7 @@ msgstr "Périodes de revue et population des évalués."
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:464
 msgid "Review return request"
-msgstr ""
+msgstr "Examiner la demande de retour"
 
 #. Title of an Onboarding Step
 #: hrms/payroll/onboarding_step/view_salary_register/view_salary_register.json:22
@@ -17704,7 +17721,7 @@ msgstr "Passez en revue les autres paramètres relatifs aux congés et notes de 
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:411
 #, python-brace-format
 msgid "Review {0}"
-msgstr ""
+msgstr "Examiner {0}"
 
 #: hrms/hr/doctype/feedback_campaign/feedback_campaign.py:129
 msgid "Reviewer Account Required"
@@ -17759,7 +17776,7 @@ msgstr "Coût total pour l'employeur révisé"
 
 #: hrms/hr/page/organizational_chart/organizational_chart.vue:63
 msgid "Right to left"
-msgstr ""
+msgstr "De droite à gauche"
 
 #. Label of the risk_of_loss (Select) field in DocType 'Succession Plan'
 #: hrms/hr/doctype/succession_plan/succession_plan.json:98
@@ -18307,7 +18324,7 @@ msgstr "Le prélèvement à la source sur salaire {0} existe déjà pour l'emplo
 #: hrms/hr/page/employee_profile/components/BankSection.vue:305
 #: hrms/hr/page/employee_profile/employee_profile.vue:141
 msgid "Salary account"
-msgstr ""
+msgstr "Compte de salaire"
 
 #: hrms/hr/doctype/leave_application/leave_application.py:483
 #, python-brace-format
@@ -18339,21 +18356,21 @@ msgstr "Les composantes de salaire doivent faire partie de la structure salarial
 #: hrms/hr/page/employee_profile/components/BankSection.vue:251
 #, python-brace-format
 msgid "Salary goes to {0} from the next payroll."
-msgstr ""
+msgstr "Le salaire est versé sur {0} à partir de la prochaine paie."
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:347
 msgid "Salary is paid into this account."
-msgstr ""
+msgstr "Le salaire est versé sur ce compte."
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:260
 #, python-brace-format
 msgid "Salary keeps going to {0}."
-msgstr ""
+msgstr "Le salaire reste versé sur {0}."
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:183
 #: hrms/hr/page/employee_profile/components/BankSection.vue:215
 msgid "Salary moves to the new account"
-msgstr ""
+msgstr "Le salaire passe sur le nouveau compte"
 
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:2883
 #, python-brace-format
@@ -18367,7 +18384,7 @@ msgstr "Les bulletins de salaire, présences, congés et notes de frais de cet e
 #: hrms/hr/page/employee_profile/components/CardEditor.vue:233
 #: hrms/hr/page/employee_profile/employee_profile.vue:173
 msgid "Same as current address"
-msgstr ""
+msgstr "Identique à l'adresse actuelle"
 
 # | msgid "Sanctioned Amount Limit"
 #. Label of the sanctioned_amount (Currency) field in DocType 'Expense Claim
@@ -18411,17 +18428,17 @@ msgstr "Enregistrer le statut"
 
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:195
 msgid "Say what is wrong, so they can fix it"
-msgstr ""
+msgstr "Indiquez ce qui ne va pas, pour qu'il puisse le corriger"
 
 #: hrms/hr/page/employee_profile/employee_profile.py:787
 #, python-brace-format
 msgid "Say why the request is rejected, so {0} knows"
-msgstr ""
+msgstr "Indiquez pourquoi la demande est rejetée, pour que {0} le sache"
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:145
 #: hrms/hr/page/employee_profile/components/BankSection.vue:274
 msgid "Say why, so they know what to do next"
-msgstr ""
+msgstr "Indiquez pourquoi, pour qu'il sache quoi faire ensuite"
 
 #. Label of an action in the Onboarding Step 'Schedule an interview'
 #: hrms/hr/doctype/job_applicant/job_applicant.js:81
@@ -18547,7 +18564,7 @@ msgstr "Rechercher…"
 #. Section'
 #: hrms/hr/doctype/employee_profile_section/employee_profile_section.json:20
 msgid "Section Type"
-msgstr ""
+msgstr "Type de section"
 
 #: dokosrh/src/components/record/RecordSections.vue:92
 msgid "Sections"
@@ -18809,7 +18826,7 @@ msgstr "Envoyer l'offre"
 #: hrms/hr/page/employee_profile/components/BankSection.vue:355
 #: hrms/hr/page/employee_profile/components/BankSection.vue:366
 msgid "Send to HR"
-msgstr ""
+msgstr "Envoyer aux RH"
 
 #. Label of the sender_copy (Link) field in DocType 'Payroll Settings'
 #: hrms/payroll/doctype/payroll_settings/payroll_settings.json:193
@@ -18994,7 +19011,7 @@ msgstr "Définissez les propriétés qui doivent être mises à jour dans les do
 #: hrms/hr/doctype/asset_request/asset_request.py:49
 #: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.py:44
 msgid "Set the status to Open, or discard the request to cancel it"
-msgstr ""
+msgstr "Passez le statut à Ouvert, ou abandonnez la demande pour l'annuler"
 
 #. Title of an Onboarding Step
 #: hrms/tax_and_benefits/onboarding_step/create_gratuity_rule/create_gratuity_rule.json:19
@@ -19463,7 +19480,7 @@ msgstr "Afficher les non lus"
 
 #: hrms/hr/page/employee_profile/components/ProfileCard.vue:200
 msgid "Show mobile"
-msgstr ""
+msgstr "Afficher le mobile"
 
 #: dokosrh/src/components/org/OrgNode.vue:142
 msgid "Show reports"
@@ -19519,7 +19536,7 @@ msgstr "Nom du signataire"
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:281
 #, python-brace-format
 msgid "Since {0}"
-msgstr ""
+msgstr "Depuis le {0}"
 
 #: hrms/payroll/doctype/salary_structure/salary_structure.js:126
 msgid "Single Assignment"
@@ -20107,7 +20124,7 @@ msgstr "Net à payer* (impôt sur le revenu selon l'IT Act)"
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:311
 msgid "Take back"
-msgstr ""
+msgstr "Reprendre"
 
 #: hrms/hr/doctype/leave_application/leave_application_dashboard.html:41
 #: hrms/public/js/erpnext/employee_overview.js:523
@@ -20456,12 +20473,12 @@ msgstr "L'application de signature électronique n'est pas installée sur ce sit
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:261
 msgid "The employee can send their bank details again."
-msgstr ""
+msgstr "L'employé peut renvoyer ses coordonnées bancaires."
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:480
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:438
 msgid "The employee sees this"
-msgstr ""
+msgstr "L'employé voit ce texte"
 
 #: dokosrh/src/components/training/TrainingEventDetail.vue:312
 msgid "The end must be after the start"
@@ -20501,7 +20518,7 @@ msgstr "Les documents des employés suivants arrivent à échéance :"
 
 #: dokosrh/src/components/area/ResourceFormDialog.vue:400
 msgid "The form is not ready. Please reload it before saving."
-msgstr ""
+msgstr "Le formulaire n'est pas prêt. Veuillez le recharger avant d'enregistrer."
 
 #. Description of the Onboarding Step 'Send an appointment letter'
 #: hrms/recruitment/onboarding_step/create_appointment_letter/create_appointment_letter.json:5
@@ -20617,7 +20634,7 @@ msgstr "Les fiches de paie envoyées par email seront protégées par un mot de 
 
 #: hrms/api/dokosrh.py:107
 msgid "The selected approver is not configured for this employee."
-msgstr ""
+msgstr "L'approbateur sélectionné n'est pas configuré pour cet employé."
 
 #: hrms/integrations/esignature.py:190
 #, python-brace-format
@@ -20698,7 +20715,7 @@ msgstr "Les jours de repos hebdomadaires et les jours fériés de vos employés.
 #: hrms/api/dokosrh.py:4141
 #, python-brace-format
 msgid "The {0} criteria cannot be changed."
-msgstr ""
+msgstr "Les critères {0} ne peuvent pas être modifiés."
 
 #. Option for the 'Type' (Select) field in DocType 'Training Event'
 #: hrms/hr/doctype/training_event/training_event.json:89
@@ -20760,7 +20777,7 @@ msgstr "Ces congés sont des jours fériées autorisés par la société. Cepend
 
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:123
 msgid "Things I wrote"
-msgstr ""
+msgstr "Ce que j'ai écrit"
 
 #: hrms/hr/doctype/appraisal_cycle/appraisal_cycle.js:130
 msgid "This action will prevent making changes to the linked appraisal feedback/goals."
@@ -20776,7 +20793,7 @@ msgstr "Cette campagne a déjà été lancée."
 
 #: hrms/api/dokosrh.py:1212
 msgid "This check-in correction has already been decided."
-msgstr ""
+msgstr "Cette correction de pointage a déjà été traitée."
 
 #: hrms/hr/doctype/employee_checkin_correction_request/employee_checkin_correction_request.py:80
 msgid "This check-in has changed since the correction was requested."
@@ -20856,7 +20873,7 @@ msgstr "Cette note de frais est en attente de validation."
 #: hrms/api/dokosrh.py:4165
 #: hrms/api/dokosrh.py:4179
 msgid "This feedback task is no longer available."
-msgstr ""
+msgstr "Cette tâche de retour n'est plus disponible."
 
 #: hrms/hr/doctype/leave_type/leave_type.js:28
 msgid "This field allows you to set the maximum number of consecutive leaves an Employee can apply for."
@@ -20926,7 +20943,7 @@ msgstr "Impossible de charger cette section."
 
 #: hrms/api/dokosrh.py:4151
 msgid "This self-appraisal is no longer available."
-msgstr ""
+msgstr "Cette auto-évaluation n'est plus disponible."
 
 #: hrms/api/dokosrh.py:5616
 msgid "This session does not belong to the selected training programme."
@@ -21268,7 +21285,7 @@ msgstr "Coût total pour l'employeur (CTC)"
 
 #: hrms/hr/doctype/job_offer/job_offer.py:400
 msgid "Total Cost to Company (CTC)* (Includes Statutory Contributions)"
-msgstr ""
+msgstr "Coût total pour l'employeur (CTC)* (cotisations légales comprises)"
 
 #. Label of the lwp_days (Float) field in DocType 'Payroll Correction'
 #: hrms/payroll/doctype/payroll_correction/payroll_correction.json:126
@@ -21560,7 +21577,7 @@ msgstr "Total débit des écritures générées"
 
 #: dokosrh/src/data/recordViews.js:640
 msgid "Total hours"
-msgstr ""
+msgstr "Total des heures"
 
 #. Label of the total_in_words (Data) field in DocType 'Salary Slip'
 #: hrms/payroll/doctype/salary_slip/salary_slip.json:424
@@ -22142,7 +22159,7 @@ msgstr "Réponse PayFit inattendue : une liste d’écritures comptables était 
 
 #: hrms/hr/page/employee_profile/employee_profile.py:622
 msgid "Unknown profile section"
-msgstr ""
+msgstr "Section de profil inconnue"
 
 #: dokosrh/src/pages/RecordPage.vue:505
 msgid "Unknown record type"
@@ -22373,7 +22390,7 @@ msgstr "Le statut du candidat associé à été modifié de {0} à {1}"
 
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:85
 msgid "Upload for them"
-msgstr ""
+msgstr "Importer à sa place"
 
 #: frontend/src/components/FileUploaderView.vue:11
 msgid "Upload images or documents"
@@ -22559,12 +22576,12 @@ msgstr "Services associés aux véhicules"
 #. Option for the 'Status' (Select) field in DocType 'Employee Document'
 #: hrms/hr/doctype/employee_document/employee_document.json:56
 msgid "Verified"
-msgstr ""
+msgstr "Vérifié"
 
 #. Label of the verified_on (Date) field in DocType 'Employee Document'
 #: hrms/hr/doctype/employee_document/employee_document.json:73
 msgid "Verified On"
-msgstr ""
+msgstr "Vérifié le"
 
 #: hrms/hr/doctype/employee_advance/employee_advance.js:236
 msgid "View Additional Salary entries"
@@ -22787,7 +22804,7 @@ msgstr "Qu'utilisez-vous actuellement pour la gestion des ressources humaines ?"
 
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:436
 msgid "What is wrong with it?"
-msgstr ""
+msgstr "Qu'est-ce qui ne va pas ?"
 
 #. Description of the 'Actual Cost' (Currency) field in DocType 'Training Plan
 #. Item'
@@ -22815,12 +22832,12 @@ msgstr "Ce dont cette personne a besoin pour être prête."
 
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:147
 msgid "What you are working on, reading or learning."
-msgstr ""
+msgstr "Ce sur quoi vous travaillez, ce que vous lisez ou apprenez."
 
 #. Description of the 'Verified On' (Date) field in DocType 'Employee Document'
 #: hrms/hr/doctype/employee_document/employee_document.json:70
 msgid "When HR last accepted this document"
-msgstr ""
+msgstr "Date de la dernière validation de ce document par les RH"
 
 #. Description of the 'Status' (Select) field in DocType 'Shift Assignment
 #. Tool'
@@ -22860,7 +22877,7 @@ msgstr "Position de ce réviseur par rapport à l'employé. Détermine la maniè
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:137
 #: hrms/hr/page/employee_profile/components/SectionDialog.vue:18
 msgid "Where you worked before, what you care about, life outside work."
-msgstr ""
+msgstr "Vos expériences passées, ce qui compte pour vous, votre vie en dehors du travail."
 
 #: hrms/hr/doctype/leave_type/leave_type.py:73
 msgid "Whereas allocation for Compensatory Leaves is automatically created or updated on submission of Compensatory Leave Request."
@@ -22879,7 +22896,7 @@ msgstr "Identifie les personnes susceptibles de reprendre un poste clé, dans qu
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:478
 #: hrms/hr/page/employee_profile/components/BankSection.vue:453
 msgid "Why is it rejected?"
-msgstr ""
+msgstr "Pourquoi est-ce rejeté ?"
 
 #. Label of the qualification_reason (Text Editor) field in DocType 'Employee
 #. Referral'
@@ -23150,7 +23167,7 @@ msgstr "Vous n'êtes pas autorisé(e) à accéder au rapport CTC d'un autre empl
 
 #: hrms/api/security_utils.py:447
 msgid "You are not permitted to access this feedback."
-msgstr ""
+msgstr "Vous n'êtes pas autorisé à accéder à ce retour."
 
 #: hrms/api/dokosrh.py:1874
 msgid "You are not permitted to change reporting relationships."
@@ -23194,7 +23211,7 @@ msgstr "Vous avez participé à la formation {0}."
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:243
 msgid "You can add your bank details again later."
-msgstr ""
+msgstr "Vous pourrez ajouter vos coordonnées bancaires plus tard."
 
 #. Description of the 'Preview' (HTML) field in DocType 'Job Offer'
 #: hrms/hr/doctype/job_offer/job_offer.json:498
@@ -23253,21 +23270,21 @@ msgstr "Vous pouvez uniquement retirer vos propres demandes."
 
 #: hrms/hr/page/employee_profile/employee_profile.py:782
 msgid "You cannot approve or reject your own request"
-msgstr ""
+msgstr "Vous ne pouvez pas approuver ou rejeter votre propre demande"
 
 #: hrms/api/security_utils.py:204
 msgid "You cannot approve your own check-in correction request."
-msgstr ""
+msgstr "Vous ne pouvez pas approuver votre propre demande de correction de pointage."
 
 #: hrms/hr/page/employee_profile/employee_profile.py:535
 msgid "You cannot change this employee's details"
-msgstr ""
+msgstr "Vous ne pouvez pas modifier les informations de cet employé"
 
 #: hrms/hr/page/employee_profile/employee_profile.py:550
 #: hrms/hr/page/employee_profile/employee_profile.py:557
 #, python-brace-format
 msgid "You cannot change {0} here"
-msgstr ""
+msgstr "Vous ne pouvez pas modifier {0} ici"
 
 #: hrms/api/security_utils.py:559
 msgid "You cannot manage the roles of a privileged user."
@@ -23284,7 +23301,7 @@ msgstr "Vous ne pouvez pas inverser plus que le total de jours CSS {0}. Vous ave
 
 #: hrms/hr/page/employee_profile/employee_profile.py:837
 msgid "You cannot verify your own documents"
-msgstr ""
+msgstr "Vous ne pouvez pas vérifier vos propres documents"
 
 #: hrms/api/dokosrh.py:5386
 msgid "You did not participate in this training session."
@@ -23297,7 +23314,7 @@ msgstr "Vous n'avez pas accès à l'employé {0}"
 
 #: hrms/hr/page/employee_profile/employee_profile.py:171
 msgid "You do not have access to employee profiles"
-msgstr ""
+msgstr "Vous n'avez pas accès aux profils des employés"
 
 #: hrms/hr/page/organizational_chart/organizational_chart.py:42
 #: hrms/hr/page/organizational_chart/organizational_chart.py:45
@@ -23318,7 +23335,7 @@ msgstr "Vous n’avez pas accès à ce profil"
 #: hrms/hr/page/employee_profile/employee_profile.py:525
 #: hrms/hr/page/employee_profile/employee_profile.py:532
 msgid "You do not have an employee record"
-msgstr ""
+msgstr "Vous n'avez pas de fiche employé"
 
 #: hrms/hr/doctype/shift_request/shift_request.py:171
 msgid "You do not have permission to change the Status of a Shift Request."
@@ -23393,7 +23410,7 @@ msgstr "Vous n'êtiez présent qu'une demi-journée le {}. Vous ne pouvez pas de
 
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:362
 msgid "Your HR team has not set up any assets to request yet."
-msgstr ""
+msgstr "Votre service RH n'a pas encore paramétré d'actifs à demander."
 
 #: hrms/hr/page/organizational_chart/organizational_chart.vue:335
 msgid "Your HR team has not shared the Organizational Chart with employees"
@@ -23462,7 +23479,7 @@ msgstr "Votre mot de passe a expiré. Veuillez réinitialiser votre mot de passe
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:344
 msgid "Your salary is paid into this account. A change needs HR's approval."
-msgstr ""
+msgstr "Votre salaire est versé sur ce compte. Un changement doit être approuvé par les RH."
 
 #: dokosrh/src/pages/Attendance.vue:191
 msgid "Your shift change requests appear here."
@@ -23478,7 +23495,7 @@ msgstr "Vos prochaines sessions de formation apparaîtront ici."
 
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:360
 msgid "Your upload is taken back before HR checks it."
-msgstr ""
+msgstr "Votre document est retiré avant la vérification par les RH."
 
 #: dokosrh/src/pages/MyDocuments.vue:86
 msgid "Your user account is not linked to an employee file yet."
@@ -23573,7 +23590,7 @@ msgstr "échéance le"
 
 #: hrms/hr/page/employee_profile/components/SectionDialog.vue:19
 msgid "e.g. payroll, Figma, chess"
-msgstr ""
+msgstr "par ex. paie, Figma, échecs"
 
 #: dokosrh/src/components/roster/MonthViewTable.vue:23
 msgid "employees"
@@ -23935,7 +23952,7 @@ msgstr "{0} a déjà une affectation de quart active {1} pour certaines ou toute
 #: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.py:70
 #, python-brace-format
 msgid "{0} already has an open request {1}"
-msgstr ""
+msgstr "{0} a déjà une demande en cours {1}"
 
 #: hrms/hr/doctype/succession_plan/succession_plan.py:41
 #, python-brace-format
@@ -23955,7 +23972,7 @@ msgstr "{0} applicable après {1} jours calendaires"
 #: hrms/hr/doctype/bank_details_change_request/bank_details_change_request.py:80
 #, python-brace-format
 msgid "{0} asked to change their salary account"
-msgstr ""
+msgstr "{0} a demandé à changer son compte de salaire"
 
 #: frontend/src/components/LeaveBalance.vue:37
 #, python-brace-format
@@ -23996,7 +24013,7 @@ msgstr "{0} créé avec succès !"
 #: hrms/hr/doctype/appointment_letter/appointment_letter.py:125
 #, python-brace-format
 msgid "{0} days of {1}"
-msgstr "{0} jours sur {1}"
+msgstr "{0} jours de {1}"
 
 #: hrms/public/js/erpnext/employee_overview.js:335
 #, python-brace-format
@@ -24011,18 +24028,18 @@ msgstr "{0} supprimé avec succès !"
 #: hrms/hr/page/employee_profile/components/ProfileCard.vue:53
 #, python-brace-format
 msgid "{0} direct reports"
-msgstr ""
+msgstr "{0} collaborateurs directs"
 
 #: hrms/hr/doctype/asset_request/asset_request.py:65
 #, python-brace-format
 msgid "{0} does not hold asset {1}"
-msgstr ""
+msgstr "{0} ne détient pas l'actif {1}"
 
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:215
 #: hrms/hr/page/employee_profile/employee_profile.vue:142
 #, python-brace-format
 msgid "{0} due"
-msgstr ""
+msgstr "{0} à fournir"
 
 #: hrms/hr/page/resource_planning_view/resource_planning_view.py:784
 #, python-brace-format
@@ -24070,12 +24087,12 @@ msgstr "{0} n'a pas encore de document signé."
 #: hrms/hr/page/employee_profile/employee_profile.py:841
 #, python-brace-format
 msgid "{0} has not uploaded {1}"
-msgstr ""
+msgstr "{0} n'a pas importé {1}"
 
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:205
 #, python-brace-format
 msgid "{0} has not written anything here yet."
-msgstr ""
+msgstr "{0} n'a encore rien écrit ici."
 
 #: hrms/payroll/doctype/additional_salary/additional_salary.py:242
 #, python-brace-format
@@ -24105,7 +24122,7 @@ msgstr "{0} est indiqué plusieurs fois comme successeur."
 #: hrms/hr/page/employee_profile/employee_profile.py:780
 #, python-brace-format
 msgid "{0} is no longer open"
-msgstr ""
+msgstr "{0} n'est plus en cours"
 
 #: hrms/hr/doctype/compensatory_leave_request/compensatory_leave_request.py:90
 #, python-brace-format
@@ -24115,13 +24132,13 @@ msgstr "{0} n'est pas un jour férié."
 #: hrms/hr/page/employee_profile/employee_profile.py:436
 #, python-brace-format
 msgid "{0} is not a request of {1}"
-msgstr ""
+msgstr "{0} n'est pas une demande de {1}"
 
 #: hrms/hr/page/employee_profile/employee_profile.py:577
 #: hrms/hr/page/employee_profile/employee_profile.py:579
 #, python-brace-format
 msgid "{0} is not a valid {1}"
-msgstr ""
+msgstr "{0} n'est pas un(e) {1} valide"
 
 #: hrms/hr/doctype/interview_feedback/interview_feedback.py:50
 #, python-brace-format
@@ -24142,7 +24159,7 @@ msgstr "{0} n'est pas dans la liste des jours fériés facultatifs"
 #: hrms/hr/page/employee_profile/employee_profile.py:877
 #, python-brace-format
 msgid "{0} is not on the record"
-msgstr ""
+msgstr "{0} ne figure pas au dossier"
 
 #: dokosrh/src/components/approvals/ApprovalsList.vue:319
 #, python-brace-format
@@ -24187,7 +24204,7 @@ msgstr "{0} mois"
 #: hrms/hr/page/employee_profile/components/ProfileCard.vue:34
 #, python-brace-format
 msgid "{0} months at {1}"
-msgstr ""
+msgstr "{0} mois chez {1}"
 
 #: dokosrh/src/composables/useCandidatePipeline.js:177
 #, python-brace-format
@@ -24202,7 +24219,7 @@ msgstr "{0} passe automatiquement dans cette colonne, on ne peut pas l'y déplac
 #: hrms/hr/page/employee_profile/employee_profile.py:590
 #, python-brace-format
 msgid "{0} must be a whole number"
-msgstr ""
+msgstr "{0} doit être un nombre entier"
 
 #: hrms/hr/doctype/payfit_connection/payfit_connection.py:44
 #, python-brace-format
@@ -24218,7 +24235,7 @@ msgstr "{0} doit être soumis"
 #: hrms/hr/page/employee_profile/employee_profile.py:587
 #, python-brace-format
 msgid "{0} must have 7 to 15 digits"
-msgstr ""
+msgstr "{0} doit comporter de 7 à 15 chiffres"
 
 #: hrms/hr/doctype/goal/goal.py:226
 #, python-brace-format
@@ -24275,7 +24292,7 @@ msgstr "{0} vous soumet pour approbation : {1} {2}"
 #: hrms/hr/doctype/asset_request/asset_request.py:94
 #, python-brace-format
 msgid "{0} raised an asset request"
-msgstr ""
+msgstr "{0} a fait une demande d'actif"
 
 #: hrms/hr/doctype/employee_checkin/employee_checkin_list.js:234
 #, python-brace-format
@@ -24292,7 +24309,7 @@ msgstr "{0} enregistrements affichés"
 #: hrms/hr/page/employee_profile/components/BankSection.vue:166
 #, python-brace-format
 msgid "{0} replaces {1}"
-msgstr ""
+msgstr "{0} remplace {1}"
 
 #: hrms/hr/page/organizational_chart/components/EmployeePopover.vue:23
 #, python-brace-format
@@ -24382,7 +24399,7 @@ msgstr "{0} an(s) et {1} mois"
 #: hrms/hr/page/employee_profile/components/ProfileCard.vue:29
 #, python-brace-format
 msgid "{0} years at {1}"
-msgstr ""
+msgstr "{0} ans chez {1}"
 
 #: hrms/hr/page/organizational_chart/components/DirectoryView.vue:129
 #, python-brace-format
