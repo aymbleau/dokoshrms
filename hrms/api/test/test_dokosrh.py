@@ -38,6 +38,7 @@ from hrms.api.dokosrh import (
 	get_hr_documents,
 	get_hr_documents_overview,
 	get_hr_summary,
+	get_job_openings,
 	get_leaves_summary,
 	get_lifecycle_summary,
 	get_list_view_fields,
@@ -56,6 +57,7 @@ from hrms.api.dokosrh import (
 	get_record_figures,
 	get_recruitment_summary,
 	get_single_settings,
+	get_training_program_detail,
 	get_skill_gap,
 	get_skills_summary,
 	save_area_doc,
@@ -931,6 +933,84 @@ class TestDokosRHVisibility(FrappeTestCase):
 
 		params = set(inspect.signature(save_profile_settings).parameters)
 		self.assertEqual(params, {"user_values", "employee_values"})
+
+	def test_job_openings_block_non_hr_even_with_sensitive_requested_fields(self):
+		frappe.set_user("Administrator")
+		opening = frappe.get_doc(
+			{
+				"doctype": "Job Opening",
+				"job_title": f"{PREFIX}private-opening-{frappe.generate_hash(length=8)}",
+				"designation": _designation(),
+				"company": _company(),
+				"status": "Open",
+				"publish": 0,
+				"publish_salary_range": 0,
+				"lower_range": 125000,
+				"upper_range": 150000,
+			}
+		).insert(ignore_permissions=True)
+
+		try:
+			frappe.set_user(self.rep1_user)
+			with self.assertRaises(frappe.PermissionError):
+				get_job_openings(
+					filters={"name": opening.name},
+					fields=["name", "lower_range", "upper_range", "staffing_plan"],
+				)
+
+			frappe.set_user(self.hr_user)
+			result = get_job_openings(
+				filters={"name": opening.name},
+				fields=["name", "lower_range", "upper_range"],
+			)
+			self.assertEqual(len(result), 1)
+			self.assertEqual(
+				set(result[0]),
+				{"name", "lower_range", "upper_range", "applicants_count"},
+			)
+			self.assertEqual(result[0]["name"], opening.name)
+			self.assertEqual(result[0]["lower_range"], 125000)
+			self.assertEqual(result[0]["upper_range"], 150000)
+			self.assertEqual(result[0]["applicants_count"], 0)
+			self.assertNotIn("staffing_plan", result[0])
+			self.assertNotIn("publish_salary_range", result[0])
+		finally:
+			frappe.set_user("Administrator")
+
+	def test_training_program_detail_requires_a_linked_employee(self):
+		user = _make_user(
+			f"{PREFIX}training-no-employee-{frappe.generate_hash(length=8)}@example.com",
+			["Employee"],
+		)
+		try:
+			frappe.set_user(user)
+			with self.assertRaises(frappe.PermissionError):
+				get_training_program_detail("TRAINING-PROGRAM-NOT-LOOKED-UP")
+		finally:
+			frappe.set_user("Administrator")
+
+	def test_employee_can_read_scheduled_training_program_detail(self):
+		frappe.set_user("Administrator")
+		program = frappe.get_doc(
+			{
+				"doctype": "Training Program",
+				"training_program": f"{PREFIX}program-{frappe.generate_hash(length=8)}",
+				"status": "Scheduled",
+				"company": _company(),
+				"trainer_name": "Training Contact",
+				"trainer_email": "trainer@example.com",
+				"description": "Employee catalogue description",
+			}
+		).insert(ignore_permissions=True)
+
+		try:
+			frappe.set_user(self.mgr_user)
+			result = get_training_program_detail(program.name)
+			self.assertEqual(result["program"]["name"], program.name)
+			self.assertEqual(result["program"]["trainer_email"], "trainer@example.com")
+			self.assertIsInstance(result["upcoming_events"], list)
+		finally:
+			frappe.set_user("Administrator")
 
 
 class TestDokosRHAreaEndpoints(FrappeTestCase):
