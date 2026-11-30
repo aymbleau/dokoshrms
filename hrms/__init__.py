@@ -3,7 +3,7 @@ import inspect
 
 import frappe
 
-__version__ = "3.16.0"
+__version__ = "3.16.1"
 
 
 def refetch_resource(cache_key: str | list, user=None):
