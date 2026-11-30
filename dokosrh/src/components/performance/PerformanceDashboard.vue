@@ -31,7 +31,8 @@ const summaryCards = computed(() => [
 		label: __("Feedback pending"),
 		value: stats.value.pending_feedback || 0,
 		icon: MessageSquare,
-		tab: "campaigns",
+		tab: "feedback",
+		query: { docstatus: 0 },
 	},
 	{
 		label: __("Professional reviews overdue"),
@@ -109,7 +110,7 @@ function progressPercent(campaign) {
 						:key="review.employee"
 						type="button"
 						class="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-surface-gray-1"
-						@click="openTab('professional-reviews', { employee: review.employee })"
+						@click="openTab('professional-reviews', { employee: review.employee, company: review.company })"
 					>
 						<span class="min-w-0">
 							<span class="block truncate text-sm font-medium text-ink-gray-8">{{ review.employee_name }}</span>

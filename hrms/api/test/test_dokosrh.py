@@ -8,7 +8,7 @@ Employee plus the whole reports_to subtree below them (the people they manage).
 The drill-down endpoints authorise the caller against that visible set.
 """
 
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import frappe
 from frappe.permissions import remove_user_permission
@@ -19,10 +19,14 @@ import erpnext
 from hrms.api import get_leave_balance_map
 from hrms.api.dokosrh import (
 	_AREA_FORM_DOCTYPES,
+	apply_leave,
 	_FILE_PANELS,
 	_RECORD_FIGURES,
+	_permission_count,
 	create_expense_claim_ex,
+	get_approvals_inbox,
 	get_attendance_summary,
+	get_checkin_status,
 	get_dashboard,
 	get_doctype_form_fields,
 	get_employee_file,
@@ -43,6 +47,7 @@ from hrms.api.dokosrh import (
 	get_org_children,
 	get_people_summary,
 	get_performance_dashboard,
+	_record_child_table_descriptors,
 	get_performance_summary,
 	get_profile_settings,
 	get_recruitment_pipeline,
@@ -77,6 +82,81 @@ from hrms.hr.doctype.employee_vault_document.employee_vault_document import remi
 from hrms.tests.test_utils import create_company, ensure_expense_claim_setup, ensure_manager_role
 
 PREFIX = "dokosrh-test-"
+
+
+class TestCheckinStatus(FrappeTestCase):
+	def test_status_reports_when_geolocation_is_required(self):
+		with (
+			patch("hrms.api.dokosrh.frappe.db.get_single_value", side_effect=[1, 1]),
+			patch("hrms.api.dokosrh._session_employee", return_value=None),
+		):
+			status = get_checkin_status()
+
+		self.assertTrue(status["allowed"])
+		self.assertTrue(status["geolocation_required"])
+
+
+class TestApprovalsInboxPartialLoad(FrappeTestCase):
+	def test_failed_category_is_reported_and_successful_rows_are_kept(self):
+		with (
+			patch("hrms.api.dokosrh._session_employee", return_value=None),
+			patch(
+				"hrms.api.dokosrh.get_leave_applications",
+				return_value=[{"name": "LEAVE-1", "employee": "EMP-1", "leave_type": "Casual Leave"}],
+			),
+			patch("hrms.api.dokosrh.get_expense_claims", side_effect=RuntimeError("private details")),
+			patch("hrms.api.dokosrh.get_shift_requests", return_value=[]),
+			patch("hrms.api.dokosrh.get_attendance_requests", return_value=[]),
+			patch("hrms.api.dokosrh.get_training_requests_awaiting_decision", return_value=[]),
+			patch("hrms.api.dokosrh.frappe.logger") as logger,
+		):
+			result = get_approvals_inbox()
+
+		self.assertFalse(result["complete"])
+		self.assertEqual(result["failed_categories"], ["expense_claims"])
+		self.assertEqual([row["name"] for row in result["items"]], ["LEAVE-1"])
+		self.assertNotIn("private details", str(result))
+		logger.return_value.exception.assert_called_once()
+
+	def test_successful_categories_report_a_complete_inbox(self):
+		with (
+			patch("hrms.api.dokosrh._session_employee", return_value=None),
+			patch("hrms.api.dokosrh.get_leave_applications", return_value=[]),
+			patch("hrms.api.dokosrh.get_expense_claims", return_value=[]),
+			patch("hrms.api.dokosrh.get_shift_requests", return_value=[]),
+			patch("hrms.api.dokosrh.get_attendance_requests", return_value=[]),
+			patch("hrms.api.dokosrh.get_training_requests_awaiting_decision", return_value=[]),
+		):
+			result = get_approvals_inbox()
+
+		self.assertTrue(result["complete"])
+		self.assertEqual(result["failed_categories"], [])
+		self.assertEqual(result["items"], [])
+
+
+class TestApplyLeave(FrappeTestCase):
+	def test_half_day_type_is_forwarded_for_real_leave_dates(self):
+		doc = Mock()
+		with (
+			patch("hrms.api.dokosrh._require_employee", return_value="EMP-1"),
+			patch("hrms.api.dokosrh.frappe.db.get_value", return_value="Company"),
+			patch("hrms.api.dokosrh.get_employee_leave_approver", return_value="manager@example.com"),
+			patch("hrms.api.dokosrh._validate_requested_approver", return_value="manager@example.com"),
+			patch("hrms.api.dokosrh.frappe.get_doc", return_value=doc) as get_doc,
+		):
+			apply_leave(
+				leave_type="Paid Leave",
+				from_date="2026-11-30",
+				to_date="2026-11-30",
+				half_day=1,
+				half_day_type="Early Departure",
+			)
+
+		payload = get_doc.call_args.args[0]
+		self.assertEqual(payload["from_date"], "2026-11-30")
+		self.assertEqual(payload["to_date"], "2026-11-30")
+		self.assertEqual(payload["half_day_date"], "2026-11-30")
+		self.assertEqual(payload["half_day_type"], "Early Departure")
 
 
 def _company() -> str:
@@ -385,6 +465,19 @@ class TestDokosRHVisibility(FrappeTestCase):
 		frappe.set_user(self.hr_user)
 		self.assertTrue(_sees_all_employees())
 		self.assertIsNone(_visible_employee_names())
+
+	def test_performance_counts_match_permission_filtered_lists(self):
+		"""HR counters use the same company and row permissions as Performance lists."""
+		frappe.set_user(self.hr_user)
+		filters = {"docstatus": 0}
+		visible_appraisals = frappe.get_list("Appraisal", filters=filters, pluck="name", limit=1000)
+		self.assertEqual(_permission_count("Appraisal", filters), len(visible_appraisals))
+		self.assertEqual(_permission_count("Appraisal", {"name": "__no_such_appraisal__"}), 0)
+
+		dashboard = get_performance_dashboard()
+		self.assertEqual(dashboard["stats"]["open_appraisals"], len(visible_appraisals))
+		visible_employees = set(frappe.get_list("Employee", pluck="name", limit=1000))
+		self.assertTrue(all(row["employee"] in visible_employees for row in dashboard["professional_reviews"]))
 
 	def test_manager_does_not_see_all(self):
 		frappe.set_user(self.mgr_user)
@@ -851,6 +944,30 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 	def tearDown(self):
 		frappe.set_user("Administrator")
 
+	def test_timesheet_record_rows_keep_time_project_and_task_columns(self):
+		table = {
+			"fieldname": "time_logs",
+			"child_doctype": "Timesheet Detail",
+			"columns": [
+				{"fieldname": name}
+				for name in (
+					"description", "task", "project", "hours", "to_time", "activity_type", "from_time"
+				)
+			],
+			"rows": [{name: name for name in ("description", "task", "project", "hours", "to_time", "activity_type", "from_time")}],
+		}
+		result = _record_child_table_descriptors("Timesheet", None, None, [table])
+		self.assertEqual(
+			[column["fieldname"] for column in result[0]["columns"]],
+			["activity_type", "from_time", "to_time", "hours", "project", "task", "description"],
+		)
+		self.assertEqual(
+			set(result[0]["rows"][0]),
+			{"activity_type", "from_time", "to_time", "hours", "project", "task", "description"},
+		)
+		self.assertEqual(result[0]["rows"][0]["project"], "project")
+		self.assertEqual(result[0]["rows"][0]["task"], "task")
+
 	# -- get_doctype_form_fields --------------------------------------------
 
 	def test_form_fields_for_allowed_doctype(self):
@@ -1025,6 +1142,13 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 		frappe.set_user("Administrator")
 		dashboard = get_performance_dashboard()
 		stats = dashboard["stats"]
+		pending_feedback = frappe.get_list(
+			"Employee Performance Feedback",
+			filters={"docstatus": 0},
+			fields=["name"],
+			limit_page_length=0,
+		)
+		self.assertEqual(stats["pending_feedback"], len(pending_feedback))
 		# Joined in 2015 with no review: the biennial professional review is overdue.
 		self.assertGreaterEqual(stats["professional_reviews_overdue"], 1)
 		self.assertGreaterEqual(stats["professional_reviews_due"], stats["professional_reviews_overdue"])
@@ -1058,6 +1182,8 @@ class TestDokosRHAreaEndpoints(FrappeTestCase):
 			get_people_summary,
 			get_skills_summary,
 			get_skill_gap,
+			get_performance_summary,
+			get_performance_dashboard,
 		):
 			with self.assertRaises(frappe.PermissionError):
 				fn()

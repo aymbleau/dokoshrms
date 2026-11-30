@@ -26,6 +26,8 @@ import RecordRelatedPanel from "@/components/record/RecordRelatedPanel.vue";
 import RecordSections from "@/components/record/RecordSections.vue";
 import RecordSignature from "@/components/record/RecordSignature.vue";
 import RecordWorkflowActions from "@/components/record/RecordWorkflowActions.vue";
+import AppraisalWorkflowActions from "@/components/record/AppraisalWorkflowActions.vue";
+import ResourceFormDialog from "@/components/area/ResourceFormDialog.vue";
 import { fetchRecord, recordFigures, recordResource, saveRecord } from "@/data/record";
 import { areaOfDoctype } from "@/data/palette";
 import { recordView } from "@/data/recordViews";
@@ -34,6 +36,7 @@ import { session } from "@/data/session";
 import OwnExpenseDetail from "@/components/expense/OwnExpenseDetail.vue";
 import ExpenseClaimApprovalDetail from "@/components/expense/ExpenseClaimApprovalDetail.vue";
 import ExpenseClaimAccountingDetails from "@/components/expense/ExpenseClaimAccountingDetails.vue";
+import PerformanceTaskEditor from "@/components/performance/PerformanceTaskEditor.vue";
 import { errorMessage } from "@/utils/errors";
 
 const ExpenseClaimDialog = defineAsyncComponent(
@@ -53,6 +56,7 @@ const approvalDoctypes = [
 	"Expense Claim",
 	"Shift Request",
 	"Attendance Request",
+	"Employee Checkin Correction Request",
 ];
 const isApprovalRecord = computed(() => approvalDoctypes.includes(doctype.value));
 // Mirror of SIGNABLE_DOCTYPES in hrms/integrations/esignature.py: only these
@@ -138,6 +142,18 @@ const isOwnExpense = computed(
 		values.value.employee === session.employee.name,
 );
 const isHROwnedExpenseView = computed(() => isExpenseClaim.value && session.isHR && !isOwnExpense.value);
+const isOwnAppraisal = computed(
+	() => doctype.value === "Appraisal" && !session.isHR && values.value.employee === session.employee?.name,
+);
+const isAssignedFeedbackRecord = computed(
+	() => doctype.value === "Employee Performance Feedback" && !session.isHR && values.value.reviewer === session.employee?.name,
+);
+const isSelfAppraisal = computed(
+	() => isOwnAppraisal.value && record.value?.docstatus === 0 && Number(values.value.self_score || 0) === 0,
+);
+const isAssignedFeedback = computed(() => isAssignedFeedbackRecord.value && record.value?.docstatus === 0);
+const isOwnPerformanceRecord = computed(() => isOwnAppraisal.value || isAssignedFeedbackRecord.value);
+const isPerformanceTask = computed(() => isSelfAppraisal.value || isAssignedFeedback.value);
 
 const recordContext = computed(() => ({ ...values.value, name: record.value?.name }));
 
@@ -174,11 +190,17 @@ const sections = computed(() => {
 	);
 });
 
-// A submitted or cancelled document cannot be saved through save_area_doc, and a
-// caller without write permission must not be offered an Edit button at all.
+// Shift Assignments allow status and end_date changes after submission.
 const canEdit = computed(
-	() => !!record.value && record.value.docstatus === 0 && record.value.permissions?.write,
+	() =>
+		!!record.value &&
+		!isOwnPerformanceRecord.value &&
+		record.value.permissions?.write &&
+		(record.value.docstatus === 0 ||
+			(doctype.value === "Shift Assignment" && record.value.docstatus === 1)),
 );
+const dialogEditableDoctypes = ["Appraisal", "Shift Assignment"];
+const hasResourceEditor = computed(() => dialogEditableDoctypes.includes(doctype.value));
 
 const deskUrl = computed(() => {
 	if (!doctype.value || !record.value) return null;
@@ -187,6 +209,12 @@ const deskUrl = computed(() => {
 });
 
 const expenseClaimDialog = ref(null);
+const resourceEditorOpen = ref(false);
+
+async function onResourceEditorSaved() {
+	await recordResource.reload();
+	toast.success(doctype.value === "Appraisal" ? __("Evaluation saved") : __("Saved"));
+}
 
 const campaignMethod = createResource({ url: "frappe.client.run_doc_method" });
 const campaignResults = ref(null);
@@ -356,7 +384,7 @@ watch(
 								{ label: record.name },
 							]
 							: [
-								{ label: isApprovalRecord ? __('My Space') : __('HR'), route: { name: isApprovalRecord ? 'Home' : 'HR' } },
+								{ label: isApprovalRecord || isOwnPerformanceRecord ? __('My Space') : __('HR'), route: { name: isApprovalRecord || isOwnPerformanceRecord ? 'Home' : 'HR' } },
 								...(isApprovalRecord ? [{ label: __('My Approvals'), route: { name: 'Approvals', params: { tab: 'pending' } } }] : []),
 								{ label: heroTitle },
 							]"
@@ -364,11 +392,25 @@ watch(
 				</div>
 			</template>
 			<Button
-				v-if="deskUrl && !isApprovalRecord"
+				v-if="deskUrl && !isApprovalRecord && !hasResourceEditor && !isOwnPerformanceRecord"
 				:link="deskUrl"
 				variant="solid"
 			>
 				{{ __("Edit") }}
+			</Button>
+			<PerformanceTaskEditor
+				v-if="record && isPerformanceTask"
+				:doctype="doctype"
+				:record="record"
+				:values="values"
+				@saved="recordResource.reload()"
+			/>
+			<Button
+				v-if="hasResourceEditor && canEdit"
+				variant="solid"
+				@click="resourceEditorOpen = true"
+			>
+				{{ doctype === 'Appraisal' ? __("Edit evaluation") : __("Edit") }}
 			</Button>
 			<Button
 				v-if="canManageFeedbackCampaign && values.status === 'Draft'"
@@ -527,6 +569,11 @@ watch(
 				:reload="refreshExpenseClaim"
 				@edit-expense-claim="onEditExpenseClaim"
 			/>
+			<AppraisalWorkflowActions
+				v-if="!bespokePage && doctype === 'Appraisal'"
+				:record="record"
+				:reload="() => recordResource.reload()"
+			/>
 			<ExpenseClaimApprovalDetail
 				v-if="!bespokePage && doctype === 'Expense Claim' && !isOwnExpense"
 				:key="record.name"
@@ -662,6 +709,13 @@ watch(
 			ref="expenseClaimDialog"
 			v-if="doctype === 'Expense Claim'"
 			@submitted="onExpenseClaimSubmitted"
+		/>
+		<ResourceFormDialog
+			v-if="hasResourceEditor && record && resourceEditorOpen"
+			v-model="resourceEditorOpen"
+			:doctype="doctype"
+			:name="record.name"
+			@submitted="onResourceEditorSaved"
 		/>
 	</BPage>
 </template>

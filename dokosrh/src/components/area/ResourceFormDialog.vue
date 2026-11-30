@@ -8,6 +8,8 @@ import {
 } from "frappe-ui";
 import { Plus, Trash2 } from "lucide-vue-next";
 import ProfileFieldControl from "@/components/profile/ProfileFieldControl.vue";
+import { errorMessage } from "@/utils/errors";
+import { resourceLoadState } from "@/utils/resourceLoadState";
 
 
 const open = defineModel({
@@ -101,6 +103,15 @@ const form = reactive({});
 const childForms = reactive({});
 
 const error = ref("");
+const schemaError = ref("");
+const schemaReady = ref(false);
+const schemaState = computed(() => resourceLoadState({
+	loading: schema.loading,
+	error: schemaError.value,
+	loaded: schemaReady.value,
+	hasData: !!schema.data,
+}));
+let schemaRequest = 0;
 const fileUploading = ref(false);
 const fileInput = ref(null);
 
@@ -120,10 +131,16 @@ const scalarFields = computed(() =>
 
 const childTables = computed(() =>
 	(schema.data?.child_tables || []).filter(
-		(table) =>
-			table.fieldname in (props.childTableVisibility || {})
+		(table) => {
+			if (props.doctype === "Appraisal") {
+				const manualGoals = !!Number(form.rate_goals_manually);
+				if (table.fieldname === "goals") return manualGoals;
+				if (table.fieldname === "appraisal_kra") return !manualGoals;
+			}
+			return table.fieldname in (props.childTableVisibility || {})
 				? props.childTableVisibility[table.fieldname]
-				: !(props.doctype === "Expense Claim Type" && table.fieldname === "accounts"),
+				: !(props.doctype === "Expense Claim Type" && table.fieldname === "accounts");
+		},
 	)
 );
 
@@ -159,7 +176,8 @@ const displayFields = computed(() =>
 			if (!(field.fieldname in props.fieldVisibility))
 				return true;
 
-			return props.fieldVisibility[field.fieldname];
+			const visibility = props.fieldVisibility[field.fieldname];
+			return typeof visibility === "function" ? visibility(form) : visibility;
 		})
 		.map((field) => {
 			const forcedReadOnly =
@@ -167,6 +185,9 @@ const displayFields = computed(() =>
 
 			return {
 				...field,
+				reqd: Boolean(
+					field.reqd || (field.mandatory_depends_on === "eval:doc.half_day" && form.half_day),
+				),
 				read_only:
 					props.readonly ||
 					forcedReadOnly ||
@@ -288,22 +309,17 @@ async function onFileChange(event) {
 /*
  * Load schema every time dialog opens OR doctype changes.
  */
-watch(
-	[
-		open,
-		() => props.doctype,
-	],
-
-	async ([isOpen, doctype]) => {
-		if (!isOpen || !doctype)
-			return;
-
-		error.value = "";
-
-		await schema.fetch({
-			doctype,
-			name: props.name || undefined,
-		});
+async function loadSchema() {
+	const request = ++schemaRequest;
+	const doctype = props.doctype;
+	if (!open.value || !doctype) return;
+	schemaReady.value = false;
+	schemaError.value = "";
+	error.value = "";
+	schema.data = null;
+	try {
+		await schema.fetch({ doctype, name: props.name || undefined });
+		if (request !== schemaRequest) return;
 
 		for (const k of Object.keys(form))
 			delete form[k];
@@ -338,11 +354,19 @@ watch(
 					...r,
 				}));
 		}
-	},
-	{
-		immediate: true,
+		schemaReady.value = true;
+	} catch (e) {
+		if (request === schemaRequest) {
+			schema.data = null;
+			schemaError.value = errorMessage(e) || __("Could not load this form. Please try again.");
+		}
 	}
-);
+}
+
+watch([open, () => props.doctype], ([isOpen]) => {
+	if (isOpen) loadSchema();
+	else schemaRequest++;
+}, { immediate: true });
 
 
 function blankRow(table) {
@@ -372,6 +396,14 @@ function removeRow(table, idx) {
 
 async function save() {
 	error.value = "";
+	if (!schemaReady.value || !schema.data) {
+		error.value = __("The form is not ready. Please reload it before saving.");
+		return;
+	}
+	if (props.doctype === "Leave Application" && form.half_day && !form.half_day_type) {
+		error.value = __("Half Day Type is required");
+		return;
+	}
 
 	if (
 		attachField.value &&
@@ -457,11 +489,17 @@ async function save() {
 
 		<template #default>
 
-			<div v-if="schema.loading" class="py-8 text-center text-ink-gray-5">
+			<div v-if="schemaState === 'loading'" class="py-8 text-center text-ink-gray-5">
 				{{ __("Loading…") }}
 			</div>
+			<div v-else-if="schemaState === 'error'" class="space-y-3 py-6">
+				<ErrorMessage :message="schemaError" />
+				<div class="flex justify-center">
+					<Button :loading="schema.loading" @click="loadSchema">{{ __("Try again") }}</Button>
+				</div>
+			</div>
 
-			<div v-else class="space-y-6">
+			<div v-else-if="schemaState === 'ready'" class="space-y-6">
 
 				<!-- Champs du document -->
 				<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -637,9 +675,9 @@ async function save() {
 				</Button>
 
 
-				<Button v-if="!readonly" variant="solid" :loading="saveDoc.loading ||
+				<Button v-if="!readonly && !schemaError" variant="solid" :loading="saveDoc.loading ||
 					fileUploading
-					" :disabled="fileUploading" @click="save">
+					" :disabled="!schemaReady || schema.loading || fileUploading" @click="save">
 					{{ isEdit ? __("Save") : __("Create") }}
 				</Button>
 

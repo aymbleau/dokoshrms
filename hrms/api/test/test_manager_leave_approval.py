@@ -30,7 +30,7 @@ from frappe.exceptions import PermissionError as FrappePermissionError
 
 from hrms.api.dokosrh import approve_request, get_approvals_inbox, reject_request
 from hrms.hr.doctype.leave_application.test_leave_application import make_allocation_record
-from hrms.tests.test_roster import create_employee_for_user, make_user_with_roles
+from hrms.api.test._manager_approval_test_helpers import create_employee_for_user, make_user_with_roles
 from hrms.tests.utils import HRMSTestSuite
 
 LEAVE_TYPE = "_Test Leave Type"
@@ -45,7 +45,7 @@ REQUEST_APPROVER = "Administrator"
 MANAGER_FORBIDDEN_PTYPES = ("create", "cancel", "amend", "delete", "share", "report", "print", "email")
 
 
-class TestFE15ManagerApproval(HRMSTestSuite):
+class TestManagerLeaveApproval(HRMSTestSuite):
 	"""FE-15: approve_request()/reject_request() must let a Manager decide a
 	report's Leave Application through the native doc.submit(), while leaving the
 	hierarchical scope guard in charge of everything outside that subtree.
@@ -207,7 +207,11 @@ class TestFE15ManagerApproval(HRMSTestSuite):
 		frappe.get_doc("Leave Application", name).db_set("leave_approver", self.manager_user)
 
 		frappe.set_user(self.manager_user)
-		names = {item["name"] for item in get_approvals_inbox() if item.get("doctype") == "Leave Application"}
+		names = {
+			item["name"]
+			for item in get_approvals_inbox()["items"]
+			if item.get("doctype") == "Leave Application"
+		}
 
 		self.assertIn(name, names)
 

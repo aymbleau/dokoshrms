@@ -16,7 +16,10 @@ const props = defineProps({
 
 // Grids get unreadable past a handful of columns; keep the ones a reader scans.
 const MAX_COLUMNS = 6;
-const columns = computed(() => (props.table.columns || []).slice(0, MAX_COLUMNS));
+const columns = computed(() => {
+	const limit = props.table.child_doctype === "Timesheet Detail" ? 7 : MAX_COLUMNS;
+	return (props.table.columns || []).slice(0, limit);
+});
 const rows = computed(() => props.table.rows || []);
 </script>
 

@@ -5,7 +5,8 @@
 
 French law (article L6315-1) entitles every employee to a career-development
 interview at least once every two years. The clock starts at the date of joining
-and restarts at each professional-development appraisal actually held.
+and restarts at each Professional Review actually held. Older records stored as
+Professional Development Appraisals remain part of the history.
 """
 
 import frappe
@@ -24,7 +25,8 @@ def execute(filters: Filters | None = None) -> tuple:
 	if not employees:
 		return get_columns(), [], None, None, get_report_summary([])
 
-	last_reviews = get_last_professional_reviews(list(employees))
+	as_of = getdate(filters.get("as_of") or today())
+	last_reviews = get_last_professional_reviews(list(employees), as_of)
 	data = build_rows(employees, last_reviews, filters)
 
 	return get_columns(), data, None, None, get_report_summary(data)
@@ -73,18 +75,35 @@ def get_employees(filters: Filters) -> dict[str, frappe._dict]:
 	if filters.get("employee"):
 		conditions["name"] = filters.get("employee")
 
-	rows = frappe.get_all(
+	rows = frappe.get_list(
 		"Employee",
 		filters=conditions,
-		fields=["name", "employee_name", "department", "date_of_joining"],
+		fields=["name", "employee_name", "company", "department", "date_of_joining"],
 		order_by="employee_name asc",
 	)
 	return {row.name: row for row in rows}
 
 
-def get_last_professional_reviews(employees: list[str]) -> dict[str, str]:
-	"""Most recent submitted professional-development appraisal per employee."""
-	rows = frappe.get_all(
+def get_last_professional_reviews(
+	employees: list[str], as_of=None
+) -> dict[str, str]:
+	"""Most recent held review per employee, including legacy appraisal records."""
+	if not employees:
+		return {}
+
+	as_of = getdate(as_of or today())
+	last = {}
+	reviews = frappe.get_list(
+		"Professional Review",
+		filters={"employee": ("in", employees), "review_date": ("<=", as_of)},
+		fields=["employee", "review_date"],
+		order_by="employee asc, review_date desc",
+	)
+	for review in reviews:
+		last.setdefault(review.employee, review.review_date)
+
+	# Keep reviews created before the dedicated DocType was introduced in the due-date history.
+	legacy_reviews = frappe.get_list(
 		"Appraisal",
 		filters={
 			"employee": ("in", employees),
@@ -92,14 +111,15 @@ def get_last_professional_reviews(employees: list[str]) -> dict[str, str]:
 			"docstatus": 1,
 		},
 		fields=["employee", "end_date", "modified"],
-		order_by="employee asc, modified desc",
+		order_by="employee asc, end_date desc, modified desc",
 	)
+	for review in legacy_reviews:
+		review_date = getdate(review.end_date or review.modified)
+		if review_date <= as_of and (
+			review.employee not in last or review_date > getdate(last[review.employee])
+		):
+			last[review.employee] = review_date
 
-	last = {}
-	for row in rows:
-		# Rows arrive newest-first per employee, so the first one wins.
-		if row.employee not in last:
-			last[row.employee] = row.end_date or getdate(row.modified)
 	return last
 
 
@@ -134,6 +154,7 @@ def build_rows(
 			{
 				"employee": name,
 				"employee_name": employee.employee_name,
+				"company": employee.company,
 				"department": employee.department,
 				"date_of_joining": employee.date_of_joining,
 				"last_review_date": last_review,

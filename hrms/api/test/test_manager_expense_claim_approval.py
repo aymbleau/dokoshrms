@@ -48,7 +48,7 @@ from frappe.exceptions import PermissionError as FrappePermissionError
 from frappe.tests.utils import FrappeTestCase
 
 from hrms.api.dokosrh import approve_request, create_expense_claim_ex, reject_request
-from hrms.tests.test_fe12_expense_claims import _employee, _line, _user, company_name
+from hrms.api.test._expense_claim_test_helpers import _employee, _line, _user, company_name
 from hrms.tests.test_utils import ensure_expense_claim_setup
 
 PNG = base64.b64decode(
@@ -91,7 +91,7 @@ def _under(manager: str, email: str, roles=("Employee",)) -> str:
 	return employee
 
 
-class TestFE16ManagerExpenseApproval(FrappeTestCase):
+class TestManagerExpenseClaimApproval(FrappeTestCase):
 	"""FE-16: a Manager may decide a team member's Expense Claim, and nothing more."""
 
 	@classmethod
@@ -107,8 +107,10 @@ class TestFE16ManagerExpenseApproval(FrappeTestCase):
 		cls.manager_employee = _employee(cls.manager_user, ("Employee", "Manager"))
 		# Actually below the manager: this is the reports_to subtree the guard allows.
 		cls.report_employee = _under(cls.manager_employee, cls.report_user)
+		frappe.db.set_value("Employee", cls.report_employee, "expense_approver", cls.manager_user)
 		# Same company, no reports_to link: outside the manager's subtree.
 		cls.outsider_employee = _employee(cls.outsider_user)
+		frappe.db.set_value("Employee", cls.outsider_employee, "expense_approver", OUT_OF_SCOPE_APPROVER)
 
 		_user(OUT_OF_SCOPE_APPROVER, ("Employee", "HR User"))
 		cls.hr_users = {

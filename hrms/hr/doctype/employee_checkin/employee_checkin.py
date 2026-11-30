@@ -76,6 +76,8 @@ class EmployeeCheckin(Document):
 			)
 
 	def validate_time_change(self):
+		if self.flags.get("approved_correction_request"):
+			return
 		if self.attendance and self.has_value_changed("time"):
 			frappe.throw(
 				title=_("Cannot Modify Time"),
@@ -83,6 +85,15 @@ class EmployeeCheckin(Document):
 					"An attendance record is linked to this checkin. Please cancel the attendance before modifying time."
 				),
 			)
+
+	def on_trash(self):
+		"""Prevent deletion while this check-in is linked to an attendance record."""
+		if self.attendance:
+			message = _(
+				"Cannot delete this check-in because it is linked to Attendance {0}. "
+				"Cancel the attendance first."
+			).format(frappe.bold(self.attendance))
+			frappe.throw(message, title=_("Cannot Delete Check-in"))
 
 	@frappe.whitelist()
 	def set_geolocation(self):
@@ -120,6 +131,8 @@ class EmployeeCheckin(Document):
 			self.overtime_type = shift_actual_timings.overtime_type or None
 
 	def validate_distance_from_shift_location(self):
+		if self.flags.get("approved_correction_request"):
+			return
 		if not frappe.db.get_single_value("HR Settings", "allow_geolocation_tracking"):
 			return
 

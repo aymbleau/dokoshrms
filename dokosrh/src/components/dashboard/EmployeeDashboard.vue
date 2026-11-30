@@ -5,10 +5,11 @@ import { Button, toast } from "frappe-ui";
 import { Calendar, CreditCard, BookOpen, User, FolderOpen, LogIn, LogOut } from "lucide-vue-next";
 import { session } from "@/data/session";
 import { dashboard } from "@/data/dashboard";
-import { checkin, checkinStatus } from "@/data/attendance";
+import { checkin, checkinStatus, submitCheckin } from "@/data/attendance";
 import AppErrorState from "@/components/AppErrorState.vue";
 import SectionCard from "@/components/SectionCard.vue";
 import EmployeePlanning from "@/components/planning/EmployeePlanning.vue";
+import AttendanceCalendar from "@/components/attendance/AttendanceCalendar.vue";
 
 const router = useRouter();
 const planningRef = ref(null);
@@ -25,6 +26,7 @@ const quickActions = computed(() => {
 	const actions = [
 		{ label: __("My profile"), icon: User, to: { name: "MyProfile" } },
 		{ label: __("Request leave"), icon: Calendar, to: { name: "MyLeave" } },
+		{ label: __("My attendance"), icon: Calendar, to: { name: "MyAttendance" } },
 		{ label: __("New expense"), icon: CreditCard, to: { name: "MyExpenses" } },
 		{ label: __("My documents"), icon: FolderOpen, to: { name: "MyDocuments" } },
 		{ label: __("My Training"), icon: BookOpen, to: { name: "MyTraining" } },
@@ -41,12 +43,16 @@ const quickActions = computed(() => {
 
 async function punch() {
 	try {
-		await checkin.submit({ log_type: nextLog.value });
+		await submitCheckin(nextLog.value);
 		toast.success(nextLog.value === "IN" ? __("Checked in") : __("Checked out"));
 		checkinStatus.reload();
 		planningRef.value?.reload();
-	} catch {
-		toast.error(checkin.error?.messages?.[0] || __("Check-in failed"));
+	} catch (error) {
+		toast.error(
+			error?.name === "GeolocationError"
+				? error.message
+				: checkin.error?.messages?.[0] || __("Check-in failed"),
+		);
 	}
 }
 </script>
@@ -98,6 +104,17 @@ async function punch() {
 					</Button>
 				</div>
 			</SectionCard>
+
+			<!-- Planning (Leaves + Shifts) -->
+			<section v-if="session.employee?.name" class="mb-6">
+				<div class="mb-2 flex items-center justify-between gap-2">
+					<h2 class="text-base font-medium text-ink-gray-9">{{ __("My attendance") }}</h2>
+					<Button variant="ghost" @click="router.push({ name: 'MyAttendance' })">
+						{{ __("Attendance details") }}
+					</Button>
+				</div>
+				<AttendanceCalendar />
+			</section>
 
 			<!-- Planning (Leaves + Shifts) -->
 			<EmployeePlanning ref="planningRef" />

@@ -171,7 +171,7 @@ function evaluateTraining(event) {
 				</div>
 			</BHeader>
 
-			<Tabs class="min-w-0 overflow-x-auto border-b border-outline-gray-1" :aria-label="__('Training views')">
+			<Tabs :model-value="currentTab" class="min-w-0 overflow-x-auto border-b border-outline-gray-1" :aria-label="__('Training views')">
 				<TabList variant="underline">
 					<TabTrigger
 						v-for="view in trainingViews"

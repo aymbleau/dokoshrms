@@ -2,6 +2,16 @@
 // tabs; appraisal cycles/templates, KRAs and feedback criteria live behind the
 // Setup gear. Summary from get_performance_summary.
 import { createResource } from "frappe-ui";
+import { session } from "@/data/session";
+
+function localDate() {
+	const now = new Date();
+	return new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
+}
+
+function queryValue(value) {
+	return Array.isArray(value) ? value[0] : value;
+}
 
 const performanceSummary = createResource({ url: "hrms.api.dokosrh.get_performance_summary" });
 
@@ -34,6 +44,7 @@ export const performanceArea = {
 				doctype: "Appraisal",
 				fields: ["name", "employee_name", "appraisal_cycle", "department", "total_score"],
 				orderBy: "creation desc",
+				statusField: "docstatus",
 				newLabel: __("New appraisal"),
 				dialogProps: {
 					title: __("New evaluation"),
@@ -42,22 +53,18 @@ export const performanceArea = {
 						naming_series: false, employee_name: false, department: false, designation: false,
 						employee_image: false, start_date: false, end_date: false, final_score: false,
 						appraisal_template: true, rate_goals_manually: false, appraisal_kra: false,
-						goal_score_percentage: false, goals: false, remarks: false, total_score: false,
-						feedback_html: false, avg_feedback_score: false, self_ratings: false,
-						self_score: false, reflections: false, amended_from: false,
+						goal_score_percentage: false, total_score: false,
+						feedback_html: false, avg_feedback_score: false, self_score: false,
+						amended_from: false,
 					},
 					fieldFilters: { employee: { status: "Active" } },
-					childTableVisibility: {
-						appraisal_kra: false,
-						goals: false,
-						self_ratings: false,
-					},
 				},
 				columns: [
 					{ key: "employee_name", label: __("Employee") },
 					{ key: "appraisal_cycle", label: __("Cycle") },
 					{ key: "department", label: __("Department") },
 					{ key: "total_score", label: __("Score"), type: "number" },
+					{ key: "docstatus", label: __("Status") },
 				],
 			},
 		},
@@ -142,34 +149,41 @@ export const performanceArea = {
 			label: __("Professional Reviews"),
 			icon: "lucide-file-text",
 			config: {
-				doctype: "Appraisal",
-				fields: ["name", "employee_name", "department", "appraisal_cycle", "end_date"],
-				filters: { appraisal_type: "Professional Development" },
+				doctype: "Professional Review",
+				fields: [
+					"name",
+					"employee",
+					"employee_name",
+					"company",
+					"department",
+					"review_date",
+					"interviewer",
+				],
 				orderBy: "creation desc",
 				newLabel: __("New professional review"),
 				dialogProps: {
 					title: __("New professional review"),
-					defaults: { appraisal_type: "Professional Development" },
+					defaults: (query) => ({
+						review_date: localDate(),
+						...(queryValue(query.employee) && { employee: queryValue(query.employee) }),
+						...(session.employee?.name && { interviewer: session.employee.name }),
+					}),
 					fieldVisibility: {
-						naming_series: false, appraisal_type: false, employee_name: false, department: false,
-						designation: false, employee_image: false, final_score: false, rate_goals_manually: false,
-						appraisal_template: true, appraisal_kra: false, goal_score_percentage: false,
-						goals: false, remarks: false, total_score: false, feedback_html: false,
-						avg_feedback_score: false, self_ratings: false, self_score: false,
-						reflections: false, amended_from: false,
+						employee_name: false,
+						company: false,
+						department: false,
 					},
-					fieldFilters: { employee: { status: "Active" } },
-					childTableVisibility: {
-						appraisal_kra: false,
-						goals: false,
-						self_ratings: false,
+					fieldFilters: {
+						employee: { status: "Active" },
+						interviewer: { status: "Active" },
 					},
 				},
 				columns: [
 					{ key: "employee_name", label: __("Employee") },
+					{ key: "company", label: __("Company") },
 					{ key: "department", label: __("Department") },
-					{ key: "appraisal_cycle", label: __("Cycle") },
-					{ key: "end_date", label: __("Held On"), type: "date" },
+					{ key: "review_date", label: __("Professional Review Date"), type: "date" },
+					{ key: "interviewer", label: __("Interviewer") },
 				],
 			},
 		},

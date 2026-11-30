@@ -53,6 +53,7 @@ class Appraisal(Document, AppraisalMixin):
 	# end: auto-generated types
 
 	def validate(self):
+		self.validate_employee_edits()
 		self.set_kra_evaluation_method()
 
 		validate_active_employee(self.employee)
@@ -65,6 +66,56 @@ class Appraisal(Document, AppraisalMixin):
 		self.calculate_self_appraisal_score()
 		self.calculate_avg_feedback_score()
 		self.calculate_final_score()
+
+	def validate_employee_edits(self):
+		"""Let employees edit only their self-rating and reflection on their own appraisal."""
+		if frappe.session.user == "Administrator" or {"HR Manager", "HR User", "System Manager"} & set(
+			frappe.get_roles(frappe.session.user)
+		):
+			return
+
+		employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user, "status": "Active"})
+		if not employee or self.employee != employee:
+			frappe.throw(_("You can only update your own self-appraisal."), frappe.PermissionError)
+		previous = self.get_doc_before_save()
+		if not previous:
+			frappe.throw(_("Employees cannot create appraisals."), frappe.PermissionError)
+		if previous.self_score:
+			frappe.throw(_("A completed self-appraisal can no longer be changed."), frappe.PermissionError)
+
+		self_fields = {"self_ratings", "reflections"}
+		changed_fields = self.get_changed_employee_fields(previous)
+		if changed_fields - self_fields:
+			frappe.throw(
+				_("Employees may only update their self-ratings and reflections."),
+				frappe.PermissionError,
+			)
+		if "self_ratings" in changed_fields:
+			before = {row.name: (row.criteria, row.per_weightage) for row in previous.self_ratings}
+			after = {row.name: (row.criteria, row.per_weightage) for row in self.self_ratings}
+			if before != after:
+				frappe.throw(_("Self-appraisal criteria and weightings cannot be changed."), frappe.PermissionError)
+
+	def get_changed_employee_fields(self, previous) -> set[str]:
+		"""Compare child table contents instead of transient Document object identity."""
+		changed = set()
+		for field in self.meta.fields:
+			if not field.fieldname:
+				continue
+			before, after = previous.get(field.fieldname), self.get(field.fieldname)
+			if field.fieldtype == "Table":
+				before = self.get_child_table_values(before)
+				after = self.get_child_table_values(after)
+			if before != after:
+				changed.add(field.fieldname)
+		return changed
+
+	def get_child_table_values(self, rows) -> list[tuple]:
+		"""Build stable values for a child table, retaining row identity and fields."""
+		return [
+			(row.name, tuple(row.get(field.fieldname) for field in row.meta.fields if field.fieldname))
+			for row in rows or []
+		]
 
 	def validate_duplicate(self):
 		Appraisal = frappe.qb.DocType("Appraisal")
@@ -324,9 +375,32 @@ def get_feedback_history(employee: str, appraisal: str) -> dict:
 			"employee",
 			"total_score",
 			"name",
+			"feedback_campaign",
 		],
 		order_by="added_on desc",
 	)
+	if data.feedback_history:
+		campaigns = {row.feedback_campaign for row in data.feedback_history if row.feedback_campaign}
+		private_campaigns = (
+			set(
+				frappe.get_all(
+					"Feedback Campaign",
+					filters={
+						"name": ["in", campaigns],
+						"is_anonymous": 1,
+						"launched_on": ["is", "set"],
+					},
+					pluck="name",
+				)
+			)
+			if campaigns
+			else set()
+		)
+		data.feedback_history = [
+			row for row in data.feedback_history if row.feedback_campaign not in private_campaigns
+		]
+		for row in data.feedback_history:
+			row.pop("feedback_campaign", None)
 
 	# get percentage of reviews per rating
 	reviews_per_rating = []

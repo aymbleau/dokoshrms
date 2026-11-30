@@ -21,18 +21,13 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt, today
 
 from hrms.api.dokosrh import (
+	create_expense_claim,
 	create_expense_claim_ex,
 	get_expense_claim_lines,
 	update_expense_claim_ex,
 )
+from hrms.api.test._expense_claim_test_helpers import _employee, _line, _user, company_name
 from hrms.tests.test_utils import ensure_expense_claim_setup
-
-# Deliberately NOT imported from test_expense_claim: that module pulls in
-# erpnext.tests.utils, whose module-level bootstrap tries to build "_Test
-# Company" (no suffix) and fails on a site that only has the numbered ones.
-# _Test Company 3 is already fully bootstrapped here and is the same company
-# those tests use.
-company_name = "_Test Company 3"
 
 PNG = base64.b64decode(
 	"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
@@ -49,69 +44,7 @@ def _receipt(name="receipt.png", content=PNG):
 	return {"file_name": unique_name, "content": base64.b64encode(content + uuid4().bytes).decode()}
 
 
-def _line(amount=100, **kwargs):
-	line = {"expense_date": today(), "expense_type": "Travel", "amount": amount}
-	line.update(kwargs)
-	return line
-
-
-def _user(email, roles=("Employee",)):
-	"""Create or update the User behind an employee."""
-	if not frappe.db.exists("User", email):
-		frappe.get_doc(
-			{
-				"doctype": "User",
-				"email": email,
-				"first_name": email.split("@")[0],
-				"send_welcome_email": 0,
-				"roles": [{"role": r} for r in roles],
-			}
-		).insert(ignore_permissions=True)
-	else:
-		# Update roles if user already exists
-		user_doc = frappe.get_doc("User", email)
-		user_doc.set("roles", [{"role": r} for r in roles])
-		user_doc.save(ignore_permissions=True)
-	return email
-
-
-def _employee(email, roles=("Employee",)):
-	"""An active employee of _Test Company 3, created if absent.
-
-	Written out rather than imported from erpnext's test_employee: importing that
-	module executes erpnext.tests.utils' bootstrap, which tries to build
-	"_Test Company" (no numeric suffix) and fails on a site that only carries
-	the numbered ones. Same reason company_name is a literal above.
-
-	The User has to exist first -- Employee.user_id is a Link, so a dangling one
-	fails validation -- and the Employee role is what grants the ``if_owner``
-	permissions the endpoint relies on.
-	"""
-	_user(email, roles)
-
-	existing = frappe.db.get_value("Employee", {"user_id": email})
-	if existing:
-		return existing
-
-	if not frappe.db.exists("Gender", "Other"):
-		frappe.get_doc({"doctype": "Gender", "gender": "Other"}).insert(ignore_permissions=True)
-
-	doc = frappe.get_doc(
-		{
-			"doctype": "Employee",
-			"first_name": email,
-			"company": company_name,
-			"status": "Active",
-			"gender": "Other",
-			"date_of_birth": "1990-01-01",
-			"date_of_joining": "2015-01-01",
-			"user_id": email,
-		}
-	).insert(ignore_permissions=True)
-	return doc.name
-
-
-class TestFE12ExpenseClaimDraft(FrappeTestCase):
+class TestExpenseClaimDraft(FrappeTestCase):
 	"""A. Draft creation, B. receipts, C. draft editing."""
 
 	@classmethod
@@ -357,7 +290,7 @@ class TestFE12ExpenseClaimDraft(FrappeTestCase):
 		self.assertTrue(data["expenses"][0]["expense"])
 
 
-class TestFE12ExpenseClaimDeletion(FrappeTestCase):
+class TestExpenseClaimDeletion(FrappeTestCase):
 	"""D. Dropping a line, E. dropping the draft claim."""
 
 	@classmethod
@@ -473,7 +406,7 @@ class TestFE12ExpenseClaimDeletion(FrappeTestCase):
 		self.assertTrue(frappe.db.exists("Expense", expense_name), "a submitted Expense must survive")
 
 
-class TestFE12ExpenseClaimSubmit(FrappeTestCase):
+class TestExpenseClaimSubmission(FrappeTestCase):
 	"""F. The submit cascade, G. cancel, H. atomicity."""
 
 	@classmethod
@@ -641,9 +574,9 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 		before_expenses = frappe.db.count("Expense", {"employee": unique_employee})
 
 		# An invalid expense_approver makes Expense Claim.insert() throw, after
-		# every Expense (and File) of the request has already been written.
+		# the server has rejected a client-selected user outside the approver scope.
 		self.assertRaises(
-			frappe.LinkValidationError,
+			frappe.ValidationError,
 			create_expense_claim_ex,
 			expenses=[_line(100, receipt=_receipt())],
 			expense_approver="fe12.no.such.approver@expenseclaim.com",
@@ -659,6 +592,24 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 		self.assertFalse(
 			frappe.db.exists("Expense Claim", {"expense_approver": "fe12.no.such.approver@expenseclaim.com"})
 		)
+
+	def test_client_cannot_assign_an_existing_but_unconfigured_approver(self):
+		"""A valid User link outside the employee's configured approvers is refused."""
+		unauthorized = _user("fe12.unconfigured.approver@expenseclaim.com")
+		with self.assertRaises(frappe.ValidationError):
+			create_expense_claim_ex(expenses=[_line(100, receipt=_receipt())], expense_approver=unauthorized)
+		with self.assertRaises(frappe.ValidationError):
+			create_expense_claim(expenses=[_line(100)], expense_approver=unauthorized)
+
+	def test_legacy_creation_uses_the_server_configured_approver(self):
+		"""The older API also derives its approver from the employee configuration."""
+		name = create_expense_claim(expenses=[_line(100)])
+		self.assertEqual(frappe.db.get_value("Expense Claim", name, "expense_approver"), self.user)
+
+	def test_fe12_creation_uses_the_server_configured_approver(self):
+		"""A legitimate submission without an explicit field uses the employee default."""
+		result = create_expense_claim_ex(expenses=[_line(100, receipt=_receipt())])
+		self.assertEqual(frappe.db.get_value("Expense Claim", result["name"], "expense_approver"), self.user)
 
 	def test_submit_fails_when_no_receipt_on_any_line(self):
 		"""Receipt validation: submit must fail when no line has a receipt."""
@@ -744,7 +695,7 @@ class TestFE12ExpenseClaimSubmit(FrappeTestCase):
 		self.assertIn("receipt", str(ctx.exception).lower())
 
 
-class TestFE12ExpenseClaimSecurity(FrappeTestCase):
+class TestExpenseClaimSecurity(FrappeTestCase):
 	"""I. IDOR and payload integrity, J. permissions."""
 
 	@classmethod

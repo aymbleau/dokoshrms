@@ -7,6 +7,7 @@ from frappe.model.document import Document
 from frappe.utils import flt, get_link_to_form
 
 from hrms.hr.doctype.appraisal_cycle.appraisal_cycle import validate_active_appraisal_cycle
+from hrms.hr.doctype.feedback_campaign.privacy import anonymize_feedback_dict, is_anonymous_feedback
 from hrms.hr.utils import validate_active_employee
 from hrms.mixins.appraisal import AppraisalMixin
 
@@ -42,13 +43,52 @@ class EmployeePerformanceFeedback(Document, AppraisalMixin):
 		user: DF.Link | None
 	# end: auto-generated types
 
+	def as_dict(self, *args, **kwargs):
+		"""Remove reviewer identifiers whenever this response belongs to an anonymous round."""
+		data = super().as_dict(*args, **kwargs)
+		return anonymize_feedback_dict(data) if is_anonymous_feedback(self) else data
+
 	def validate(self):
+		self.validate_reviewer_edits()
 		validate_active_appraisal_cycle(self.appraisal_cycle)
 
 		self.validate_employee()
 		self.validate_appraisal()
 		self.validate_total_weightage("feedback_ratings", "Feedback Ratings")
 		self.set_total_score()
+
+	def validate_reviewer_edits(self):
+		"""Keep an employee's feedback tied to the reviewer and campaign assignment."""
+		if frappe.session.user == "Administrator" or {"HR Manager", "HR User", "System Manager"} & set(
+			frappe.get_roles(frappe.session.user)
+		):
+			return
+
+		reviewer = frappe.db.get_value("Employee", {"user_id": frappe.session.user, "status": "Active"})
+		previous = self.get_doc_before_save()
+		if not reviewer or not previous or previous.reviewer != reviewer:
+			frappe.throw(_("You can only update feedback assigned to you."), frappe.PermissionError)
+
+		protected_fields = {
+			"employee", "reviewer", "appraisal", "appraisal_cycle", "feedback_campaign",
+			"reviewer_relationship", "company", "department", "designation", "added_on",
+		}
+		if any(previous.get(fieldname) != self.get(fieldname) for fieldname in protected_fields):
+			frappe.throw(_("The assignment details of feedback cannot be changed."), frappe.PermissionError)
+
+		editable_fields = {"feedback", "feedback_ratings"}
+		changed_fields = {
+			field.fieldname
+			for field in self.meta.fields
+			if field.fieldname and previous.get(field.fieldname) != self.get(field.fieldname)
+		}
+		if changed_fields - editable_fields:
+			frappe.throw(_("Reviewers may only update their feedback and ratings."), frappe.PermissionError)
+		if "feedback_ratings" in changed_fields:
+			before = {row.name: (row.criteria, row.per_weightage) for row in previous.feedback_ratings}
+			after = {row.name: (row.criteria, row.per_weightage) for row in self.feedback_ratings}
+			if before != after:
+				frappe.throw(_("Feedback criteria and weightings cannot be changed."), frappe.PermissionError)
 
 	def on_submit(self):
 		self.update_avg_feedback_score_in_appraisal()

@@ -25,7 +25,7 @@ onMounted(() => {
 });
 
 async function move(employee, newParent) {
-	if (!employee || employee === newParent) return;
+	if (!employee || employee === newParent) return false;
 	try {
 		await setReportsTo.submit({ employee, reports_to: newParent || "" });
 		toast.success(__("Reporting line updated"));
@@ -33,8 +33,10 @@ async function move(employee, newParent) {
 		// each backed by its own lazy resource, reflect the move.
 		orgRoots.reload();
 		reloadKey.value++;
+		return true;
 	} catch (e) {
 		toast.error(setReportsTo.error?.messages?.[0] || __("Could not move employee"));
+		return false;
 	} finally {
 		draggingId.value = null;
 	}

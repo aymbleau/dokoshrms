@@ -54,17 +54,33 @@ const props = defineProps({
 const search = ref("");
 
 const typeFilter = ref("all");
+const categoryLabels = {
+	leave_applications: __("Leave Applications"),
+	expense_claims: __("Expense Claims"),
+	shift_requests: __("Shift Requests"),
+	attendance_requests: __("Attendance Requests"),
+	training_requests: __("Training Requests"),
+	checkin_correction_requests: __("Check-in correction requests"),
+	leave_application_history: __("Leave Application History"),
+	expense_claim_history: __("Expense Claim History"),
+};
+const failedCategories = computed(() =>
+	(approvalsInbox.data?.failed_categories || []).map((category) => categoryLabels[category] || category),
+);
 
 const typeOptions = computed(() => [
 	{ label: __("All Approvals"), value: "all" },
 	...(session.isHR ||
 	session.roles.includes("Expense Approver") ||
-	(approvalsInbox.data || []).some((row) => row.doctype === "Expense Claim")
+	allRows.value.some((row) => row.doctype === "Expense Claim")
 		? [{ label: __("Expense Claims"), value: "Expense Claim" }]
 		: []),
 	{ label: __("Leave Applications"), value: "Leave Application" },
-	...((approvalsInbox.data || []).some((row) => row.doctype === "Training Request")
+	...(allRows.value.some((row) => row.doctype === "Training Request")
 		? [{ label: __("Training Requests"), value: "Training Request" }]
+		: []),
+	...((approvalsInbox.data || []).some((row) => row.doctype === "Employee Checkin Correction Request")
+		? [{ label: __("Check-in Corrections"), value: "Employee Checkin Correction Request" }]
 		: []),
 ]);
 
@@ -100,7 +116,7 @@ const statusOptions = computed(() =>
 			],
 );
 
-const allRows = computed(() => approvalsInbox.data || []);
+const allRows = computed(() => approvalsInbox.data?.items || []);
 
 const scopedRows = computed(() =>
 	allRows.value.filter((row) => {
@@ -128,6 +144,7 @@ function decisionOf(row) {
 }
 
 function periodOf(row) {
+	if (row.requested_time) return formatDate(row.requested_time);
 	if (row.from_date) return formatDateRange(row.from_date, row.to_date);
 	if (row.posting_date) return formatDate(row.posting_date);
 	return row.creation ? formatDate(row.creation) : "";
@@ -332,6 +349,14 @@ async function decide(row, approve) {
 					: __("{0} records shown", [filteredRows.length])
 			}}
 		</p>
+		<div
+			v-if="failedCategories.length"
+			role="alert"
+			class="rounded-5 border border-orange-300 bg-orange-50 px-4 py-3 text-sm text-ink-gray-8"
+		>
+			<p>{{ __("The inbox may be incomplete because some approval requests could not be loaded.") }}</p>
+			<p class="mt-1">{{ __("Categories with errors: {0}", [failedCategories.join(", ")]) }}</p>
+		</div>
 
 		<div
 			v-if="approvalsInbox.loading && !allRows.length"
@@ -353,10 +378,12 @@ async function decide(row, approve) {
 
 		<AppEmptyState
 			v-else-if="!filteredRows.length"
-			:icon="view === 'pending' ? 'lucide-inbox' : 'lucide-history'"
-			:title="view === 'pending' ? __('All caught up') : __('No history yet')"
+			:icon="failedCategories.length ? 'lucide-circle-alert' : view === 'pending' ? 'lucide-inbox' : 'lucide-history'"
+			:title="failedCategories.length ? __('Approvals could not be fully loaded') : view === 'pending' ? __('All caught up') : __('No history yet')"
 			:description="
-				view === 'pending'
+				failedCategories.length
+					? __('The available results are incomplete. Try reloading the inbox.')
+					: view === 'pending'
 					? __('Nothing is waiting for your approval.')
 					: __('No decided requests match this view.')
 			"
