@@ -5121,6 +5121,7 @@ def get_job_openings(
 	limit_start: int = 0,
 	limit_page_length: int = 20,
 ) -> list[dict]:
+	_assert_hr_area()
 	if not filters:
 		filters = {}
 
@@ -5534,6 +5535,7 @@ def get_training_catalogue(search: str | None = None) -> dict:
 @frappe.whitelist()
 def get_training_program_detail(training_program: str) -> dict:
 	"""Return the employee-facing details of a training programme."""
+	_require_employee()
 	program = frappe.db.get_value(
 		"Training Program",
 		training_program,
