@@ -41,8 +41,8 @@ class FakePayfit:
 					payload["endDate"]["date"],
 					contract=payload["contractId"],
 					type_=payload["type"],
-					startMoment=payload["startDate"]["moment"],
-					endMoment=payload["endDate"]["moment"],
+					start_moment=payload["startDate"]["moment"],
+					end_moment=payload["endDate"]["moment"],
 				)
 			)
 			return mock_response({"id": absence_id}, status_code=201)
