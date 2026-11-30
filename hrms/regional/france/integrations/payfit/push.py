@@ -81,6 +81,9 @@ def on_leave_cancel(doc, method=None):
 	if not sync:
 		return
 	if sync.origin != "Dokos":
+		# without an active synchronisation, PayFit can no longer cancel it for us
+		if not is_pull_active(doc.company):
+			return
 		frappe.throw(
 			_(
 				"This leave comes from PayFit. Cancel the absence in PayFit: Dokos follows at the next synchronisation."
@@ -89,6 +92,15 @@ def on_leave_cancel(doc, method=None):
 		)
 	frappe.db.set_value(SYNC, sync.name, {"status": "Queued", "error": None})
 	enqueue(sync.name)
+
+
+def is_pull_active(company: str) -> bool:
+	return bool(
+		frappe.db.exists(
+			"Payfit Connection",
+			{"company": company, "enabled": 1, "enable_leave_sync": 1, "company_id": ("is", "set")},
+		)
+	)
 
 
 def get_push_connection(company: str):

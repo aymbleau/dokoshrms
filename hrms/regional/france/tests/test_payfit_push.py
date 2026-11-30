@@ -41,8 +41,8 @@ class FakePayfit:
 					payload["endDate"]["date"],
 					contract=payload["contractId"],
 					type_=payload["type"],
-					startMoment=payload["startDate"]["moment"],
-					endMoment=payload["endDate"]["moment"],
+					start_moment=payload["startDate"]["moment"],
+					end_moment=payload["endDate"]["moment"],
 				)
 			)
 			return mock_response({"id": absence_id}, status_code=201)
@@ -205,6 +205,19 @@ class TestPayfitPush(HRMSTestSuite):
 		leave = frappe.get_doc("Leave Application", sync.leave_application)
 		with self.assertRaises(frappe.ValidationError):
 			leave.cancel()
+
+	def test_imported_leave_can_be_cancelled_without_an_active_synchronisation(self):
+		for field in ("enabled", "enable_leave_sync"):
+			with self.subTest(field=field):
+				absence_id = f"abs_{field}"
+				self.pull(FakePayfit([absence(absence_id, self.monday)]))
+				frappe.db.set_value("Payfit Connection", COMPANY, field, 0)
+				sync = frappe.get_doc("Payfit Absence Sync", {"payfit_absence_id": absence_id})
+				leave = frappe.get_doc("Leave Application", sync.leave_application)
+				leave.cancel()
+				self.assertEqual(leave.docstatus, 2)
+				self.assertEqual(self.queued, [])
+				frappe.db.set_value("Payfit Connection", COMPANY, field, 1)
 
 	def test_pushed_absence_is_not_imported_again(self):
 		leave = self.make_leave()
