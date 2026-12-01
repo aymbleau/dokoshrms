@@ -328,7 +328,7 @@ class TestAttendanceContracts(TestCase):
 		doc.flags = SimpleNamespace()
 		with (
 			patch("hrms.api.dokosrh.frappe.get_doc", return_value=doc),
-			patch("hrms.api.dokosrh._assert_can_approve"),
+			patch("hrms.api.dokosrh_workflows._assert_can_approve"),
 		):
 			self.assertEqual(approve_request("Attendance Request", "ATTENDANCE-1"), "Approved")
 			doc.submit.assert_called_once_with()
@@ -338,7 +338,7 @@ class TestAttendanceContracts(TestCase):
 		doc.flags = SimpleNamespace()
 		with (
 			patch("hrms.api.dokosrh.frappe.get_doc", return_value=doc),
-			patch("hrms.api.dokosrh._assert_can_approve"),
+			patch("hrms.api.dokosrh_workflows._assert_can_approve"),
 		):
 			self.assertEqual(reject_request("Attendance Request", "ATTENDANCE-1"), "Rejected")
 			doc.delete.assert_called_once_with()
