@@ -18,7 +18,16 @@ from hrms.hr.doctype.hr_integration_log.hr_integration_log import last_run
 
 HOOK = "hr_integration_providers"
 
-__all__ = ["HRIntegrationProvider", "action", "attention", "exchange", "get_provider", "get_providers"]
+__all__ = [
+	"HRIntegrationProvider",
+	"action",
+	"attention",
+	"exchange",
+	"get_provider",
+	"get_providers",
+	"period",
+	"period_action",
+]
 
 
 def get_providers(company: str) -> list["HRIntegrationProvider"]:
@@ -58,6 +67,22 @@ def exchange(key, log_exchange, label, runs, last, metric=None, details=(), acti
 		"details": [{"label": key, "value": value} for key, value in details],
 		"actions": list(actions),
 	}
+
+
+def period_action(key, label, periods=(), effects=(), **options) -> dict:
+	"""A button whose dialog asks for a period.
+
+	``periods`` replace the dialog's own ones, the default first, and ``effects`` are the
+	sentences that say what the action does.
+	"""
+	return action(key, label, args="period", **options) | {
+		"periods": list(periods),
+		"effects": list(effects),
+	}
+
+
+def period(key, label, from_date, to_date) -> dict:
+	return {"value": key, "label": label, "from": str(from_date), "to": str(to_date)}
 
 
 def attention(key, text, action=None) -> dict:

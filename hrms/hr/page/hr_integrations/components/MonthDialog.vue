@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch } from "vue";
 import { Badge, Button, Dialog, LoadingIndicator } from "frappe-ui";
-import { call } from "../utils.js";
+import { call, month_label } from "../utils.js";
 
 // An action on one month, such as booking a month of payroll: pick the month in a year
 // grid that shows what each month already has, then run it. A month already booked
@@ -30,15 +30,14 @@ const runs = ref(null);
 const running = ref(false);
 const grid = ref(null);
 
-const month_names = moment.months();
-
 function is_future(month) {
 	return year.value > current.year || (year.value === current.year && month > current.month);
 }
 
 const months = computed(() =>
-	month_names.map((name, index) => {
+	Array.from({ length: 12 }, (_, index) => {
 		const month = index + 1;
+		const name = month_label(year.value, month, { month: "long" });
 		return { month, name, run: runs.value?.[month] || null, future: is_future(month) };
 	}),
 );
@@ -87,11 +86,7 @@ const selected_run = computed(() =>
 );
 const booked = computed(() => selected_run.value && selected_run.value.status !== "Cancelled");
 const label = computed(() =>
-	selected.value
-		? moment({ year: selected.value.year, month: selected.value.month - 1 }).format(
-				"MMMM YYYY",
-		  )
-		: "",
+	selected.value ? month_label(selected.value.year, selected.value.month) : "",
 );
 
 const summary = computed(() => {
@@ -116,7 +111,7 @@ const summary = computed(() => {
 const confirm_label = computed(() => {
 	if (booked.value) return __("Open");
 	if (selected_run.value) return __("Regenerate");
-	return __("Generate");
+	return __("Generate {0}", [label.value]);
 });
 
 // a tile stays reachable by keyboard when the selection is in another year

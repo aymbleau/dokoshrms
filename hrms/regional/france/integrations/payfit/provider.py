@@ -9,17 +9,19 @@ points from :mod:`.api`, which keep their own permission checks.
 
 import frappe
 from frappe import _
-from frappe.utils import getdate, today
+from frappe.utils import add_days, add_months, format_date, get_first_day, getdate, today
 
 from hrms.hr.integrations.provider import (
 	HRIntegrationProvider,
 	action,
 	attention,
 	exchange,
+	period,
+	period_action,
 	schedule,
 	setup_row,
 )
-from hrms.regional.france.integrations.payfit import api, connection
+from hrms.regional.france.integrations.payfit import absences, api, connection
 
 SYNC = "Payfit Absence Sync"
 RUN = "Payfit Accounting Run"
@@ -120,10 +122,35 @@ class PayfitProvider(HRIntegrationProvider):
 				(_("Failed"), self.count_syncs("PayFit", "Failed")),
 			],
 			actions=[
-				action("sync_leaves", _("Sync now"), args="period", primary=True, disabled=not enabled),
+				period_action(
+					"sync_leaves",
+					_("Sync now"),
+					periods=self.get_sync_periods(),
+					effects=[
+						_("Creates and submits the leaves approved in PayFit."),
+						_("Cancels and amends the leaves that changed in PayFit."),
+						_("Cancels in Dokos the leaves deleted in PayFit."),
+					],
+					primary=True,
+					disabled=not enabled,
+				),
 				action("imported_leaves", _("Tracked absences"), route=self.sync_list(origin="PayFit")),
 			],
 		)
+
+	def get_sync_periods(self) -> list[dict]:
+		"""The default window of the synchronisation first, as the dialog opens on it."""
+		start, to_date = self.settings.leave_sync_from_date, add_days(today(), absences.LOOKAHEAD_DAYS)
+		rolling = getdate(add_days(today(), -absences.LOOKBACK_DAYS))
+		if not start or getdate(start) >= rolling:
+			from_date = getdate(start) if start else rolling
+			return [period("rolling", _("Default period"), from_date, to_date)]
+
+		periods = [
+			period("rolling", _("Last 90 days and coming year"), rolling, to_date),
+			period("start", _("Since {0}").format(format_date(start)), start, to_date),
+		]
+		return periods if self.settings.last_leave_sync else periods[::-1]
 
 	def push_card(self) -> dict:
 		enabled = self.settings.enable_leave_sync and self.settings.enable_leave_push
@@ -232,6 +259,14 @@ class PayfitProvider(HRIntegrationProvider):
 					self.form_action(_("Map them")),
 				)
 			)
+		if month := self.get_missing_month():
+			items.append(
+				attention(
+					"missing_month",
+					_("The payroll of {0} has no entry yet.").format(format_date(month, "MMMM yyyy")),
+					action("create_accounting_run", _("Generate entry"), args="month"),
+				)
+			)
 		if drafts := frappe.db.count(RUN, {"company": self.company, "status": "Draft"}):
 			items.append(
 				attention(
@@ -309,6 +344,14 @@ class PayfitProvider(HRIntegrationProvider):
 
 	def count_syncs(self, origin: str, status: str) -> int:
 		return frappe.db.count(SYNC, {"company": self.company, "origin": origin, "status": status})
+
+	def get_missing_month(self):
+		"""The last month, when the company books its payroll here and that month has no entry."""
+		month = getdate(get_first_day(add_months(today(), -1)))
+		runs = {"company": self.company, "status": ("!=", "Cancelled")}
+		if frappe.db.exists(RUN, runs | {"period_start": month}):
+			return None
+		return month if frappe.db.exists(RUN, runs | {"period_start": ("<", month)}) else None
 
 	def pushed_leave_types(self) -> list[str]:
 		return [
