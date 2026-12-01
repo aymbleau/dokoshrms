@@ -34,6 +34,7 @@ declare module 'vue' {
     AttendanceRequestDialog: typeof import('./src/components/attendance/AttendanceRequestDialog.vue')['default']
     AttendanceToolDialog: typeof import('./src/components/attendance/AttendanceToolDialog.vue')['default']
     CandidatePipeline: typeof import('./src/components/recruitment/CandidatePipeline.vue')['default']
+    CheckinCorrectionDialog: typeof import('./src/components/attendance/CheckinCorrectionDialog.vue')['default']
     ConfigMasterList: typeof import('./src/components/area/ConfigMasterList.vue')['default']
     ConfigPanel: typeof import('./src/components/config/ConfigPanel.vue')['default']
     DocumentComplianceOverview: typeof import('./src/components/people/DocumentComplianceOverview.vue')['default']
