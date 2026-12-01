@@ -349,8 +349,8 @@ class TestRecordVersionPrivacyContract(TestCase):
 	def test_anonymous_feedback_never_queries_or_returns_version_details(self):
 		feedback = SimpleNamespace(is_anonymous=1, status="Launched")
 		with (
-			patch("hrms.api.dokosrh._assert_record_access") as access,
-			patch("hrms.api.dokosrh.is_anonymous_feedback", return_value=True),
+			patch("hrms.api.dokosrh_records._assert_record_access") as access,
+			patch("hrms.api.dokosrh_records.is_anonymous_feedback", return_value=True),
 			patch("hrms.api.dokosrh.frappe.get_doc", return_value=feedback),
 			patch("hrms.api.dokosrh.frappe.get_meta") as get_meta,
 			patch("hrms.api.dokosrh.frappe.get_all") as get_all,
