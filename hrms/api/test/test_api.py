@@ -20,10 +20,10 @@ from hrms.utils.holiday_list import get_holiday_list_for_employee
 
 
 class TestAPI(HRMSTestSuite):
-	@patch("hrms.api.dokosrh._assert_record_access")
+	@patch("hrms.api.dokosrh_records._assert_record_access")
 	@patch("hrms.api.dokosrh.frappe.get_doc")
-	@patch("hrms.api.dokosrh.get_workflow", return_value=Mock())
-	@patch("hrms.api.dokosrh.get_transitions", return_value=[{"action": "Review"}])
+	@patch("hrms.api.dokosrh_records.get_workflow", return_value=Mock())
+	@patch("hrms.api.dokosrh_records.get_transitions", return_value=[{"action": "Review"}])
 	def test_appraisal_actions_use_workflow_applicable_to_record(
 		self, get_transitions, get_workflow, get_doc, assert_access
 	):

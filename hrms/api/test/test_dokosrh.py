@@ -17,11 +17,11 @@ from frappe.tests.utils import FrappeTestCase
 import erpnext
 
 from hrms.api import get_leave_balance_map
+from hrms.api.dokosrh_records import _RECORD_FIGURES, _record_child_table_descriptors
 from hrms.api.dokosrh import (
 	_AREA_FORM_DOCTYPES,
 	apply_leave,
 	_FILE_PANELS,
-	_RECORD_FIGURES,
 	_permission_count,
 	create_expense_claim_ex,
 	get_approvals_inbox,
@@ -48,7 +48,6 @@ from hrms.api.dokosrh import (
 	get_org_children,
 	get_people_summary,
 	get_performance_dashboard,
-	_record_child_table_descriptors,
 	get_performance_summary,
 	get_profile_settings,
 	get_recruitment_pipeline,

@@ -305,11 +305,12 @@ dokosrh.py lazy imports
   Chart page without get_connections, which get_org_children imported (the Directory org
   chart). The count now lives in dokosrh as _count_active_reports
   -> HERE (TestDokosRHLazyImportsResolveDokos)
-- The request decision and approver validation helpers live in hrms/api/dokosrh_workflows.py.
+- The request decision and approver validation helpers live in hrms/api/dokosrh_workflows.py,
+  the generic record endpoints in hrms/api/dokosrh_records.py.
   The v5-dev import block of dokosrh.py is not the develop one (names come from
   security_utils), so a conflict resolved to the develop side drops names the endpoints still
-  use. MR !3304 lost _session_employee, _require_employee, _sees_all_employees and
-  _visible_employee_names this way  -> HERE (TestDokosRHGlobalNamesResolveDokos)
+  use. MR !3304 and MR !3308 lost _session_employee, _require_employee,
+  _sees_all_employees and _visible_employee_names this way  -> HERE (TestDokosRHGlobalNamesResolveDokos)
 """
 
 import importlib.util
@@ -497,7 +498,8 @@ class TestDokosRHLazyImportsResolveDokos(FrappeTestCase):
 class TestDokosRHGlobalNamesResolveDokos(FrappeTestCase):
 	"""@dokos: every global name read by a function of the DokosRH API modules must be bound. The
 	backport of the dokosrh_workflows extraction (MR !3304) replaced the v5-dev import block of
-	dokosrh.py by the develop one, and four helpers became undefined names."""
+	dokosrh.py by the develop one, and four helpers became undefined names. The backport of the
+	dokosrh_records extraction (MR !3308) did it again."""
 
 	def test_function_global_names_are_bound(self):
 		import builtins
@@ -512,7 +514,7 @@ class TestDokosRHGlobalNamesResolveDokos(FrappeTestCase):
 			for child in scope.get_children():
 				yield from unbound_names(child, module)
 
-		for module_name in ("dokosrh", "dokosrh_workflows", "security_utils"):
+		for module_name in ("dokosrh", "dokosrh_records", "dokosrh_workflows", "security_utils"):
 			with self.subTest(module=module_name):
 				module = importlib.import_module(f"hrms.api.{module_name}")
 				with open(module.__file__, encoding="utf-8") as f:
