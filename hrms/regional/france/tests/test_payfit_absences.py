@@ -10,6 +10,7 @@ from frappe.utils import add_days, getdate, today
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
 from hrms.regional.france.integrations.payfit import absences
+from hrms.regional.france.integrations.payfit.client import flatten_absence
 from hrms.regional.france.tests.test_payfit_accounting import (
 	COMPANY,
 	REQUEST,
@@ -26,16 +27,23 @@ def next_monday(after_days: int = 7) -> datetime.date:
 	return day + datetime.timedelta(days=(7 - day.weekday()) % 7)
 
 
-def absence(absence_id, start, end=None, contract="ctr_1", type_="fr_unpaid", **extra):
+def absence(
+	absence_id,
+	start,
+	end=None,
+	contract="ctr_1",
+	type_="fr_unpaid",
+	start_moment="beginning-of-day",
+	end_moment="end-of-day",
+):
+	"""An absence as the PayFit API lists it."""
 	return {
 		"id": absence_id,
 		"contractId": contract,
 		"type": type_,
-		"startDate": str(start),
-		"startMoment": "beginning-of-day",
-		"endDate": str(end or start),
-		"endMoment": "end-of-day",
-		**extra,
+		"status": "approved",
+		"startDate": {"date": str(start), "moment": start_moment},
+		"endDate": {"date": str(end or start), "moment": end_moment},
 	}
 
 
@@ -83,7 +91,7 @@ class TestPayfitAbsences(HRMSTestSuite):
 		self.assertTrue(frappe.db.get_value("Payfit Connection", COMPANY, "last_leave_sync"))
 
 	def test_single_half_day(self):
-		self.sync([absence("abs_half", self.monday, endMoment="middle-of-day")])
+		self.sync([absence("abs_half", self.monday, end_moment="middle-of-day")])
 		leave = frappe.get_doc("Leave Application", self.get_sync("abs_half").leave_application)
 		self.assertTrue(leave.half_day)
 		self.assertEqual(getdate(leave.half_day_date), self.monday)
@@ -170,6 +178,14 @@ class TestPayfitAbsences(HRMSTestSuite):
 			absences.get_half_day(
 				{"startMoment": "middle-of-day", "endMoment": "middle-of-day"}, day, next_day
 			)
+
+	def test_flatten_absence(self):
+		listed = absence("abs_1", "2020-01-01", "2020-01-02", end_moment="middle-of-day")
+		flat = flatten_absence(listed)
+		self.assertEqual((flat["startDate"], flat["startMoment"]), ("2020-01-01", "beginning-of-day"))
+		self.assertEqual((flat["endDate"], flat["endMoment"]), ("2020-01-02", "middle-of-day"))
+		# an absence that is already flat stays as it is
+		self.assertEqual(flatten_absence(flat), flat)
 
 	def test_fetch_absence_types(self):
 		payload = {

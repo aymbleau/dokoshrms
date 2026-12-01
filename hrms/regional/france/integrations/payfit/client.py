@@ -103,13 +103,28 @@ class PayfitClient:
 		return entries
 
 	def list_absences(self) -> list[dict]:
-		return list(self.paginate("absences", "absences"))
+		return [flatten_absence(absence) for absence in self.paginate("absences", "absences")]
 
 	def list_contracts(self) -> list[dict]:
 		return list(self.paginate("contracts", "contracts"))
 
 	def list_collaborators(self) -> list[dict]:
 		return list(self.paginate("collaborators", "collaborators"))
+
+
+def flatten_absence(absence: dict) -> dict:
+	"""Split the ``{"date", "moment"}`` ends of a listed absence into plain fields.
+
+	The rest of the integration reads ``startDate`` / ``startMoment`` and ``endDate`` /
+	``endMoment``.
+	"""
+	flat = dict(absence)
+	for end in ("start", "end"):
+		value = absence.get(f"{end}Date")
+		if isinstance(value, dict):
+			flat[f"{end}Date"] = value.get("date")
+			flat[f"{end}Moment"] = value.get("moment")
+	return flat
 
 
 def _retry_delay(response: requests.Response, attempt: int) -> float:
