@@ -890,6 +890,16 @@ def withdraw_request(doctype: str, name: str) -> None:
 		doc.delete(ignore_permissions=True)
 		return
 
+	if doctype == "Leave Application" and doc.docstatus == 0:
+		# The Employee role has no delete right on Leave Application, so a plain
+		# doc.delete() refuses every employee without a role that has it.
+		# Ownership is checked above; only a request still awaiting a decision
+		# can be withdrawn.
+		if doc.status != "Open":
+			frappe.throw(frappe._("Only a pending leave application can be withdrawn."))
+		doc.delete(ignore_permissions=True)
+		return
+
 	if doc.docstatus == 1:
 		doc.cancel()
 	else:
