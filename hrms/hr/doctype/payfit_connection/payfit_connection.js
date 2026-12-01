@@ -109,16 +109,19 @@ function add_buttons(frm) {
 	if (frm.doc.enable_leave_sync) {
 		frm.add_custom_button(
 			__("Synchronise Leaves Now"),
-			() => sync_leaves_dialog(frm),
+			() => new PayfitSyncDialog(frm).show(),
 			__("Leaves"),
 		);
 	}
 	frm.add_custom_button(__("Accounting Runs"), () =>
 		frappe.set_route("List", "Payfit Accounting Run", { company: frm.doc.company }),
 	);
-	frm.add_custom_button(__("Generate Payroll Entry"), () =>
-		new PayfitMonthPicker(frm).show(),
-	).addClass("btn-primary");
+	frm.add_custom_button(
+		__("Generate Payroll Entry"),
+		() => new PayfitMonthPicker(frm).show(),
+		null,
+		"primary",
+	);
 }
 
 function ensure_saved(frm) {
@@ -148,39 +151,6 @@ function run_action(frm, method, describe) {
 	);
 }
 
-function sync_leaves_dialog(frm) {
-	const dialog = new frappe.ui.Dialog({
-		title: __("Synchronise PayFit Leaves"),
-		fields: [
-			{
-				fieldtype: "HTML",
-				options: `<p class="text-muted">${__(
-					"Leave both dates empty to synchronise the last 90 days and the coming year.",
-				)}</p>`,
-			},
-			{ fieldname: "from_date", fieldtype: "Date", label: __("From Date") },
-			{ fieldtype: "Column Break" },
-			{ fieldname: "to_date", fieldtype: "Date", label: __("To Date") },
-		],
-		primary_action_label: __("Synchronise"),
-		primary_action(values) {
-			frappe
-				.call({
-					method: `${PAYFIT_API}.sync_leaves`,
-					args: { company: frm.doc.company, ...values },
-				})
-				.then(() => {
-					dialog.hide();
-					frappe.show_alert({
-						message: __("Synchronisation started, you will be notified when it ends"),
-						indicator: "blue",
-					});
-				});
-		},
-	});
-	dialog.show();
-}
-
 // ---------------------------------------------------------------------------
 // overview
 // ---------------------------------------------------------------------------
@@ -188,12 +158,14 @@ function sync_leaves_dialog(frm) {
 function set_headline(frm) {
 	if (!frm.doc.last_health_status) return;
 	const ok = frm.doc.last_health_status === "OK";
+	// the success message lists every scope of the key: the Connection tab shows it
+	const detail = ok
+		? __("Checked {0}", [frappe.datetime.prettyDate(frm.doc.last_health_check)])
+		: frm.doc.last_health_message;
 	frm.dashboard.set_headline(
 		`<span class="indicator ${ok ? "green" : "red"}">${
 			ok ? __("Connected to PayFit") : __("PayFit connection error")
-		}</span> <span class="text-muted">${frappe.utils.escape_html(
-			frm.doc.last_health_message || "",
-		)}</span>`,
+		}</span> <span class="text-muted">${frappe.utils.escape_html(detail || "")}</span>`,
 	);
 }
 
@@ -221,9 +193,8 @@ function render_overview(frm) {
 				.find("[data-tab]")
 				.on("click", (e) => go_to_tab(frm, $(e.currentTarget).data("tab")));
 			$wrapper
-				.find("[data-action=generate]")
-				.on("click", () => new PayfitMonthPicker(frm).show());
-			$wrapper.find("[data-action=sync]").on("click", () => sync_leaves_dialog(frm));
+				.find("[data-action=sync]")
+				.on("click", () => new PayfitSyncDialog(frm).show());
 		});
 }
 
@@ -246,12 +217,12 @@ function render_steps(steps) {
 			return `<li class="payfit-step payfit-step--${step.status}">
 				<span class="payfit-step__number" aria-hidden="true">${i + 1}</span>
 				<div class="payfit-step__body">
-					<button type="button" class="btn btn-link payfit-step__label" data-tab="${step.tab}">
+					<button type="button" class="payfit-step__label" data-tab="${step.tab}">
 						${frappe.utils.escape_html(step.label)}
 					</button>
 					<div class="payfit-step__detail">${frappe.utils.escape_html(step.detail || "")}</div>
+					${pill(status.label, status.color)}
 				</div>
-				${pill(status.label, status.color)}
 			</li>`;
 		})
 		.join("");
@@ -279,7 +250,7 @@ function render_kpis(data) {
 	return `<section aria-label="${__("Key figures")}" class="payfit-kpis">
 		${kpi(
 			__("Last payroll booked"),
-			last ? frappe.utils.escape_html(moment(last.period_start).format("MMMM YYYY")) : "—",
+			last ? frappe.utils.escape_html(format_month(last.period_start)) : "—",
 			last ? pill(__(last.status), RUN_STATUS[last.status]) : __("Nothing generated yet"),
 		)}
 		${kpi(
@@ -294,19 +265,25 @@ function render_kpis(data) {
 		)}
 		${kpi(
 			__("Absences in error"),
-			data.kpis.absences_failed,
-			data.kpis.absences_failed ? pill(__("To review"), "red") : pill(__("None"), "green"),
+			never_synced(data) ? "—" : data.kpis.absences_failed,
+			failures_hint(data),
 		)}
 	</section>`;
 }
 
+function never_synced(data) {
+	return !data.last_leave_sync && !data.kpis.absences_failed;
+}
+
+function failures_hint(data) {
+	if (data.kpis.absences_failed) return pill(__("To review"), "red");
+	return never_synced(data) ? __("Not run yet") : pill(__("None"), "green");
+}
+
 function render_runs(data) {
-	const header = `<div class="payfit-section-header">
-		<h4 class="payfit-title" id="payfit-runs-title">${__("Payroll entries — last 12 months")}</h4>
-		<button type="button" class="btn btn-xs btn-default" data-action="generate">${__(
-			"Generate Payroll Entry",
-		)}</button>
-	</div>`;
+	const header = `<h4 class="payfit-title" id="payfit-runs-title">${__(
+		"Payroll entries — last 12 months",
+	)}</h4>`;
 	if (!data.runs.length) {
 		return `<section aria-labelledby="payfit-runs-title">${header}
 			<p class="text-muted">${__("No payroll entry has been generated from PayFit yet.")}</p></section>`;
@@ -317,14 +294,10 @@ function render_runs(data) {
 				? `${link("Payroll Summary", run.payroll_summary)} ${pill(
 						DOCSTATUS[run.payroll_summary_docstatus]?.label || "",
 						DOCSTATUS[run.payroll_summary_docstatus]?.color || "gray",
-				  )}`
+					)}`
 				: "—";
 			return `<tr>
-				<th scope="row">${link(
-					"Payfit Accounting Run",
-					run.name,
-					moment(run.period_start).format("MMMM YYYY"),
-				)}</th>
+				<th scope="row">${link("Payfit Accounting Run", run.name, format_month(run.period_start))}</th>
 				<td>${run.journal_entry ? link("Journal Entry", run.journal_entry) : "—"} ${pill(
 					__(run.status),
 					RUN_STATUS[run.status],
@@ -363,15 +336,19 @@ function render_failures(data) {
 		<h4 class="payfit-title" id="payfit-failures-title">${__("Leaves to review")}</h4>
 		${
 			data.leave_sync_enabled
-				? `<button type="button" class="btn btn-xs btn-default" data-action="sync">${__(
-						"Synchronise Again",
-				  )}</button>`
+				? `<button type="button" class="btn btn-xs btn-default" data-action="sync">${
+						data.last_leave_sync ? __("Synchronise Again") : __("Synchronise")
+					}</button>`
 				: ""
 		}
 	</div>`;
 	if (!data.failures.length) {
 		return `<section aria-labelledby="payfit-failures-title">${header}
-			<p class="text-muted">${__("Every PayFit absence was imported.")}</p></section>`;
+			<p class="text-muted">${
+				data.last_leave_sync
+					? __("No absence is in error.")
+					: __("The leaves have not been synchronised yet.")
+			}</p></section>`;
 	}
 	const items = data.failures
 		.map(
@@ -392,10 +369,179 @@ function render_failures(data) {
 	</section>`;
 }
 
+// moment is bundled without its locales, so its month names are always English
+function month_label(year, month, options = { month: "long", year: "numeric" }) {
+	const locale = (frappe.boot.lang || "en").replace("_", "-");
+	return new Intl.DateTimeFormat(locale, options).format(new Date(year, month - 1, 1));
+}
+
+function format_month(date) {
+	const [year, month] = date.split("-").map(Number);
+	return month_label(year, month);
+}
+
 function link(doctype, name, label) {
 	return `<a href="/app/${frappe.router.slug(doctype)}/${encodeURIComponent(
 		name,
 	)}">${frappe.utils.escape_html(label || name)}</a>`;
+}
+
+// ---------------------------------------------------------------------------
+// leave synchronisation
+// ---------------------------------------------------------------------------
+
+class PayfitSyncDialog {
+	constructor(frm) {
+		this.frm = frm;
+		this.start = frm.doc.leave_sync_from_date;
+		this.periods = this.get_periods();
+	}
+
+	// the same periods as absences.default_window
+	get_periods() {
+		const today = frappe.datetime.get_today();
+		const to = frappe.datetime.add_days(today, 365);
+		const rolling = frappe.datetime.add_days(today, -90);
+		const periods = [
+			{
+				value: "rolling",
+				label: __("Last 90 days and coming year"),
+				from: this.start > rolling ? this.start : rolling,
+				to,
+			},
+		];
+		if (this.start && this.start < rolling) {
+			periods.push({
+				value: "start",
+				label: __("Since {0}", [frappe.datetime.str_to_user(this.start)]),
+				from: this.start,
+				to,
+			});
+		}
+		return periods;
+	}
+
+	get_default() {
+		const start = this.periods.find((period) => period.value === "start");
+		return (!this.frm.doc.last_leave_sync && start) || this.periods[0];
+	}
+
+	show() {
+		const period = this.get_default();
+		const onchange = () => this.on_dates_change();
+		this.dialog = new frappe.ui.Dialog({
+			title: __("Synchronise PayFit Leaves"),
+			fields: [
+				{ fieldname: "period", fieldtype: "HTML" },
+				{ fieldtype: "Section Break", hide_border: 1 },
+				{
+					fieldname: "from_date",
+					fieldtype: "Date",
+					label: __("From Date"),
+					default: period.from,
+					onchange,
+				},
+				{ fieldtype: "Column Break" },
+				{
+					fieldname: "to_date",
+					fieldtype: "Date",
+					label: __("To Date"),
+					default: period.to,
+					onchange,
+				},
+				{ fieldtype: "Section Break", hide_border: 1 },
+				{ fieldname: "summary", fieldtype: "HTML" },
+			],
+			primary_action_label: __("Synchronise"),
+			primary_action: (values) => this.run(values),
+			secondary_action_label: __("Cancel"),
+			secondary_action: () => this.dialog.hide(),
+		});
+		this.add_periods(period);
+		this.dialog.fields_dict.summary.$wrapper.html(this.summary_html());
+		this.dialog.show();
+		this.on_dates_change();
+	}
+
+	add_periods(selected) {
+		this.tabs = new frappe.ui.TabButtons({
+			label: __("Period"),
+			options: [...this.periods, { value: "custom", label: __("Custom period") }],
+			value: selected.value,
+			on_change: (value) => this.pick(value),
+		});
+		this.dialog.fields_dict.period.$wrapper.append(this.tabs.$el);
+	}
+
+	summary_html() {
+		const effects = [
+			["plus", __("Creates and submits the leaves approved in PayFit.")],
+			["pencil", __("Cancels and amends the leaves that changed in PayFit.")],
+			["x", __("Cancels in Dokos the leaves deleted in PayFit.")],
+		];
+		const items = effects
+			.map(([icon, text]) => `<li>${frappe.utils.icon(icon, "sm")}<span>${text}</span></li>`)
+			.join("");
+		return `<p class="payfit-sync__hint" aria-live="polite"></p>
+			<div class="payfit-sync__effects">
+				<h5>${__("What the synchronisation does")}</h5>
+				<ul>${items}</ul>
+			</div>`;
+	}
+
+	pick(value) {
+		const period = this.periods.find((item) => item.value === value);
+		if (period) this.dialog.set_values({ from_date: period.from, to_date: period.to });
+	}
+
+	on_dates_change() {
+		// the default dates trigger it while the dialog is still built
+		if (!this.tabs) return;
+		const from = this.dialog.get_value("from_date");
+		const to = this.dialog.get_value("to_date");
+		const period = this.periods.find((item) => item.from === from && item.to === to);
+		this.tabs.set_value(period ? period.value : "custom", { silent: true });
+
+		const error = this.get_error(from, to);
+		this.dialog.$wrapper
+			.find(".payfit-sync__hint")
+			.toggleClass("text-danger", Boolean(error))
+			.text(error || this.get_hint(from, to));
+		this.dialog.get_primary_btn().prop("disabled", Boolean(error));
+	}
+
+	get_error(from, to) {
+		if (!from || !to) return __("Choose both dates.");
+		if (from > to) return __("The start date must be before the end date");
+	}
+
+	get_hint(from, to) {
+		if (this.start && from < this.start) {
+			return __("Absences that end before {0} are never imported.", [
+				frappe.datetime.str_to_user(this.start),
+			]);
+		}
+		return __("Absences from {0} to {1}.", [
+			frappe.datetime.str_to_user(from),
+			frappe.datetime.str_to_user(to),
+		]);
+	}
+
+	run({ from_date, to_date }) {
+		return frappe
+			.call({
+				method: `${PAYFIT_API}.sync_leaves`,
+				args: { company: this.frm.doc.company, from_date, to_date },
+				btn: this.dialog.get_primary_btn(),
+			})
+			.then(() => {
+				this.dialog.hide();
+				frappe.show_alert({
+					message: __("Synchronisation started, you will be notified when it ends"),
+					indicator: "blue",
+				});
+			});
+	}
 }
 
 // ---------------------------------------------------------------------------
@@ -449,16 +595,16 @@ class PayfitMonthPicker {
 	}
 
 	render() {
-		const months = moment.months();
+		const months = Array.from({ length: 12 }, (_, i) => i + 1);
 		const tiles = months
-			.map((name, i) => {
-				const month = i + 1;
+			.map((month) => {
+				const name = month_label(this.year, month, { month: "long" });
 				const run = this.runs[month];
 				const selected = this.is_selected(month);
 				const status = run
 					? `<span class="indicator-pill ${RUN_STATUS[run.status]}">${__(
 							run.status,
-					  )}</span>`
+						)}</span>`
 					: `<span class="payfit-month__empty">${__("Not generated")}</span>`;
 				return `<button type="button" class="payfit-month${
 					selected ? " payfit-month--selected" : ""
@@ -530,9 +676,7 @@ class PayfitMonthPicker {
 	}
 
 	update_summary() {
-		const label = moment({ year: this.selected.year, month: this.selected.month - 1 }).format(
-			"MMMM YYYY",
-		);
+		const label = month_label(this.selected.year, this.selected.month);
 		const run = this.selected.year === this.year ? this.runs[this.selected.month] : null;
 		let text, action;
 		if (run && run.status !== "Cancelled") {
@@ -601,9 +745,11 @@ function inject_styles() {
 			font-weight: 600; background: var(--subtle-fg, var(--control-bg)); color: var(--text-color); }
 		.payfit-step--done .payfit-step__number { background: var(--bg-green); color: var(--text-on-green); }
 		.payfit-step--warning .payfit-step__number { background: var(--bg-orange); color: var(--text-on-orange); }
-		.payfit-step__body { flex: 1; min-width: 0; }
-		.payfit-step__label { padding: 0; font-weight: 600; color: var(--text-color); text-align: left; }
-		.payfit-step__detail { color: var(--text-muted); font-size: var(--text-sm); }
+		.payfit-step__body { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+		.payfit-step__label { padding: 0; border: 0; background: none; font-weight: 600; color: var(--text-color); text-align: left; }
+		.payfit-step__label:hover { text-decoration: underline; }
+		.payfit-step__label:focus-visible { outline: var(--focus-outline-default); outline-offset: 2px; }
+		.payfit-step__detail { color: var(--text-muted); font-size: var(--text-sm); overflow-wrap: anywhere; }
 		.payfit-kpis { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 		.payfit-kpi { padding: 12px; border: 1px solid var(--border-color); border-radius: var(--border-radius-md, 8px); }
 		.payfit-kpi__label { color: var(--text-muted); font-size: var(--text-sm); }
@@ -613,6 +759,14 @@ function inject_styles() {
 		.payfit-failures { padding-left: 18px; }
 		.payfit-error { color: var(--text-muted); font-size: var(--text-sm); }
 		.payfit-unmapped .static-area, .payfit-unmapped .field-area { background: var(--bg-orange); }
+		.payfit-sync__hint { margin: 0 0 12px; color: var(--ink-gray-6); font-size: var(--text-sm); }
+		.payfit-sync__hint.text-danger { color: var(--ink-red-8) !important; }
+		.payfit-sync__effects { padding: 12px 16px; border-radius: var(--radius-md); background: var(--surface-gray-1); }
+		.payfit-sync__effects h5 { margin: 0 0 8px; font-size: var(--text-base); font-weight: 500; color: var(--ink-gray-8); }
+		.payfit-sync__effects ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+		.payfit-sync__effects ul li { display: flex; align-items: center; justify-content: flex-start; gap: 8px; color: var(--ink-gray-7); }
+		.payfit-sync__effects li span { flex: 1; text-align: start; }
+		.payfit-sync__effects li svg { flex: none; margin: 0; }
 		.payfit-picker__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 		.payfit-picker__year { margin: 0; font-size: var(--text-xl); font-weight: 600; }
 		.payfit-picker__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
