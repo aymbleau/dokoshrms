@@ -5,12 +5,13 @@ import datetime
 from unittest.mock import patch
 
 import frappe
-from frappe.utils import add_days, getdate, today
+from frappe.utils import add_days, getdate, now_datetime, today
 
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
 from hrms.regional.france.integrations.payfit import absences
 from hrms.regional.france.integrations.payfit.client import flatten_absence
+from hrms.regional.france.integrations.payfit.connection import get_setup_status
 from hrms.regional.france.tests.test_payfit_accounting import (
 	COMPANY,
 	REQUEST,
@@ -163,6 +164,33 @@ class TestPayfitAbsences(HRMSTestSuite):
 		summary = self.sync([absence("abs_old", old)])
 		self.assertEqual(sum(summary.values()), 0)
 		self.assertFalse(frappe.db.exists("Payfit Absence Sync", {"payfit_absence_id": "abs_old"}))
+
+	def test_first_synchronisation_goes_back_to_the_start_date(self):
+		start = getdate(add_days(today(), -200))
+		self.connection.db_set("leave_sync_from_date", start)
+		self.assertEqual(absences.default_window(self.connection)[0], start)
+
+		self.connection.db_set("last_leave_sync", now_datetime())
+		rolling = getdate(add_days(today(), -absences.LOOKBACK_DAYS))
+		self.assertEqual(absences.default_window(self.connection)[0], rolling)
+
+		recent = getdate(add_days(today(), -10))
+		self.connection.db_set("leave_sync_from_date", recent)
+		self.assertEqual(absences.default_window(self.connection)[0], recent)
+
+	def test_leaves_step_is_not_done_before_the_first_synchronisation(self):
+		def leaves_status():
+			return next(s for s in get_setup_status(self.connection) if s["key"] == "leaves")["status"]
+
+		self.assertEqual(leaves_status(), "todo")
+		self.connection.db_set("last_leave_sync", now_datetime())
+		self.assertEqual(leaves_status(), "done")
+
+	def test_connection_step_does_not_list_the_scopes(self):
+		self.connection.db_set(
+			{"last_health_message": "Connected — scopes: time:read", "last_health_check": now_datetime()}
+		)
+		self.assertNotIn("time:read", get_setup_status(self.connection)[0]["detail"])
 
 	def test_get_half_day(self):
 		day, next_day = self.monday, self.monday + datetime.timedelta(days=2)
