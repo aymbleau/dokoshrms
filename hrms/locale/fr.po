@@ -433,6 +433,14 @@ msgstr "Un besoin de formation exprimé pour un employé par celui-ci, son respo
 msgid "A {0} exists between {1} and {2} ("
 msgstr "Un {0} existe déjà entre {1} et {2} ("
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:524
+msgid "Absences from {0} to {1}."
+msgstr "Absences du {0} au {1}."
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:520
+msgid "Absences that end before {0} are never imported."
+msgstr "Les absences terminées avant le {0} ne sont jamais importées."
+
 #. Label of the base_url (Data) field in DocType 'Payfit Connection'
 #: hrms/hr/doctype/payfit_connection/payfit_connection.json:141
 msgid "API Base URL"
@@ -2900,6 +2908,26 @@ msgstr "Le marquage de présence en masse est mis en file d'attente en tâche de
 msgid "By default, the Final Score is calculated as the average of Goal Score, Feedback Score, and Self Appraisal Score. Enable this to set a different formula"
 msgstr "Par défaut, le score final est calculé comme étant la moyenne du score par objectif, du score par évalutation et du score de l'auto-évaluation. Activez cette option pour définir une formule différente"
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:479
+msgid "Cancels and amends the leaves that changed in PayFit."
+msgstr "Annule et amende les congés modifiés dans PayFit."
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:480
+msgid "Cancels in Dokos the leaves deleted in PayFit."
+msgstr "Annule dans Dokos les congés supprimés dans PayFit."
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:163
+msgid "Checked {0}"
+msgstr "Vérifiée {0}"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:514
+msgid "Choose both dates."
+msgstr "Choisissez les deux dates."
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:478
+msgid "Creates and submits the leaves approved in PayFit."
+msgstr "Crée et valide les congés approuvés dans PayFit."
+
 #. Option for the 'Calculate Component Amount From' (Select) field in DocType
 #. 'Job Offer'
 #. Label of the ctc (Currency) field in DocType 'Salary Slip'
@@ -2921,6 +2949,10 @@ msgstr "CTC manquant pour l'employé"
 #, python-brace-format
 msgid "CTC set to {0}, the closest this salary structure can produce."
 msgstr "Coût employeur fixé à {0}, la valeur la plus proche que cette structure salariale permet d'obtenir."
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:469
+msgid "Custom period"
+msgstr "Autre période"
 
 #: dokosrh/src/components/applicant/ApplicantDocumentsPanel.vue:32
 #: dokosrh/src/components/applicant/ApplicantDocumentsPanel.vue:110
@@ -10640,6 +10672,10 @@ msgstr "Les postes clés sont ceux pour lesquels un plan de succession est prév
 msgid "Key results that can be assigned to appraisals."
 msgstr "Résultats clés pouvant être attribués aux évaluations."
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:408
+msgid "Last 90 days and coming year"
+msgstr "90 derniers jours + 1 an"
+
 #: hrms/payroll/doctype/salary_slip/salary_slip.py:2779
 #, python-brace-format
 msgid "LWP Days Reversed ({0}) does not match actual Payroll Corrections total ({1}) for employee {2} from {3} to {4}"
@@ -13027,6 +13063,10 @@ msgstr "Position dans la matrice 9 cases"
 #: dokosrh/src/data/recordViews.js:917
 msgid "Nine-box"
 msgstr "Matrice 9 cases"
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:349
+msgid "No absence is in error."
+msgstr "Aucune absence en erreur."
 
 #: hrms/hr/doctype/feedback_campaign/feedback_campaign.py:235
 msgid "No Appraisal"
@@ -20017,6 +20057,10 @@ msgstr "La structure de salaire attribuée {0} pour l'employé {1} n'a pas de co
 msgid "The Assigned Salary Structure {0} for the employee {1} is not configured for Salary Slip based on Timesheet."
 msgstr "La structure de salaire attribuée {0} pour l'employé {1} n'est pas configurée pour une fiche de paie basée sur un relevé d'heures."
 
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:350
+msgid "The leaves have not been synchronised yet."
+msgstr "Les congés n'ont pas encore été synchronisés."
+
 #: hrms/regional/france/integrations/payfit/accounting.py:67
 #, python-brace-format
 msgid "The PayFit payroll of {0} has already been generated: {1}"
@@ -22246,6 +22290,10 @@ msgstr "Violet"
 #: hrms/patches/v15_0/notify_about_loan_app_separation.py:16
 msgid "WARNING: Loan Management module has been separated from ERPNext."
 msgstr "ATTENTION: Le module de gestion des prêts à été séparé d'ERPNext."
+
+#: hrms/hr/doctype/payfit_connection/payfit_connection.js:487
+msgid "What the synchronisation does"
+msgstr "Ce que fait la synchronisation"
 
 #: dokosrh/src/components/roster/MonthViewTable.vue:186
 msgid "WO"
