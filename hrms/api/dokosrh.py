@@ -41,8 +41,6 @@ from hrms.api import (
 )
 from hrms.api.security_utils import (
 	_APPROVER_FIELDS,
-	_OWN_REQUEST_DOCTYPES,
-	_APPROVABLE_DOCTYPES,
 	_AREA_FORM_DOCTYPES,
 	_FULL_ACCESS_ROLES,
 	_OWN_REQUEST_DOCTYPES,
@@ -50,21 +48,14 @@ from hrms.api.security_utils import (
 	_assert_area_doctype,
 	_assert_can_manage_user_roles,
 	_assert_can_view_employee,
-	_assert_area_doctype,
 	_assert_hr_area,
 	_assert_record_access,
 	_explicit_user_roles,
 	_is_manager,
-)
-from hrms.hr.doctype.feedback_campaign.privacy import (
-	FEEDBACK_IDENTITY_FIELDS,
-	is_anonymous_feedback,
-	is_launched_anonymous_campaign,
-)
-from hrms.hr.doctype.feedback_campaign.privacy import (
-	FEEDBACK_IDENTITY_FIELDS,
-	is_anonymous_feedback,
-	is_launched_anonymous_campaign,
+	_require_employee,
+	_sees_all_employees,
+	_session_employee,
+	_visible_employee_names,
 )
 from hrms.hr.doctype.training_request.training_request import (
 	get_awaiting_decision as get_training_requests_awaiting_decision,

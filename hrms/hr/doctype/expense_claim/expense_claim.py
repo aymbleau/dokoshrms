@@ -183,7 +183,8 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		if self.flags.ignore_permissions:
 			return
 
-		# @dokos: decision workflow only. `_decide_request()` (hrms/api/dokosrh_workflows.py) runs
+		# @dokos: Manager decision workflow (FE-16, df347521d). `_decide_request()`
+		# (hrms/api/dokosrh_workflows.py) runs
 		# `_assert_can_approve()` first, which authorises the caller against the employee's
 		# hierarchy scope, and only then sets this flag. It stands the ownership check below
 		# down without touching a single Frappe permission, so the "did you authorise the

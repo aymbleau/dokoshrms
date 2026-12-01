@@ -102,24 +102,8 @@ class PayfitClient:
 			frappe.throw(_("Unexpected PayFit response: expected a list of accounting entries."))
 		return entries
 
-	def list_absences(self, contract_id: str | None = None) -> list[dict]:
-		params = {"contractId": contract_id} if contract_id else None
-		return [flatten_absence(absence) for absence in self.paginate("absences", "absences", params)]
-
-	def create_absence(self, contract_id: str, absence_type: str, start: dict, end: dict) -> dict:
-		"""Create an approved absence. ``start`` and ``end`` are ``{"date", "moment"}``."""
-		payload = {"contractId": contract_id, "type": absence_type, "startDate": start, "endDate": end}
-		return self.request("POST", f"{self.company_path}/absences", json=payload).json() or {}
-
-	def cancel_absence(self, absence_id: str, comment: str | None = None) -> bool:
-		"""Cancel an absence. Return ``False`` when PayFit no longer knows it."""
-		response = self.request(
-			"DELETE",
-			f"{self.company_path}/absences/{absence_id}",
-			accept_status=(404,),
-			json={"comment": comment} if comment else None,
-		)
-		return response.status_code != 404
+	def list_absences(self) -> list[dict]:
+		return [flatten_absence(absence) for absence in self.paginate("absences", "absences")]
 
 	def list_contracts(self) -> list[dict]:
 		return list(self.paginate("contracts", "contracts"))

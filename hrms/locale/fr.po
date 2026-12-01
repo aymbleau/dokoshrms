@@ -401,11 +401,6 @@ msgstr ""
 msgid "A profile can have at most {0} sections"
 msgstr "Un profil peut avoir au plus {0} sections"
 
-#. Description of the Onboarding Step 'Record a check-in'
-#: hrms/shift_and_attendance/onboarding_step/create_employee_checkin/create_employee_checkin.json:5
-msgid "A punch from a biometric device or the mobile app. Auto attendance turns these into attendance. See [Employee Checkin](https://docs.frappe.io/hr/employee-checkin)."
-msgstr "Un pointage depuis une badgeuse ou l'application mobile. La présence automatique transforme ces pointages en présences. Voir [Enregistrement des employés](https://docs.frappe.io/hr/employee-checkin)."
-
 #: hrms/api/dokosrh.py:907
 msgid "A receipt is required for every expense before submitting for approval."
 msgstr "Un justificatif est requis pour chaque dépense avant l’envoi pour validation."
@@ -785,11 +780,6 @@ msgstr "Ajouter une composante salariale"
 #: hrms/hr/page/employee_profile/components/SectionDialog.vue:78
 msgid "Add a topic"
 msgstr "Ajouter un sujet"
-
-#. Title of an Onboarding Step
-#: hrms/recruitment/onboarding_step/create_job_applicant/create_job_applicant.json:19
-msgid "Add an applicant"
-msgstr "Ajouter un candidat"
 
 #: dokosrh/src/components/attendance/OvertimeSlipDialog.vue:117
 msgid "Add at least one overtime detail"
@@ -3352,11 +3342,6 @@ msgstr "Vérifier les postes vacants lors de la création d'offres d'emploi"
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:365
 msgid "Check back later, or ask HR directly."
 msgstr "Revenez plus tard ou adressez-vous directement aux RH."
-
-#. Title of an Onboarding Step
-#: hrms/tax_and_benefits/onboarding_step/view_income_tax_computation/view_income_tax_computation.json:22
-msgid "Check each employee's tax"
-msgstr "Vérifier l'impôt de chaque employé"
 
 #: dokosrh/src/components/attendance/AttendanceCalendar.vue:256
 #: dokosrh/src/components/dashboard/EmployeeDashboard.vue:36
@@ -8435,21 +8420,6 @@ msgstr "Installez l'application sur votre iPhone pour un accès rapide & une mei
 msgid "Give a rejection reason, so {0} knows what to do next"
 msgstr "Indiquez un motif de rejet, pour que {0} sache quoi faire ensuite"
 
-#. Title of an Onboarding Step
-#: hrms/expenses/onboarding_step/create_employee_advance/create_employee_advance.json:19
-msgid "Give an employee an advance"
-msgstr "Verser une avance à un employé"
-
-#. Title of an Onboarding Step
-#: hrms/leaves/onboarding_step/create_leave_allocation/create_leave_allocation.json:19
-msgid "Give an employee leave"
-msgstr "Allouer des congés à un employé"
-
-#. Title of an Onboarding Step
-#: hrms/performance/onboarding_step/create_employee_performance_feedback/create_employee_performance_feedback.json:19
-msgid "Give feedback"
-msgstr "Donner un retour"
-
 #: dokosrh/src/components/record/RecordWorkflowActions.vue:301
 msgid "Give the employee a reason for rejecting this claim."
 msgstr "Indiquez au salarié le motif du rejet de cette note de frais."
@@ -9131,16 +9101,6 @@ msgstr "Les dates de location du logement doivent être au moins à 15 jours d'i
 #: hrms/hr/page/employee_profile/components/PublicProfile.vue:140
 msgid "How I like to work"
 msgstr "Ma façon de travailler"
-
-#. Description of the Onboarding Step 'Choose flexible benefits'
-#: hrms/tax_and_benefits/onboarding_step/create_employee_benefit_application/create_employee_benefit_application.json:5
-msgid "How an employee splits their flexible benefit amount across components. See [Employee Benefit Application](https://docs.frappe.io/hr/employee-benefit-application)."
-msgstr "La répartition du montant d'avantages flexibles d'un employé entre les composantes. Voir [Demande d'avantages sociaux](https://docs.frappe.io/hr/employee-benefit-application)."
-
-#. Description of the Onboarding Step 'Set up a gratuity rule'
-#: hrms/tax_and_benefits/onboarding_step/create_gratuity_rule/create_gratuity_rule.json:5
-msgid "How gratuity is calculated from years of service. See [Gratuity Rule](https://docs.frappe.io/hr/gratuity-rule)."
-msgstr "Le calcul de la gratification selon les années de service. Voir [Règle de gratification](https://docs.frappe.io/hr/gratuity-rule)."
 
 #. Description of the 'Risk of Loss' (Select) field in DocType 'Succession
 #. Plan'
@@ -10181,6 +10141,11 @@ msgstr "Délivré par l’employeur"
 #: hrms/hr/page/employee_profile/components/DocumentsSection.vue:359
 msgid "It comes off their record, with the file they gave."
 msgstr "Il est retiré de son dossier, avec le fichier fourni."
+
+#: hrms/hr/report/monthly_attendance_sheet/monthly_attendance_sheet.js:36
+#: hrms/public/js/salary_slip_deductions_report_filters.js:19
+msgid "Jan"
+msgstr "Janv."
 
 #: dokosrh/src/components/roster/MonthViewHeader.vue:171
 #: roster/src/components/MonthViewHeader.vue:143
@@ -14419,11 +14384,6 @@ msgstr "Ouvert & Approuvé"
 msgid "Open Employee record"
 msgstr "Ouvrir la fiche employé"
 
-#. Label of an action in the Onboarding Step 'Settle employee expenses'
-#: hrms/hr_setup/onboarding_step/complete_expenses_onboarding/complete_expenses_onboarding.json:3
-msgid "Open Expenses"
-msgstr "Ouvrir les dépenses"
-
 #: hrms/public/js/templates/feedback_history.html:44
 msgid "Open Feedback"
 msgstr "Voir le commentaire"
@@ -15556,11 +15516,6 @@ msgstr "Informations personnelles"
 msgid "Photos"
 msgstr "Photos"
 
-#. Description of the Onboarding Step 'Pay the employee back'
-#: hrms/expenses/onboarding_step/pay_expense_claim/pay_expense_claim.json:5
-msgid "Pick an approved claim from the list this opens and use Create > Payment on it. The payment is then linked to the claim and marks it paid. See [Expense Claim](https://docs.frappe.io/hr/expense-claim#payment-for-expense-claim)."
-msgstr "Choisissez une note de frais approuvée dans la liste qui s'ouvre et utilisez Créer > Paiement. Le paiement est alors lié à la note de frais et la marque comme payée. Voir [Note de frais](https://docs.frappe.io/hr/expense-claim#payment-for-expense-claim)."
-
 #. Description of the 'Appointment Letter Template' (Link) field in DocType
 #. 'Appointment Letter'
 #: hrms/hr/doctype/appointment_letter/appointment_letter.json:145
@@ -15651,7 +15606,7 @@ msgstr "Veuillez remplir Employé, Date de publication et Société avant de ré
 #: hrms/hr/doctype/appointment_letter/appointment_letter.js:108
 #, python-brace-format
 msgid "Please find attached your letter of appointment with {0}, which sets out the terms and conditions of your employment."
-msgstr "Vous trouverez ci-joint votre promesse d'embauche chez {0}, qui précise les conditions de votre emploi."
+msgstr "Veuillez trouver ci-joint votre promesse d'embauche chez {0}, qui précise les conditions de votre emploi."
 
 #: hrms/hr/page/resource_planning_view/resource_calendar.js:127
 msgid "Please link this employee to a user to make an assignment."
@@ -17128,11 +17083,6 @@ msgstr "Demande approuvée"
 #: hrms/hr/page/employee_profile/components/AssetsSection.vue:253
 msgid "Request asset"
 msgstr "Demander un actif"
-
-#. Title of an Onboarding Step
-#: hrms/shift_and_attendance/onboarding_step/create_attendance_request/create_attendance_request.json:19
-msgid "Request attendance"
-msgstr "Demander une validation de présence"
 
 #: hrms/hr/page/employee_profile/components/BankSection.vue:318
 msgid "Request change"
@@ -18768,16 +18718,6 @@ msgstr "Définissez les propriétés qui doivent être mises à jour dans les do
 msgid "Set the status to Open, or discard the request to cancel it"
 msgstr "Passez le statut à Ouvert, ou abandonnez la demande pour l'annuler"
 
-#. Title of an Onboarding Step
-#: hrms/tax_and_benefits/onboarding_step/create_gratuity_rule/create_gratuity_rule.json:19
-msgid "Set up a gratuity rule"
-msgstr "Configurer une règle de gratification"
-
-#. Description of the Onboarding Step 'Review performance'
-#: hrms/hr_setup/onboarding_step/complete_performance_onboarding/complete_performance_onboarding.json:5
-msgid "Set up what employees are measured on and run an appraisal cycle."
-msgstr "Définissez les critères d'évaluation des employés et lancez un cycle d'évaluation."
-
 #. Description of the 'Feedback Campaign' (Link) field in DocType 'Employee
 #. Performance Feedback'
 #: hrms/hr/doctype/employee_performance_feedback/employee_performance_feedback.json:157
@@ -20214,11 +20154,6 @@ msgstr "Les documents des employés suivants arrivent à échéance :"
 #: dokosrh/src/components/area/ResourceFormDialog.vue:400
 msgid "The form is not ready. Please reload it before saving."
 msgstr "Le formulaire n'est pas prêt. Veuillez le recharger avant d'enregistrer."
-
-#. Description of the Onboarding Step 'Send an appointment letter'
-#: hrms/recruitment/onboarding_step/create_appointment_letter/create_appointment_letter.json:5
-msgid "The formal letter that confirms the role and its terms. See [Appointment Letter](https://docs.frappe.io/hr/appointment-letter)."
-msgstr "La lettre officielle qui confirme le poste et ses conditions. Voir [Promesse d'embauche](https://docs.frappe.io/hr/appointment-letter)."
 
 #: hrms/hr/doctype/leave_type/leave_type.py:87
 msgid "The fraction of Daily Salary per Leave should be between 0 and 1"

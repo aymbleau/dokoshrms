@@ -301,11 +301,9 @@ def get_record(doctype: str, name: str) -> dict:
 	private_campaign = doctype == "Feedback Campaign" and is_launched_anonymous_campaign(doc.name)
 	private_feedback = doctype == "Employee Performance Feedback" and is_anonymous_feedback(doc)
 	# This predicate only narrows the returned fields; access is enforced above.
-	approval_scope_read = doctype in _APPROVABLE_DOCTYPES and not (
-		frappe.has_permission(  # nosemgrep: frappe-semgrep-rules.rules.unchecked-frappe-permission-call
-			doctype, ptype="read", doc=doc
-		)
-	)
+	approval_scope_read = False
+	if doctype in _APPROVABLE_DOCTYPES and not frappe.has_permission(doctype, ptype="read", doc=doc):
+		approval_scope_read = True
 	readable_fields = (
 		{
 			df.fieldname
