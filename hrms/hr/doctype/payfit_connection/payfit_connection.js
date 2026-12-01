@@ -39,12 +39,14 @@ frappe.ui.form.on("Payfit Connection Employee", {
 function set_headline(frm) {
 	if (!frm.doc.last_health_status) return;
 	const ok = frm.doc.last_health_status === "OK";
+	// the success message lists every scope of the key: the Connection tab shows it
+	const detail = ok
+		? __("Checked {0}", [frappe.datetime.prettyDate(frm.doc.last_health_check)])
+		: frm.doc.last_health_message;
 	frm.dashboard.set_headline(
 		`<span class="indicator ${ok ? "green" : "red"}">${
 			ok ? __("Connected to PayFit") : __("PayFit connection error")
-		}</span> <span class="text-muted">${frappe.utils.escape_html(
-			frm.doc.last_health_message || "",
-		)}</span>`,
+		}</span> <span class="text-muted">${frappe.utils.escape_html(detail || "")}</span>`,
 	);
 }
 

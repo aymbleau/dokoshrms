@@ -43,6 +43,15 @@ export function when(value) {
 	return `${frappe.datetime.str_to_user(date)} ${hour}`.trim();
 }
 
+/**
+ * A month's name in the user's language. moment is bundled without its locales, so its
+ * own month names are always English.
+ */
+export function month_label(year, month, options = { month: "long", year: "numeric" }) {
+	const locale = (frappe.boot.lang || "en").replace("_", "-");
+	return new Intl.DateTimeFormat(locale, options).format(new Date(year, month - 1, 1));
+}
+
 /** A document's Desk link, so it also opens in a new tab. */
 export function doc_url(doctype, name) {
 	return frappe.utils.get_form_link(doctype, name);

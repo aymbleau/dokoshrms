@@ -63,9 +63,11 @@ def absence_type(absence: dict) -> str | None:
 
 
 def default_window(connection: "PayfitConnection") -> tuple[datetime.date, datetime.date]:
+	"""The first synchronisation goes back to the start date; the next ones look back 90 days."""
 	from_date = getdate(add_days(today(), -LOOKBACK_DAYS))
 	if connection.leave_sync_from_date:
-		from_date = max(from_date, getdate(connection.leave_sync_from_date))
+		start = getdate(connection.leave_sync_from_date)
+		from_date = max(from_date, start) if connection.last_leave_sync else start
 	return from_date, getdate(add_days(today(), LOOKAHEAD_DAYS))
 
 
