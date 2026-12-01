@@ -18,6 +18,9 @@ const frappe = window.frappe;
 const __ = window.__;
 const dt = frappe.datetime;
 
+// dates that match no preset
+const CUSTOM = "custom";
+
 const preset = ref("month");
 const from_date = ref(null);
 const to_date = ref(null);
@@ -26,6 +29,12 @@ const checking = ref(false);
 const running = ref(false);
 
 const presets = computed(() => {
+	const custom = { value: CUSTOM, label: __("Custom period") };
+	const own = props.action?.periods || [];
+	return [...(own.length ? own : default_presets()), custom];
+});
+
+function default_presets() {
 	const today = dt.get_today();
 	const month_start = dt.month_start();
 	const list = [
@@ -56,26 +65,37 @@ const presets = computed(() => {
 		});
 	}
 	return list;
-});
+}
 
 function pick(value) {
 	const item = presets.value.find((p) => p.value === value);
-	if (!item) return;
+	if (!item?.from) return;
 	from_date.value = item.from;
 	to_date.value = item.to;
 }
 
 watch(preset, pick);
-watch([from_date, to_date], () => (preview.value = null));
+watch([from_date, to_date], () => {
+	preview.value = null;
+	const match = presets.value.find((p) => p.from === from_date.value && p.to === to_date.value);
+	const picked = presets.value.find((p) => p.value === preset.value);
+	const follows = picked?.from === from_date.value && picked?.to === to_date.value;
+	if (!follows) preset.value = match?.value || CUSTOM;
+});
 watch(open, (is_open) => {
 	if (!is_open) return;
-	preset.value = props.card?.last_run ? "since_last" : "month";
+	if (props.action?.periods?.length) preset.value = props.action.periods[0].value;
+	else preset.value = props.card?.last_run ? "since_last" : "month";
 	pick(preset.value);
 	preview.value = null;
 });
 
 const period = computed(() => ({ from_date: from_date.value, to_date: to_date.value }));
 const valid = computed(() => from_date.value && to_date.value && from_date.value <= to_date.value);
+const invalid = computed(() => {
+	if (!from_date.value || !to_date.value) return __("Choose both dates.");
+	return valid.value ? "" : __("The start date must be before the end date");
+});
 const problems = computed(() => preview.value?.problems || []);
 
 async function check() {
@@ -106,7 +126,7 @@ async function confirm() {
 					action.preview
 						? __(
 								"Check the period first. Running it twice is safe: what is already there is skipped.",
-						  )
+							)
 						: __("Pick the period.")
 				}}
 			</p>
@@ -114,6 +134,16 @@ async function confirm() {
 			<div class="grid grid-cols-2 gap-3">
 				<FormControl v-model="from_date" type="date" :label="__('From')" />
 				<FormControl v-model="to_date" type="date" :label="__('To')" />
+			</div>
+			<p v-if="invalid" role="alert" class="text-sm text-ink-red-7">{{ invalid }}</p>
+
+			<div v-if="action.effects?.length" class="rounded-lg bg-surface-gray-1 px-4 py-3">
+				<h3 class="text-base font-medium text-ink-gray-9">
+					{{ __("What this action does") }}
+				</h3>
+				<ul class="mt-2 flex list-disc flex-col gap-1.5 pl-4 text-sm text-ink-gray-7">
+					<li v-for="effect in action.effects" :key="effect">{{ effect }}</li>
+				</ul>
 			</div>
 
 			<div v-if="preview" class="flex flex-col gap-3" aria-live="polite">
@@ -180,6 +210,7 @@ async function confirm() {
 				</template>
 				<template v-else>
 					<Button v-if="preview" :label="__('Change period')" @click="preview = null" />
+					<Button v-else :label="__('Cancel')" @click="open = false" />
 					<Button
 						:label="preview ? `${action.label} (${preview.ready})` : action?.label"
 						variant="solid"

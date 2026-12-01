@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 import frappe
 from frappe import _
-from frappe.utils import now_datetime
+from frappe.utils import now_datetime, pretty_date
 
 from hrms.hr.doctype.hr_integration_log.hr_integration_log import record_run
 from hrms.regional.france.integrations.payfit.client import PayfitClient
@@ -79,10 +79,16 @@ def _step(key: str, label: str, status: str, detail: str | None = None) -> dict:
 def _connection_step(connection: "PayfitConnection") -> dict:
 	label = _("Connect to PayFit")
 	if connection.company_id and connection.last_health_status == "OK":
-		return _step("connection", label, "done", connection.last_health_message)
+		return _step("connection", label, "done", _checked_at(connection))
 	if connection.last_health_status == "Error":
 		return _step("connection", label, "warning", connection.last_health_message)
 	return _step("connection", label, "todo", _("Enter the API key and test the connection"))
+
+
+def _checked_at(connection: "PayfitConnection") -> str | None:
+	# the stored message lists every scope of the key, too long for a step
+	if connection.last_health_check:
+		return _("Checked {0}").format(pretty_date(connection.last_health_check))
 
 
 def _accounting_step(connection: "PayfitConnection") -> dict:
@@ -132,12 +138,9 @@ def _leaves_step(connection: "PayfitConnection") -> dict:
 				WRITE_SCOPE
 			),
 		)
-	return _step(
-		"leaves",
-		label,
-		"done",
-		connection.last_leave_sync_summary or _("Waiting for the first synchronisation"),
-	)
+	if not connection.last_leave_sync:
+		return _step("leaves", label, "todo", _("Waiting for the first synchronisation"))
+	return _step("leaves", label, "done", connection.last_leave_sync_summary)
 
 
 def get_runs(company: str, from_date, to_date) -> list[dict]:
