@@ -114,7 +114,7 @@ Expense Claim
   41357569a3 to v5-dev), producing a NameError on every Expense Claim validate and a
   dangling frappe.call target  -> HERE (TestExpenseClaimTaxTemplateDokos)
 - ExpenseClaim.validate_employee_scope() honours the `ignore_employee_scope` flag, set by
-  dokosrh._decide_request() once _assert_can_approve() has authorised a Manager, but only on
+  dokosrh_workflows._decide_request() once _assert_can_approve() has authorised a Manager, but only on
   an existing claim (never on insert). Untagged until upstream 7d4abdba9a (role list derived
   from DocPerms, MR !2963) was cherry-picked with -Xtheirs and dropped it, so a Manager got a
   403 again on approve/reject  -> HERE (TestExpenseClaimEmployeeScopeFlagDokos) +
@@ -175,7 +175,7 @@ Expense Claim
   41357569a3), producing a NameError on every Expense Claim validate and a dangling frappe.call
   target  -> HERE (TestExpenseClaimTaxTemplateDokos)
 - ExpenseClaim.validate_employee_scope() stands down on an *existing* claim when
-  `flags.ignore_employee_scope` is set — only by dokosrh `_decide_request()`, after
+  `flags.ignore_employee_scope` is set — only by `hrms.api.dokosrh_workflows._decide_request()`, after
   `_assert_can_approve()` authorised a Manager (no write DocPerm) to decide a team member's
   claim. The upstream port of 46e2ca1245 (MR !2954, can_claim_for_others) dropped the early
   return while the flag setter survived, so every Manager decision 403'd again
@@ -305,6 +305,11 @@ dokosrh.py lazy imports
   Chart page without get_connections, which get_org_children imported (the Directory org
   chart). The count now lives in dokosrh as _count_active_reports
   -> HERE (TestDokosRHLazyImportsResolveDokos)
+- The request decision and approver validation helpers live in hrms/api/dokosrh_workflows.py.
+  The v5-dev import block of dokosrh.py is not the develop one (names come from
+  security_utils), so a conflict resolved to the develop side drops names the endpoints still
+  use. MR !3304 lost _session_employee, _require_employee, _sees_all_employees and
+  _visible_employee_names this way  -> HERE (TestDokosRHGlobalNamesResolveDokos)
 """
 
 import importlib.util
@@ -487,6 +492,33 @@ class TestDokosRHLazyImportsResolveDokos(FrappeTestCase):
 					hasattr(module, alias.name),
 					f"dokosrh.py line {node.lineno}: {node.module} has no {alias.name}",
 				)
+
+
+class TestDokosRHGlobalNamesResolveDokos(FrappeTestCase):
+	"""@dokos: every global name read by a function of the DokosRH API modules must be bound. The
+	backport of the dokosrh_workflows extraction (MR !3304) replaced the v5-dev import block of
+	dokosrh.py by the develop one, and four helpers became undefined names."""
+
+	def test_function_global_names_are_bound(self):
+		import builtins
+		import symtable
+
+		def unbound_names(scope, module):
+			for symbol in scope.get_symbols():
+				name = symbol.get_name()
+				if symbol.is_global() and symbol.is_referenced():
+					if not hasattr(module, name) and not hasattr(builtins, name):
+						yield f"{scope.get_name()}: {name}"
+			for child in scope.get_children():
+				yield from unbound_names(child, module)
+
+		for module_name in ("dokosrh", "dokosrh_workflows", "security_utils"):
+			with self.subTest(module=module_name):
+				module = importlib.import_module(f"hrms.api.{module_name}")
+				with open(module.__file__, encoding="utf-8") as f:
+					table = symtable.symtable(f.read(), module.__file__, "exec")
+				unbound = [name for scope in table.get_children() for name in unbound_names(scope, module)]
+				self.assertEqual(unbound, [])
 
 
 class TestLeaveOverlapRegionalHookDokos(FrappeTestCase):

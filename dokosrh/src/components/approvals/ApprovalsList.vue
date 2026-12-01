@@ -79,7 +79,7 @@ const typeOptions = computed(() => [
 	...(allRows.value.some((row) => row.doctype === "Training Request")
 		? [{ label: __("Training Requests"), value: "Training Request" }]
 		: []),
-	...((approvalsInbox.data || []).some((row) => row.doctype === "Employee Checkin Correction Request")
+	...((approvalsInbox.data?.items || []).some((row) => row.doctype === "Employee Checkin Correction Request")
 		? [{ label: __("Check-in Corrections"), value: "Employee Checkin Correction Request" }]
 		: []),
 ]);
