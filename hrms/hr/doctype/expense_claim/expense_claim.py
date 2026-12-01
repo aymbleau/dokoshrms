@@ -186,7 +186,7 @@ class ExpenseClaim(AccountsController, PWANotificationsMixin):
 		if self.flags.ignore_permissions:
 			return
 
-		# @dokos: decision workflow only. `_decide_request()` (hrms/api/dokosrh.py) runs
+		# @dokos: decision workflow only. `_decide_request()` (hrms/api/dokosrh_workflows.py) runs
 		# `_assert_can_approve()` first, which authorises the caller against the employee's
 		# hierarchy scope, and only then sets this flag. The "Manager" role holds no write
 		# DocPerm on Expense Claim, so without this a Manager deciding a team member's claim
