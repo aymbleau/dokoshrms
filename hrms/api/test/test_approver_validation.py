@@ -32,7 +32,7 @@ class TestLeaveApproverValidation(TestCase):
 			patch("hrms.api.dokosrh.frappe.db.get_value", return_value="COMPANY-1"),
 			patch("hrms.api.dokosrh.frappe.get_cached_value", return_value=(None, "DEPARTMENT-1")),
 			patch(
-				"hrms.api.dokosrh.get_department_approvers",
+				"hrms.api.dokosrh_workflows.get_department_approvers",
 				return_value=[frappe._dict(name=self.department_approver)],
 			),
 			patch(
@@ -85,7 +85,7 @@ class TestExpenseApproverValidation(TestCase):
 			patch("hrms.api.dokosrh.frappe.db.get_single_value", return_value=0),
 			patch("hrms.api.dokosrh.frappe.get_cached_value", return_value=(None, "DEPARTMENT-1")),
 			patch(
-				"hrms.api.dokosrh.get_department_approvers",
+				"hrms.api.dokosrh_workflows.get_department_approvers",
 				return_value=[frappe._dict(name=self.department_approver)],
 			),
 			patch("hrms.api.dokosrh.frappe.get_doc"),
