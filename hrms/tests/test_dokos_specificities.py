@@ -136,7 +136,7 @@ Expense Claim
   41357569a3), producing a NameError on every Expense Claim validate and a dangling frappe.call
   target  -> HERE (TestExpenseClaimTaxTemplateDokos)
 - ExpenseClaim.validate_employee_scope() stands down on an *existing* claim when
-  `flags.ignore_employee_scope` is set — only by dokosrh `_decide_request()`, after
+  `flags.ignore_employee_scope` is set — only by `hrms.api.dokosrh_workflows._decide_request()`, after
   `_assert_can_approve()` authorised a Manager (no write DocPerm) to decide a team member's
   claim. The upstream port of 46e2ca1245 (MR !2954, can_claim_for_others) dropped the early
   return while the flag setter survived, so every Manager decision 403'd again

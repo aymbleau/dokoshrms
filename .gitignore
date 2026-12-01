@@ -29,3 +29,5 @@ hrms/locale/main.pot
 # Translations
 *.mo
 *.pot
+
+docs/dokosrh-api-contracts.md
